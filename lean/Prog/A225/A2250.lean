@@ -800,25 +800,6 @@ The programs for A225008, the canonical program `A225008.P6416726003351950316` i
 The definition of A225008 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A225008.P6416726003351950316
-
-`∑[C(2*n+7, 5)]+1`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A225008
-
-/-- `∑[C(2*n+7, 5)]+1` -/
-def P6416726003351950316.Spec : Prop :=
-  ∀ n, (P6416726003351950316.a n : ℤ) = A225008 (n + 1)
-
-theorem P6416726003351950316.correct : P6416726003351950316.Spec := by
-  intro n
-  simp only [A225008, Nat.add_sub_cancel]
-
-end A225008
-
 /-! ## A225008.P3234672498211358913
 
 `ogf((22-6x+36x^2-35x^3+21x^4-7x^5+x^6)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
@@ -839,6 +820,25 @@ namespace A225008
 /-- `ogf((22-6x+36x^2-35x^3+21x^4-7x^5+x^6)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))` -/
 def P3234672498211358913.Spec : Prop :=
   ∀ n, P3234672498211358913.a n = A225008 (n + 1)
+
+end A225008
+
+/-! ## A225008.P6416726003351950316
+
+`∑[C(2*n+7, 5)]+1`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A225008
+
+/-- `∑[C(2*n+7, 5)]+1` -/
+def P6416726003351950316.Spec : Prop :=
+  ∀ n, (P6416726003351950316.a n : ℤ) = A225008 (n + 1)
+
+theorem P6416726003351950316.correct : P6416726003351950316.Spec := by
+  intro n
+  simp only [A225008, Nat.add_sub_cancel]
 
 end A225008
 
@@ -1136,25 +1136,6 @@ The programs for A225009, the canonical program `A225009.P5914541179552531209` i
 The definition of A225009 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A225009.P5914541179552531209
-
-`∑[C(2*(n+4), 6)]+1`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A225009
-
-/-- `∑[C(2*(n+4), 6)]+1` -/
-def P5914541179552531209.Spec : Prop :=
-  ∀ n, (P5914541179552531209.a n : ℤ) = A225009 (n + 1)
-
-theorem P5914541179552531209.correct : P5914541179552531209.Spec := by
-  intro n
-  simp only [A225009, Nat.add_sub_cancel]
-
-end A225009
-
 /-! ## A225009.P8452622377460993903
 
 `ogf((29+7x+63x^2-70x^3+56x^4-28x^5+8x^6-x^7)/(1-8x+28x^2-56x^3+70x^4-56x^5+28x^6-8x^7+x^8))`
@@ -1175,6 +1156,25 @@ namespace A225009
 /-- `ogf((29+7x+63x^2-70x^3+56x^4-28x^5+8x^6-x^7)/(1-8x+28x^2-56x^3+70x^4-56x^5+28x^6-8x^7+x^8))` -/
 def P8452622377460993903.Spec : Prop :=
   ∀ n, P8452622377460993903.a n = A225009 (n + 1)
+
+end A225009
+
+/-! ## A225009.P5914541179552531209
+
+`∑[C(2*(n+4), 6)]+1`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A225009
+
+/-- `∑[C(2*(n+4), 6)]+1` -/
+def P5914541179552531209.Spec : Prop :=
+  ∀ n, (P5914541179552531209.a n : ℤ) = A225009 (n + 1)
+
+theorem P5914541179552531209.correct : P5914541179552531209.Spec := by
+  intro n
+  simp only [A225009, Nat.add_sub_cancel]
 
 end A225009
 
@@ -1447,25 +1447,6 @@ The programs for A225011, the canonical program `A225011.P12950675675901805526` 
 The definition of A225011 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A225011.P12950675675901805526
-
-`C(n+8, 8)+∑[∑[∑[∑[∑[n+1]+1]]+1]]+1`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A225011
-
-/-- `C(n+8, 8)+∑[∑[∑[∑[∑[n+1]+1]]+1]]+1` -/
-def P12950675675901805526.Spec : Prop :=
-  ∀ n, (P12950675675901805526.a n : ℤ) = A225011 (n + 1)
-
-theorem P12950675675901805526.correct : P12950675675901805526.Spec := by
-  intro n
-  simp only [A225011, Nat.add_sub_cancel]
-
-end A225011
-
 /-! ## A225011.P768211464549550058
 
 `ogf((5-20x+50x^2-80x^3+86x^4-62x^5+29x^6-8x^7+x^8)/(1-9x+36x^2-84x^3+126x^4-126x^5+84x^6-36x^7+9x^8-x^9))`
@@ -1486,6 +1467,25 @@ namespace A225011
 /-- `ogf((5-20x+50x^2-80x^3+86x^4-62x^5+29x^6-8x^7+x^8)/(1-9x+36x^2-84x^3+126x^4-126x^5+84x^6-36x^7+9x^8-x^9))` -/
 def P768211464549550058.Spec : Prop :=
   ∀ n, P768211464549550058.a n = A225011 (n + 1)
+
+end A225011
+
+/-! ## A225011.P12950675675901805526
+
+`C(n+8, 8)+∑[∑[∑[∑[∑[n+1]+1]]+1]]+1`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A225011
+
+/-- `C(n+8, 8)+∑[∑[∑[∑[∑[n+1]+1]]+1]]+1` -/
+def P12950675675901805526.Spec : Prop :=
+  ∀ n, (P12950675675901805526.a n : ℤ) = A225011 (n + 1)
+
+theorem P12950675675901805526.correct : P12950675675901805526.Spec := by
+  intro n
+  simp only [A225011, Nat.add_sub_cancel]
 
 end A225011
 

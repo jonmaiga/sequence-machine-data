@@ -62,7 +62,6 @@ import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
-import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
@@ -2403,6 +2402,29 @@ The programs for A288213, the canonical program `A288213.P7703768301411406808` i
 The definition of A288213 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A288213.P16876251823663804582
+
+`A001953(n)%2`
+-/
+
+namespace A288213.P16876251823663804582
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A001953 n) 2
+
+end
+
+end A288213.P16876251823663804582
+
+namespace A288213
+
+/-- `A001953(n)%2` -/
+def P16876251823663804582.Spec : Prop :=
+  ∀ n, P16876251823663804582.a n = A288213 (n + 1)
+
+end A288213
+
 /-! ## A288213.P11387111933647583040
 
 `floor(2*sqrt(∑[n]))%2`
@@ -2829,29 +2851,6 @@ namespace A288213
 /-- `A188297(A083035(2*n+1)+n)` -/
 def P17640929167243175199.Spec : Prop :=
   ∀ n, P17640929167243175199.a n = A288213 (n + 1)
-
-end A288213
-
-/-! ## A288213.P5949519919340858389
-
-`A188321(A083035(2*n+1)+n)`
--/
-
-namespace A288213.P5949519919340858389
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A188321 (A083035 (2 * n + 1) + (n : ℤ)).toNat
-
-end
-
-end A288213.P5949519919340858389
-
-namespace A288213
-
-/-- `A188321(A083035(2*n+1)+n)` -/
-def P5949519919340858389.Spec : Prop :=
-  ∀ n, P5949519919340858389.a n = A288213 (n + 1)
 
 end A288213
 

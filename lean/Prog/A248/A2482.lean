@@ -2250,6 +2250,29 @@ theorem P14637130093874554972.correct : P14637130093874554972.Spec := by
 
 end A248216
 
+/-! ## A248216.P8186864536493985320
+
+`A000079(n)*A024023(n)`
+-/
+
+namespace A248216.P8186864536493985320
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000079 n * A024023 n
+
+end
+
+end A248216.P8186864536493985320
+
+namespace A248216
+
+/-- `A000079(n)*A024023(n)` -/
+def P8186864536493985320.Spec : Prop :=
+  ∀ n, P8186864536493985320.a n = A248216 n
+
+end A248216
+
 /-! ## A248216.P6002878618297068796
 
 `xor(2^n, 6^n)`
@@ -2618,35 +2641,6 @@ namespace A248216
 /-- `A003462(n)*A011782(n+2)` -/
 def P7311208603373347468.Spec : Prop :=
   ∀ n, P7311208603373347468.a n = A248216 n
-
-end A248216
-
-/-! ## A248216.P17170905577912992076
-
-`(A049294(n)-1)/3`
--/
-
-namespace A248216.P17170905577912992076
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A049294 n - 1 : ℚ) / 3
-
-end
-
-end A248216.P17170905577912992076
-
-namespace A248216
-
-/-- `(A049294(n)-1)/3` -/
-def P17170905577912992076.Spec : Prop :=
-  ∀ n, P17170905577912992076.a n = (A248216 n : ℚ)
-
-theorem P17170905577912992076.correct : P17170905577912992076.Spec := by
-  intro n
-  simp only [A248216, Nat.add_sub_cancel, A248216.P17170905577912992076.a, A248216.P7506271375807777742.a, A049294, A049294.P180278700101192581.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A248216
 
@@ -3953,6 +3947,29 @@ theorem P14056724926801783383.correct : P14056724926801783383.Spec := by
 
 end A248225
 
+/-! ## A248225.P15319469681338504682
+
+`A000244(n)*A000225(n)`
+-/
+
+namespace A248225.P15319469681338504682
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000244 n * A000225 n
+
+end
+
+end A248225.P15319469681338504682
+
+namespace A248225
+
+/-- `A000244(n)*A000225(n)` -/
+def P15319469681338504682.Spec : Prop :=
+  ∀ n, P15319469681338504682.a n = A248225 n
+
+end A248225
+
 /-! ## A248225.P5126802555571826789
 
 `3/2*A060589(n)`
@@ -4022,29 +4039,6 @@ namespace A248225
 /-- `∑{#}[n, C(n, #)*A005057(#)]` -/
 def P17657399712255356943.Spec : Prop :=
   ∀ n, P17657399712255356943.a n = A248225 n
-
-end A248225
-
-/-! ## A248225.P2772876786010867737
-
-`A000225(n)*A000244(n)`
--/
-
-namespace A248225.P2772876786010867737
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000225 n * A000244 n
-
-end
-
-end A248225.P2772876786010867737
-
-namespace A248225
-
-/-- `A000225(n)*A000244(n)` -/
-def P2772876786010867737.Spec : Prop :=
-  ∀ n, P2772876786010867737.a n = A248225 n
 
 end A248225
 

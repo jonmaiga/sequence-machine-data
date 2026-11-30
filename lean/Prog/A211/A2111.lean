@@ -922,6 +922,29 @@ The programs for A211115, the canonical program `A211115.P16357895928485623417` 
 The definition of A211115 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 330 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A211115.P2734528279378839008
+
+`ogf((12-34x-28x^2+132x^3-14x^4-152x^5+58x^6+44x^7-20x^8)/(1-5x+4x^2+16x^3-27x^4-8x^5+35x^6-10x^7-10x^8+4x^9))`
+-/
+
+namespace A211115.P2734528279378839008
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [12, -34, -28, 132, -14, -152, 58, 44, -20] [1, -5, 4, 16, -27, -8, 35, -10, -10, 4] n
+
+end
+
+end A211115.P2734528279378839008
+
+namespace A211115
+
+/-- `ogf((12-34x-28x^2+132x^3-14x^4-152x^5+58x^6+44x^7-20x^8)/(1-5x+4x^2+16x^3-27x^4-8x^5+35x^6-10x^7-10x^8+4x^9))` -/
+def P2734528279378839008.Spec : Prop :=
+  ∀ n, P2734528279378839008.a n = A211115 (n + 1)
+
+end A211115
+
 /-! ## A211115.P11240036137296851852
 
 `A211477(n+1)+A019274(n+4)`
@@ -964,29 +987,6 @@ theorem P16357895928485623417.correct : P16357895928485623417.Spec := by
 
 end A211115
 
-/-! ## A211115.P2734528279378839008
-
-`ogf((12-34x-28x^2+132x^3-14x^4-152x^5+58x^6+44x^7-20x^8)/(1-5x+4x^2+16x^3-27x^4-8x^5+35x^6-10x^7-10x^8+4x^9))`
--/
-
-namespace A211115.P2734528279378839008
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [12, -34, -28, 132, -14, -152, 58, 44, -20] [1, -5, 4, 16, -27, -8, 35, -10, -10, 4] n
-
-end
-
-end A211115.P2734528279378839008
-
-namespace A211115
-
-/-- `ogf((12-34x-28x^2+132x^3-14x^4-152x^5+58x^6+44x^7-20x^8)/(1-5x+4x^2+16x^3-27x^4-8x^5+35x^6-10x^7-10x^8+4x^9))` -/
-def P2734528279378839008.Spec : Prop :=
-  ∀ n, P2734528279378839008.a n = A211115 (n + 1)
-
-end A211115
-
 /-!
 # A211116: Number of (n+1) X (n+1) -2..2 symmetric matrices with every 2 X 2 subblock having sum zero and one, two or three distinct values.
 
@@ -994,6 +994,29 @@ The programs for A211116, the canonical program `A211116.P18323693905449606245` 
 
 The definition of A211116 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 260 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A211116.P14883021572090256994
+
+`ogf((13-60x+53x^2+104x^3-159x^4-21x^5+83x^6+x^7-10x^8)/(1-7x+15x^2-x^3-33x^4+28x^5+12x^6-16x^7-x^8+2x^9))`
+-/
+
+namespace A211116.P14883021572090256994
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [13, -60, 53, 104, -159, -21, 83, 1, -10] [1, -7, 15, -1, -33, 28, 12, -16, -1, 2] n
+
+end
+
+end A211116.P14883021572090256994
+
+namespace A211116
+
+/-- `ogf((13-60x+53x^2+104x^3-159x^4-21x^5+83x^6+x^7-10x^8)/(1-7x+15x^2-x^3-33x^4+28x^5+12x^6-16x^7-x^8+2x^9))` -/
+def P14883021572090256994.Spec : Prop :=
+  ∀ n, P14883021572090256994.a n = A211116 (n + 1)
+
+end A211116
 
 /-! ## A211116.P18323693905449606245
 
@@ -1037,29 +1060,6 @@ def P10657871900051279798.Spec : Prop :=
 
 end A211116
 
-/-! ## A211116.P14883021572090256994
-
-`ogf((13-60x+53x^2+104x^3-159x^4-21x^5+83x^6+x^7-10x^8)/(1-7x+15x^2-x^3-33x^4+28x^5+12x^6-16x^7-x^8+2x^9))`
--/
-
-namespace A211116.P14883021572090256994
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [13, -60, 53, 104, -159, -21, 83, 1, -10] [1, -7, 15, -1, -33, 28, 12, -16, -1, 2] n
-
-end
-
-end A211116.P14883021572090256994
-
-namespace A211116
-
-/-- `ogf((13-60x+53x^2+104x^3-159x^4-21x^5+83x^6+x^7-10x^8)/(1-7x+15x^2-x^3-33x^4+28x^5+12x^6-16x^7-x^8+2x^9))` -/
-def P14883021572090256994.Spec : Prop :=
-  ∀ n, P14883021572090256994.a n = A211116 (n + 1)
-
-end A211116
-
 /-! ## A211116.P5626210214003814300
 
 `A292272(A003945(n+2))+A211478(n+1)`
@@ -1091,25 +1091,6 @@ The programs for A211117, the canonical program `A211117.P3659241348641989542` i
 The definition of A211117 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 259 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A211117.P3659241348641989542
-
-`A211479(n+1)+A211490(n+1)-9`
-
-The canonical program, it is in `Seq.B003.C003`.
--/
-
-namespace A211117
-
-/-- `A211479(n+1)+A211490(n+1)-9` -/
-def P3659241348641989542.Spec : Prop :=
-  ∀ n, P3659241348641989542.a n = A211117 (n + 1)
-
-theorem P3659241348641989542.correct : P3659241348641989542.Spec := by
-  intro n
-  simp only [A211117, Nat.add_sub_cancel]
-
-end A211117
-
 /-! ## A211117.P6618836418186567686
 
 `ogf((12-42x+24x^2+36x^3-16x^4-10x^5)/(1-6x+11x^2-3x^3-8x^4+3x^5+2x^6))`
@@ -1130,6 +1111,25 @@ namespace A211117
 /-- `ogf((12-42x+24x^2+36x^3-16x^4-10x^5)/(1-6x+11x^2-3x^3-8x^4+3x^5+2x^6))` -/
 def P6618836418186567686.Spec : Prop :=
   ∀ n, P6618836418186567686.a n = A211117 (n + 1)
+
+end A211117
+
+/-! ## A211117.P3659241348641989542
+
+`A211479(n+1)+A211490(n+1)-9`
+
+The canonical program, it is in `Seq.B003.C003`.
+-/
+
+namespace A211117
+
+/-- `A211479(n+1)+A211490(n+1)-9` -/
+def P3659241348641989542.Spec : Prop :=
+  ∀ n, P3659241348641989542.a n = A211117 (n + 1)
+
+theorem P3659241348641989542.correct : P3659241348641989542.Spec := by
+  intro n
+  simp only [A211117, Nat.add_sub_cancel]
 
 end A211117
 

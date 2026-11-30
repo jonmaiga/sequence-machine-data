@@ -1958,6 +1958,25 @@ The programs for A302146, the canonical program `A302146.P15923196074063982875` 
 The definition of A302146 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 201 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A302146.P15923196074063982875
+
+`4*a(n-1)-2*a(n-2)-2*a(n-3)` with `a(0)=1, a(1)=2, a(2)=4`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A302146
+
+/-- `4*a(n-1)-2*a(n-2)-2*a(n-3)` -/
+def P15923196074063982875.Spec : Prop :=
+  ∀ n, P15923196074063982875.a n = A302146 (n + 1)
+
+theorem P15923196074063982875.correct : P15923196074063982875.Spec := by
+  intro n
+  simp only [A302146, Nat.add_sub_cancel]
+
+end A302146
+
 /-! ## A302146.P3073246370841208404
 
 `ogf((1-2x-2x^2)/(1-4x+2x^2+2x^3))`
@@ -1978,25 +1997,6 @@ namespace A302146
 /-- `ogf((1-2x-2x^2)/(1-4x+2x^2+2x^3))` -/
 def P3073246370841208404.Spec : Prop :=
   ∀ n, P3073246370841208404.a n = A302146 (n + 1)
-
-end A302146
-
-/-! ## A302146.P15923196074063982875
-
-`4*a(n-1)-2*a(n-2)-2*a(n-3)` with `a(0)=1, a(1)=2, a(2)=4`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A302146
-
-/-- `4*a(n-1)-2*a(n-2)-2*a(n-3)` -/
-def P15923196074063982875.Spec : Prop :=
-  ∀ n, P15923196074063982875.a n = A302146 (n + 1)
-
-theorem P15923196074063982875.correct : P15923196074063982875.Spec := by
-  intro n
-  simp only [A302146, Nat.add_sub_cancel]
 
 end A302146
 

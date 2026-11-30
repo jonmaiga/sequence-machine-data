@@ -680,35 +680,6 @@ The programs for A264106, the canonical program `A264106.P2813248939736115491` i
 The definition of A264106 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 158 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A264106.P9593152012848670160
-
-`Δ[Δ[ogf(-1/(-1+4x+4x^3+x^4))]]`
--/
-
-namespace A264106.P9593152012848670160
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1] [1, -4, 0, -4, -1] n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A264106.P9593152012848670160
-
-namespace A264106
-
-/-- `Δ[Δ[ogf(-1/(-1+4x+4x^3+x^4))]]` -/
-def P9593152012848670160.Spec : Prop :=
-  ∀ n, P9593152012848670160.a n = A264106 (n + 1)
-
-end A264106
-
 /-! ## A264106.P15822649149109584216
 
 `ogf((9+4x+9x^2+2x^3)/(1-4x-4x^3-x^4))`
@@ -748,6 +719,35 @@ def P2813248939736115491.Spec : Prop :=
 theorem P2813248939736115491.correct : P2813248939736115491.Spec := by
   intro n
   simp only [A264106, Nat.add_sub_cancel]
+
+end A264106
+
+/-! ## A264106.P9593152012848670160
+
+`Δ[Δ[ogf(-1/(-1+4x+4x^3+x^4))]]`
+-/
+
+namespace A264106.P9593152012848670160
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1] [1, -4, 0, -4, -1] n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A264106.P9593152012848670160
+
+namespace A264106
+
+/-- `Δ[Δ[ogf(-1/(-1+4x+4x^3+x^4))]]` -/
+def P9593152012848670160.Spec : Prop :=
+  ∀ n, P9593152012848670160.a n = A264106 (n + 1)
 
 end A264106
 

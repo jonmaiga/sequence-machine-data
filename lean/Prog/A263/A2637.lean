@@ -6570,25 +6570,6 @@ The programs for A263794, the canonical program `A263794.P11393984062510250220` 
 The definition of A263794 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A263794.P11393984062510250220
-
-`∑{#}[3, C(floor(n/2)+2, #)]-1`
-
-The canonical program, it is in `Seq.B000.C040`.
--/
-
-namespace A263794
-
-/-- `∑{#}[3, C(floor(n/2)+2, #)]-1` -/
-def P11393984062510250220.Spec : Prop :=
-  ∀ n, P11393984062510250220.a n = A263794 (n + 1)
-
-theorem P11393984062510250220.correct : P11393984062510250220.Spec := by
-  intro n
-  simp only [A263794, Nat.add_sub_cancel]
-
-end A263794
-
 /-! ## A263794.P8897183693942328216
 
 `ogf((3-5x^2+4x^4-x^6)/(1-x-3x^2+3x^3+3x^4-3x^5-x^6+x^7))`
@@ -6609,6 +6590,48 @@ namespace A263794
 /-- `ogf((3-5x^2+4x^4-x^6)/(1-x-3x^2+3x^3+3x^4-3x^5-x^6+x^7))` -/
 def P8897183693942328216.Spec : Prop :=
   ∀ n, P8897183693942328216.a n = A263794 (n + 1)
+
+end A263794
+
+/-! ## A263794.P13774931438424911163
+
+`A058187(n)+floor((n+4)/2)`
+-/
+
+namespace A263794.P13774931438424911163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058187 n + ⌊(n + 4 : ℚ) / 2⌋
+
+end
+
+end A263794.P13774931438424911163
+
+namespace A263794
+
+/-- `A058187(n)+floor((n+4)/2)` -/
+def P13774931438424911163.Spec : Prop :=
+  ∀ n, P13774931438424911163.a n = A263794 (n + 1)
+
+end A263794
+
+/-! ## A263794.P11393984062510250220
+
+`∑{#}[3, C(floor(n/2)+2, #)]-1`
+
+The canonical program, it is in `Seq.B000.C040`.
+-/
+
+namespace A263794
+
+/-- `∑{#}[3, C(floor(n/2)+2, #)]-1` -/
+def P11393984062510250220.Spec : Prop :=
+  ∀ n, P11393984062510250220.a n = A263794 (n + 1)
+
+theorem P11393984062510250220.correct : P11393984062510250220.Spec := by
+  intro n
+  simp only [A263794, Nat.add_sub_cancel]
 
 end A263794
 
@@ -6727,29 +6750,6 @@ namespace A263794
 /-- `A283551(floor(n/2)+2)+1` -/
 def P8417561094683060736.Spec : Prop :=
   ∀ n, P8417561094683060736.a n = A263794 (n + 1)
-
-end A263794
-
-/-! ## A263794.P13774931438424911163
-
-`A058187(n)+floor((n+4)/2)`
--/
-
-namespace A263794.P13774931438424911163
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058187 n + ⌊(n + 4 : ℚ) / 2⌋
-
-end
-
-end A263794.P13774931438424911163
-
-namespace A263794
-
-/-- `A058187(n)+floor((n+4)/2)` -/
-def P13774931438424911163.Spec : Prop :=
-  ∀ n, P13774931438424911163.a n = A263794 (n + 1)
 
 end A263794
 

@@ -4388,29 +4388,6 @@ The programs for A306967, the canonical program `A306967.P9003930245909397017` i
 The definition of A306967 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 453 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A306967.P6063827380441905602
-
-`A152881(n+1)+A261055(n)+A105423(n)`
--/
-
-namespace A306967.P6063827380441905602
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152881 (n + 1) + (A261055 n + A105423 n)
-
-end
-
-end A306967.P6063827380441905602
-
-namespace A306967
-
-/-- `A152881(n+1)+A261055(n)+A105423(n)` -/
-def P6063827380441905602.Spec : Prop :=
-  ∀ n, P6063827380441905602.a n = A306967 (n + 1)
-
-end A306967
-
 /-! ## A306967.P11258337514575959871
 
 `ogf((2+4x^2-2x^3)/(1-3x+5x^3-3x^5-x^6))`
@@ -4434,6 +4411,48 @@ def P11258337514575959871.Spec : Prop :=
 
 end A306967
 
+/-! ## A306967.P9003930245909397017
+
+`3*a(n-1)-5*a(n-3)+3*a(n-5)+a(n-6)` with `a(0)=2, a(1)=6, a(2)=22, a(3)=54, a(4)=132, a(5)=292`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A306967
+
+/-- `3*a(n-1)-5*a(n-3)+3*a(n-5)+a(n-6)` -/
+def P9003930245909397017.Spec : Prop :=
+  ∀ n, P9003930245909397017.a n = A306967 (n + 1)
+
+theorem P9003930245909397017.correct : P9003930245909397017.Spec := by
+  intro n
+  simp only [A306967, Nat.add_sub_cancel]
+
+end A306967
+
+/-! ## A306967.P6063827380441905602
+
+`A152881(n+1)+A261055(n)+A105423(n)`
+-/
+
+namespace A306967.P6063827380441905602
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152881 (n + 1) + (A261055 n + A105423 n)
+
+end
+
+end A306967.P6063827380441905602
+
+namespace A306967
+
+/-- `A152881(n+1)+A261055(n)+A105423(n)` -/
+def P6063827380441905602.Spec : Prop :=
+  ∀ n, P6063827380441905602.a n = A306967 (n + 1)
+
+end A306967
+
 /-! ## A306967.P2394824128479100318
 
 `A213589(n+1)+A105423(n)-A129707(n)`
@@ -4454,25 +4473,6 @@ namespace A306967
 /-- `A213589(n+1)+A105423(n)-A129707(n)` -/
 def P2394824128479100318.Spec : Prop :=
   ∀ n, P2394824128479100318.a n = A306967 (n + 1)
-
-end A306967
-
-/-! ## A306967.P9003930245909397017
-
-`3*a(n-1)-5*a(n-3)+3*a(n-5)+a(n-6)` with `a(0)=2, a(1)=6, a(2)=22, a(3)=54, a(4)=132, a(5)=292`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A306967
-
-/-- `3*a(n-1)-5*a(n-3)+3*a(n-5)+a(n-6)` -/
-def P9003930245909397017.Spec : Prop :=
-  ∀ n, P9003930245909397017.a n = A306967 (n + 1)
-
-theorem P9003930245909397017.correct : P9003930245909397017.Spec := by
-  intro n
-  simp only [A306967, Nat.add_sub_cancel]
 
 end A306967
 

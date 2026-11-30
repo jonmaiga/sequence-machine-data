@@ -54,7 +54,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -4487,6 +4486,72 @@ theorem P2812660293215290748.correct : P2812660293215290748.Spec := by
 
 end A059133
 
+/-! ## A059133.P6469056916118670052
+
+`ogf((4+2x)/(1-4x+5x^2-2x^3))`
+-/
+
+namespace A059133.P6469056916118670052
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4, 2] [1, -4, 5, -2] n
+
+end
+
+end A059133.P6469056916118670052
+
+namespace A059133
+
+/-- `ogf((4+2x)/(1-4x+5x^2-2x^3))` -/
+def P6469056916118670052.Spec : Prop :=
+  ∀ n, P6469056916118670052.a n = A059133 n
+
+end A059133
+
+/-! ## A059133.P4649757732577776816
+
+`4*a(n-1)-5*a(n-2)+2*a(n-3)` with `a(0)=4, a(1)=18, a(2)=52`
+-/
+
+namespace A059133.P4649757732577776816
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [4, 18, 52] fun n a =>
+  4 * a (n - 1) - 5 * a (n - 2) + 2 * a (n - 3)
+
+end
+
+end A059133.P4649757732577776816
+
+namespace A059133
+
+/-- `4*a(n-1)-5*a(n-2)+2*a(n-3)` -/
+def P4649757732577776816.Spec : Prop :=
+  ∀ n, P4649757732577776816.a n = A059133 n
+
+theorem P4649757732577776816.correct : P4649757732577776816.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 | 2 =>
+      simp [A059133, Nat.add_sub_cancel, A059133.P4649757732577776816.a, A059133.P2812660293215290748.a, A213387, A213387.P11360179553682219369.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+      try ((try field_simp); ring_nf)
+    | m + 3 =>
+      have h1 := ih (m + 2) (by omega)
+      have h2 := ih (m + 1) (by omega)
+      have h3 := ih m (by omega)
+      simp only [A059133, Nat.add_sub_cancel, A059133.P4649757732577776816.a, A059133.P2812660293215290748.a, A213387, A213387.P11360179553682219369.a, SequenceMachineLib.memo_apply] at h1 h2 h3 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega, show m + 2 < m + 3 by omega, show m + 1 < m + 3 by omega, show m < m + 3 by omega, ↓reduceIte]
+      push_cast at h1 h2 h3 ⊢
+      rw [h1, h2, h3]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
+
+end A059133
+
 /-! ## A059133.P15687469649657120478
 
 `∑[10*2^n-6]`
@@ -4510,29 +4575,6 @@ namespace A059133
 /-- `∑[10*2^n-6]` -/
 def P15687469649657120478.Spec : Prop :=
   ∀ n, P15687469649657120478.a n = A059133 n
-
-end A059133
-
-/-! ## A059133.P6469056916118670052
-
-`ogf((4+2x)/(1-4x+5x^2-2x^3))`
--/
-
-namespace A059133.P6469056916118670052
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, 2] [1, -4, 5, -2] n
-
-end
-
-end A059133.P6469056916118670052
-
-namespace A059133
-
-/-- `ogf((4+2x)/(1-4x+5x^2-2x^3))` -/
-def P6469056916118670052.Spec : Prop :=
-  ∀ n, P6469056916118670052.a n = A059133 n
 
 end A059133
 
@@ -4993,35 +5035,6 @@ theorem P7551537083444446822.correct : P7551537083444446822.Spec := by
 
 end A059133
 
-/-! ## A059133.P3267768972993025813
-
-`A145654(n+2)+A145654(n+2)+A145654(n+1)`
--/
-
-namespace A059133.P3267768972993025813
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A145654 (n + 2) + A145654 (n + 2) + A145654 (n + 1)
-
-end
-
-end A059133.P3267768972993025813
-
-namespace A059133
-
-/-- `A145654(n+2)+A145654(n+2)+A145654(n+1)` -/
-def P3267768972993025813.Spec : Prop :=
-  ∀ n, P3267768972993025813.a n = A059133 n
-
-theorem P3267768972993025813.correct : P3267768972993025813.Spec := by
-  intro n
-  simp only [A059133, Nat.add_sub_cancel, A059133.P3267768972993025813.a, A059133.P2812660293215290748.a, A145654, A145654.P7427582297389313429.a, A213387, A213387.P11360179553682219369.a, A005803, A005803.P14873078838690914956.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
-
-end A059133
-
 /-!
 # A059134: A hierarchical sequence (W2{3}c - see A059126).
 
@@ -5318,6 +5331,36 @@ end
 
 end A059135.P874452046954086701
 
+/-! ## A059135.P5643696848167049271
+
+`ogf((11+10x)/(1-4x+5x^2-2x^3))`
+-/
+
+namespace A059135.P5643696848167049271
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [11, 10] [1, -4, 5, -2] n
+
+end
+
+end A059135.P5643696848167049271
+
+/-! ## A059135.P9394074820854952745
+
+`4*a(n-1)-5*a(n-2)+2*a(n-3)` with `a(0)=11, a(1)=54, a(2)=161`
+-/
+
+namespace A059135.P9394074820854952745
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [11, 54, 161] fun n a =>
+  4 * a (n - 1) - 5 * a (n - 2) + 2 * a (n - 3)
+
+end
+
+end A059135.P9394074820854952745
+
 /-! ## A059135.P15180683495532689789
 
 `∑[2^(n+5)-21]`
@@ -5336,21 +5379,6 @@ end
 
 end A059135.P15180683495532689789
 
-/-! ## A059135.P5643696848167049271
-
-`ogf((11+10x)/(1-4x+5x^2-2x^3))`
--/
-
-namespace A059135.P5643696848167049271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [11, 10] [1, -4, 5, -2] n
-
-end
-
-end A059135.P5643696848167049271
-
 /-! ## A059135.P3241493445819422883
 
 `∑[42+2*a(n-1)]/2` with `a(0)=22`
@@ -5368,27 +5396,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A059135.P3241493445819422883
-
-/-! ## A059135.P1890159558622494050
-
-`∑[4*∑[2*a(n-1)]-5]` with `a(0)=4`
--/
-
-namespace A059135.P1890159558622494050
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [4] fun n f2 =>
-  2 * f2 (n - 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((4 * (∑ j ∈ Finset.range (n + 1), f2 j) : ℕ) : ℤ) - 5
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A059135.P1890159558622494050
 
 /-!
 # A059136: A hierarchical sequence (W3{2,2}c - see A059126).
@@ -5983,6 +5990,36 @@ end
 
 end A059138.P13433050279672732000
 
+/-! ## A059138.P6129584265371618899
+
+`4*a(n-1)-5*a(n-2)+2*a(n-3)` with `a(0)=18, a(1)=90, a(2)=270`
+-/
+
+namespace A059138.P6129584265371618899
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [18, 90, 270] fun n a =>
+  4 * a (n - 1) - 5 * a (n - 2) + 2 * a (n - 3)
+
+end
+
+end A059138.P6129584265371618899
+
+/-! ## A059138.P15358924413024310065
+
+`18*A050488(n+1)`
+-/
+
+namespace A059138.P15358924413024310065
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  18 * A050488 (n + 1)
+
+end
+
+end A059138.P15358924413024310065
+
 /-! ## A059138.P12450155482366751648
 
 `6*∑[9*2^n-6]`
@@ -6018,39 +6055,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A059138.P6807431019688794605
-
-/-! ## A059138.P6129584265371618899
-
-`4*a(n-1)-5*a(n-2)+2*a(n-3)` with `a(0)=18, a(1)=90, a(2)=270`
--/
-
-namespace A059138.P6129584265371618899
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [18, 90, 270] fun n a =>
-  4 * a (n - 1) - 5 * a (n - 2) + 2 * a (n - 3)
-
-end
-
-end A059138.P6129584265371618899
-
-/-! ## A059138.P9804869042034455447
-
-`∑[6*A089143(n)]`
--/
-
-namespace A059138.P9804869042034455447
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * A089143 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A059138.P9804869042034455447
 
 /-!
 # A059139: A hierarchical sequence (W2{2}*c - see A059126).
@@ -6555,6 +6559,36 @@ end A059139
 The programs for A059140, there is no canonical definition to state claims against.
 -/
 
+/-! ## A059140.P13302170874877998010
+
+`ogf((4-x)/(1-4x+5x^2-2x^3))`
+-/
+
+namespace A059140.P13302170874877998010
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4, -1] [1, -4, 5, -2] n
+
+end
+
+end A059140.P13302170874877998010
+
+/-! ## A059140.P15938049412048594524
+
+`4*a(n-1)-5*a(n-2)+2*a(n-3)` with `a(0)=4, a(1)=15, a(2)=40`
+-/
+
+namespace A059140.P15938049412048594524
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [4, 15, 40] fun n a =>
+  4 * a (n - 1) - 5 * a (n - 2) + 2 * a (n - 3)
+
+end
+
+end A059140.P15938049412048594524
+
 /-! ## A059140.P2031927184863347416
 
 `∑[2^n*7-3]`
@@ -6572,21 +6606,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A059140.P2031927184863347416
-
-/-! ## A059140.P13302170874877998010
-
-`ogf((4-x)/(1-4x+5x^2-2x^3))`
--/
-
-namespace A059140.P13302170874877998010
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, -1] [1, -4, 5, -2] n
-
-end
-
-end A059140.P13302170874877998010
 
 /-! ## A059140.P3025234530071990144
 
@@ -6626,21 +6645,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A059140.P13200938081650568801
-
-/-! ## A059140.P15108881978411148085
-
-`3*n+2*(a(n-1)+2)` with `a(0)=4`
--/
-
-namespace A059140.P15108881978411148085
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [4] fun n a =>
-  3 * n + 2 * (a (n - 1) + 2)
-
-end
-
-end A059140.P15108881978411148085
 
 /-!
 # A059141: A hierarchical sequence (W2{3}*c - see A059126).
@@ -7127,6 +7131,36 @@ end A059141
 The programs for A059142, there is no canonical definition to state claims against.
 -/
 
+/-! ## A059142.P7963201699080137219
+
+`ogf((11-4x)/(1-4x+5x^2-2x^3))`
+-/
+
+namespace A059142.P7963201699080137219
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [11, -4] [1, -4, 5, -2] n
+
+end
+
+end A059142.P7963201699080137219
+
+/-! ## A059142.P17120863071226146656
+
+`4*a(n-1)-5*a(n-2)+2*a(n-3)` with `a(0)=11, a(1)=40, a(2)=105`
+-/
+
+namespace A059142.P17120863071226146656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [11, 40, 105] fun n a =>
+  4 * a (n - 1) - 5 * a (n - 2) + 2 * a (n - 3)
+
+end
+
+end A059142.P17120863071226146656
+
 /-! ## A059142.P15504694424263748510
 
 `∑[18*2^n-7]`
@@ -7144,21 +7178,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A059142.P15504694424263748510
-
-/-! ## A059142.P7963201699080137219
-
-`ogf((11-4x)/(1-4x+5x^2-2x^3))`
--/
-
-namespace A059142.P7963201699080137219
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [11, -4] [1, -4, 5, -2] n
-
-end
-
-end A059142.P7963201699080137219
 
 /-! ## A059142.P17467074775608489957
 
@@ -7198,21 +7217,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A059142.P13365324461194456569
-
-/-! ## A059142.P17120863071226146656
-
-`4*a(n-1)-5*a(n-2)+2*a(n-3)` with `a(0)=11, a(1)=40, a(2)=105`
--/
-
-namespace A059142.P17120863071226146656
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [11, 40, 105] fun n a =>
-  4 * a (n - 1) - 5 * a (n - 2) + 2 * a (n - 3)
-
-end
-
-end A059142.P17120863071226146656
 
 /-!
 # A059143: A hierarchical sequence (W3{2,2}*c - see A059126).
@@ -7914,6 +7918,51 @@ end A059144
 The programs for A059145, there is no canonical definition to state claims against.
 -/
 
+/-! ## A059145.P14271679371457711780
+
+`ogf((15-6x)/(1-4x+5x^2-2x^3))`
+-/
+
+namespace A059145.P14271679371457711780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [15, -6] [1, -4, 5, -2] n
+
+end
+
+end A059145.P14271679371457711780
+
+/-! ## A059145.P16356743126526658803
+
+`4*a(n-1)-5*a(n-2)+2*a(n-3)` with `a(0)=15, a(1)=54, a(2)=141`
+-/
+
+namespace A059145.P16356743126526658803
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [15, 54, 141] fun n a =>
+  4 * a (n - 1) - 5 * a (n - 2) + 2 * a (n - 3)
+
+end
+
+end A059145.P16356743126526658803
+
+/-! ## A059145.P14843901480582437474
+
+`3*A109363(n+2)`
+-/
+
+namespace A059145.P14843901480582437474
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * A109363 (n + 2)
+
+end
+
+end A059145.P14843901480582437474
+
 /-! ## A059145.P18366212478752400919
 
 `∑[24*2^n-9]`
@@ -7932,21 +7981,6 @@ end
 
 end A059145.P18366212478752400919
 
-/-! ## A059145.P14271679371457711780
-
-`ogf((15-6x)/(1-4x+5x^2-2x^3))`
--/
-
-namespace A059145.P14271679371457711780
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, -6] [1, -4, 5, -2] n
-
-end
-
-end A059145.P14271679371457711780
-
 /-! ## A059145.P6334816443025255970
 
 `∑[2*a(n-1)+9]` with `a(0)=15`
@@ -7964,51 +7998,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A059145.P6334816443025255970
-
-/-! ## A059145.P10051718819342867705
-
-`3*∑[∑[record[4*T(n-1,k-1)]]]` with `a(0)=5, a(1)=1, a(2)=2`
--/
-
-namespace A059145.P10051718819342867705
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.rec [5, 1, 2] fun n f3 =>
-  4 * SequenceMachineLib.triUpLeft f3 n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f3 (SequenceMachineLib.nth (fun j => ∀ l < j, f3 l < f3 j) n)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A059145.P10051718819342867705
-
-/-! ## A059145.P59900445680296853
-
-`3*∑[∑[2*a(n-1)]]` with `a(0)=5, a(1)=8`
--/
-
-namespace A059145.P59900445680296853
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [5, 8] fun n f2 =>
-  2 * f2 (n - 1)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A059145.P59900445680296853
 
 /-!
 # A059146: A hierarchical sequence (W'2{2} - see A059126).
@@ -11904,38 +11893,20 @@ end
 
 end A059158.P17012850394231542924
 
-/-! ## A059158.P16672354694016447179
+/-! ## A059158.P11315897297119793235
 
-`24*2^n*∑[8^n]`
+`24/7*(8*16^n-2^n)`
 -/
 
-namespace A059158.P16672354694016447179
+namespace A059158.P11315897297119793235
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  8 ^ n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  24 * 2 ^ n * (∑ j ∈ Finset.range (n + 1), f1 j)
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (24 : ℚ) / 7 * ((8 * 16 ^ n : ℤ) - (2 ^ n : ℤ) : ℚ)
 
 end
 
-end A059158.P16672354694016447179
-
-/-! ## A059158.P4150871158644721025
-
-`or(2*a(n-1), 16*a(n-1))` with `a(0)=24`
--/
-
-namespace A059158.P4150871158644721025
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [24] fun n a =>
-  Nat.lor (2 * a (n - 1)) (16 * a (n - 1))
-
-end
-
-end A059158.P4150871158644721025
+end A059158.P11315897297119793235
 
 /-! ## A059158.P18266327026765428277
 
@@ -11951,6 +11922,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [24, 432] fun n a =>
 end
 
 end A059158.P18266327026765428277
+
+/-! ## A059158.P4150871158644721025
+
+`or(2*a(n-1), 16*a(n-1))` with `a(0)=24`
+-/
+
+namespace A059158.P4150871158644721025
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [24] fun n a =>
+  Nat.lor (2 * a (n - 1)) (16 * a (n - 1))
+
+end
+
+end A059158.P4150871158644721025
 
 /-!
 # A059159: A hierarchical sequence (W'2{2}*c) - see A059126.
@@ -13491,6 +13477,29 @@ theorem P2638595537801817336.correct : P2638595537801817336.Spec := by
 
 end A059163
 
+/-! ## A059163.P305274136849333222
+
+`2^(1+A059129(n))`
+-/
+
+namespace A059163.P305274136849333222
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (1 + A059129 n : ℤ)
+
+end
+
+end A059163.P305274136849333222
+
+namespace A059163
+
+/-- `2^(1+A059129(n))` -/
+def P305274136849333222.Spec : Prop :=
+  ∀ n, P305274136849333222.a n = (A059163 n : ℚ)
+
+end A059163
+
 /-! ## A059163.P4050305139261793708
 
 `2^(C(2, n%3)+val(∑[char[3*n]], 2)+1)`
@@ -13541,29 +13550,6 @@ namespace A059163
 /-- `4*A059149(n)` -/
 def P14629231861819293782.Spec : Prop :=
   ∀ n, P14629231861819293782.a n = A059163 n
-
-end A059163
-
-/-! ## A059163.P305274136849333222
-
-`2^(1+A059129(n))`
--/
-
-namespace A059163.P305274136849333222
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (1 + A059129 n : ℤ)
-
-end
-
-end A059163.P305274136849333222
-
-namespace A059163
-
-/-- `2^(1+A059129(n))` -/
-def P305274136849333222.Spec : Prop :=
-  ∀ n, P305274136849333222.a n = (A059163 n : ℚ)
 
 end A059163
 

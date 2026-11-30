@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
-import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -8987,44 +8986,17 @@ end A121781
 /-!
 # A121782: Series expansion for mean-squared radius of gyration of rectangles on square lattice.
 
-The programs for A121782, the canonical program `A121782.P375458588776598247` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121782 has offset 1).
+The programs for A121782, the canonical program `A121782.P12029668431150300008` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A121782 has offset 1).
 
 The definition of A121782 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A121782.P375458588776598247
-
-`∑[2+4*∑[n]]*∑[n]`
-
-The canonical program, it is in `Seq.B000.C021`.
--/
-
-namespace A121782
-
-/-- `∑[2+4*∑[n]]*∑[n]` -/
-def P375458588776598247.Spec : Prop :=
-  ∀ n, (P375458588776598247.a n : ℤ) = A121782 (n + 1)
-
-theorem P375458588776598247.correct : P375458588776598247.Spec := by
-  intro n
-  simp only [A121782, Nat.add_sub_cancel]
-
-end A121782
-
 /-! ## A121782.P12029668431150300008
 
 `ogf((8x+18x^2+12x^3+2x^4)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
+
+The canonical program, it is in `Seq.B000.C021`.
 -/
-
-namespace A121782.P12029668431150300008
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 8, 18, 12, 2] [1, -6, 15, -20, 15, -6, 1] n
-
-end
-
-end A121782.P12029668431150300008
 
 namespace A121782
 
@@ -9032,54 +9004,32 @@ namespace A121782
 def P12029668431150300008.Spec : Prop :=
   ∀ n, P12029668431150300008.a n = A121782 (n + 1)
 
-end A121782
-
-/-! ## A121782.P13276107796091674729
-
-`∑[4*n]*A167875(n)/2`
--/
-
-namespace A121782.P13276107796091674729
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) * A167875 n : ℚ) / 2
-
-end
-
-end A121782.P13276107796091674729
-
-namespace A121782
-
-/-- `∑[4*n]*A167875(n)/2` -/
-def P13276107796091674729.Spec : Prop :=
-  ∀ n, P13276107796091674729.a n = (A121782 (n + 1) : ℚ)
+theorem P12029668431150300008.correct : P12029668431150300008.Spec := by
+  intro n
+  simp only [A121782, Nat.add_sub_cancel]
 
 end A121782
 
-/-! ## A121782.P17639467098194849688
+/-! ## A121782.P895912324812585520
 
-`A005843(n)*A014820(n)/2`
+`(n+1)²*n*((n+1)²+2)/3`
 -/
 
-namespace A121782.P17639467098194849688
+namespace A121782.P895912324812585520
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A005843 n * A014820 n : ℚ) / 2
+  ((n + 1) ^ 2 * n * ((n + 1) ^ 2 + 2) : ℚ) / 3
 
 end
 
-end A121782.P17639467098194849688
+end A121782.P895912324812585520
 
 namespace A121782
 
-/-- `A005843(n)*A014820(n)/2` -/
-def P17639467098194849688.Spec : Prop :=
-  ∀ n, P17639467098194849688.a n = (A121782 (n + 1) : ℚ)
+/-- `(n+1)²*n*((n+1)²+2)/3` -/
+def P895912324812585520.Spec : Prop :=
+  ∀ n, P895912324812585520.a n = (A121782 (n + 1) : ℚ)
 
 end A121782
 
@@ -9126,29 +9076,6 @@ namespace A121782
 /-- `A002061(n+1)*A167875(n)-A167875(n)` -/
 def P1083925046526850136.Spec : Prop :=
   ∀ n, P1083925046526850136.a n = A121782 (n + 1)
-
-end A121782
-
-/-! ## A121782.P17976162026763730322
-
-`n*A035598(n+1)/2`
--/
-
-namespace A121782.P17976162026763730322
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n : ℤ) * A035598 (n + 1) : ℚ) / 2
-
-end
-
-end A121782.P17976162026763730322
-
-namespace A121782
-
-/-- `n*A035598(n+1)/2` -/
-def P17976162026763730322.Spec : Prop :=
-  ∀ n, P17976162026763730322.a n = (A121782 (n + 1) : ℚ)
 
 end A121782
 

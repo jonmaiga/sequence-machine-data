@@ -15231,25 +15231,25 @@ end A071281
 /-!
 # A071282: Denominators of Peirce sequence of order 3.
 
-The programs for A071282, the canonical program `A071282.P13908631383326881084` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071282 has offset 0).
+The programs for A071282, the canonical program `A071282.P10682102351578688952` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071282 has offset 0).
 
 The definition of A071282 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A071282.P13908631383326881084
+/-! ## A071282.P10682102351578688952
 
-`Δ[floor(xor(1, n)/3)]+2`
+`a(n-6)` with `a(0)=2, a(1)=3, a(2)=1, a(3)=3, a(4)=2, a(5)=3`
 
 The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A071282
 
-/-- `Δ[floor(xor(1, n)/3)]+2` -/
-def P13908631383326881084.Spec : Prop :=
-  ∀ n, P13908631383326881084.a n = A071282 n
+/-- `a(n-6)` -/
+def P10682102351578688952.Spec : Prop :=
+  ∀ n, (P10682102351578688952.a n : ℤ) = A071282 n
 
-theorem P13908631383326881084.correct : P13908631383326881084.Spec := by
+theorem P10682102351578688952.correct : P10682102351578688952.Spec := by
   intro n
   simp only [A071282]
 

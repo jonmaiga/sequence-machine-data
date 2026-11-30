@@ -2297,6 +2297,21 @@ end A222334.P15965178070348278424
 The programs for A222335, there is no canonical definition to state claims against.
 -/
 
+/-! ## A222335.P10432921049354508311
+
+`31*a(n-1)` with `a(0)=6`
+-/
+
+namespace A222335.P10432921049354508311
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [6] fun n a =>
+  31 * a (n - 1)
+
+end
+
+end A222335.P10432921049354508311
+
 /-! ## A222335.P5465571321684131106
 
 `6*31^n`
@@ -4386,6 +4401,29 @@ The programs for A222381, the canonical program `A222381.P2727369468188215602` i
 The definition of A222381 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A222381.P2568065579701266196
+
+`ogf((2+8x-40x^3+32x^4+64x^6)/(1-4x-8x^3+32x^4+16x^6-64x^7))`
+-/
+
+namespace A222381.P2568065579701266196
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 8, 0, -40, 32, 0, 64] [1, -4, 0, -8, 32, 0, 16, -64] n
+
+end
+
+end A222381.P2568065579701266196
+
+namespace A222381
+
+/-- `ogf((2+8x-40x^3+32x^4+64x^6)/(1-4x-8x^3+32x^4+16x^6-64x^7))` -/
+def P2568065579701266196.Spec : Prop :=
+  ∀ n, P2568065579701266196.a n = A222381 (n + 1)
+
+end A222381
+
 /-! ## A222381.P2727369468188215602
 
 `A220172(2*(1+n))`
@@ -4506,29 +4544,6 @@ namespace A222381
 /-- `record[A220172(n+2)/A033999(n)]` -/
 def P15772457345078006269.Spec : Prop :=
   ∀ n, P15772457345078006269.a n = (A222381 (n + 1) : ℚ)
-
-end A222381
-
-/-! ## A222381.P2568065579701266196
-
-`ogf((2+8x-40x^3+32x^4+64x^6)/(1-4x-8x^3+32x^4+16x^6-64x^7))`
--/
-
-namespace A222381.P2568065579701266196
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 8, 0, -40, 32, 0, 64] [1, -4, 0, -8, 32, 0, 16, -64] n
-
-end
-
-end A222381.P2568065579701266196
-
-namespace A222381
-
-/-- `ogf((2+8x-40x^3+32x^4+64x^6)/(1-4x-8x^3+32x^4+16x^6-64x^7))` -/
-def P2568065579701266196.Spec : Prop :=
-  ∀ n, P2568065579701266196.a n = A222381 (n + 1)
 
 end A222381
 

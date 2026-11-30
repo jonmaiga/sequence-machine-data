@@ -76,7 +76,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -6788,6 +6787,21 @@ end A204982.P13082295326361271415
 The programs for A204983, there is no canonical definition to state claims against.
 -/
 
+/-! ## A204983.P12992871305269205210
+
+`2^A007814(n+1)*(2^A007733(n+1)-1)`
+-/
+
+namespace A204983.P12992871305269205210
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (A007814 (n + 1) : ℤ) * ((2 : ℚ) ^ (A007733 (n + 1) : ℤ) - 1)
+
+end
+
+end A204983.P12992871305269205210
+
 /-! ## A204983.P14047581027279842930
 
 `(1+n)*A204984(n+1)`
@@ -6892,21 +6906,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A204983.P3781903772705505026
-
-/-! ## A204983.P12992871305269205210
-
-`2^A007814(n+1)*(2^A007733(n+1)-1)`
--/
-
-namespace A204983.P12992871305269205210
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (A007814 (n + 1) : ℤ) * ((2 : ℚ) ^ (A007733 (n + 1) : ℤ) - 1)
-
-end
-
-end A204983.P12992871305269205210
 
 /-! ## A204983.P7752828166172426609
 
@@ -8118,6 +8117,29 @@ def P10621278502617261478.Spec : Prop :=
 
 end A204988
 
+/-! ## A204988.P9741515081334455469
+
+`A007814(n+1)+(1-(-1)^(n+1))/2`
+-/
+
+namespace A204988.P9741515081334455469
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A007814 (n + 1) : ℚ) + (1 - (-1) ^ (n + 1) : ℚ) / 2
+
+end
+
+end A204988.P9741515081334455469
+
+namespace A204988
+
+/-- `A007814(n+1)+(1-(-1)^(n+1))/2` -/
+def P9741515081334455469.Spec : Prop :=
+  ∀ n, P9741515081334455469.a n = (A204988 (n + 1) : ℚ)
+
+end A204988
+
 /-! ## A204988.P5624919014767360651
 
 `val(lcm(2, 1+n), 2)`
@@ -8537,29 +8559,6 @@ namespace A204988
 /-- `∏{e}[or(n+1, -(n+1)), #]` -/
 def P14907341376940383761.Spec : Prop :=
   ∀ n, (P14907341376940383761.a n : ℤ) = A204988 (n + 1)
-
-end A204988
-
-/-! ## A204988.P9679941646140013176
-
-`val(n+1, 2)+(n+1)%2`
--/
-
-namespace A204988.P9679941646140013176
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (n + 1) 2 + (n + 1) % 2
-
-end
-
-end A204988.P9679941646140013176
-
-namespace A204988
-
-/-- `val(n+1, 2)+(n+1)%2` -/
-def P9679941646140013176.Spec : Prop :=
-  ∀ n, (P9679941646140013176.a n : ℤ) = A204988 (n + 1)
 
 end A204988
 

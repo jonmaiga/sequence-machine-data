@@ -6203,6 +6203,29 @@ def P30176545841764932.Spec : Prop :=
 
 end A163250
 
+/-! ## A163250.P10241753578766202630
+
+`(n-1)²+a(n-1)+a(n-2)` with `a(0)=0, a(1)=0`
+-/
+
+namespace A163250.P10241753578766202630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0] fun n a =>
+  ((n : ℤ) - 1) ^ 2 + a (n - 1) + a (n - 2)
+
+end
+
+end A163250.P10241753578766202630
+
+namespace A163250
+
+/-- `(n-1)²+a(n-1)+a(n-2)` -/
+def P10241753578766202630.Spec : Prop :=
+  ∀ n, P10241753578766202630.a n = A163250 n
+
+end A163250
+
 /-! ## A163250.P3633456705459557380
 
 `∑[∑[floor(ϕ*(a(n-1)+1))]]` with `a(0)=0, a(1)=0`
@@ -6637,32 +6660,6 @@ namespace A163250
 /-- `∑[A006327(n+4)-2*n]` -/
 def P613844001174051146.Spec : Prop :=
   ∀ n, P613844001174051146.a n = A163250 n
-
-end A163250
-
-/-! ## A163250.P3749235803564908064
-
-`∑{#}[n, #²*A000045(n-#)]`
--/
-
-namespace A163250.P3749235803564908064
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (k ^ 2 : ℤ) * A000045 (n - k)
-
-end
-
-end A163250.P3749235803564908064
-
-namespace A163250
-
-/-- `∑{#}[n, #²*A000045(n-#)]` -/
-def P3749235803564908064.Spec : Prop :=
-  ∀ n, P3749235803564908064.a n = A163250 n
 
 end A163250
 

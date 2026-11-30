@@ -9111,6 +9111,52 @@ theorem P14938611236867350110.correct : P14938611236867350110.Spec := by
 
 end A168043
 
+/-! ## A168043.P14158690140773436648
+
+`ogf((1-x+x^4)/(1-3x+2x^2+x^3-x^4))`
+-/
+
+namespace A168043.P14158690140773436648
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -1, 0, 0, 1] [1, -3, 2, 1, -1] n
+
+end
+
+end A168043.P14158690140773436648
+
+namespace A168043
+
+/-- `ogf((1-x+x^4)/(1-3x+2x^2+x^3-x^4))` -/
+def P14158690140773436648.Spec : Prop :=
+  ∀ n, P14158690140773436648.a n = A168043 (n + 1)
+
+end A168043
+
+/-! ## A168043.P14034557277042759959
+
+`a(n-1)+a(n-2)+n+1-3` with `a(0)=1, a(1)=2, a(2)=4`
+-/
+
+namespace A168043.P14034557277042759959
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 4] fun n a =>
+  a (n - 1) + a (n - 2) + (n + 1 : ℤ) - 3
+
+end
+
+end A168043.P14034557277042759959
+
+namespace A168043
+
+/-- `a(n-1)+a(n-2)+n+1-3` -/
+def P14034557277042759959.Spec : Prop :=
+  ∀ n, P14034557277042759959.a n = A168043 (n + 1)
+
+end A168043
+
 /-! ## A168043.P18150824340748034814
 
 `ceil(∑[ϕ^n]-n)`
@@ -9209,29 +9255,6 @@ namespace A168043
 /-- `round(a(n-1)+ϕ^n)-1` -/
 def P11201253781146301140.Spec : Prop :=
   ∀ n, P11201253781146301140.a n = A168043 (n + 1)
-
-end A168043
-
-/-! ## A168043.P14158690140773436648
-
-`ogf((1-x+x^4)/(1-3x+2x^2+x^3-x^4))`
--/
-
-namespace A168043.P14158690140773436648
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -1, 0, 0, 1] [1, -3, 2, 1, -1] n
-
-end
-
-end A168043.P14158690140773436648
-
-namespace A168043
-
-/-- `ogf((1-x+x^4)/(1-3x+2x^2+x^3-x^4))` -/
-def P14158690140773436648.Spec : Prop :=
-  ∀ n, P14158690140773436648.a n = A168043 (n + 1)
 
 end A168043
 
@@ -9549,29 +9572,6 @@ namespace A168043
 /-- `A066982(n+1)+A057427(n)` -/
 def P9249363073215780851.Spec : Prop :=
   ∀ n, P9249363073215780851.a n = A168043 (n + 1)
-
-end A168043
-
-/-! ## A168043.P13176055540209328229
-
-`A066982(n+1)-A057428(n)`
--/
-
-namespace A168043.P13176055540209328229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A066982 (n + 1) - A057428 n
-
-end
-
-end A168043.P13176055540209328229
-
-namespace A168043
-
-/-- `A066982(n+1)-A057428(n)` -/
-def P13176055540209328229.Spec : Prop :=
-  ∀ n, P13176055540209328229.a n = A168043 (n + 1)
 
 end A168043
 

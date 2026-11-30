@@ -9884,6 +9884,29 @@ The programs for A187287, the canonical program `A187287.P2309517424087572979` i
 The definition of A187287 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A187287.P16745108201230108754
+
+`ogf((8x+12x^2-4x^3)/(1-3x+3x^2-x^3))`
+-/
+
+namespace A187287.P16745108201230108754
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 8, 12, -4] [1, -3, 3, -1] n
+
+end
+
+end A187287.P16745108201230108754
+
+namespace A187287
+
+/-- `ogf((8x+12x^2-4x^3)/(1-3x+3x^2-x^3))` -/
+def P16745108201230108754.Spec : Prop :=
+  ∀ n, P16745108201230108754.a n = A187287 (n + 1)
+
+end A187287
+
 /-! ## A187287.P2309517424087572979
 
 `(1+n)*record[lcm(4, n)]`
@@ -9978,29 +10001,6 @@ namespace A187287
 /-- `4*floor(n*sqrt(∑[8*n]))` -/
 def P13860096138997793875.Spec : Prop :=
   ∀ n, P13860096138997793875.a n = A187287 (n + 1)
-
-end A187287
-
-/-! ## A187287.P16745108201230108754
-
-`ogf((8x+12x^2-4x^3)/(1-3x+3x^2-x^3))`
--/
-
-namespace A187287.P16745108201230108754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 8, 12, -4] [1, -3, 3, -1] n
-
-end
-
-end A187287.P16745108201230108754
-
-namespace A187287
-
-/-- `ogf((8x+12x^2-4x^3)/(1-3x+3x^2-x^3))` -/
-def P16745108201230108754.Spec : Prop :=
-  ∀ n, P16745108201230108754.a n = A187287 (n + 1)
 
 end A187287
 

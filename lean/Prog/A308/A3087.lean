@@ -6608,29 +6608,6 @@ theorem P454253285840429817.correct : P454253285840429817.Spec := by
 
 end A308775
 
-/-! ## A308775.P8706496454306319172
-
-`n*round((n^3+3*n²-9*n*n%2)/144)`
--/
-
-namespace A308775.P8706496454306319172
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * SequenceMachineLib.roundAway (((n ^ 3 + 3 * n ^ 2 : ℤ) - ((9 * n * (n % 2) : ℕ) : ℤ) : ℚ) / 144)
-
-end
-
-end A308775.P8706496454306319172
-
-namespace A308775
-
-/-- `n*round((n^3+3*n²-9*n*n%2)/144)` -/
-def P8706496454306319172.Spec : Prop :=
-  ∀ n, P8706496454306319172.a n = A308775 n
-
-end A308775
-
 /-! ## A308775.P17391425755301144470
 
 `ogf((4x^4+5x^5+8x^6+8x^7+10x^8+7x^9+6x^10)/(1-x^2-2x^3-2x^4+2x^5+3x^6+4x^7-4x^9-3x^10-2x^11+2x^12+2x^13+x^14-x^16))`
@@ -6651,6 +6628,29 @@ namespace A308775
 /-- `ogf((4x^4+5x^5+8x^6+8x^7+10x^8+7x^9+6x^10)/(1-x^2-2x^3-2x^4+2x^5+3x^6+4x^7-4x^9-3x^10-2x^11+2x^12+2x^13+x^14-x^16))` -/
 def P17391425755301144470.Spec : Prop :=
   ∀ n, P17391425755301144470.a n = A308775 n
+
+end A308775
+
+/-! ## A308775.P8706496454306319172
+
+`n*round((n^3+3*n²-9*n*n%2)/144)`
+-/
+
+namespace A308775.P8706496454306319172
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) * SequenceMachineLib.roundAway (((n ^ 3 + 3 * n ^ 2 : ℤ) - ((9 * n * (n % 2) : ℕ) : ℤ) : ℚ) / 144)
+
+end
+
+end A308775.P8706496454306319172
+
+namespace A308775
+
+/-- `n*round((n^3+3*n²-9*n*n%2)/144)` -/
+def P8706496454306319172.Spec : Prop :=
+  ∀ n, P8706496454306319172.a n = A308775 n
 
 end A308775
 

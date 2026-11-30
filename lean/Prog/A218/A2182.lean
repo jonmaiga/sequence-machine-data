@@ -15,7 +15,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
@@ -5332,6 +5331,21 @@ end A218288.P9056597300185864245
 The programs for A218289, there is no canonical definition to state claims against.
 -/
 
+/-! ## A218289.P5673856250169357244
+
+`(n+1)*(n+2)*(n+3)*a(n-10)/((n-7)*(n-8)*(n-9))` with `a(0)=6, a(1)=12, a(2)=12, a(3)=12, a(4)=210, a(5)=168, a(6)=504, a(7)=72, a(8)=198, a(9)=660`
+-/
+
+namespace A218289.P5673856250169357244
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [6, 12, 12, 12, 210, 168, 504, 72, 198, 660] fun n a =>
+  ((n + 1) * (n + 2) * (n + 3) : ℚ) * a (n - 10) / (((n : ℤ) - 7) * ((n : ℤ) - 8) * ((n : ℤ) - 9) : ℚ)
+
+end
+
+end A218289.P5673856250169357244
+
 /-! ## A218289.P16897026881690060339
 
 `(n+1)*(n+2)*(n+3)*a(n-10)/((n-7)*(n-8)*(n-9))` with `a(0)=6, a(1)=12, a(2)=12, a(3)=12, a(4)=210, a(5)=168, a(6)=504, a(7)=72, a(8)=198, a(9)=660`
@@ -5394,21 +5408,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A218289.P9984237837461745452
-
-/-! ## A218289.P3651961462154568275
-
-`A060791(A027626(n))*A109047(n+1)`
--/
-
-namespace A218289.P3651961462154568275
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060791 (A027626 n).toNat * A109047 (n + 1)
-
-end
-
-end A218289.P3651961462154568275
 
 /-!
 # A218290: Multiples of 5 such that the sum of their digits is also a multiple of 5.

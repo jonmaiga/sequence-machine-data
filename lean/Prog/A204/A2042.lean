@@ -64,6 +64,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
@@ -3232,6 +3233,24 @@ end A204216.P9756166780807726981
 The programs for A204217, there is no canonical definition to state claims against.
 -/
 
+/-! ## A204217.P13610396382832188851
+
+`∑{#}[n, (#+1)*A285898(C(n+1, 2)+#+1)]`
+-/
+
+namespace A204217.P13610396382832188851
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (k + 1 : ℤ) * A285898 (Nat.choose (n + 1) 2 + (k + 1))
+
+end
+
+end A204217.P13610396382832188851
+
 /-! ## A204217.P6249834783145725617
 
 `A338616(1+n)/2`
@@ -3516,21 +3535,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A204217.P12928597839766545760
-
-/-! ## A204217.P15975844162300767925
-
-`(A348953(2*(n+1))+A070039(2*(n+1)))/2`
--/
-
-namespace A204217.P15975844162300767925
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A348953 (2 * (n + 1)) + A070039 (2 * (n + 1)) : ℚ) / 2
-
-end
-
-end A204217.P15975844162300767925
 
 /-!
 # A204218: G.f. satisfies: A(x) = 1 + Sum_{n>=1} n * (x*A(x))^(n*(n+1)/2) / (1 - x^n*A(x)^n).
@@ -5283,29 +5287,6 @@ The programs for A204238, the canonical program `A204238.P6692770897565763232` i
 The definition of A204238 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 162 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A204238.P5578099428266886317
-
-`ogf((2-x)/(1+8x+16x^2))`
--/
-
-namespace A204238.P5578099428266886317
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, -1] [1, 8, 16] n
-
-end
-
-end A204238.P5578099428266886317
-
-namespace A204238
-
-/-- `ogf((2-x)/(1+8x+16x^2))` -/
-def P5578099428266886317.Spec : Prop :=
-  ∀ n, P5578099428266886317.a n = A204238 (n + 1)
-
-end A204238
-
 /-! ## A204238.P18238159884187487719
 
 `(-4)^(n-1)*(1-9*(n+1))`
@@ -5326,6 +5307,29 @@ namespace A204238
 /-- `(-4)^(n-1)*(1-9*(n+1))` -/
 def P18238159884187487719.Spec : Prop :=
   ∀ n, P18238159884187487719.a n = (A204238 (n + 1) : ℚ)
+
+end A204238
+
+/-! ## A204238.P5578099428266886317
+
+`ogf((2-x)/(1+8x+16x^2))`
+-/
+
+namespace A204238.P5578099428266886317
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, -1] [1, 8, 16] n
+
+end
+
+end A204238.P5578099428266886317
+
+namespace A204238
+
+/-- `ogf((2-x)/(1+8x+16x^2))` -/
+def P5578099428266886317.Spec : Prop :=
+  ∀ n, P5578099428266886317.a n = A204238 (n + 1)
 
 end A204238
 

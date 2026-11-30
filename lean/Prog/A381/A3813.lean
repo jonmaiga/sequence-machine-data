@@ -3516,14 +3516,14 @@ end A381330.P6720264304787034
 /-!
 # A381331: a(1) = a(2) = 1; for n > 2, a(n) = floor((n - 2)*a(n - 1)/a(n - 2)) + GCD(n - 2, a(n - 2)).
 
-The programs for A381331, the canonical program `A381331.P4138237601718224084` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A381331 has offset 1).
+The programs for A381331, the canonical program `A381331.P861136830259296737` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A381331 has offset 1).
 
-The definition of A381331 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n-1)*a(n-1)/a(n-2))+gcd(n-1, a(n-2))` (program `A381331.P4138237601718224084`, by `A381331.P4138237601718224084.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A381331 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n-1)*a(n-1)/a(n-2))+gcd(n-1, a(n-2))` (program `A381331.P861136830259296737`, by `A381331.P861136830259296737.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A381331.P4138237601718224084
+/-! ## A381331.P861136830259296737
 
-`floor((n-1)*a(n-1)/a(n-2))+gcd(n-1, a(n-2))` with `a(0)=1, a(1)=1`
+`floor((n-1)*a(n-1)/a(n-2))+gcd(n-1, a(n-2))` with `a(0)=1, a(1)=1, a(2)=2`
 
 The canonical program, it is in `Seq.B000.C051`.
 -/
@@ -3531,10 +3531,10 @@ The canonical program, it is in `Seq.B000.C051`.
 namespace A381331
 
 /-- `floor((n-1)*a(n-1)/a(n-2))+gcd(n-1, a(n-2))` -/
-def P4138237601718224084.Spec : Prop :=
-  ∀ n, P4138237601718224084.a n = A381331 (n + 1)
+def P861136830259296737.Spec : Prop :=
+  ∀ n, P861136830259296737.a n = A381331 (n + 1)
 
-theorem P4138237601718224084.correct : P4138237601718224084.Spec := by
+theorem P861136830259296737.correct : P861136830259296737.Spec := by
   intro n
   simp only [A381331, Nat.add_sub_cancel]
 
@@ -5064,6 +5064,48 @@ theorem P5706993922574982670.correct : P5706993922574982670.Spec := by
 
 end A381390
 
+/-! ## A381390.P5587088730478186015
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=1, a(1)=17, a(2)=57`
+-/
+
+namespace A381390.P5587088730478186015
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 17, 57] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A381390.P5587088730478186015
+
+namespace A381390
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P5587088730478186015.Spec : Prop :=
+  ∀ n, P5587088730478186015.a n = A381390 n
+
+theorem P5587088730478186015.correct : P5587088730478186015.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 | 2 =>
+      simp [A381390, Nat.add_sub_cancel, A381390.P5587088730478186015.a, A381390.P5706993922574982670.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 3 =>
+      have h1 := ih (m + 2) (by omega)
+      have h2 := ih (m + 1) (by omega)
+      have h3 := ih m (by omega)
+      simp only [A381390, Nat.add_sub_cancel, A381390.P5587088730478186015.a, A381390.P5706993922574982670.a, SequenceMachineLib.memo_apply] at h1 h2 h3 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega, show m + 2 < m + 3 by omega, show m + 1 < m + 3 by omega, show m < m + 3 by omega, ↓reduceIte]
+      push_cast at h1 h2 h3 ⊢
+      rw [h1, h2, h3]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+
+end A381390
+
 /-! ## A381390.P8611663674420838100
 
 `∑[24+a(n-1)]` with `a(0)=1, a(1)=16`
@@ -5518,29 +5560,6 @@ namespace A381390
 /-- `A238377(4*n)` -/
 def P3215828229716632674.Spec : Prop :=
   ∀ n, P3215828229716632674.a n = A381390 n
-
-end A381390
-
-/-! ## A381390.P4907881010787744782
-
-`A263807(4*n)`
--/
-
-namespace A381390.P4907881010787744782
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263807 (4 * n)
-
-end
-
-end A381390.P4907881010787744782
-
-namespace A381390
-
-/-- `A263807(4*n)` -/
-def P4907881010787744782.Spec : Prop :=
-  ∀ n, P4907881010787744782.a n = A381390 n
 
 end A381390
 

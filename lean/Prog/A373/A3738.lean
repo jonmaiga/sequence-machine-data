@@ -7433,20 +7433,20 @@ end A373852
 The programs for A373853, there is no canonical definition to state claims against.
 -/
 
-/-! ## A373853.P16458887717774681199
+/-! ## A373853.P8827265060577312289
 
-`A373346(n+1)+A007895(1+n)`
+`A373346(n+1)+A007895(n+1)`
 -/
 
-namespace A373853.P16458887717774681199
+namespace A373853.P8827265060577312289
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A373346 (n + 1) + A007895 (1 + n)
+  A373346 (n + 1) + A007895 (n + 1)
 
 end
 
-end A373853.P16458887717774681199
+end A373853.P8827265060577312289
 
 /-! ## A373853.P2389255379938454315
 

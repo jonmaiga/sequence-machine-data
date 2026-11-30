@@ -4185,32 +4185,6 @@ The programs for A221374, the canonical program `A221374.P16246297649317527074` 
 The definition of A221374 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 114 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A221374.P385756564176312464
-
-`∑[ogf((3-8x+4x^2)/(1-8x+4x^2))]`
--/
-
-namespace A221374.P385756564176312464
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, -8, 4] [1, -8, 4] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A221374.P385756564176312464
-
-namespace A221374
-
-/-- `∑[ogf((3-8x+4x^2)/(1-8x+4x^2))]` -/
-def P385756564176312464.Spec : Prop :=
-  ∀ n, P385756564176312464.a n = A221374 (n + 1)
-
-end A221374
-
 /-! ## A221374.P5609751198784581332
 
 `ogf((3-8x+4x^2)/(1-9x+12x^2-4x^3))`
@@ -4254,6 +4228,47 @@ namespace A221374
 /-- `9*a(n-1)-12*a(n-2)+4*a(n-3)` -/
 def P6397962427917631065.Spec : Prop :=
   ∀ n, P6397962427917631065.a n = A221374 (n + 1)
+
+end A221374
+
+/-! ## A221374.P16246297649317527074
+
+`(1+(4-2*sqrt(3))^(n+1)+(2*(2+sqrt(3)))^(n+1))/3`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A221374
+
+/-- `(1+(4-2*sqrt(3))^(n+1)+(2*(2+sqrt(3)))^(n+1))/3` -/
+def P16246297649317527074.Spec : Prop :=
+  ∀ n, P16246297649317527074.a n = (A221374 (n + 1) : ℝ)
+
+end A221374
+
+/-! ## A221374.P385756564176312464
+
+`∑[ogf((3-8x+4x^2)/(1-8x+4x^2))]`
+-/
+
+namespace A221374.P385756564176312464
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, -8, 4] [1, -8, 4] n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A221374.P385756564176312464
+
+namespace A221374
+
+/-- `∑[ogf((3-8x+4x^2)/(1-8x+4x^2))]` -/
+def P385756564176312464.Spec : Prop :=
+  ∀ n, P385756564176312464.a n = A221374 (n + 1)
 
 end A221374
 
@@ -4600,21 +4615,6 @@ namespace A221374
 /-- `A028859(2*n+1)+A057960(2*n)-A028859(2*n)` -/
 def P6514834846408271639.Spec : Prop :=
   ∀ n, P6514834846408271639.a n = A221374 (n + 1)
-
-end A221374
-
-/-! ## A221374.P16246297649317527074
-
-`(1+(4-2*sqrt(3))^(n+1)+(2*(2+sqrt(3)))^(n+1))/3`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A221374
-
-/-- `(1+(4-2*sqrt(3))^(n+1)+(2*(2+sqrt(3)))^(n+1))/3` -/
-def P16246297649317527074.Spec : Prop :=
-  ∀ n, P16246297649317527074.a n = (A221374 (n + 1) : ℝ)
 
 end A221374
 

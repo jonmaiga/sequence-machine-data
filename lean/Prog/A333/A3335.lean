@@ -650,6 +650,52 @@ The programs for A333510, the canonical program `A333510.P3762203350232599511` i
 The definition of A333510 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 329 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A333510.P17165264907606575214
+
+`ogf((1+2x-5x^2+2x^3+2x^4)/(1-6x+14x^2-16x^3+9x^4-2x^5))`
+-/
+
+namespace A333510.P17165264907606575214
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 2, -5, 2, 2] [1, -6, 14, -16, 9, -2] n
+
+end
+
+end A333510.P17165264907606575214
+
+namespace A333510
+
+/-- `ogf((1+2x-5x^2+2x^3+2x^4)/(1-6x+14x^2-16x^3+9x^4-2x^5))` -/
+def P17165264907606575214.Spec : Prop :=
+  ∀ n, P17165264907606575214.a n = A333510 (n + 1)
+
+end A333510
+
+/-! ## A333510.P14475637952169593114
+
+`(27*2^(n+1)-(n+1)^3-26*(n+1)-24)/3`
+-/
+
+namespace A333510.P14475637952169593114
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((27 * 2 ^ (n + 1) : ℤ) - ((n + 1) ^ 3 : ℤ) - (26 * (n + 1) : ℤ) - 24 : ℚ) / 3
+
+end
+
+end A333510.P14475637952169593114
+
+namespace A333510
+
+/-- `(27*2^(n+1)-(n+1)^3-26*(n+1)-24)/3` -/
+def P14475637952169593114.Spec : Prop :=
+  ∀ n, P14475637952169593114.a n = (A333510 (n + 1) : ℚ)
+
+end A333510
+
 /-! ## A333510.P3762203350232599511
 
 `∑[A308579(n+1)-n]-(2*C(n, 3)-n)`
@@ -770,52 +816,6 @@ namespace A333510
 /-- `∑[2*A053209(n)-(A084849(n)-n²)]` -/
 def P9498353120429905396.Spec : Prop :=
   ∀ n, P9498353120429905396.a n = A333510 (n + 1)
-
-end A333510
-
-/-! ## A333510.P17165264907606575214
-
-`ogf((1+2x-5x^2+2x^3+2x^4)/(1-6x+14x^2-16x^3+9x^4-2x^5))`
--/
-
-namespace A333510.P17165264907606575214
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 2, -5, 2, 2] [1, -6, 14, -16, 9, -2] n
-
-end
-
-end A333510.P17165264907606575214
-
-namespace A333510
-
-/-- `ogf((1+2x-5x^2+2x^3+2x^4)/(1-6x+14x^2-16x^3+9x^4-2x^5))` -/
-def P17165264907606575214.Spec : Prop :=
-  ∀ n, P17165264907606575214.a n = A333510 (n + 1)
-
-end A333510
-
-/-! ## A333510.P14475637952169593114
-
-`(27*2^(n+1)-(n+1)^3-26*(n+1)-24)/3`
--/
-
-namespace A333510.P14475637952169593114
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((27 * 2 ^ (n + 1) : ℤ) - ((n + 1) ^ 3 : ℤ) - (26 * (n + 1) : ℤ) - 24 : ℚ) / 3
-
-end
-
-end A333510.P14475637952169593114
-
-namespace A333510
-
-/-- `(27*2^(n+1)-(n+1)^3-26*(n+1)-24)/3` -/
-def P14475637952169593114.Spec : Prop :=
-  ∀ n, P14475637952169593114.a n = (A333510 (n + 1) : ℚ)
 
 end A333510
 

@@ -27,7 +27,6 @@ import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
@@ -2376,6 +2375,52 @@ The programs for A279735, the canonical program `A279735.P6571742376258623597` i
 The definition of A279735 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 236 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A279735.P17866967180829087093
+
+`ogf((2x-4x^2)/(1-6x+11x^2-6x^3+x^4))`
+-/
+
+namespace A279735.P17866967180829087093
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 2, -4] [1, -6, 11, -6, 1] n
+
+end
+
+end A279735.P17866967180829087093
+
+namespace A279735
+
+/-- `ogf((2x-4x^2)/(1-6x+11x^2-6x^3+x^4))` -/
+def P17866967180829087093.Spec : Prop :=
+  ∀ n, P17866967180829087093.a n = A279735 (n + 1)
+
+end A279735
+
+/-! ## A279735.P11096883450631767167
+
+`6*a(n-1)-11*a(n-2)+6*a(n-3)-a(n-4)` with `a(0)=0, a(1)=2, a(2)=8, a(3)=26`
+-/
+
+namespace A279735.P11096883450631767167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2, 8, 26] fun n a =>
+  6 * a (n - 1) - 11 * a (n - 2) + 6 * a (n - 3) - a (n - 4)
+
+end
+
+end A279735.P11096883450631767167
+
+namespace A279735
+
+/-- `6*a(n-1)-11*a(n-2)+6*a(n-3)-a(n-4)` -/
+def P11096883450631767167.Spec : Prop :=
+  ∀ n, P11096883450631767167.a n = A279735 (n + 1)
+
+end A279735
+
 /-! ## A279735.P6571742376258623597
 
 `A006367(Δ[n²])`
@@ -2784,52 +2829,6 @@ def P6031671800562721462.Spec : Prop :=
 
 end A279735
 
-/-! ## A279735.P18291161461074693638
-
-`A094188(2*(n+1))+A078024(2*n+1)`
--/
-
-namespace A279735.P18291161461074693638
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A094188 (2 * (n + 1)) + A078024 (2 * n + 1)
-
-end
-
-end A279735.P18291161461074693638
-
-namespace A279735
-
-/-- `A094188(2*(n+1))+A078024(2*n+1)` -/
-def P18291161461074693638.Spec : Prop :=
-  ∀ n, P18291161461074693638.a n = A279735 (n + 1)
-
-end A279735
-
-/-! ## A279735.P17866967180829087093
-
-`ogf((2x-4x^2)/(1-6x+11x^2-6x^3+x^4))`
--/
-
-namespace A279735.P17866967180829087093
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 2, -4] [1, -6, 11, -6, 1] n
-
-end
-
-end A279735.P17866967180829087093
-
-namespace A279735
-
-/-- `ogf((2x-4x^2)/(1-6x+11x^2-6x^3+x^4))` -/
-def P17866967180829087093.Spec : Prop :=
-  ∀ n, P17866967180829087093.a n = A279735 (n + 1)
-
-end A279735
-
 /-!
 # A279736: Number of n X 3 0..1 arrays with no element equal to a strict majority of its horizontal and antidiagonal neighbors, with the exception of exactly one element, and with new values introduced in order 0 sequentially upwards.
 
@@ -3001,25 +3000,6 @@ def P1430592327262239994.Spec : Prop :=
 
 end A279742
 
-/-! ## A279742.P2431605558967303777
-
-`2*(A010049(n)+2*A000071(n+1))`
-
-The canonical program, it is in `Seq.B002.C006`.
--/
-
-namespace A279742
-
-/-- `2*(A010049(n)+2*A000071(n+1))` -/
-def P2431605558967303777.Spec : Prop :=
-  ∀ n, P2431605558967303777.a n = A279742 (n + 1)
-
-theorem P2431605558967303777.correct : P2431605558967303777.Spec := by
-  intro n
-  simp only [A279742, Nat.add_sub_cancel]
-
-end A279742
-
 /-! ## A279742.P4546216022212215526
 
 `3*a(n-1)-a(n-2)-3*a(n-3)+a(n-4)+a(n-5)` with `a(0)=0, a(1)=2, a(2)=6, a(3)=14, a(4)=26`
@@ -3040,6 +3020,25 @@ namespace A279742
 /-- `3*a(n-1)-a(n-2)-3*a(n-3)+a(n-4)+a(n-5)` -/
 def P4546216022212215526.Spec : Prop :=
   ∀ n, P4546216022212215526.a n = A279742 (n + 1)
+
+end A279742
+
+/-! ## A279742.P2431605558967303777
+
+`2*(A010049(n)+2*A000071(n+1))`
+
+The canonical program, it is in `Seq.B002.C006`.
+-/
+
+namespace A279742
+
+/-- `2*(A010049(n)+2*A000071(n+1))` -/
+def P2431605558967303777.Spec : Prop :=
+  ∀ n, P2431605558967303777.a n = A279742 (n + 1)
+
+theorem P2431605558967303777.correct : P2431605558967303777.Spec := by
+  intro n
+  simp only [A279742, Nat.add_sub_cancel]
 
 end A279742
 

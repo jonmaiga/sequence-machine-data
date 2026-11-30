@@ -766,6 +766,21 @@ end A294512.P17470596621499174218
 The programs for A294513, there is no canonical definition to state claims against.
 -/
 
+/-! ## A294513.P2801457908099074369
+
+`2*A250327(n+1)/(n+1)`
+-/
+
+namespace A294513.P2801457908099074369
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 * A250327 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A294513.P2801457908099074369
+
 /-! ## A294513.P13146997684792843496
 
 `2/(n+1)*A250327(n+1)`

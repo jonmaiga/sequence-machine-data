@@ -8522,6 +8522,21 @@ end A179192.P14740628169064570520
 The programs for A179194, there is no canonical definition to state claims against.
 -/
 
+/-! ## A179194.P7058684051198360552
+
+`A001122(n+1)+2`
+-/
+
+namespace A179194.P7058684051198360552
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001122 (n + 1) + 2
+
+end
+
+end A179194.P7058684051198360552
+
 /-! ## A179194.P1065378610635860568
 
 `A217948(1+n)+1`
@@ -8536,21 +8551,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A179194.P1065378610635860568
-
-/-! ## A179194.P5284167666257502459
-
-`A001122(1+n)+2`
--/
-
-namespace A179194.P5284167666257502459
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001122 (1 + n) + 2
-
-end
-
-end A179194.P5284167666257502459
 
 /-! ## A179194.P10055072766225232555
 

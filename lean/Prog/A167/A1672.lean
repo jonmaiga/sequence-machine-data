@@ -30,6 +30,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
@@ -3299,6 +3300,29 @@ The programs for A167238, the canonical program `A167238.P5858393952890836916` i
 The definition of A167238 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A167238.P17120783335938627346
+
+`3*a(n-1)-2*a(n-2)-2*a(n-3)+3*a(n-4)-a(n-5)` with `a(0)=1, a(1)=5, a(2)=11, a(3)=25, a(4)=45`
+-/
+
+namespace A167238.P17120783335938627346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 11, 25, 45] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2) - 2 * a (n - 3) + 3 * a (n - 4) - a (n - 5)
+
+end
+
+end A167238.P17120783335938627346
+
+namespace A167238
+
+/-- `3*a(n-1)-2*a(n-2)-2*a(n-3)+3*a(n-4)-a(n-5)` -/
+def P17120783335938627346.Spec : Prop :=
+  ∀ n, P17120783335938627346.a n = A167238 (n + 1)
+
+end A167238
+
 /-! ## A167238.P5858393952890836916
 
 `∑[record[xor(1, n²)]-n]`
@@ -3590,29 +3614,6 @@ namespace A167238
 /-- `∑[(n+1)²-((-1)^n+n)]+1` -/
 def P7026869209304172324.Spec : Prop :=
   ∀ n, P7026869209304172324.a n = A167238 (n + 1)
-
-end A167238
-
-/-! ## A167238.P17120783335938627346
-
-`3*a(n-1)-2*a(n-2)-2*a(n-3)+3*a(n-4)-a(n-5)` with `a(0)=1, a(1)=5, a(2)=11, a(3)=25, a(4)=45`
--/
-
-namespace A167238.P17120783335938627346
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 11, 25, 45] fun n a =>
-  3 * a (n - 1) - 2 * a (n - 2) - 2 * a (n - 3) + 3 * a (n - 4) - a (n - 5)
-
-end
-
-end A167238.P17120783335938627346
-
-namespace A167238
-
-/-- `3*a(n-1)-2*a(n-2)-2*a(n-3)+3*a(n-4)-a(n-5)` -/
-def P17120783335938627346.Spec : Prop :=
-  ∀ n, P17120783335938627346.a n = A167238 (n + 1)
 
 end A167238
 

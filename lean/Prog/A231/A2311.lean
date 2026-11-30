@@ -306,25 +306,6 @@ The programs for A231103, the canonical program `A231103.P15351130568241488870` 
 The definition of A231103 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 144 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A231103.P15351130568241488870
-
-`round(5^n/3)`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A231103
-
-/-- `round(5^n/3)` -/
-def P15351130568241488870.Spec : Prop :=
-  ∀ n, P15351130568241488870.a n = A231103 (n + 1)
-
-theorem P15351130568241488870.correct : P15351130568241488870.Spec := by
-  intro n
-  simp only [A231103, Nat.add_sub_cancel]
-
-end A231103
-
 /-! ## A231103.P4509956411163393639
 
 `ogf(2x/(1-4x-5x^2))`
@@ -345,6 +326,48 @@ namespace A231103
 /-- `ogf(2x/(1-4x-5x^2))` -/
 def P4509956411163393639.Spec : Prop :=
   ∀ n, P4509956411163393639.a n = A231103 (n + 1)
+
+end A231103
+
+/-! ## A231103.P4298424193636146150
+
+`4*a(n-1)+5*a(n-2)` with `a(0)=0, a(1)=2`
+-/
+
+namespace A231103.P4298424193636146150
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n a =>
+  4 * a (n - 1) + 5 * a (n - 2)
+
+end
+
+end A231103.P4298424193636146150
+
+namespace A231103
+
+/-- `4*a(n-1)+5*a(n-2)` -/
+def P4298424193636146150.Spec : Prop :=
+  ∀ n, (P4298424193636146150.a n : ℤ) = A231103 (n + 1)
+
+end A231103
+
+/-! ## A231103.P15351130568241488870
+
+`round(5^n/3)`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A231103
+
+/-- `round(5^n/3)` -/
+def P15351130568241488870.Spec : Prop :=
+  ∀ n, P15351130568241488870.a n = A231103 (n + 1)
+
+theorem P15351130568241488870.correct : P15351130568241488870.Spec := by
+  intro n
+  simp only [A231103, Nat.add_sub_cancel]
 
 end A231103
 
@@ -532,29 +555,6 @@ namespace A231103
 /-- `2*5^(n-1)-a(n-1)` -/
 def P6065475650511838772.Spec : Prop :=
   ∀ n, P6065475650511838772.a n = (A231103 (n + 1) : ℚ)
-
-end A231103
-
-/-! ## A231103.P4298424193636146150
-
-`4*a(n-1)+5*a(n-2)` with `a(0)=0, a(1)=2`
--/
-
-namespace A231103.P4298424193636146150
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 2] fun n a =>
-  4 * a (n - 1) + 5 * a (n - 2)
-
-end
-
-end A231103.P4298424193636146150
-
-namespace A231103
-
-/-- `4*a(n-1)+5*a(n-2)` -/
-def P4298424193636146150.Spec : Prop :=
-  ∀ n, (P4298424193636146150.a n : ℤ) = A231103 (n + 1)
 
 end A231103
 
@@ -799,25 +799,6 @@ def P8858902717774114014.Spec : Prop :=
 
 end A231104
 
-/-! ## A231104.P5173735788925881787
-
-`xor(6, 9*a(n-1))` with `a(0)=0`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A231104
-
-/-- `xor(6, 9*a(n-1))` -/
-def P5173735788925881787.Spec : Prop :=
-  ∀ n, (P5173735788925881787.a n : ℤ) = A231104 (n + 1)
-
-theorem P5173735788925881787.correct : P5173735788925881787.Spec := by
-  intro n
-  simp only [A231104, Nat.add_sub_cancel]
-
-end A231104
-
 /-! ## A231104.P2506770540913901440
 
 `8*a(n-1)+9*a(n-2)` with `a(0)=0, a(1)=6`
@@ -838,6 +819,25 @@ namespace A231104
 /-- `8*a(n-1)+9*a(n-2)` -/
 def P2506770540913901440.Spec : Prop :=
   ∀ n, (P2506770540913901440.a n : ℤ) = A231104 (n + 1)
+
+end A231104
+
+/-! ## A231104.P5173735788925881787
+
+`xor(6, 9*a(n-1))` with `a(0)=0`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A231104
+
+/-- `xor(6, 9*a(n-1))` -/
+def P5173735788925881787.Spec : Prop :=
+  ∀ n, (P5173735788925881787.a n : ℤ) = A231104 (n + 1)
+
+theorem P5173735788925881787.correct : P5173735788925881787.Spec := by
+  intro n
+  simp only [A231104, Nat.add_sub_cancel]
 
 end A231104
 

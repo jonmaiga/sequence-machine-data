@@ -80,25 +80,25 @@ set_option linter.unreachableTactic false
 /-!
 # A332101: Least m such that m^n <= Sum_{k<m} k^n.
 
-The programs for A332101, the canonical program `A332101.P3851980975440394479` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A332101 has offset 0).
+The programs for A332101, the canonical program `A332101.P17694675477822632307` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A332101 has offset 0).
 
 The definition of A332101 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A332101.P3851980975440394479
+/-! ## A332101.P17694675477822632307
 
-`2+round(n/log(2))`
+`round(n/log(2))+2`
 
 The canonical program, it is in `Seq.B000.C047`.
 -/
 
 namespace A332101
 
-/-- `2+round(n/log(2))` -/
-def P3851980975440394479.Spec : Prop :=
-  ∀ n, P3851980975440394479.a n = A332101 n
+/-- `round(n/log(2))+2` -/
+def P17694675477822632307.Spec : Prop :=
+  ∀ n, P17694675477822632307.a n = A332101 n
 
-theorem P3851980975440394479.correct : P3851980975440394479.Spec := by
+theorem P17694675477822632307.correct : P17694675477822632307.Spec := by
   intro n
   simp only [A332101]
 

@@ -1896,6 +1896,52 @@ The programs for A236535, the canonical program `A236535.P12976761071428609405` 
 The definition of A236535 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A236535.P13731794394202108678
+
+`ogf((2+3x+3x^2)/(1-x-x^3+x^4))`
+-/
+
+namespace A236535.P13731794394202108678
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 3, 3] [1, -1, 0, -1, 1] n
+
+end
+
+end A236535.P13731794394202108678
+
+namespace A236535
+
+/-- `ogf((2+3x+3x^2)/(1-x-x^3+x^4))` -/
+def P13731794394202108678.Spec : Prop :=
+  ∀ n, P13731794394202108678.a n = A236535 (n + 1)
+
+end A236535
+
+/-! ## A236535.P3667745902746436692
+
+`a(n-1)+a(n-3)-a(n-4)` with `a(0)=2, a(1)=5, a(2)=8, a(3)=10`
+-/
+
+namespace A236535.P3667745902746436692
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 5, 8, 10] fun n a =>
+  a (n - 1) + a (n - 3) - a (n - 4)
+
+end
+
+end A236535.P3667745902746436692
+
+namespace A236535
+
+/-- `a(n-1)+a(n-3)-a(n-4)` -/
+def P3667745902746436692.Spec : Prop :=
+  ∀ n, P3667745902746436692.a n = A236535 (n + 1)
+
+end A236535
+
 /-! ## A236535.P12976761071428609405
 
 `∑[2+n²%3]`
@@ -2332,29 +2378,6 @@ def P9350110779377668530.Spec : Prop :=
 
 end A236535
 
-/-! ## A236535.P13731794394202108678
-
-`ogf((2+3x+3x^2)/(1-x-x^3+x^4))`
--/
-
-namespace A236535.P13731794394202108678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 3, 3] [1, -1, 0, -1, 1] n
-
-end
-
-end A236535.P13731794394202108678
-
-namespace A236535
-
-/-- `ogf((2+3x+3x^2)/(1-x-x^3+x^4))` -/
-def P13731794394202108678.Spec : Prop :=
-  ∀ n, P13731794394202108678.a n = A236535 (n + 1)
-
-end A236535
-
 /-! ## A236535.P9414072523036930757
 
 `∑[root(a(n-3), 2)²]` with `a(0)=2, a(1)=3, a(2)=3`
@@ -2378,32 +2401,6 @@ namespace A236535
 /-- `∑[root(a(n-3), 2)²]` -/
 def P9414072523036930757.Spec : Prop :=
   ∀ n, P9414072523036930757.a n = (A236535 (n + 1) : ℝ)
-
-end A236535
-
-/-! ## A236535.P2292850108011434403
-
-`∑[5-a(a(n-3))]` with `a(0)=2, a(1)=3, a(2)=3`
--/
-
-namespace A236535.P2292850108011434403
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [2, 3, 3] fun n f1 =>
-  5 - f1 (f1 (n - 3)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A236535.P2292850108011434403
-
-namespace A236535
-
-/-- `∑[5-a(a(n-3))]` -/
-def P2292850108011434403.Spec : Prop :=
-  ∀ n, P2292850108011434403.a n = A236535 (n + 1)
 
 end A236535
 

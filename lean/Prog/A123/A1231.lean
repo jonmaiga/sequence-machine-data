@@ -4295,32 +4295,26 @@ theorem P4087680515050545934.correct : P4087680515050545934.Spec := by
 
 end A123128
 
-/-! ## A123128.P16023005619196556036
+/-! ## A123128.P2582852687850301836
 
 `n+1+A000040(n+2)-A000040(n+1)`
 -/
 
-namespace A123128.P16023005619196556036
+namespace A123128.P2582852687850301836
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) + A000040 (n + 2) - A000040 (n + 1)
+  (n + 1 : ℤ) + (A000040 (n + 2) - A000040 (n + 1))
 
 end
 
-end A123128.P16023005619196556036
+end A123128.P2582852687850301836
 
 namespace A123128
 
 /-- `n+1+A000040(n+2)-A000040(n+1)` -/
-def P16023005619196556036.Spec : Prop :=
-  ∀ n, P16023005619196556036.a n = A123128 (n + 1)
-
-theorem P16023005619196556036.correct : P16023005619196556036.Spec := by
-  intro n
-  simp only [A123128, Nat.add_sub_cancel, A123128.P16023005619196556036.a, A123128.P14620295915267660605.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001223, A001223.P5034056745985311719.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+def P2582852687850301836.Spec : Prop :=
+  ∀ n, P2582852687850301836.a n = A123128 (n + 1)
 
 end A123128
 
@@ -10092,6 +10086,29 @@ def P5327105438402855062.Spec : Prop :=
 
 end A123167
 
+/-! ## A123167.P3818782142479490040
+
+`ogf((2+3x+6x^2+x^3)/(1-2x^2+x^4))`
+-/
+
+namespace A123167.P3818782142479490040
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 3, 6, 1] [1, 0, -2, 0, 1] n
+
+end
+
+end A123167.P3818782142479490040
+
+namespace A123167
+
+/-- `ogf((2+3x+6x^2+x^3)/(1-2x^2+x^4))` -/
+def P3818782142479490040.Spec : Prop :=
+  ∀ n, P3818782142479490040.a n = A123167 (n + 1)
+
+end A123167
+
 /-! ## A123167.P7297266366744662805
 
 `gcd(2, n)*Δ[n²]`
@@ -10499,29 +10516,6 @@ theorem P17115787365320846510.correct : P17115787365320846510.Spec := by
       push_cast at h2 h4 ⊢
       rw [← h2, ← h4]
       first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
-
-end A123167
-
-/-! ## A123167.P3818782142479490040
-
-`ogf((2+3x+6x^2+x^3)/(1-2x^2+x^4))`
--/
-
-namespace A123167.P3818782142479490040
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 3, 6, 1] [1, 0, -2, 0, 1] n
-
-end
-
-end A123167.P3818782142479490040
-
-namespace A123167
-
-/-- `ogf((2+3x+6x^2+x^3)/(1-2x^2+x^4))` -/
-def P3818782142479490040.Spec : Prop :=
-  ∀ n, P3818782142479490040.a n = A123167 (n + 1)
 
 end A123167
 

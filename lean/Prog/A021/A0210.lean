@@ -17,7 +17,6 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -82,6 +81,29 @@ def P7278233910353599413.Spec : Prop :=
 theorem P7278233910353599413.correct : P7278233910353599413.Spec := by
   intro n
   simp only [A021001]
+
+end A021001
+
+/-! ## A021001.P2830591328045259514
+
+`4*a(n-1)+2*a(n-2)` with `a(0)=2, a(1)=9`
+-/
+
+namespace A021001.P2830591328045259514
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [2, 9] fun n a =>
+  4 * a (n - 1) + 2 * a (n - 2)
+
+end
+
+end A021001.P2830591328045259514
+
+namespace A021001
+
+/-- `4*a(n-1)+2*a(n-2)` -/
+def P2830591328045259514.Spec : Prop :=
+  ∀ n, (P2830591328045259514.a n : ℤ) = A021001 n
 
 end A021001
 
@@ -505,29 +527,6 @@ namespace A021001
 /-- `A123348(n+1)+A090017(n)-A090017(n+1)` -/
 def P17868839552203388454.Spec : Prop :=
   ∀ n, P17868839552203388454.a n = A021001 n
-
-end A021001
-
-/-! ## A021001.P8060333834858066447
-
-`A108012(n+1)-(A111567(n)+A090017(n+1))`
--/
-
-namespace A021001.P8060333834858066447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A108012 (n + 1) - (A111567 n + A090017 (n + 1))
-
-end
-
-end A021001.P8060333834858066447
-
-namespace A021001
-
-/-- `A108012(n+1)-(A111567(n)+A090017(n+1))` -/
-def P8060333834858066447.Spec : Prop :=
-  ∀ n, P8060333834858066447.a n = A021001 n
 
 end A021001
 
@@ -1830,29 +1829,6 @@ def P6054638551351878986.Spec : Prop :=
 
 end A021008
 
-/-! ## A021008.P7976167390537893879
-
-`round(a(n-1)/a(n-2)*a(n-1))` with `a(0)=5, a(1)=11`
--/
-
-namespace A021008.P7976167390537893879
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5, 11] fun n a =>
-  SequenceMachineLib.roundAway ((a (n - 1) : ℚ) / (a (n - 2) : ℚ) * (a (n - 1) : ℚ))
-
-end
-
-end A021008.P7976167390537893879
-
-namespace A021008
-
-/-- `round(a(n-1)/a(n-2)*a(n-1))` -/
-def P7976167390537893879.Spec : Prop :=
-  ∀ n, P7976167390537893879.a n = A021008 n
-
-end A021008
-
 /-! ## A021008.P3126303269617552874
 
 `3*a(n-1)-2*a(n-2)+a(n-4)` with `a(0)=5, a(1)=11, a(2)=24, a(3)=52`
@@ -1873,6 +1849,29 @@ namespace A021008
 /-- `3*a(n-1)-2*a(n-2)+a(n-4)` -/
 def P3126303269617552874.Spec : Prop :=
   ∀ n, P3126303269617552874.a n = A021008 n
+
+end A021008
+
+/-! ## A021008.P7976167390537893879
+
+`round(a(n-1)/a(n-2)*a(n-1))` with `a(0)=5, a(1)=11`
+-/
+
+namespace A021008.P7976167390537893879
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [5, 11] fun n a =>
+  SequenceMachineLib.roundAway ((a (n - 1) : ℚ) / (a (n - 2) : ℚ) * (a (n - 1) : ℚ))
+
+end
+
+end A021008.P7976167390537893879
+
+namespace A021008
+
+/-- `round(a(n-1)/a(n-2)*a(n-1))` -/
+def P7976167390537893879.Spec : Prop :=
+  ∀ n, P7976167390537893879.a n = A021008 n
 
 end A021008
 

@@ -1828,20 +1828,20 @@ end
 
 end A281009.P4036852405777082958
 
-/-! ## A281009.P4149059073994947206
+/-! ## A281009.P7486408681677531407
 
-`2*A131576(1+n)`
+`2*A131576(n+1)`
 -/
 
-namespace A281009.P4149059073994947206
+namespace A281009.P7486408681677531407
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A131576 (1 + n)
+  2 * A131576 (n + 1)
 
 end
 
-end A281009.P4149059073994947206
+end A281009.P7486408681677531407
 
 /-! ## A281009.P14315876438720335537
 
@@ -6488,6 +6488,29 @@ The programs for A281050, the canonical program `A281050.P15094595003626402173` 
 The definition of A281050 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 231 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A281050.P2840911135149770249
+
+`ogf((x-3x^2+5x^3-4x^4)/(1-9x+30x^2-45x^3+30x^4-9x^5+x^6))`
+-/
+
+namespace A281050.P2840911135149770249
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, -3, 5, -4] [1, -9, 30, -45, 30, -9, 1] n
+
+end
+
+end A281050.P2840911135149770249
+
+namespace A281050
+
+/-- `ogf((x-3x^2+5x^3-4x^4)/(1-9x+30x^2-45x^3+30x^4-9x^5+x^6))` -/
+def P2840911135149770249.Spec : Prop :=
+  ∀ n, P2840911135149770249.a n = A281050 (n + 1)
+
+end A281050
+
 /-! ## A281050.P15094595003626402173
 
 `record[A000035(n)*A055243(A052928(n))]`
@@ -6530,29 +6553,6 @@ namespace A281050
 /-- `record[A055243(A052928(n))%A055243(n)]` -/
 def P12647897527389552604.Spec : Prop :=
   ∀ n, P12647897527389552604.a n = A281050 (n + 1)
-
-end A281050
-
-/-! ## A281050.P2840911135149770249
-
-`ogf((x-3x^2+5x^3-4x^4)/(1-9x+30x^2-45x^3+30x^4-9x^5+x^6))`
--/
-
-namespace A281050.P2840911135149770249
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, -3, 5, -4] [1, -9, 30, -45, 30, -9, 1] n
-
-end
-
-end A281050.P2840911135149770249
-
-namespace A281050
-
-/-- `ogf((x-3x^2+5x^3-4x^4)/(1-9x+30x^2-45x^3+30x^4-9x^5+x^6))` -/
-def P2840911135149770249.Spec : Prop :=
-  ∀ n, P2840911135149770249.a n = A281050 (n + 1)
 
 end A281050
 

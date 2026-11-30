@@ -13951,6 +13951,21 @@ end A293481
 The programs for A293482, there is no canonical definition to state claims against.
 -/
 
+/-! ## A293482.P17239858874335228310
+
+`A000010(n+1)/A319099(n+1)`
+-/
+
+namespace A293482.P17239858874335228310
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000010 (n + 1) : ℚ) / (A319099 (n + 1) : ℚ)
+
+end
+
+end A293482.P17239858874335228310
+
 /-! ## A293482.P5388788322477578988
 
 `Δ[A002088(n)]/A319099(n+1)`
@@ -13968,21 +13983,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A293482.P5388788322477578988
-
-/-! ## A293482.P17239858874335228310
-
-`A000010(n+1)/A319099(n+1)`
--/
-
-namespace A293482.P17239858874335228310
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000010 (n + 1) : ℚ) / (A319099 (n + 1) : ℚ)
-
-end
-
-end A293482.P17239858874335228310
 
 /-! ## A293482.P11126465350699273410
 
@@ -14166,6 +14166,29 @@ The programs for A293483, the canonical program `A293483.P17008692828281999765` 
 The definition of A293483 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A293483.P10170384206522414467
+
+`A000010(n+1)/A319100(n+1)`
+-/
+
+namespace A293483.P10170384206522414467
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000010 (n + 1) : ℚ) / (A319100 (n + 1) : ℚ)
+
+end
+
+end A293483.P10170384206522414467
+
+namespace A293483
+
+/-- `A000010(n+1)/A319100(n+1)` -/
+def P10170384206522414467.Spec : Prop :=
+  ∀ n, P10170384206522414467.a n = (A293483 (n + 1) : ℚ)
+
+end A293483
+
 /-! ## A293483.P1913873764535134674
 
 `Δ[A002088(n)]/A319100(n+1)`
@@ -14235,29 +14258,6 @@ namespace A293483
 /-- `A087692(n+1)/A060594(n+1)` -/
 def P17945663645146842783.Spec : Prop :=
   ∀ n, P17945663645146842783.a n = (A293483 (n + 1) : ℚ)
-
-end A293483
-
-/-! ## A293483.P10170384206522414467
-
-`A000010(n+1)/A319100(n+1)`
--/
-
-namespace A293483.P10170384206522414467
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000010 (n + 1) : ℚ) / (A319100 (n + 1) : ℚ)
-
-end
-
-end A293483.P10170384206522414467
-
-namespace A293483
-
-/-- `A000010(n+1)/A319100(n+1)` -/
-def P10170384206522414467.Spec : Prop :=
-  ∀ n, P10170384206522414467.a n = (A293483 (n + 1) : ℚ)
 
 end A293483
 
@@ -14562,6 +14562,21 @@ end A293483
 The programs for A293484, there is no canonical definition to state claims against.
 -/
 
+/-! ## A293484.P14996763008593901929
+
+`A000010(n+1)/A319101(n+1)`
+-/
+
+namespace A293484.P14996763008593901929
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000010 (n + 1) : ℚ) / (A319101 (n + 1) : ℚ)
+
+end
+
+end A293484.P14996763008593901929
+
 /-! ## A293484.P16479060207268517822
 
 `Δ[A002088(n)]/A319101(n+1)`
@@ -14597,21 +14612,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A293484.P13827006985282914718
-
-/-! ## A293484.P17571974990581865165
-
-`A000010(1+n)/A319101(n+1)`
--/
-
-namespace A293484.P17571974990581865165
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000010 (1 + n) : ℚ) / (A319101 (n + 1) : ℚ)
-
-end
-
-end A293484.P17571974990581865165
 
 /-! ## A293484.P1371044447143334927
 

@@ -5550,6 +5550,29 @@ The programs for A215230, the canonical program `A215230.P10506393020403256526` 
 The definition of A215230 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A215230.P44260862308160360
+
+`(n+1)*n*(n-1)*(n+3)*(n+2)*((n+1)²-2)`
+-/
+
+namespace A215230.P44260862308160360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((n + 1) * n : ℤ) * ((n : ℤ) - 1) * (n + 3 : ℤ) * (n + 2 : ℤ) * (((n + 1) ^ 2 : ℤ) - 2)
+
+end
+
+end A215230.P44260862308160360
+
+namespace A215230
+
+/-- `(n+1)*n*(n-1)*(n+3)*(n+2)*((n+1)²-2)` -/
+def P44260862308160360.Spec : Prop :=
+  ∀ n, P44260862308160360.a n = A215230 (n + 1)
+
+end A215230
+
 /-! ## A215230.P10506393020403256526
 
 `∑[42*C(n²+n, 3)]`
@@ -5592,29 +5615,6 @@ namespace A215230
 /-- `7*6*∑[C(n*(n+1), 3)]` -/
 def P18111695954645648892.Spec : Prop :=
   ∀ n, (P18111695954645648892.a n : ℤ) = A215230 (n + 1)
-
-end A215230
-
-/-! ## A215230.P16225296168896099282
-
-`(n+1)*n*(n-1)*(n+3)*(n+2)*((n+1)²-2)`
--/
-
-namespace A215230.P16225296168896099282
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) * ((n : ℤ) * (((n : ℤ) - 1) * ((n + 3 : ℤ) * ((n + 2 : ℤ) * (((n + 1) ^ 2 : ℤ) - 2)))))
-
-end
-
-end A215230.P16225296168896099282
-
-namespace A215230
-
-/-- `(n+1)*n*(n-1)*(n+3)*(n+2)*((n+1)²-2)` -/
-def P16225296168896099282.Spec : Prop :=
-  ∀ n, P16225296168896099282.a n = A215230 (n + 1)
 
 end A215230
 

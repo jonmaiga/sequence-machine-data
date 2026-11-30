@@ -3474,6 +3474,21 @@ end A081922
 The programs for A081923, there is no canonical definition to state claims against.
 -/
 
+/-! ## A081923.P12756146496204293641
+
+`(n+3)*a(n-1)-2*(n-1)*a(n-2)` with `a(0)=1, a(1)=4`
+-/
+
+namespace A081923.P12756146496204293641
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n a =>
+  (n + 3 : ℤ) * a (n - 1) - 2 * ((n : ℤ) - 1) * a (n - 2)
+
+end
+
+end A081923.P12756146496204293641
+
 /-! ## A081923.P11098981001692510917
 
 `(n+3)*a(n-1)-2*(n-1)*a(n-2)` with `a(0)=1, a(1)=4`

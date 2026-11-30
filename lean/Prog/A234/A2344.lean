@@ -1182,25 +1182,25 @@ end A234427.P5938618411343669572
 /-!
 # A234429: Numbers which are the digital sum of the square of some prime.
 
-The programs for A234429, the canonical program `A234429.P1618448529803820431` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234429 has offset 1).
+The programs for A234429, the canonical program `A234429.P16096563538261635708` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234429 has offset 1).
 
 The definition of A234429 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A234429.P1618448529803820431
+/-! ## A234429.P16096563538261635708
 
-`a(n-1)+3` with `a(0)=4, a(1)=7, a(2)=9, a(3)=10`
+`ogf((4-x-x^2-x^3+2x^4)/(1-2x+x^2))`
 
 The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234429
 
-/-- `a(n-1)+3` -/
-def P1618448529803820431.Spec : Prop :=
-  ∀ n, (P1618448529803820431.a n : ℤ) = A234429 (n + 1)
+/-- `ogf((4-x-x^2-x^3+2x^4)/(1-2x+x^2))` -/
+def P16096563538261635708.Spec : Prop :=
+  ∀ n, P16096563538261635708.a n = A234429 (n + 1)
 
-theorem P1618448529803820431.correct : P1618448529803820431.Spec := by
+theorem P16096563538261635708.correct : P16096563538261635708.Spec := by
   intro n
   simp only [A234429, Nat.add_sub_cancel]
 

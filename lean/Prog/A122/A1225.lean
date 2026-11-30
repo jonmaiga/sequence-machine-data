@@ -5954,6 +5954,52 @@ The programs for A122554, the canonical program `A122554.P5887206238991290460` i
 The definition of A122554 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 478 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A122554.P502237741384474570
+
+`ogf((1-x^2-x^3-x^4+x^5)/(1-3x+2x^2+x^3-x^4))`
+-/
+
+namespace A122554.P502237741384474570
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, -1, -1, -1, 1] [1, -3, 2, 1, -1] n
+
+end
+
+end A122554.P502237741384474570
+
+namespace A122554
+
+/-- `ogf((1-x^2-x^3-x^4+x^5)/(1-3x+2x^2+x^3-x^4))` -/
+def P502237741384474570.Spec : Prop :=
+  ∀ n, P502237741384474570.a n = A122554 (n + 1)
+
+end A122554
+
+/-! ## A122554.P4689251866055549319
+
+`3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=10, a(4)=15, a(5)=23`
+-/
+
+namespace A122554.P4689251866055549319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 6, 10, 15, 23] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2) - a (n - 3) + a (n - 4)
+
+end
+
+end A122554.P4689251866055549319
+
+namespace A122554
+
+/-- `3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` -/
+def P4689251866055549319.Spec : Prop :=
+  ∀ n, P4689251866055549319.a n = A122554 (n + 1)
+
+end A122554
+
 /-! ## A122554.P16399210605076572190
 
 `∑[round(Δ[ϕ^n])]+n`
@@ -6035,29 +6081,6 @@ def P12888222765325095493.Spec : Prop :=
 
 end A122554
 
-/-! ## A122554.P502237741384474570
-
-`ogf((1-x^2-x^3-x^4+x^5)/(1-3x+2x^2+x^3-x^4))`
--/
-
-namespace A122554.P502237741384474570
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, -1, -1, -1, 1] [1, -3, 2, 1, -1] n
-
-end
-
-end A122554.P502237741384474570
-
-namespace A122554
-
-/-- `ogf((1-x^2-x^3-x^4+x^5)/(1-3x+2x^2+x^3-x^4))` -/
-def P502237741384474570.Spec : Prop :=
-  ∀ n, P502237741384474570.a n = A122554 (n + 1)
-
-end A122554
-
 /-! ## A122554.P16363115777518488550
 
 `∑[∑[round(ϕ*a(n-1))]]` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=1, a(5)=3, a(6)=4, a(7)=7`
@@ -6103,29 +6126,6 @@ def P5887206238991290460.Spec : Prop :=
 theorem P5887206238991290460.correct : P5887206238991290460.Spec := by
   intro n
   simp only [A122554, Nat.add_sub_cancel]
-
-end A122554
-
-/-! ## A122554.P4689251866055549319
-
-`3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=10, a(4)=15, a(5)=23`
--/
-
-namespace A122554.P4689251866055549319
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 6, 10, 15, 23] fun n a =>
-  3 * a (n - 1) - 2 * a (n - 2) - a (n - 3) + a (n - 4)
-
-end
-
-end A122554.P4689251866055549319
-
-namespace A122554
-
-/-- `3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` -/
-def P4689251866055549319.Spec : Prop :=
-  ∀ n, P4689251866055549319.a n = A122554 (n + 1)
 
 end A122554
 

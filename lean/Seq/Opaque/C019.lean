@@ -6,36 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A312929: Coordination sequence Gal.6.550.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
-opaque A312929 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A312929.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A312934: Coordination sequence Gal.4.118.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
-opaque A312934 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A312934.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A312936: Coordination sequence Gal.6.386.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
-opaque A312936 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A312936.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A312937: Coordination sequence Gal.6.375.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
-opaque A312937 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A312937.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A312939: Coordination sequence Gal.6.315.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
-opaque A312939 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A312939.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A312940: Coordination sequence Gal.4.119.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
 opaque A312940 : ℕ → ℤ
 
@@ -60005,4 +59975,34 @@ opaque A327467 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A327467.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A327468: Numbers m that divide 8^m + 7. -/
+opaque A327468 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A327468.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A327469: Number of nonempty subsets of [1..n] which are geometric progressions of length >= 3 with rational ratio and are locally maximal. -/
+opaque A327469 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A327469.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A327470: Maximum valency of the central line in a certain smooth 2D-polarized K3-surface in P^{n+1}. -/
+opaque A327470 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A327470.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A327472: Number of integer partitions of n not containing their mean. -/
+opaque A327472 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A327472.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A327473: Heinz numbers of integer partitions whose mean A326567/A326568 is a part. -/
+opaque A327473 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A327473.provenance : SequenceMachineLib.Provenance := .undefined
 

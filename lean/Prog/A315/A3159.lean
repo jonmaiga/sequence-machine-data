@@ -565,6 +565,52 @@ The programs for A315907, the canonical program `A315907.P7188892732051387127` i
 The definition of A315907 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2499 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A315907.P7818536305883667815
+
+`ogf((1+5x+2x^2+5x^3+x^4)/(1-x-x^3+x^4))`
+-/
+
+namespace A315907.P7818536305883667815
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 5, 2, 5, 1] [1, -1, 0, -1, 1] n
+
+end
+
+end A315907.P7818536305883667815
+
+namespace A315907
+
+/-- `ogf((1+5x+2x^2+5x^3+x^4)/(1-x-x^3+x^4))` -/
+def P7818536305883667815.Spec : Prop :=
+  ∀ n, P7818536305883667815.a n = A315907 n
+
+end A315907
+
+/-! ## A315907.P1362652091366817760
+
+`a(n-1)+a(n-3)-a(n-4)` with `a(0)=1, a(1)=6, a(2)=8, a(3)=14, a(4)=20`
+-/
+
+namespace A315907.P1362652091366817760
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 6, 8, 14, 20] fun n a =>
+  a (n - 1) + a (n - 3) - a (n - 4)
+
+end
+
+end A315907.P1362652091366817760
+
+namespace A315907
+
+/-- `a(n-1)+a(n-3)-a(n-4)` -/
+def P1362652091366817760.Spec : Prop :=
+  ∀ n, P1362652091366817760.a n = A315907 n
+
+end A315907
+
 /-! ## A315907.P7188892732051387127
 
 `a(n-3)+14` with `a(0)=1, a(1)=6, a(2)=8, a(3)=14`
@@ -715,29 +761,6 @@ namespace A315907
 /-- `∑[a((n+1)²%3)+1]` -/
 def P1242568205652912647.Spec : Prop :=
   ∀ n, (P1242568205652912647.a n : ℤ) = A315907 n
-
-end A315907
-
-/-! ## A315907.P7818536305883667815
-
-`ogf((1+5x+2x^2+5x^3+x^4)/(1-x-x^3+x^4))`
--/
-
-namespace A315907.P7818536305883667815
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 5, 2, 5, 1] [1, -1, 0, -1, 1] n
-
-end
-
-end A315907.P7818536305883667815
-
-namespace A315907
-
-/-- `ogf((1+5x+2x^2+5x^3+x^4)/(1-x-x^3+x^4))` -/
-def P7818536305883667815.Spec : Prop :=
-  ∀ n, P7818536305883667815.a n = A315907 n
 
 end A315907
 
@@ -1028,36 +1051,6 @@ namespace A315907
 /-- `∩[A004277(n), A047275(n+1)]` -/
 def P17786399352859168538.Spec : Prop :=
   ∀ n, (P17786399352859168538.a n : ℤ) = A315907 n
-
-end A315907
-
-/-! ## A315907.P4849172112675107736
-
-`∩[A004279(n), A047275(n+1)]`
--/
-
-namespace A315907.P4849172112675107736
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004279 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A047275 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A315907.P4849172112675107736
-
-namespace A315907
-
-/-- `∩[A004279(n), A047275(n+1)]` -/
-def P4849172112675107736.Spec : Prop :=
-  ∀ n, (P4849172112675107736.a n : ℤ) = A315907 n
 
 end A315907
 

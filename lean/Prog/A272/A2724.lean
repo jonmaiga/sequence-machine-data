@@ -28,7 +28,6 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
@@ -1133,6 +1132,67 @@ The programs for A272417, the canonical program `A272417.P15488189795061203812` 
 The definition of A272417 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A272417.P10390701355086998388
+
+`ogf((1+x+2x^2)/(1-7x+14x^2-8x^3))`
+-/
+
+namespace A272417.P10390701355086998388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, 2] [1, -7, 14, -8] n
+
+end
+
+end A272417.P10390701355086998388
+
+namespace A272417
+
+/-- `ogf((1+x+2x^2)/(1-7x+14x^2-8x^3))` -/
+def P10390701355086998388.Spec : Prop :=
+  ∀ n, P10390701355086998388.a n = A272417 n
+
+end A272417
+
+/-! ## A272417.P15488189795061203812
+
+`4/3-2^(2+n)+11*4^n/3`
+
+The canonical program, it is in `Seq.B000.C041`.
+-/
+
+namespace A272417
+
+/-- `4/3-2^(2+n)+11*4^n/3` -/
+def P15488189795061203812.Spec : Prop :=
+  ∀ n, P15488189795061203812.a n = (A272417 n : ℚ)
+
+end A272417
+
+/-! ## A272417.P10617687270172292242
+
+`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=8, a(2)=44`
+-/
+
+namespace A272417.P10617687270172292242
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 8, 44] fun n a =>
+  7 * a (n - 1) - 14 * a (n - 2) + 8 * a (n - 3)
+
+end
+
+end A272417.P10617687270172292242
+
+namespace A272417
+
+/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
+def P10617687270172292242.Spec : Prop :=
+  ∀ n, P10617687270172292242.a n = A272417 n
+
+end A272417
+
 /-! ## A272417.P16175589080182866006
 
 `∑[ogf((1+x+2x^2)/(1-6x+8x^2))]`
@@ -1156,29 +1216,6 @@ namespace A272417
 /-- `∑[ogf((1+x+2x^2)/(1-6x+8x^2))]` -/
 def P16175589080182866006.Spec : Prop :=
   ∀ n, P16175589080182866006.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P10390701355086998388
-
-`ogf((1+x+2x^2)/(1-7x+14x^2-8x^3))`
--/
-
-namespace A272417.P10390701355086998388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 2] [1, -7, 14, -8] n
-
-end
-
-end A272417.P10390701355086998388
-
-namespace A272417
-
-/-- `ogf((1+x+2x^2)/(1-7x+14x^2-8x^3))` -/
-def P10390701355086998388.Spec : Prop :=
-  ∀ n, P10390701355086998388.a n = A272417 n
 
 end A272417
 
@@ -1294,274 +1331,6 @@ namespace A272417
 /-- `4*(a(n-1)-(n-A132736(n)))` -/
 def P5515601718322695792.Spec : Prop :=
   ∀ n, P5515601718322695792.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P2683595304567594514
-
-`A087291(n)+A020989(n)`
--/
-
-namespace A272417.P2683595304567594514
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087291 n + A020989 n
-
-end
-
-end A272417.P2683595304567594514
-
-namespace A272417
-
-/-- `A087291(n)+A020989(n)` -/
-def P2683595304567594514.Spec : Prop :=
-  ∀ n, P2683595304567594514.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P7631570052900266815
-
-`A171479(n)+A006095(n)`
--/
-
-namespace A272417.P7631570052900266815
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171479 n + A006095 n
-
-end
-
-end A272417.P7631570052900266815
-
-namespace A272417
-
-/-- `A171479(n)+A006095(n)` -/
-def P7631570052900266815.Spec : Prop :=
-  ∀ n, P7631570052900266815.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P2818524605834250781
-
-`A171480(n)-A006516(n)`
--/
-
-namespace A272417.P2818524605834250781
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171480 n - A006516 n
-
-end
-
-end A272417.P2818524605834250781
-
-namespace A272417
-
-/-- `A171480(n)-A006516(n)` -/
-def P2818524605834250781.Spec : Prop :=
-  ∀ n, P2818524605834250781.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P4835519208487954638
-
-`A171477(n)+A000225(n)²`
--/
-
-namespace A272417.P4835519208487954638
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171477 n + A000225 n ^ 2
-
-end
-
-end A272417.P4835519208487954638
-
-namespace A272417
-
-/-- `A171477(n)+A000225(n)²` -/
-def P4835519208487954638.Spec : Prop :=
-  ∀ n, P4835519208487954638.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P204657677984754314
-
-`A060867(n+1)-A002450(n)`
--/
-
-namespace A272417.P204657677984754314
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060867 (n + 1) - A002450 n
-
-end
-
-end A272417.P204657677984754314
-
-namespace A272417
-
-/-- `A060867(n+1)-A002450(n)` -/
-def P204657677984754314.Spec : Prop :=
-  ∀ n, P204657677984754314.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P16645935747821416054
-
-`A191341(n+1)-A163834(n)`
--/
-
-namespace A272417.P16645935747821416054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A191341 (n + 1) - A163834 n
-
-end
-
-end A272417.P16645935747821416054
-
-namespace A272417
-
-/-- `A191341(n+1)-A163834(n)` -/
-def P16645935747821416054.Spec : Prop :=
-  ∀ n, P16645935747821416054.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P9955542296257307357
-
-`A060867(n+1)-A001045(2*n)`
--/
-
-namespace A272417.P9955542296257307357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060867 (n + 1) - A001045 (2 * n)
-
-end
-
-end A272417.P9955542296257307357
-
-namespace A272417
-
-/-- `A060867(n+1)-A001045(2*n)` -/
-def P9955542296257307357.Spec : Prop :=
-  ∀ n, P9955542296257307357.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P8985902163116099639
-
-`A006095(n)+A171478(n)+A006095(n)`
--/
-
-namespace A272417.P8985902163116099639
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006095 n + (A171478 n + A006095 n)
-
-end
-
-end A272417.P8985902163116099639
-
-namespace A272417
-
-/-- `A006095(n)+A171478(n)+A006095(n)` -/
-def P8985902163116099639.Spec : Prop :=
-  ∀ n, P8985902163116099639.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P9671879794950429522
-
-`A171479(n)+A171479(n)-A171478(n)`
--/
-
-namespace A272417.P9671879794950429522
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A171479 n + (A171479 n - A171478 n)
-
-end
-
-end A272417.P9671879794950429522
-
-namespace A272417
-
-/-- `A171479(n)+A171479(n)-A171478(n)` -/
-def P9671879794950429522.Spec : Prop :=
-  ∀ n, P9671879794950429522.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P9111947100467160045
-
-`A000225(n+1)*A000225(n+1)-A002450(n)`
--/
-
-namespace A272417.P9111947100467160045
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000225 (n + 1) * A000225 (n + 1) - A002450 n
-
-end
-
-end A272417.P9111947100467160045
-
-namespace A272417
-
-/-- `A000225(n+1)*A000225(n+1)-A002450(n)` -/
-def P9111947100467160045.Spec : Prop :=
-  ∀ n, P9111947100467160045.a n = A272417 n
-
-end A272417
-
-/-! ## A272417.P15488189795061203812
-
-`4/3-2^(2+n)+11*4^n/3`
-
-The canonical program, it is in `Seq.B000.C041`.
--/
-
-namespace A272417
-
-/-- `4/3-2^(2+n)+11*4^n/3` -/
-def P15488189795061203812.Spec : Prop :=
-  ∀ n, P15488189795061203812.a n = (A272417 n : ℚ)
-
-end A272417
-
-/-! ## A272417.P10617687270172292242
-
-`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=8, a(2)=44`
--/
-
-namespace A272417.P10617687270172292242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 8, 44] fun n a =>
-  7 * a (n - 1) - 14 * a (n - 2) + 8 * a (n - 3)
-
-end
-
-end A272417.P10617687270172292242
-
-namespace A272417
-
-/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
-def P10617687270172292242.Spec : Prop :=
-  ∀ n, P10617687270172292242.a n = A272417 n
 
 end A272417
 

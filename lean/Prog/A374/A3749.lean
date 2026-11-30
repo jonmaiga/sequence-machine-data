@@ -1432,6 +1432,29 @@ The programs for A374913, the canonical program `A374913.P2721120150570507897` i
 The definition of A374913 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 148 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A374913.P12781522190957010278
+
+`A263458(n+1)/2`
+-/
+
+namespace A374913.P12781522190957010278
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A263458 (n + 1) : ℚ) / 2
+
+end
+
+end A374913.P12781522190957010278
+
+namespace A374913
+
+/-- `A263458(n+1)/2` -/
+def P12781522190957010278.Spec : Prop :=
+  ∀ n, P12781522190957010278.a n = (A374913 (n + 1) : ℚ)
+
+end A374913
+
 /-! ## A374913.P10241457210884993991
 
 `lt[A341702(2*n+1)², A087960(n+1)]`
@@ -1662,29 +1685,6 @@ namespace A374913
 /-- `eq[A037288(n), A063890(n)]` -/
 def P6659914152912558997.Spec : Prop :=
   ∀ n, (P6659914152912558997.a n : ℤ) = A374913 (n + 1)
-
-end A374913
-
-/-! ## A374913.P12781522190957010278
-
-`A263458(n+1)/2`
--/
-
-namespace A374913.P12781522190957010278
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A263458 (n + 1) : ℚ) / 2
-
-end
-
-end A374913.P12781522190957010278
-
-namespace A374913
-
-/-- `A263458(n+1)/2` -/
-def P12781522190957010278.Spec : Prop :=
-  ∀ n, P12781522190957010278.a n = (A374913 (n + 1) : ℚ)
 
 end A374913
 

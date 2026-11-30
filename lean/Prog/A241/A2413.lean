@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -39,6 +40,10 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A241300: Number of n X n 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of the elements above it or zero plus the sum of the elements diagonally to its northwest or zero plus the sum of the elements antidiagonally to its northeast, modulo 4.
@@ -131,6 +136,35 @@ namespace A241301
 /-- `ogf((2+6x+2x^2-2x^3-2x^4)/(1-2x^2-x^3+x^5))` -/
 def P7576319195510438399.Spec : Prop :=
   ∀ n, P7576319195510438399.a n = A241301 (n + 1)
+
+end A241301
+
+/-! ## A241301.P10058906886465994701
+
+`2*a(n-2)+a(n-3)-a(n-5)` with `a(0)=2, a(1)=6, a(2)=6, a(3)=12, a(4)=16`
+-/
+
+namespace A241301.P10058906886465994701
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 6, 6, 12, 16] fun n a =>
+  2 * a (n - 2) + a (n - 3) - a (n - 5)
+
+end
+
+end A241301.P10058906886465994701
+
+namespace A241301
+
+/-- `2*a(n-2)+a(n-3)-a(n-5)` -/
+def P10058906886465994701.Spec : Prop :=
+  ∀ n, P10058906886465994701.a n = A241301 (n + 1)
+
+theorem P10058906886465994701.correct : P10058906886465994701.Spec := by
+  intro n
+  simp only [A241301, Nat.add_sub_cancel, A241301.P10058906886465994701.a, A241301.P9412289987782568083.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
 
 end A241301
 

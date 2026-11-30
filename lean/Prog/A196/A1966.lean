@@ -247,12 +247,12 @@ The programs for A196630, the canonical program `A196630.P2608905819606227290` i
 The definition of A196630 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 253 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A196630.P15828173007345869172
+/-! ## A196630.P5304270781413632738
 
-`ogf((-1+3x^3)/(-1+2x+x^2+x^3-x^4))`
+`ogf((1-3x^3)/(1-2x-x^2-x^3+x^4))`
 -/
 
-namespace A196630.P15828173007345869172
+namespace A196630.P5304270781413632738
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -260,13 +260,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A196630.P15828173007345869172
+end A196630.P5304270781413632738
 
 namespace A196630
 
-/-- `ogf((-1+3x^3)/(-1+2x+x^2+x^3-x^4))` -/
-def P15828173007345869172.Spec : Prop :=
-  ∀ n, P15828173007345869172.a n = A196630 (n + 1)
+/-- `ogf((1-3x^3)/(1-2x-x^2-x^3+x^4))` -/
+def P5304270781413632738.Spec : Prop :=
+  ∀ n, P5304270781413632738.a n = A196630 (n + 1)
+
+end A196630
+
+/-! ## A196630.P12792572738661560120
+
+`2*a(n-1)+a(n-2)+a(n-3)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=10`
+-/
+
+namespace A196630.P12792572738661560120
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 5, 10] fun n a =>
+  2 * a (n - 1) + a (n - 2) + a (n - 3) - a (n - 4)
+
+end
+
+end A196630.P12792572738661560120
+
+namespace A196630
+
+/-- `2*a(n-1)+a(n-2)+a(n-3)-a(n-4)` -/
+def P12792572738661560120.Spec : Prop :=
+  ∀ n, P12792572738661560120.a n = A196630 (n + 1)
+
+theorem P12792572738661560120.correct : P12792572738661560120.Spec := by
+  intro n
+  simp only [A196630, Nat.add_sub_cancel, A196630.P12792572738661560120.a, A196630.P2608905819606227290.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
 
 end A196630
 
@@ -342,35 +371,6 @@ namespace A196630
 /-- `record[ratio[A196636(n+1)]]` -/
 def P12215494154861043830.Spec : Prop :=
   ∀ n, P12215494154861043830.a n = (A196630 (n + 1) : ℚ)
-
-end A196630
-
-/-! ## A196630.P1060371085016180919
-
-`record[ratio[A196641(n+1)]]`
--/
-
-namespace A196630.P1060371085016180919
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A196641 (n + 1)
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) : ℚ) / (f2 n : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A196630.P1060371085016180919
-
-namespace A196630
-
-/-- `record[ratio[A196641(n+1)]]` -/
-def P1060371085016180919.Spec : Prop :=
-  ∀ n, P1060371085016180919.a n = (A196630 (n + 1) : ℚ)
 
 end A196630
 

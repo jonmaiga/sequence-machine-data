@@ -359,25 +359,6 @@ The programs for A256007, the canonical program `A256007.P10036314069292314353` 
 The definition of A256007 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1429 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A256007.P10036314069292314353
-
-`record[A019274(floor(n/3)+1)+A010872(n)]`
-
-The canonical program, it is in `Seq.B001.C010`.
--/
-
-namespace A256007
-
-/-- `record[A019274(floor(n/3)+1)+A010872(n)]` -/
-def P10036314069292314353.Spec : Prop :=
-  ∀ n, P10036314069292314353.a n = A256007 n
-
-theorem P10036314069292314353.correct : P10036314069292314353.Spec := by
-  intro n
-  simp only [A256007]
-
-end A256007
-
 /-! ## A256007.P17414616138829047044
 
 `ogf((x+2x^2+3x^3+2x^4+x^5-x^8-2x^9-x^10-x^11-x^12)/(1-2x^3+x^9))`
@@ -398,6 +379,25 @@ namespace A256007
 /-- `ogf((x+2x^2+3x^3+2x^4+x^5-x^8-2x^9-x^10-x^11-x^12)/(1-2x^3+x^9))` -/
 def P17414616138829047044.Spec : Prop :=
   ∀ n, P17414616138829047044.a n = A256007 n
+
+end A256007
+
+/-! ## A256007.P10036314069292314353
+
+`record[A019274(floor(n/3)+1)+A010872(n)]`
+
+The canonical program, it is in `Seq.B001.C010`.
+-/
+
+namespace A256007
+
+/-- `record[A019274(floor(n/3)+1)+A010872(n)]` -/
+def P10036314069292314353.Spec : Prop :=
+  ∀ n, P10036314069292314353.a n = A256007 n
+
+theorem P10036314069292314353.correct : P10036314069292314353.Spec := by
+  intro n
+  simp only [A256007]
 
 end A256007
 

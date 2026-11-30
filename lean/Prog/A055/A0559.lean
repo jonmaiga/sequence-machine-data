@@ -3460,6 +3460,52 @@ The programs for A055938, the canonical program `A055938.P11436454756649086681` 
 The definition of A055938 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A055938.P11890653339183817891
+
+`A080468(n+2)+2*(n+1)`
+-/
+
+namespace A055938.P11890653339183817891
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080468 (n + 2) + (2 * (n + 1) : ℤ)
+
+end
+
+end A055938.P11890653339183817891
+
+namespace A055938
+
+/-- `A080468(n+2)+2*(n+1)` -/
+def P11890653339183817891.Spec : Prop :=
+  ∀ n, P11890653339183817891.a n = A055938 (n + 1)
+
+end A055938
+
+/-! ## A055938.P2279628842660107498
+
+`A080578(n+2)-2`
+-/
+
+namespace A055938.P2279628842660107498
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080578 (n + 2) - 2
+
+end
+
+end A055938.P2279628842660107498
+
+namespace A055938
+
+/-- `A080578(n+2)-2` -/
+def P2279628842660107498.Spec : Prop :=
+  ∀ n, P2279628842660107498.a n = A055938 (n + 1)
+
+end A055938
+
 /-! ## A055938.P8874902814823676087
 
 `comp[a(floor(n/2))+n]` with `a(0)=0`
@@ -3743,29 +3789,6 @@ def P13074088047125875964.Spec : Prop :=
 
 end A055938
 
-/-! ## A055938.P11890653339183817891
-
-`A080468(n+2)+2*(n+1)`
--/
-
-namespace A055938.P11890653339183817891
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080468 (n + 2) + (2 * (n + 1) : ℤ)
-
-end
-
-end A055938.P11890653339183817891
-
-namespace A055938
-
-/-- `A080468(n+2)+2*(n+1)` -/
-def P11890653339183817891.Spec : Prop :=
-  ∀ n, P11890653339183817891.a n = A055938 (n + 1)
-
-end A055938
-
 /-! ## A055938.P11587213314007180519
 
 `A257126(n+1)+A005187(n+1)`
@@ -3838,29 +3861,6 @@ namespace A055938
 /-- `A317440(n+1)+A080468(n+2)` -/
 def P3279637632480153044.Spec : Prop :=
   ∀ n, P3279637632480153044.a n = A055938 (n + 1)
-
-end A055938
-
-/-! ## A055938.P2279628842660107498
-
-`A080578(n+2)-2`
--/
-
-namespace A055938.P2279628842660107498
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080578 (n + 2) - 2
-
-end
-
-end A055938.P2279628842660107498
-
-namespace A055938
-
-/-- `A080578(n+2)-2` -/
-def P2279628842660107498.Spec : Prop :=
-  ∀ n, P2279628842660107498.a n = A055938 (n + 1)
 
 end A055938
 

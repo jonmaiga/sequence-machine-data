@@ -85,7 +85,7 @@ set_option linter.unreachableTactic false
 /-!
 # A397801: 3-adic valuation of the quadruple factorial of n.
 
-The programs for A397801, the canonical program `A397801.P10674669512506407556` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397801 has offset 0).
+The programs for A397801, the canonical program `A397801.P10674669512506407556` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397801 has offset 0).
 
 The definition of A397801 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -94,7 +94,7 @@ The definition of A397801 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `a(n-4)+A007949(n)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A397801
@@ -1262,7 +1262,7 @@ end A397831.P12210829023351398370
 /-!
 # A397833: Number of binary words of length n containing the consecutive word abab.
 
-The programs for A397833, the canonical program `A397833.P6945550512634513775` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397833 has offset 0).
+The programs for A397833, the canonical program `A397833.P6945550512634513775` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397833 has offset 0).
 
 The definition of A397833 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1294,7 +1294,7 @@ end A397833
 
 `2^n-A118870(n)`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A397833

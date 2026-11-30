@@ -121,17 +121,25 @@ set_option linter.unreachableTactic false
 /-!
 # A093302: a(n) = (a(n-1)+(2n-1))*(2n) with a(0) = 0.
 
-The programs for A093302, the canonical program `A093302.P10544234140356376913` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A093302 has offset 0).
+The programs for A093302, the canonical program `A093302.P1908604595833814271` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A093302 has offset 0).
 
-The definition of A093302 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A093302 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+2*n-1)*2*n` (program `A093302.P1908604595833814271`, by `A093302.P1908604595833814271.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A093302.P10544234140356376913
 
 `2*(a(n-1)+2*n-1)*n` with `a(0)=0`
-
-The canonical program, it is in `Seq.B000.C017`.
 -/
+
+namespace A093302.P10544234140356376913
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  2 * (a (n - 1) + (2 * n : ℤ) - 1) * (n : ℤ)
+
+end
+
+end A093302.P10544234140356376913
 
 namespace A093302
 
@@ -140,6 +148,27 @@ def P10544234140356376913.Spec : Prop :=
   ∀ n, P10544234140356376913.a n = A093302 n
 
 theorem P10544234140356376913.correct : P10544234140356376913.Spec := by
+  intro n
+  simp only [A093302, Nat.add_sub_cancel, A093302.P10544234140356376913.a, A093302.P1908604595833814271.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A093302
+
+/-! ## A093302.P1908604595833814271
+
+`(a(n-1)+2*n-1)*2*n` with `a(0)=0`
+
+The canonical program, it is in `Seq.B000.C017`.
+-/
+
+namespace A093302
+
+/-- `(a(n-1)+2*n-1)*2*n` -/
+def P1908604595833814271.Spec : Prop :=
+  ∀ n, P1908604595833814271.a n = A093302 n
+
+theorem P1908604595833814271.correct : P1908604595833814271.Spec := by
   intro n
   simp only [A093302]
 

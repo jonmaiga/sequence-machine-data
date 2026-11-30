@@ -864,14 +864,14 @@ end A114805
 /-!
 # A114806: Nonuple factorial, 9-factorial, n!9, n!!!!!!!!!.
 
-The programs for A114806, the canonical program `A114806.P1179373294819903503` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A114806 has offset 0).
+The programs for A114806, the canonical program `A114806.P11827663758974982946` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A114806 has offset 0).
 
 The definition of A114806 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A114806.P1179373294819903503
+/-! ## A114806.P11827663758974982946
 
-`n*a(n-9)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3, a(4)=4, a(5)=5, a(6)=6, a(7)=7, a(8)=8`
+`n*a(n-9)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3, a(4)=4, a(5)=5, a(6)=6, a(7)=7, a(8)=8, a(9)=9`
 
 The canonical program, it is in `Seq.B000.C020`.
 -/
@@ -879,10 +879,10 @@ The canonical program, it is in `Seq.B000.C020`.
 namespace A114806
 
 /-- `n*a(n-9)` -/
-def P1179373294819903503.Spec : Prop :=
-  ∀ n, (P1179373294819903503.a n : ℤ) = A114806 n
+def P11827663758974982946.Spec : Prop :=
+  ∀ n, (P11827663758974982946.a n : ℤ) = A114806 n
 
-theorem P1179373294819903503.correct : P1179373294819903503.Spec := by
+theorem P11827663758974982946.correct : P11827663758974982946.Spec := by
   intro n
   simp only [A114806]
 

@@ -8517,32 +8517,6 @@ The programs for A285766, the canonical program `A285766.P12349092431634229424` 
 The definition of A285766 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A285766.P1988326432625137222
-
-`∑[a(n-1)+2]` with `a(0)=0, a(1)=0, a(2)=6, a(3)=4, a(4)=5`
--/
-
-namespace A285766.P1988326432625137222
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 6, 4, 5] fun n f1 =>
-  f1 (n - 1) + 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A285766.P1988326432625137222
-
-namespace A285766
-
-/-- `∑[a(n-1)+2]` -/
-def P1988326432625137222.Spec : Prop :=
-  ∀ n, (P1988326432625137222.a n : ℤ) = A285766 n
-
-end A285766
-
 /-! ## A285766.P11914424562010983683
 
 `ogf((6x^2-8x^3+3x^4+x^5)/(1-3x+3x^2-x^3))`
@@ -8582,6 +8556,32 @@ def P12349092431634229424.Spec : Prop :=
 theorem P12349092431634229424.correct : P12349092431634229424.Spec := by
   intro n
   simp only [A285766]
+
+end A285766
+
+/-! ## A285766.P1988326432625137222
+
+`∑[a(n-1)+2]` with `a(0)=0, a(1)=0, a(2)=6, a(3)=4, a(4)=5`
+-/
+
+namespace A285766.P1988326432625137222
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 0, 6, 4, 5] fun n f1 =>
+  f1 (n - 1) + 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A285766.P1988326432625137222
+
+namespace A285766
+
+/-- `∑[a(n-1)+2]` -/
+def P1988326432625137222.Spec : Prop :=
+  ∀ n, (P1988326432625137222.a n : ℤ) = A285766 n
 
 end A285766
 
@@ -10722,6 +10722,25 @@ def P6733342598523146747.Spec : Prop :=
 
 end A285777
 
+/-! ## A285777.P16999496786298473469
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=2, a(2)=1, a(3)=14, a(4)=0, a(5)=63, a(6)=0, a(7)=255`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A285777
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P16999496786298473469.Spec : Prop :=
+  ∀ n, P16999496786298473469.a n = A285777 n
+
+theorem P16999496786298473469.correct : P16999496786298473469.Spec := by
+  intro n
+  simp only [A285777]
+
+end A285777
+
 /-! ## A285777.P17139529614421549116
 
 `xor(A130543(n), A280412(n))`
@@ -10975,25 +10994,6 @@ def P4833357295136009324.Spec : Prop :=
 
 end A285777
 
-/-! ## A285777.P16999496786298473469
-
-`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=2, a(2)=1, a(3)=14, a(4)=0, a(5)=63, a(6)=0, a(7)=255`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A285777
-
-/-- `5*a(n-2)-4*a(n-4)` -/
-def P16999496786298473469.Spec : Prop :=
-  ∀ n, P16999496786298473469.a n = A285777 n
-
-theorem P16999496786298473469.correct : P16999496786298473469.Spec := by
-  intro n
-  simp only [A285777]
-
-end A285777
-
 /-!
 # A285778: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 89", based on the 5-celled von Neumann neighborhood.
 
@@ -11022,6 +11022,25 @@ namespace A285778
 /-- `ogf((1+x-x^2+2x^3-16x^4+32x^5+16x^6-32x^7)/(1-5x^2+4x^4))` -/
 def P12155958376617541342.Spec : Prop :=
   ∀ n, P12155958376617541342.a n = A285778 n
+
+end A285778
+
+/-! ## A285778.P1337724982519679488
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=1, a(2)=4, a(3)=7, a(4)=0, a(5)=63, a(6)=0, a(7)=255`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A285778
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P1337724982519679488.Spec : Prop :=
+  ∀ n, P1337724982519679488.a n = A285778 n
+
+theorem P1337724982519679488.correct : P1337724982519679488.Spec := by
+  intro n
+  simp only [A285778]
 
 end A285778
 
@@ -11298,25 +11317,6 @@ namespace A285778
 /-- `and(A286115(n), A290415(n))` -/
 def P519484408364650240.Spec : Prop :=
   ∀ n, P519484408364650240.a n = A285778 n
-
-end A285778
-
-/-! ## A285778.P1337724982519679488
-
-`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=1, a(2)=4, a(3)=7, a(4)=0, a(5)=63, a(6)=0, a(7)=255`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A285778
-
-/-- `5*a(n-2)-4*a(n-4)` -/
-def P1337724982519679488.Spec : Prop :=
-  ∀ n, P1337724982519679488.a n = A285778 n
-
-theorem P1337724982519679488.correct : P1337724982519679488.Spec := by
-  intro n
-  simp only [A285778]
 
 end A285778
 

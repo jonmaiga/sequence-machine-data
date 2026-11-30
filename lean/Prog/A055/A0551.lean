@@ -2383,6 +2383,58 @@ The programs for A055131, the canonical program `A055131.P8908878053079909028` i
 The definition of A055131 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A055131.P18383815488670570754
+
+`3*A002144(n+1)`
+-/
+
+namespace A055131.P18383815488670570754
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * A002144 (n + 1)
+
+end
+
+end A055131.P18383815488670570754
+
+namespace A055131
+
+/-- `3*A002144(n+1)` -/
+def P18383815488670570754.Spec : Prop :=
+  ∀ n, P18383815488670570754.a n = A055131 n
+
+theorem P18383815488670570754.correct : P18383815488670570754.Spec := by
+  intro n
+  simp only [A055131, Nat.add_sub_cancel, A055131.P18383815488670570754.a, A055131.P8908878053079909028.f1, A055131.P8908878053079909028.a, A002144, A002144.P15538936588089724505.f1, A002144.P15538936588089724505.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A055131
+
+/-! ## A055131.P4413988692458993585
+
+`3*(4*A005098(n+1)+1)`
+-/
+
+namespace A055131.P4413988692458993585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * (4 * A005098 (n + 1) + 1)
+
+end
+
+end A055131.P4413988692458993585
+
+namespace A055131
+
+/-- `3*(4*A005098(n+1)+1)` -/
+def P4413988692458993585.Spec : Prop :=
+  ∀ n, P4413988692458993585.a n = A055131 n
+
+end A055131
+
 /-! ## A055131.P8908878053079909028
 
 `3*p?[4*n+1]`
@@ -2425,29 +2477,6 @@ namespace A055131
 /-- `lcm(3, p?[a(n-1)+4])` -/
 def P14303477462770903391.Spec : Prop :=
   ∀ n, (P14303477462770903391.a n : ℤ) = A055131 n
-
-end A055131
-
-/-! ## A055131.P7335165212507367947
-
-`3*A002144(1+n)`
--/
-
-namespace A055131.P7335165212507367947
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * A002144 (1 + n)
-
-end
-
-end A055131.P7335165212507367947
-
-namespace A055131
-
-/-- `3*A002144(1+n)` -/
-def P7335165212507367947.Spec : Prop :=
-  ∀ n, P7335165212507367947.a n = A055131 n
 
 end A055131
 
@@ -2500,29 +2529,6 @@ theorem P17480231759632368297.correct : P17480231759632368297.Spec := by
   simp only [A055131, Nat.add_sub_cancel, A055131.P17480231759632368297.a, A055131.P8908878053079909028.f1, A055131.P8908878053079909028.a, A152680, A152680.P7400182187401258968.a, A002144, A002144.P15538936588089724505.f1, A002144.P15538936588089724505.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
-
-end A055131
-
-/-! ## A055131.P4413988692458993585
-
-`3*(4*A005098(n+1)+1)`
--/
-
-namespace A055131.P4413988692458993585
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * (4 * A005098 (n + 1) + 1)
-
-end
-
-end A055131.P4413988692458993585
-
-namespace A055131
-
-/-- `3*(4*A005098(n+1)+1)` -/
-def P4413988692458993585.Spec : Prop :=
-  ∀ n, P4413988692458993585.a n = A055131 n
 
 end A055131
 

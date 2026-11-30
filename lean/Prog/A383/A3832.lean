@@ -7297,6 +7297,21 @@ end A383283.P2817783047110942498
 The programs for A383284, there is no canonical definition to state claims against.
 -/
 
+/-! ## A383284.P18362953207416673852
+
+`1+A000720(A265576(n+1))`
+-/
+
+namespace A383284.P18362953207416673852
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  1 + A000720 (A265576 (n + 1)).toNat
+
+end
+
+end A383284.P18362953207416673852
+
 /-! ## A383284.P4707847611075117682
 
 `A003977(A265576(n+1))`

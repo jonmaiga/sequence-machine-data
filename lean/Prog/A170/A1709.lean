@@ -158,6 +158,21 @@ end
 
 end A170903.P15056713930105912767
 
+/-! ## A170903.P14647305566118248481
+
+`A160164(n+1)-A169707(n+1)`
+-/
+
+namespace A170903.P14647305566118248481
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160164 (n + 1) - A169707 (n + 1)
+
+end
+
+end A170903.P14647305566118248481
+
 /-! ## A170903.P9171167922648350446
 
 `and(-3, A151568(n+1))`
@@ -274,21 +289,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A170903.P2782828440589969378
-
-/-! ## A170903.P14647305566118248481
-
-`A160164(n+1)-A169707(n+1)`
--/
-
-namespace A170903.P14647305566118248481
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A160164 (n + 1) - A169707 (n + 1)
-
-end
-
-end A170903.P14647305566118248481
 
 /-! ## A170903.P9920800261728474355
 

@@ -2688,6 +2688,29 @@ The programs for A231444, the canonical program `A231444.P13777486624104839779` 
 The definition of A231444 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 139 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A231444.P16307466002411427244
+
+`ogf((2-16x+39x^2-35x^3+9x^4)/(1-11x+41x^2-65x^3+43x^4-9x^5))`
+-/
+
+namespace A231444.P16307466002411427244
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, -16, 39, -35, 9] [1, -11, 41, -65, 43, -9] n
+
+end
+
+end A231444.P16307466002411427244
+
+namespace A231444
+
+/-- `ogf((2-16x+39x^2-35x^3+9x^4)/(1-11x+41x^2-65x^3+43x^4-9x^5))` -/
+def P16307466002411427244.Spec : Prop :=
+  ∀ n, P16307466002411427244.a n = A231444 (n + 1)
+
+end A231444
+
 /-! ## A231444.P13777486624104839779
 
 `A199142(2*(2+n))`
@@ -2831,29 +2854,6 @@ namespace A231444
 /-- `A231458(2*n+1)-(A040012(n)+1)` -/
 def P3961170608926474584.Spec : Prop :=
   ∀ n, P3961170608926474584.a n = A231444 (n + 1)
-
-end A231444
-
-/-! ## A231444.P16307466002411427244
-
-`ogf((2-16x+39x^2-35x^3+9x^4)/(1-11x+41x^2-65x^3+43x^4-9x^5))`
--/
-
-namespace A231444.P16307466002411427244
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, -16, 39, -35, 9] [1, -11, 41, -65, 43, -9] n
-
-end
-
-end A231444.P16307466002411427244
-
-namespace A231444
-
-/-- `ogf((2-16x+39x^2-35x^3+9x^4)/(1-11x+41x^2-65x^3+43x^4-9x^5))` -/
-def P16307466002411427244.Spec : Prop :=
-  ∀ n, P16307466002411427244.a n = A231444 (n + 1)
 
 end A231444
 

@@ -5919,6 +5919,29 @@ def P2466136297381718599.Spec : Prop :=
 
 end A291271
 
+/-! ## A291271.P2916363107853972136
+
+`(n-cos((n+2)*π)-cos((n+2)*π/2))/2`
+-/
+
+namespace A291271.P2916363107853972136
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  ((n : ℝ) - Real.cos ((n + 2 : ℝ) * Real.pi) - Real.cos ((n + 2 : ℝ) * Real.pi / 2)) / 2
+
+end
+
+end A291271.P2916363107853972136
+
+namespace A291271
+
+/-- `(n-cos((n+2)*π)-cos((n+2)*π/2))/2` -/
+def P2916363107853972136.Spec : Prop :=
+  ∀ n, P2916363107853972136.a n = (A291271 (n + 2) : ℝ)
+
+end A291271
+
 /-! ## A291271.P17503902503540834271
 
 `Δ[Δ[ceil(C(n, 3)/2)]]`
@@ -6324,29 +6347,6 @@ namespace A291271
 /-- `and(n+1, 2*n-and(n+2, n-1))/2` -/
 def P17245686369574478045.Spec : Prop :=
   ∀ n, P17245686369574478045.a n = (A291271 (n + 2) : ℚ)
-
-end A291271
-
-/-! ## A291271.P2916363107853972136
-
-`(n-cos((n+2)*π)-cos((n+2)*π/2))/2`
--/
-
-namespace A291271.P2916363107853972136
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ((n : ℝ) - Real.cos ((n + 2 : ℝ) * Real.pi) - Real.cos ((n + 2 : ℝ) * Real.pi / 2)) / 2
-
-end
-
-end A291271.P2916363107853972136
-
-namespace A291271
-
-/-- `(n-cos((n+2)*π)-cos((n+2)*π/2))/2` -/
-def P2916363107853972136.Spec : Prop :=
-  ∀ n, P2916363107853972136.a n = (A291271 (n + 2) : ℝ)
 
 end A291271
 

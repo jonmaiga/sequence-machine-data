@@ -86,7 +86,6 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
-import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
@@ -14908,26 +14907,22 @@ The programs for A000166, the canonical program `A000166.P17301805902585999237` 
 The definition of A000166 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A000166.anchor (n : ℕ) : A000166 n = (numDerangements n : ℤ)` in `Proof.A000.A000166`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A000166.P3721594658710465623
+/-! ## A000166.P17301805902585999237
 
-`n*a(n-1)+(-1)^n` with `a(0)=1, a(1)=0, a(2)=1`
+`n*a(n-1)+(-1)^n` with `a(0)=1`
+
+The canonical program, it is in `Seq.B000.C000`.
 -/
-
-namespace A000166.P3721594658710465623
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1] fun n a =>
-  (n : ℤ) * a (n - 1) + (-1) ^ n
-
-end
-
-end A000166.P3721594658710465623
 
 namespace A000166
 
 /-- `n*a(n-1)+(-1)^n` -/
-def P3721594658710465623.Spec : Prop :=
-  ∀ n, P3721594658710465623.a n = A000166 n
+def P17301805902585999237.Spec : Prop :=
+  ∀ n, P17301805902585999237.a n = A000166 n
+
+theorem P17301805902585999237.correct : P17301805902585999237.Spec := by
+  intro n
+  simp only [A000166]
 
 end A000166
 
@@ -15144,25 +15139,6 @@ namespace A000166
 /-- `(-1)^n+a(n-1)/n^(-1)` -/
 def P7943442621941494134.Spec : Prop :=
   ∀ n, P7943442621941494134.a n = (A000166 n : ℚ)
-
-end A000166
-
-/-! ## A000166.P17301805902585999237
-
-`n*a(n-1)+(-1)^n` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C000`.
--/
-
-namespace A000166
-
-/-- `n*a(n-1)+(-1)^n` -/
-def P17301805902585999237.Spec : Prop :=
-  ∀ n, P17301805902585999237.a n = A000166 n
-
-theorem P17301805902585999237.correct : P17301805902585999237.Spec := by
-  intro n
-  simp only [A000166]
 
 end A000166
 
@@ -17576,6 +17552,32 @@ def P4189330218027043519.Spec : Prop :=
 
 end A000188
 
+/-! ## A000188.P11380635516510880108
+
+`∑{#}[n, A010052((n+1)*#)]`
+-/
+
+namespace A000188.P11380635516510880108
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), A010052 ((n + 1) * k)
+
+end
+
+end A000188.P11380635516510880108
+
+namespace A000188
+
+/-- `∑{#}[n, A010052((n+1)*#)]` -/
+def P11380635516510880108.Spec : Prop :=
+  ∀ n, P11380635516510880108.a n = A000188 (n + 1)
+
+end A000188
+
 /-! ## A000188.P18128357374562736993
 
 `∏{p}[n+1, #^val(n+1, #²)]`
@@ -17923,29 +17925,6 @@ namespace A000188
 /-- `A003557(A355261(n+1))` -/
 def P1022732098810510745.Spec : Prop :=
   ∀ n, P1022732098810510745.a n = A000188 (n + 1)
-
-end A000188
-
-/-! ## A000188.P10976319597505099387
-
-`A229297(A214682(n+1))`
--/
-
-namespace A000188.P10976319597505099387
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A229297 (A214682 (n + 1)).toNat
-
-end
-
-end A000188.P10976319597505099387
-
-namespace A000188
-
-/-- `A229297(A214682(n+1))` -/
-def P10976319597505099387.Spec : Prop :=
-  ∀ n, P10976319597505099387.a n = A000188 (n + 1)
 
 end A000188
 

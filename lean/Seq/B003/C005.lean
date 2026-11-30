@@ -13525,28 +13525,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A331671.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A332220.P15777178191920930137
+/-! ## A332220.P2393649498383612153
 
-`A332219(n+1)+a(n-1)` with `a(0)=0`
+`A332219(n+1)+a(n-1)` with `a(0)=0, a(1)=1`
 -/
 
-namespace A332220.P15777178191920930137
+namespace A332220.P2393649498383612153
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
   A332219 (n + 1) + a (n - 1)
 
 end
 
-end A332220.P15777178191920930137
+end A332220.P2393649498383612153
 
 noncomputable section
 
 /-- A332220: a(n) is the number of Mersenne exponents (terms of A000043) <= n.
 
-Offset 1, canonical program `A332220.P15777178191920930137`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A332219, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+Offset 1, canonical program `A332220.P2393649498383612153`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A332219, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A332220 (n : ℕ) : ℤ :=
-  A332220.P15777178191920930137.a (n - 1)
+  A332220.P2393649498383612153.a (n - 1)
 
 end
 

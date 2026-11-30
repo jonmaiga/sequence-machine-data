@@ -716,6 +716,52 @@ theorem P12669965523607535163.correct : P12669965523607535163.Spec := by
 
 end A168301
 
+/-! ## A168301.P17831940867888512635
+
+`A168328(n+1)+1`
+-/
+
+namespace A168301.P17831940867888512635
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168328 (n + 1) + 1
+
+end
+
+end A168301.P17831940867888512635
+
+namespace A168301
+
+/-- `A168328(n+1)+1` -/
+def P17831940867888512635.Spec : Prop :=
+  ∀ n, P17831940867888512635.a n = A168301 (n + 1)
+
+end A168301
+
+/-! ## A168301.P2367149178493994034
+
+`A168286(n+1)-1`
+-/
+
+namespace A168301.P2367149178493994034
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168286 (n + 1) - 1
+
+end
+
+end A168301.P2367149178493994034
+
+namespace A168301
+
+/-- `A168286(n+1)-1` -/
+def P2367149178493994034.Spec : Prop :=
+  ∀ n, P2367149178493994034.a n = A168301 (n + 1)
+
+end A168301
+
 /-! ## A168301.P14090869084138171870
 
 `6+a(n-2)` with `a(0)=1, a(1)=7`
@@ -1091,52 +1137,6 @@ namespace A168301
 /-- `∑[3*2*and(1, n)]+1` -/
 def P10692157386463568267.Spec : Prop :=
   ∀ n, (P10692157386463568267.a n : ℤ) = A168301 (n + 1)
-
-end A168301
-
-/-! ## A168301.P17831940867888512635
-
-`A168328(n+1)+1`
--/
-
-namespace A168301.P17831940867888512635
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168328 (n + 1) + 1
-
-end
-
-end A168301.P17831940867888512635
-
-namespace A168301
-
-/-- `A168328(n+1)+1` -/
-def P17831940867888512635.Spec : Prop :=
-  ∀ n, P17831940867888512635.a n = A168301 (n + 1)
-
-end A168301
-
-/-! ## A168301.P2367149178493994034
-
-`A168286(n+1)-1`
--/
-
-namespace A168301.P2367149178493994034
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168286 (n + 1) - 1
-
-end
-
-end A168301.P2367149178493994034
-
-namespace A168301
-
-/-- `A168286(n+1)-1` -/
-def P2367149178493994034.Spec : Prop :=
-  ∀ n, P2367149178493994034.a n = A168301 (n + 1)
 
 end A168301
 

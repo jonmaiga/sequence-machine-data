@@ -26,7 +26,6 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
@@ -1731,32 +1730,49 @@ def P12849352123746436374.Spec : Prop :=
 
 end A240434
 
-/-! ## A240434.P2954670085939969015
+/-! ## A240434.P4603487297086824636
 
-`2^n*∑[∑[n]+n]`
+`2^(n-1)*n*(5+6*n+n²)/3`
 -/
 
-namespace A240434.P2954670085939969015
+namespace A240434.P4603487297086824636
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j + n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ n * (∑ j ∈ Finset.range (n + 1), f1 j)
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * (n : ℚ) * (5 + 6 * n + n ^ 2 : ℚ) / 3
 
 end
 
-end A240434.P2954670085939969015
+end A240434.P4603487297086824636
 
 namespace A240434
 
-/-- `2^n*∑[∑[n]+n]` -/
-def P2954670085939969015.Spec : Prop :=
-  ∀ n, (P2954670085939969015.a n : ℤ) = A240434 n
+/-- `2^(n-1)*n*(5+6*n+n²)/3` -/
+def P4603487297086824636.Spec : Prop :=
+  ∀ n, P4603487297086824636.a n = (A240434 n : ℚ)
+
+end A240434
+
+/-! ## A240434.P13085230096827763887
+
+`ogf((4x-4x^2)/(1-8x+24x^2-32x^3+16x^4))`
+-/
+
+namespace A240434.P13085230096827763887
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 4, -4] [1, -8, 24, -32, 16] n
+
+end
+
+end A240434.P13085230096827763887
+
+namespace A240434
+
+/-- `ogf((4x-4x^2)/(1-8x+24x^2-32x^3+16x^4))` -/
+def P13085230096827763887.Spec : Prop :=
+  ∀ n, P13085230096827763887.a n = A240434 n
 
 end A240434
 
@@ -2155,29 +2171,6 @@ namespace A240434
 /-- `A087076(n+1)-(A087076(n)+A001793(n+1))` -/
 def P17983362931067728220.Spec : Prop :=
   ∀ n, P17983362931067728220.a n = A240434 n
-
-end A240434
-
-/-! ## A240434.P13085230096827763887
-
-`ogf((4x-4x^2)/(1-8x+24x^2-32x^3+16x^4))`
--/
-
-namespace A240434.P13085230096827763887
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 4, -4] [1, -8, 24, -32, 16] n
-
-end
-
-end A240434.P13085230096827763887
-
-namespace A240434
-
-/-- `ogf((4x-4x^2)/(1-8x+24x^2-32x^3+16x^4))` -/
-def P13085230096827763887.Spec : Prop :=
-  ∀ n, P13085230096827763887.a n = A240434 n
 
 end A240434
 
@@ -6647,6 +6640,35 @@ def P1904969465434587503.Spec : Prop :=
 
 end A240478
 
+/-! ## A240478.P1033342525505945561
+
+`3*a(n-1)+a(n-2)-2*a(n-4)` with `a(0)=2, a(1)=8, a(2)=25, a(3)=81`
+-/
+
+namespace A240478.P1033342525505945561
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 8, 25, 81] fun n a =>
+  3 * a (n - 1) + a (n - 2) - 2 * a (n - 4)
+
+end
+
+end A240478.P1033342525505945561
+
+namespace A240478
+
+/-- `3*a(n-1)+a(n-2)-2*a(n-4)` -/
+def P1033342525505945561.Spec : Prop :=
+  ∀ n, P1033342525505945561.a n = A240478 (n + 1)
+
+theorem P1033342525505945561.correct : P1033342525505945561.Spec := by
+  intro n
+  simp only [A240478, Nat.add_sub_cancel, A240478.P1033342525505945561.a, A240478.P8953745881626807929.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A240478
+
 /-! ## A240478.P8953745881626807929
 
 `3*a(n-1)+a(n-2)-2*a(n-4)` with `a(0)=2, a(1)=8, a(2)=25, a(3)=81`
@@ -6715,32 +6737,6 @@ namespace A240478
 /-- `A281469(∑[2+n])` -/
 def P2236787461027856495.Spec : Prop :=
   ∀ n, P2236787461027856495.a n = A240478 (n + 1)
-
-end A240478
-
-/-! ## A240478.P14892813094588258449
-
-`record[A281469(abs(A201163(n)))]`
--/
-
-namespace A240478.P14892813094588258449
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A281469 |A201163 n|.toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A240478.P14892813094588258449
-
-namespace A240478
-
-/-- `record[A281469(abs(A201163(n)))]` -/
-def P14892813094588258449.Spec : Prop :=
-  ∀ n, P14892813094588258449.a n = A240478 (n + 1)
 
 end A240478
 

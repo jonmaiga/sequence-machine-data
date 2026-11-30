@@ -814,6 +814,75 @@ The programs for A247727, the canonical program `A247727.P1820377216581337255` i
 The definition of A247727 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A247727.P2660404566672616523
+
+`ogf((8+8x+8x^2)/(1-5x+10x^2-10x^3+5x^4-x^5))`
+-/
+
+namespace A247727.P2660404566672616523
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [8, 8, 8] [1, -5, 10, -10, 5, -1] n
+
+end
+
+end A247727.P2660404566672616523
+
+namespace A247727
+
+/-- `ogf((8+8x+8x^2)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
+def P2660404566672616523.Spec : Prop :=
+  ∀ n, P2660404566672616523.a n = A247727 (n + 1)
+
+end A247727
+
+/-! ## A247727.P17719375960308719092
+
+`(n+1)^4+2*(n+1)^3+3*(n+1)²+2*(n+1)`
+-/
+
+namespace A247727.P17719375960308719092
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n + 1) ^ 4 + 2 * (n + 1) ^ 3 + 3 * (n + 1) ^ 2 + 2 * (n + 1)
+
+end
+
+end A247727.P17719375960308719092
+
+namespace A247727
+
+/-- `(n+1)^4+2*(n+1)^3+3*(n+1)²+2*(n+1)` -/
+def P17719375960308719092.Spec : Prop :=
+  ∀ n, (P17719375960308719092.a n : ℤ) = A247727 (n + 1)
+
+end A247727
+
+/-! ## A247727.P11924812954014487788
+
+`5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=8, a(1)=48, a(2)=168, a(3)=440, a(4)=960`
+-/
+
+namespace A247727.P11924812954014487788
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [8, 48, 168, 440, 960] fun n a =>
+  5 * a (n - 1) - 10 * a (n - 2) + 10 * a (n - 3) - 5 * a (n - 4) + a (n - 5)
+
+end
+
+end A247727.P11924812954014487788
+
+namespace A247727
+
+/-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
+def P11924812954014487788.Spec : Prop :=
+  ∀ n, P11924812954014487788.a n = A247727 (n + 1)
+
+end A247727
+
 /-! ## A247727.P1820377216581337255
 
 `8*C(1+∑[1+n], 2)`
@@ -830,29 +899,6 @@ def P1820377216581337255.Spec : Prop :=
 theorem P1820377216581337255.correct : P1820377216581337255.Spec := by
   intro n
   simp only [A247727, Nat.add_sub_cancel]
-
-end A247727
-
-/-! ## A247727.P14864140056951120259
-
-`(3+n*(3+n))²-1`
--/
-
-namespace A247727.P14864140056951120259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((3 + n * (3 + n)) ^ 2 : ℤ) - 1
-
-end
-
-end A247727.P14864140056951120259
-
-namespace A247727
-
-/-- `(3+n*(3+n))²-1` -/
-def P14864140056951120259.Spec : Prop :=
-  ∀ n, P14864140056951120259.a n = A247727 (n + 1)
 
 end A247727
 
@@ -937,29 +983,6 @@ namespace A247727
 /-- `∑[lcm(2, Δ[(n²+1+n)²])]` -/
 def P5748241416048121545.Spec : Prop :=
   ∀ n, (P5748241416048121545.a n : ℤ) = A247727 (n + 1)
-
-end A247727
-
-/-! ## A247727.P2660404566672616523
-
-`ogf((8+8x+8x^2)/(1-5x+10x^2-10x^3+5x^4-x^5))`
--/
-
-namespace A247727.P2660404566672616523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [8, 8, 8] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A247727.P2660404566672616523
-
-namespace A247727
-
-/-- `ogf((8+8x+8x^2)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
-def P2660404566672616523.Spec : Prop :=
-  ∀ n, P2660404566672616523.a n = A247727 (n + 1)
 
 end A247727
 
@@ -1058,29 +1081,6 @@ namespace A247727
 /-- `(n+2)*∑[lcm(n, 2*n+1)+(n+2)²]` -/
 def P1395886028967742539.Spec : Prop :=
   ∀ n, (P1395886028967742539.a n : ℤ) = A247727 (n + 1)
-
-end A247727
-
-/-! ## A247727.P11924812954014487788
-
-`5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=8, a(1)=48, a(2)=168, a(3)=440, a(4)=960`
--/
-
-namespace A247727.P11924812954014487788
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [8, 48, 168, 440, 960] fun n a =>
-  5 * a (n - 1) - 10 * a (n - 2) + 10 * a (n - 3) - 5 * a (n - 4) + a (n - 5)
-
-end
-
-end A247727.P11924812954014487788
-
-namespace A247727
-
-/-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
-def P11924812954014487788.Spec : Prop :=
-  ∀ n, P11924812954014487788.a n = A247727 (n + 1)
 
 end A247727
 

@@ -3190,25 +3190,6 @@ The programs for A339136, the canonical program `A339136.P15022024842046345411` 
 The definition of A339136 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 208 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A339136.P15022024842046345411
-
-`∑[6*3^n-5]`
-
-The canonical program, it is in `Seq.B000.C047`.
--/
-
-namespace A339136
-
-/-- `∑[6*3^n-5]` -/
-def P15022024842046345411.Spec : Prop :=
-  ∀ n, P15022024842046345411.a n = A339136 (n + 1)
-
-theorem P15022024842046345411.correct : P15022024842046345411.Spec := by
-  intro n
-  simp only [A339136, Nat.add_sub_cancel]
-
-end A339136
-
 /-! ## A339136.P4847893133581543883
 
 `ogf((1+9x)/(1-5x+7x^2-3x^3))`
@@ -3229,6 +3210,25 @@ namespace A339136
 /-- `ogf((1+9x)/(1-5x+7x^2-3x^3))` -/
 def P4847893133581543883.Spec : Prop :=
   ∀ n, P4847893133581543883.a n = A339136 (n + 1)
+
+end A339136
+
+/-! ## A339136.P15022024842046345411
+
+`∑[6*3^n-5]`
+
+The canonical program, it is in `Seq.B000.C047`.
+-/
+
+namespace A339136
+
+/-- `∑[6*3^n-5]` -/
+def P15022024842046345411.Spec : Prop :=
+  ∀ n, P15022024842046345411.a n = A339136 (n + 1)
+
+theorem P15022024842046345411.correct : P15022024842046345411.Spec := by
+  intro n
+  simp only [A339136, Nat.add_sub_cancel]
 
 end A339136
 
@@ -7558,25 +7558,6 @@ The programs for A339196, the canonical program `A339196.P11634121647790676471` 
 The definition of A339196 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A339196.P11634121647790676471
-
-`∑[2^(4+n)-9]`
-
-The canonical program, it is in `Seq.B000.C047`.
--/
-
-namespace A339196
-
-/-- `∑[2^(4+n)-9]` -/
-def P11634121647790676471.Spec : Prop :=
-  ∀ n, P11634121647790676471.a n = A339196 (n + 2)
-
-theorem P11634121647790676471.correct : P11634121647790676471.Spec := by
-  intro n
-  simp only [A339196, Nat.add_sub_cancel]
-
-end A339196
-
 /-! ## A339196.P2132042407293539927
 
 `ogf((7+2x)/(1-4x+5x^2-2x^3))`
@@ -7597,6 +7578,25 @@ namespace A339196
 /-- `ogf((7+2x)/(1-4x+5x^2-2x^3))` -/
 def P2132042407293539927.Spec : Prop :=
   ∀ n, P2132042407293539927.a n = A339196 (n + 2)
+
+end A339196
+
+/-! ## A339196.P11634121647790676471
+
+`∑[2^(4+n)-9]`
+
+The canonical program, it is in `Seq.B000.C047`.
+-/
+
+namespace A339196
+
+/-- `∑[2^(4+n)-9]` -/
+def P11634121647790676471.Spec : Prop :=
+  ∀ n, P11634121647790676471.a n = A339196 (n + 2)
+
+theorem P11634121647790676471.correct : P11634121647790676471.Spec := by
+  intro n
+  simp only [A339196, Nat.add_sub_cancel]
 
 end A339196
 

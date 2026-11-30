@@ -617,6 +617,29 @@ The programs for A330910, the canonical program `A330910.P2635866154727714981` i
 The definition of A330910 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 813 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A330910.P10618060552029600125
+
+`ogf(x/(1-3x+3x^2-x^3-x^5+2x^6-x^7))`
+-/
+
+namespace A330910.P10618060552029600125
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1] [1, -3, 3, -1, 0, -1, 2, -1] n
+
+end
+
+end A330910.P10618060552029600125
+
+namespace A330910
+
+/-- `ogf(x/(1-3x+3x^2-x^3-x^5+2x^6-x^7))` -/
+def P10618060552029600125.Spec : Prop :=
+  ∀ n, P10618060552029600125.a n = A330910 n
+
+end A330910
+
 /-! ## A330910.P2635866154727714981
 
 `a(n-1)+a(n-5)+n` with `a(0)=0, a(1)=1, a(2)=3, a(3)=6, a(4)=10`
@@ -772,29 +795,6 @@ namespace A330910
 /-- `∑[∑[A003520(n)]-A003520(n)]` -/
 def P16584882424010564513.Spec : Prop :=
   ∀ n, P16584882424010564513.a n = A330910 n
-
-end A330910
-
-/-! ## A330910.P10618060552029600125
-
-`ogf(x/(1-3x+3x^2-x^3-x^5+2x^6-x^7))`
--/
-
-namespace A330910.P10618060552029600125
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1] [1, -3, 3, -1, 0, -1, 2, -1] n
-
-end
-
-end A330910.P10618060552029600125
-
-namespace A330910
-
-/-- `ogf(x/(1-3x+3x^2-x^3-x^5+2x^6-x^7))` -/
-def P10618060552029600125.Spec : Prop :=
-  ∀ n, P10618060552029600125.a n = A330910 n
 
 end A330910
 

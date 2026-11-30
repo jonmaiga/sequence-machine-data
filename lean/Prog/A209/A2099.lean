@@ -5614,6 +5614,29 @@ The programs for A209962, the canonical program `A209962.P11261759672121909528` 
 The definition of A209962 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 122 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A209962.P10168195415141838135
+
+`ogf((9x^2+18x^3)/(1-16x+83x^2-132x^3-56x^4+88x^5+32x^6))`
+-/
+
+namespace A209962.P10168195415141838135
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 9, 18] [1, -16, 83, -132, -56, 88, 32] n
+
+end
+
+end A209962.P10168195415141838135
+
+namespace A209962
+
+/-- `ogf((9x^2+18x^3)/(1-16x+83x^2-132x^3-56x^4+88x^5+32x^6))` -/
+def P10168195415141838135.Spec : Prop :=
+  ∀ n, P10168195415141838135.a n = A209962 (n + 1)
+
+end A209962
+
 /-! ## A209962.P11261759672121909528
 
 `A209841(n+1)-A209822(n+1)`
@@ -5653,29 +5676,6 @@ namespace A209962
 /-- `A209841(n+1)-ceil(A233020(n+2)/2)` -/
 def P6350047176782842042.Spec : Prop :=
   ∀ n, P6350047176782842042.a n = A209962 (n + 1)
-
-end A209962
-
-/-! ## A209962.P10168195415141838135
-
-`ogf((9x^2+18x^3)/(1-16x+83x^2-132x^3-56x^4+88x^5+32x^6))`
--/
-
-namespace A209962.P10168195415141838135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 9, 18] [1, -16, 83, -132, -56, 88, 32] n
-
-end
-
-end A209962.P10168195415141838135
-
-namespace A209962
-
-/-- `ogf((9x^2+18x^3)/(1-16x+83x^2-132x^3-56x^4+88x^5+32x^6))` -/
-def P10168195415141838135.Spec : Prop :=
-  ∀ n, P10168195415141838135.a n = A209962 (n + 1)
 
 end A209962
 

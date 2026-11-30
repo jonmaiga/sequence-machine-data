@@ -1372,25 +1372,6 @@ The programs for A159225, the canonical program `A159225.P9455546201784334909` i
 The definition of A159225 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A159225.P9455546201784334909
-
-`A159217(n+2)+(2*A052955(n))²`
-
-The canonical program, it is in `Seq.B001.C007`.
--/
-
-namespace A159225
-
-/-- `A159217(n+2)+(2*A052955(n))²` -/
-def P9455546201784334909.Spec : Prop :=
-  ∀ n, P9455546201784334909.a n = A159225 (n + 2)
-
-theorem P9455546201784334909.correct : P9455546201784334909.Spec := by
-  intro n
-  simp only [A159225, Nat.add_sub_cancel]
-
-end A159225
-
 /-! ## A159225.P12663276817822480073
 
 `ogf((7+17x-13x^2-20x^3+12x^4)/(1-x-6x^2+6x^3+8x^4-8x^5))`
@@ -1411,6 +1392,25 @@ namespace A159225
 /-- `ogf((7+17x-13x^2-20x^3+12x^4)/(1-x-6x^2+6x^3+8x^4-8x^5))` -/
 def P12663276817822480073.Spec : Prop :=
   ∀ n, P12663276817822480073.a n = A159225 (n + 2)
+
+end A159225
+
+/-! ## A159225.P9455546201784334909
+
+`A159217(n+2)+(2*A052955(n))²`
+
+The canonical program, it is in `Seq.B001.C007`.
+-/
+
+namespace A159225
+
+/-- `A159217(n+2)+(2*A052955(n))²` -/
+def P9455546201784334909.Spec : Prop :=
+  ∀ n, P9455546201784334909.a n = A159225 (n + 2)
+
+theorem P9455546201784334909.correct : P9455546201784334909.Spec := by
+  intro n
+  simp only [A159225, Nat.add_sub_cancel]
 
 end A159225
 

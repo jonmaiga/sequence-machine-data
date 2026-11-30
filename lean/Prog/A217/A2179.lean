@@ -68,6 +68,7 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C001
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -1985,6 +1986,24 @@ end A217923.P12658622617839114379
 The programs for A217924, there is no canonical definition to state claims against.
 -/
 
+/-! ## A217924.P11149260824545595163
+
+`∑{#}[2^n-1, A372205(#)]`
+-/
+
+namespace A217924.P11149260824545595163
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, A372205 k
+
+end
+
+end A217924.P11149260824545595163
+
 /-! ## A217924.P16053658959414043491
 
 `∑{#}[n, C(n, #)*A194689(#)]`
@@ -2035,21 +2054,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A217924.P13070529878186198645
-
-/-! ## A217924.P14223131158900720412
-
-`A194689(n)+A004526(A194689(n+1))`
--/
-
-namespace A217924.P14223131158900720412
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A194689 n + A004526 (A194689 (n + 1)).toNat
-
-end
-
-end A217924.P14223131158900720412
 
 /-!
 # A217925: G.f. A(x) satisfies A(x) = 1 + x*A(x)*A(x^2)^2.
@@ -3742,20 +3746,20 @@ end
 
 end A217948.P7825440246019796011
 
-/-! ## A217948.P8384821942682803309
+/-! ## A217948.P12634698508073989819
 
-`1+A001122(n+1)`
+`A001122(n+1)+1`
 -/
 
-namespace A217948.P8384821942682803309
+namespace A217948.P12634698508073989819
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 + A001122 (n + 1)
+  A001122 (n + 1) + 1
 
 end
 
-end A217948.P8384821942682803309
+end A217948.P12634698508073989819
 
 /-! ## A217948.P1398985342874617529
 

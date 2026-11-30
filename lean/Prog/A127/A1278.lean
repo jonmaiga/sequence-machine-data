@@ -1105,6 +1105,29 @@ def P1283349887769768592.Spec : Prop :=
 
 end A127804
 
+/-! ## A127804.P18037606618314268689
+
+`1+A187767(n+1)`
+-/
+
+namespace A127804.P18037606618314268689
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  1 + A187767 (n + 1)
+
+end
+
+end A127804.P18037606618314268689
+
+namespace A127804
+
+/-- `1+A187767(n+1)` -/
+def P18037606618314268689.Spec : Prop :=
+  ∀ n, P18037606618314268689.a n = A127804 n
+
+end A127804
+
 /-! ## A127804.P3632461385281715389
 
 `2^n+a(floor(n/2))*n%2` with `a(0)=1`
@@ -1460,29 +1483,6 @@ namespace A127804
 /-- `Δ[∑[A045654(n)]/2]` -/
 def P12449042457429764355.Spec : Prop :=
   ∀ n, P12449042457429764355.a n = (A127804 n : ℚ)
-
-end A127804
-
-/-! ## A127804.P18037606618314268689
-
-`1+A187767(n+1)`
--/
-
-namespace A127804.P18037606618314268689
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 + A187767 (n + 1)
-
-end
-
-end A127804.P18037606618314268689
-
-namespace A127804
-
-/-- `1+A187767(n+1)` -/
-def P18037606618314268689.Spec : Prop :=
-  ∀ n, P18037606618314268689.a n = A127804 n
 
 end A127804
 
@@ -6395,27 +6395,73 @@ end A127853.P14097391104758146994
 /-!
 # A127854: Largest number k such that k^2 divides A007781(6n+1).
 
-The programs for A127854, the canonical program `A127854.P873467029589218199` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127854 has offset 1).
+The programs for A127854, the canonical program `A127854.P321861941678813418` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127854 has offset 1).
 
 The definition of A127854 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A127854.P873467029589218199
+/-! ## A127854.P321861941678813418
 
-`∑[18+24*n]+1`
+`ogf((19+4x+x^2)/(1-3x+3x^2-x^3))`
 
 The canonical program, it is in `Seq.B000.C022`.
 -/
 
 namespace A127854
 
-/-- `∑[18+24*n]+1` -/
-def P873467029589218199.Spec : Prop :=
-  ∀ n, (P873467029589218199.a n : ℤ) = A127854 (n + 1)
+/-- `ogf((19+4x+x^2)/(1-3x+3x^2-x^3))` -/
+def P321861941678813418.Spec : Prop :=
+  ∀ n, P321861941678813418.a n = A127854 (n + 1)
 
-theorem P873467029589218199.correct : P873467029589218199.Spec := by
+theorem P321861941678813418.correct : P321861941678813418.Spec := by
   intro n
   simp only [A127854, Nat.add_sub_cancel]
+
+end A127854
+
+/-! ## A127854.P12008497413394870772
+
+`12*(n+1)²+6*(n+1)+1`
+-/
+
+namespace A127854.P12008497413394870772
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  12 * (n + 1) ^ 2 + 6 * (n + 1) + 1
+
+end
+
+end A127854.P12008497413394870772
+
+namespace A127854
+
+/-- `12*(n+1)²+6*(n+1)+1` -/
+def P12008497413394870772.Spec : Prop :=
+  ∀ n, (P12008497413394870772.a n : ℤ) = A127854 (n + 1)
+
+end A127854
+
+/-! ## A127854.P1690985705243728068
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=19, a(1)=61, a(2)=127`
+-/
+
+namespace A127854.P1690985705243728068
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [19, 61, 127] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A127854.P1690985705243728068
+
+namespace A127854
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P1690985705243728068.Spec : Prop :=
+  ∀ n, P1690985705243728068.a n = A127854 (n + 1)
 
 end A127854
 
@@ -6500,29 +6546,6 @@ namespace A127854
 /-- `xor(1, ∑[record[6*xor(3, n)]])` -/
 def P14428285017566886693.Spec : Prop :=
   ∀ n, (P14428285017566886693.a n : ℤ) = A127854 (n + 1)
-
-end A127854
-
-/-! ## A127854.P321861941678813418
-
-`ogf((19+4x+x^2)/(1-3x+3x^2-x^3))`
--/
-
-namespace A127854.P321861941678813418
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [19, 4, 1] [1, -3, 3, -1] n
-
-end
-
-end A127854.P321861941678813418
-
-namespace A127854
-
-/-- `ogf((19+4x+x^2)/(1-3x+3x^2-x^3))` -/
-def P321861941678813418.Spec : Prop :=
-  ∀ n, P321861941678813418.a n = A127854 (n + 1)
 
 end A127854
 
@@ -6875,32 +6898,6 @@ namespace A127854
 /-- `A164016(2*(n+1))/6` -/
 def P508340619641212461.Spec : Prop :=
   ∀ n, P508340619641212461.a n = (A127854 (n + 1) : ℚ)
-
-end A127854
-
-/-! ## A127854.P15751566626197456630
-
-`Δ[abs(A232599(2*n+1))]`
--/
-
-namespace A127854.P15751566626197456630
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |A232599 (2 * n + 1)|
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A127854.P15751566626197456630
-
-namespace A127854
-
-/-- `Δ[abs(A232599(2*n+1))]` -/
-def P15751566626197456630.Spec : Prop :=
-  ∀ n, P15751566626197456630.a n = A127854 (n + 1)
 
 end A127854
 

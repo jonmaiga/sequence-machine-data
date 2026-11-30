@@ -1986,21 +1986,6 @@ end A361824.P6450289903467046708
 The programs for A361826, there is no canonical definition to state claims against.
 -/
 
-/-! ## A361826.P1830662394386260085
-
-`or(1, floor((1+n)²/π))`
--/
-
-namespace A361826.P1830662394386260085
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 ⌊((1 + n) ^ 2 : ℝ) / Real.pi⌋
-
-end
-
-end A361826.P1830662394386260085
-
 /-! ## A361826.P8075207971740016886
 
 `2*floor((n+1)²/(2*π))+1`
@@ -2015,6 +2000,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A361826.P8075207971740016886
+
+/-! ## A361826.P1830662394386260085
+
+`or(1, floor((1+n)²/π))`
+-/
+
+namespace A361826.P1830662394386260085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor 1 ⌊((1 + n) ^ 2 : ℝ) / Real.pi⌋
+
+end
+
+end A361826.P1830662394386260085
 
 /-! ## A361826.P17434109355930134036
 

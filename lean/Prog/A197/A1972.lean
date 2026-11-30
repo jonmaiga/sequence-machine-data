@@ -765,6 +765,35 @@ def P3475187905933548679.Spec : Prop :=
 
 end A197211
 
+/-! ## A197211.P4513567563028507644
+
+`a(n-1)+a(n-2)+2*a(n-3)+a(n-5)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=8, a(4)=18`
+-/
+
+namespace A197211.P4513567563028507644
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 5, 8, 18] fun n a =>
+  a (n - 1) + a (n - 2) + 2 * a (n - 3) + a (n - 5)
+
+end
+
+end A197211.P4513567563028507644
+
+namespace A197211
+
+/-- `a(n-1)+a(n-2)+2*a(n-3)+a(n-5)` -/
+def P4513567563028507644.Spec : Prop :=
+  ∀ n, (P4513567563028507644.a n : ℤ) = A197211 (n + 1)
+
+theorem P4513567563028507644.correct : P4513567563028507644.Spec := by
+  intro n
+  simp only [A197211, Nat.add_sub_cancel, A197211.P4513567563028507644.a, A197211.P7418357946200209690.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A197211
+
 /-! ## A197211.P7418357946200209690
 
 `a(n-1)+a(n-2)+2*a(n-3)+a(n-5)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=8, a(4)=18`
@@ -836,32 +865,6 @@ namespace A197211
 /-- `A197342(∑[n+1]+2)` -/
 def P9271914333595609201.Spec : Prop :=
   ∀ n, P9271914333595609201.a n = A197211 (n + 1)
-
-end A197211
-
-/-! ## A197211.P13532109233030247268
-
-`record[A197342(A252460(n+1))]`
--/
-
-namespace A197211.P13532109233030247268
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A197342 (A252460 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A197211.P13532109233030247268
-
-namespace A197211
-
-/-- `record[A197342(A252460(n+1))]` -/
-def P13532109233030247268.Spec : Prop :=
-  ∀ n, P13532109233030247268.a n = A197211 (n + 1)
 
 end A197211
 

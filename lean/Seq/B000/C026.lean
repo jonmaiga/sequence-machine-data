@@ -8163,34 +8163,34 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n^(n+3)-(n+3)^n` (program `A153217.P8887866137795617164`, by `A153217.P8887866137795617164.correct`). Lean does not check the parsing of the name. -/
 def A153217.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A153229.P2548032963622578929
+/-! ## A153229.P10801622585969919620
 
-`(n-1)*a(n-2)+(n-2)*a(n-1)` with `a(0)=0, a(1)=1`
+`(n-1)*a(n-2)+(n-2)*a(n-1)` with `a(0)=0, a(1)=1, a(2)=0, a(3)=2`
 
 The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
 
-namespace A153229.P2548032963622578929
+namespace A153229.P10801622585969919620
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 0, 2] fun n a =>
   ((n : ℤ) - 1) * a (n - 2) + ((n : ℤ) - 2) * a (n - 1)
 
 end
 
-end A153229.P2548032963622578929
+end A153229.P10801622585969919620
 
 noncomputable section
 
 /-- A153229: a(0) = 0, a(1) = 1, and for n >= 2, a(n) = (n-1) * a(n-2) + (n-2) * a(n-1).
 
-Offset 0, canonical program `A153229.P2548032963622578929`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n-1)*a(n-2)+(n-2)*a(n-1)` (program `A153229.P2548032963622578929`, by `A153229.P2548032963622578929.correct`). Lean does not check the parsing of the name. -/
+Offset 0, canonical program `A153229.P10801622585969919620`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n-1)*a(n-2)+(n-2)*a(n-1)` (program `A153229.P10801622585969919620`, by `A153229.P10801622585969919620.correct`). Lean does not check the parsing of the name. -/
 def A153229 (n : ℕ) : ℤ :=
-  A153229.P2548032963622578929.a n
+  A153229.P10801622585969919620.a n
 
 end
 
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n-1)*a(n-2)+(n-2)*a(n-1)` (program `A153229.P2548032963622578929`, by `A153229.P2548032963622578929.correct`). Lean does not check the parsing of the name. -/
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n-1)*a(n-2)+(n-2)*a(n-1)` (program `A153229.P10801622585969919620`, by `A153229.P10801622585969919620.correct`). Lean does not check the parsing of the name. -/
 def A153229.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A153234.P11141160491710891728
@@ -26343,28 +26343,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2375 terms. -/
 def A144698.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A144750.P13160231951552913500
+/-! ## A144750.P17198172111221633090
 
-`dr(2*a(n-3))` with `a(0)=1, a(1)=8, a(2)=7`
+`ogf((1+8x+6x^2-7x^3-8x^4-3x^5+4x^6+8x^7)/(1-x^2-x^3+x^5+x^6-x^8))`
 -/
 
-namespace A144750.P13160231951552913500
+namespace A144750.P17198172111221633090
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 8, 7] fun n a =>
-  SequenceMachineLib.digitalRoot (2 * a (n - 3) : ℤ)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 8, 6, -7, -8, -3, 4, 8] [1, 0, -1, -1, 0, 1, 1, 0, -1] n
 
 end
 
-end A144750.P13160231951552913500
+end A144750.P17198172111221633090
 
 noncomputable section
 
 /-- A144750: A098777 mod 9.
 
-Offset 0, canonical program `A144750.P13160231951552913500`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 0, canonical program `A144750.P17198172111221633090`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A144750 (n : ℕ) : ℤ :=
-  (A144750.P13160231951552913500.a n : ℤ)
+  A144750.P17198172111221633090.a n
 
 end
 

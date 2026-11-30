@@ -6202,6 +6202,25 @@ The programs for A301657, the canonical program `A301657.P3574502693626326285` i
 The definition of A301657 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 378 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301657.P3574502693626326285
+
+`2*a(n-1)-a(n-4)` with `a(0)=3, a(1)=4, a(2)=6, a(3)=9`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A301657
+
+/-- `2*a(n-1)-a(n-4)` -/
+def P3574502693626326285.Spec : Prop :=
+  ∀ n, P3574502693626326285.a n = A301657 (n + 1)
+
+theorem P3574502693626326285.correct : P3574502693626326285.Spec := by
+  intro n
+  simp only [A301657, Nat.add_sub_cancel]
+
+end A301657
+
 /-! ## A301657.P6309765991939683539
 
 `ogf((-3+2x+2x^2+3x^3)/(-1+2x-x^4))`
@@ -6222,25 +6241,6 @@ namespace A301657
 /-- `ogf((-3+2x+2x^2+3x^3)/(-1+2x-x^4))` -/
 def P6309765991939683539.Spec : Prop :=
   ∀ n, P6309765991939683539.a n = A301657 (n + 1)
-
-end A301657
-
-/-! ## A301657.P3574502693626326285
-
-`2*a(n-1)-a(n-4)` with `a(0)=3, a(1)=4, a(2)=6, a(3)=9`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A301657
-
-/-- `2*a(n-1)-a(n-4)` -/
-def P3574502693626326285.Spec : Prop :=
-  ∀ n, P3574502693626326285.a n = A301657 (n + 1)
-
-theorem P3574502693626326285.correct : P3574502693626326285.Spec := by
-  intro n
-  simp only [A301657, Nat.add_sub_cancel]
 
 end A301657
 
@@ -6708,6 +6708,29 @@ The programs for A301658, the canonical program `A301658.P8939594259583385157` i
 The definition of A301658 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 315 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301658.P11373413571399874492
+
+`2*a(n-1)+a(n-2)-a(n-3)-2*a(n-4)+a(n-5)` with `a(0)=5, a(1)=6, a(2)=9, a(3)=13, a(4)=24`
+-/
+
+namespace A301658.P11373413571399874492
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [5, 6, 9, 13, 24] fun n a =>
+  2 * a (n - 1) + a (n - 2) - a (n - 3) - 2 * a (n - 4) + a (n - 5)
+
+end
+
+end A301658.P11373413571399874492
+
+namespace A301658
+
+/-- `2*a(n-1)+a(n-2)-a(n-3)-2*a(n-4)+a(n-5)` -/
+def P11373413571399874492.Spec : Prop :=
+  ∀ n, P11373413571399874492.a n = A301658 (n + 1)
+
+end A301658
+
 /-! ## A301658.P8939594259583385157
 
 `A240513(1+n)+3`
@@ -6747,29 +6770,6 @@ namespace A301658
 /-- `A105309(1+n)+4` -/
 def P2516444218943729538.Spec : Prop :=
   ∀ n, P2516444218943729538.a n = A301658 (n + 1)
-
-end A301658
-
-/-! ## A301658.P11373413571399874492
-
-`2*a(n-1)+a(n-2)-a(n-3)-2*a(n-4)+a(n-5)` with `a(0)=5, a(1)=6, a(2)=9, a(3)=13, a(4)=24`
--/
-
-namespace A301658.P11373413571399874492
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5, 6, 9, 13, 24] fun n a =>
-  2 * a (n - 1) + a (n - 2) - a (n - 3) - 2 * a (n - 4) + a (n - 5)
-
-end
-
-end A301658.P11373413571399874492
-
-namespace A301658
-
-/-- `2*a(n-1)+a(n-2)-a(n-3)-2*a(n-4)+a(n-5)` -/
-def P11373413571399874492.Spec : Prop :=
-  ∀ n, P11373413571399874492.a n = A301658 (n + 1)
 
 end A301658
 

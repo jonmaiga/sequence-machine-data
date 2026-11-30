@@ -3737,6 +3737,25 @@ The programs for A320366, the canonical program `A320366.P3946028879449021247` i
 The definition of A320366 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 117 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A320366.P3946028879449021247
+
+`8*a(n-1)-7*a(n-2)+3*a(n-3)` with `a(0)=4, a(1)=32, a(2)=228`
+
+The canonical program, it is in `Seq.B000.C046`.
+-/
+
+namespace A320366
+
+/-- `8*a(n-1)-7*a(n-2)+3*a(n-3)` -/
+def P3946028879449021247.Spec : Prop :=
+  ∀ n, P3946028879449021247.a n = A320366 (n + 1)
+
+theorem P3946028879449021247.correct : P3946028879449021247.Spec := by
+  intro n
+  simp only [A320366, Nat.add_sub_cancel]
+
+end A320366
+
 /-! ## A320366.P4613892106066658404
 
 `ogf(4/(1-8x+7x^2-3x^3))`
@@ -3757,25 +3776,6 @@ namespace A320366
 /-- `ogf(4/(1-8x+7x^2-3x^3))` -/
 def P4613892106066658404.Spec : Prop :=
   ∀ n, P4613892106066658404.a n = A320366 (n + 1)
-
-end A320366
-
-/-! ## A320366.P3946028879449021247
-
-`8*a(n-1)-7*a(n-2)+3*a(n-3)` with `a(0)=4, a(1)=32, a(2)=228`
-
-The canonical program, it is in `Seq.B000.C046`.
--/
-
-namespace A320366
-
-/-- `8*a(n-1)-7*a(n-2)+3*a(n-3)` -/
-def P3946028879449021247.Spec : Prop :=
-  ∀ n, P3946028879449021247.a n = A320366 (n + 1)
-
-theorem P3946028879449021247.correct : P3946028879449021247.Spec := by
-  intro n
-  simp only [A320366, Nat.add_sub_cancel]
 
 end A320366
 

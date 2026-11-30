@@ -29,7 +29,6 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
@@ -214,6 +213,29 @@ def P13653960103887957233.Spec : Prop :=
 
 end A394903
 
+/-! ## A394903.P1112915462029900571
+
+`8*a(n-1)+2*(3^(2*(n-1))-3^(n-1))` with `a(0)=0`
+-/
+
+namespace A394903.P1112915462029900571
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [0] fun n a =>
+  8 * a (n - 1) + 2 * ((3 : ℚ) ^ (2 * ((n : ℤ) - 1) : ℤ) - (3 : ℚ) ^ ((n : ℤ) - 1 : ℤ))
+
+end
+
+end A394903.P1112915462029900571
+
+namespace A394903
+
+/-- `8*a(n-1)+2*(3^(2*(n-1))-3^(n-1))` -/
+def P1112915462029900571.Spec : Prop :=
+  ∀ n, P1112915462029900571.a n = (A394903 n : ℚ)
+
+end A394903
+
 /-! ## A394903.P272038596754920444
 
 `20*a(n-1)-123*a(n-2)+216*a(n-3)` with `a(0)=0, a(1)=0, a(2)=12`
@@ -272,29 +294,6 @@ theorem P15646783065598848856.correct : P15646783065598848856.Spec := by
       push_cast at h1 h2 h3 ⊢
       rw [← h1, ← h2, ← h3]
       first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
-
-end A394903
-
-/-! ## A394903.P1112915462029900571
-
-`8*a(n-1)+2*(3^(2*(n-1))-3^(n-1))` with `a(0)=0`
--/
-
-namespace A394903.P1112915462029900571
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [0] fun n a =>
-  8 * a (n - 1) + 2 * ((3 : ℚ) ^ (2 * ((n : ℤ) - 1) : ℤ) - (3 : ℚ) ^ ((n : ℤ) - 1 : ℤ))
-
-end
-
-end A394903.P1112915462029900571
-
-namespace A394903
-
-/-- `8*a(n-1)+2*(3^(2*(n-1))-3^(n-1))` -/
-def P1112915462029900571.Spec : Prop :=
-  ∀ n, P1112915462029900571.a n = (A394903 n : ℚ)
 
 end A394903
 

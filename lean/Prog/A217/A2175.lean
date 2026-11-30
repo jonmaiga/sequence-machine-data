@@ -7709,6 +7709,29 @@ The programs for A217586, the canonical program `A217586.P10993418395080195837` 
 The definition of A217586 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A217586.P12667392572023425204
+
+`(1-(1-2*A096268(n))*(1-2*A036987(n)))/2`
+-/
+
+namespace A217586.P12667392572023425204
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 - (1 - 2 * A096268 n) * (1 - 2 * A036987 n) : ℚ) / 2
+
+end
+
+end A217586.P12667392572023425204
+
+namespace A217586
+
+/-- `(1-(1-2*A096268(n))*(1-2*A036987(n)))/2` -/
+def P12667392572023425204.Spec : Prop :=
+  ∀ n, P12667392572023425204.a n = (A217586 (n + 1) : ℚ)
+
+end A217586
+
 /-! ## A217586.P10993418395080195837
 
 `1-a(n%ceil(n/2))` with `a(0)=1`
@@ -8109,29 +8132,6 @@ namespace A217586
 /-- `1-Δ[A298952(n)]²` -/
 def P2041288648165772196.Spec : Prop :=
   ∀ n, P2041288648165772196.a n = A217586 (n + 1)
-
-end A217586
-
-/-! ## A217586.P17841862908337282805
-
-`log2(gcd(2, A135560(n+1)))`
--/
-
-namespace A217586.P17841862908337282805
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.logb 2 (Int.gcd 2 (A135560 (n + 1)) : ℝ)
-
-end
-
-end A217586.P17841862908337282805
-
-namespace A217586
-
-/-- `log2(gcd(2, A135560(n+1)))` -/
-def P17841862908337282805.Spec : Prop :=
-  ∀ n, P17841862908337282805.a n = (A217586 (n + 1) : ℝ)
 
 end A217586
 

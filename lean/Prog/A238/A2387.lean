@@ -2244,6 +2244,29 @@ The programs for A238720, the canonical program `A238720.P4415475498152208159` i
 The definition of A238720 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A238720.P732437254259141017
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=2, a(1)=4, a(2)=10, a(3)=16`
+-/
+
+namespace A238720.P732437254259141017
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4, 10, 16] fun n a =>
+  5 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A238720.P732437254259141017
+
+namespace A238720
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P732437254259141017.Spec : Prop :=
+  ∀ n, P732437254259141017.a n = A238720 (n + 1)
+
+end A238720
+
 /-! ## A238720.P9828009873234530582
 
 `ogf((2+4x-4x^3)/(1-5x^2+4x^4))`
@@ -2283,52 +2306,6 @@ def P4415475498152208159.Spec : Prop :=
 theorem P4415475498152208159.correct : P4415475498152208159.Spec := by
   intro n
   simp only [A238720, Nat.add_sub_cancel]
-
-end A238720
-
-/-! ## A238720.P1773474823062441039
-
-`2-(a(n-1)%4-4*a(n-2))` with `a(0)=2, a(1)=4`
--/
-
-namespace A238720.P1773474823062441039
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4] fun n a =>
-  2 - (Int.tmod (a (n - 1)) 4 - 4 * a (n - 2))
-
-end
-
-end A238720.P1773474823062441039
-
-namespace A238720
-
-/-- `2-(a(n-1)%4-4*a(n-2))` -/
-def P1773474823062441039.Spec : Prop :=
-  ∀ n, P1773474823062441039.a n = A238720 (n + 1)
-
-end A238720
-
-/-! ## A238720.P65423479121723212
-
-`gcd(4, a(n-1))+4*a(n-2)-2` with `a(0)=2, a(1)=4`
--/
-
-namespace A238720.P65423479121723212
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4] fun n a =>
-  (Int.gcd 4 (a (n - 1)) : ℤ) + (4 * a (n - 2) - 2)
-
-end
-
-end A238720.P65423479121723212
-
-namespace A238720
-
-/-- `gcd(4, a(n-1))+4*a(n-2)-2` -/
-def P65423479121723212.Spec : Prop :=
-  ∀ n, P65423479121723212.a n = A238720 (n + 1)
 
 end A238720
 
@@ -2667,29 +2644,6 @@ namespace A238720
 /-- `∪[∑[2^(2*n+1)], 4^(n+1)]` -/
 def P6062605478974562179.Spec : Prop :=
   ∀ n, (P6062605478974562179.a n : ℤ) = A238720 (n + 1)
-
-end A238720
-
-/-! ## A238720.P732437254259141017
-
-`5*a(n-2)-4*a(n-4)` with `a(0)=2, a(1)=4, a(2)=10, a(3)=16`
--/
-
-namespace A238720.P732437254259141017
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4, 10, 16] fun n a =>
-  5 * a (n - 2) - 4 * a (n - 4)
-
-end
-
-end A238720.P732437254259141017
-
-namespace A238720
-
-/-- `5*a(n-2)-4*a(n-4)` -/
-def P732437254259141017.Spec : Prop :=
-  ∀ n, P732437254259141017.a n = A238720 (n + 1)
 
 end A238720
 

@@ -7002,6 +7002,36 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*(n+1), n+1)%((n+2)*(n+3)*(n+4))` (program `A065345.P12993937589198085479`, by `A065345.P12993937589198085479.correct`). Lean does not check the parsing of the name. -/
 def A065345.provenance : SequenceMachineLib.Provenance := .verified
 
+/-! ## A065346.P9223649733958723808
+
+`C(2*(n+1), n+1)%((n+2)*(n+3)*(n+4)*(n+5))`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A065346.P9223649733958723808
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (2 * (n + 1)) (n + 1) % ((n + 2) * (n + 3) * (n + 4) * (n + 5))
+
+end
+
+end A065346.P9223649733958723808
+
+noncomputable section
+
+/-- A065346: a(n) = binomial(2*n, n) mod ((n+1)*(n+2)*(n+3)*(n+4)).
+
+Offset 1, canonical program `A065346.P9223649733958723808`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*(n+1), n+1)%((n+2)*(n+3)*(n+4)*(n+5))` (program `A065346.P9223649733958723808`, by `A065346.P9223649733958723808.correct`). Lean does not check the parsing of the name. -/
+def A065346 (n : ℕ) : ℤ :=
+  (A065346.P9223649733958723808.a (n - 1) : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*(n+1), n+1)%((n+2)*(n+3)*(n+4)*(n+5))` (program `A065346.P9223649733958723808`, by `A065346.P9223649733958723808.correct`). Lean does not check the parsing of the name. -/
+def A065346.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A065350.P3501022962040407665
 
 `C(2*(n+1), n+1)%(n+2)²`
@@ -25477,34 +25507,6 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A065340.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A065346.P5932875672985638029
-
-`C(2*(n+1), n+1)%((n+2)*(n+3)*(n+4)*(n+5))`
--/
-
-namespace A065346.P5932875672985638029
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (2 * (n + 1)) (n + 1) % ((n + 2) * (n + 3) * ((n + 4) * (n + 5)))
-
-end
-
-end A065346.P5932875672985638029
-
-noncomputable section
-
-/-- A065346: a(n) = binomial(2*n, n) mod ((n+1)*(n+2)*(n+3)*(n+4)).
-
-Offset 1, canonical program `A065346.P5932875672985638029`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A065346 (n : ℕ) : ℤ :=
-  (A065346.P5932875672985638029.a (n - 1) : ℤ)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A065346.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A065361.P8413146355220226985
 
 `2*a(floor(n/3))+n-3*floor(n/3)` with `a(0)=0`
@@ -28430,31 +28432,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8382 terms. -/
 def A064642.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A064671.P4508910619740119428
+/-! ## A064671.P15173728911015776880
 
-`2^n*∑[2^n-1]+n`
+`(xor(n, 2*(2^n-1)+1)+1)*(2^n-1)`
 -/
 
-namespace A064671.P4508910619740119428
+namespace A064671.P15173728911015776880
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) - 1
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ n : ℤ) * (∑ j ∈ Finset.range (n + 1), f1 j) + (n : ℤ)
+  (Int.xor (n : ℤ) (2 * ((2 ^ n : ℤ) - 1) + 1) + 1) * ((2 ^ n : ℤ) - 1)
 
 end
 
-end A064671.P4508910619740119428
+end A064671.P15173728911015776880
 
 noncomputable section
 
 /-- A064671: Number of n-digit base 4 biquanimous numbers (with leading 0's allowed, but not all-0 string).
 
-Offset 1, canonical program `A064671.P4508910619740119428`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. -/
+Offset 1, canonical program `A064671.P15173728911015776880`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. -/
 def A064671 (n : ℕ) : ℤ :=
-  A064671.P4508910619740119428.a (n - 1)
+  A064671.P15173728911015776880.a (n - 1)
 
 end
 

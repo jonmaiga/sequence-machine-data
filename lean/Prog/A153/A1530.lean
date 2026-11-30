@@ -2589,6 +2589,36 @@ end A153009.P13268691373645713634
 The programs for A153010, there is no canonical definition to state claims against.
 -/
 
+/-! ## A153010.P14765464145660243126
+
+`ogf((x-x^2-x^3+2x^4)/(1-3x+2x^2))`
+-/
+
+namespace A153010.P14765464145660243126
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, -1, -1, 2] [1, -3, 2] n
+
+end
+
+end A153010.P14765464145660243126
+
+/-! ## A153010.P6727387529609975787
+
+`3*a(n-1)-2*a(n-2)` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3, a(4)=7`
+-/
+
+namespace A153010.P6727387529609975787
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2, 3, 7] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2)
+
+end
+
+end A153010.P6727387529609975787
+
 /-! ## A153010.P15330330050818310224
 
 `∑[round(2^(n-2))-char[3]]`
@@ -2610,21 +2640,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153010.P15330330050818310224
-
-/-! ## A153010.P14765464145660243126
-
-`ogf((x-x^2-x^3+2x^4)/(1-3x+2x^2))`
--/
-
-namespace A153010.P14765464145660243126
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, -1, -1, 2] [1, -3, 2] n
-
-end
-
-end A153010.P14765464145660243126
 
 /-! ## A153010.P10595417884638801834
 
@@ -2655,21 +2670,6 @@ def a : ℕ → ℚ := SequenceMachineLib.rec [0] fun n a =>
 end
 
 end A153010.P2765323349698651379
-
-/-! ## A153010.P11990284217935102747
-
-`1+2*a(n-1)` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3`
--/
-
-namespace A153010.P11990284217935102747
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 2, 3] fun n a =>
-  1 + 2 * a (n - 1)
-
-end
-
-end A153010.P11990284217935102747
 
 /-!
 # A153011: Sum of proper divisors, minus the number of proper divisors, minus cototient of n, plus 1.

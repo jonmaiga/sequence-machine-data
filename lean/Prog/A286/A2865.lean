@@ -2775,6 +2775,48 @@ The programs for A286521, the canonical program `A286521.P126994347414957647` is
 The definition of A286521 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A286521.P126994347414957647
+
+`ogf((1-2x^2+6x^3-4x^4)/(1-3x+2x^2))`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A286521
+
+/-- `ogf((1-2x^2+6x^3-4x^4)/(1-3x+2x^2))` -/
+def P126994347414957647.Spec : Prop :=
+  ∀ n, P126994347414957647.a n = A286521 n
+
+theorem P126994347414957647.correct : P126994347414957647.Spec := by
+  intro n
+  simp only [A286521]
+
+end A286521
+
+/-! ## A286521.P12715905332727512032
+
+`3*a(n-1)-2*a(n-2)` with `a(0)=1, a(1)=3, a(2)=5, a(3)=15, a(4)=31`
+-/
+
+namespace A286521.P12715905332727512032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 5, 15, 31] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2)
+
+end
+
+end A286521.P12715905332727512032
+
+namespace A286521
+
+/-- `3*a(n-1)-2*a(n-2)` -/
+def P12715905332727512032.Spec : Prop :=
+  ∀ n, P12715905332727512032.a n = A286521 n
+
+end A286521
+
 /-! ## A286521.P5242377772273505322
 
 `∑[2^n]-2*char[2]`
@@ -2802,25 +2844,6 @@ namespace A286521
 /-- `∑[2^n]-2*char[2]` -/
 def P5242377772273505322.Spec : Prop :=
   ∀ n, P5242377772273505322.a n = A286521 n
-
-end A286521
-
-/-! ## A286521.P126994347414957647
-
-`ogf((1-2x^2+6x^3-4x^4)/(1-3x+2x^2))`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A286521
-
-/-- `ogf((1-2x^2+6x^3-4x^4)/(1-3x+2x^2))` -/
-def P126994347414957647.Spec : Prop :=
-  ∀ n, P126994347414957647.a n = A286521 n
-
-theorem P126994347414957647.correct : P126994347414957647.Spec := by
-  intro n
-  simp only [A286521]
 
 end A286521
 
@@ -3146,29 +3169,6 @@ namespace A286521
 /-- `or(A000265(n+2), A290836(n))` -/
 def P15632630685427323229.Spec : Prop :=
   ∀ n, P15632630685427323229.a n = A286521 n
-
-end A286521
-
-/-! ## A286521.P12715905332727512032
-
-`3*a(n-1)-2*a(n-2)` with `a(0)=1, a(1)=3, a(2)=5, a(3)=15, a(4)=31`
--/
-
-namespace A286521.P12715905332727512032
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 5, 15, 31] fun n a =>
-  3 * a (n - 1) - 2 * a (n - 2)
-
-end
-
-end A286521.P12715905332727512032
-
-namespace A286521
-
-/-- `3*a(n-1)-2*a(n-2)` -/
-def P12715905332727512032.Spec : Prop :=
-  ∀ n, P12715905332727512032.a n = A286521 n
 
 end A286521
 

@@ -6822,6 +6822,21 @@ end
 
 end A002838.P548623975926864254
 
+/-! ## A002838.P9750302832604002985
+
+`A047997(C(n+1, 2)+n+1)`
+-/
+
+namespace A002838.P9750302832604002985
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047997 (Nat.choose (n + 1) 2 + (n + 1))
+
+end
+
+end A002838.P9750302832604002985
+
 /-! ## A002838.P10478642136204050397
 
 `record[A277218(xor(1, n))]`
@@ -6872,21 +6887,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A002838.P14084604994380743457
-
-/-! ## A002838.P7689439018434104055
-
-`A275213(2*n+3)`
--/
-
-namespace A002838.P7689439018434104055
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A275213 (2 * n + 3)
-
-end
-
-end A002838.P7689439018434104055
 
 /-!
 # A002839: Number of simple perfect squared rectangles of order n up to symmetry.
@@ -7837,6 +7837,21 @@ end A002856.P4191080700982871669
 The programs for A002857, there is no canonical definition to state claims against.
 -/
 
+/-! ## A002857.P6534676494009714321
+
+`A055621(n+1)-A055152(n+1)`
+-/
+
+namespace A002857.P6534676494009714321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055621 (n + 1) - A055152 (n + 1)
+
+end
+
+end A002857.P6534676494009714321
+
 /-! ## A002857.P14679057325885407099
 
 `A000612(n+1)/2`
@@ -7866,21 +7881,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A002857.P15000636624479494803
-
-/-! ## A002857.P6534676494009714321
-
-`A055621(n+1)-A055152(n+1)`
--/
-
-namespace A002857.P6534676494009714321
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A055621 (n + 1) - A055152 (n + 1)
-
-end
-
-end A002857.P6534676494009714321
 
 /-!
 # A002858: Ulam numbers: a(1) = 1; a(2) = 2; for n>2, a(n) = least number > a(n-1) which is a unique sum of two distinct earlier terms.

@@ -9962,21 +9962,6 @@ end A100567
 The programs for A100568, there is no canonical definition to state claims against.
 -/
 
-/-! ## A100568.P10305874152558118199
-
-`n!*A052456(n)`
--/
-
-namespace A100568.P10305874152558118199
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n : ℤ) * A052456 n
-
-end
-
-end A100568.P10305874152558118199
-
 /-! ## A100568.P13230921175869239115
 
 `A000142(n)*A052456(n)`
@@ -9991,6 +9976,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A100568.P13230921175869239115
+
+/-! ## A100568.P10305874152558118199
+
+`n!*A052456(n)`
+-/
+
+namespace A100568.P10305874152558118199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial n : ℤ) * A052456 n
+
+end
+
+end A100568.P10305874152558118199
 
 /-! ## A100568.P1594640395313628891
 

@@ -3088,6 +3088,25 @@ The programs for A070820, the canonical program `A070820.P14301036405267138614` 
 The definition of A070820 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A070820.P14301036405267138614
+
+`A000040(n+1)-A070819(n+1)`
+
+The canonical program, it is in `Seq.B004.C000`.
+-/
+
+namespace A070820
+
+/-- `A000040(n+1)-A070819(n+1)` -/
+def P14301036405267138614.Spec : Prop :=
+  ∀ n, P14301036405267138614.a n = A070820 (n + 1)
+
+theorem P14301036405267138614.correct : P14301036405267138614.Spec := by
+  intro n
+  simp only [A070820, Nat.add_sub_cancel]
+
+end A070820
+
 /-! ## A070820.P1110261096480783409
 
 `A006530(A241195(1+n))+1`
@@ -3108,25 +3127,6 @@ namespace A070820
 /-- `A006530(A241195(1+n))+1` -/
 def P1110261096480783409.Spec : Prop :=
   ∀ n, P1110261096480783409.a n = A070820 (n + 1)
-
-end A070820
-
-/-! ## A070820.P14301036405267138614
-
-`A000040(n+1)-A070819(n+1)`
-
-The canonical program, it is in `Seq.B004.C000`.
--/
-
-namespace A070820
-
-/-- `A000040(n+1)-A070819(n+1)` -/
-def P14301036405267138614.Spec : Prop :=
-  ∀ n, P14301036405267138614.a n = A070820 (n + 1)
-
-theorem P14301036405267138614.correct : P14301036405267138614.Spec := by
-  intro n
-  simp only [A070820, Nat.add_sub_cancel]
 
 end A070820
 

@@ -755,6 +755,29 @@ The programs for A296516, the canonical program `A296516.P6220263094053475914` i
 The definition of A296516 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 241 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A296516.P11567805657120313862
+
+`ogf((1-6x+13x^2-11x^3+x^4+4x^5-4x^6+x^7)/(1-7x+18x^2-20x^3+6x^4+6x^5-5x^6+x^7))`
+-/
+
+namespace A296516.P11567805657120313862
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -6, 13, -11, 1, 4, -4, 1] [1, -7, 18, -20, 6, 6, -5, 1] n
+
+end
+
+end A296516.P11567805657120313862
+
+namespace A296516
+
+/-- `ogf((1-6x+13x^2-11x^3+x^4+4x^5-4x^6+x^7)/(1-7x+18x^2-20x^3+6x^4+6x^5-5x^6+x^7))` -/
+def P11567805657120313862.Spec : Prop :=
+  ∀ n, P11567805657120313862.a n = A296516 n
+
+end A296516
+
 /-! ## A296516.P6220263094053475914
 
 `A005207(n+1)+1-A133263(n)+n`
@@ -843,29 +866,6 @@ namespace A296516
 /-- `A005207(n+1)+A028310(n)-A000124(n)` -/
 def P17898588392036646499.Spec : Prop :=
   ∀ n, P17898588392036646499.a n = A296516 n
-
-end A296516
-
-/-! ## A296516.P11567805657120313862
-
-`ogf((1-6x+13x^2-11x^3+x^4+4x^5-4x^6+x^7)/(1-7x+18x^2-20x^3+6x^4+6x^5-5x^6+x^7))`
--/
-
-namespace A296516.P11567805657120313862
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -6, 13, -11, 1, 4, -4, 1] [1, -7, 18, -20, 6, 6, -5, 1] n
-
-end
-
-end A296516.P11567805657120313862
-
-namespace A296516
-
-/-- `ogf((1-6x+13x^2-11x^3+x^4+4x^5-4x^6+x^7)/(1-7x+18x^2-20x^3+6x^4+6x^5-5x^6+x^7))` -/
-def P11567805657120313862.Spec : Prop :=
-  ∀ n, P11567805657120313862.a n = A296516 n
 
 end A296516
 

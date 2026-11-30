@@ -1934,6 +1934,29 @@ The programs for A133317, the canonical program `A133317.P16361294360985852769` 
 The definition of A133317 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A133317.P15750841239354049857
+
+`ogf((1+25x+100x^2+100x^3+25x^4+x^5)/(1-10x+45x^2-120x^3+210x^4-252x^5+210x^6-120x^7+45x^8-10x^9+x^10))`
+-/
+
+namespace A133317.P15750841239354049857
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 25, 100, 100, 25, 1] [1, -10, 45, -120, 210, -252, 210, -120, 45, -10, 1] n
+
+end
+
+end A133317.P15750841239354049857
+
+namespace A133317
+
+/-- `ogf((1+25x+100x^2+100x^3+25x^4+x^5)/(1-10x+45x^2-120x^3+210x^4-252x^5+210x^6-120x^7+45x^8-10x^9+x^10))` -/
+def P15750841239354049857.Spec : Prop :=
+  ∀ n, P15750841239354049857.a n = A133317 n
+
+end A133317
+
 /-! ## A133317.P16361294360985852769
 
 `Δ[C(n+4, 5)²]`
@@ -1988,29 +2011,6 @@ namespace A133317
 /-- `Δ[∑[∑[∑[∑[n]]]]²]` -/
 def P4935330368465341900.Spec : Prop :=
   ∀ n, P4935330368465341900.a n = A133317 n
-
-end A133317
-
-/-! ## A133317.P15750841239354049857
-
-`ogf((1+25x+100x^2+100x^3+25x^4+x^5)/(1-10x+45x^2-120x^3+210x^4-252x^5+210x^6-120x^7+45x^8-10x^9+x^10))`
--/
-
-namespace A133317.P15750841239354049857
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 25, 100, 100, 25, 1] [1, -10, 45, -120, 210, -252, 210, -120, 45, -10, 1] n
-
-end
-
-end A133317.P15750841239354049857
-
-namespace A133317
-
-/-- `ogf((1+25x+100x^2+100x^3+25x^4+x^5)/(1-10x+45x^2-120x^3+210x^4-252x^5+210x^6-120x^7+45x^8-10x^9+x^10))` -/
-def P15750841239354049857.Spec : Prop :=
-  ∀ n, P15750841239354049857.a n = A133317 n
 
 end A133317
 

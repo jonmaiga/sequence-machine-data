@@ -6485,32 +6485,6 @@ The programs for A306473, the canonical program `A306473.P2613411170469874060` i
 The definition of A306473 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 950 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A306473.P14679892684675599485
-
-`floor(∑[ϕ*a(n-2)])` with `a(0)=1, a(1)=1`
--/
-
-namespace A306473.P14679892684675599485
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.rec [1, 1] fun n f1 =>
-  Real.goldenRatio * f1 (n - 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊∑ j ∈ Finset.range (n + 1), f1 j⌋
-
-end
-
-end A306473.P14679892684675599485
-
-namespace A306473
-
-/-- `floor(∑[ϕ*a(n-2)])` -/
-def P14679892684675599485.Spec : Prop :=
-  ∀ n, P14679892684675599485.a n = A306473 (n + 1)
-
-end A306473
-
 /-! ## A306473.P13219555756542512871
 
 `ogf((1+x+x^3+x^6-x^7+x^8)/(1-x-x^2+x^3-x^4+x^5))`
@@ -6550,6 +6524,32 @@ def P2613411170469874060.Spec : Prop :=
 theorem P2613411170469874060.correct : P2613411170469874060.Spec := by
   intro n
   simp only [A306473, Nat.add_sub_cancel]
+
+end A306473
+
+/-! ## A306473.P14679892684675599485
+
+`floor(∑[ϕ*a(n-2)])` with `a(0)=1, a(1)=1`
+-/
+
+namespace A306473.P14679892684675599485
+noncomputable section
+
+def f1 : ℕ → ℝ := SequenceMachineLib.rec [1, 1] fun n f1 =>
+  Real.goldenRatio * f1 (n - 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊∑ j ∈ Finset.range (n + 1), f1 j⌋
+
+end
+
+end A306473.P14679892684675599485
+
+namespace A306473
+
+/-- `floor(∑[ϕ*a(n-2)])` -/
+def P14679892684675599485.Spec : Prop :=
+  ∀ n, P14679892684675599485.a n = A306473 (n + 1)
 
 end A306473
 

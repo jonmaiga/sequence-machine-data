@@ -18629,6 +18629,21 @@ end A007971
 The programs for A007972, there is no canonical definition to state claims against.
 -/
 
+/-! ## A007972.P4533106720090172585
+
+`A228396(n+3)-A000124(n+2)`
+-/
+
+namespace A007972.P4533106720090172585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228396 (n + 3) - A000124 (n + 2)
+
+end
+
+end A007972.P4533106720090172585
+
 /-! ## A007972.P443127321023872958
 
 `∑[4*C(n+3, 3)-3]+1`

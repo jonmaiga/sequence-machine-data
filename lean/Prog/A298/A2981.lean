@@ -4818,6 +4818,35 @@ The programs for A298179, the canonical program `A298179.P5760581522706010281` i
 The definition of A298179 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 438 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A298179.P140638630018594771
+
+`2*a(n-1)+a(n-3)-2*a(n-4)-2*a(n-5)` with `a(0)=0, a(1)=2, a(2)=2, a(3)=3, a(4)=6`
+-/
+
+namespace A298179.P140638630018594771
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2, 2, 3, 6] fun n a =>
+  2 * a (n - 1) + a (n - 3) - 2 * a (n - 4) - 2 * a (n - 5)
+
+end
+
+end A298179.P140638630018594771
+
+namespace A298179
+
+/-- `2*a(n-1)+a(n-3)-2*a(n-4)-2*a(n-5)` -/
+def P140638630018594771.Spec : Prop :=
+  ∀ n, P140638630018594771.a n = A298179 (n + 1)
+
+theorem P140638630018594771.correct : P140638630018594771.Spec := by
+  intro n
+  simp only [A298179, Nat.add_sub_cancel, A298179.P140638630018594771.a, A298179.P5760581522706010281.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A298179
+
 /-! ## A298179.P5760581522706010281
 
 `2*a(n-1)+a(n-3)-2*a(n-4)-2*a(n-5)` with `a(0)=0, a(1)=2, a(2)=2, a(3)=3, a(4)=6`

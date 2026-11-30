@@ -13775,6 +13775,25 @@ The programs for A293688, the canonical program `A293688.P8284500563526258194` i
 The definition of A293688 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A293688.P8284500563526258194
+
+`(n+1)*A005206(n)`
+
+The canonical program, it is in `Seq.B001.C012`.
+-/
+
+namespace A293688
+
+/-- `(n+1)*A005206(n)` -/
+def P8284500563526258194.Spec : Prop :=
+  ∀ n, P8284500563526258194.a n = A293688 n
+
+theorem P8284500563526258194.correct : P8284500563526258194.Spec := by
+  intro n
+  simp only [A293688]
+
+end A293688
+
 /-! ## A293688.P1050107196796401399
 
 `∑[abs(Δ[floor(n/ϕ)*n])]`
@@ -14092,25 +14111,6 @@ namespace A293688
 /-- `(n+1)*ceil((n+1)/ϕ-and(1, 2*n+1))` -/
 def P7839236898898093553.Spec : Prop :=
   ∀ n, P7839236898898093553.a n = A293688 n
-
-end A293688
-
-/-! ## A293688.P8284500563526258194
-
-`(n+1)*A005206(n)`
-
-The canonical program, it is in `Seq.B001.C012`.
--/
-
-namespace A293688
-
-/-- `(n+1)*A005206(n)` -/
-def P8284500563526258194.Spec : Prop :=
-  ∀ n, P8284500563526258194.a n = A293688 n
-
-theorem P8284500563526258194.correct : P8284500563526258194.Spec := by
-  intro n
-  simp only [A293688]
 
 end A293688
 

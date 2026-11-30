@@ -3344,6 +3344,29 @@ The programs for A279651, the canonical program `A279651.P18227284247966211463` 
 The definition of A279651 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 113 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A279651.P12224067928546257322
+
+`ogf((1-21x+156x^2-436x^3+264x^4-192x^5+32x^6)/(1-24x+204x^2-704x^3+816x^4-384x^5+64x^6))`
+-/
+
+namespace A279651.P12224067928546257322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -21, 156, -436, 264, -192, 32] [1, -24, 204, -704, 816, -384, 64] n
+
+end
+
+end A279651.P12224067928546257322
+
+namespace A279651
+
+/-- `ogf((1-21x+156x^2-436x^3+264x^4-192x^5+32x^6)/(1-24x+204x^2-704x^3+816x^4-384x^5+64x^6))` -/
+def P12224067928546257322.Spec : Prop :=
+  ∀ n, P12224067928546257322.a n = A279651 (n + 1)
+
+end A279651
+
 /-! ## A279651.P18227284247966211463
 
 `A279300(2*(1+n))`
@@ -3493,29 +3516,6 @@ namespace A279651
 /-- `record[A279300(A186421(n+2))]` -/
 def P4662789493913633365.Spec : Prop :=
   ∀ n, P4662789493913633365.a n = A279651 (n + 1)
-
-end A279651
-
-/-! ## A279651.P12224067928546257322
-
-`ogf((1-21x+156x^2-436x^3+264x^4-192x^5+32x^6)/(1-24x+204x^2-704x^3+816x^4-384x^5+64x^6))`
--/
-
-namespace A279651.P12224067928546257322
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -21, 156, -436, 264, -192, 32] [1, -24, 204, -704, 816, -384, 64] n
-
-end
-
-end A279651.P12224067928546257322
-
-namespace A279651
-
-/-- `ogf((1-21x+156x^2-436x^3+264x^4-192x^5+32x^6)/(1-24x+204x^2-704x^3+816x^4-384x^5+64x^6))` -/
-def P12224067928546257322.Spec : Prop :=
-  ∀ n, P12224067928546257322.a n = A279651 (n + 1)
 
 end A279651
 

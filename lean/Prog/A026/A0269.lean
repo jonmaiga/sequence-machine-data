@@ -8115,6 +8115,29 @@ def P898798004804838016.Spec : Prop :=
 
 end A026970
 
+/-! ## A026970.P16974760985417170437
+
+`ogf((1-x-2x^2+7x^3-7x^4-4x^5+4x^6)/(1-4x+2x^2+8x^3-7x^4-4x^5+4x^6))`
+-/
+
+namespace A026970.P16974760985417170437
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -1, -2, 7, -7, -4, 4] [1, -4, 2, 8, -7, -4, 4] n
+
+end
+
+end A026970.P16974760985417170437
+
+namespace A026970
+
+/-- `ogf((1-x-2x^2+7x^3-7x^4-4x^5+4x^6)/(1-4x+2x^2+8x^3-7x^4-4x^5+4x^6))` -/
+def P16974760985417170437.Spec : Prop :=
+  ∀ n, P16974760985417170437.a n = A026970 n
+
+end A026970
+
 /-! ## A026970.P11267785911088097761
 
 `(2+n)/2*A026644(n)`
@@ -8226,29 +8249,6 @@ def P17295781699758065157.Spec : Prop :=
 
 end A026970
 
-/-! ## A026970.P16974760985417170437
-
-`ogf((1-x-2x^2+7x^3-7x^4-4x^5+4x^6)/(1-4x+2x^2+8x^3-7x^4-4x^5+4x^6))`
--/
-
-namespace A026970.P16974760985417170437
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -1, -2, 7, -7, -4, 4] [1, -4, 2, 8, -7, -4, 4] n
-
-end
-
-end A026970.P16974760985417170437
-
-namespace A026970
-
-/-- `ogf((1-x-2x^2+7x^3-7x^4-4x^5+4x^6)/(1-4x+2x^2+8x^3-7x^4-4x^5+4x^6))` -/
-def P16974760985417170437.Spec : Prop :=
-  ∀ n, P16974760985417170437.a n = A026970 n
-
-end A026970
-
 /-! ## A026970.P15757104613732741039
 
 `or((n+2)*A000975(n), A000089(A036561(n)))`
@@ -8322,6 +8322,48 @@ The programs for A026975, the canonical program `A026975.P1099561128268939798` i
 The definition of A026975 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 301 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A026975.P1099561128268939798
+
+`8*a(n-2)-12*a(n-4)-16*a(n-6)-4*a(n-8)` with `a(0)=1, a(1)=3, a(2)=10, a(3)=25, a(4)=66, a(5)=154, a(6)=392, a(7)=882`
+
+The canonical program, it is in `Seq.B000.C006`.
+-/
+
+namespace A026975
+
+/-- `8*a(n-2)-12*a(n-4)-16*a(n-6)-4*a(n-8)` -/
+def P1099561128268939798.Spec : Prop :=
+  ∀ n, P1099561128268939798.a n = A026975 n
+
+theorem P1099561128268939798.correct : P1099561128268939798.Spec := by
+  intro n
+  simp only [A026975]
+
+end A026975
+
+/-! ## A026975.P4684164694105403559
+
+`ogf((1+3x+2x^2+x^3-2x^4-10x^5-2x^7)/(1-8x^2+12x^4+16x^6+4x^8))`
+-/
+
+namespace A026975.P4684164694105403559
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 3, 2, 1, -2, -10, 0, -2] [1, 0, -8, 0, 12, 0, 16, 0, 4] n
+
+end
+
+end A026975.P4684164694105403559
+
+namespace A026975
+
+/-- `ogf((1+3x+2x^2+x^3-2x^4-10x^5-2x^7)/(1-8x^2+12x^4+16x^6+4x^8))` -/
+def P4684164694105403559.Spec : Prop :=
+  ∀ n, P4684164694105403559.a n = A026975 n
+
+end A026975
+
 /-! ## A026975.P258779238593618241
 
 `(n/2+1)*A026655(n)`
@@ -8365,48 +8407,6 @@ namespace A026975
 /-- `(n/2+1)*A000034(n)*A123347(A004526(n))` -/
 def P4477801458846720582.Spec : Prop :=
   ∀ n, P4477801458846720582.a n = (A026975 n : ℚ)
-
-end A026975
-
-/-! ## A026975.P1099561128268939798
-
-`8*a(n-2)-12*a(n-4)-16*a(n-6)-4*a(n-8)` with `a(0)=1, a(1)=3, a(2)=10, a(3)=25, a(4)=66, a(5)=154, a(6)=392, a(7)=882`
-
-The canonical program, it is in `Seq.B000.C006`.
--/
-
-namespace A026975
-
-/-- `8*a(n-2)-12*a(n-4)-16*a(n-6)-4*a(n-8)` -/
-def P1099561128268939798.Spec : Prop :=
-  ∀ n, P1099561128268939798.a n = A026975 n
-
-theorem P1099561128268939798.correct : P1099561128268939798.Spec := by
-  intro n
-  simp only [A026975]
-
-end A026975
-
-/-! ## A026975.P4684164694105403559
-
-`ogf((1+3x+2x^2+x^3-2x^4-10x^5-2x^7)/(1-8x^2+12x^4+16x^6+4x^8))`
--/
-
-namespace A026975.P4684164694105403559
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 3, 2, 1, -2, -10, 0, -2] [1, 0, -8, 0, 12, 0, 16, 0, 4] n
-
-end
-
-end A026975.P4684164694105403559
-
-namespace A026975
-
-/-- `ogf((1+3x+2x^2+x^3-2x^4-10x^5-2x^7)/(1-8x^2+12x^4+16x^6+4x^8))` -/
-def P4684164694105403559.Spec : Prop :=
-  ∀ n, P4684164694105403559.a n = A026975 n
 
 end A026975
 

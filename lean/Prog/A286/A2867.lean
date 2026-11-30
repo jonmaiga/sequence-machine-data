@@ -10506,6 +10506,25 @@ def P3497951903930730466.Spec : Prop :=
 
 end A286772
 
+/-! ## A286772.P3630278976342246387
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=2, a(2)=0, a(3)=14, a(4)=1, a(5)=62, a(6)=1`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A286772
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P3630278976342246387.Spec : Prop :=
+  ∀ n, P3630278976342246387.a n = A286772 n
+
+theorem P3630278976342246387.correct : P3630278976342246387.Spec := by
+  intro n
+  simp only [A286772]
+
+end A286772
+
 /-! ## A286772.P14827418548126160270
 
 `abs(2-gcd(2, n+1)^(n+1))-char[2]`
@@ -10905,25 +10924,6 @@ def P987519863523186333.Spec : Prop :=
 
 end A286772
 
-/-! ## A286772.P3630278976342246387
-
-`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=2, a(2)=0, a(3)=14, a(4)=1, a(5)=62, a(6)=1`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A286772
-
-/-- `5*a(n-2)-4*a(n-4)` -/
-def P3630278976342246387.Spec : Prop :=
-  ∀ n, P3630278976342246387.a n = A286772 n
-
-theorem P3630278976342246387.correct : P3630278976342246387.Spec := by
-  intro n
-  simp only [A286772]
-
-end A286772
-
 /-! ## A286772.P6945126392633222042
 
 `A280412(n)%A266699(n)`
@@ -10955,6 +10955,48 @@ The programs for A286773, the canonical program `A286773.P4676500292446874195` i
 The definition of A286773 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A286773.P1895577826562675662
+
+`ogf((1-x-3x^2+8x^3+4x^4-8x^5)/(1-2x-x^2+2x^3))`
+-/
+
+namespace A286773.P1895577826562675662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -1, -3, 8, 4, -8] [1, -2, -1, 2] n
+
+end
+
+end A286773.P1895577826562675662
+
+namespace A286773
+
+/-- `ogf((1-x-3x^2+8x^3+4x^4-8x^5)/(1-2x-x^2+2x^3))` -/
+def P1895577826562675662.Spec : Prop :=
+  ∀ n, P1895577826562675662.a n = A286773 n
+
+end A286773
+
+/-! ## A286773.P4676500292446874195
+
+`2*a(n-1)+a(n-2)-2*a(n-3)` with `a(0)=1, a(1)=1, a(2)=0, a(3)=7, a(4)=16, a(5)=31`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A286773
+
+/-- `2*a(n-1)+a(n-2)-2*a(n-3)` -/
+def P4676500292446874195.Spec : Prop :=
+  ∀ n, P4676500292446874195.a n = A286773 n
+
+theorem P4676500292446874195.correct : P4676500292446874195.Spec := by
+  intro n
+  simp only [A286773]
+
+end A286773
+
 /-! ## A286773.P16127869909747076917
 
 `or(2^n, comp[or(2, n)])-2*n`
@@ -10979,29 +11021,6 @@ namespace A286773
 /-- `or(2^n, comp[or(2, n)])-2*n` -/
 def P16127869909747076917.Spec : Prop :=
   ∀ n, P16127869909747076917.a n = A286773 n
-
-end A286773
-
-/-! ## A286773.P1895577826562675662
-
-`ogf((1-x-3x^2+8x^3+4x^4-8x^5)/(1-2x-x^2+2x^3))`
--/
-
-namespace A286773.P1895577826562675662
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -1, -3, 8, 4, -8] [1, -2, -1, 2] n
-
-end
-
-end A286773.P1895577826562675662
-
-namespace A286773
-
-/-- `ogf((1-x-3x^2+8x^3+4x^4-8x^5)/(1-2x-x^2+2x^3))` -/
-def P1895577826562675662.Spec : Prop :=
-  ∀ n, P1895577826562675662.a n = A286773 n
 
 end A286773
 
@@ -11190,25 +11209,6 @@ namespace A286773
 /-- `A051049(n)/A280412(n)*A286772(n)` -/
 def P13726483317225634230.Spec : Prop :=
   ∀ n, P13726483317225634230.a n = (A286773 n : ℚ)
-
-end A286773
-
-/-! ## A286773.P4676500292446874195
-
-`2*a(n-1)+a(n-2)-2*a(n-3)` with `a(0)=1, a(1)=1, a(2)=0, a(3)=7, a(4)=16, a(5)=31`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A286773
-
-/-- `2*a(n-1)+a(n-2)-2*a(n-3)` -/
-def P4676500292446874195.Spec : Prop :=
-  ∀ n, P4676500292446874195.a n = A286773 n
-
-theorem P4676500292446874195.correct : P4676500292446874195.Spec := by
-  intro n
-  simp only [A286773]
 
 end A286773
 

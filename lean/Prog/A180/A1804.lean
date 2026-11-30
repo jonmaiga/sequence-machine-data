@@ -8900,25 +8900,25 @@ end A180485.P12305309275728892689
 /-!
 # A180486: Numbers of the form ceiling(A179896(j)/A018252(j)) where A179896(j) mod A018252(j) <> 0.
 
-The programs for A180486, the canonical program `A180486.P2654958433491961861` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A180486 has offset 1).
+The programs for A180486, the canonical program `A180486.P9975033792256733256` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A180486 has offset 1).
 
 The definition of A180486 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A180486.P2654958433491961861
+/-! ## A180486.P9975033792256733256
 
-`3*n+5`
+`2+3*(n+1)`
 
 The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A180486
 
-/-- `3*n+5` -/
-def P2654958433491961861.Spec : Prop :=
-  ∀ n, (P2654958433491961861.a n : ℤ) = A180486 (n + 1)
+/-- `2+3*(n+1)` -/
+def P9975033792256733256.Spec : Prop :=
+  ∀ n, (P9975033792256733256.a n : ℤ) = A180486 (n + 1)
 
-theorem P2654958433491961861.correct : P2654958433491961861.Spec := by
+theorem P9975033792256733256.correct : P9975033792256733256.Spec := by
   intro n
   simp only [A180486, Nat.add_sub_cancel]
 

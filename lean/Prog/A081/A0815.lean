@@ -6706,6 +6706,29 @@ def P8905205328826733778.Spec : Prop :=
 
 end A081567
 
+/-! ## A081567.P280013357101741108
+
+`2*a(n-1)+A039717(n)` with `a(0)=1`
+-/
+
+namespace A081567.P280013357101741108
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  2 * a (n - 1) + A039717 n
+
+end
+
+end A081567.P280013357101741108
+
+namespace A081567
+
+/-- `2*a(n-1)+A039717(n)` -/
+def P280013357101741108.Spec : Prop :=
+  ∀ n, P280013357101741108.a n = A081567 n
+
+end A081567
+
 /-! ## A081567.P15475742766585058528
 
 `5*(a(n-1)-a(n-2))` with `a(0)=1, a(1)=3`
@@ -6862,29 +6885,6 @@ namespace A081567
 /-- `∑{#}[n, C(n, #)*A122367(#)]` -/
 def P1000062179263585114.Spec : Prop :=
   ∀ n, P1000062179263585114.a n = A081567 n
-
-end A081567
-
-/-! ## A081567.P280013357101741108
-
-`2*a(n-1)+A039717(n)` with `a(0)=1`
--/
-
-namespace A081567.P280013357101741108
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  2 * a (n - 1) + A039717 n
-
-end
-
-end A081567.P280013357101741108
-
-namespace A081567
-
-/-- `2*a(n-1)+A039717(n)` -/
-def P280013357101741108.Spec : Prop :=
-  ∀ n, P280013357101741108.a n = A081567 n
 
 end A081567
 

@@ -66,7 +66,6 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
@@ -8429,6 +8428,29 @@ The programs for A003258, the canonical program `A003258.P15740626495467986157` 
 The definition of A003258 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A003258.P857252665049176486
+
+`A078489(n+1)+n`
+-/
+
+namespace A003258.P857252665049176486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078489 (n + 1) + (n : ℤ)
+
+end
+
+end A003258.P857252665049176486
+
+namespace A003258
+
+/-- `A078489(n+1)+n` -/
+def P857252665049176486.Spec : Prop :=
+  ∀ n, P857252665049176486.a n = A003258 (n + 1)
+
+end A003258
+
 /-! ## A003258.P15740626495467986157
 
 `record[floor(sqrt((a(n-1)+n)*n))]` with `a(0)=2`
@@ -8878,29 +8900,6 @@ namespace A003258
 /-- `A005614(A101864(n+1)-n)+A000201(n+1)` -/
 def P5851819198371339956.Spec : Prop :=
   ∀ n, P5851819198371339956.a n = A003258 (n + 1)
-
-end A003258
-
-/-! ## A003258.P5384313318726313684
-
-`A078489(1+n)+n`
--/
-
-namespace A003258.P5384313318726313684
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A078489 (1 + n) + (n : ℤ)
-
-end
-
-end A003258.P5384313318726313684
-
-namespace A003258
-
-/-- `A078489(1+n)+n` -/
-def P5384313318726313684.Spec : Prop :=
-  ∀ n, P5384313318726313684.a n = A003258 (n + 1)
 
 end A003258
 
@@ -12614,6 +12613,52 @@ The programs for A003278, the canonical program `A003278.P16270542562507883629` 
 The definition of A003278 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A003278.P2226947738697948597
+
+`(A191107(n+1)+2)/3`
+-/
+
+namespace A003278.P2226947738697948597
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A191107 (n + 1) + 2 : ℚ) / 3
+
+end
+
+end A003278.P2226947738697948597
+
+namespace A003278
+
+/-- `(A191107(n+1)+2)/3` -/
+def P2226947738697948597.Spec : Prop :=
+  ∀ n, P2226947738697948597.a n = (A003278 (n + 1) : ℚ)
+
+end A003278
+
+/-! ## A003278.P1777610523532458620
+
+`(A055246(n+1)+5)/6`
+-/
+
+namespace A003278.P1777610523532458620
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A055246 (n + 1) + 5 : ℚ) / 6
+
+end
+
+end A003278.P1777610523532458620
+
+namespace A003278
+
+/-- `(A055246(n+1)+5)/6` -/
+def P1777610523532458620.Spec : Prop :=
+  ∀ n, P1777610523532458620.a n = (A003278 (n + 1) : ℚ)
+
+end A003278
+
 /-! ## A003278.P6952658327658938397
 
 `a(n-1)+a(and(n, -n)-1)` with `a(0)=1`
@@ -13027,52 +13072,6 @@ namespace A003278
 /-- `(A356426(n+1)+1)/3` -/
 def P5588570109545911266.Spec : Prop :=
   ∀ n, P5588570109545911266.a n = (A003278 (n + 1) : ℚ)
-
-end A003278
-
-/-! ## A003278.P8886426663586582033
-
-`(A191108(n+1)+3)/4`
--/
-
-namespace A003278.P8886426663586582033
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A191108 (n + 1) + 3 : ℚ) / 4
-
-end
-
-end A003278.P8886426663586582033
-
-namespace A003278
-
-/-- `(A191108(n+1)+3)/4` -/
-def P8886426663586582033.Spec : Prop :=
-  ∀ n, P8886426663586582033.a n = (A003278 (n + 1) : ℚ)
-
-end A003278
-
-/-! ## A003278.P1777610523532458620
-
-`(A055246(n+1)+5)/6`
--/
-
-namespace A003278.P1777610523532458620
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A055246 (n + 1) + 5 : ℚ) / 6
-
-end
-
-end A003278.P1777610523532458620
-
-namespace A003278
-
-/-- `(A055246(n+1)+5)/6` -/
-def P1777610523532458620.Spec : Prop :=
-  ∀ n, P1777610523532458620.a n = (A003278 (n + 1) : ℚ)
 
 end A003278
 

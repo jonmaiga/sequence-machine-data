@@ -85,25 +85,6 @@ The programs for A224000, the canonical program `A224000.P12568290461745659742` 
 The definition of A224000 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A224000.P12568290461745659742
-
-`∑[∑[(n+3)²-2]+1]+1`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A224000
-
-/-- `∑[∑[(n+3)²-2]+1]+1` -/
-def P12568290461745659742.Spec : Prop :=
-  ∀ n, P12568290461745659742.a n = A224000 (n + 1)
-
-theorem P12568290461745659742.correct : P12568290461745659742.Spec := by
-  intro n
-  simp only [A224000, Nat.add_sub_cancel]
-
-end A224000
-
 /-! ## A224000.P13688821496232926053
 
 `ogf((9-14x+11x^2-5x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
@@ -147,6 +128,25 @@ namespace A224000
 /-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
 def P7422392966627906203.Spec : Prop :=
   ∀ n, P7422392966627906203.a n = A224000 (n + 1)
+
+end A224000
+
+/-! ## A224000.P12568290461745659742
+
+`∑[∑[(n+3)²-2]+1]+1`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A224000
+
+/-- `∑[∑[(n+3)²-2]+1]+1` -/
+def P12568290461745659742.Spec : Prop :=
+  ∀ n, P12568290461745659742.a n = A224000 (n + 1)
+
+theorem P12568290461745659742.correct : P12568290461745659742.Spec := by
+  intro n
+  simp only [A224000, Nat.add_sub_cancel]
 
 end A224000
 
@@ -1361,6 +1361,48 @@ The programs for A224039, the canonical program `A224039.P3416921023407590360` i
 The definition of A224039 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A224039.P7585679621344253706
+
+`ogf((8-11x+x^2+4x^3-x^4)/(1-4x+6x^2-4x^3+x^4))`
+-/
+
+namespace A224039.P7585679621344253706
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [8, -11, 1, 4, -1] [1, -4, 6, -4, 1] n
+
+end
+
+end A224039.P7585679621344253706
+
+namespace A224039
+
+/-- `ogf((8-11x+x^2+4x^3-x^4)/(1-4x+6x^2-4x^3+x^4))` -/
+def P7585679621344253706.Spec : Prop :=
+  ∀ n, P7585679621344253706.a n = A224039 (n + 1)
+
+end A224039
+
+/-! ## A224039.P3416921023407590360
+
+`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=8, a(1)=21, a(2)=37, a(3)=58, a(4)=85`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A224039
+
+/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
+def P3416921023407590360.Spec : Prop :=
+  ∀ n, P3416921023407590360.a n = A224039 (n + 1)
+
+theorem P3416921023407590360.correct : P3416921023407590360.Spec := by
+  intro n
+  simp only [A224039, Nat.add_sub_cancel]
+
+end A224039
+
 /-! ## A224039.P9305330672353688261
 
 `∑[∑[a(n-1)+1]]` with `a(0)=8, a(1)=5, a(2)=3, a(3)=5`
@@ -1390,29 +1432,6 @@ def P9305330672353688261.Spec : Prop :=
 
 end A224039
 
-/-! ## A224039.P7585679621344253706
-
-`ogf((8-11x+x^2+4x^3-x^4)/(1-4x+6x^2-4x^3+x^4))`
--/
-
-namespace A224039.P7585679621344253706
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [8, -11, 1, 4, -1] [1, -4, 6, -4, 1] n
-
-end
-
-end A224039.P7585679621344253706
-
-namespace A224039
-
-/-- `ogf((8-11x+x^2+4x^3-x^4)/(1-4x+6x^2-4x^3+x^4))` -/
-def P7585679621344253706.Spec : Prop :=
-  ∀ n, P7585679621344253706.a n = A224039 (n + 1)
-
-end A224039
-
 /-! ## A224039.P16103766722308520598
 
 `∑[∑[n+2]+7]-C(2, n+2)`
@@ -1439,25 +1458,6 @@ namespace A224039
 /-- `∑[∑[n+2]+7]-C(2, n+2)` -/
 def P16103766722308520598.Spec : Prop :=
   ∀ n, P16103766722308520598.a n = A224039 (n + 1)
-
-end A224039
-
-/-! ## A224039.P3416921023407590360
-
-`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=8, a(1)=21, a(2)=37, a(3)=58, a(4)=85`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A224039
-
-/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
-def P3416921023407590360.Spec : Prop :=
-  ∀ n, P3416921023407590360.a n = A224039 (n + 1)
-
-theorem P3416921023407590360.correct : P3416921023407590360.Spec := by
-  intro n
-  simp only [A224039, Nat.add_sub_cancel]
 
 end A224039
 

@@ -5145,6 +5145,36 @@ end A379378.P12605043767345243430
 The programs for A379379, there is no canonical definition to state claims against.
 -/
 
+/-! ## A379379.P11084799813238660459
+
+`A000593(n+1)-A383147(n+1)`
+-/
+
+namespace A379379.P11084799813238660459
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000593 (n + 1) - A383147 (n + 1)
+
+end
+
+end A379379.P11084799813238660459
+
+/-! ## A379379.P6328710452863108649
+
+`A000203(n+1)-A389591(n+1)`
+-/
+
+namespace A379379.P6328710452863108649
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000203 (n + 1) - A389591 (n + 1)
+
+end
+
+end A379379.P6328710452863108649
+
 /-! ## A379379.P13395491683161751048
 
 `∑{d}[n+1, #]-A389591(n+1)`
@@ -5180,36 +5210,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379379.P14693062944510948367
-
-/-! ## A379379.P9059604593557988598
-
-`A000593(1+n)-A383147(n+1)`
--/
-
-namespace A379379.P9059604593557988598
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000593 (1 + n) - A383147 (n + 1)
-
-end
-
-end A379379.P9059604593557988598
-
-/-! ## A379379.P7195442551737041113
-
-`A000203(1+n)-A389591(n+1)`
--/
-
-namespace A379379.P7195442551737041113
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000203 (1 + n) - A389591 (n + 1)
-
-end
-
-end A379379.P7195442551737041113
 
 /-! ## A379379.P9359083910232209021
 

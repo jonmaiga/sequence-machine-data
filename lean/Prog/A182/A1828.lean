@@ -36,6 +36,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -3636,6 +3637,21 @@ end A182836.P14725446809402383479
 The programs for A182838, there is no canonical definition to state claims against.
 -/
 
+/-! ## A182838.P10219565935566712449
+
+`(A182840(n+1)+A267458(n+1)-2)/4`
+-/
+
+namespace A182838.P10219565935566712449
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A182840 (n + 1) + A267458 (n + 1) - 2 : ℚ) / 4
+
+end
+
+end A182838.P10219565935566712449
+
 /-! ## A182838.P3306989558459338394
 
 `∑[A182839(n)]`
@@ -3707,21 +3723,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A182838.P325091483748848530
-
-/-! ## A182838.P8987736542674986593
-
-`ceil((A182840(n+1)+n)/4)-1`
--/
-
-namespace A182838.P8987736542674986593
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A182840 (n + 1) + (n : ℤ) : ℚ) / 4⌉ - 1
-
-end
-
-end A182838.P8987736542674986593
 
 /-!
 # A182839: Number of toothpicks and D-toothpicks added at n-th stage to the H-toothpick structure of A182838.

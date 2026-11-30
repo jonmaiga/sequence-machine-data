@@ -13880,6 +13880,52 @@ def P10077243587868627027.Spec : Prop :=
 
 end A097083
 
+/-! ## A097083.P11027509507209940463
+
+`A000045(n+3)-a(n-2)-1` with `a(0)=1, a(1)=2`
+-/
+
+namespace A097083.P11027509507209940463
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
+  A000045 (n + 3) - a (n - 2) - 1
+
+end
+
+end A097083.P11027509507209940463
+
+namespace A097083
+
+/-- `A000045(n+3)-a(n-2)-1` -/
+def P11027509507209940463.Spec : Prop :=
+  ∀ n, P11027509507209940463.a n = A097083 (n + 1)
+
+end A097083
+
+/-! ## A097083.P11109590828281454202
+
+`floor(A000045(n+4)/sqrt(5))`
+-/
+
+namespace A097083.P11109590828281454202
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(A000045 (n + 4) : ℝ) / Real.sqrt (5 : ℝ)⌋
+
+end
+
+end A097083.P11109590828281454202
+
+namespace A097083
+
+/-- `floor(A000045(n+4)/sqrt(5))` -/
+def P11109590828281454202.Spec : Prop :=
+  ∀ n, P11109590828281454202.a n = A097083 (n + 1)
+
+end A097083
+
 /-! ## A097083.P1540515665332493222
 
 `∑[n+1]%2+a(n-1)+a(n-2)` with `a(0)=1, a(1)=2`
@@ -14223,52 +14269,6 @@ namespace A097083
 /-- `A080239(n+2)-A011765(n+1)` -/
 def P16085866445616895912.Spec : Prop :=
   ∀ n, P16085866445616895912.a n = A097083 (n + 1)
-
-end A097083
-
-/-! ## A097083.P3496016436359658775
-
-`A080239(n+2)-A121262(n+1)`
--/
-
-namespace A097083.P3496016436359658775
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A080239 (n + 2) - A121262 (n + 1)
-
-end
-
-end A097083.P3496016436359658775
-
-namespace A097083
-
-/-- `A080239(n+2)-A121262(n+1)` -/
-def P3496016436359658775.Spec : Prop :=
-  ∀ n, P3496016436359658775.a n = A097083 (n + 1)
-
-end A097083
-
-/-! ## A097083.P12425857194828588207
-
-`A166486(n+1)+A080239(n+2)-1`
--/
-
-namespace A097083.P12425857194828588207
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A166486 (n + 1) + (A080239 (n + 2) - 1)
-
-end
-
-end A097083.P12425857194828588207
-
-namespace A097083
-
-/-- `A166486(n+1)+A080239(n+2)-1` -/
-def P12425857194828588207.Spec : Prop :=
-  ∀ n, P12425857194828588207.a n = A097083 (n + 1)
 
 end A097083
 

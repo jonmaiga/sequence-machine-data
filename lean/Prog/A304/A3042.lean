@@ -1041,6 +1041,25 @@ The programs for A304225, the canonical program `A304225.P9551689926002279936` i
 The definition of A304225 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 601 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A304225.P9551689926002279936
+
+`a(n-1)+a(n-3)` with `a(0)=4, a(1)=3, a(2)=5, a(3)=6, a(4)=11`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A304225
+
+/-- `a(n-1)+a(n-3)` -/
+def P9551689926002279936.Spec : Prop :=
+  ∀ n, (P9551689926002279936.a n : ℤ) = A304225 (n + 1)
+
+theorem P9551689926002279936.correct : P9551689926002279936.Spec := by
+  intro n
+  simp only [A304225, Nat.add_sub_cancel]
+
+end A304225
+
 /-! ## A304225.P16492756041196106399
 
 `ogf((4-x+2x^2-3x^3+2x^4)/(1-x-x^3))`
@@ -1061,25 +1080,6 @@ namespace A304225
 /-- `ogf((4-x+2x^2-3x^3+2x^4)/(1-x-x^3))` -/
 def P16492756041196106399.Spec : Prop :=
   ∀ n, P16492756041196106399.a n = A304225 (n + 1)
-
-end A304225
-
-/-! ## A304225.P9551689926002279936
-
-`a(n-1)+a(n-3)` with `a(0)=4, a(1)=3, a(2)=5, a(3)=6, a(4)=11`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A304225
-
-/-- `a(n-1)+a(n-3)` -/
-def P9551689926002279936.Spec : Prop :=
-  ∀ n, (P9551689926002279936.a n : ℤ) = A304225 (n + 1)
-
-theorem P9551689926002279936.correct : P9551689926002279936.Spec := by
-  intro n
-  simp only [A304225, Nat.add_sub_cancel]
 
 end A304225
 
@@ -3499,6 +3499,25 @@ The programs for A304265, the canonical program `A304265.P7882934036940855486` i
 The definition of A304265 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 370 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A304265.P7882934036940855486
+
+`a(n-1)+3*a(n-3)` with `a(0)=3, a(1)=3, a(2)=6, a(3)=10`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A304265
+
+/-- `a(n-1)+3*a(n-3)` -/
+def P7882934036940855486.Spec : Prop :=
+  ∀ n, (P7882934036940855486.a n : ℤ) = A304265 (n + 1)
+
+theorem P7882934036940855486.correct : P7882934036940855486.Spec := by
+  intro n
+  simp only [A304265, Nat.add_sub_cancel]
+
+end A304265
+
 /-! ## A304265.P2641173889786295321
 
 `ogf((3+3x^2-5x^3)/(1-x-3x^3))`
@@ -3519,25 +3538,6 @@ namespace A304265
 /-- `ogf((3+3x^2-5x^3)/(1-x-3x^3))` -/
 def P2641173889786295321.Spec : Prop :=
   ∀ n, P2641173889786295321.a n = A304265 (n + 1)
-
-end A304265
-
-/-! ## A304265.P7882934036940855486
-
-`a(n-1)+3*a(n-3)` with `a(0)=3, a(1)=3, a(2)=6, a(3)=10`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A304265
-
-/-- `a(n-1)+3*a(n-3)` -/
-def P7882934036940855486.Spec : Prop :=
-  ∀ n, (P7882934036940855486.a n : ℤ) = A304265 (n + 1)
-
-theorem P7882934036940855486.correct : P7882934036940855486.Spec := by
-  intro n
-  simp only [A304265, Nat.add_sub_cancel]
 
 end A304265
 

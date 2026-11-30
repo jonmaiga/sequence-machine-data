@@ -9010,6 +9010,25 @@ The programs for A138289, the canonical program `A138289.P7504803877068324242` i
 The definition of A138289 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 712 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A138289.P7504803877068324242
+
+`a(n-1)+a(n-4)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=10`
+
+The canonical program, it is in `Seq.B000.C024`.
+-/
+
+namespace A138289
+
+/-- `a(n-1)+a(n-4)` -/
+def P7504803877068324242.Spec : Prop :=
+  ∀ n, (P7504803877068324242.a n : ℤ) = A138289 (n + 1)
+
+theorem P7504803877068324242.correct : P7504803877068324242.Spec := by
+  intro n
+  simp only [A138289, Nat.add_sub_cancel]
+
+end A138289
+
 /-! ## A138289.P8131281034117119412
 
 `ogf((1+2x+3x^2+4x^3)/(1-x-x^4))`
@@ -9030,25 +9049,6 @@ namespace A138289
 /-- `ogf((1+2x+3x^2+4x^3)/(1-x-x^4))` -/
 def P8131281034117119412.Spec : Prop :=
   ∀ n, P8131281034117119412.a n = A138289 (n + 1)
-
-end A138289
-
-/-! ## A138289.P7504803877068324242
-
-`a(n-1)+a(n-4)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=10`
-
-The canonical program, it is in `Seq.B000.C024`.
--/
-
-namespace A138289
-
-/-- `a(n-1)+a(n-4)` -/
-def P7504803877068324242.Spec : Prop :=
-  ∀ n, (P7504803877068324242.a n : ℤ) = A138289 (n + 1)
-
-theorem P7504803877068324242.correct : P7504803877068324242.Spec := by
-  intro n
-  simp only [A138289, Nat.add_sub_cancel]
 
 end A138289
 

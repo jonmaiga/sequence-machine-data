@@ -1112,6 +1112,29 @@ The programs for A210433, the canonical program `A210433.P15472575559095955736` 
 The definition of A210433 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A210433.P932127616085215018
+
+`ogf((x+3x^2+x^3+x^4)/(1-x-3x^2+3x^3+3x^4-3x^5-x^6+x^7))`
+-/
+
+namespace A210433.P932127616085215018
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, 3, 1, 1] [1, -1, -3, 3, 3, -3, -1, 1] n
+
+end
+
+end A210433.P932127616085215018
+
+namespace A210433
+
+/-- `ogf((x+3x^2+x^3+x^4)/(1-x-3x^2+3x^3+3x^4-3x^5-x^6+x^7))` -/
+def P932127616085215018.Spec : Prop :=
+  ∀ n, P932127616085215018.a n = A210433 (n + 1)
+
+end A210433
+
 /-! ## A210433.P11376446360514571779
 
 `∪[(n+1)²*n, n^3]`
@@ -1217,29 +1240,6 @@ namespace A210433
 /-- `∑[gcd(n+1, ∑[n])*ceil(n/2)]` -/
 def P1750478625820321592.Spec : Prop :=
   ∀ n, P1750478625820321592.a n = A210433 (n + 1)
-
-end A210433
-
-/-! ## A210433.P932127616085215018
-
-`ogf((x+3x^2+x^3+x^4)/(1-x-3x^2+3x^3+3x^4-3x^5-x^6+x^7))`
--/
-
-namespace A210433.P932127616085215018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 3, 1, 1] [1, -1, -3, 3, 3, -3, -1, 1] n
-
-end
-
-end A210433.P932127616085215018
-
-namespace A210433
-
-/-- `ogf((x+3x^2+x^3+x^4)/(1-x-3x^2+3x^3+3x^4-3x^5-x^6+x^7))` -/
-def P932127616085215018.Spec : Prop :=
-  ∀ n, P932127616085215018.a n = A210433 (n + 1)
 
 end A210433
 

@@ -3127,12 +3127,12 @@ The programs for A263334, the canonical program `A263334.P6384157363388234870` i
 The definition of A263334 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 209 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A263334.P4380193891133571981
+/-! ## A263334.P3478257759257985386
 
-`ogf((-3+2x+2x^2+3x^3)/(-1+3x+x^3-3x^4))`
+`ogf((3-2x-2x^2-3x^3)/(1-3x-x^3+3x^4))`
 -/
 
-namespace A263334.P4380193891133571981
+namespace A263334.P3478257759257985386
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -3140,13 +3140,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A263334.P4380193891133571981
+end A263334.P3478257759257985386
 
 namespace A263334
 
-/-- `ogf((-3+2x+2x^2+3x^3)/(-1+3x+x^3-3x^4))` -/
-def P4380193891133571981.Spec : Prop :=
-  ∀ n, P4380193891133571981.a n = A263334 (n + 1)
+/-- `ogf((3-2x-2x^2-3x^3)/(1-3x-x^3+3x^4))` -/
+def P3478257759257985386.Spec : Prop :=
+  ∀ n, P3478257759257985386.a n = A263334 (n + 1)
+
+end A263334
+
+/-! ## A263334.P5347769312569178015
+
+`3*a(n-1)+a(n-3)-3*a(n-4)` with `a(0)=3, a(1)=7, a(2)=19, a(3)=57`
+-/
+
+namespace A263334.P5347769312569178015
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 7, 19, 57] fun n a =>
+  3 * a (n - 1) + a (n - 3) - 3 * a (n - 4)
+
+end
+
+end A263334.P5347769312569178015
+
+namespace A263334
+
+/-- `3*a(n-1)+a(n-3)-3*a(n-4)` -/
+def P5347769312569178015.Spec : Prop :=
+  ∀ n, P5347769312569178015.a n = A263334 (n + 1)
 
 end A263334
 
@@ -3192,29 +3215,6 @@ namespace A263334
 /-- `2*round(9*∑[3^n/13])+1` -/
 def P11168504910332922088.Spec : Prop :=
   ∀ n, P11168504910332922088.a n = A263334 (n + 1)
-
-end A263334
-
-/-! ## A263334.P5347769312569178015
-
-`3*a(n-1)+a(n-3)-3*a(n-4)` with `a(0)=3, a(1)=7, a(2)=19, a(3)=57`
--/
-
-namespace A263334.P5347769312569178015
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 7, 19, 57] fun n a =>
-  3 * a (n - 1) + a (n - 3) - 3 * a (n - 4)
-
-end
-
-end A263334.P5347769312569178015
-
-namespace A263334
-
-/-- `3*a(n-1)+a(n-3)-3*a(n-4)` -/
-def P5347769312569178015.Spec : Prop :=
-  ∀ n, P5347769312569178015.a n = A263334 (n + 1)
 
 end A263334
 

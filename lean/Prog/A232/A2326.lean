@@ -4335,6 +4335,25 @@ The programs for A232640, the canonical program `A232640.P5870212637481075355` i
 The definition of A232640 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 985 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A232640.P5870212637481075355
+
+`A135533(A003754(n+2))`
+
+The canonical program, it is in `Seq.B009.C000`.
+-/
+
+namespace A232640
+
+/-- `A135533(A003754(n+2))` -/
+def P5870212637481075355.Spec : Prop :=
+  ∀ n, P5870212637481075355.a n = A232640 (n + 1)
+
+theorem P5870212637481075355.correct : P5870212637481075355.Spec := by
+  intro n
+  simp only [A232640, Nat.add_sub_cancel]
+
+end A232640
+
 /-! ## A232640.P17529322634270279510
 
 `A232559(2+n)-1`
@@ -4485,25 +4504,6 @@ namespace A232640
 /-- `A232638(n+3)-2` -/
 def P3681469452488445418.Spec : Prop :=
   ∀ n, P3681469452488445418.a n = A232640 (n + 1)
-
-end A232640
-
-/-! ## A232640.P5870212637481075355
-
-`A135533(A003754(n+2))`
-
-The canonical program, it is in `Seq.B009.C000`.
--/
-
-namespace A232640
-
-/-- `A135533(A003754(n+2))` -/
-def P5870212637481075355.Spec : Prop :=
-  ∀ n, P5870212637481075355.a n = A232640 (n + 1)
-
-theorem P5870212637481075355.correct : P5870212637481075355.Spec := by
-  intro n
-  simp only [A232640, Nat.add_sub_cancel]
 
 end A232640
 

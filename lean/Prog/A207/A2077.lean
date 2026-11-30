@@ -2028,25 +2028,6 @@ The programs for A207725, the canonical program `A207725.P15183909165807827257` 
 The definition of A207725 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 296 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A207725.P15183909165807827257
-
-`∑[a(n-1)+a(n-3)]²` with `a(0)=3, a(1)=6, a(2)=4, a(3)=8`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A207725
-
-/-- `∑[a(n-1)+a(n-3)]²` -/
-def P15183909165807827257.Spec : Prop :=
-  ∀ n, (P15183909165807827257.a n : ℤ) = A207725 (n + 1)
-
-theorem P15183909165807827257.correct : P15183909165807827257.Spec := by
-  intro n
-  simp only [A207725, Nat.add_sub_cancel]
-
-end A207725
-
 /-! ## A207725.P14548041192938738416
 
 `ogf((9+54x-56x^2+69x^3+51x^4-5x^5-45x^6-x^8-x^9)/(1-3x+2x^2-3x^3+6x^4-3x^7-x^8+x^10))`
@@ -2067,6 +2048,25 @@ namespace A207725
 /-- `ogf((9+54x-56x^2+69x^3+51x^4-5x^5-45x^6-x^8-x^9)/(1-3x+2x^2-3x^3+6x^4-3x^7-x^8+x^10))` -/
 def P14548041192938738416.Spec : Prop :=
   ∀ n, P14548041192938738416.a n = A207725 (n + 1)
+
+end A207725
+
+/-! ## A207725.P15183909165807827257
+
+`∑[a(n-1)+a(n-3)]²` with `a(0)=3, a(1)=6, a(2)=4, a(3)=8`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A207725
+
+/-- `∑[a(n-1)+a(n-3)]²` -/
+def P15183909165807827257.Spec : Prop :=
+  ∀ n, (P15183909165807827257.a n : ℤ) = A207725 (n + 1)
+
+theorem P15183909165807827257.correct : P15183909165807827257.Spec := by
+  intro n
+  simp only [A207725, Nat.add_sub_cancel]
 
 end A207725
 

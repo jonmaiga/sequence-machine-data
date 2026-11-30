@@ -35,7 +35,6 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -46,7 +45,6 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
-import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -6227,6 +6225,21 @@ end A147645
 The programs for A147646, there is no canonical definition to state claims against.
 -/
 
+/-! ## A147646.P16845557260050045437
+
+`A151548(n)+A151548(n+1)`
+-/
+
+namespace A147646.P16845557260050045437
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151548 n + A151548 (n + 1)
+
+end
+
+end A147646.P16845557260050045437
+
 /-! ## A147646.P3096174138888028498
 
 `Δ[A159795(n)]`
@@ -6376,21 +6389,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147646.P16221259363383216551
-
-/-! ## A147646.P5175922845255489911
-
-`A151548(n+1)+A151548(n)`
--/
-
-namespace A147646.P5175922845255489911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A151548 (n + 1) + A151548 n
-
-end
-
-end A147646.P5175922845255489911
 
 /-! ## A147646.P6283434279757769887
 

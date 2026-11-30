@@ -20707,28 +20707,28 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A019303.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A019310.P465714717247442252
+/-! ## A019310.P10295192754378413312
 
-`2*a(n-1)+(-1)^(n+1)*a(ceil((n+1)/2)-1)` with `a(0)=0, a(1)=2, a(2)=2`
+`2*a(n-1)+(-1)^(n+1)*a(ceil((n+1)/2)-1)` with `a(0)=0, a(1)=2`
 -/
 
-namespace A019310.P465714717247442252
+namespace A019310.P10295192754378413312
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2, 2] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2] fun n a =>
   2 * a (n - 1) + (-1) ^ (n + 1) * a (⌈(n + 1 : ℚ) / 2⌉ - 1).toNat
 
 end
 
-end A019310.P465714717247442252
+end A019310.P10295192754378413312
 
 noncomputable section
 
 /-- A019310: Number of words of length n (n >= 1) over a two-letter alphabet having a minimal period of size n-1.
 
-Offset 1, canonical program `A019310.P465714717247442252`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A019310.P10295192754378413312`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A019310 (n : ℕ) : ℤ :=
-  A019310.P465714717247442252.a (n - 1)
+  A019310.P10295192754378413312.a (n - 1)
 
 end
 
@@ -28673,28 +28673,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A019429.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A019442.P12147317439732704482
+/-! ## A019442.P8978494311592915716
 
-`4+a(n-1)` with `a(0)=1, a(1)=2, a(2)=4`
+`ogf((1+x^2+2x^3)/(1-2x+x^2))`
 -/
 
-namespace A019442.P12147317439732704482
+namespace A019442.P8978494311592915716
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 4] fun n a =>
-  4 + a (n - 1)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 1, 2] [1, -2, 1] n
 
 end
 
-end A019442.P12147317439732704482
+end A019442.P8978494311592915716
 
 noncomputable section
 
 /-- A019442: Numbers m such that a Hadamard matrix of order m exists.
 
-Offset 1, canonical program `A019442.P12147317439732704482`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1375 terms. -/
+Offset 1, canonical program `A019442.P8978494311592915716`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1375 terms. -/
 def A019442 (n : ℕ) : ℤ :=
-  (A019442.P12147317439732704482.a (n - 1) : ℤ)
+  A019442.P8978494311592915716.a (n - 1)
 
 end
 

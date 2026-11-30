@@ -6361,14 +6361,14 @@ end A075534.P3690319579401366975
 /-!
 # A075535: a(1)=1, a(n) = Sum_{k=1..n-1} min(a(k), a(n-k)).
 
-The programs for A075535, the canonical program `A075535.P12650225572769853463` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075535 has offset 1).
+The programs for A075535, the canonical program `A075535.P15539869512026532174` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A075535 has offset 1).
 
 The definition of A075535 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A075535.P12650225572769853463
+/-! ## A075535.P15539869512026532174
 
-`a(n-1)+a(floor((n+1)/2)-1)` with `a(0)=1, a(1)=1`
+`a(n-1)+a(floor((n+1)/2)-1)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3`
 
 The canonical program, it is in `Seq.B000.C014`.
 -/
@@ -6376,10 +6376,10 @@ The canonical program, it is in `Seq.B000.C014`.
 namespace A075535
 
 /-- `a(n-1)+a(floor((n+1)/2)-1)` -/
-def P12650225572769853463.Spec : Prop :=
-  ∀ n, (P12650225572769853463.a n : ℤ) = A075535 (n + 1)
+def P15539869512026532174.Spec : Prop :=
+  ∀ n, (P15539869512026532174.a n : ℤ) = A075535 (n + 1)
 
-theorem P12650225572769853463.correct : P12650225572769853463.Spec := by
+theorem P15539869512026532174.correct : P15539869512026532174.Spec := by
   intro n
   simp only [A075535, Nat.add_sub_cancel]
 

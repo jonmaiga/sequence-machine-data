@@ -1127,6 +1127,52 @@ theorem P3581296416992807677.correct : P3581296416992807677.Spec := by
 
 end A271911
 
+/-! ## A271911.P7482197638083955571
+
+`ogf((4x+2x^2-4x^3)/(1-2x+2x^3-x^4))`
+-/
+
+namespace A271911.P7482197638083955571
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 4, 2, -4] [1, -2, 0, 2, -1] n
+
+end
+
+end A271911.P7482197638083955571
+
+namespace A271911
+
+/-- `ogf((4x+2x^2-4x^3)/(1-2x+2x^3-x^4))` -/
+def P7482197638083955571.Spec : Prop :=
+  ∀ n, P7482197638083955571.a n = A271911 (n + 1)
+
+end A271911
+
+/-! ## A271911.P5723482219727427382
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=0, a(1)=4, a(2)=10, a(3)=16`
+-/
+
+namespace A271911.P5723482219727427382
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 4, 10, 16] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A271911.P5723482219727427382
+
+namespace A271911
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P5723482219727427382.Spec : Prop :=
+  ∀ n, P5723482219727427382.a n = A271911 (n + 1)
+
+end A271911
+
 /-! ## A271911.P290690958803240331
 
 `∑[or(1, n)+3]-4`
@@ -1361,29 +1407,6 @@ def P8491180647467515058.Spec : Prop :=
 
 end A271911
 
-/-! ## A271911.P7482197638083955571
-
-`ogf((4x+2x^2-4x^3)/(1-2x+2x^3-x^4))`
--/
-
-namespace A271911.P7482197638083955571
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 4, 2, -4] [1, -2, 0, 2, -1] n
-
-end
-
-end A271911.P7482197638083955571
-
-namespace A271911
-
-/-- `ogf((4x+2x^2-4x^3)/(1-2x+2x^3-x^4))` -/
-def P7482197638083955571.Spec : Prop :=
-  ∀ n, P7482197638083955571.a n = A271911 (n + 1)
-
-end A271911
-
 /-! ## A271911.P6240351888091021656
 
 `a(n-2)+2*(n+3)` with `a(0)=0, a(1)=4`
@@ -1551,32 +1574,6 @@ namespace A271911
 /-- `round(a(n-2)+n+3)+n+3` -/
 def P13247551638723231983.Spec : Prop :=
   ∀ n, (P13247551638723231983.a n : ℤ) = A271911 (n + 1)
-
-end A271911
-
-/-! ## A271911.P1379848215302123357
-
-`Δ[n-a(n-1)]+a(n-1)+n+3` with `a(0)=0`
--/
-
-namespace A271911.P1379848215302123357
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0] fun n f1 =>
-  (n : ℤ) - f1 (n - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  f1 (n + 1) - f1 n + a (n - 1) + (n + 3 : ℤ)
-
-end
-
-end A271911.P1379848215302123357
-
-namespace A271911
-
-/-- `Δ[n-a(n-1)]+a(n-1)+n+3` -/
-def P1379848215302123357.Spec : Prop :=
-  ∀ n, P1379848215302123357.a n = A271911 (n + 1)
 
 end A271911
 

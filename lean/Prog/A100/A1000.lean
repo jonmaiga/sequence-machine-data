@@ -6394,6 +6394,21 @@ end A100036.P1242419608698355817
 The programs for A100037, there is no canonical definition to state claims against.
 -/
 
+/-! ## A100037.P16430239828898423543
+
+`2*(n+1)²-(n+1)+3`
+-/
+
+namespace A100037.P16430239828898423543
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 * (n + 1) ^ 2 : ℤ) - (n + 1 : ℤ) + 3
+
+end
+
+end A100037.P16430239828898423543
+
 /-! ## A100037.P2737516313643900012
 
 `fp[row(n)/2]+3`
@@ -6411,24 +6426,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A100037.P2737516313643900012
-
-/-! ## A100037.P6207614958429699957
-
-`∑[1+4*n]+3`
--/
-
-namespace A100037.P6207614958429699957
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + 4 * n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 3
-
-end
-
-end A100037.P6207614958429699957
 
 /-! ## A100037.P8383029248419566554
 
@@ -6493,23 +6490,20 @@ end A100037.P5032477542809659394
 The programs for A100038, there is no canonical definition to state claims against.
 -/
 
-/-! ## A100038.P15131769393266154259
+/-! ## A100038.P2445422273394122577
 
-`∑[4*n+5]+6`
+`2*(n+1)²+3*(n+1)+6`
 -/
 
-namespace A100038.P15131769393266154259
+namespace A100038.P2445422273394122577
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * n + 5
-
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 6
+  2 * (n + 1) ^ 2 + 3 * (n + 1) + 6
 
 end
 
-end A100038.P15131769393266154259
+end A100038.P2445422273394122577
 
 /-! ## A100038.P5745618486640264580
 
@@ -6591,23 +6585,20 @@ end A100038.P8907460841742776208
 The programs for A100039, there is no canonical definition to state claims against.
 -/
 
-/-! ## A100039.P16159962256395392053
+/-! ## A100039.P16536632729491982016
 
-`∑[4*n+9]+13`
+`2*(n+1)²+7*(n+1)+13`
 -/
 
-namespace A100039.P16159962256395392053
+namespace A100039.P16536632729491982016
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * n + 9
-
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 13
+  2 * (n + 1) ^ 2 + 7 * (n + 1) + 13
 
 end
 
-end A100039.P16159962256395392053
+end A100039.P16536632729491982016
 
 /-! ## A100039.P9944712864347793676
 

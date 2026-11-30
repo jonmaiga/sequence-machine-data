@@ -2766,37 +2766,67 @@ end A058226.P14849742481753277637
 /-!
 # A058227: Number of edges in all simple (loopless) paths, connecting any node with all the remaining ones in optimal graphs of degree 4.
 
-The programs for A058227, the canonical program `A058227.P11299073305986486307` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A058227 has offset 1).
+The programs for A058227, the canonical program `A058227.P1969302100414395959` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A058227 has offset 1).
 
 The definition of A058227 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 320 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A058227.P8909181565771518786
+/-! ## A058227.P1969302100414395959
 
-`∑[(1+n)*∑[2^(n+2)]]`
+`a(n-1)+4*(n+1)*(2^(n+1)-1)` with `a(0)=4`
+
+The canonical program, it is in `Seq.B000.C011`.
 -/
-
-namespace A058227.P8909181565771518786
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 ^ (n + 2)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (1 + n) * (∑ j ∈ Finset.range (n + 1), f2 j)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A058227.P8909181565771518786
 
 namespace A058227
 
-/-- `∑[(1+n)*∑[2^(n+2)]]` -/
-def P8909181565771518786.Spec : Prop :=
-  ∀ n, (P8909181565771518786.a n : ℤ) = A058227 (n + 1)
+/-- `a(n-1)+4*(n+1)*(2^(n+1)-1)` -/
+def P1969302100414395959.Spec : Prop :=
+  ∀ n, P1969302100414395959.a n = A058227 (n + 1)
+
+theorem P1969302100414395959.correct : P1969302100414395959.Spec := by
+  intro n
+  simp only [A058227, Nat.add_sub_cancel]
+
+end A058227
+
+/-! ## A058227.P5715199681517404241
+
+`(8*(n+1)-8)*2^(n+1)-2*(n+1)²-2*(n+1)+8`
+-/
+
+namespace A058227.P5715199681517404241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((8 * (n + 1) : ℤ) - 8) * (2 ^ (n + 1) : ℤ) - (2 * (n + 1) ^ 2 : ℤ) - (2 * (n + 1) : ℤ) + 8
+
+end
+
+end A058227.P5715199681517404241
+
+namespace A058227
+
+/-- `(8*(n+1)-8)*2^(n+1)-2*(n+1)²-2*(n+1)+8` -/
+def P5715199681517404241.Spec : Prop :=
+  ∀ n, P5715199681517404241.a n = A058227 (n + 1)
+
+theorem P5715199681517404241.correct : P5715199681517404241.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 =>
+      simp [A058227, Nat.add_sub_cancel, A058227.P5715199681517404241.a, A058227.P1969302100414395959.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 1 =>
+      have h1 := ih m (by omega)
+      simp only [A058227, Nat.add_sub_cancel, A058227.P5715199681517404241.a, A058227.P1969302100414395959.a, SequenceMachineLib.memo_apply] at h1 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
+      push_cast at h1 ⊢
+      rw [← h1]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A058227
 
@@ -2826,25 +2856,6 @@ namespace A058227
 /-- `∑[(n+1)*∑[2*a(n-1)]]` -/
 def P9052699256913987095.Spec : Prop :=
   ∀ n, (P9052699256913987095.a n : ℤ) = A058227 (n + 1)
-
-end A058227
-
-/-! ## A058227.P11299073305986486307
-
-`a(n-1)+4*(n+1)*(2^(n+1)-1)` with `a(0)=4`
-
-The canonical program, it is in `Seq.B000.C011`.
--/
-
-namespace A058227
-
-/-- `a(n-1)+4*(n+1)*(2^(n+1)-1)` -/
-def P11299073305986486307.Spec : Prop :=
-  ∀ n, P11299073305986486307.a n = A058227 (n + 1)
-
-theorem P11299073305986486307.correct : P11299073305986486307.Spec := by
-  intro n
-  simp only [A058227, Nat.add_sub_cancel]
 
 end A058227
 

@@ -8128,6 +8128,25 @@ def P12518291880072819033.Spec : Prop :=
 
 end A282798
 
+/-! ## A282798.P10741394602884238551
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=0, a(2)=7, a(3)=4`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A282798
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P10741394602884238551.Spec : Prop :=
+  ∀ n, P10741394602884238551.a n = A282798 n
+
+theorem P10741394602884238551.correct : P10741394602884238551.Spec := by
+  intro n
+  simp only [A282798]
+
+end A282798
+
 /-! ## A282798.P9276145248169308325
 
 `4*a(n-2)+n%2+3` with `a(0)=1, a(1)=0`
@@ -8197,25 +8216,6 @@ namespace A282798
 /-- `xor(∑[(-2)^n]+2^n, a(n-1))` -/
 def P15194932377147294753.Spec : Prop :=
   ∀ n, P15194932377147294753.a n = A282798 n
-
-end A282798
-
-/-! ## A282798.P10741394602884238551
-
-`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=0, a(2)=7, a(3)=4`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A282798
-
-/-- `5*a(n-2)-4*a(n-4)` -/
-def P10741394602884238551.Spec : Prop :=
-  ∀ n, P10741394602884238551.a n = A282798 n
-
-theorem P10741394602884238551.correct : P10741394602884238551.Spec := by
-  intro n
-  simp only [A282798]
 
 end A282798
 
@@ -8605,6 +8605,25 @@ def P5909398175999964844.Spec : Prop :=
 
 end A282799
 
+/-! ## A282799.P427173283503624533
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=0, a(2)=7, a(3)=2`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A282799
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P427173283503624533.Spec : Prop :=
+  ∀ n, P427173283503624533.a n = A282799 n
+
+theorem P427173283503624533.correct : P427173283503624533.Spec := by
+  intro n
+  simp only [A282799]
+
+end A282799
+
 /-! ## A282799.P5253066543160048517
 
 `gcd(2, n)+4*a(n-2)+1` with `a(0)=1, a(1)=0`
@@ -8671,25 +8690,6 @@ namespace A282799
 /-- `or(4*a(n-2), a(n-2))` -/
 def P7100846497730410983.Spec : Prop :=
   ∀ n, (P7100846497730410983.a n : ℤ) = A282799 n
-
-end A282799
-
-/-! ## A282799.P427173283503624533
-
-`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=0, a(2)=7, a(3)=2`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A282799
-
-/-- `5*a(n-2)-4*a(n-4)` -/
-def P427173283503624533.Spec : Prop :=
-  ∀ n, P427173283503624533.a n = A282799 n
-
-theorem P427173283503624533.correct : P427173283503624533.Spec := by
-  intro n
-  simp only [A282799]
 
 end A282799
 

@@ -2247,6 +2247,52 @@ The programs for A279118, the canonical program `A279118.P12316344610487920648` 
 The definition of A279118 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A279118.P5418945119109726972
+
+`ogf((1+10x^2)/(1-101x^2+100x^4))`
+-/
+
+namespace A279118.P5418945119109726972
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 10] [1, 0, -101, 0, 100] n
+
+end
+
+end A279118.P5418945119109726972
+
+namespace A279118
+
+/-- `ogf((1+10x^2)/(1-101x^2+100x^4))` -/
+def P5418945119109726972.Spec : Prop :=
+  ∀ n, P5418945119109726972.a n = A279118 n
+
+end A279118
+
+/-! ## A279118.P13691564408059124091
+
+`101*a(n-2)-100*a(n-4)` with `a(0)=1, a(1)=0, a(2)=111, a(3)=0`
+-/
+
+namespace A279118.P13691564408059124091
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 111, 0] fun n a =>
+  101 * a (n - 2) - 100 * a (n - 4)
+
+end
+
+end A279118.P13691564408059124091
+
+namespace A279118
+
+/-- `101*a(n-2)-100*a(n-4)` -/
+def P13691564408059124091.Spec : Prop :=
+  ∀ n, P13691564408059124091.a n = A279118 n
+
+end A279118
+
 /-! ## A279118.P2457078594716036226
 
 `log2(gcd(2, n))*∑[10^n]`
@@ -2319,52 +2365,6 @@ def P12316344610487920648.Spec : Prop :=
 theorem P12316344610487920648.correct : P12316344610487920648.Spec := by
   intro n
   simp only [A279118]
-
-end A279118
-
-/-! ## A279118.P5418945119109726972
-
-`ogf((1+10x^2)/(1-101x^2+100x^4))`
--/
-
-namespace A279118.P5418945119109726972
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, 10] [1, 0, -101, 0, 100] n
-
-end
-
-end A279118.P5418945119109726972
-
-namespace A279118
-
-/-- `ogf((1+10x^2)/(1-101x^2+100x^4))` -/
-def P5418945119109726972.Spec : Prop :=
-  ∀ n, P5418945119109726972.a n = A279118 n
-
-end A279118
-
-/-! ## A279118.P13691564408059124091
-
-`101*a(n-2)-100*a(n-4)` with `a(0)=1, a(1)=0, a(2)=111, a(3)=0`
--/
-
-namespace A279118.P13691564408059124091
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 111, 0] fun n a =>
-  101 * a (n - 2) - 100 * a (n - 4)
-
-end
-
-end A279118.P13691564408059124091
-
-namespace A279118
-
-/-- `101*a(n-2)-100*a(n-4)` -/
-def P13691564408059124091.Spec : Prop :=
-  ∀ n, P13691564408059124091.a n = A279118 n
 
 end A279118
 

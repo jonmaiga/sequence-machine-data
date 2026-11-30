@@ -6287,25 +6287,6 @@ The programs for A226088, the canonical program `A226088.P2410395057372989746` i
 The definition of A226088 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A226088.P2410395057372989746
-
-`∑[a(n-2)+a(n-2)%3]` with `a(0)=0, a(1)=1, a(2)=0, a(3)=2, a(4)=1`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A226088
-
-/-- `∑[a(n-2)+a(n-2)%3]` -/
-def P2410395057372989746.Spec : Prop :=
-  ∀ n, (P2410395057372989746.a n : ℤ) = A226088 (n + 3)
-
-theorem P2410395057372989746.correct : P2410395057372989746.Spec := by
-  intro n
-  simp only [A226088, Nat.add_sub_cancel]
-
-end A226088
-
 /-! ## A226088.P16181938377688074057
 
 `ogf((x-x^2+2x^3-x^4+2x^5-x^6+x^7)/(1-2x+x^2-x^4+2x^5-x^6))`
@@ -6326,6 +6307,25 @@ namespace A226088
 /-- `ogf((x-x^2+2x^3-x^4+2x^5-x^6+x^7)/(1-2x+x^2-x^4+2x^5-x^6))` -/
 def P16181938377688074057.Spec : Prop :=
   ∀ n, P16181938377688074057.a n = A226088 (n + 3)
+
+end A226088
+
+/-! ## A226088.P2410395057372989746
+
+`∑[a(n-2)+a(n-2)%3]` with `a(0)=0, a(1)=1, a(2)=0, a(3)=2, a(4)=1`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A226088
+
+/-- `∑[a(n-2)+a(n-2)%3]` -/
+def P2410395057372989746.Spec : Prop :=
+  ∀ n, (P2410395057372989746.a n : ℤ) = A226088 (n + 3)
+
+theorem P2410395057372989746.correct : P2410395057372989746.Spec := by
+  intro n
+  simp only [A226088, Nat.add_sub_cancel]
 
 end A226088
 

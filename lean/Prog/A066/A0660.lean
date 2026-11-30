@@ -1496,6 +1496,29 @@ The programs for A066023, the canonical program `A066023.P17444100916662004751` 
 The definition of A066023 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 220 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A066023.P15926904308213484187
+
+`ogf((3-4x+13x^2-8x^3+2x^4)/(1-4x+6x^2-4x^3+x^4))`
+-/
+
+namespace A066023.P15926904308213484187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, -4, 13, -8, 2] [1, -4, 6, -4, 1] n
+
+end
+
+end A066023.P15926904308213484187
+
+namespace A066023
+
+/-- `ogf((3-4x+13x^2-8x^3+2x^4)/(1-4x+6x^2-4x^3+x^4))` -/
+def P15926904308213484187.Spec : Prop :=
+  ∀ n, P15926904308213484187.a n = A066023 (n + 1)
+
+end A066023
+
 /-! ## A066023.P8563949444657567254
 
 `round(record[sqrt(xor(7, n^6))])`
@@ -1953,29 +1976,6 @@ namespace A066023
 /-- `Δ[∑[n]²]+C(2, (n+1)²)` -/
 def P16401234348279151489.Spec : Prop :=
   ∀ n, P16401234348279151489.a n = A066023 (n + 1)
-
-end A066023
-
-/-! ## A066023.P5832761587899522555
-
-`lcm(abs(1-n)+2, (n+1)^3)`
--/
-
-namespace A066023.P5832761587899522555
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm (|1 - (n : ℤ)| + 2) ((n + 1) ^ 3 : ℤ)
-
-end
-
-end A066023.P5832761587899522555
-
-namespace A066023
-
-/-- `lcm(abs(1-n)+2, (n+1)^3)` -/
-def P5832761587899522555.Spec : Prop :=
-  ∀ n, (P5832761587899522555.a n : ℤ) = A066023 (n + 1)
 
 end A066023
 

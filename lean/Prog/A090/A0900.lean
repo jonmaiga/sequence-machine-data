@@ -9078,6 +9078,29 @@ The programs for A090079, the canonical program `A090079.P4814076796393068128` i
 The definition of A090079 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A090079.P12510287553363739652
+
+`(2^(A005811(n)+1)+(1-(-1)^n)/2-2)/3`
+-/
+
+namespace A090079.P12510287553363739652
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((2 : ℚ) ^ (A005811 n + 1 : ℤ) + (1 - (-1) ^ n : ℚ) / 2 - 2) / 3
+
+end
+
+end A090079.P12510287553363739652
+
+namespace A090079
+
+/-- `(2^(A005811(n)+1)+(1-(-1)^n)/2-2)/3` -/
+def P12510287553363739652.Spec : Prop :=
+  ∀ n, P12510287553363739652.a n = (A090079 n : ℚ)
+
+end A090079
+
 /-! ## A090079.P4814076796393068128
 
 `n%2+2*a(and(n, Δ[-n²])-1)` with `a(0)=0`
@@ -9117,29 +9140,6 @@ namespace A090079
 /-- `floor(2^A088748(n)/3)` -/
 def P12519772753385466124.Spec : Prop :=
   ∀ n, P12519772753385466124.a n = A090079 n
-
-end A090079
-
-/-! ## A090079.P12510287553363739652
-
-`(2^(A005811(n)+1)+(1-(-1)^n)/2-2)/3`
--/
-
-namespace A090079.P12510287553363739652
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((2 : ℚ) ^ (A005811 n + 1 : ℤ) + (1 - (-1) ^ n : ℚ) / 2 - 2) / 3
-
-end
-
-end A090079.P12510287553363739652
-
-namespace A090079
-
-/-- `(2^(A005811(n)+1)+(1-(-1)^n)/2-2)/3` -/
-def P12510287553363739652.Spec : Prop :=
-  ∀ n, P12510287553363739652.a n = (A090079 n : ℚ)
 
 end A090079
 

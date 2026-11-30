@@ -6,36 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A342531: Triangle read by rows where T(n,k) is the number of strict integer partitions of n with maximal descent k, n >= 0, 0 <= k <= n. -/
-opaque A342531 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A342531.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A342532: Number of even-length compositions of n with alternating parts distinct. -/
-opaque A342532 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A342532.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A342533: a(n) is the number of n-gons in A000940 that display symmetry (reflection / rotation). -/
-opaque A342533 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A342533.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A342536: Number of self-avoiding polygons on the square lattice, of perimeter 2n, with the property that all the right-angles of the same orientation are contiguous. -/
-opaque A342536 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A342536.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A342537: Number of free polyominoes with n cells having simply-connected interiors. -/
-opaque A342537 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A342537.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A342538: Number of free polyominoes with n cells having simply-connected interiors such that no smaller polyomino has the same bracelet. -/
 opaque A342538 : ℕ → ℤ
 
@@ -60005,4 +59975,34 @@ opaque A358024 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A358024.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A358025: Number of partitions of n into at most 4 distinct squarefree parts. -/
+opaque A358025 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A358025.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A358028: Primes p = prime(9*t+1) such that the 9 consecutive primes prime(9*t+1) .. prime(9*t+9) arranged in a 3 X 3 array have at least 2 equal sums along the rows, columns or main diagonals. -/
+opaque A358028 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A358028.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A358031: Expansion of e.g.f. (1 - log(1-x))/(1 + log(1-x) * (1 - log(1-x))). -/
+opaque A358031 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A358031.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A358032: Expansion of e.g.f. (1 + log(1+x))/(1 - log(1+x) * (1 + log(1+x))). -/
+opaque A358032 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A358032.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A358036: Number of n-step self-avoiding walks on a 2D square lattice where the first visited lattice point is directly visible from the last visited lattice point, and were both the visited lattice points and the path between these points are considered when determining the visibility of points. -/
+opaque A358036 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A358036.provenance : SequenceMachineLib.Provenance := .undefined
 

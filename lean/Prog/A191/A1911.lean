@@ -1436,6 +1436,75 @@ The programs for A191107, the canonical program `A191107.P18216975096704636460` 
 The definition of A191107 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A191107.P11677418368905403157
+
+`A190640(n+1)/2`
+-/
+
+namespace A191107.P11677418368905403157
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A190640 (n + 1) : ℚ) / 2
+
+end
+
+end A191107.P11677418368905403157
+
+namespace A191107
+
+/-- `A190640(n+1)/2` -/
+def P11677418368905403157.Spec : Prop :=
+  ∀ n, P11677418368905403157.a n = (A191107 (n + 1) : ℚ)
+
+end A191107
+
+/-! ## A191107.P6251322268231878401
+
+`(A055246(n+1)+1)/2`
+-/
+
+namespace A191107.P6251322268231878401
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A055246 (n + 1) + 1 : ℚ) / 2
+
+end
+
+end A191107.P6251322268231878401
+
+namespace A191107
+
+/-- `(A055246(n+1)+1)/2` -/
+def P6251322268231878401.Spec : Prop :=
+  ∀ n, P6251322268231878401.a n = (A191107 (n + 1) : ℚ)
+
+end A191107
+
+/-! ## A191107.P16535522512847722557
+
+`A003278(2*n+1)`
+-/
+
+namespace A191107.P16535522512847722557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003278 (2 * n + 1)
+
+end
+
+end A191107.P16535522512847722557
+
+namespace A191107
+
+/-- `A003278(2*n+1)` -/
+def P16535522512847722557.Spec : Prop :=
+  ∀ n, P16535522512847722557.a n = A191107 (n + 1)
+
+end A191107
+
 /-! ## A191107.P18216975096704636460
 
 `∑[3*a(∑[n]%n)-3]-1` with `a(0)=2`
@@ -1645,29 +1714,6 @@ def P15157299271476844441.Spec : Prop :=
 
 end A191107
 
-/-! ## A191107.P11677418368905403157
-
-`A190640(n+1)/2`
--/
-
-namespace A191107.P11677418368905403157
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A190640 (n + 1) : ℚ) / 2
-
-end
-
-end A191107.P11677418368905403157
-
-namespace A191107
-
-/-- `A190640(n+1)/2` -/
-def P11677418368905403157.Spec : Prop :=
-  ∀ n, P11677418368905403157.a n = (A191107 (n + 1) : ℚ)
-
-end A191107
-
 /-! ## A191107.P1250632110141298696
 
 `(A062548(n)+2)/4`
@@ -1711,52 +1757,6 @@ namespace A191107
 /-- `3*A005836(n+1)+1` -/
 def P16509918974022589565.Spec : Prop :=
   ∀ n, P16509918974022589565.a n = A191107 (n + 1)
-
-end A191107
-
-/-! ## A191107.P6251322268231878401
-
-`(A055246(n+1)+1)/2`
--/
-
-namespace A191107.P6251322268231878401
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A055246 (n + 1) + 1 : ℚ) / 2
-
-end
-
-end A191107.P6251322268231878401
-
-namespace A191107
-
-/-- `(A055246(n+1)+1)/2` -/
-def P6251322268231878401.Spec : Prop :=
-  ∀ n, P6251322268231878401.a n = (A191107 (n + 1) : ℚ)
-
-end A191107
-
-/-! ## A191107.P11818129179152407985
-
-`3*A003278(n+1)-2`
--/
-
-namespace A191107.P11818129179152407985
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * A003278 (n + 1) - 2
-
-end
-
-end A191107.P11818129179152407985
-
-namespace A191107
-
-/-- `3*A003278(n+1)-2` -/
-def P11818129179152407985.Spec : Prop :=
-  ∀ n, P11818129179152407985.a n = A191107 (n + 1)
 
 end A191107
 

@@ -5365,7 +5365,7 @@ end A325841
 /-!
 # A325842: First term of n-th difference sequence of (round(k*sqrt(5))), k >= 0.
 
-The programs for A325842, the canonical program `A325842.P8353042505785645263` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325842 has offset 1).
+The programs for A325842, the canonical program `A325842.P8353042505785645263` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325842 has offset 1).
 
 The definition of A325842 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5374,7 +5374,7 @@ The definition of A325842 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*A214861(#+1)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A325842
@@ -5414,7 +5414,7 @@ end A325842
 /-!
 # A325843: First term of n-th difference sequence of (round(k*sqrt(6))), k >= 0.
 
-The programs for A325843, the canonical program `A325843.P17664925815449778049` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325843 has offset 1).
+The programs for A325843, the canonical program `A325843.P17664925815449778049` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325843 has offset 1).
 
 The definition of A325843 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5423,7 +5423,7 @@ The definition of A325843 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n+1, (-1)^(n+1-#)*C(n+1, #)*A022849(#)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A325843

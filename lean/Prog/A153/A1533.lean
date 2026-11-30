@@ -12288,6 +12288,29 @@ The programs for A153364, the canonical program `A153364.P8612063116656853991` i
 The definition of A153364 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 357 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A153364.P5845384006830063369
+
+`ogf((4+8x-6x^2-12x^3)/(1-5x^2+5x^4))`
+-/
+
+namespace A153364.P5845384006830063369
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4, 8, -6, -12] [1, 0, -5, 0, 5] n
+
+end
+
+end A153364.P5845384006830063369
+
+namespace A153364
+
+/-- `ogf((4+8x-6x^2-12x^3)/(1-5x^2+5x^4))` -/
+def P5845384006830063369.Spec : Prop :=
+  ∀ n, P5845384006830063369.a n = A153364 (n + 1)
+
+end A153364
+
 /-! ## A153364.P8612063116656853991
 
 `A217777(n)+A178381(n+3)`
@@ -12350,29 +12373,6 @@ namespace A153364
 /-- `A178381(n+1)+A216212(n+1)+A178381(n+1)` -/
 def P9422415798890646582.Spec : Prop :=
   ∀ n, P9422415798890646582.a n = A153364 (n + 1)
-
-end A153364
-
-/-! ## A153364.P5845384006830063369
-
-`ogf((4+8x-6x^2-12x^3)/(1-5x^2+5x^4))`
--/
-
-namespace A153364.P5845384006830063369
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, 8, -6, -12] [1, 0, -5, 0, 5] n
-
-end
-
-end A153364.P5845384006830063369
-
-namespace A153364
-
-/-- `ogf((4+8x-6x^2-12x^3)/(1-5x^2+5x^4))` -/
-def P5845384006830063369.Spec : Prop :=
-  ∀ n, P5845384006830063369.a n = A153364 (n + 1)
 
 end A153364
 
@@ -13219,6 +13219,29 @@ theorem P7791884392145372413.correct : P7791884392145372413.Spec := by
 
 end A153367
 
+/-! ## A153367.P7645873081872185321
+
+`5*a(n-1)-5*a(n-2)` with `a(0)=4, a(1)=14`
+-/
+
+namespace A153367.P7645873081872185321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [4, 14] fun n a =>
+  5 * a (n - 1) - 5 * a (n - 2)
+
+end
+
+end A153367.P7645873081872185321
+
+namespace A153367
+
+/-- `5*a(n-1)-5*a(n-2)` -/
+def P7645873081872185321.Spec : Prop :=
+  ∀ n, P7645873081872185321.a n = A153367 (n + 1)
+
+end A153367
+
 /-! ## A153367.P1113546087727019271
 
 `5*(a(n-1)-a(n-2))` with `a(0)=4, a(1)=14`
@@ -13642,32 +13665,6 @@ def P3488528366055247976.Spec : Prop :=
 
 end A153367
 
-/-! ## A153367.P7253352420590533723
-
-`Δ[A147748(n+1)]`
--/
-
-namespace A153367.P7253352420590533723
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147748 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A153367.P7253352420590533723
-
-namespace A153367
-
-/-- `Δ[A147748(n+1)]` -/
-def P7253352420590533723.Spec : Prop :=
-  ∀ n, P7253352420590533723.a n = A153367 (n + 1)
-
-end A153367
-
 /-!
 # A153368: Number of zig-zag paths from top to bottom of a rectangle of width 11 with n rows.
 
@@ -13692,6 +13689,29 @@ def P10746229264741133645.Spec : Prop :=
 theorem P10746229264741133645.correct : P10746229264741133645.Spec := by
   intro n
   simp only [A153368, Nat.add_sub_cancel]
+
+end A153368
+
+/-! ## A153368.P11330157483361469550
+
+`ogf((11+20x-28x^2-48x^3+9x^4+12x^5)/(1-6x^2+9x^4-2x^6))`
+-/
+
+namespace A153368.P11330157483361469550
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [11, 20, -28, -48, 9, 12] [1, 0, -6, 0, 9, 0, -2] n
+
+end
+
+end A153368.P11330157483361469550
+
+namespace A153368
+
+/-- `ogf((11+20x-28x^2-48x^3+9x^4+12x^5)/(1-6x^2+9x^4-2x^6))` -/
+def P11330157483361469550.Spec : Prop :=
+  ∀ n, P11330157483361469550.a n = A153368 (n + 1)
 
 end A153368
 
@@ -13747,29 +13767,6 @@ theorem P7874120750593041277.correct : P7874120750593041277.Spec := by
   simp only [A153368, Nat.add_sub_cancel, A153368.P7874120750593041277.f1, A153368.P7874120750593041277.a, A153368.P10746229264741133645.a, A027383, A027383.P10469167402787846246.a, A153369, A153369.P10571265008529743106.f1, A153369.P10571265008529743106.f2, A153369.P10571265008529743106.a, A153370, A153370.P14588876846104862243.f1, A153370.P14588876846104862243.a, A216241, A216241.P11630865342568682381.a, A153371, A153371.P4443474790677712850.a, A153372, A153372.P3008337133283248084.f1, A153372.P3008337133283248084.a, A087945, A087945.P2016420805091376533.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
-
-end A153368
-
-/-! ## A153368.P11330157483361469550
-
-`ogf((11+20x-28x^2-48x^3+9x^4+12x^5)/(1-6x^2+9x^4-2x^6))`
--/
-
-namespace A153368.P11330157483361469550
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [11, 20, -28, -48, 9, 12] [1, 0, -6, 0, 9, 0, -2] n
-
-end
-
-end A153368.P11330157483361469550
-
-namespace A153368
-
-/-- `ogf((11+20x-28x^2-48x^3+9x^4+12x^5)/(1-6x^2+9x^4-2x^6))` -/
-def P11330157483361469550.Spec : Prop :=
-  ∀ n, P11330157483361469550.a n = A153368 (n + 1)
 
 end A153368
 

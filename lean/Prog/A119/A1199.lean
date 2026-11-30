@@ -900,6 +900,21 @@ end A119906.P6219048876872347765
 The programs for A119907, there is no canonical definition to state claims against.
 -/
 
+/-! ## A119907.P6415187893716827451
+
+`A000041(n+2)-A000041(n+1)-(A002620(n+2)-A002620(n+1))`
+-/
+
+namespace A119907.P6415187893716827451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (n + 2) - A000041 (n + 1) - (A002620 (n + 2) - A002620 (n + 1))
+
+end
+
+end A119907.P6415187893716827451
+
 /-! ## A119907.P6755541211907316547
 
 `∑[A053445(n)-(n+1)%2]`
@@ -1131,21 +1146,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A119907.P11074561394435769190
-
-/-! ## A119907.P6415187893716827451
-
-`A000041(n+2)-A000041(n+1)-(A002620(n+2)-A002620(n+1))`
--/
-
-namespace A119907.P6415187893716827451
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000041 (n + 2) - A000041 (n + 1) - (A002620 (n + 2) - A002620 (n + 1))
-
-end
-
-end A119907.P6415187893716827451
 
 /-! ## A119907.P17891704212299632679
 

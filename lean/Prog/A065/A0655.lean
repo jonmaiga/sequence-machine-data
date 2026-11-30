@@ -10662,14 +10662,14 @@ end A065595
 /-!
 # A065597: a(0)=0, a(1)=1, a(2)=1; for n >= 3, a(n) = 2*a(n-1)*a(n-2) - a(n-3).
 
-The programs for A065597, the canonical program `A065597.P5826843194985416182` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065597 has offset 0).
+The programs for A065597, the canonical program `A065597.P9393336464240022364` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065597 has offset 0).
 
-The definition of A065597 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-1)*a(n-2)-a(n-3)` (program `A065597.P5826843194985416182`, by `A065597.P5826843194985416182.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A065597 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-1)*a(n-2)-a(n-3)` (program `A065597.P9393336464240022364`, by `A065597.P9393336464240022364.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A065597.P5826843194985416182
+/-! ## A065597.P9393336464240022364
 
-`2*a(n-1)*a(n-2)-a(n-3)` with `a(0)=0, a(1)=1, a(2)=1`
+`2*a(n-1)*a(n-2)-a(n-3)` with `a(0)=0, a(1)=1, a(2)=1, a(3)=2, a(4)=3`
 
 The canonical program, it is in `Seq.B000.C013`.
 -/
@@ -10677,10 +10677,10 @@ The canonical program, it is in `Seq.B000.C013`.
 namespace A065597
 
 /-- `2*a(n-1)*a(n-2)-a(n-3)` -/
-def P5826843194985416182.Spec : Prop :=
-  ∀ n, P5826843194985416182.a n = A065597 n
+def P9393336464240022364.Spec : Prop :=
+  ∀ n, P9393336464240022364.a n = A065597 n
 
-theorem P5826843194985416182.correct : P5826843194985416182.Spec := by
+theorem P9393336464240022364.correct : P9393336464240022364.Spec := by
   intro n
   simp only [A065597]
 
@@ -10706,12 +10706,6 @@ namespace A065597
 /-- `2*a(n-1)*a(n-2)-a(n-3)` -/
 def P18361835080151231271.Spec : Prop :=
   ∀ n, P18361835080151231271.a n = A065597 n
-
-theorem P18361835080151231271.correct : P18361835080151231271.Spec := by
-  intro n
-  simp only [A065597, Nat.add_sub_cancel, A065597.P18361835080151231271.a, A065597.P5826843194985416182.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
 
 end A065597
 

@@ -6023,25 +6023,6 @@ The programs for A204032, the canonical program `A204032.P5197991310784737255` i
 The definition of A204032 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 327 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A204032.P5197991310784737255
-
-`A125128(A008619(n+3))*A125128(A008619(n)+1)`
-
-The canonical program, it is in `Seq.B001.C009`.
--/
-
-namespace A204032
-
-/-- `A125128(A008619(n+3))*A125128(A008619(n)+1)` -/
-def P5197991310784737255.Spec : Prop :=
-  ∀ n, P5197991310784737255.a n = A204032 (n + 1)
-
-theorem P5197991310784737255.correct : P5197991310784737255.Spec := by
-  intro n
-  simp only [A204032, Nat.add_sub_cancel]
-
-end A204032
-
 /-! ## A204032.P2832557008655001593
 
 `ogf((16-20x-55x^2+90x^3+52x^4-144x^5+20x^6+72x^7-32x^8)/(1-4x+18x^3-17x^4-22x^5+36x^6-20x^8+8x^9))`
@@ -6062,6 +6043,25 @@ namespace A204032
 /-- `ogf((16-20x-55x^2+90x^3+52x^4-144x^5+20x^6+72x^7-32x^8)/(1-4x+18x^3-17x^4-22x^5+36x^6-20x^8+8x^9))` -/
 def P2832557008655001593.Spec : Prop :=
   ∀ n, P2832557008655001593.a n = A204032 (n + 1)
+
+end A204032
+
+/-! ## A204032.P5197991310784737255
+
+`A125128(A008619(n+3))*A125128(A008619(n)+1)`
+
+The canonical program, it is in `Seq.B001.C009`.
+-/
+
+namespace A204032
+
+/-- `A125128(A008619(n+3))*A125128(A008619(n)+1)` -/
+def P5197991310784737255.Spec : Prop :=
+  ∀ n, P5197991310784737255.a n = A204032 (n + 1)
+
+theorem P5197991310784737255.correct : P5197991310784737255.Spec := by
+  intro n
+  simp only [A204032, Nat.add_sub_cancel]
 
 end A204032
 

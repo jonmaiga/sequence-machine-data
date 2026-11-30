@@ -9276,6 +9276,29 @@ The programs for A033691, the canonical program `A033691.P5317964984543265291` i
 The definition of A033691 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A033691.P3548497490866262084
+
+`ogf((4+4x^3-8x^4+4x^5)/(1-2x+x^2-x^4+2x^5-x^6))`
+-/
+
+namespace A033691.P3548497490866262084
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4, 0, 0, 4, -8, 4] [1, -2, 1, 0, -1, 2, -1] n
+
+end
+
+end A033691.P3548497490866262084
+
+namespace A033691
+
+/-- `ogf((4+4x^3-8x^4+4x^5)/(1-2x+x^2-x^4+2x^5-x^6))` -/
+def P3548497490866262084.Spec : Prop :=
+  ∀ n, P3548497490866262084.a n = A033691 (n + 2)
+
+end A033691
+
 /-! ## A033691.P5317964984543265291
 
 `4*round((n+3)²/8)`
@@ -9419,29 +9442,6 @@ namespace A033691
 /-- `or(2, ceil(n²/2)+3*(n+1))+1` -/
 def P15937906248581420178.Spec : Prop :=
   ∀ n, P15937906248581420178.a n = A033691 (n + 2)
-
-end A033691
-
-/-! ## A033691.P3548497490866262084
-
-`ogf((4+4x^3-8x^4+4x^5)/(1-2x+x^2-x^4+2x^5-x^6))`
--/
-
-namespace A033691.P3548497490866262084
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, 0, 0, 4, -8, 4] [1, -2, 1, 0, -1, 2, -1] n
-
-end
-
-end A033691.P3548497490866262084
-
-namespace A033691
-
-/-- `ogf((4+4x^3-8x^4+4x^5)/(1-2x+x^2-x^4+2x^5-x^6))` -/
-def P3548497490866262084.Spec : Prop :=
-  ∀ n, P3548497490866262084.a n = A033691 (n + 2)
 
 end A033691
 

@@ -263,6 +263,52 @@ The programs for A199705, the canonical program `A199705.P4478946208255549817` i
 The definition of A199705 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A199705.P2723480563962223988
+
+`ogf((6+2x+4x^2)/(1-2x+2x^3-x^4))`
+-/
+
+namespace A199705.P2723480563962223988
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [6, 2, 4] [1, -2, 0, 2, -1] n
+
+end
+
+end A199705.P2723480563962223988
+
+namespace A199705
+
+/-- `ogf((6+2x+4x^2)/(1-2x+2x^3-x^4))` -/
+def P2723480563962223988.Spec : Prop :=
+  ∀ n, P2723480563962223988.a n = A199705 (n + 1)
+
+end A199705
+
+/-! ## A199705.P11826333350904499104
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=6, a(1)=14, a(2)=32, a(3)=52`
+-/
+
+namespace A199705.P11826333350904499104
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [6, 14, 32, 52] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A199705.P11826333350904499104
+
+namespace A199705
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P11826333350904499104.Spec : Prop :=
+  ∀ n, P11826333350904499104.a n = A199705 (n + 1)
+
+end A199705
+
 /-! ## A199705.P4478946208255549817
 
 `∑[xor(2, 6*n+4)]`
@@ -479,29 +525,6 @@ def P6208644154382068962.Spec : Prop :=
 
 end A199705
 
-/-! ## A199705.P2723480563962223988
-
-`ogf((6+2x+4x^2)/(1-2x+2x^3-x^4))`
--/
-
-namespace A199705.P2723480563962223988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [6, 2, 4] [1, -2, 0, 2, -1] n
-
-end
-
-end A199705.P2723480563962223988
-
-namespace A199705
-
-/-- `ogf((6+2x+4x^2)/(1-2x+2x^3-x^4))` -/
-def P2723480563962223988.Spec : Prop :=
-  ∀ n, P2723480563962223988.a n = A199705 (n + 1)
-
-end A199705
-
 /-! ## A199705.P5306094317560581699
 
 `xor(1, n+2)+3*(n+1)²`
@@ -597,29 +620,6 @@ namespace A199705
 /-- `2*(∑[(-1)^n+n+1]+(n+1)²)` -/
 def P380184952941034380.Spec : Prop :=
   ∀ n, P380184952941034380.a n = A199705 (n + 1)
-
-end A199705
-
-/-! ## A199705.P11826333350904499104
-
-`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=6, a(1)=14, a(2)=32, a(3)=52`
--/
-
-namespace A199705.P11826333350904499104
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [6, 14, 32, 52] fun n a =>
-  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
-
-end
-
-end A199705.P11826333350904499104
-
-namespace A199705
-
-/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
-def P11826333350904499104.Spec : Prop :=
-  ∀ n, P11826333350904499104.a n = A199705 (n + 1)
 
 end A199705
 

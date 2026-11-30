@@ -2444,25 +2444,6 @@ The programs for A084518, the canonical program `A084518.P918336466690744271` is
 The definition of A084518 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 178 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A084518.P918336466690744271
-
-`∑[ogf((-1+2x+2x^2)/(-1+3x+2x^2+2x^3))]`
-
-The canonical program, it is in `Seq.B000.C016`.
--/
-
-namespace A084518
-
-/-- `∑[ogf((-1+2x+2x^2)/(-1+3x+2x^2+2x^3))]` -/
-def P918336466690744271.Spec : Prop :=
-  ∀ n, P918336466690744271.a n = A084518 (n + 1)
-
-theorem P918336466690744271.correct : P918336466690744271.Spec := by
-  intro n
-  simp only [A084518, Nat.add_sub_cancel]
-
-end A084518
-
 /-! ## A084518.P16861071781649344363
 
 `ogf((1-2x-2x^2)/(1-4x+x^2+2x^4))`
@@ -2483,6 +2464,25 @@ namespace A084518
 /-- `ogf((1-2x-2x^2)/(1-4x+x^2+2x^4))` -/
 def P16861071781649344363.Spec : Prop :=
   ∀ n, P16861071781649344363.a n = A084518 (n + 1)
+
+end A084518
+
+/-! ## A084518.P918336466690744271
+
+`∑[ogf((-1+2x+2x^2)/(-1+3x+2x^2+2x^3))]`
+
+The canonical program, it is in `Seq.B000.C016`.
+-/
+
+namespace A084518
+
+/-- `∑[ogf((-1+2x+2x^2)/(-1+3x+2x^2+2x^3))]` -/
+def P918336466690744271.Spec : Prop :=
+  ∀ n, P918336466690744271.a n = A084518 (n + 1)
+
+theorem P918336466690744271.correct : P918336466690744271.Spec := by
+  intro n
+  simp only [A084518, Nat.add_sub_cancel]
 
 end A084518
 

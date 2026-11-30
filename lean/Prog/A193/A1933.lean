@@ -10464,7 +10464,7 @@ end A193397
 /-!
 # A193398: Hyper-Wiener index of a benzenoid consisting of a double-step spiral chain of n hexagons (n >= 2, s = 21; see the Gutman et al. reference).
 
-The programs for A193398, the canonical program `A193398.P10736680113201678119` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193398 has offset 2).
+The programs for A193398, the canonical program `A193398.P10736680113201678119` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193398 has offset 2).
 
 The definition of A193398 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10473,7 +10473,7 @@ The definition of A193398 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((215+206x-145x^2-78x^3+221x^4-126x^5-99x^6+94x^7)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193398
@@ -10491,7 +10491,7 @@ end A193398
 /-!
 # A193399: Wiener index of a benzenoid consisting of a chain of n hexagons characterized by the encoding s = 1133 (see the Gutman et al. reference, Sec. 5).
 
-The programs for A193399, the canonical program `A193399.P14515360140099008722` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193399 has offset 1).
+The programs for A193399, the canonical program `A193399.P14515360140099008722` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193399 has offset 1).
 
 The definition of A193399 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10523,7 +10523,7 @@ end A193399
 
 `4*(n+1)^3+16*(n+1)²+8*(n+1)+2*(-1)^(n+1)*(n-1)-3`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A193399

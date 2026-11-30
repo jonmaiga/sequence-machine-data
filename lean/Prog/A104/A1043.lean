@@ -6552,6 +6552,21 @@ end A104384.P6732297609773489159
 The programs for A104385, there is no canonical definition to state claims against.
 -/
 
+/-! ## A104385.P7672108498780213647
+
+`round((3*(n+1)^4+6*(n+1)^3-33*(n+1)²-36*(n+1)+110)/144)`
+-/
+
+namespace A104385.P7672108498780213647
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.roundAway (((3 * (n + 1) ^ 4 + 6 * (n + 1) ^ 3 : ℤ) - (33 * (n + 1) ^ 2 : ℤ) - (36 * (n + 1) : ℤ) + 110 : ℚ) / 144)
+
+end
+
+end A104385.P7672108498780213647
+
 /-! ## A104385.P7456813640836272797
 
 `round(record[∑[n-2]]²/12)`
@@ -6572,24 +6587,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104385.P7456813640836272797
-
-/-! ## A104385.P11055273374193017944
-
-`round((∑[1+n]-3)²/12)`
--/
-
-namespace A104385.P11055273374193017944
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (((((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) - 3) ^ 2 : ℚ) / 12)
-
-end
-
-end A104385.P11055273374193017944
 
 /-! ## A104385.P9725515377234540673
 

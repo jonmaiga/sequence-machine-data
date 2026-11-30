@@ -1767,6 +1767,21 @@ end A360920.P10691908591110052551
 The programs for A360921, there is no canonical definition to state claims against.
 -/
 
+/-! ## A360921.P890432265423294175
+
+`(n+1)²-A354673(n+1)`
+-/
+
+namespace A360921.P890432265423294175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((n + 1) ^ 2 : ℤ) - A354673 (n + 1)
+
+end
+
+end A360921.P890432265423294175
+
 /-! ## A360921.P6450261105791742706
 
 `A360920(∑[4*n]+1)`
@@ -1784,21 +1799,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A360921.P6450261105791742706
-
-/-! ## A360921.P11794928129540594462
-
-`(1+n)²-A354673(n+1)`
--/
-
-namespace A360921.P11794928129540594462
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((1 + n) ^ 2 : ℤ) - A354673 (n + 1)
-
-end
-
-end A360921.P11794928129540594462
 
 /-! ## A360921.P3353391490957415902
 

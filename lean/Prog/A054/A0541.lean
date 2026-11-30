@@ -45,7 +45,6 @@ import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
-import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
@@ -3737,21 +3736,6 @@ end A054117.P17380678836359280318
 The programs for A054118, there is no canonical definition to state claims against.
 -/
 
-/-! ## A054118.P11375407894279637964
-
-`a(n-1)+(n+3)!` with `a(0)=1, a(1)=24`
--/
-
-namespace A054118.P11375407894279637964
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 24] fun n a =>
-  a (n - 1) + Nat.factorial (n + 3)
-
-end
-
-end A054118.P11375407894279637964
-
 /-! ## A054118.P2750183726519182561
 
 `(n+4)*a(n-1)-(n+3)*a(n-2)` with `a(0)=1, a(1)=24, a(2)=144`
@@ -3766,6 +3750,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 24, 144] fun n a =>
 end
 
 end A054118.P2750183726519182561
+
+/-! ## A054118.P11375407894279637964
+
+`a(n-1)+(n+3)!` with `a(0)=1, a(1)=24`
+-/
+
+namespace A054118.P11375407894279637964
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 24] fun n a =>
+  a (n - 1) + Nat.factorial (n + 3)
+
+end
+
+end A054118.P11375407894279637964
 
 /-! ## A054118.P7435324216419862277
 
@@ -10378,6 +10377,25 @@ def P207206135347663002.Spec : Prop :=
 
 end A054149
 
+/-! ## A054149.P7132182223608226584
+
+`8*a(n-1)-20*a(n-2)+16*a(n-3)-4*a(n-4)` with `a(0)=1, a(1)=14, a(2)=84, a(3)=410`
+
+The canonical program, it is in `Seq.B000.C011`.
+-/
+
+namespace A054149
+
+/-- `8*a(n-1)-20*a(n-2)+16*a(n-3)-4*a(n-4)` -/
+def P7132182223608226584.Spec : Prop :=
+  ∀ n, P7132182223608226584.a n = A054149 (n + 1)
+
+theorem P7132182223608226584.correct : P7132182223608226584.Spec := by
+  intro n
+  simp only [A054149, Nat.add_sub_cancel]
+
+end A054149
+
 /-! ## A054149.P1322092865489720122
 
 `A054147(1+n)-A020727(n)`
@@ -10585,25 +10603,6 @@ namespace A054149
 /-- `A054147(n+1)+A054147(n+1)-A054148(n+1)` -/
 def P18020703953294968492.Spec : Prop :=
   ∀ n, P18020703953294968492.a n = A054149 (n + 1)
-
-end A054149
-
-/-! ## A054149.P7132182223608226584
-
-`8*a(n-1)-20*a(n-2)+16*a(n-3)-4*a(n-4)` with `a(0)=1, a(1)=14, a(2)=84, a(3)=410`
-
-The canonical program, it is in `Seq.B000.C011`.
--/
-
-namespace A054149
-
-/-- `8*a(n-1)-20*a(n-2)+16*a(n-3)-4*a(n-4)` -/
-def P7132182223608226584.Spec : Prop :=
-  ∀ n, P7132182223608226584.a n = A054149 (n + 1)
-
-theorem P7132182223608226584.correct : P7132182223608226584.Spec := by
-  intro n
-  simp only [A054149, Nat.add_sub_cancel]
 
 end A054149
 

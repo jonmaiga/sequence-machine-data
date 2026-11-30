@@ -2166,26 +2166,26 @@ The programs for A140934, the canonical program `A140934.P2309246815187819334` i
 The definition of A140934 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A140934.P9771336458535385831
+/-! ## A140934.P17121589398508185298
 
-`(n+12)/(12*(n+1))*C(n+11, 11)²`
+`(n+12)/(12*n+12)*C(n+11, 11)²`
 -/
 
-namespace A140934.P9771336458535385831
+namespace A140934.P17121589398508185298
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 12 : ℚ) / (12 * (n + 1) : ℚ) * (Nat.choose (n + 11) 11 ^ 2 : ℚ)
+  (n + 12 : ℚ) / (12 * n + 12 : ℚ) * (Nat.choose (n + 11) 11 ^ 2 : ℚ)
 
 end
 
-end A140934.P9771336458535385831
+end A140934.P17121589398508185298
 
 namespace A140934
 
-/-- `(n+12)/(12*(n+1))*C(n+11, 11)²` -/
-def P9771336458535385831.Spec : Prop :=
-  ∀ n, P9771336458535385831.a n = (A140934 n : ℚ)
+/-- `(n+12)/(12*n+12)*C(n+11, 11)²` -/
+def P17121589398508185298.Spec : Prop :=
+  ∀ n, P17121589398508185298.a n = (A140934 n : ℚ)
 
 end A140934
 

@@ -8631,6 +8631,29 @@ The programs for A146564, the canonical program `A146564.P5455940889942169782` i
 The definition of A146564 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A146564.P6210355095026949416
+
+`A048691(n+1)+A063647(n+1)`
+-/
+
+namespace A146564.P6210355095026949416
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048691 (n + 1) + A063647 (n + 1)
+
+end
+
+end A146564.P6210355095026949416
+
+namespace A146564
+
+/-- `A048691(n+1)+A063647(n+1)` -/
+def P6210355095026949416.Spec : Prop :=
+  ∀ n, P6210355095026949416.a n = A146564 (n + 1)
+
+end A146564
+
 /-! ## A146564.P6923788855965947141
 
 `1+3*A063647(n+1)`
@@ -8768,29 +8791,6 @@ namespace A146564
 /-- `A016777(A063647(n+1))` -/
 def P10740401962852459062.Spec : Prop :=
   ∀ n, P10740401962852459062.a n = A146564 (n + 1)
-
-end A146564
-
-/-! ## A146564.P6210355095026949416
-
-`A048691(n+1)+A063647(n+1)`
--/
-
-namespace A146564.P6210355095026949416
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048691 (n + 1) + A063647 (n + 1)
-
-end
-
-end A146564.P6210355095026949416
-
-namespace A146564
-
-/-- `A048691(n+1)+A063647(n+1)` -/
-def P6210355095026949416.Spec : Prop :=
-  ∀ n, P6210355095026949416.a n = A146564 (n + 1)
 
 end A146564
 

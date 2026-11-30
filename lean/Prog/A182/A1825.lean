@@ -2097,6 +2097,52 @@ The programs for A182531, the canonical program `A182531.P5453332689741492675` i
 The definition of A182531 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A182531.P5761374298251107160
+
+`ogf((x+x^2-2x^3+2x^5-x^6)/(1-2x+2x^3-x^4))`
+-/
+
+namespace A182531.P5761374298251107160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, 1, -2, 0, 2, -1] [1, -2, 0, 2, -1] n
+
+end
+
+end A182531.P5761374298251107160
+
+namespace A182531
+
+/-- `ogf((x+x^2-2x^3+2x^5-x^6)/(1-2x+2x^3-x^4))` -/
+def P5761374298251107160.Spec : Prop :=
+  ∀ n, P5761374298251107160.a n = A182531 (n + 1)
+
+end A182531
+
+/-! ## A182531.P16043757185556303526
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=0, a(1)=1, a(2)=3, a(3)=4, a(4)=6, a(5)=9, a(6)=12`
+-/
+
+namespace A182531.P16043757185556303526
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 3, 4, 6, 9, 12] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A182531.P16043757185556303526
+
+namespace A182531
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P16043757185556303526.Spec : Prop :=
+  ∀ n, P16043757185556303526.a n = A182531 (n + 1)
+
+end A182531
+
 /-! ## A182531.P1000096083257475585
 
 `char[2]+∑[ceil(n/2)]`
@@ -2258,29 +2304,6 @@ namespace A182531
 /-- `∑[∑[abs(a(n%2))]]` -/
 def P1801809725582678333.Spec : Prop :=
   ∀ n, P1801809725582678333.a n = A182531 (n + 1)
-
-end A182531
-
-/-! ## A182531.P5761374298251107160
-
-`ogf((x+x^2-2x^3+2x^5-x^6)/(1-2x+2x^3-x^4))`
--/
-
-namespace A182531.P5761374298251107160
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 1, -2, 0, 2, -1] [1, -2, 0, 2, -1] n
-
-end
-
-end A182531.P5761374298251107160
-
-namespace A182531
-
-/-- `ogf((x+x^2-2x^3+2x^5-x^6)/(1-2x+2x^3-x^4))` -/
-def P5761374298251107160.Spec : Prop :=
-  ∀ n, P5761374298251107160.a n = A182531 (n + 1)
 
 end A182531
 
@@ -2592,35 +2615,6 @@ namespace A182531
 /-- `eq[A008314(n), A267919(n)]` -/
 def P392290298075827452.Spec : Prop :=
   ∀ n, (P392290298075827452.a n : ℤ) = A182531 (n + 1)
-
-end A182531
-
-/-! ## A182531.P4333660811085093160
-
-`eq[A008314(n), A267936(n)]`
--/
-
-namespace A182531.P4333660811085093160
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008314 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A267936 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A182531.P4333660811085093160
-
-namespace A182531
-
-/-- `eq[A008314(n), A267936(n)]` -/
-def P4333660811085093160.Spec : Prop :=
-  ∀ n, (P4333660811085093160.a n : ℤ) = A182531 (n + 1)
 
 end A182531
 

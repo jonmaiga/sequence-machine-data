@@ -7661,6 +7661,35 @@ def P12484115935045533645.Spec : Prop :=
 
 end A218199
 
+/-! ## A218199.P10034607226316815467
+
+`a(n-1)+a(n-2)+a(n-3)+a(n-4)+a(n-5)` with `a(0)=1, a(1)=3, a(2)=7, a(3)=13, a(4)=25`
+-/
+
+namespace A218199.P10034607226316815467
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 7, 13, 25] fun n a =>
+  a (n - 1) + a (n - 2) + a (n - 3) + a (n - 4) + a (n - 5)
+
+end
+
+end A218199.P10034607226316815467
+
+namespace A218199
+
+/-- `a(n-1)+a(n-2)+a(n-3)+a(n-4)+a(n-5)` -/
+def P10034607226316815467.Spec : Prop :=
+  ∀ n, (P10034607226316815467.a n : ℤ) = A218199 (n + 1)
+
+theorem P10034607226316815467.correct : P10034607226316815467.Spec := by
+  intro n
+  simp only [A218199, Nat.add_sub_cancel, A218199.P10034607226316815467.a, A218199.P15109642524207029995.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A218199
+
 /-! ## A218199.P15109642524207029995
 
 `a(n-1)+a(n-2)+a(n-3)+a(n-4)+a(n-5)` with `a(0)=1, a(1)=3, a(2)=7, a(3)=13, a(4)=25`

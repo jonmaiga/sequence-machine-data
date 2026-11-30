@@ -8027,6 +8027,25 @@ The programs for A124352, the canonical program `A124352.P5002608849969146874` i
 The definition of A124352 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 287 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A124352.P5002608849969146874
+
+`ogf((240-384x-240x^2+336x^3+244x^4-292x^5-164x^6+60x^7+56x^8)/(1-5x+6x^2+4x^3-7x^4-5x^5+5x^6+3x^7-x^8-x^9))`
+
+The canonical program, it is in `Seq.B000.C022`.
+-/
+
+namespace A124352
+
+/-- `ogf((240-384x-240x^2+336x^3+244x^4-292x^5-164x^6+60x^7+56x^8)/(1-5x+6x^2+4x^3-7x^4-5x^5+5x^6+3x^7-x^8-x^9))` -/
+def P5002608849969146874.Spec : Prop :=
+  ∀ n, P5002608849969146874.a n = A124352 (n + 3)
+
+theorem P5002608849969146874.correct : P5002608849969146874.Spec := by
+  intro n
+  simp only [A124352, Nat.add_sub_cancel]
+
+end A124352
+
 /-! ## A124352.P1571117742150406907
 
 `2*A307933(3+n)`
@@ -8070,25 +8089,6 @@ namespace A124352
 /-- `A307933(n+3)+A307933(n+3)` -/
 def P8458251229068511856.Spec : Prop :=
   ∀ n, P8458251229068511856.a n = A124352 (n + 3)
-
-end A124352
-
-/-! ## A124352.P5002608849969146874
-
-`ogf((240-384x-240x^2+336x^3+244x^4-292x^5-164x^6+60x^7+56x^8)/(1-5x+6x^2+4x^3-7x^4-5x^5+5x^6+3x^7-x^8-x^9))`
-
-The canonical program, it is in `Seq.B000.C022`.
--/
-
-namespace A124352
-
-/-- `ogf((240-384x-240x^2+336x^3+244x^4-292x^5-164x^6+60x^7+56x^8)/(1-5x+6x^2+4x^3-7x^4-5x^5+5x^6+3x^7-x^8-x^9))` -/
-def P5002608849969146874.Spec : Prop :=
-  ∀ n, P5002608849969146874.a n = A124352 (n + 3)
-
-theorem P5002608849969146874.correct : P5002608849969146874.Spec := by
-  intro n
-  simp only [A124352, Nat.add_sub_cancel]
 
 end A124352
 

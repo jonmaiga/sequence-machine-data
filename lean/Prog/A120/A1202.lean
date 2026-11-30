@@ -9008,6 +9008,29 @@ The programs for A120299, the canonical program `A120299.P7467136127946406001` i
 The definition of A120299 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 245 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A120299.P14022389626362403007
+
+`A006530(A096617(n+2))`
+-/
+
+namespace A120299.P14022389626362403007
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (A096617 (n + 2)).toNat
+
+end
+
+end A120299.P14022389626362403007
+
+namespace A120299
+
+/-- `A006530(A096617(n+2))` -/
+def P14022389626362403007.Spec : Prop :=
+  ∀ n, P14022389626362403007.a n = A120299 (n + 2)
+
+end A120299
+
 /-! ## A120299.P7467136127946406001
 
 `A308971(2+n)`
@@ -9102,32 +9125,6 @@ namespace A120299
 /-- `p?[A308971(abs(xor(n, -1)))]` -/
 def P1842700079475201959.Spec : Prop :=
   ∀ n, P1842700079475201959.a n = A120299 (n + 2)
-
-end A120299
-
-/-! ## A120299.P11908105516478615365
-
-`p?[A308971(A028310(n))]`
--/
-
-namespace A120299.P11908105516478615365
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A308971 (A028310 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A120299.P11908105516478615365
-
-namespace A120299
-
-/-- `p?[A308971(A028310(n))]` -/
-def P11908105516478615365.Spec : Prop :=
-  ∀ n, P11908105516478615365.a n = A120299 (n + 2)
 
 end A120299
 

@@ -2469,6 +2469,25 @@ The programs for A301836, the canonical program `A301836.P8510518740732851433` i
 The definition of A301836 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 134 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301836.P8510518740732851433
+
+`7*a(n-1)-8*a(n-2)` with `a(0)=4, a(1)=25, a(2)=139`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A301836
+
+/-- `7*a(n-1)-8*a(n-2)` -/
+def P8510518740732851433.Spec : Prop :=
+  ∀ n, P8510518740732851433.a n = A301836 (n + 1)
+
+theorem P8510518740732851433.correct : P8510518740732851433.Spec := by
+  intro n
+  simp only [A301836, Nat.add_sub_cancel]
+
+end A301836
+
 /-! ## A301836.P705968442049297520
 
 `ogf((4-3x-4x^2)/(1-7x+8x^2))`
@@ -2489,25 +2508,6 @@ namespace A301836
 /-- `ogf((4-3x-4x^2)/(1-7x+8x^2))` -/
 def P705968442049297520.Spec : Prop :=
   ∀ n, P705968442049297520.a n = A301836 (n + 1)
-
-end A301836
-
-/-! ## A301836.P8510518740732851433
-
-`7*a(n-1)-8*a(n-2)` with `a(0)=4, a(1)=25, a(2)=139`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A301836
-
-/-- `7*a(n-1)-8*a(n-2)` -/
-def P8510518740732851433.Spec : Prop :=
-  ∀ n, P8510518740732851433.a n = A301836 (n + 1)
-
-theorem P8510518740732851433.correct : P8510518740732851433.Spec := by
-  intro n
-  simp only [A301836, Nat.add_sub_cancel]
 
 end A301836
 
@@ -5046,6 +5046,25 @@ The programs for A301879, the canonical program `A301879.P14622561646479927944` 
 The definition of A301879 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 202 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301879.P14622561646479927944
+
+`a(n-1)+6*a(n-2)+2*a(n-3)` with `a(0)=3, a(1)=10, a(2)=29`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A301879
+
+/-- `a(n-1)+6*a(n-2)+2*a(n-3)` -/
+def P14622561646479927944.Spec : Prop :=
+  ∀ n, (P14622561646479927944.a n : ℤ) = A301879 (n + 1)
+
+theorem P14622561646479927944.correct : P14622561646479927944.Spec := by
+  intro n
+  simp only [A301879, Nat.add_sub_cancel]
+
+end A301879
+
 /-! ## A301879.P379052383892762287
 
 `ogf((3+7x+x^2)/(1-x-6x^2-2x^3))`
@@ -5066,25 +5085,6 @@ namespace A301879
 /-- `ogf((3+7x+x^2)/(1-x-6x^2-2x^3))` -/
 def P379052383892762287.Spec : Prop :=
   ∀ n, P379052383892762287.a n = A301879 (n + 1)
-
-end A301879
-
-/-! ## A301879.P14622561646479927944
-
-`a(n-1)+6*a(n-2)+2*a(n-3)` with `a(0)=3, a(1)=10, a(2)=29`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A301879
-
-/-- `a(n-1)+6*a(n-2)+2*a(n-3)` -/
-def P14622561646479927944.Spec : Prop :=
-  ∀ n, (P14622561646479927944.a n : ℤ) = A301879 (n + 1)
-
-theorem P14622561646479927944.correct : P14622561646479927944.Spec := by
-  intro n
-  simp only [A301879, Nat.add_sub_cancel]
 
 end A301879
 

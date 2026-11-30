@@ -7760,6 +7760,25 @@ def P11659447662605959338.Spec : Prop :=
 
 end A064170
 
+/-! ## A064170.P16752448467765158732
+
+`8*a(n-1)-8*a(n-2)+a(n-3)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=10`
+
+The canonical program, it is in `Seq.B000.C012`.
+-/
+
+namespace A064170
+
+/-- `8*a(n-1)-8*a(n-2)+a(n-3)` -/
+def P16752448467765158732.Spec : Prop :=
+  ∀ n, P16752448467765158732.a n = A064170 (n + 1)
+
+theorem P16752448467765158732.correct : P16752448467765158732.Spec := by
+  intro n
+  simp only [A064170, Nat.add_sub_cancel]
+
+end A064170
+
 /-! ## A064170.P11260709764605209341
 
 `∑[floor(ϕ²*a(n-1))]²+1` with `a(0)=0, a(1)=0, a(2)=1`
@@ -7806,25 +7825,6 @@ namespace A064170
 /-- `(a(n-1)+3)*a(n-1)/a(n-2)` -/
 def P9758122053571450363.Spec : Prop :=
   ∀ n, P9758122053571450363.a n = (A064170 (n + 1) : ℚ)
-
-end A064170
-
-/-! ## A064170.P16752448467765158732
-
-`8*a(n-1)-8*a(n-2)+a(n-3)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=10`
-
-The canonical program, it is in `Seq.B000.C012`.
--/
-
-namespace A064170
-
-/-- `8*a(n-1)-8*a(n-2)+a(n-3)` -/
-def P16752448467765158732.Spec : Prop :=
-  ∀ n, P16752448467765158732.a n = A064170 (n + 1)
-
-theorem P16752448467765158732.correct : P16752448467765158732.Spec := by
-  intro n
-  simp only [A064170, Nat.add_sub_cancel]
 
 end A064170
 

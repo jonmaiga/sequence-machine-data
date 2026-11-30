@@ -4464,20 +4464,20 @@ end A380345
 The programs for A380346, there is no canonical definition to state claims against.
 -/
 
-/-! ## A380346.P4215748951349123201
+/-! ## A380346.P5002923825290644322
 
-`((n+1)*((n+1)²+3))²+2`
+`n^6+6*n^5+21*n^4+44*n^3+60*n²+48*n+18`
 -/
 
-namespace A380346.P4215748951349123201
+namespace A380346.P5002923825290644322
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ((n + 1) * ((n + 1) ^ 2 + 3)) ^ 2 + 2
+  n ^ 6 + 6 * n ^ 5 + 21 * n ^ 4 + 44 * n ^ 3 + 60 * n ^ 2 + 48 * n + 18
 
 end
 
-end A380346.P4215748951349123201
+end A380346.P5002923825290644322
 
 /-! ## A380346.P6457379759401343502
 

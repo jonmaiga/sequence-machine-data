@@ -4261,12 +4261,12 @@ The programs for A278151, the canonical program `A278151.P14180582102302559336` 
 The definition of A278151 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 190 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A278151.P3846612923047233291
+/-! ## A278151.P8519698711502694877
 
-`ogf((-2x-x^2+x^3)/(-1+3x+x^2+x^3))`
+`ogf((2x+x^2-x^3)/(1-3x-x^2-x^3))`
 -/
 
-namespace A278151.P3846612923047233291
+namespace A278151.P8519698711502694877
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -4274,13 +4274,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A278151.P3846612923047233291
+end A278151.P8519698711502694877
 
 namespace A278151
 
-/-- `ogf((-2x-x^2+x^3)/(-1+3x+x^2+x^3))` -/
-def P3846612923047233291.Spec : Prop :=
-  ∀ n, P3846612923047233291.a n = A278151 (n + 1)
+/-- `ogf((2x+x^2-x^3)/(1-3x-x^2-x^3))` -/
+def P8519698711502694877.Spec : Prop :=
+  ∀ n, P8519698711502694877.a n = A278151 (n + 1)
 
 end A278151
 

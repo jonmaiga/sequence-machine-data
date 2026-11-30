@@ -3786,7 +3786,7 @@ end A386984.P1191250189248257316
 /-!
 # A386986: a(n) = Sum_{k=0..n} (k+1) * 8^k * binomial(2*n+2,n-k).
 
-The programs for A386986, the canonical program `A386986.P5166707167477354796` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386986 has offset 0).
+The programs for A386986, the canonical program `A386986.P5166707167477354796` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386986 has offset 0).
 
 The definition of A386986 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (#+1)*8^#*C(2*n+2, n-#)]` (program `A386986.P5166707167477354796`, by `A386986.P5166707167477354796.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3821,7 +3821,7 @@ end A386986
 
 `∑{#}[n, (#+1)*8^#*C(2*n+2, n-#)]`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A386986
@@ -4023,6 +4023,21 @@ end A386992.P7070973703054874609
 
 The programs for A386993, there is no canonical definition to state claims against.
 -/
+
+/-! ## A386993.P15752224870775257792
+
+`A237271(A005117(n+1))`
+-/
+
+namespace A386993.P15752224870775257792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A237271 (A005117 (n + 1)).toNat
+
+end
+
+end A386993.P15752224870775257792
 
 /-! ## A386993.P15748106477707806725
 

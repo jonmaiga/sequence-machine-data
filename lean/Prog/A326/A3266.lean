@@ -6591,6 +6591,29 @@ def P3172993936142207661.Spec : Prop :=
 
 end A326691
 
+/-! ## A326691.P2835837310793651782
+
+`gcd(n+1, 1+n*A003415(n+1))`
+-/
+
+namespace A326691.P2835837310793651782
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (n + 1 : ℤ) (1 + (n : ℤ) * A003415 (n + 1))
+
+end
+
+end A326691.P2835837310793651782
+
+namespace A326691
+
+/-- `gcd(n+1, 1+n*A003415(n+1))` -/
+def P2835837310793651782.Spec : Prop :=
+  ∀ n, (P2835837310793651782.a n : ℤ) = A326691 (n + 1)
+
+end A326691
+
 /-! ## A326691.P7509843960763487125
 
 `∏{p}[n+1, gcd(#, floor(n/#))]`

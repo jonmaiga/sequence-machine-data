@@ -24808,28 +24808,28 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A329697, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A334861.provenance : SequenceMachineLib.Provenance := .conditional
 
-/-! ## A335429.P17581116199218262941
+/-! ## A335429.P967647323544039556
 
-`A329697(n+1)+a(n-1)` with `a(0)=0`
+`A329697(n+1)+a(n-1)` with `a(0)=0, a(1)=0, a(2)=1`
 -/
 
-namespace A335429.P17581116199218262941
+namespace A335429.P967647323544039556
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 1] fun n a =>
   A329697 (n + 1) + a (n - 1)
 
 end
 
-end A335429.P17581116199218262941
+end A335429.P967647323544039556
 
 noncomputable section
 
 /-- A335429: Partial sums of A329697.
 
-Offset 1, canonical program `A335429.P17581116199218262941`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A329697, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+Offset 1, canonical program `A335429.P967647323544039556`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A329697, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A335429 (n : ℕ) : ℤ :=
-  A335429.P17581116199218262941.a (n - 1)
+  A335429.P967647323544039556.a (n - 1)
 
 end
 

@@ -8824,6 +8824,29 @@ def P6892814788348726787.Spec : Prop :=
 
 end A001157
 
+/-! ## A001157.P10677227815695721869
+
+`A000203((n+1)²*A007947(n+1))/A000203(A007947(n+1))`
+-/
+
+namespace A001157.P10677227815695721869
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000203 (((n + 1) ^ 2 : ℤ) * A007947 (n + 1)).toNat : ℚ) / (A000203 (A007947 (n + 1)).toNat : ℚ)
+
+end
+
+end A001157.P10677227815695721869
+
+namespace A001157
+
+/-- `A000203((n+1)²*A007947(n+1))/A000203(A007947(n+1))` -/
+def P10677227815695721869.Spec : Prop :=
+  ∀ n, P10677227815695721869.a n = (A001157 (n + 1) : ℚ)
+
+end A001157
+
 /-! ## A001157.P17575776727039769636
 
 `∑{d}[1+n, #²]`
@@ -9319,29 +9342,6 @@ theorem P3834320611763065099.correct : P3834320611763065099.Spec := by
   simp only [A001157, Nat.add_sub_cancel, A001157.P3834320611763065099.a, A001157.P17878717581134609993.f1, A001157.P17878717581134609993.a, A038040, A038040.P16512896840577774730.a, A189835, A189835.P10100538785749668856.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
-
-end A001157
-
-/-! ## A001157.P2122035432089977366
-
-`A092344(n+1)-A001158(n+1)`
--/
-
-namespace A001157.P2122035432089977366
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A092344 (n + 1) - A001158 (n + 1)
-
-end
-
-end A001157.P2122035432089977366
-
-namespace A001157
-
-/-- `A092344(n+1)-A001158(n+1)` -/
-def P2122035432089977366.Spec : Prop :=
-  ∀ n, P2122035432089977366.a n = A001157 (n + 1)
 
 end A001157
 

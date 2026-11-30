@@ -16942,6 +16942,29 @@ The programs for A215191, the canonical program `A215191.P15566652112843844808` 
 The definition of A215191 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A215191.P463934409150347481
+
+`ogf((18x+16x^2+14x^3)/(1-4x+5x^2-5x^4+4x^5-x^6))`
+-/
+
+namespace A215191.P463934409150347481
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 18, 16, 14] [1, -4, 5, 0, -5, 4, -1] n
+
+end
+
+end A215191.P463934409150347481
+
+namespace A215191
+
+/-- `ogf((18x+16x^2+14x^3)/(1-4x+5x^2-5x^4+4x^5-x^6))` -/
+def P463934409150347481.Spec : Prop :=
+  ∀ n, P463934409150347481.a n = A215191 (n + 1)
+
+end A215191
+
 /-! ## A215191.P15566652112843844808
 
 `∑[Δ[or(1, n^4)]+∑[2*n]]`
@@ -16987,29 +17010,6 @@ namespace A215191
 /-- `∑[Δ[and(-2, n²²)]+n²+n]` -/
 def P5665277797764048654.Spec : Prop :=
   ∀ n, P5665277797764048654.a n = A215191 (n + 1)
-
-end A215191
-
-/-! ## A215191.P463934409150347481
-
-`ogf((18x+16x^2+14x^3)/(1-4x+5x^2-5x^4+4x^5-x^6))`
--/
-
-namespace A215191.P463934409150347481
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 18, 16, 14] [1, -4, 5, 0, -5, 4, -1] n
-
-end
-
-end A215191.P463934409150347481
-
-namespace A215191
-
-/-- `ogf((18x+16x^2+14x^3)/(1-4x+5x^2-5x^4+4x^5-x^6))` -/
-def P463934409150347481.Spec : Prop :=
-  ∀ n, P463934409150347481.a n = A215191 (n + 1)
 
 end A215191
 

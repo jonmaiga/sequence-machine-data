@@ -5128,6 +5128,35 @@ The programs for A260090, the canonical program `A260090.P12332897358441787934` 
 The definition of A260090 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A260090.P8081783459847861504
+
+`a(n-1)+n+1-A103469(n-1)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=8`
+-/
+
+namespace A260090.P8081783459847861504
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 4, 8] fun n a =>
+  a (n - 1) + (n + 1 : ℤ) - A103469 (n - 1)
+
+end
+
+end A260090.P8081783459847861504
+
+namespace A260090
+
+/-- `a(n-1)+n+1-A103469(n-1)` -/
+def P8081783459847861504.Spec : Prop :=
+  ∀ n, P8081783459847861504.a n = A260090 (n + 1)
+
+theorem P8081783459847861504.correct : P8081783459847861504.Spec := by
+  intro n
+  simp only [A260090, Nat.add_sub_cancel, A260090.P8081783459847861504.a, A260090.P12332897358441787934.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A260090
+
 /-! ## A260090.P12332897358441787934
 
 `a(n-1)+n+1-A103469(n-1)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=8`

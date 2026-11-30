@@ -185,6 +185,29 @@ def P5488179881800481678.Spec : Prop :=
 
 end A251203
 
+/-! ## A251203.P4161423142140428483
+
+`8*a(n-1)-12*a(n-2)-16*a(n-3)` with `a(0)=40, a(1)=180, a(2)=816`
+-/
+
+namespace A251203.P4161423142140428483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [40, 180, 816] fun n a =>
+  8 * a (n - 1) - 12 * a (n - 2) - 16 * a (n - 3)
+
+end
+
+end A251203.P4161423142140428483
+
+namespace A251203
+
+/-- `8*a(n-1)-12*a(n-2)-16*a(n-3)` -/
+def P4161423142140428483.Spec : Prop :=
+  ∀ n, P4161423142140428483.a n = A251203 (n + 1)
+
+end A251203
+
 /-! ## A251203.P14081091797382294216
 
 `(A069306(n+3)+A000079(n+3))*A000079(n+1)`
@@ -247,29 +270,6 @@ namespace A251203
 /-- `(A011782(n+4)+A000129(n+4))*A011782(n+2)` -/
 def P5076029050936758737.Spec : Prop :=
   ∀ n, P5076029050936758737.a n = A251203 (n + 1)
-
-end A251203
-
-/-! ## A251203.P4161423142140428483
-
-`8*a(n-1)-12*a(n-2)-16*a(n-3)` with `a(0)=40, a(1)=180, a(2)=816`
--/
-
-namespace A251203.P4161423142140428483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [40, 180, 816] fun n a =>
-  8 * a (n - 1) - 12 * a (n - 2) - 16 * a (n - 3)
-
-end
-
-end A251203.P4161423142140428483
-
-namespace A251203
-
-/-- `8*a(n-1)-12*a(n-2)-16*a(n-3)` -/
-def P4161423142140428483.Spec : Prop :=
-  ∀ n, P4161423142140428483.a n = A251203 (n + 1)
 
 end A251203
 
@@ -3837,23 +3837,23 @@ end A251268.P15307261806934469565
 /-!
 # A251269: Number of (2+1) X (n+1) 0..1 arrays with no 2 X 2 subblock having x11-x00 less than x10-x01.
 
-The programs for A251269, the canonical program `A251269.P7167113944534769974` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A251269 has offset 1).
+The programs for A251269, the canonical program `A251269.P10418591958814959337` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A251269 has offset 1).
 
 The definition of A251269 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 326 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A251269.P7167113944534769974
+/-! ## A251269.P10418591958814959337
 
-`8*(9*2^(n+1)-8)-(n+1)*109/3-8*(n+1)²-2*(n+1)^3/3`
+`8*(9*2^(n+1)-8)-109*(n+1)/3-8*(n+1)²-2*(n+1)^3/3`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A251269
 
-/-- `8*(9*2^(n+1)-8)-(n+1)*109/3-8*(n+1)²-2*(n+1)^3/3` -/
-def P7167113944534769974.Spec : Prop :=
-  ∀ n, P7167113944534769974.a n = (A251269 (n + 1) : ℚ)
+/-- `8*(9*2^(n+1)-8)-109*(n+1)/3-8*(n+1)²-2*(n+1)^3/3` -/
+def P10418591958814959337.Spec : Prop :=
+  ∀ n, P10418591958814959337.a n = (A251269 (n + 1) : ℚ)
 
 end A251269
 

@@ -2186,12 +2186,12 @@ The programs for A217450, the canonical program `A217450.P8139249064817240088` i
 The definition of A217450 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 309 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A217450.P11305589357062789492
+/-! ## A217450.P13213725966363569905
 
-`ogf((-3+3x-3x^2+x^3)/(-1+2x+x^4))`
+`ogf((3-3x+3x^2-x^3)/(1-2x-x^4))`
 -/
 
-namespace A217450.P11305589357062789492
+namespace A217450.P13213725966363569905
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -2199,13 +2199,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A217450.P11305589357062789492
+end A217450.P13213725966363569905
 
 namespace A217450
 
-/-- `ogf((-3+3x-3x^2+x^3)/(-1+2x+x^4))` -/
-def P11305589357062789492.Spec : Prop :=
-  ∀ n, P11305589357062789492.a n = A217450 (n + 1)
+/-- `ogf((3-3x+3x^2-x^3)/(1-2x-x^4))` -/
+def P13213725966363569905.Spec : Prop :=
+  ∀ n, P13213725966363569905.a n = A217450 (n + 1)
 
 end A217450
 

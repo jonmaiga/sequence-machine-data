@@ -36,7 +36,6 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -9863,6 +9862,29 @@ The programs for A094384, the canonical program `A094384.P17881074935222945273` 
 The definition of A094384 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 104 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A094384.P17692657626852283453
+
+`(-2)^A000788(n)`
+-/
+
+namespace A094384.P17692657626852283453
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (-2 : ℚ) ^ (A000788 n : ℤ)
+
+end
+
+end A094384.P17692657626852283453
+
+namespace A094384
+
+/-- `(-2)^A000788(n)` -/
+def P17692657626852283453.Spec : Prop :=
+  ∀ n, P17692657626852283453.a n = (A094384 (n + 1) : ℚ)
+
+end A094384
+
 /-! ## A094384.P17881074935222945273
 
 `∏[-(2*a(and(n, n-1)))]` with `a(0)=1`
@@ -9995,29 +10017,6 @@ namespace A094384
 /-- `∏[-(2*a(n-2^floor(log2(n))))]` -/
 def P16533071429112446696.Spec : Prop :=
   ∀ n, P16533071429112446696.a n = A094384 (n + 1)
-
-end A094384
-
-/-! ## A094384.P17692657626852283453
-
-`(-2)^A000788(n)`
--/
-
-namespace A094384.P17692657626852283453
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-2 : ℚ) ^ (A000788 n : ℤ)
-
-end
-
-end A094384.P17692657626852283453
-
-namespace A094384
-
-/-- `(-2)^A000788(n)` -/
-def P17692657626852283453.Spec : Prop :=
-  ∀ n, P17692657626852283453.a n = (A094384 (n + 1) : ℚ)
 
 end A094384
 

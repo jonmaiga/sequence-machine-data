@@ -5310,35 +5310,6 @@ The programs for A219768, the canonical program `A219768.P10325786432915697705` 
 The definition of A219768 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A219768.P9384596902966686591
-
-`∑[∑[a(n-1)+n+1]]` with `a(0)=3, a(1)=0, a(2)=5, a(3)=7`
--/
-
-namespace A219768.P9384596902966686591
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [3, 0, 5, 7] fun n f2 =>
-  f2 (n - 1) + (n + 1)
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A219768.P9384596902966686591
-
-namespace A219768
-
-/-- `∑[∑[a(n-1)+n+1]]` -/
-def P9384596902966686591.Spec : Prop :=
-  ∀ n, (P9384596902966686591.a n : ℤ) = A219768 (n + 1)
-
-end A219768
-
 /-! ## A219768.P464343875762223518
 
 `ogf((3-9x+14x^2-11x^3+6x^4-2x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
@@ -5378,6 +5349,35 @@ def P10325786432915697705.Spec : Prop :=
 theorem P10325786432915697705.correct : P10325786432915697705.Spec := by
   intro n
   simp only [A219768, Nat.add_sub_cancel]
+
+end A219768
+
+/-! ## A219768.P9384596902966686591
+
+`∑[∑[a(n-1)+n+1]]` with `a(0)=3, a(1)=0, a(2)=5, a(3)=7`
+-/
+
+namespace A219768.P9384596902966686591
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.rec [3, 0, 5, 7] fun n f2 =>
+  f2 (n - 1) + (n + 1)
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A219768.P9384596902966686591
+
+namespace A219768
+
+/-- `∑[∑[a(n-1)+n+1]]` -/
+def P9384596902966686591.Spec : Prop :=
+  ∀ n, (P9384596902966686591.a n : ℤ) = A219768 (n + 1)
 
 end A219768
 

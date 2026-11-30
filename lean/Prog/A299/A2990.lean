@@ -31,7 +31,6 @@ import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -699,6 +698,48 @@ The programs for A299017, the canonical program `A299017.P13728732516335843163` 
 The definition of A299017 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A299017.P6760375654941012456
+
+`ogf((1+6x^4-3x^5)/(1-3x+3x^2-x^3))`
+-/
+
+namespace A299017.P6760375654941012456
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 0, 0, 6, -3] [1, -3, 3, -1] n
+
+end
+
+end A299017.P6760375654941012456
+
+namespace A299017
+
+/-- `ogf((1+6x^4-3x^5)/(1-3x+3x^2-x^3))` -/
+def P6760375654941012456.Spec : Prop :=
+  ∀ n, P6760375654941012456.a n = A299017 (n + 1)
+
+end A299017
+
+/-! ## A299017.P13728732516335843163
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=10, a(4)=21, a(5)=36`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A299017
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P13728732516335843163.Spec : Prop :=
+  ∀ n, P13728732516335843163.a n = A299017 (n + 1)
+
+theorem P13728732516335843163.correct : P13728732516335843163.Spec := by
+  intro n
+  simp only [A299017, Nat.add_sub_cancel]
+
+end A299017
+
 /-! ## A299017.P1344993011630577165
 
 `C(2+comp[2*(n+2)], 2)`
@@ -726,29 +767,6 @@ def P1344993011630577165.Spec : Prop :=
 
 end A299017
 
-/-! ## A299017.P6760375654941012456
-
-`ogf((1+6x^4-3x^5)/(1-3x+3x^2-x^3))`
--/
-
-namespace A299017.P6760375654941012456
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, 0, 0, 6, -3] [1, -3, 3, -1] n
-
-end
-
-end A299017.P6760375654941012456
-
-namespace A299017
-
-/-- `ogf((1+6x^4-3x^5)/(1-3x+3x^2-x^3))` -/
-def P6760375654941012456.Spec : Prop :=
-  ∀ n, P6760375654941012456.a n = A299017 (n + 1)
-
-end A299017
-
 /-! ## A299017.P15503335809811777401
 
 `record[gcd((3*n)%or(1, n), C(n+2, 2))]`
@@ -772,25 +790,6 @@ namespace A299017
 /-- `record[gcd((3*n)%or(1, n), C(n+2, 2))]` -/
 def P15503335809811777401.Spec : Prop :=
   ∀ n, (P15503335809811777401.a n : ℤ) = A299017 (n + 1)
-
-end A299017
-
-/-! ## A299017.P13728732516335843163
-
-`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=10, a(4)=21, a(5)=36`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A299017
-
-/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
-def P13728732516335843163.Spec : Prop :=
-  ∀ n, P13728732516335843163.a n = A299017 (n + 1)
-
-theorem P13728732516335843163.correct : P13728732516335843163.Spec := by
-  intro n
-  simp only [A299017, Nat.add_sub_cancel]
 
 end A299017
 

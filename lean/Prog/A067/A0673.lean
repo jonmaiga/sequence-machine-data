@@ -41,7 +41,7 @@ import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -7205,35 +7205,20 @@ end A067347.P1226110266638791908
 The programs for A067348, there is no canonical definition to state claims against.
 -/
 
-/-! ## A067348.P1485127260927130829
+/-! ## A067348.P13070572047091187057
 
-`2*A058008(1+n)`
+`2*A058008(n+1)`
 -/
 
-namespace A067348.P1485127260927130829
+namespace A067348.P13070572047091187057
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A058008 (1 + n)
+  2 * A058008 (n + 1)
 
 end
 
-end A067348.P1485127260927130829
-
-/-! ## A067348.P1611081270908330713
-
-`A058008(n+1)+A058008(n+1)`
--/
-
-namespace A067348.P1611081270908330713
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058008 (n + 1) + A058008 (n + 1)
-
-end
-
-end A067348.P1611081270908330713
+end A067348.P13070572047091187057
 
 /-! ## A067348.P10740455696026636293
 

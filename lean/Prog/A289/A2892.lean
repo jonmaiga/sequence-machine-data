@@ -45,7 +45,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C009
-import Seq.B001.C012
+import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -6966,7 +6966,7 @@ end A289277
 /-!
 # A289278: a(n) = A005259(n) mod (2*n+1)^2.
 
-The programs for A289278, the canonical program `A289278.P8161021984334222138` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289278 has offset 0).
+The programs for A289278, the canonical program `A289278.P8161021984334222138` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289278 has offset 0).
 
 The definition of A289278 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A005259(n)%(2*n+1)²` (program `A289278.P8161021984334222138`, by `A289278.P8161021984334222138.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6975,7 +6975,7 @@ The definition of A289278 is `verified`: the Lean definition is proven equivalen
 
 `A005259(n)%(2*n+1)²`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A289278
@@ -7514,7 +7514,7 @@ end A289288.P14230552200619866403
 /-!
 # A289289: a(n) = A005259(n) mod (n+1)^3.
 
-The programs for A289289, the canonical program `A289289.P11184284206409715503` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289289 has offset 0).
+The programs for A289289, the canonical program `A289289.P11184284206409715503` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289289 has offset 0).
 
 The definition of A289289 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A005259(n)%((n+1)^3)` (program `A289289.P11184284206409715503`, by `A289289.P11184284206409715503.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -7523,7 +7523,7 @@ The definition of A289289 is `verified`: the Lean definition is proven equivalen
 
 `A005259(n)%((n+1)^3)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A289289

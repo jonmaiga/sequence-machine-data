@@ -4283,6 +4283,29 @@ The programs for A363166, the canonical program `A363166.P15809057098820034193` 
 The definition of A363166 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 256 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A363166.P16209509307472885944
+
+`A000217(n+1)-A063915(n)`
+-/
+
+namespace A363166.P16209509307472885944
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000217 (n + 1) - A063915 n
+
+end
+
+end A363166.P16209509307472885944
+
+namespace A363166
+
+/-- `A000217(n+1)-A063915(n)` -/
+def P16209509307472885944.Spec : Prop :=
+  ∀ n, P16209509307472885944.a n = A363166 (n + 1)
+
+end A363166
+
 /-! ## A363166.P14931430042315314837
 
 `∑[n-fp[or(n, n+1)]]`

@@ -15972,12 +15972,6 @@ opaque A183622 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A183622.provenance : SequenceMachineLib.Provenance := .undefined
 
-/-- A183629: Number of (n+1) X 7 0..2 arrays with every 2 X 2 subblock summing to 4. -/
-opaque A183629 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A183629.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A183630: Number of (n+1) X 8 0..2 arrays with every 2 X 2 subblock summing to 4. -/
 opaque A183630 : ℕ → ℤ
 
@@ -60005,4 +59999,10 @@ opaque A195393 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A195393.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A195394: a(n) = (10*n)! -/
+opaque A195394 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A195394.provenance : SequenceMachineLib.Provenance := .undefined
 

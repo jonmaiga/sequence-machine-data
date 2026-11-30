@@ -10393,6 +10393,52 @@ The programs for A175784, the canonical program `A175784.P12487661479724782484` 
 The definition of A175784 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A175784.P2004579493058214006
+
+`2*a(n-5)-a(n-10)` with `a(0)=12, a(1)=16, a(2)=4, a(3)=24, a(4)=28, a(5)=32, a(6)=36, a(7)=8, a(8)=44, a(9)=48`
+-/
+
+namespace A175784.P2004579493058214006
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [12, 16, 4, 24, 28, 32, 36, 8, 44, 48] fun n a =>
+  2 * a (n - 5) - a (n - 10)
+
+end
+
+end A175784.P2004579493058214006
+
+namespace A175784
+
+/-- `2*a(n-5)-a(n-10)` -/
+def P2004579493058214006.Spec : Prop :=
+  ∀ n, P2004579493058214006.a n = A175784 (n + 1)
+
+end A175784
+
+/-! ## A175784.P4286978503155011949
+
+`4*A060791(n+3)`
+-/
+
+namespace A175784.P4286978503155011949
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  4 * A060791 (n + 3)
+
+end
+
+end A175784.P4286978503155011949
+
+namespace A175784
+
+/-- `4*A060791(n+3)` -/
+def P4286978503155011949.Spec : Prop :=
+  ∀ n, P4286978503155011949.a n = A175784 (n + 1)
+
+end A175784
+
 /-! ## A175784.P595700549221021235
 
 `4*lcm(5, n+3)/5`
@@ -10455,52 +10501,6 @@ def P12487661479724782484.Spec : Prop :=
 theorem P12487661479724782484.correct : P12487661479724782484.Spec := by
   intro n
   simp only [A175784, Nat.add_sub_cancel]
-
-end A175784
-
-/-! ## A175784.P2004579493058214006
-
-`2*a(n-5)-a(n-10)` with `a(0)=12, a(1)=16, a(2)=4, a(3)=24, a(4)=28, a(5)=32, a(6)=36, a(7)=8, a(8)=44, a(9)=48`
--/
-
-namespace A175784.P2004579493058214006
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [12, 16, 4, 24, 28, 32, 36, 8, 44, 48] fun n a =>
-  2 * a (n - 5) - a (n - 10)
-
-end
-
-end A175784.P2004579493058214006
-
-namespace A175784
-
-/-- `2*a(n-5)-a(n-10)` -/
-def P2004579493058214006.Spec : Prop :=
-  ∀ n, P2004579493058214006.a n = A175784 (n + 1)
-
-end A175784
-
-/-! ## A175784.P4286978503155011949
-
-`4*A060791(n+3)`
--/
-
-namespace A175784.P4286978503155011949
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  4 * A060791 (n + 3)
-
-end
-
-end A175784.P4286978503155011949
-
-namespace A175784
-
-/-- `4*A060791(n+3)` -/
-def P4286978503155011949.Spec : Prop :=
-  ∀ n, P4286978503155011949.a n = A175784 (n + 1)
 
 end A175784
 

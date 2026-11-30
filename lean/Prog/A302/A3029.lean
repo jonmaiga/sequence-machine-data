@@ -2228,31 +2228,20 @@ end A302927.P6496907756674297448
 The programs for A302930, there is no canonical definition to state claims against.
 -/
 
-/-! ## A302930.P3477463895611190543
+/-! ## A302930.P14529735971594621555
 
-`∑[char[comp[floor(n²/8)]]]`
+`n+2-floor(sqrt(8*(n+1)-1))`
 -/
 
-namespace A302930.P3477463895611190543
+namespace A302930.P14529735971594621555
 noncomputable section
 
-def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(n ^ 2 : ℚ) / 8⌋
-
-open Classical in
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => ∀ j, f3 j ≠ (x : ℤ)) n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 2 : ℤ) - Int.sqrt ((8 * (n + 1) : ℤ) - 1)
 
 end
 
-end A302930.P3477463895611190543
+end A302930.P14529735971594621555
 
 /-! ## A302930.P4914139204399388559
 

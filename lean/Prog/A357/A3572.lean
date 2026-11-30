@@ -7613,6 +7613,29 @@ theorem P14963799688814354637.correct : P14963799688814354637.Spec := by
 
 end A357291
 
+/-! ## A357291.P18399187576699366986
+
+`round(2^n/21-n²/12+n/6)`
+-/
+
+namespace A357291.P18399187576699366986
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.roundAway ((2 ^ n : ℚ) / 21 - (n ^ 2 : ℚ) / 12 + (n : ℚ) / 6)
+
+end
+
+end A357291.P18399187576699366986
+
+namespace A357291
+
+/-- `round(2^n/21-n²/12+n/6)` -/
+def P18399187576699366986.Spec : Prop :=
+  ∀ n, P18399187576699366986.a n = A357291 n
+
+end A357291
+
 /-! ## A357291.P275291588760232138
 
 `∑[A357292(abs(1-n))]`
@@ -7734,29 +7757,6 @@ namespace A357291
 /-- `∑[round(A135351(n)/7)]-A211540(n)` -/
 def P1976204801126484804.Spec : Prop :=
   ∀ n, P1976204801126484804.a n = A357291 n
-
-end A357291
-
-/-! ## A357291.P18399187576699366986
-
-`round(2^n/21-n²/12+n/6)`
--/
-
-namespace A357291.P18399187576699366986
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway ((2 ^ n : ℚ) / 21 - (n ^ 2 : ℚ) / 12 + (n : ℚ) / 6)
-
-end
-
-end A357291.P18399187576699366986
-
-namespace A357291
-
-/-- `round(2^n/21-n²/12+n/6)` -/
-def P18399187576699366986.Spec : Prop :=
-  ∀ n, P18399187576699366986.a n = A357291 n
 
 end A357291
 

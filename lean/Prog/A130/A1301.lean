@@ -51,7 +51,6 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -9624,6 +9623,21 @@ end A130186.P3984775744022873990
 The programs for A130187, there is no canonical definition to state claims against.
 -/
 
+/-! ## A130187.P13113417840985678224
+
+`A001147(n+1)/A000265(n+1)`
+-/
+
+namespace A130187.P13113417840985678224
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001147 (n + 1) : ℚ) / (A000265 (n + 1) : ℚ)
+
+end
+
+end A130187.P13113417840985678224
+
 /-! ## A130187.P4908067510714670820
 
 `∏[gcd(2*n, -∏[-n^(n%2)])]*A036069(2*(n+1))`
@@ -9773,21 +9787,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A130187.P3608246750033080863
-
-/-! ## A130187.P1374540206995672434
-
-`A001790(n+1)/A060818(n)*A000142(n)`
--/
-
-namespace A130187.P1374540206995672434
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001790 (n + 1) : ℚ) / (A060818 n : ℚ) * (A000142 n : ℚ)
-
-end
-
-end A130187.P1374540206995672434
 
 /-! ## A130187.P6310459621724255265
 

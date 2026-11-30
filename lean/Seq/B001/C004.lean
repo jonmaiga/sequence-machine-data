@@ -1710,64 +1710,64 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+n+1)%A000040(n+1)` (program `A088521.P17742855540112737009`, by `A088521.P17742855540112737009.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A088521.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A088522.P11906078963057081575
+/-! ## A088522.P15008963340697852807
 
-`(a(n-1)+n+1)%A000040(n+1)` with `a(0)=2`
+`(a(n-1)+n+1)%A000040(n+1)` with `a(0)=2, a(1)=1`
 
 The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
 
-namespace A088522.P11906078963057081575
+namespace A088522.P15008963340697852807
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 1] fun n a =>
   Int.tmod (a (n - 1) + (n + 1 : ℤ)) (A000040 (n + 1))
 
 end
 
-end A088522.P11906078963057081575
+end A088522.P15008963340697852807
 
 noncomputable section
 
 /-- A088522: a(1) = 2; for n > 1, a(n) = (a(n-1) + n) mod prime(n).
 
-Offset 1, canonical program `A088522.P11906078963057081575`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+n+1)%A000040(n+1)` (program `A088522.P11906078963057081575`, by `A088522.P11906078963057081575.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+Offset 1, canonical program `A088522.P15008963340697852807`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+n+1)%A000040(n+1)` (program `A088522.P15008963340697852807`, by `A088522.P15008963340697852807.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A088522 (n : ℕ) : ℤ :=
-  A088522.P11906078963057081575.a (n - 1)
+  A088522.P15008963340697852807.a (n - 1)
 
 end
 
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+n+1)%A000040(n+1)` (program `A088522.P11906078963057081575`, by `A088522.P11906078963057081575.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+n+1)%A000040(n+1)` (program `A088522.P15008963340697852807`, by `A088522.P15008963340697852807.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A088522.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A088523.P9671387272913707520
+/-! ## A088523.P12303199110380744159
 
-`(a(n-1)+A000040(n+1))%(n+1)` with `a(0)=2`
+`(a(n-1)+A000040(n+1))%(n+1)` with `a(0)=2, a(1)=1`
 
 The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
 
-namespace A088523.P9671387272913707520
+namespace A088523.P12303199110380744159
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 1] fun n a =>
   Int.tmod (a (n - 1) + A000040 (n + 1)) (n + 1 : ℤ)
 
 end
 
-end A088523.P9671387272913707520
+end A088523.P12303199110380744159
 
 noncomputable section
 
 /-- A088523: a(1) = 2; for n > 1, a(n) = (a(n-1) + prime(n)) mod n.
 
-Offset 1, canonical program `A088523.P9671387272913707520`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+A000040(n+1))%(n+1)` (program `A088523.P9671387272913707520`, by `A088523.P9671387272913707520.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+Offset 1, canonical program `A088523.P12303199110380744159`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+A000040(n+1))%(n+1)` (program `A088523.P12303199110380744159`, by `A088523.P12303199110380744159.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A088523 (n : ℕ) : ℤ :=
-  A088523.P9671387272913707520.a (n - 1)
+  A088523.P12303199110380744159.a (n - 1)
 
 end
 
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+A000040(n+1))%(n+1)` (program `A088523.P9671387272913707520`, by `A088523.P9671387272913707520.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+A000040(n+1))%(n+1)` (program `A088523.P12303199110380744159`, by `A088523.P12303199110380744159.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A088523.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A088580.P3089093194242277422

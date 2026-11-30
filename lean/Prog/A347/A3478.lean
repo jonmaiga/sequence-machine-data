@@ -2664,6 +2664,58 @@ theorem P16669764809941260236.correct : P16669764809941260236.Spec := by
 
 end A347836
 
+/-! ## A347836.P5941845982013805997
+
+`((A319451(n+1)-1)*8-1)/3`
+-/
+
+namespace A347836.P5941845982013805997
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((A319451 (n + 1) - 1) * 8 - 1 : ℚ) / 3
+
+end
+
+end A347836.P5941845982013805997
+
+namespace A347836
+
+/-- `((A319451(n+1)-1)*8-1)/3` -/
+def P5941845982013805997.Spec : Prop :=
+  ∀ n, P5941845982013805997.a n = (A347836 (n + 1) : ℚ)
+
+end A347836
+
+/-! ## A347836.P12725687437174429203
+
+`((3*A047529(n+1)+1)*4-1)/3`
+-/
+
+namespace A347836.P12725687437174429203
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((3 * A047529 (n + 1) + 1) * 4 - 1 : ℚ) / 3
+
+end
+
+end A347836.P12725687437174429203
+
+namespace A347836
+
+/-- `((3*A047529(n+1)+1)*4-1)/3` -/
+def P12725687437174429203.Spec : Prop :=
+  ∀ n, P12725687437174429203.a n = (A347836 (n + 1) : ℚ)
+
+theorem P12725687437174429203.correct : P12725687437174429203.Spec := by
+  intro n
+  simp only [A347836, Nat.add_sub_cancel, A347836.P12725687437174429203.a, A347836.P16669764809941260236.a, A047529, A047529.P2411758057889202697.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A347836
+
 /-! ## A347836.P502645446277091219
 
 `a(n-3)+32` with `a(0)=5, a(1)=13, a(2)=29`
@@ -2843,58 +2895,6 @@ namespace A347836
 /-- `floor(A347837(n+1)/4)` -/
 def P15584127942821488425.Spec : Prop :=
   ∀ n, P15584127942821488425.a n = A347836 (n + 1)
-
-end A347836
-
-/-! ## A347836.P5941845982013805997
-
-`((A319451(n+1)-1)*8-1)/3`
--/
-
-namespace A347836.P5941845982013805997
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((A319451 (n + 1) - 1) * 8 - 1 : ℚ) / 3
-
-end
-
-end A347836.P5941845982013805997
-
-namespace A347836
-
-/-- `((A319451(n+1)-1)*8-1)/3` -/
-def P5941845982013805997.Spec : Prop :=
-  ∀ n, P5941845982013805997.a n = (A347836 (n + 1) : ℚ)
-
-end A347836
-
-/-! ## A347836.P12725687437174429203
-
-`((3*A047529(n+1)+1)*4-1)/3`
--/
-
-namespace A347836.P12725687437174429203
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((3 * A047529 (n + 1) + 1) * 4 - 1 : ℚ) / 3
-
-end
-
-end A347836.P12725687437174429203
-
-namespace A347836
-
-/-- `((3*A047529(n+1)+1)*4-1)/3` -/
-def P12725687437174429203.Spec : Prop :=
-  ∀ n, P12725687437174429203.a n = (A347836 (n + 1) : ℚ)
-
-theorem P12725687437174429203.correct : P12725687437174429203.Spec := by
-  intro n
-  simp only [A347836, Nat.add_sub_cancel, A347836.P12725687437174429203.a, A347836.P16669764809941260236.a, A047529, A047529.P2411758057889202697.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A347836
 

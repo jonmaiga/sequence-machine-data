@@ -11681,6 +11681,29 @@ The programs for A050189, the canonical program `A050189.P20956315672164131` is 
 The definition of A050189 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A050189.P1573730784226362911
+
+`ogf((5x+2x^2+x^3)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))`
+-/
+
+namespace A050189.P1573730784226362911
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 5, 2, 1] [1, -2, -2, 6, 0, -6, 2, 2, -1] n
+
+end
+
+end A050189.P1573730784226362911
+
+namespace A050189
+
+/-- `ogf((5x+2x^2+x^3)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))` -/
+def P1573730784226362911.Spec : Prop :=
+  ∀ n, P1573730784226362911.a n = A050189 (n + 4)
+
+end A050189
+
 /-! ## A050189.P20956315672164131
 
 `(n+4)*∑[∑[∑[n]%(n+1)]]`
@@ -11758,29 +11781,6 @@ namespace A050189
 /-- `∑[∑[∑[∑[1-(n+1)²*(-1)^n]]]]` -/
 def P17632834677145483693.Spec : Prop :=
   ∀ n, P17632834677145483693.a n = A050189 (n + 4)
-
-end A050189
-
-/-! ## A050189.P1573730784226362911
-
-`ogf((5x+2x^2+x^3)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))`
--/
-
-namespace A050189.P1573730784226362911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 5, 2, 1] [1, -2, -2, 6, 0, -6, 2, 2, -1] n
-
-end
-
-end A050189.P1573730784226362911
-
-namespace A050189
-
-/-- `ogf((5x+2x^2+x^3)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))` -/
-def P1573730784226362911.Spec : Prop :=
-  ∀ n, P1573730784226362911.a n = A050189 (n + 4)
 
 end A050189
 

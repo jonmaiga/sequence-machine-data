@@ -51,7 +51,6 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
 import Seq.B002.C000
@@ -413,6 +412,48 @@ The programs for A026201, the canonical program `A026201.P4686970172568400561` i
 The definition of A026201 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A026201.P14390636783207175086
+
+`ogf((1+2x+4x^2+x^3+4x^4+x^5+3x^6)/(1-x^2-x^6+x^8))`
+-/
+
+namespace A026201.P14390636783207175086
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 2, 4, 1, 4, 1, 3] [1, 0, -1, 0, 0, 0, -1, 0, 1] n
+
+end
+
+end A026201.P14390636783207175086
+
+namespace A026201
+
+/-- `ogf((1+2x+4x^2+x^3+4x^4+x^5+3x^6)/(1-x^2-x^6+x^8))` -/
+def P14390636783207175086.Spec : Prop :=
+  ∀ n, P14390636783207175086.a n = A026201 (n + 1)
+
+end A026201
+
+/-! ## A026201.P4686970172568400561
+
+`a(n-2)+a(n-6)-a(n-8)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=3, a(4)=9, a(5)=4, a(6)=13, a(7)=6`
+
+The canonical program, it is in `Seq.B000.C006`.
+-/
+
+namespace A026201
+
+/-- `a(n-2)+a(n-6)-a(n-8)` -/
+def P4686970172568400561.Spec : Prop :=
+  ∀ n, P4686970172568400561.a n = A026201 (n + 1)
+
+theorem P4686970172568400561.correct : P4686970172568400561.Spec := by
+  intro n
+  simp only [A026201, Nat.add_sub_cancel]
+
+end A026201
+
 /-! ## A026201.P3165022964603167037
 
 `round(n+1-n/Δ[xor(1, n)])`
@@ -577,48 +618,6 @@ namespace A026201
 /-- `a(n-2)+gcd(4, 1-a(n-4))` -/
 def P546465080419855602.Spec : Prop :=
   ∀ n, (P546465080419855602.a n : ℤ) = A026201 (n + 1)
-
-end A026201
-
-/-! ## A026201.P14390636783207175086
-
-`ogf((1+2x+4x^2+x^3+4x^4+x^5+3x^6)/(1-x^2-x^6+x^8))`
--/
-
-namespace A026201.P14390636783207175086
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 2, 4, 1, 4, 1, 3] [1, 0, -1, 0, 0, 0, -1, 0, 1] n
-
-end
-
-end A026201.P14390636783207175086
-
-namespace A026201
-
-/-- `ogf((1+2x+4x^2+x^3+4x^4+x^5+3x^6)/(1-x^2-x^6+x^8))` -/
-def P14390636783207175086.Spec : Prop :=
-  ∀ n, P14390636783207175086.a n = A026201 (n + 1)
-
-end A026201
-
-/-! ## A026201.P4686970172568400561
-
-`a(n-2)+a(n-6)-a(n-8)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=3, a(4)=9, a(5)=4, a(6)=13, a(7)=6`
-
-The canonical program, it is in `Seq.B000.C006`.
--/
-
-namespace A026201
-
-/-- `a(n-2)+a(n-6)-a(n-8)` -/
-def P4686970172568400561.Spec : Prop :=
-  ∀ n, P4686970172568400561.a n = A026201 (n + 1)
-
-theorem P4686970172568400561.correct : P4686970172568400561.Spec := by
-  intro n
-  simp only [A026201, Nat.add_sub_cancel]
 
 end A026201
 
@@ -13742,6 +13741,29 @@ theorem P16378866171552016980.correct : P16378866171552016980.Spec := by
 
 end A026274
 
+/-! ## A026274.P14834784581993906382
+
+`A003622(n+2)-1`
+-/
+
+namespace A026274.P14834784581993906382
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003622 (n + 2) - 1
+
+end
+
+end A026274.P14834784581993906382
+
+namespace A026274
+
+/-- `A003622(n+2)-1` -/
+def P14834784581993906382.Spec : Prop :=
+  ∀ n, P14834784581993906382.a n = A026274 (n + 1)
+
+end A026274
+
 /-! ## A026274.P5730024211871710507
 
 `fp[n+1-(n+3)/ϕ]`
@@ -14184,32 +14206,6 @@ namespace A026274
 /-- `∑[A014675(n)+1]` -/
 def P13588691295036245714.Spec : Prop :=
   ∀ n, P13588691295036245714.a n = A026274 (n + 1)
-
-end A026274
-
-/-! ## A026274.P12475607237618926993
-
-`∑[A282162(n+1)]`
--/
-
-namespace A026274.P12475607237618926993
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A282162 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A026274.P12475607237618926993
-
-namespace A026274
-
-/-- `∑[A282162(n+1)]` -/
-def P12475607237618926993.Spec : Prop :=
-  ∀ n, P12475607237618926993.a n = A026274 (n + 1)
 
 end A026274
 

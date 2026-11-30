@@ -1307,6 +1307,25 @@ def P11151093857048166230.Spec : Prop :=
 
 end A202730
 
+/-! ## A202730.P8240804596375842718
+
+`7*a(n-1)-10*a(n-2)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=14`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A202730
+
+/-- `7*a(n-1)-10*a(n-2)` -/
+def P8240804596375842718.Spec : Prop :=
+  ∀ n, P8240804596375842718.a n = A202730 (n + 1)
+
+theorem P8240804596375842718.correct : P8240804596375842718.Spec := by
+  intro n
+  simp only [A202730, Nat.add_sub_cancel]
+
+end A202730
+
 /-! ## A202730.P11669656424336065423
 
 `lcm(5, a(n-1))+2^(n-1)` with `a(0)=1, a(1)=2, a(2)=2`
@@ -1327,25 +1346,6 @@ namespace A202730
 /-- `lcm(5, a(n-1))+2^(n-1)` -/
 def P11669656424336065423.Spec : Prop :=
   ∀ n, P11669656424336065423.a n = (A202730 (n + 1) : ℚ)
-
-end A202730
-
-/-! ## A202730.P8240804596375842718
-
-`7*a(n-1)-10*a(n-2)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=14`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A202730
-
-/-- `7*a(n-1)-10*a(n-2)` -/
-def P8240804596375842718.Spec : Prop :=
-  ∀ n, P8240804596375842718.a n = A202730 (n + 1)
-
-theorem P8240804596375842718.correct : P8240804596375842718.Spec := by
-  intro n
-  simp only [A202730, Nat.add_sub_cancel]
 
 end A202730
 
@@ -3173,25 +3173,6 @@ The programs for A202752, the canonical program `A202752.P17004432824024559212` 
 The definition of A202752 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A202752.P17004432824024559212
-
-`∑[∑[∑[∑[(1+n)²-2]]+2]]`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A202752
-
-/-- `∑[∑[∑[∑[(1+n)²-2]]+2]]` -/
-def P17004432824024559212.Spec : Prop :=
-  ∀ n, P17004432824024559212.a n = A202752 (n + 1)
-
-theorem P17004432824024559212.correct : P17004432824024559212.Spec := by
-  intro n
-  simp only [A202752, Nat.add_sub_cancel]
-
-end A202752
-
 /-! ## A202752.P7611656767043904829
 
 `ogf((1-3x+10x^2-8x^3+2x^4)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
@@ -3212,6 +3193,25 @@ namespace A202752
 /-- `ogf((1-3x+10x^2-8x^3+2x^4)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))` -/
 def P7611656767043904829.Spec : Prop :=
   ∀ n, P7611656767043904829.a n = A202752 (n + 1)
+
+end A202752
+
+/-! ## A202752.P17004432824024559212
+
+`∑[∑[∑[∑[(1+n)²-2]]+2]]`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A202752
+
+/-- `∑[∑[∑[∑[(1+n)²-2]]+2]]` -/
+def P17004432824024559212.Spec : Prop :=
+  ∀ n, P17004432824024559212.a n = A202752 (n + 1)
+
+theorem P17004432824024559212.correct : P17004432824024559212.Spec := by
+  intro n
+  simp only [A202752, Nat.add_sub_cancel]
 
 end A202752
 
@@ -4912,6 +4912,35 @@ def P3113517799026337583.Spec : Prop :=
 
 end A202796
 
+/-! ## A202796.P17283114449570105543
+
+`3*a(n-1)+a(n-2)+4*a(n-3)` with `a(0)=2, a(1)=10, a(2)=36`
+-/
+
+namespace A202796.P17283114449570105543
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [2, 10, 36] fun n a =>
+  3 * a (n - 1) + a (n - 2) + 4 * a (n - 3)
+
+end
+
+end A202796.P17283114449570105543
+
+namespace A202796
+
+/-- `3*a(n-1)+a(n-2)+4*a(n-3)` -/
+def P17283114449570105543.Spec : Prop :=
+  ∀ n, (P17283114449570105543.a n : ℤ) = A202796 (n + 1)
+
+theorem P17283114449570105543.correct : P17283114449570105543.Spec := by
+  intro n
+  simp only [A202796, Nat.add_sub_cancel, A202796.P17283114449570105543.a, A202796.P4436398108646295075.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A202796
+
 /-! ## A202796.P4436398108646295075
 
 `3*a(n-1)+a(n-2)+4*a(n-3)` with `a(0)=2, a(1)=10, a(2)=36`
@@ -4980,32 +5009,6 @@ namespace A202796
 /-- `A295416(∑[n+1]+2)` -/
 def P17852077613994261466.Spec : Prop :=
   ∀ n, P17852077613994261466.a n = A202796 (n + 1)
-
-end A202796
-
-/-! ## A202796.P6263929228078286089
-
-`record[A202802(n+3)/A297654(n+1)]`
--/
-
-namespace A202796.P6263929228078286089
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A202802 (n + 3) : ℚ) / (A297654 (n + 1) : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A202796.P6263929228078286089
-
-namespace A202796
-
-/-- `record[A202802(n+3)/A297654(n+1)]` -/
-def P6263929228078286089.Spec : Prop :=
-  ∀ n, P6263929228078286089.a n = (A202796 (n + 1) : ℚ)
 
 end A202796
 

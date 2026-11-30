@@ -2997,6 +2997,29 @@ The programs for A282828, the canonical program `A282828.P16960091450190821589` 
 The definition of A282828 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A282828.P2770797843347697062
+
+`ogf((1+6x^4+7x^5+14x^6-7x^7-152x^8+124x^9+216x^10-124x^11+152x^12+172x^13-96x^14+256x^15-32x^17)/(1-x^2-256x^8+256x^10))`
+-/
+
+namespace A282828.P2770797843347697062
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 0, 0, 6, 7, 14, -7, -152, 124, 216, -124, 152, 172, -96, 256, 0, -32] [1, 0, -1, 0, 0, 0, 0, 0, -256, 0, 256] n
+
+end
+
+end A282828.P2770797843347697062
+
+namespace A282828
+
+/-- `ogf((1+6x^4+7x^5+14x^6-7x^7-152x^8+124x^9+216x^10-124x^11+152x^12+172x^13-96x^14+256x^15-32x^17)/(1-x^2-256x^8+256x^10))` -/
+def P2770797843347697062.Spec : Prop :=
+  ∀ n, P2770797843347697062.a n = A282828 n
+
+end A282828
+
 /-! ## A282828.P16960091450190821589
 
 `A095121(n)+1-A282263(n)`
@@ -3131,29 +3154,6 @@ namespace A282828
 /-- `A126646(n)+A057428(n)*A282263(n)` -/
 def P15379371381899566031.Spec : Prop :=
   ∀ n, P15379371381899566031.a n = A282828 n
-
-end A282828
-
-/-! ## A282828.P2770797843347697062
-
-`ogf((1+6x^4+7x^5+14x^6-7x^7-152x^8+124x^9+216x^10-124x^11+152x^12+172x^13-96x^14+256x^15-32x^17)/(1-x^2-256x^8+256x^10))`
--/
-
-namespace A282828.P2770797843347697062
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, 0, 0, 6, 7, 14, -7, -152, 124, 216, -124, 152, 172, -96, 256, 0, -32] [1, 0, -1, 0, 0, 0, 0, 0, -256, 0, 256] n
-
-end
-
-end A282828.P2770797843347697062
-
-namespace A282828
-
-/-- `ogf((1+6x^4+7x^5+14x^6-7x^7-152x^8+124x^9+216x^10-124x^11+152x^12+172x^13-96x^14+256x^15-32x^17)/(1-x^2-256x^8+256x^10))` -/
-def P2770797843347697062.Spec : Prop :=
-  ∀ n, P2770797843347697062.a n = A282828 n
 
 end A282828
 

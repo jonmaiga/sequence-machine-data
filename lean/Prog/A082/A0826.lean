@@ -1221,6 +1221,48 @@ The programs for A082630, the canonical program `A082630.P364994285593440055` is
 The definition of A082630 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 350 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A082630.P364994285593440055
+
+`4*a(n-2)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=8`
+
+The canonical program, it is in `Seq.B000.C015`.
+-/
+
+namespace A082630
+
+/-- `4*a(n-2)-a(n-4)` -/
+def P364994285593440055.Spec : Prop :=
+  ∀ n, P364994285593440055.a n = A082630 (n + 1)
+
+theorem P364994285593440055.correct : P364994285593440055.Spec := by
+  intro n
+  simp only [A082630, Nat.add_sub_cancel]
+
+end A082630
+
+/-! ## A082630.P854173754272154656
+
+`A001353(n+1)/A005246(n+2)`
+-/
+
+namespace A082630.P854173754272154656
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001353 (n + 1) : ℚ) / (A005246 (n + 2) : ℚ)
+
+end
+
+end A082630.P854173754272154656
+
+namespace A082630
+
+/-- `A001353(n+1)/A005246(n+2)` -/
+def P854173754272154656.Spec : Prop :=
+  ∀ n, P854173754272154656.a n = (A082630 (n + 1) : ℚ)
+
+end A082630
+
 /-! ## A082630.P1073113076510239560
 
 `ogf((1+2x+x^2)/(1-4x^2+x^4))`
@@ -1267,25 +1309,6 @@ namespace A082630
 /-- `∑[floor((sqrt(3)+2)*a(n-2))]` -/
 def P17898805074996043789.Spec : Prop :=
   ∀ n, P17898805074996043789.a n = A082630 (n + 1)
-
-end A082630
-
-/-! ## A082630.P364994285593440055
-
-`4*a(n-2)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=8`
-
-The canonical program, it is in `Seq.B000.C015`.
--/
-
-namespace A082630
-
-/-- `4*a(n-2)-a(n-4)` -/
-def P364994285593440055.Spec : Prop :=
-  ∀ n, P364994285593440055.a n = A082630 (n + 1)
-
-theorem P364994285593440055.correct : P364994285593440055.Spec := by
-  intro n
-  simp only [A082630, Nat.add_sub_cancel]
 
 end A082630
 
@@ -1568,29 +1591,6 @@ namespace A082630
 /-- `gcd(A072110(n), A125905(n))` -/
 def P6394221640781711706.Spec : Prop :=
   ∀ n, (P6394221640781711706.a n : ℤ) = A082630 (n + 1)
-
-end A082630
-
-/-! ## A082630.P854173754272154656
-
-`A001353(n+1)/A005246(n+2)`
--/
-
-namespace A082630.P854173754272154656
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001353 (n + 1) : ℚ) / (A005246 (n + 2) : ℚ)
-
-end
-
-end A082630.P854173754272154656
-
-namespace A082630
-
-/-- `A001353(n+1)/A005246(n+2)` -/
-def P854173754272154656.Spec : Prop :=
-  ∀ n, P854173754272154656.a n = (A082630 (n + 1) : ℚ)
 
 end A082630
 
@@ -4373,21 +4373,6 @@ end A082646.P17517128215298818573
 The programs for A082647, there is no canonical definition to state claims against.
 -/
 
-/-! ## A082647.P13920926179970101505
-
-`A333805(2*(1+n))`
--/
-
-namespace A082647.P13920926179970101505
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A333805 (2 * (1 + n))
-
-end
-
-end A082647.P13920926179970101505
-
 /-! ## A082647.P12095708862477699851
 
 `A067742(n+1)+A131576(n+1)`
@@ -4417,6 +4402,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A082647.P11157248745778149770
+
+/-! ## A082647.P13920926179970101505
+
+`A333805(2*(1+n))`
+-/
+
+namespace A082647.P13920926179970101505
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333805 (2 * (1 + n))
+
+end
+
+end A082647.P13920926179970101505
 
 /-! ## A082647.P1022261602285160737
 

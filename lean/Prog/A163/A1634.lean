@@ -11604,14 +11604,14 @@ end A163494.P1288994563931063353
 /-!
 # A163495: a(0)=0, a(1)=1, a(2)=2. For n >= 3, a(n) = a(n-1) - min(a(n-2), a(n-3)).
 
-The programs for A163495, the canonical program `A163495.P10687864596725807762` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163495 has offset 0).
+The programs for A163495, the canonical program `A163495.P7254468766619400451` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163495 has offset 0).
 
-The definition of A163495 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)-min(a(n-2), a(n-3))` (program `A163495.P10687864596725807762`, by `A163495.P10687864596725807762.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A163495 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)-min(a(n-2), a(n-3))` (program `A163495.P7254468766619400451`, by `A163495.P7254468766619400451.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A163495.P10687864596725807762
+/-! ## A163495.P7254468766619400451
 
-`a(n-1)-min(a(n-2), a(n-3))` with `a(0)=0, a(1)=1, a(2)=2`
+`a(n-1)-min(a(n-2), a(n-3))` with `a(0)=0, a(1)=1, a(2)=2, a(3)=2, a(4)=1, a(5)=-1, a(6)=-2, a(7)=-1, a(8)=1, a(9)=3`
 
 The canonical program, it is in `Seq.B000.C028`.
 -/
@@ -11619,10 +11619,10 @@ The canonical program, it is in `Seq.B000.C028`.
 namespace A163495
 
 /-- `a(n-1)-min(a(n-2), a(n-3))` -/
-def P10687864596725807762.Spec : Prop :=
-  ∀ n, P10687864596725807762.a n = A163495 n
+def P7254468766619400451.Spec : Prop :=
+  ∀ n, P7254468766619400451.a n = A163495 n
 
-theorem P10687864596725807762.correct : P10687864596725807762.Spec := by
+theorem P7254468766619400451.correct : P7254468766619400451.Spec := by
   intro n
   simp only [A163495]
 

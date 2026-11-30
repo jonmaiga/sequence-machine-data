@@ -20,6 +20,21 @@ import Seq.Opaque.C005
 The programs for A093210, there is no canonical definition to state claims against.
 -/
 
+/-! ## A093210.P1737227644454271416
+
+`A060477(n+4)-2`
+-/
+
+namespace A093210.P1737227644454271416
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060477 (n + 4) - 2
+
+end
+
+end A093210.P1737227644454271416
+
 /-! ## A093210.P7503565000269951894
 
 `A001037(4+n)-2`
@@ -49,21 +64,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093210.P17449731715168678098
-
-/-! ## A093210.P1737227644454271416
-
-`A060477(n+4)-2`
--/
-
-namespace A093210.P1737227644454271416
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060477 (n + 4) - 2
-
-end
-
-end A093210.P1737227644454271416
 
 /-! ## A093210.P14649230404291748355
 

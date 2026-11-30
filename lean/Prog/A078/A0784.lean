@@ -13876,6 +13876,29 @@ The programs for A078489, the canonical program `A078489.P12901953989768602075` 
 The definition of A078489 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1197 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A078489.P12235094399966120554
+
+`A003258(n+1)-n`
+-/
+
+namespace A078489.P12235094399966120554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003258 (n + 1) - (n : ℤ)
+
+end
+
+end A078489.P12235094399966120554
+
+namespace A078489
+
+/-- `A003258(n+1)-n` -/
+def P12235094399966120554.Spec : Prop :=
+  ∀ n, P12235094399966120554.a n = A078489 (n + 1)
+
+end A078489
+
 /-! ## A078489.P3230450314457988109
 
 `floor(ϕ*(acot(acot(8))+n))-n`
@@ -13944,29 +13967,6 @@ theorem P12901953989768602075.correct : P12901953989768602075.Spec := by
 
 end A078489
 
-/-! ## A078489.P12054392797089403325
-
-`A003258(1+n)-n`
--/
-
-namespace A078489.P12054392797089403325
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003258 (1 + n) - (n : ℤ)
-
-end
-
-end A078489.P12054392797089403325
-
-namespace A078489
-
-/-- `A003258(1+n)-n` -/
-def P12054392797089403325.Spec : Prop :=
-  ∀ n, P12054392797089403325.a n = A078489 (n + 1)
-
-end A078489
-
 /-! ## A078489.P13388606289925807471
 
 `fp[A247425(n+1)-1]+1`
@@ -13990,29 +13990,6 @@ namespace A078489
 /-- `fp[A247425(n+1)-1]+1` -/
 def P13388606289925807471.Spec : Prop :=
   ∀ n, (P13388606289925807471.a n : ℤ) = A078489 (n + 1)
-
-end A078489
-
-/-! ## A078489.P2944677894013206223
-
-`(A003258(n+1)+5)%(n+5)`
--/
-
-namespace A078489.P2944677894013206223
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A003258 (n + 1) + 5) (n + 5 : ℤ)
-
-end
-
-end A078489.P2944677894013206223
-
-namespace A078489
-
-/-- `(A003258(n+1)+5)%(n+5)` -/
-def P2944677894013206223.Spec : Prop :=
-  ∀ n, P2944677894013206223.a n = A078489 (n + 1)
 
 end A078489
 

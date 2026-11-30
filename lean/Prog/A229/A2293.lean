@@ -6456,12 +6456,12 @@ The programs for A229374, the canonical program `A229374.P692511944548409641` is
 The definition of A229374 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 162 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A229374.P9524651678837323677
+/-! ## A229374.P14614249396248226929
 
-`ogf((-8+2x+2x^2)/(-1+4x+x^2-2x^3))`
+`ogf((8-2x-2x^2)/(1-4x-x^2+2x^3))`
 -/
 
-namespace A229374.P9524651678837323677
+namespace A229374.P14614249396248226929
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -6469,13 +6469,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A229374.P9524651678837323677
+end A229374.P14614249396248226929
 
 namespace A229374
 
-/-- `ogf((-8+2x+2x^2)/(-1+4x+x^2-2x^3))` -/
-def P9524651678837323677.Spec : Prop :=
-  ∀ n, P9524651678837323677.a n = A229374 (n + 1)
+/-- `ogf((8-2x-2x^2)/(1-4x-x^2+2x^3))` -/
+def P14614249396248226929.Spec : Prop :=
+  ∀ n, P14614249396248226929.a n = A229374 (n + 1)
 
 end A229374
 

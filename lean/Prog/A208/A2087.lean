@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
+import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -28,6 +29,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
@@ -198,6 +200,104 @@ The programs for A208704, the canonical program `A208704.P8210822804906090689` i
 The definition of A208704 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 118 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A208704.P10172494593871093611
+
+`7*a(n-1)` with `a(0)=4`
+-/
+
+namespace A208704.P10172494593871093611
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [4] fun n a =>
+  7 * a (n - 1)
+
+end
+
+end A208704.P10172494593871093611
+
+namespace A208704
+
+/-- `7*a(n-1)` -/
+def P10172494593871093611.Spec : Prop :=
+  ∀ n, (P10172494593871093611.a n : ℤ) = A208704 (n + 1)
+
+theorem P10172494593871093611.correct : P10172494593871093611.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 =>
+      simp [A208704, Nat.add_sub_cancel, A208704.P10172494593871093611.a, A208704.P8210822804906090689.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 1 =>
+      have h1 := ih m (by omega)
+      simp only [A208704, Nat.add_sub_cancel, A208704.P10172494593871093611.a, A208704.P8210822804906090689.a, SequenceMachineLib.memo_apply] at h1 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
+      push_cast at h1 ⊢
+      rw [h1]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+
+end A208704
+
+/-! ## A208704.P3550533599083803705
+
+`(A198480(n)+1)*2`
+-/
+
+namespace A208704.P3550533599083803705
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A198480 n + 1) * 2
+
+end
+
+end A208704.P3550533599083803705
+
+namespace A208704
+
+/-- `(A198480(n)+1)*2` -/
+def P3550533599083803705.Spec : Prop :=
+  ∀ n, P3550533599083803705.a n = A208704 (n + 1)
+
+theorem P3550533599083803705.correct : P3550533599083803705.Spec := by
+  intro n
+  simp only [A208704, Nat.add_sub_cancel, A208704.P3550533599083803705.a, A208704.P8210822804906090689.a, A198480, A198480.P6836705424203815260.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A208704
+
+/-! ## A208704.P6751076032366217531
+
+`(A024075(n)+1)*4`
+-/
+
+namespace A208704.P6751076032366217531
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A024075 n + 1) * 4
+
+end
+
+end A208704.P6751076032366217531
+
+namespace A208704
+
+/-- `(A024075(n)+1)*4` -/
+def P6751076032366217531.Spec : Prop :=
+  ∀ n, P6751076032366217531.a n = A208704 (n + 1)
+
+theorem P6751076032366217531.correct : P6751076032366217531.Spec := by
+  intro n
+  simp only [A208704, Nat.add_sub_cancel, A208704.P6751076032366217531.a, A208704.P8210822804906090689.a, A024075, A024075.P909197775632093808.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A208704
+
 /-! ## A208704.P8210822804906090689
 
 `4*7^n`
@@ -214,6 +314,29 @@ def P8210822804906090689.Spec : Prop :=
 theorem P8210822804906090689.correct : P8210822804906090689.Spec := by
   intro n
   simp only [A208704, Nat.add_sub_cancel]
+
+end A208704
+
+/-! ## A208704.P8215885610882503805
+
+`a(n-1)²/a(n-2)` with `a(0)=4, a(1)=28`
+-/
+
+namespace A208704.P8215885610882503805
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [4, 28] fun n a =>
+  a (n - 1) ^ 2 / a (n - 2)
+
+end
+
+end A208704.P8215885610882503805
+
+namespace A208704
+
+/-- `a(n-1)²/a(n-2)` -/
+def P8215885610882503805.Spec : Prop :=
+  ∀ n, P8215885610882503805.a n = (A208704 (n + 1) : ℚ)
 
 end A208704
 

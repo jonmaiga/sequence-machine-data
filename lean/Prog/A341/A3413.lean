@@ -1416,21 +1416,6 @@ end A341308.P3623647321130968293
 The programs for A341309, there is no canonical definition to state claims against.
 -/
 
-/-! ## A341309.P12608131905061226895
-
-`A069289(2*(1+n))`
--/
-
-namespace A341309.P12608131905061226895
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A069289 (2 * (1 + n))
-
-end
-
-end A341309.P12608131905061226895
-
 /-! ## A341309.P17675729459730896329
 
 `A204217(n+1)-A352446(n+1)`
@@ -1445,6 +1430,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A341309.P17675729459730896329
+
+/-! ## A341309.P12608131905061226895
+
+`A069289(2*(1+n))`
+-/
+
+namespace A341309.P12608131905061226895
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069289 (2 * (1 + n))
+
+end
+
+end A341309.P12608131905061226895
 
 /-! ## A341309.P5254912025606370535
 

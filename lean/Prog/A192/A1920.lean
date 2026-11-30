@@ -7296,6 +7296,29 @@ The programs for A192069, the canonical program `A192069.P1951905682487218386` i
 The definition of A192069 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 438 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A192069.P4449329560650877591
+
+`ogf((x-2x^2+4x^3-3x^4+x^5)/(1-6x+10x^2+5x^3-25x^4+4x^5+26x^6-5x^7-15x^8+4x^10+x^11))`
+-/
+
+namespace A192069.P4449329560650877591
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, -2, 4, -3, 1] [1, -6, 10, 5, -25, 4, 26, -5, -15, 0, 4, 1] n
+
+end
+
+end A192069.P4449329560650877591
+
+namespace A192069
+
+/-- `ogf((x-2x^2+4x^3-3x^4+x^5)/(1-6x+10x^2+5x^3-25x^4+4x^5+26x^6-5x^7-15x^8+4x^10+x^11))` -/
+def P4449329560650877591.Spec : Prop :=
+  ∀ n, P4449329560650877591.a n = A192069 (n + 1)
+
+end A192069
+
 /-! ## A192069.P1951905682487218386
 
 `∑[C(n+4, 4)/5*A000045(n)]`
@@ -7409,29 +7432,6 @@ namespace A192069
 /-- `A192249(n+1)/5` -/
 def P12454201739420772269.Spec : Prop :=
   ∀ n, P12454201739420772269.a n = (A192069 (n + 1) : ℚ)
-
-end A192069
-
-/-! ## A192069.P4449329560650877591
-
-`ogf((x-2x^2+4x^3-3x^4+x^5)/(1-6x+10x^2+5x^3-25x^4+4x^5+26x^6-5x^7-15x^8+4x^10+x^11))`
--/
-
-namespace A192069.P4449329560650877591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, -2, 4, -3, 1] [1, -6, 10, 5, -25, 4, 26, -5, -15, 0, 4, 1] n
-
-end
-
-end A192069.P4449329560650877591
-
-namespace A192069
-
-/-- `ogf((x-2x^2+4x^3-3x^4+x^5)/(1-6x+10x^2+5x^3-25x^4+4x^5+26x^6-5x^7-15x^8+4x^10+x^11))` -/
-def P4449329560650877591.Spec : Prop :=
-  ∀ n, P4449329560650877591.a n = A192069 (n + 1)
 
 end A192069
 

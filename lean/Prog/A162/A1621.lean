@@ -4713,6 +4713,21 @@ end A162170.P10630272005991057029
 The programs for A162171, there is no canonical definition to state claims against.
 -/
 
+/-! ## A162171.P13155414132306083373
+
+`(n+1)*(n+2)/2*A000111(n)`
+-/
+
+namespace A162171.P13155414132306083373
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n + 1) * (n + 2) : ℚ) / 2 * (A000111 n : ℚ)
+
+end
+
+end A162171.P13155414132306083373
+
 /-! ## A162171.P15481130326518785550
 
 `A104345(∑[3+n])`
@@ -4748,24 +4763,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162171.P15990368816837011883
-
-/-! ## A162171.P11818459626051632624
-
-`∑[1+n]*A000111(n)`
--/
-
-namespace A162171.P11818459626051632624
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) * A000111 n
-
-end
-
-end A162171.P11818459626051632624
 
 /-! ## A162171.P10394052941898954533
 

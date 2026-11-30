@@ -3235,6 +3235,48 @@ The programs for A046633, the canonical program `A046633.P12442808059030733403` 
 The definition of A046633 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 144 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A046633.P12442808059030733403
+
+`5*a(n-1)+a(n-3)-5*a(n-4)` with `a(0)=1, a(1)=5, a(2)=21, a(3)=101`
+
+The canonical program, it is in `Seq.B000.C009`.
+-/
+
+namespace A046633
+
+/-- `5*a(n-1)+a(n-3)-5*a(n-4)` -/
+def P12442808059030733403.Spec : Prop :=
+  ∀ n, P12442808059030733403.a n = A046633 n
+
+theorem P12442808059030733403.correct : P12442808059030733403.Spec := by
+  intro n
+  simp only [A046633]
+
+end A046633
+
+/-! ## A046633.P6722233014024627719
+
+`A046530(5^n)`
+-/
+
+namespace A046633.P6722233014024627719
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046530 (5 ^ n)
+
+end
+
+end A046633.P6722233014024627719
+
+namespace A046633
+
+/-- `A046530(5^n)` -/
+def P6722233014024627719.Spec : Prop :=
+  ∀ n, P6722233014024627719.a n = A046633 n
+
+end A046633
+
 /-! ## A046633.P18348431251223343878
 
 `ogf((-1+4x^2+5x^3)/(-1+5x+x^3-5x^4))`
@@ -3255,25 +3297,6 @@ namespace A046633
 /-- `ogf((-1+4x^2+5x^3)/(-1+5x+x^3-5x^4))` -/
 def P18348431251223343878.Spec : Prop :=
   ∀ n, P18348431251223343878.a n = A046633 n
-
-end A046633
-
-/-! ## A046633.P12442808059030733403
-
-`5*a(n-1)+a(n-3)-5*a(n-4)` with `a(0)=1, a(1)=5, a(2)=21, a(3)=101`
-
-The canonical program, it is in `Seq.B000.C009`.
--/
-
-namespace A046633
-
-/-- `5*a(n-1)+a(n-3)-5*a(n-4)` -/
-def P12442808059030733403.Spec : Prop :=
-  ∀ n, P12442808059030733403.a n = A046633 n
-
-theorem P12442808059030733403.correct : P12442808059030733403.Spec := by
-  intro n
-  simp only [A046633]
 
 end A046633
 

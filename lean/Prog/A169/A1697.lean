@@ -1341,6 +1341,36 @@ end
 
 end A169707.P7091088056996009020
 
+/-! ## A169707.P1531926830852364878
+
+`1+4*A255747(n)`
+-/
+
+namespace A169707.P1531926830852364878
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  1 + 4 * A255747 n
+
+end
+
+end A169707.P1531926830852364878
+
+/-! ## A169707.P11581655908124422483
+
+`1+4*(A139250(n)-(a(n-1)-1)/4)` with `a(0)=1`
+-/
+
+namespace A169707.P11581655908124422483
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+  1 + 4 * ((A139250 n : ℚ) - (a (n - 1) - 1) / 4)
+
+end
+
+end A169707.P11581655908124422483
+
 /-! ## A169707.P8816223597199489972
 
 `∑[A169708(n)]`
@@ -1358,21 +1388,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A169707.P8816223597199489972
-
-/-! ## A169707.P1531926830852364878
-
-`1+4*A255747(n)`
--/
-
-namespace A169707.P1531926830852364878
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  1 + 4 * A255747 n
-
-end
-
-end A169707.P1531926830852364878
 
 /-! ## A169707.P12124104383686568531
 
@@ -1598,21 +1613,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A169707.P6435082050389615842
-
-/-! ## A169707.P18346440841763356001
-
-`A130824(A255747(n)+1)-1`
--/
-
-namespace A169707.P18346440841763356001
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A130824 (A255747 n + 1).toNat - 1
-
-end
-
-end A169707.P18346440841763356001
 
 /-!
 # A169708: First differences of A169707.

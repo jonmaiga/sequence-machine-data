@@ -3953,7 +3953,7 @@ end A200248.P13987738303433999777
 /-!
 # A200249: Number of 0..5 arrays x(0..n-1) of n elements with each no smaller than the sum of its previous elements modulo 6.
 
-The programs for A200249, the canonical program `A200249.P11150527418396109885` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200249 has offset 1).
+The programs for A200249, the canonical program `A200249.P5860785450958350311` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A200249 has offset 1).
 
 The definition of A200249 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 180 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3961,17 +3961,9 @@ The definition of A200249 is `conjectured`: the Lean definition is a formula tha
 /-! ## A200249.P5860785450958350311
 
 `ogf((6+3x)/(1-3x-2x^2))`
+
+The canonical program, it is in `Seq.B000.C033`.
 -/
-
-namespace A200249.P5860785450958350311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [6, 3] [1, -3, -2] n
-
-end
-
-end A200249.P5860785450958350311
 
 namespace A200249
 
@@ -3979,24 +3971,32 @@ namespace A200249
 def P5860785450958350311.Spec : Prop :=
   ∀ n, P5860785450958350311.a n = A200249 (n + 1)
 
+theorem P5860785450958350311.correct : P5860785450958350311.Spec := by
+  intro n
+  simp only [A200249, Nat.add_sub_cancel]
+
 end A200249
 
-/-! ## A200249.P11150527418396109885
+/-! ## A200249.P16943592919476616364
 
-`2*a(n-2)+3*a(n-1)` with `a(0)=6, a(1)=21`
-
-The canonical program, it is in `Seq.B000.C033`.
+`3*a(n-1)+2*a(n-2)` with `a(0)=6, a(1)=21`
 -/
+
+namespace A200249.P16943592919476616364
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [6, 21] fun n a =>
+  3 * a (n - 1) + 2 * a (n - 2)
+
+end
+
+end A200249.P16943592919476616364
 
 namespace A200249
 
-/-- `2*a(n-2)+3*a(n-1)` -/
-def P11150527418396109885.Spec : Prop :=
-  ∀ n, (P11150527418396109885.a n : ℤ) = A200249 (n + 1)
-
-theorem P11150527418396109885.correct : P11150527418396109885.Spec := by
-  intro n
-  simp only [A200249, Nat.add_sub_cancel]
+/-- `3*a(n-1)+2*a(n-2)` -/
+def P16943592919476616364.Spec : Prop :=
+  ∀ n, (P16943592919476616364.a n : ℤ) = A200249 (n + 1)
 
 end A200249
 

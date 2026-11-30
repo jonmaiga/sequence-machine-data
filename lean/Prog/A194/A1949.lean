@@ -12756,25 +12756,25 @@ end A194998.P377931514498209035
 /-!
 # A194999: Number of lower triangles of a 3 X 3 0..n array with each element differing from all of its horizontal and vertical neighbors by one.
 
-The programs for A194999, the canonical program `A194999.P38311086543029073` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194999 has offset 1).
+The programs for A194999, the canonical program `A194999.P4492081691488362500` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194999 has offset 1).
 
 The definition of A194999 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A194999.P38311086543029073
+/-! ## A194999.P4492081691488362500
 
-`a(n-1)+24` with `a(0)=2, a(1)=20, a(2)=42`
+`ogf((2+16x+4x^2+2x^3)/(1-2x+x^2))`
 
 The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A194999
 
-/-- `a(n-1)+24` -/
-def P38311086543029073.Spec : Prop :=
-  ∀ n, (P38311086543029073.a n : ℤ) = A194999 (n + 1)
+/-- `ogf((2+16x+4x^2+2x^3)/(1-2x+x^2))` -/
+def P4492081691488362500.Spec : Prop :=
+  ∀ n, P4492081691488362500.a n = A194999 (n + 1)
 
-theorem P38311086543029073.correct : P38311086543029073.Spec := by
+theorem P4492081691488362500.correct : P4492081691488362500.Spec := by
   intro n
   simp only [A194999, Nat.add_sub_cancel]
 

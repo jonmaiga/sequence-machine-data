@@ -2359,27 +2359,73 @@ end A219845.P17271990373292206352
 /-!
 # A219846: Number of n X 2 arrays of the minimum value of corresponding elements and their horizontal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and nonincreasing columns, 0..2 n X 2 array.
 
-The programs for A219846, the canonical program `A219846.P14508280666128092804` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A219846 has offset 1).
+The programs for A219846, the canonical program `A219846.P12989938083581417158` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A219846 has offset 1).
 
 The definition of A219846 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A219846.P14508280666128092804
+/-! ## A219846.P12989938083581417158
 
-`2+∑[∑[∑[n]+2]-1]`
+`ogf((3-8x+11x^2-7x^3+2x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
 The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A219846
 
-/-- `2+∑[∑[∑[n]+2]-1]` -/
-def P14508280666128092804.Spec : Prop :=
-  ∀ n, P14508280666128092804.a n = A219846 (n + 1)
+/-- `ogf((3-8x+11x^2-7x^3+2x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
+def P12989938083581417158.Spec : Prop :=
+  ∀ n, P12989938083581417158.a n = A219846 (n + 1)
 
-theorem P14508280666128092804.correct : P14508280666128092804.Spec := by
+theorem P12989938083581417158.correct : P12989938083581417158.Spec := by
   intro n
   simp only [A219846, Nat.add_sub_cancel]
+
+end A219846
+
+/-! ## A219846.P5384798325540783297
+
+`5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=3, a(1)=7, a(2)=16, a(3)=33, a(4)=62`
+-/
+
+namespace A219846.P5384798325540783297
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 7, 16, 33, 62] fun n a =>
+  5 * a (n - 1) - 10 * a (n - 2) + 10 * a (n - 3) - 5 * a (n - 4) + a (n - 5)
+
+end
+
+end A219846.P5384798325540783297
+
+namespace A219846
+
+/-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
+def P5384798325540783297.Spec : Prop :=
+  ∀ n, P5384798325540783297.a n = A219846 (n + 1)
+
+end A219846
+
+/-! ## A219846.P110997184061072061
+
+`1/24*(n+1)^4+1/12*(n+1)^3+23/24*(n+1)²-1/12*(n+1)+2`
+-/
+
+namespace A219846.P110997184061072061
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 24 * ((n + 1) ^ 4 : ℚ) + (1 : ℚ) / 12 * ((n + 1) ^ 3 : ℚ) + (23 : ℚ) / 24 * ((n + 1) ^ 2 : ℚ) - (1 : ℚ) / 12 * (n + 1 : ℚ) + 2
+
+end
+
+end A219846.P110997184061072061
+
+namespace A219846
+
+/-- `1/24*(n+1)^4+1/12*(n+1)^3+23/24*(n+1)²-1/12*(n+1)+2` -/
+def P110997184061072061.Spec : Prop :=
+  ∀ n, P110997184061072061.a n = (A219846 (n + 1) : ℚ)
 
 end A219846
 
@@ -2415,29 +2461,6 @@ def P10939080560719824858.Spec : Prop :=
 
 end A219846
 
-/-! ## A219846.P12989938083581417158
-
-`ogf((3-8x+11x^2-7x^3+2x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
--/
-
-namespace A219846.P12989938083581417158
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, -8, 11, -7, 2] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A219846.P12989938083581417158
-
-namespace A219846
-
-/-- `ogf((3-8x+11x^2-7x^3+2x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
-def P12989938083581417158.Spec : Prop :=
-  ∀ n, P12989938083581417158.a n = A219846 (n + 1)
-
-end A219846
-
 /-! ## A219846.P10162542892874216766
 
 `a(n-1)+C(n+2, 3)+2*n+1` with `a(0)=3`
@@ -2458,29 +2481,6 @@ namespace A219846
 /-- `a(n-1)+C(n+2, 3)+2*n+1` -/
 def P10162542892874216766.Spec : Prop :=
   ∀ n, (P10162542892874216766.a n : ℤ) = A219846 (n + 1)
-
-end A219846
-
-/-! ## A219846.P5384798325540783297
-
-`5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=3, a(1)=7, a(2)=16, a(3)=33, a(4)=62`
--/
-
-namespace A219846.P5384798325540783297
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 7, 16, 33, 62] fun n a =>
-  5 * a (n - 1) - 10 * a (n - 2) + 10 * a (n - 3) - 5 * a (n - 4) + a (n - 5)
-
-end
-
-end A219846.P5384798325540783297
-
-namespace A219846
-
-/-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
-def P5384798325540783297.Spec : Prop :=
-  ∀ n, P5384798325540783297.a n = A219846 (n + 1)
 
 end A219846
 

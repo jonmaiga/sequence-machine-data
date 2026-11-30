@@ -2356,6 +2356,29 @@ theorem P14544471182699445358.correct : P14544471182699445358.Spec := by
 
 end A155543
 
+/-! ## A155543.P15446483269715845710
+
+`A090129(2*n+2)`
+-/
+
+namespace A155543.P15446483269715845710
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090129 (2 * n + 2)
+
+end
+
+end A155543.P15446483269715845710
+
+namespace A155543
+
+/-- `A090129(2*n+2)` -/
+def P15446483269715845710.Spec : Prop :=
+  ∀ n, P15446483269715845710.a n = A155543 n
+
+end A155543
+
 /-! ## A155543.P9316496689296941556
 
 `lcm(2, 4^n)`
@@ -2759,29 +2782,6 @@ namespace A155543
 /-- `a(((-1)^n)²)^n` -/
 def P3895940290292825797.Spec : Prop :=
   ∀ n, (P3895940290292825797.a n : ℤ) = A155543 n
-
-end A155543
-
-/-! ## A155543.P7151507267320925523
-
-`gcd(4, a(n-1))^n` with `a(0)=2, a(1)=4`
--/
-
-namespace A155543.P7151507267320925523
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [2, 4] fun n a =>
-  Nat.gcd 4 (a (n - 1)) ^ n
-
-end
-
-end A155543.P7151507267320925523
-
-namespace A155543
-
-/-- `gcd(4, a(n-1))^n` -/
-def P7151507267320925523.Spec : Prop :=
-  ∀ n, (P7151507267320925523.a n : ℤ) = A155543 n
 
 end A155543
 
@@ -4900,6 +4900,29 @@ def P5260956852853322912.Spec : Prop :=
 
 end A155559
 
+/-! ## A155559.P7771553896451611716
+
+`A090129(n+3)-A090129(n+2)`
+-/
+
+namespace A155559.P7771553896451611716
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090129 (n + 3) - A090129 (n + 2)
+
+end
+
+end A155559.P7771553896451611716
+
+namespace A155559
+
+/-- `A090129(n+3)-A090129(n+2)` -/
+def P7771553896451611716.Spec : Prop :=
+  ∀ n, P7771553896451611716.a n = A155559 n
+
+end A155559
+
 /-! ## A155559.P2741549808098923609
 
 `and(2^n, -2)`
@@ -5271,29 +5294,6 @@ namespace A155559
 /-- `a(((-1)^n)²)^n` -/
 def P7352932990086962340.Spec : Prop :=
   ∀ n, (P7352932990086962340.a n : ℤ) = A155559 n
-
-end A155559
-
-/-! ## A155559.P5784581354278370513
-
-`a(n-1)/sqrt(1/4)` with `a(0)=0, a(1)=2`
--/
-
-namespace A155559.P5784581354278370513
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.rec [0, 2] fun n a =>
-  a (n - 1) / Real.sqrt ((1 : ℚ) / 4 : ℝ)
-
-end
-
-end A155559.P5784581354278370513
-
-namespace A155559
-
-/-- `a(n-1)/sqrt(1/4)` -/
-def P5784581354278370513.Spec : Prop :=
-  ∀ n, P5784581354278370513.a n = (A155559 n : ℝ)
 
 end A155559
 

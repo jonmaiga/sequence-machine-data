@@ -2172,6 +2172,29 @@ The programs for A034448, the canonical program `A034448.P10900256174600810407` 
 The definition of A034448 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A034448.anchor (n : ℕ) (hn : 1 ≤ n) : A034448 n = ∑ d ∈ n.divisors with d.Coprime (n / d), (d : ℤ)` in `Proof.A034.A034448`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
+/-! ## A034448.P8864883671734570061
+
+`A000203((n+1)²/A007947(n+1))/A000203((n+1)/A007947(n+1))`
+-/
+
+namespace A034448.P8864883671734570061
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000203 (SequenceMachineLib.roundAway (((n + 1) ^ 2 : ℚ) / (A007947 (n + 1) : ℚ))).toNat : ℚ) / (A000203 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (A007947 (n + 1) : ℚ))).toNat : ℚ)
+
+end
+
+end A034448.P8864883671734570061
+
+namespace A034448
+
+/-- `A000203((n+1)²/A007947(n+1))/A000203((n+1)/A007947(n+1))` -/
+def P8864883671734570061.Spec : Prop :=
+  ∀ n, P8864883671734570061.a n = (A034448 (n + 1) : ℚ)
+
+end A034448
+
 /-! ## A034448.P2035135545707285479
 
 `A345451(1+n)+1`
@@ -2647,29 +2670,6 @@ namespace A034448
 /-- `A323166(n+1)*A332882(n+1)` -/
 def P16411078227939875559.Spec : Prop :=
   ∀ n, P16411078227939875559.a n = A034448 (n + 1)
-
-end A034448
-
-/-! ## A034448.P18150604598238323725
-
-`A348503(n+1)*A348505(n+1)`
--/
-
-namespace A034448.P18150604598238323725
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348503 (n + 1) * A348505 (n + 1)
-
-end
-
-end A034448.P18150604598238323725
-
-namespace A034448
-
-/-- `A348503(n+1)*A348505(n+1)` -/
-def P18150604598238323725.Spec : Prop :=
-  ∀ n, P18150604598238323725.a n = A034448 (n + 1)
 
 end A034448
 

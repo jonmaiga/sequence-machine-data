@@ -5803,6 +5803,36 @@ end A024848.P13890760323688544716
 The programs for A024849, there is no canonical definition to state claims against.
 -/
 
+/-! ## A024849.P6706501534839454486
+
+`ogf((2+2x-2x^2-3x^3-x^4+x^5)/(1-x-2x^2+x^3+x^4))`
+-/
+
+namespace A024849.P6706501534839454486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 2, -2, -3, -1, 1] [1, -1, -2, 1, 1] n
+
+end
+
+end A024849.P6706501534839454486
+
+/-! ## A024849.P16089201564011930615
+
+`a(n-1)+2*a(n-2)-a(n-3)-a(n-4)` with `a(0)=2, a(1)=4, a(2)=6, a(3)=9, a(4)=14, a(5)=23`
+-/
+
+namespace A024849.P16089201564011930615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4, 6, 9, 14, 23] fun n a =>
+  a (n - 1) + 2 * a (n - 2) - a (n - 3) - a (n - 4)
+
+end
+
+end A024849.P16089201564011930615
+
 /-! ## A024849.P1180608040994462194
 
 `ceil(2*ϕ^n)`
@@ -5838,36 +5868,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A024849.P646968088977004466
-
-/-! ## A024849.P18155159242456102705
-
-`floor(2*ϕ^n)-(floor(acot(n))-1)`
--/
-
-namespace A024849.P18155159242456102705
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊2 * Real.goldenRatio ^ n⌋ - (⌊SequenceMachineLib.acot (n : ℝ)⌋ - 1)
-
-end
-
-end A024849.P18155159242456102705
-
-/-! ## A024849.P6706501534839454486
-
-`ogf((2+2x-2x^2-3x^3-x^4+x^5)/(1-x-2x^2+x^3+x^4))`
--/
-
-namespace A024849.P6706501534839454486
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 2, -2, -3, -1, 1] [1, -1, -2, 1, 1] n
-
-end
-
-end A024849.P6706501534839454486
 
 /-!
 # A024850: Let c(k) denote the k-th composite number and p(k) the k-th prime number; then a(n) = Sum_{i=n*(n-1)/2+1 .. n*(n+1)/2} c(i) - Sum_{i=1..n} p(i).

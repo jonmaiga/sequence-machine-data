@@ -1044,50 +1044,73 @@ end A223832.P15995064531455624015
 /-!
 # A223833: Number of n X 3 0..1 arrays with rows, diagonals and antidiagonals unimodal and columns nondecreasing.
 
-The programs for A223833, the canonical program `A223833.P15028342129609267398` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A223833 has offset 1).
+The programs for A223833, the canonical program `A223833.P8078680680047206842` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A223833 has offset 1).
 
 The definition of A223833 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A223833.P15028342129609267398
+/-! ## A223833.P8078680680047206842
 
-`∑[∑[4*n+3]+4]+n`
+`ogf((7-6x+2x^2+x^3)/(1-4x+6x^2-4x^3+x^4))`
 
 The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A223833
 
-/-- `∑[∑[4*n+3]+4]+n` -/
-def P15028342129609267398.Spec : Prop :=
-  ∀ n, (P15028342129609267398.a n : ℤ) = A223833 (n + 1)
+/-- `ogf((7-6x+2x^2+x^3)/(1-4x+6x^2-4x^3+x^4))` -/
+def P8078680680047206842.Spec : Prop :=
+  ∀ n, P8078680680047206842.a n = A223833 (n + 1)
 
-theorem P15028342129609267398.correct : P15028342129609267398.Spec := by
+theorem P8078680680047206842.correct : P8078680680047206842.Spec := by
   intro n
   simp only [A223833, Nat.add_sub_cancel]
 
 end A223833
 
-/-! ## A223833.P8078680680047206842
+/-! ## A223833.P3487591771696263923
 
-`ogf((7-6x+2x^2+x^3)/(1-4x+6x^2-4x^3+x^4))`
+`2/3*(n+1)^3+3/2*(n+1)²+35/6*(n+1)-1`
 -/
 
-namespace A223833.P8078680680047206842
+namespace A223833.P3487591771696263923
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [7, -6, 2, 1] [1, -4, 6, -4, 1] n
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) / 3 * ((n + 1) ^ 3 : ℚ) + (3 : ℚ) / 2 * ((n + 1) ^ 2 : ℚ) + (35 : ℚ) / 6 * (n + 1 : ℚ) - 1
 
 end
 
-end A223833.P8078680680047206842
+end A223833.P3487591771696263923
 
 namespace A223833
 
-/-- `ogf((7-6x+2x^2+x^3)/(1-4x+6x^2-4x^3+x^4))` -/
-def P8078680680047206842.Spec : Prop :=
-  ∀ n, P8078680680047206842.a n = A223833 (n + 1)
+/-- `2/3*(n+1)^3+3/2*(n+1)²+35/6*(n+1)-1` -/
+def P3487591771696263923.Spec : Prop :=
+  ∀ n, P3487591771696263923.a n = (A223833 (n + 1) : ℚ)
+
+end A223833
+
+/-! ## A223833.P16636518207675149327
+
+`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=7, a(1)=22, a(2)=48, a(3)=89`
+-/
+
+namespace A223833.P16636518207675149327
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [7, 22, 48, 89] fun n a =>
+  4 * a (n - 1) - 6 * a (n - 2) + 4 * a (n - 3) - a (n - 4)
+
+end
+
+end A223833.P16636518207675149327
+
+namespace A223833
+
+/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
+def P16636518207675149327.Spec : Prop :=
+  ∀ n, P16636518207675149327.a n = A223833 (n + 1)
 
 end A223833
 
@@ -1117,29 +1140,6 @@ namespace A223833
 /-- `∑[∑[a(n-1)+4]]-1` -/
 def P8498489763269037213.Spec : Prop :=
   ∀ n, P8498489763269037213.a n = A223833 (n + 1)
-
-end A223833
-
-/-! ## A223833.P16636518207675149327
-
-`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=7, a(1)=22, a(2)=48, a(3)=89`
--/
-
-namespace A223833.P16636518207675149327
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [7, 22, 48, 89] fun n a =>
-  4 * a (n - 1) - 6 * a (n - 2) + 4 * a (n - 3) - a (n - 4)
-
-end
-
-end A223833.P16636518207675149327
-
-namespace A223833
-
-/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
-def P16636518207675149327.Spec : Prop :=
-  ∀ n, P16636518207675149327.a n = A223833 (n + 1)
 
 end A223833
 

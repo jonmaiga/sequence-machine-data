@@ -3823,23 +3823,20 @@ end A305561
 The programs for A305562, there is no canonical definition to state claims against.
 -/
 
-/-! ## A305562.P17715644855366270563
+/-! ## A305562.P18147475217827039880
 
-`A386393(∑[n+1-n%3])`
+`A386393(C(n, 2)+n+1)`
 -/
 
-namespace A305562.P17715644855366270563
+namespace A305562.P18147475217827039880
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℤ) - ((n % 3 : ℕ) : ℤ)
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A386393 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+  A386393 (Nat.choose n 2 + n + 1)
 
 end
 
-end A305562.P17715644855366270563
+end A305562.P18147475217827039880
 
 /-! ## A305562.P4242398869523242206
 
@@ -5323,6 +5320,25 @@ The programs for A305581, the canonical program `A305581.P247166614896756586` is
 The definition of A305581 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 378 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A305581.P247166614896756586
+
+`a(n-1)+a(n-2)+a(n-3)` with `a(0)=4, a(1)=3, a(2)=6, a(3)=8, a(4)=19`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A305581
+
+/-- `a(n-1)+a(n-2)+a(n-3)` -/
+def P247166614896756586.Spec : Prop :=
+  ∀ n, (P247166614896756586.a n : ℤ) = A305581 (n + 1)
+
+theorem P247166614896756586.correct : P247166614896756586.Spec := by
+  intro n
+  simp only [A305581, Nat.add_sub_cancel]
+
+end A305581
+
 /-! ## A305581.P4295402163979342464
 
 `ogf((-4+x+x^2+5x^3-2x^4)/(-1+x+x^2+x^3))`
@@ -5343,25 +5359,6 @@ namespace A305581
 /-- `ogf((-4+x+x^2+5x^3-2x^4)/(-1+x+x^2+x^3))` -/
 def P4295402163979342464.Spec : Prop :=
   ∀ n, P4295402163979342464.a n = A305581 (n + 1)
-
-end A305581
-
-/-! ## A305581.P247166614896756586
-
-`a(n-1)+a(n-2)+a(n-3)` with `a(0)=4, a(1)=3, a(2)=6, a(3)=8, a(4)=19`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A305581
-
-/-- `a(n-1)+a(n-2)+a(n-3)` -/
-def P247166614896756586.Spec : Prop :=
-  ∀ n, (P247166614896756586.a n : ℤ) = A305581 (n + 1)
-
-theorem P247166614896756586.correct : P247166614896756586.Spec := by
-  intro n
-  simp only [A305581, Nat.add_sub_cancel]
 
 end A305581
 

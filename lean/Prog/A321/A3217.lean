@@ -5419,6 +5419,48 @@ The programs for A321773, the canonical program `A321773.P4697706764734148102` i
 The definition of A321773 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A321773.P5020946552477397257
+
+`ogf((1+3x+5x^2)/(1-x^2-x^3+x^5))`
+-/
+
+namespace A321773.P5020946552477397257
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 3, 5] [1, 0, -1, -1, 0, 1] n
+
+end
+
+end A321773.P5020946552477397257
+
+namespace A321773
+
+/-- `ogf((1+3x+5x^2)/(1-x^2-x^3+x^5))` -/
+def P5020946552477397257.Spec : Prop :=
+  ∀ n, P5020946552477397257.a n = A321773 (n + 3)
+
+end A321773
+
+/-! ## A321773.P4697706764734148102
+
+`a(n-2)+a(n-3)-a(n-5)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=4, a(4)=9`
+
+The canonical program, it is in `Seq.B000.C046`.
+-/
+
+namespace A321773
+
+/-- `a(n-2)+a(n-3)-a(n-5)` -/
+def P4697706764734148102.Spec : Prop :=
+  ∀ n, P4697706764734148102.a n = A321773 (n + 3)
+
+theorem P4697706764734148102.correct : P4697706764734148102.Spec := by
+  intro n
+  simp only [A321773, Nat.add_sub_cancel]
+
+end A321773
+
 /-! ## A321773.P11572288863652036712
 
 `∑[∑[ogf((1+3x+5x^2)/(1+2x+2x^2+x^3))]]`
@@ -5445,29 +5487,6 @@ namespace A321773
 /-- `∑[∑[ogf((1+3x+5x^2)/(1+2x+2x^2+x^3))]]` -/
 def P11572288863652036712.Spec : Prop :=
   ∀ n, P11572288863652036712.a n = A321773 (n + 3)
-
-end A321773
-
-/-! ## A321773.P5020946552477397257
-
-`ogf((1+3x+5x^2)/(1-x^2-x^3+x^5))`
--/
-
-namespace A321773.P5020946552477397257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 3, 5] [1, 0, -1, -1, 0, 1] n
-
-end
-
-end A321773.P5020946552477397257
-
-namespace A321773
-
-/-- `ogf((1+3x+5x^2)/(1-x^2-x^3+x^5))` -/
-def P5020946552477397257.Spec : Prop :=
-  ∀ n, P5020946552477397257.a n = A321773 (n + 3)
 
 end A321773
 
@@ -5566,25 +5585,6 @@ namespace A321773
 /-- `a(n-2)+(n+1+n)%6` -/
 def P7956986076644552610.Spec : Prop :=
   ∀ n, (P7956986076644552610.a n : ℤ) = A321773 (n + 3)
-
-end A321773
-
-/-! ## A321773.P4697706764734148102
-
-`a(n-2)+a(n-3)-a(n-5)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=4, a(4)=9`
-
-The canonical program, it is in `Seq.B000.C046`.
--/
-
-namespace A321773
-
-/-- `a(n-2)+a(n-3)-a(n-5)` -/
-def P4697706764734148102.Spec : Prop :=
-  ∀ n, P4697706764734148102.a n = A321773 (n + 3)
-
-theorem P4697706764734148102.correct : P4697706764734148102.Spec := by
-  intro n
-  simp only [A321773, Nat.add_sub_cancel]
 
 end A321773
 

@@ -47,6 +47,7 @@ import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -5661,14 +5662,14 @@ end A066331.P7084354483940757581
 /-!
 # A066332: a(1)=1; for n > 0, a(n+1) = rad(a(n))*n where rad=A007947.
 
-The programs for A066332, the canonical program `A066332.P16434321445081318444` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A066332 has offset 1).
+The programs for A066332, the canonical program `A066332.P9211401172039393664` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A066332 has offset 1).
 
 The definition of A066332 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A066332.P16434321445081318444
+/-! ## A066332.P9211401172039393664
 
-`n*A007947(a(n-1))` with `a(0)=1, a(1)=1`
+`n*A007947(a(n-1))` with `a(0)=1`
 
 The canonical program, it is in `Seq.B001.C003`.
 -/
@@ -5676,10 +5677,10 @@ The canonical program, it is in `Seq.B001.C003`.
 namespace A066332
 
 /-- `n*A007947(a(n-1))` -/
-def P16434321445081318444.Spec : Prop :=
-  ∀ n, P16434321445081318444.a n = A066332 (n + 1)
+def P9211401172039393664.Spec : Prop :=
+  ∀ n, P9211401172039393664.a n = A066332 (n + 1)
 
-theorem P16434321445081318444.correct : P16434321445081318444.Spec := by
+theorem P9211401172039393664.correct : P9211401172039393664.Spec := by
   intro n
   simp only [A066332, Nat.add_sub_cancel]
 

@@ -44,6 +44,7 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -961,6 +962,29 @@ The programs for A188123, the canonical program `A188123.P3930793075806305663` i
 The definition of A188123 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A188123.P5837959609517353635
+
+`2*a(n-1)-a(n-3)-a(n-4)+2*a(n-6)-a(n-7)` with `a(0)=1, a(1)=3, a(2)=8, a(3)=16, a(4)=31, a(5)=51, a(6)=80`
+-/
+
+namespace A188123.P5837959609517353635
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 8, 16, 31, 51, 80] fun n a =>
+  2 * a (n - 1) - a (n - 3) - a (n - 4) + 2 * a (n - 6) - a (n - 7)
+
+end
+
+end A188123.P5837959609517353635
+
+namespace A188123
+
+/-- `2*a(n-1)-a(n-3)-a(n-4)+2*a(n-6)-a(n-7)` -/
+def P5837959609517353635.Spec : Prop :=
+  ∀ n, P5837959609517353635.a n = A188123 n
+
+end A188123
+
 /-! ## A188123.P3930793075806305663
 
 `∑[ceil(∑[xor(1, n)+n/3])]`
@@ -1457,35 +1481,6 @@ namespace A188123
 /-- `A309715(4*n)+∑[n+1]` -/
 def P2977868554009190469.Spec : Prop :=
   ∀ n, P2977868554009190469.a n = A188123 n
-
-end A188123
-
-/-! ## A188123.P15705266466712220909
-
-`∑[A063195(n+2)+∑[A063195(4*n+1)]]`
--/
-
-namespace A188123.P15705266466712220909
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063195 (4 * n + 1)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A063195 (n + 2) + ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A188123.P15705266466712220909
-
-namespace A188123
-
-/-- `∑[A063195(n+2)+∑[A063195(4*n+1)]]` -/
-def P15705266466712220909.Spec : Prop :=
-  ∀ n, P15705266466712220909.a n = A188123 n
 
 end A188123
 
@@ -5475,6 +5470,52 @@ The programs for A188148, the canonical program `A188148.P18368740595861713256` 
 The definition of A188148 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A188148.P17960492796276126115
+
+`ogf((8x+20x^2-4x^3)/(1-3x+3x^2-x^3))`
+-/
+
+namespace A188148.P17960492796276126115
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 8, 20, -4] [1, -3, 3, -1] n
+
+end
+
+end A188148.P17960492796276126115
+
+namespace A188148
+
+/-- `ogf((8x+20x^2-4x^3)/(1-3x+3x^2-x^3))` -/
+def P17960492796276126115.Spec : Prop :=
+  ∀ n, P17960492796276126115.a n = A188148 (n + 1)
+
+end A188148
+
+/-! ## A188148.P14050189210658584355
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=0, a(1)=8, a(2)=44, a(3)=104`
+-/
+
+namespace A188148.P14050189210658584355
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 8, 44, 104] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A188148.P14050189210658584355
+
+namespace A188148
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P14050189210658584355.Spec : Prop :=
+  ∀ n, P14050189210658584355.a n = A188148 (n + 1)
+
+end A188148
+
 /-! ## A188148.P13549339325241330583
 
 `abs(12*n²-2)-2`
@@ -5517,29 +5558,6 @@ theorem P18368740595861713256.correct : P18368740595861713256.Spec := by
 
 end A188148
 
-/-! ## A188148.P17960492796276126115
-
-`ogf((8x+20x^2-4x^3)/(1-3x+3x^2-x^3))`
--/
-
-namespace A188148.P17960492796276126115
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 8, 20, -4] [1, -3, 3, -1] n
-
-end
-
-end A188148.P17960492796276126115
-
-namespace A188148
-
-/-- `ogf((8x+20x^2-4x^3)/(1-3x+3x^2-x^3))` -/
-def P17960492796276126115.Spec : Prop :=
-  ∀ n, P17960492796276126115.a n = A188148 (n + 1)
-
-end A188148
-
 /-! ## A188148.P3283136359352521758
 
 `floor((acot(n)+2)*3*C(2*n, 2))`
@@ -5560,29 +5578,6 @@ namespace A188148
 /-- `floor((acot(n)+2)*3*C(2*n, 2))` -/
 def P3283136359352521758.Spec : Prop :=
   ∀ n, P3283136359352521758.a n = A188148 (n + 1)
-
-end A188148
-
-/-! ## A188148.P14050189210658584355
-
-`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=0, a(1)=8, a(2)=44, a(3)=104`
--/
-
-namespace A188148.P14050189210658584355
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 8, 44, 104] fun n a =>
-  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
-
-end
-
-end A188148.P14050189210658584355
-
-namespace A188148
-
-/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
-def P14050189210658584355.Spec : Prop :=
-  ∀ n, P14050189210658584355.a n = A188148 (n + 1)
 
 end A188148
 
@@ -10597,6 +10592,29 @@ The programs for A188182, the canonical program `A188182.P4038164343130138337` i
 
 The definition of A188182 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A188182.P3485273394150320860
+
+`(n+2)*(4*(n+1)²+17*(n+1)+22)/18-2*A049347(n+1)/9`
+-/
+
+namespace A188182.P3485273394150320860
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n + 2) * (4 * (n + 1) ^ 2 + 17 * (n + 1) + 22) : ℚ) / 18 - (2 * A049347 (n + 1) : ℚ) / 9
+
+end
+
+end A188182.P3485273394150320860
+
+namespace A188182
+
+/-- `(n+2)*(4*(n+1)²+17*(n+1)+22)/18-2*A049347(n+1)/9` -/
+def P3485273394150320860.Spec : Prop :=
+  ∀ n, P3485273394150320860.a n = (A188182 (n + 1) : ℚ)
+
+end A188182
 
 /-! ## A188182.P4038164343130138337
 

@@ -8950,6 +8950,21 @@ end A092264
 The programs for A092265, there is no canonical definition to state claims against.
 -/
 
+/-! ## A092265.P15455980670834044991
+
+`A034296(n+1)+A237665(n+1)`
+-/
+
+namespace A092265.P15455980670834044991
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034296 (n + 1) + A237665 (n + 1)
+
+end
+
+end A092265.P15455980670834044991
+
 /-! ## A092265.P8523459343593810927
 
 `A005895(1+n)-A117455(n+1)`
@@ -8994,21 +9009,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A092265.P5237367531159365937
-
-/-! ## A092265.P12052360437750919359
-
-`A237665(1+n)+A034296(n+1)`
--/
-
-namespace A092265.P12052360437750919359
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237665 (1 + n) + A034296 (n + 1)
-
-end
-
-end A092265.P12052360437750919359
 
 /-! ## A092265.P18133568653282164762
 

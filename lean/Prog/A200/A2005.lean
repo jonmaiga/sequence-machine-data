@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -77,6 +78,10 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A200503: Record (maximal) gaps between prime sextuplets (p, p+4, p+6, p+10, p+12, p+16).
@@ -1086,6 +1091,25 @@ The programs for A200528, the canonical program `A200528.P16628330415132597984` 
 The definition of A200528 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 321 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A200528.P16628330415132597984
+
+`ogf((6-22x+13x^2+31x^3-38x^4-x^5+25x^6-11x^7-4x^8+4x^9)/(1-7x+16x^2-6x^3-27x^4+33x^5+3x^6-24x^7+11x^8+4x^9-4x^10))`
+
+The canonical program, it is in `Seq.B000.C033`.
+-/
+
+namespace A200528
+
+/-- `ogf((6-22x+13x^2+31x^3-38x^4-x^5+25x^6-11x^7-4x^8+4x^9)/(1-7x+16x^2-6x^3-27x^4+33x^5+3x^6-24x^7+11x^8+4x^9-4x^10))` -/
+def P16628330415132597984.Spec : Prop :=
+  ∀ n, P16628330415132597984.a n = A200528 (n + 1)
+
+theorem P16628330415132597984.correct : P16628330415132597984.Spec := by
+  intro n
+  simp only [A200528, Nat.add_sub_cancel]
+
+end A200528
+
 /-! ## A200528.P3107091508547186234
 
 `A201189(1+n)+A201149(n+1)`
@@ -1106,25 +1130,6 @@ namespace A200528
 /-- `A201189(1+n)+A201149(n+1)` -/
 def P3107091508547186234.Spec : Prop :=
   ∀ n, P3107091508547186234.a n = A200528 (n + 1)
-
-end A200528
-
-/-! ## A200528.P16628330415132597984
-
-`ogf((6-22x+13x^2+31x^3-38x^4-x^5+25x^6-11x^7-4x^8+4x^9)/(1-7x+16x^2-6x^3-27x^4+33x^5+3x^6-24x^7+11x^8+4x^9-4x^10))`
-
-The canonical program, it is in `Seq.B000.C033`.
--/
-
-namespace A200528
-
-/-- `ogf((6-22x+13x^2+31x^3-38x^4-x^5+25x^6-11x^7-4x^8+4x^9)/(1-7x+16x^2-6x^3-27x^4+33x^5+3x^6-24x^7+11x^8+4x^9-4x^10))` -/
-def P16628330415132597984.Spec : Prop :=
-  ∀ n, P16628330415132597984.a n = A200528 (n + 1)
-
-theorem P16628330415132597984.correct : P16628330415132597984.Spec := by
-  intro n
-  simp only [A200528, Nat.add_sub_cancel]
 
 end A200528
 
@@ -5451,6 +5456,35 @@ namespace A200572
 /-- `ogf((2+2x-4x^2-6x^3-2x^4)/(1-2x-x^2-x^3+3x^4+2x^5))` -/
 def P7212244032138425054.Spec : Prop :=
   ∀ n, P7212244032138425054.a n = A200572 (n + 1)
+
+end A200572
+
+/-! ## A200572.P9670243221318874418
+
+`2*a(n-1)+a(n-2)+a(n-3)-3*a(n-4)-2*a(n-5)` with `a(0)=2, a(1)=6, a(2)=10, a(3)=22, a(4)=52`
+-/
+
+namespace A200572.P9670243221318874418
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 6, 10, 22, 52] fun n a =>
+  2 * a (n - 1) + a (n - 2) + a (n - 3) - 3 * a (n - 4) - 2 * a (n - 5)
+
+end
+
+end A200572.P9670243221318874418
+
+namespace A200572
+
+/-- `2*a(n-1)+a(n-2)+a(n-3)-3*a(n-4)-2*a(n-5)` -/
+def P9670243221318874418.Spec : Prop :=
+  ∀ n, P9670243221318874418.a n = A200572 (n + 1)
+
+theorem P9670243221318874418.correct : P9670243221318874418.Spec := by
+  intro n
+  simp only [A200572, Nat.add_sub_cancel, A200572.P9670243221318874418.a, A200572.P2747269227778304202.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
 
 end A200572
 

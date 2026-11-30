@@ -38,6 +38,7 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
@@ -2022,6 +2023,29 @@ def P6890999344163624634.Spec : Prop :=
 
 end A211322
 
+/-! ## A211322.P10241633528840664717
+
+`2*a(n-1)-a(n-3)` with `a(0)=11, a(1)=15, a(2)=21`
+-/
+
+namespace A211322.P10241633528840664717
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [11, 15, 21] fun n a =>
+  2 * a (n - 1) - a (n - 3)
+
+end
+
+end A211322.P10241633528840664717
+
+namespace A211322
+
+/-- `2*a(n-1)-a(n-3)` -/
+def P10241633528840664717.Spec : Prop :=
+  ∀ n, P10241633528840664717.a n = A211322 (n + 1)
+
+end A211322
+
 /-! ## A211322.P5393232400216819334
 
 `round(ϕ*a(n-1))-3` with `a(0)=11`
@@ -2438,29 +2462,6 @@ def P2696992903373913909.Spec : Prop :=
 
 end A211322
 
-/-! ## A211322.P2474364707658828354
-
-`2*A018910(n+1)+1`
--/
-
-namespace A211322.P2474364707658828354
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A018910 (n + 1) + 1
-
-end
-
-end A211322.P2474364707658828354
-
-namespace A211322
-
-/-- `2*A018910(n+1)+1` -/
-def P2474364707658828354.Spec : Prop :=
-  ∀ n, P2474364707658828354.a n = A211322 (n + 1)
-
-end A211322
-
 /-!
 # A211323: Number of (n+1) X (n+1) -3..3 symmetric matrices with every 2 X 2 subblock having sum zero and three distinct values.
 
@@ -2489,6 +2490,29 @@ namespace A211323
 /-- `ogf((14-32x+2x^2+18x^3)/(1-4x+4x^2+x^3-2x^4))` -/
 def P6579284434197890414.Spec : Prop :=
   ∀ n, P6579284434197890414.a n = A211323 (n + 1)
+
+end A211323
+
+/-! ## A211323.P1216420053524552413
+
+`4*a(n-1)-4*a(n-2)-a(n-3)+2*a(n-4)` with `a(0)=14, a(1)=24, a(2)=42, a(3)=76`
+-/
+
+namespace A211323.P1216420053524552413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [14, 24, 42, 76] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2) - a (n - 3) + 2 * a (n - 4)
+
+end
+
+end A211323.P1216420053524552413
+
+namespace A211323
+
+/-- `4*a(n-1)-4*a(n-2)-a(n-3)+2*a(n-4)` -/
+def P1216420053524552413.Spec : Prop :=
+  ∀ n, P1216420053524552413.a n = A211323 (n + 1)
 
 end A211323
 
@@ -2718,29 +2742,6 @@ def P1235703891689411882.Spec : Prop :=
 
 end A211323
 
-/-! ## A211323.P1216420053524552413
-
-`4*a(n-1)-4*a(n-2)-a(n-3)+2*a(n-4)` with `a(0)=14, a(1)=24, a(2)=42, a(3)=76`
--/
-
-namespace A211323.P1216420053524552413
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [14, 24, 42, 76] fun n a =>
-  4 * a (n - 1) - 4 * a (n - 2) - a (n - 3) + 2 * a (n - 4)
-
-end
-
-end A211323.P1216420053524552413
-
-namespace A211323
-
-/-- `4*a(n-1)-4*a(n-2)-a(n-3)+2*a(n-4)` -/
-def P1216420053524552413.Spec : Prop :=
-  ∀ n, P1216420053524552413.a n = A211323 (n + 1)
-
-end A211323
-
 /-!
 # A211324: Number of (n+1) X (n+1) -3..3 symmetric matrices with every 2 X 2 subblock having sum zero and one or three distinct values.
 
@@ -2748,6 +2749,29 @@ The programs for A211324, the canonical program `A211324.P4978454997270415450` i
 
 The definition of A211324 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 329 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A211324.P9320036506536155112
+
+`ogf((15-16x-62x^2+49x^3+82x^4-36x^5-36x^6)/(1-3x-2x^2+11x^3-x^4-12x^5+2x^6+4x^7))`
+-/
+
+namespace A211324.P9320036506536155112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [15, -16, -62, 49, 82, -36, -36] [1, -3, -2, 11, -1, -12, 2, 4] n
+
+end
+
+end A211324.P9320036506536155112
+
+namespace A211324
+
+/-- `ogf((15-16x-62x^2+49x^3+82x^4-36x^5-36x^6)/(1-3x-2x^2+11x^3-x^4-12x^5+2x^6+4x^7))` -/
+def P9320036506536155112.Spec : Prop :=
+  ∀ n, P9320036506536155112.a n = A211324 (n + 1)
+
+end A211324
 
 /-! ## A211324.P4978454997270415450
 
@@ -2860,29 +2884,6 @@ def P14532863823776145643.Spec : Prop :=
 
 end A211324
 
-/-! ## A211324.P9320036506536155112
-
-`ogf((15-16x-62x^2+49x^3+82x^4-36x^5-36x^6)/(1-3x-2x^2+11x^3-x^4-12x^5+2x^6+4x^7))`
--/
-
-namespace A211324.P9320036506536155112
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, -16, -62, 49, 82, -36, -36] [1, -3, -2, 11, -1, -12, 2, 4] n
-
-end
-
-end A211324.P9320036506536155112
-
-namespace A211324
-
-/-- `ogf((15-16x-62x^2+49x^3+82x^4-36x^5-36x^6)/(1-3x-2x^2+11x^3-x^4-12x^5+2x^6+4x^7))` -/
-def P9320036506536155112.Spec : Prop :=
-  ∀ n, P9320036506536155112.a n = A211324 (n + 1)
-
-end A211324
-
 /-! ## A211324.P12014394736700633072
 
 `A211476(n+1)+A211492(n+1)-A211460(n+1)`
@@ -2936,6 +2937,25 @@ The programs for A211325, the canonical program `A211325.P12874464347080459360` 
 
 The definition of A211325 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 305 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A211325.P12874464347080459360
+
+`ogf((24-14x-192x^2+76x^3+534x^4-140x^5-614x^6+114x^7+282x^8-28x^9-44x^10)/(1-3x-6x^2+22x^3+11x^4-58x^5-4x^6+65x^7-5x^8-28x^9+2x^10+4x^11))`
+
+The canonical program, it is in `Seq.B000.C035`.
+-/
+
+namespace A211325
+
+/-- `ogf((24-14x-192x^2+76x^3+534x^4-140x^5-614x^6+114x^7+282x^8-28x^9-44x^10)/(1-3x-6x^2+22x^3+11x^4-58x^5-4x^6+65x^7-5x^8-28x^9+2x^10+4x^11))` -/
+def P12874464347080459360.Spec : Prop :=
+  ∀ n, P12874464347080459360.a n = A211325 (n + 1)
+
+theorem P12874464347080459360.correct : P12874464347080459360.Spec := by
+  intro n
+  simp only [A211325, Nat.add_sub_cancel]
+
+end A211325
 
 /-! ## A211325.P1079920416889923298
 
@@ -3018,25 +3038,6 @@ theorem P12664853358608313812.correct : P12664853358608313812.Spec := by
 
 end A211325
 
-/-! ## A211325.P12874464347080459360
-
-`ogf((24-14x-192x^2+76x^3+534x^4-140x^5-614x^6+114x^7+282x^8-28x^9-44x^10)/(1-3x-6x^2+22x^3+11x^4-58x^5-4x^6+65x^7-5x^8-28x^9+2x^10+4x^11))`
-
-The canonical program, it is in `Seq.B000.C035`.
--/
-
-namespace A211325
-
-/-- `ogf((24-14x-192x^2+76x^3+534x^4-140x^5-614x^6+114x^7+282x^8-28x^9-44x^10)/(1-3x-6x^2+22x^3+11x^4-58x^5-4x^6+65x^7-5x^8-28x^9+2x^10+4x^11))` -/
-def P12874464347080459360.Spec : Prop :=
-  ∀ n, P12874464347080459360.a n = A211325 (n + 1)
-
-theorem P12874464347080459360.correct : P12874464347080459360.Spec := by
-  intro n
-  simp only [A211325, Nat.add_sub_cancel]
-
-end A211325
-
 /-!
 # A211326: Number of (n+1) X (n+1) -3..3 symmetric matrices with every 2 X 2 subblock having sum zero and one, two or three distinct values.
 
@@ -3044,6 +3045,25 @@ The programs for A211326, the canonical program `A211326.P8996070639221492180` i
 
 The definition of A211326 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 256 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A211326.P8996070639221492180
+
+`ogf((25-62x-141x^2+400x^3+195x^4-855x^5+89x^6+663x^7-248x^8-102x^9+44x^10)/(1-5x+x^2+29x^3-33x^4-50x^5+88x^6+14x^7-73x^8+22x^9+10x^10-4x^11))`
+
+The canonical program, it is in `Seq.B000.C035`.
+-/
+
+namespace A211326
+
+/-- `ogf((25-62x-141x^2+400x^3+195x^4-855x^5+89x^6+663x^7-248x^8-102x^9+44x^10)/(1-5x+x^2+29x^3-33x^4-50x^5+88x^6+14x^7-73x^8+22x^9+10x^10-4x^11))` -/
+def P8996070639221492180.Spec : Prop :=
+  ∀ n, P8996070639221492180.a n = A211326 (n + 1)
+
+theorem P8996070639221492180.correct : P8996070639221492180.Spec := by
+  intro n
+  simp only [A211326, Nat.add_sub_cancel]
+
+end A211326
 
 /-! ## A211326.P17228262525496588360
 
@@ -3091,25 +3111,6 @@ def P9431068177675767070.Spec : Prop :=
 
 end A211326
 
-/-! ## A211326.P8996070639221492180
-
-`ogf((25-62x-141x^2+400x^3+195x^4-855x^5+89x^6+663x^7-248x^8-102x^9+44x^10)/(1-5x+x^2+29x^3-33x^4-50x^5+88x^6+14x^7-73x^8+22x^9+10x^10-4x^11))`
-
-The canonical program, it is in `Seq.B000.C035`.
--/
-
-namespace A211326
-
-/-- `ogf((25-62x-141x^2+400x^3+195x^4-855x^5+89x^6+663x^7-248x^8-102x^9+44x^10)/(1-5x+x^2+29x^3-33x^4-50x^5+88x^6+14x^7-73x^8+22x^9+10x^10-4x^11))` -/
-def P8996070639221492180.Spec : Prop :=
-  ∀ n, P8996070639221492180.a n = A211326 (n + 1)
-
-theorem P8996070639221492180.correct : P8996070639221492180.Spec := by
-  intro n
-  simp only [A211326, Nat.add_sub_cancel]
-
-end A211326
-
 /-!
 # A211327: Number of (n+1) X (n+1) -3..3 symmetric matrices with every 2 X 2 subblock having sum zero and one, three or four distinct values.
 
@@ -3141,6 +3142,25 @@ def P10946988779496607426.Spec : Prop :=
 
 end A211327
 
+/-! ## A211327.P8838324333516125472
+
+`a(n-1)+4*a(n-2)-2*a(n-3)-4*a(n-4)` with `a(0)=15, a(1)=33, a(2)=69, a(3)=143`
+
+The canonical program, it is in `Seq.B000.C035`.
+-/
+
+namespace A211327
+
+/-- `a(n-1)+4*a(n-2)-2*a(n-3)-4*a(n-4)` -/
+def P8838324333516125472.Spec : Prop :=
+  ∀ n, P8838324333516125472.a n = A211327 (n + 1)
+
+theorem P8838324333516125472.correct : P8838324333516125472.Spec := by
+  intro n
+  simp only [A211327, Nat.add_sub_cancel]
+
+end A211327
+
 /-! ## A211327.P8057918722717059015
 
 `2*a(n-1)+2^(floor(n/2)+1)-(-1)^n` with `a(0)=15`
@@ -3161,25 +3181,6 @@ namespace A211327
 /-- `2*a(n-1)+2^(floor(n/2)+1)-(-1)^n` -/
 def P8057918722717059015.Spec : Prop :=
   ∀ n, P8057918722717059015.a n = (A211327 (n + 1) : ℚ)
-
-end A211327
-
-/-! ## A211327.P8838324333516125472
-
-`a(n-1)+4*a(n-2)-2*a(n-3)-4*a(n-4)` with `a(0)=15, a(1)=33, a(2)=69, a(3)=143`
-
-The canonical program, it is in `Seq.B000.C035`.
--/
-
-namespace A211327
-
-/-- `a(n-1)+4*a(n-2)-2*a(n-3)-4*a(n-4)` -/
-def P8838324333516125472.Spec : Prop :=
-  ∀ n, P8838324333516125472.a n = A211327 (n + 1)
-
-theorem P8838324333516125472.correct : P8838324333516125472.Spec := by
-  intro n
-  simp only [A211327, Nat.add_sub_cancel]
 
 end A211327
 
@@ -3330,6 +3331,29 @@ namespace A211329
 /-- `ogf((15-11x-13x^2)/(1-2x+x^3))` -/
 def P13604240504366070596.Spec : Prop :=
   ∀ n, P13604240504366070596.a n = A211329 (n + 1)
+
+end A211329
+
+/-! ## A211329.P15026597076916720106
+
+`2*a(n-1)-a(n-3)` with `a(0)=15, a(1)=19, a(2)=25`
+-/
+
+namespace A211329.P15026597076916720106
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [15, 19, 25] fun n a =>
+  2 * a (n - 1) - a (n - 3)
+
+end
+
+end A211329.P15026597076916720106
+
+namespace A211329
+
+/-- `2*a(n-1)-a(n-3)` -/
+def P15026597076916720106.Spec : Prop :=
+  ∀ n, P15026597076916720106.a n = A211329 (n + 1)
 
 end A211329
 
@@ -3749,29 +3773,6 @@ namespace A211329
 /-- `A187107(n+2)+A018910(n+2)` -/
 def P16450215018853382517.Spec : Prop :=
   ∀ n, P16450215018853382517.a n = A211329 (n + 1)
-
-end A211329
-
-/-! ## A211329.P17606736629389876779
-
-`(A211466(n+1)+5)/2`
--/
-
-namespace A211329.P17606736629389876779
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A211466 (n + 1) + 5 : ℚ) / 2
-
-end
-
-end A211329.P17606736629389876779
-
-namespace A211329
-
-/-- `(A211466(n+1)+5)/2` -/
-def P17606736629389876779.Spec : Prop :=
-  ∀ n, P17606736629389876779.a n = (A211329 (n + 1) : ℚ)
 
 end A211329
 

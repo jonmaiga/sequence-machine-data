@@ -2263,6 +2263,29 @@ theorem P3202005872815913059.correct : P3202005872815913059.Spec := by
 
 end A156622
 
+/-! ## A156622.P8012739075020256719
+
+`A070885(n+2)-2`
+-/
+
+namespace A156622.P8012739075020256719
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070885 (n + 2) - 2
+
+end
+
+end A156622.P8012739075020256719
+
+namespace A156622
+
+/-- `A070885(n+2)-2` -/
+def P8012739075020256719.Spec : Prop :=
+  ∀ n, P8012739075020256719.a n = A156622 (n + 1)
+
+end A156622
+
 /-! ## A156622.P5522561063090475359
 
 `1+3*ceil(a(n-1)/2)` with `a(0)=1`
@@ -2329,29 +2352,6 @@ namespace A156622
 /-- `lcm(3, ceil(a(n-1)/2))+1` -/
 def P6350058567204246835.Spec : Prop :=
   ∀ n, (P6350058567204246835.a n : ℤ) = A156622 (n + 1)
-
-end A156622
-
-/-! ## A156622.P4831843440781498271
-
-`3*round(cosh(log(a(n-1))))+1` with `a(0)=1`
--/
-
-namespace A156622.P4831843440781498271
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  3 * SequenceMachineLib.roundAway (Real.cosh (Real.log (a (n - 1) : ℝ))) + 1
-
-end
-
-end A156622.P4831843440781498271
-
-namespace A156622
-
-/-- `3*round(cosh(log(a(n-1))))+1` -/
-def P4831843440781498271.Spec : Prop :=
-  ∀ n, P4831843440781498271.a n = A156622 (n + 1)
 
 end A156622
 

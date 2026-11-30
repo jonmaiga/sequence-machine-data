@@ -6,18 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A225270: a(k) such that A225267 column k of T(n,k) = 3*n*k^2 - a(k) for large n. -/
-opaque A225270 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A225270.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A225271: Minimum value unattainable as the sum of 1 attained values of a*b+a*c+b*c with a,b,c 0..n integers. -/
-opaque A225271 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A225271.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A225272: Minimum value unattainable as the sum of 2 attained values of a*b+a*c+b*c with a,b,c 0..n integers. -/
 opaque A225272 : ℕ → ℤ
 
@@ -44496,18 +44484,6 @@ opaque A235876 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A235876.provenance : SequenceMachineLib.Provenance := .undefined
 
-/-- A235881: Number of (n+1) X (5+1) 0..2 arrays with the minimum plus the upper median equal to the lower median plus the maximum in every 2 X 2 subblock. -/
-opaque A235881 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A235881.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A235882: Number of (n+1) X (6+1) 0..2 arrays with the minimum plus the upper median equal to the lower median plus the maximum in every 2 X 2 subblock. -/
-opaque A235882 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A235882.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A235883: Number of (n+1) X (7+1) 0..2 arrays with the minimum plus the upper median equal to the lower median plus the maximum in every 2 X 2 subblock. -/
 opaque A235883 : ℕ → ℤ
 
@@ -60005,4 +59981,28 @@ opaque A239172 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A239172.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A239173: Number of (n+1)X(3+1) 0..2 arrays with no element greater than all horizontal neighbors or equal to all vertical neighbors. -/
+opaque A239173 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A239173.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A239174: Number of (n+1)X(4+1) 0..2 arrays with no element greater than all horizontal neighbors or equal to all vertical neighbors. -/
+opaque A239174 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A239174.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A239175: Number of (n+1)X(5+1) 0..2 arrays with no element greater than all horizontal neighbors or equal to all vertical neighbors. -/
+opaque A239175 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A239175.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A239176: Number of (n+1)X(6+1) 0..2 arrays with no element greater than all horizontal neighbors or equal to all vertical neighbors. -/
+opaque A239176 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A239176.provenance : SequenceMachineLib.Provenance := .undefined
 

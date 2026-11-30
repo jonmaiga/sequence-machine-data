@@ -9284,25 +9284,6 @@ The programs for A115880, the canonical program `A115880.P18443925606698590040` 
 The definition of A115880 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A115880.P18443925606698590040
-
-`floor(((n+1)*lcm(4, n+1)/4-1)/4)`
-
-The canonical program, it is in `Seq.B000.C020`.
--/
-
-namespace A115880
-
-/-- `floor(((n+1)*lcm(4, n+1)/4-1)/4)` -/
-def P18443925606698590040.Spec : Prop :=
-  ∀ n, P18443925606698590040.a n = A115880 (n + 1)
-
-theorem P18443925606698590040.correct : P18443925606698590040.Spec := by
-  intro n
-  simp only [A115880, Nat.add_sub_cancel]
-
-end A115880
-
 /-! ## A115880.P4139213555620209299
 
 `ogf((2x^2+6x^4+4x^5+6x^6+3x^7+2x^8-x^11)/(1-3x^4+3x^8-x^12))`
@@ -9323,6 +9304,25 @@ namespace A115880
 /-- `ogf((2x^2+6x^4+4x^5+6x^6+3x^7+2x^8-x^11)/(1-3x^4+3x^8-x^12))` -/
 def P4139213555620209299.Spec : Prop :=
   ∀ n, P4139213555620209299.a n = A115880 (n + 1)
+
+end A115880
+
+/-! ## A115880.P18443925606698590040
+
+`floor(((n+1)*lcm(4, n+1)/4-1)/4)`
+
+The canonical program, it is in `Seq.B000.C020`.
+-/
+
+namespace A115880
+
+/-- `floor(((n+1)*lcm(4, n+1)/4-1)/4)` -/
+def P18443925606698590040.Spec : Prop :=
+  ∀ n, P18443925606698590040.a n = A115880 (n + 1)
+
+theorem P18443925606698590040.correct : P18443925606698590040.Spec := by
+  intro n
+  simp only [A115880, Nat.add_sub_cancel]
 
 end A115880
 

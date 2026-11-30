@@ -726,6 +726,25 @@ The programs for A223417, the canonical program `A223417.P15604913838622916523` 
 The definition of A223417 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 330 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A223417.P15604913838622916523
+
+`4*a(n-2)` with `a(0)=7, a(1)=12, a(2)=26`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A223417
+
+/-- `4*a(n-2)` -/
+def P15604913838622916523.Spec : Prop :=
+  ∀ n, (P15604913838622916523.a n : ℤ) = A223417 (n + 1)
+
+theorem P15604913838622916523.correct : P15604913838622916523.Spec := by
+  intro n
+  simp only [A223417, Nat.add_sub_cancel]
+
+end A223417
+
 /-! ## A223417.P5575571960323434307
 
 `ogf((7+12x-2x^2)/(1-4x^2))`
@@ -746,25 +765,6 @@ namespace A223417
 /-- `ogf((7+12x-2x^2)/(1-4x^2))` -/
 def P5575571960323434307.Spec : Prop :=
   ∀ n, P5575571960323434307.a n = A223417 (n + 1)
-
-end A223417
-
-/-! ## A223417.P15604913838622916523
-
-`4*a(n-2)` with `a(0)=7, a(1)=12, a(2)=26`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A223417
-
-/-- `4*a(n-2)` -/
-def P15604913838622916523.Spec : Prop :=
-  ∀ n, (P15604913838622916523.a n : ℤ) = A223417 (n + 1)
-
-theorem P15604913838622916523.correct : P15604913838622916523.Spec := by
-  intro n
-  simp only [A223417, Nat.add_sub_cancel]
 
 end A223417
 

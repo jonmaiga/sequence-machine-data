@@ -8287,74 +8287,6 @@ The programs for A178294, the canonical program `A178294.P14920345089702934564` 
 The definition of A178294 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 112 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A178294.P14920345089702934564
-
-`(A094375(n)-2^n)*2^n`
-
-The canonical program, it is in `Seq.B001.C008`.
--/
-
-namespace A178294
-
-/-- `(A094375(n)-2^n)*2^n` -/
-def P14920345089702934564.Spec : Prop :=
-  ∀ n, P14920345089702934564.a n = A178294 n
-
-theorem P14920345089702934564.correct : P14920345089702934564.Spec := by
-  intro n
-  simp only [A178294]
-
-end A178294
-
-/-! ## A178294.P8819579012688967506
-
-`(A006516(n)+A001047(n))*A000079(n)`
--/
-
-namespace A178294.P8819579012688967506
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A006516 n + A001047 n) * A000079 n
-
-end
-
-end A178294.P8819579012688967506
-
-namespace A178294
-
-/-- `(A006516(n)+A001047(n))*A000079(n)` -/
-def P8819579012688967506.Spec : Prop :=
-  ∀ n, P8819579012688967506.a n = A178294 n
-
-end A178294
-
-/-! ## A178294.P16073084914781180300
-
-`(A006516(n)+A001047(n))*Δ[A168616(n)]`
--/
-
-namespace A178294.P16073084914781180300
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168616 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A006516 n + A001047 n) * (f1 (n + 1) - f1 n)
-
-end
-
-end A178294.P16073084914781180300
-
-namespace A178294
-
-/-- `(A006516(n)+A001047(n))*Δ[A168616(n)]` -/
-def P16073084914781180300.Spec : Prop :=
-  ∀ n, P16073084914781180300.a n = A178294 n
-
-end A178294
-
 /-! ## A178294.P16045416754118034554
 
 `ogf((4x-28x^2)/(1-18x+104x^2-192x^3))`
@@ -8424,6 +8356,74 @@ def P4671649353072428063.Spec : Prop :=
 
 end A178294
 
+/-! ## A178294.P14920345089702934564
+
+`(A094375(n)-2^n)*2^n`
+
+The canonical program, it is in `Seq.B001.C008`.
+-/
+
+namespace A178294
+
+/-- `(A094375(n)-2^n)*2^n` -/
+def P14920345089702934564.Spec : Prop :=
+  ∀ n, P14920345089702934564.a n = A178294 n
+
+theorem P14920345089702934564.correct : P14920345089702934564.Spec := by
+  intro n
+  simp only [A178294]
+
+end A178294
+
+/-! ## A178294.P8819579012688967506
+
+`(A006516(n)+A001047(n))*A000079(n)`
+-/
+
+namespace A178294.P8819579012688967506
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A006516 n + A001047 n) * A000079 n
+
+end
+
+end A178294.P8819579012688967506
+
+namespace A178294
+
+/-- `(A006516(n)+A001047(n))*A000079(n)` -/
+def P8819579012688967506.Spec : Prop :=
+  ∀ n, P8819579012688967506.a n = A178294 n
+
+end A178294
+
+/-! ## A178294.P16073084914781180300
+
+`(A006516(n)+A001047(n))*Δ[A168616(n)]`
+-/
+
+namespace A178294.P16073084914781180300
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168616 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A006516 n + A001047 n) * (f1 (n + 1) - f1 n)
+
+end
+
+end A178294.P16073084914781180300
+
+namespace A178294
+
+/-- `(A006516(n)+A001047(n))*Δ[A168616(n)]` -/
+def P16073084914781180300.Spec : Prop :=
+  ∀ n, P16073084914781180300.a n = A178294 n
+
+end A178294
+
 /-! ## A178294.P7129095810638202683
 
 `(A006516(n)+A001047(n))*record[A204133(n+1)]`
@@ -8479,46 +8479,50 @@ end A178294
 /-!
 # A178295: Number of collinear point 4-tuples in a 5 X 5 X 5 X... n-dimensional cubic grid.
 
-The programs for A178295, the canonical program `A178295.P16093683269245508952` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A178295 has offset 0).
+The programs for A178295, the canonical program `A178295.P6427521668914875406` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A178295 has offset 0).
 
-The definition of A178295 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 106 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A178295 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 105 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A178295.P16093683269245508952
+/-! ## A178295.P6427521668914875406
 
-`4*(7^n-5^n)/2+3^n*ceil(3^n/2)-(3^n+7^n)/2`
+`ogf((5x-41x^2)/(1-21x+143x^2-315x^3))`
 
 The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A178295
 
-/-- `4*(7^n-5^n)/2+3^n*ceil(3^n/2)-(3^n+7^n)/2` -/
-def P16093683269245508952.Spec : Prop :=
-  ∀ n, P16093683269245508952.a n = (A178295 n : ℚ)
-
-end A178295
-
-/-! ## A178295.P6427521668914875406
-
-`ogf((5x-41x^2)/(1-21x+143x^2-315x^3))`
--/
-
-namespace A178295.P6427521668914875406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 5, -41] [1, -21, 143, -315] n
-
-end
-
-end A178295.P6427521668914875406
-
-namespace A178295
-
 /-- `ogf((5x-41x^2)/(1-21x+143x^2-315x^3))` -/
 def P6427521668914875406.Spec : Prop :=
   ∀ n, P6427521668914875406.a n = A178295 n
+
+theorem P6427521668914875406.correct : P6427521668914875406.Spec := by
+  intro n
+  simp only [A178295]
+
+end A178295
+
+/-! ## A178295.P2704581940795365003
+
+`9^n/2+3*7^n/2-2*5^n`
+-/
+
+namespace A178295.P2704581940795365003
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (9 ^ n : ℚ) / 2 + (3 * 7 ^ n : ℚ) / 2 - (2 * 5 ^ n : ℚ)
+
+end
+
+end A178295.P2704581940795365003
+
+namespace A178295
+
+/-- `9^n/2+3*7^n/2-2*5^n` -/
+def P2704581940795365003.Spec : Prop :=
+  ∀ n, P2704581940795365003.a n = (A178295 n : ℚ)
 
 end A178295
 

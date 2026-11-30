@@ -6210,6 +6210,55 @@ The programs for A366562, the canonical program `A366562.P1526609418940830950` i
 The definition of A366562 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 197 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A366562.P11904565110624893985
+
+`(-1)^A001221(n+1)*(2*A000010(n+1)-A000010(2*(n+1)))`
+-/
+
+namespace A366562.P11904565110624893985
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (-1 : ℚ) ^ (A001221 (n + 1) : ℤ) * (2 * A000010 (n + 1) - A000010 (2 * (n + 1)) : ℚ)
+
+end
+
+end A366562.P11904565110624893985
+
+namespace A366562
+
+/-- `(-1)^A001221(n+1)*(2*A000010(n+1)-A000010(2*(n+1)))` -/
+def P11904565110624893985.Spec : Prop :=
+  ∀ n, P11904565110624893985.a n = (A366562 (n + 1) : ℚ)
+
+end A366562
+
+/-! ## A366562.P6958391826860818137
+
+`(-1)^A001221(n+1)*∑{d}[n+1, A008683((n+1)/#)*A000265(#)]`
+-/
+
+namespace A366562.P6958391826860818137
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (-1 : ℚ) ^ (A001221 (n + 1) : ℤ) * ((∑ d ∈ Nat.divisors (f1 n), A008683 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A000265 d : ℤ) : ℚ)
+
+end
+
+end A366562.P6958391826860818137
+
+namespace A366562
+
+/-- `(-1)^A001221(n+1)*∑{d}[n+1, A008683((n+1)/#)*A000265(#)]` -/
+def P6958391826860818137.Spec : Prop :=
+  ∀ n, P6958391826860818137.a n = (A366562 (n + 1) : ℚ)
+
+end A366562
+
 /-! ## A366562.P15722569188019279088
 
 `(n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1]*∏{p}[n+1, -#]%2`
@@ -6371,55 +6420,6 @@ namespace A366562
 /-- `A000010(n+1)*A087003(A007947(n+1))` -/
 def P4901967690249339952.Spec : Prop :=
   ∀ n, P4901967690249339952.a n = A366562 (n + 1)
-
-end A366562
-
-/-! ## A366562.P11904565110624893985
-
-`(-1)^A001221(n+1)*(2*A000010(n+1)-A000010(2*(n+1)))`
--/
-
-namespace A366562.P11904565110624893985
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-1 : ℚ) ^ (A001221 (n + 1) : ℤ) * (2 * A000010 (n + 1) - A000010 (2 * (n + 1)) : ℚ)
-
-end
-
-end A366562.P11904565110624893985
-
-namespace A366562
-
-/-- `(-1)^A001221(n+1)*(2*A000010(n+1)-A000010(2*(n+1)))` -/
-def P11904565110624893985.Spec : Prop :=
-  ∀ n, P11904565110624893985.a n = (A366562 (n + 1) : ℚ)
-
-end A366562
-
-/-! ## A366562.P6958391826860818137
-
-`(-1)^A001221(n+1)*∑{d}[n+1, A008683((n+1)/#)*A000265(#)]`
--/
-
-namespace A366562.P6958391826860818137
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (-1 : ℚ) ^ (A001221 (n + 1) : ℤ) * ((∑ d ∈ Nat.divisors (f1 n), A008683 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A000265 d : ℤ) : ℚ)
-
-end
-
-end A366562.P6958391826860818137
-
-namespace A366562
-
-/-- `(-1)^A001221(n+1)*∑{d}[n+1, A008683((n+1)/#)*A000265(#)]` -/
-def P6958391826860818137.Spec : Prop :=
-  ∀ n, P6958391826860818137.a n = (A366562 (n + 1) : ℚ)
 
 end A366562
 

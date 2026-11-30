@@ -6370,25 +6370,6 @@ The programs for A202865, the canonical program `A202865.P3958445544690292607` i
 The definition of A202865 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A202865.P3958445544690292607
-
-`∑[∑[∑[∑[36*n]]+2]]`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A202865
-
-/-- `∑[∑[∑[∑[36*n]]+2]]` -/
-def P3958445544690292607.Spec : Prop :=
-  ∀ n, (P3958445544690292607.a n : ℤ) = A202865 (n + 1)
-
-theorem P3958445544690292607.correct : P3958445544690292607.Spec := by
-  intro n
-  simp only [A202865, Nat.add_sub_cancel]
-
-end A202865
-
 /-! ## A202865.P3615433705221273344
 
 `ogf((2+30x+6x^2-2x^3)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
@@ -6409,6 +6390,25 @@ namespace A202865
 /-- `ogf((2+30x+6x^2-2x^3)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))` -/
 def P3615433705221273344.Spec : Prop :=
   ∀ n, P3615433705221273344.a n = A202865 (n + 1)
+
+end A202865
+
+/-! ## A202865.P3958445544690292607
+
+`∑[∑[∑[∑[36*n]]+2]]`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A202865
+
+/-- `∑[∑[∑[∑[36*n]]+2]]` -/
+def P3958445544690292607.Spec : Prop :=
+  ∀ n, (P3958445544690292607.a n : ℤ) = A202865 (n + 1)
+
+theorem P3958445544690292607.correct : P3958445544690292607.Spec := by
+  intro n
+  simp only [A202865, Nat.add_sub_cancel]
 
 end A202865
 

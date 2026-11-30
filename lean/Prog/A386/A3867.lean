@@ -170,6 +170,21 @@ end A386702
 The programs for A386705, there is no canonical definition to state claims against.
 -/
 
+/-! ## A386705.P7312853045875688020
+
+`12*a(n-1)-36*a(n-2)+32*a(n-3)` with `a(0)=2, a(1)=22, a(2)=192`
+-/
+
+namespace A386705.P7312853045875688020
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 22, 192] fun n a =>
+  12 * a (n - 1) - 36 * a (n - 2) + 32 * a (n - 3)
+
+end
+
+end A386705.P7312853045875688020
+
 /-! ## A386705.P11655286557705000625
 
 `(n+2)*2^n+8*a(n-1)` with `a(0)=2`
@@ -235,27 +250,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A386705.P5451067419110621615
-
-/-! ## A386705.P16514719285523357844
-
-`Δ[∑[A002450(n)]*A000079(n)]`
--/
-
-namespace A386705.P16514719285523357844
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002450 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f2 j) * A000079 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A386705.P16514719285523357844
 
 /-!
 # A386706: Expansion of ((Product_{k>=1} (1 - x^k)^2/(1 - 4*x^k + x^(2k))) - 1)/2.

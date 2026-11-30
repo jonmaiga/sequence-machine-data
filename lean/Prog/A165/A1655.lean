@@ -4581,6 +4581,29 @@ def P1384256101229289379.Spec : Prop :=
 
 end A165556
 
+/-! ## A165556.P489172546784143053
+
+`(1-(-1)^(n+1+(n+2)*floor(log2(n+2))))/2`
+-/
+
+namespace A165556.P489172546784143053
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 - (-1) ^ (n + 1 + (n + 2) * Nat.log 2 (n + 2)) : ℚ) / 2
+
+end
+
+end A165556.P489172546784143053
+
+namespace A165556
+
+/-- `(1-(-1)^(n+1+(n+2)*floor(log2(n+2))))/2` -/
+def P489172546784143053.Spec : Prop :=
+  ∀ n, P489172546784143053.a n = (A165556 (n + 1) : ℚ)
+
+end A165556
+
 /-! ## A165556.P17167688965154470626
 
 `∑[ceil(log2(2+n))]%2`
@@ -4773,29 +4796,6 @@ def P13929366811806873560.Spec : Prop :=
 theorem P13929366811806873560.correct : P13929366811806873560.Spec := by
   intro n
   simp only [A165556, Nat.add_sub_cancel]
-
-end A165556
-
-/-! ## A165556.P489172546784143053
-
-`(1-(-1)^(n+1+(n+2)*floor(log2(n+2))))/2`
--/
-
-namespace A165556.P489172546784143053
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (1 - (-1) ^ (n + 1 + (n + 2) * Nat.log 2 (n + 2)) : ℚ) / 2
-
-end
-
-end A165556.P489172546784143053
-
-namespace A165556
-
-/-- `(1-(-1)^(n+1+(n+2)*floor(log2(n+2))))/2` -/
-def P489172546784143053.Spec : Prop :=
-  ∀ n, P489172546784143053.a n = (A165556 (n + 1) : ℚ)
 
 end A165556
 

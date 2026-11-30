@@ -1200,35 +1200,20 @@ end A388019.P3291608224165440576
 The programs for A388020, there is no canonical definition to state claims against.
 -/
 
-/-! ## A388020.P16309672843376406924
+/-! ## A388020.P365370024060833817
 
-`2*A006038(1+n)`
+`2*A006038(n+1)`
 -/
 
-namespace A388020.P16309672843376406924
+namespace A388020.P365370024060833817
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A006038 (1 + n)
+  2 * A006038 (n + 1)
 
 end
 
-end A388020.P16309672843376406924
-
-/-! ## A388020.P1757923850486698457
-
-`lcm(2, A006038(n+1))`
--/
-
-namespace A388020.P1757923850486698457
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.lcm 2 (A006038 (n + 1))
-
-end
-
-end A388020.P1757923850486698457
+end A388020.P365370024060833817
 
 /-! ## A388020.P6850188390448831473
 

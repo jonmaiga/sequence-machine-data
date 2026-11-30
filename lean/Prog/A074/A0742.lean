@@ -1759,56 +1759,27 @@ end A074215
 /-!
 # A074216: Squares m satisfying sigma(m) == 0 (mod 3).
 
-The programs for A074216, the canonical program `A074216.P536753936582706533` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A074216 has offset 1).
+The programs for A074216, the canonical program `A074216.P13813814254964927906` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A074216 has offset 1).
 
 The definition of A074216 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A074216.P536753936582706533
+/-! ## A074216.P13813814254964927906
 
-`A072864(1+n)²`
+`A072864(n+1)²`
 
 The canonical program, it is in `Seq.B003.C001`.
 -/
 
 namespace A074216
 
-/-- `A072864(1+n)²` -/
-def P536753936582706533.Spec : Prop :=
-  ∀ n, P536753936582706533.a n = A074216 (n + 1)
+/-- `A072864(n+1)²` -/
+def P13813814254964927906.Spec : Prop :=
+  ∀ n, P13813814254964927906.a n = A074216 (n + 1)
 
-theorem P536753936582706533.correct : P536753936582706533.Spec := by
+theorem P13813814254964927906.correct : P13813814254964927906.Spec := by
   intro n
   simp only [A074216, Nat.add_sub_cancel]
-
-end A074216
-
-/-! ## A074216.P3890479848124532714
-
-`A072864(n+1)^2`
--/
-
-namespace A074216.P3890479848124532714
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072864 (n + 1) ^ 2
-
-end
-
-end A074216.P3890479848124532714
-
-namespace A074216
-
-/-- `A072864(n+1)^2` -/
-def P3890479848124532714.Spec : Prop :=
-  ∀ n, P3890479848124532714.a n = A074216 (n + 1)
-
-theorem P3890479848124532714.correct : P3890479848124532714.Spec := by
-  intro n
-  simp only [A074216, Nat.add_sub_cancel, A074216.P3890479848124532714.a, A074216.P536753936582706533.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
 
 end A074216
 
@@ -1832,29 +1803,6 @@ namespace A074216
 /-- `A072864(n+1)*A072864(A000027(n+1))` -/
 def P13212291802262623726.Spec : Prop :=
   ∀ n, P13212291802262623726.a n = A074216 (n + 1)
-
-end A074216
-
-/-! ## A074216.P553052757991664921
-
-`A000290(A072864(n+1))`
--/
-
-namespace A074216.P553052757991664921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000290 (A072864 (n + 1)).toNat
-
-end
-
-end A074216.P553052757991664921
-
-namespace A074216
-
-/-- `A000290(A072864(n+1))` -/
-def P553052757991664921.Spec : Prop :=
-  ∀ n, P553052757991664921.a n = A074216 (n + 1)
 
 end A074216
 

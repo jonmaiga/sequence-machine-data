@@ -75,7 +75,6 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -5412,6 +5411,29 @@ theorem P8671397257308361300.correct : P8671397257308361300.Spec := by
 
 end A163617
 
+/-! ## A163617.P17677404556924387490
+
+`A003188(n)+(6*n+1-(-1)^n)/4`
+-/
+
+namespace A163617.P17677404556924387490
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A003188 n : ℚ) + ((6 * n + 1 : ℤ) - (-1) ^ n : ℚ) / 4
+
+end
+
+end A163617.P17677404556924387490
+
+namespace A163617
+
+/-- `A003188(n)+(6*n+1-(-1)^n)/4` -/
+def P17677404556924387490.Spec : Prop :=
+  ∀ n, P17677404556924387490.a n = (A163617 n : ℚ)
+
+end A163617
+
 /-! ## A163617.P8285718805470500772
 
 `and(or(n, n+n), -1)`
@@ -5832,29 +5854,6 @@ namespace A163617
 /-- `xor(A005843(n), A229763(n))` -/
 def P5852303237607268000.Spec : Prop :=
   ∀ n, P5852303237607268000.a n = A163617 n
-
-end A163617
-
-/-! ## A163617.P3522634622401603394
-
-`xor(A008586(n), A269161(n))`
--/
-
-namespace A163617.P3522634622401603394
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (A008586 n) (A269161 n)
-
-end
-
-end A163617.P3522634622401603394
-
-namespace A163617
-
-/-- `xor(A008586(n), A269161(n))` -/
-def P3522634622401603394.Spec : Prop :=
-  ∀ n, P3522634622401603394.a n = A163617 n
 
 end A163617
 

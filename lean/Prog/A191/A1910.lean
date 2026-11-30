@@ -886,6 +886,21 @@ end A191005.P15918303802465111410
 The programs for A191006, there is no canonical definition to state claims against.
 -/
 
+/-! ## A191006.P13715014643556753645
+
+`a(n-1)*A000930(n+2)` with `a(0)=1`
+-/
+
+namespace A191006.P13715014643556753645
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) * A000930 (n + 2)
+
+end
+
+end A191006.P13715014643556753645
+
 /-! ## A191006.P4423610513269463646
 
 `∏[a(n-1)+a(n-3)]` with `a(0)=1, a(1)=2, a(2)=3`
@@ -966,24 +981,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A191006.P3954895633118120384
-
-/-! ## A191006.P14096967750299575921
-
-`∏[A068921(n+1)]`
--/
-
-namespace A191006.P14096967750299575921
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A068921 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A191006.P14096967750299575921
 
 /-!
 # A191007: a(n) = n*2^(n+1) + (2^(n+3)+(-1)^n)/3.

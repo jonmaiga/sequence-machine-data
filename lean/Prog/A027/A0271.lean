@@ -1445,6 +1445,25 @@ def P14800606808218465168.Spec : Prop :=
 
 end A027116
 
+/-! ## A027116.P16926458307378809412
+
+`3*a(n-1)-2*a(n-2)-a(n-4)+a(n-5)` with `a(0)=7, a(1)=23, a(2)=56, a(3)=120, a(4)=241`
+
+The canonical program, it is in `Seq.B000.C006`.
+-/
+
+namespace A027116
+
+/-- `3*a(n-1)-2*a(n-2)-a(n-4)+a(n-5)` -/
+def P16926458307378809412.Spec : Prop :=
+  ∀ n, P16926458307378809412.a n = A027116 (n + 3)
+
+theorem P16926458307378809412.correct : P16926458307378809412.Spec := by
+  intro n
+  simp only [A027116, Nat.add_sub_cancel]
+
+end A027116
+
 /-! ## A027116.P6509237623157839116
 
 `∑[A027053(n+4)-2]`
@@ -1578,25 +1597,6 @@ namespace A027116
 /-- `∑[A027054(n+3)+2*(n+3)]` -/
 def P12337833463947577504.Spec : Prop :=
   ∀ n, P12337833463947577504.a n = A027116 (n + 3)
-
-end A027116
-
-/-! ## A027116.P16926458307378809412
-
-`3*a(n-1)-2*a(n-2)-a(n-4)+a(n-5)` with `a(0)=7, a(1)=23, a(2)=56, a(3)=120, a(4)=241`
-
-The canonical program, it is in `Seq.B000.C006`.
--/
-
-namespace A027116
-
-/-- `3*a(n-1)-2*a(n-2)-a(n-4)+a(n-5)` -/
-def P16926458307378809412.Spec : Prop :=
-  ∀ n, P16926458307378809412.a n = A027116 (n + 3)
-
-theorem P16926458307378809412.correct : P16926458307378809412.Spec := by
-  intro n
-  simp only [A027116, Nat.add_sub_cancel]
 
 end A027116
 

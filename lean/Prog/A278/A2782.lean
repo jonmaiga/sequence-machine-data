@@ -8600,12 +8600,12 @@ The programs for A278274, the canonical program `A278274.P2485728162986905032` i
 The definition of A278274 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 204 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A278274.P17786641663545401139
+/-! ## A278274.P10403149948763239398
 
-`ogf((-2x+x^2+x^3)/(-1+3x+x^2-2x^3))`
+`ogf((2x-x^2-x^3)/(1-3x-x^2+2x^3))`
 -/
 
-namespace A278274.P17786641663545401139
+namespace A278274.P10403149948763239398
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -8613,13 +8613,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A278274.P17786641663545401139
+end A278274.P10403149948763239398
 
 namespace A278274
 
-/-- `ogf((-2x+x^2+x^3)/(-1+3x+x^2-2x^3))` -/
-def P17786641663545401139.Spec : Prop :=
-  ∀ n, P17786641663545401139.a n = A278274 (n + 1)
+/-- `ogf((2x-x^2-x^3)/(1-3x-x^2+2x^3))` -/
+def P10403149948763239398.Spec : Prop :=
+  ∀ n, P10403149948763239398.a n = A278274 (n + 1)
 
 end A278274
 
@@ -8927,12 +8927,12 @@ The programs for A278281, the canonical program `A278281.P2468313917339139431` i
 The definition of A278281 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 214 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A278281.P14364797376776358931
+/-! ## A278281.P14343180016517901976
 
-`ogf((-2x+x^3)/(-1+2x+3x^2-x^3+x^4))`
+`ogf((2x-x^3)/(1-2x-3x^2+x^3-x^4))`
 -/
 
-namespace A278281.P14364797376776358931
+namespace A278281.P14343180016517901976
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -8940,13 +8940,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A278281.P14364797376776358931
+end A278281.P14343180016517901976
 
 namespace A278281
 
-/-- `ogf((-2x+x^3)/(-1+2x+3x^2-x^3+x^4))` -/
-def P14364797376776358931.Spec : Prop :=
-  ∀ n, P14364797376776358931.a n = A278281 (n + 1)
+/-- `ogf((2x-x^3)/(1-2x-3x^2+x^3-x^4))` -/
+def P14343180016517901976.Spec : Prop :=
+  ∀ n, P14343180016517901976.a n = A278281 (n + 1)
 
 end A278281
 

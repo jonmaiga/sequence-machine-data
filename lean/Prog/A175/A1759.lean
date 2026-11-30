@@ -8128,6 +8128,29 @@ The programs for A175971, the canonical program `A175971.P4381704136798521032` i
 The definition of A175971 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A175971.P9619093009397284468
+
+`ogf((16+16x+144x^2+352x^3+96x^4+352x^5+144x^6+16x^7+16x^8)/(1-3x^3+3x^6-x^9))`
+-/
+
+namespace A175971.P9619093009397284468
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [16, 16, 144, 352, 96, 352, 144, 16, 16] [1, 0, 0, -3, 0, 0, 3, 0, 0, -1] n
+
+end
+
+end A175971.P9619093009397284468
+
+namespace A175971
+
+/-- `ogf((16+16x+144x^2+352x^3+96x^4+352x^5+144x^6+16x^7+16x^8)/(1-3x^3+3x^6-x^9))` -/
+def P9619093009397284468.Spec : Prop :=
+  ∀ n, P9619093009397284468.a n = A175971 (n + 1)
+
+end A175971
+
 /-! ## A175971.P2787806993986917072
 
 `lcm(4, comp[4*n])²`
@@ -8206,29 +8229,6 @@ namespace A175971
 /-- `(2*comp[4*n])²*gcd(2, n%3)²` -/
 def P6500978828323543229.Spec : Prop :=
   ∀ n, (P6500978828323543229.a n : ℤ) = A175971 (n + 1)
-
-end A175971
-
-/-! ## A175971.P9619093009397284468
-
-`ogf((16+16x+144x^2+352x^3+96x^4+352x^5+144x^6+16x^7+16x^8)/(1-3x^3+3x^6-x^9))`
--/
-
-namespace A175971.P9619093009397284468
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 16, 144, 352, 96, 352, 144, 16, 16] [1, 0, 0, -3, 0, 0, 3, 0, 0, -1] n
-
-end
-
-end A175971.P9619093009397284468
-
-namespace A175971
-
-/-- `ogf((16+16x+144x^2+352x^3+96x^4+352x^5+144x^6+16x^7+16x^8)/(1-3x^3+3x^6-x^9))` -/
-def P9619093009397284468.Spec : Prop :=
-  ∀ n, P9619093009397284468.a n = A175971 (n + 1)
 
 end A175971
 

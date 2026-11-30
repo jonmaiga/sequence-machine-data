@@ -47,7 +47,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -280,6 +280,29 @@ def P17221712941755175428.Spec : Prop :=
 
 end A220806
 
+/-! ## A220806.P11710563679985703178
+
+`7*a(n-1)-11*a(n-2)-3*a(n-3)-4*a(n-4)` with `a(0)=2, a(1)=8, a(2)=38, a(3)=168`
+-/
+
+namespace A220806.P11710563679985703178
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 8, 38, 168] fun n a =>
+  7 * a (n - 1) - 11 * a (n - 2) - 3 * a (n - 3) - 4 * a (n - 4)
+
+end
+
+end A220806.P11710563679985703178
+
+namespace A220806
+
+/-- `7*a(n-1)-11*a(n-2)-3*a(n-3)-4*a(n-4)` -/
+def P11710563679985703178.Spec : Prop :=
+  ∀ n, P11710563679985703178.a n = A220806 (n + 1)
+
+end A220806
+
 /-! ## A220806.P11484627285642746905
 
 `4^(n+1)-A135491(2*n+1)`
@@ -437,29 +460,6 @@ namespace A220806
 /-- `A133140(2*n+1)+A265725(2*n+1)-2` -/
 def P5864074220594185472.Spec : Prop :=
   ∀ n, P5864074220594185472.a n = A220806 (n + 1)
-
-end A220806
-
-/-! ## A220806.P11710563679985703178
-
-`7*a(n-1)-11*a(n-2)-3*a(n-3)-4*a(n-4)` with `a(0)=2, a(1)=8, a(2)=38, a(3)=168`
--/
-
-namespace A220806.P11710563679985703178
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 8, 38, 168] fun n a =>
-  7 * a (n - 1) - 11 * a (n - 2) - 3 * a (n - 3) - 4 * a (n - 4)
-
-end
-
-end A220806.P11710563679985703178
-
-namespace A220806
-
-/-- `7*a(n-1)-11*a(n-2)-3*a(n-3)-4*a(n-4)` -/
-def P11710563679985703178.Spec : Prop :=
-  ∀ n, P11710563679985703178.a n = A220806 (n + 1)
 
 end A220806
 
@@ -3797,6 +3797,36 @@ end A220851.P12676037687047979399
 The programs for A220853, there is no canonical definition to state claims against.
 -/
 
+/-! ## A220853.P2902271968462197626
+
+`A061549(n)²`
+-/
+
+namespace A220853.P2902271968462197626
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061549 n ^ 2
+
+end
+
+end A220853.P2902271968462197626
+
+/-! ## A220853.P4170786386811933779
+
+`4^A120738(n)`
+-/
+
+namespace A220853.P4170786386811933779
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (4 : ℚ) ^ (A120738 n : ℤ)
+
+end
+
+end A220853.P4170786386811933779
+
 /-! ## A220853.P16570309849889272845
 
 `record[xor(n, -n)*T(n-2,k-1)]` with `a(0)=1`
@@ -3844,42 +3874,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A220853.P764252688115002709
-
-/-! ## A220853.P2005917859259933568
-
-`∏[gcd(8*n, (4^n)²)]²`
--/
-
-namespace A220853.P2005917859259933568
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.gcd (8 * n) ((4 ^ n) ^ 2)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∏ j ∈ Finset.range (n + 1), f1 j) ^ 2
-
-end
-
-end A220853.P2005917859259933568
-
-/-! ## A220853.P5654375684552684384
-
-`record[xor(n, -n)*a(n-1)]²` with `a(0)=1`
--/
-
-namespace A220853.P5654375684552684384
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1] fun n f1 =>
-  Int.xor (n : ℤ) (-(n : ℤ)) * f1 (n - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) ^ 2
-
-end
-
-end A220853.P5654375684552684384
 
 /-!
 # A220854: Sum of exclusive heights of size-balanced 3-ary trees on n nodes.

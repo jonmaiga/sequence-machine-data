@@ -5379,25 +5379,6 @@ The programs for A230658, the canonical program `A230658.P2566350779855235100` i
 The definition of A230658 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 215 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A230658.P2566350779855235100
-
-`lcm(5, a(n-1))+2*a(n-2)` with `a(0)=0, a(1)=3`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A230658
-
-/-- `lcm(5, a(n-1))+2*a(n-2)` -/
-def P2566350779855235100.Spec : Prop :=
-  ∀ n, (P2566350779855235100.a n : ℤ) = A230658 (n + 1)
-
-theorem P2566350779855235100.correct : P2566350779855235100.Spec := by
-  intro n
-  simp only [A230658, Nat.add_sub_cancel]
-
-end A230658
-
 /-! ## A230658.P13974553615364269349
 
 `9*a(n-2)-4*a(n-4)` with `a(0)=0, a(1)=3, a(2)=15, a(3)=21`
@@ -5418,6 +5399,25 @@ namespace A230658
 /-- `9*a(n-2)-4*a(n-4)` -/
 def P13974553615364269349.Spec : Prop :=
   ∀ n, P13974553615364269349.a n = A230658 (n + 1)
+
+end A230658
+
+/-! ## A230658.P2566350779855235100
+
+`lcm(5, a(n-1))+2*a(n-2)` with `a(0)=0, a(1)=3`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A230658
+
+/-- `lcm(5, a(n-1))+2*a(n-2)` -/
+def P2566350779855235100.Spec : Prop :=
+  ∀ n, (P2566350779855235100.a n : ℤ) = A230658 (n + 1)
+
+theorem P2566350779855235100.correct : P2566350779855235100.Spec := by
+  intro n
+  simp only [A230658, Nat.add_sub_cancel]
 
 end A230658
 

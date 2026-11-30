@@ -31,7 +31,7 @@ import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -450,7 +450,7 @@ end A209802
 /-!
 # A209803: a(n) = Sum_{d|n} d*2^(n*d).
 
-The programs for A209803, the canonical program `A209803.P4047328958609745975` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209803 has offset 1).
+The programs for A209803, the canonical program `A209803.P4047328958609745975` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209803 has offset 1).
 
 The definition of A209803 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, #*2^((n+1)*#)]` (program `A209803.P4047328958609745975`, by `A209803.P4047328958609745975.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -459,7 +459,7 @@ The definition of A209803 is `verified`: the Lean definition is proven equivalen
 
 `∑{d}[n+1, #*2^((n+1)*#)]`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209803
@@ -477,7 +477,7 @@ end A209803
 /-!
 # A209804: a(n) = Sum_{d|n} d*3^(n*d).
 
-The programs for A209804, the canonical program `A209804.P8079290801651050452` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209804 has offset 1).
+The programs for A209804, the canonical program `A209804.P8079290801651050452` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A209804 has offset 1).
 
 The definition of A209804 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, #*3^((n+1)*#)]` (program `A209804.P8079290801651050452`, by `A209804.P8079290801651050452.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -486,7 +486,7 @@ The definition of A209804 is `verified`: the Lean definition is proven equivalen
 
 `∑{d}[n+1, #*3^((n+1)*#)]`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A209804
@@ -2115,32 +2115,6 @@ The programs for A209822, the canonical program `A209822.P12151806400110108771` 
 The definition of A209822 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 136 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A209822.P3478321744805983739
-
-`∑[ogf((-8+7x+4x^2)/(-1+5x+2x^2))]`
--/
-
-namespace A209822.P3478321744805983739
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [8, -7, -4] [1, -5, -2] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A209822.P3478321744805983739
-
-namespace A209822
-
-/-- `∑[ogf((-8+7x+4x^2)/(-1+5x+2x^2))]` -/
-def P3478321744805983739.Spec : Prop :=
-  ∀ n, P3478321744805983739.a n = A209822 (n + 1)
-
-end A209822
-
 /-! ## A209822.P17982484137876468042
 
 `ogf((8-7x-4x^2)/(1-6x+3x^2+2x^3))`
@@ -2180,6 +2154,32 @@ def P12151806400110108771.Spec : Prop :=
 theorem P12151806400110108771.correct : P12151806400110108771.Spec := by
   intro n
   simp only [A209822, Nat.add_sub_cancel]
+
+end A209822
+
+/-! ## A209822.P3478321744805983739
+
+`∑[ogf((-8+7x+4x^2)/(-1+5x+2x^2))]`
+-/
+
+namespace A209822.P3478321744805983739
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [8, -7, -4] [1, -5, -2] n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A209822.P3478321744805983739
+
+namespace A209822
+
+/-- `∑[ogf((-8+7x+4x^2)/(-1+5x+2x^2))]` -/
+def P3478321744805983739.Spec : Prop :=
+  ∀ n, P3478321744805983739.a n = A209822 (n + 1)
 
 end A209822
 
@@ -6304,6 +6304,35 @@ def P913580772470225910.Spec : Prop :=
 
 end A209890
 
+/-! ## A209890.P11540856987124309366
+
+`4*a(n-1)+4*a(n-2)` with `a(0)=7, a(1)=34`
+-/
+
+namespace A209890.P11540856987124309366
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [7, 34] fun n a =>
+  4 * a (n - 1) + 4 * a (n - 2)
+
+end
+
+end A209890.P11540856987124309366
+
+namespace A209890
+
+/-- `4*a(n-1)+4*a(n-2)` -/
+def P11540856987124309366.Spec : Prop :=
+  ∀ n, (P11540856987124309366.a n : ℤ) = A209890 (n + 1)
+
+theorem P11540856987124309366.correct : P11540856987124309366.Spec := by
+  intro n
+  simp only [A209890, Nat.add_sub_cancel, A209890.P11540856987124309366.a, A209890.P16480085255296489386.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A209890
+
 /-! ## A209890.P9338608834352216371
 
 `round((sqrt(8)+2)*a(n-1))` with `a(0)=7`
@@ -6720,29 +6749,6 @@ namespace A209890
 /-- `A001333(n+3)*A143095(2*n)` -/
 def P15385041521242517034.Spec : Prop :=
   ∀ n, P15385041521242517034.a n = A209890 (n + 1)
-
-end A209890
-
-/-! ## A209890.P242797039003355352
-
-`A086347(n+1)+A057087(n+1)/2`
--/
-
-namespace A209890.P242797039003355352
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A086347 (n + 1) : ℚ) + (A057087 (n + 1) : ℚ) / 2
-
-end
-
-end A209890.P242797039003355352
-
-namespace A209890
-
-/-- `A086347(n+1)+A057087(n+1)/2` -/
-def P242797039003355352.Spec : Prop :=
-  ∀ n, P242797039003355352.a n = (A209890 (n + 1) : ℚ)
 
 end A209890
 

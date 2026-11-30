@@ -2591,6 +2591,21 @@ end A391628
 The programs for A391629, there is no canonical definition to state claims against.
 -/
 
+/-! ## A391629.P9464988594579755945
+
+`A000041(n+1)-A368684(n+1)`
+-/
+
+namespace A391629.P9464988594579755945
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (n + 1) - A368684 (n + 1)
+
+end
+
+end A391629.P9464988594579755945
+
 /-! ## A391629.P5745705059059068988
 
 `Δ[A000070(n)]-A368684(n+1)`
@@ -2608,21 +2623,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A391629.P5745705059059068988
-
-/-! ## A391629.P3353260480291351003
-
-`A000041(1+n)-A368684(n+1)`
--/
-
-namespace A391629.P3353260480291351003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000041 (1 + n) - A368684 (n + 1)
-
-end
-
-end A391629.P3353260480291351003
 
 /-! ## A391629.P1152058698555881137
 

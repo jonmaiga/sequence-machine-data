@@ -2063,6 +2063,29 @@ theorem P17979807222071129396.correct : P17979807222071129396.Spec := by
 
 end A134119
 
+/-! ## A134119.P9764332599297862248
+
+`ogf((x^4+x^8)/(1-x-x^10+x^11))`
+-/
+
+namespace A134119.P9764332599297862248
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 0, 0, 1, 0, 0, 0, 1] [1, -1, 0, 0, 0, 0, 0, 0, 0, 0, -1, 1] n
+
+end
+
+end A134119.P9764332599297862248
+
+namespace A134119
+
+/-- `ogf((x^4+x^8)/(1-x-x^10+x^11))` -/
+def P9764332599297862248.Spec : Prop :=
+  ∀ n, P9764332599297862248.a n = A134119 n
+
+end A134119
+
 /-! ## A134119.P3149564591830467369
 
 `round(and(n, -2)/5)`
@@ -2502,35 +2525,6 @@ namespace A134119
 /-- `round((n+1-gcd(n+1, n-1))/5)` -/
 def P3920725100089139889.Spec : Prop :=
   ∀ n, P3920725100089139889.a n = A134119 n
-
-end A134119
-
-/-! ## A134119.P11869664207495545336
-
-`∑[(n+1)²%(gcd(5, ∑[n+1])%3)]`
--/
-
-namespace A134119.P11869664207495545336
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2 % (Nat.gcd 5 (∑ j ∈ Finset.range (n + 1), f2 j) % 3)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A134119.P11869664207495545336
-
-namespace A134119
-
-/-- `∑[(n+1)²%(gcd(5, ∑[n+1])%3)]` -/
-def P11869664207495545336.Spec : Prop :=
-  ∀ n, (P11869664207495545336.a n : ℤ) = A134119 n
 
 end A134119
 

@@ -42,7 +42,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C052
@@ -14011,6 +14011,29 @@ The programs for A111097, the canonical program `A111097.P1116355640857215868` i
 The definition of A111097 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 236 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A111097.P6609948720617929166
+
+`ogf((1+2x^2-x^3+2x^4-x^5)/(1-2x+x^2-x^3+2x^4-x^5))`
+-/
+
+namespace A111097.P6609948720617929166
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 2, -1, 2, -1] [1, -2, 1, -1, 2, -1] n
+
+end
+
+end A111097.P6609948720617929166
+
+namespace A111097
+
+/-- `ogf((1+2x^2-x^3+2x^4-x^5)/(1-2x+x^2-x^3+2x^4-x^5))` -/
+def P6609948720617929166.Spec : Prop :=
+  ∀ n, P6609948720617929166.a n = A111097 (n + 1)
+
+end A111097
+
 /-! ## A111097.P3480067951334255079
 
 `∑[and(1, round(ϕ^n))+n]`
@@ -14234,29 +14257,6 @@ namespace A111097
 /-- `a(n-1)+(n*n)%3+n` -/
 def P9195553604530382503.Spec : Prop :=
   ∀ n, (P9195553604530382503.a n : ℤ) = A111097 (n + 1)
-
-end A111097
-
-/-! ## A111097.P6609948720617929166
-
-`ogf((1+2x^2-x^3+2x^4-x^5)/(1-2x+x^2-x^3+2x^4-x^5))`
--/
-
-namespace A111097.P6609948720617929166
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, 2, -1, 2, -1] [1, -2, 1, -1, 2, -1] n
-
-end
-
-end A111097.P6609948720617929166
-
-namespace A111097
-
-/-- `ogf((1+2x^2-x^3+2x^4-x^5)/(1-2x+x^2-x^3+2x^4-x^5))` -/
-def P6609948720617929166.Spec : Prop :=
-  ∀ n, P6609948720617929166.a n = A111097 (n + 1)
 
 end A111097
 

@@ -1492,25 +1492,6 @@ The programs for A180319, the canonical program `A180319.P10471591161870611553` 
 The definition of A180319 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A180319.P10471591161870611553
-
-`∑[a(n-1)+32]` with `a(0)=0, a(1)=8, a(2)=44`
-
-The canonical program, it is in `Seq.B000.C030`.
--/
-
-namespace A180319
-
-/-- `∑[a(n-1)+32]` -/
-def P10471591161870611553.Spec : Prop :=
-  ∀ n, (P10471591161870611553.a n : ℤ) = A180319 (n + 1)
-
-theorem P10471591161870611553.correct : P10471591161870611553.Spec := by
-  intro n
-  simp only [A180319, Nat.add_sub_cancel]
-
-end A180319
-
 /-! ## A180319.P3459465541142289212
 
 `ogf((8x+28x^2-4x^3)/(1-3x+3x^2-x^3))`
@@ -1531,6 +1512,48 @@ namespace A180319
 /-- `ogf((8x+28x^2-4x^3)/(1-3x+3x^2-x^3))` -/
 def P3459465541142289212.Spec : Prop :=
   ∀ n, P3459465541142289212.a n = A180319 (n + 1)
+
+end A180319
+
+/-! ## A180319.P950690680964793888
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=0, a(1)=8, a(2)=52, a(3)=128`
+-/
+
+namespace A180319.P950690680964793888
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 8, 52, 128] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A180319.P950690680964793888
+
+namespace A180319
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P950690680964793888.Spec : Prop :=
+  ∀ n, P950690680964793888.a n = A180319 (n + 1)
+
+end A180319
+
+/-! ## A180319.P10471591161870611553
+
+`∑[a(n-1)+32]` with `a(0)=0, a(1)=8, a(2)=44`
+
+The canonical program, it is in `Seq.B000.C030`.
+-/
+
+namespace A180319
+
+/-- `∑[a(n-1)+32]` -/
+def P10471591161870611553.Spec : Prop :=
+  ∀ n, (P10471591161870611553.a n : ℤ) = A180319 (n + 1)
+
+theorem P10471591161870611553.correct : P10471591161870611553.Spec := by
+  intro n
+  simp only [A180319, Nat.add_sub_cancel]
 
 end A180319
 
@@ -1629,29 +1652,6 @@ namespace A180319
 /-- `4*(floor(2/acot(n))²-(n+1))` -/
 def P2117931584264154915.Spec : Prop :=
   ∀ n, P2117931584264154915.a n = A180319 (n + 1)
-
-end A180319
-
-/-! ## A180319.P950690680964793888
-
-`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=0, a(1)=8, a(2)=52, a(3)=128`
--/
-
-namespace A180319.P950690680964793888
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 8, 52, 128] fun n a =>
-  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
-
-end
-
-end A180319.P950690680964793888
-
-namespace A180319
-
-/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
-def P950690680964793888.Spec : Prop :=
-  ∀ n, P950690680964793888.a n = A180319 (n + 1)
 
 end A180319
 

@@ -10072,6 +10072,52 @@ The programs for A180291, the canonical program `A180291.P6371107565437086450` i
 The definition of A180291 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 270 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A180291.P15202063723439205475
+
+`ogf((1+3x-3x^2+x^3)/(1-3x+3x^2-x^3))`
+-/
+
+namespace A180291.P15202063723439205475
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 3, -3, 1] [1, -3, 3, -1] n
+
+end
+
+end A180291.P15202063723439205475
+
+namespace A180291
+
+/-- `ogf((1+3x-3x^2+x^3)/(1-3x+3x^2-x^3))` -/
+def P15202063723439205475.Spec : Prop :=
+  ∀ n, P15202063723439205475.a n = A180291 (n + 2)
+
+end A180291
+
+/-! ## A180291.P4607978253770474904
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=1, a(1)=6, a(2)=12, a(3)=20`
+-/
+
+namespace A180291.P4607978253770474904
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 6, 12, 20] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A180291.P4607978253770474904
+
+namespace A180291
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P4607978253770474904.Spec : Prop :=
+  ∀ n, P4607978253770474904.a n = A180291 (n + 2)
+
+end A180291
+
 /-! ## A180291.P3203806771529777396
 
 `floor(cot(Δ[log(n+1)]²))`
@@ -10533,58 +10579,6 @@ namespace A180291
 /-- `floor(∑[acot(n²)])*∑[n+1]` -/
 def P10783235767347204350.Spec : Prop :=
   ∀ n, P10783235767347204350.a n = A180291 (n + 2)
-
-end A180291
-
-/-! ## A180291.P7241116416312013339
-
-`ceil(acot(acot(n)²))*∑[n+1]`
--/
-
-namespace A180291.P7241116416312013339
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈SequenceMachineLib.acot (SequenceMachineLib.acot (n : ℝ) ^ 2)⌉ * ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A180291.P7241116416312013339
-
-namespace A180291
-
-/-- `ceil(acot(acot(n)²))*∑[n+1]` -/
-def P7241116416312013339.Spec : Prop :=
-  ∀ n, P7241116416312013339.a n = A180291 (n + 2)
-
-end A180291
-
-/-! ## A180291.P10858726367181771675
-
-`∑[ogf((1+3x-3x^2+x^3)/(1-2x+x^2))]`
--/
-
-namespace A180291.P10858726367181771675
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 3, -3, 1] [1, -2, 1] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A180291.P10858726367181771675
-
-namespace A180291
-
-/-- `∑[ogf((1+3x-3x^2+x^3)/(1-2x+x^2))]` -/
-def P10858726367181771675.Spec : Prop :=
-  ∀ n, P10858726367181771675.a n = A180291 (n + 2)
 
 end A180291
 

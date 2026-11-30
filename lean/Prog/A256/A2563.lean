@@ -9230,6 +9230,21 @@ end A256387
 The programs for A256388, there is no canonical definition to state claims against.
 -/
 
+/-! ## A256388.P15151306447909989258
+
+`A001359(n+1)-2`
+-/
+
+namespace A256388.P15151306447909989258
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001359 (n + 1) - 2
+
+end
+
+end A256388.P15151306447909989258
+
 /-! ## A256388.P8359452547139588059
 
 `p?[p?[2*n+1]-2]-2`
@@ -9301,21 +9316,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A256388.P17875360628184388392
-
-/-! ## A256388.P3227988207948979566
-
-`A001359(1+n)-2`
--/
-
-namespace A256388.P3227988207948979566
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001359 (1 + n) - 2
-
-end
-
-end A256388.P3227988207948979566
 
 /-! ## A256388.P4786091328337783608
 

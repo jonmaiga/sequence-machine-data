@@ -13646,6 +13646,29 @@ def P12568309071929377793.Spec : Prop :=
 
 end A163198
 
+/-! ## A163198.P8176127726512355687
+
+`(A000045(2*n+1)-1)²*(A000045(2*n+1)+2)/4`
+-/
+
+namespace A163198.P8176127726512355687
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((A000045 (2 * n + 1) - 1) ^ 2 * (A000045 (2 * n + 1) + 2) : ℚ) / 4
+
+end
+
+end A163198.P8176127726512355687
+
+namespace A163198
+
+/-- `(A000045(2*n+1)-1)²*(A000045(2*n+1)+2)/4` -/
+def P8176127726512355687.Spec : Prop :=
+  ∀ n, P8176127726512355687.a n = (A163198 n : ℚ)
+
+end A163198
+
 /-! ## A163198.P13284463642329462388
 
 `∑[A215039(n)]`
@@ -13773,35 +13796,6 @@ namespace A163198
 /-- `∑[A212804(2*n+1)^3]` -/
 def P1640991704297802264.Spec : Prop :=
   ∀ n, P1640991704297802264.a n = A163198 n
-
-end A163198
-
-/-! ## A163198.P6783494795103441855
-
-`∑[record[A000045(n%4+n)]^3]`
--/
-
-namespace A163198.P6783494795103441855
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000045 (n % 4 + n)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n) ^ 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A163198.P6783494795103441855
-
-namespace A163198
-
-/-- `∑[record[A000045(n%4+n)]^3]` -/
-def P6783494795103441855.Spec : Prop :=
-  ∀ n, P6783494795103441855.a n = A163198 n
 
 end A163198
 

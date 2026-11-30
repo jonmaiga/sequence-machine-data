@@ -1336,6 +1336,25 @@ def P1420777549306572968.Spec : Prop :=
 
 end A269708
 
+/-! ## A269708.P10980544871766806232
+
+`7*a(n-1)-12*a(n-2)` with `a(0)=1, a(1)=5, a(2)=20, a(3)=76`
+
+The canonical program, it is in `Seq.B000.C041`.
+-/
+
+namespace A269708
+
+/-- `7*a(n-1)-12*a(n-2)` -/
+def P10980544871766806232.Spec : Prop :=
+  ∀ n, P10980544871766806232.a n = A269708 n
+
+theorem P10980544871766806232.correct : P10980544871766806232.Spec := by
+  intro n
+  simp only [A269708]
+
+end A269708
+
 /-! ## A269708.P13033212714594201083
 
 `or(4^n, A052156(n))`
@@ -1520,25 +1539,6 @@ namespace A269708
 /-- `A000302(n)+A052156(n)%A000302(n)` -/
 def P14151414400346744364.Spec : Prop :=
   ∀ n, P14151414400346744364.a n = A269708 n
-
-end A269708
-
-/-! ## A269708.P10980544871766806232
-
-`7*a(n-1)-12*a(n-2)` with `a(0)=1, a(1)=5, a(2)=20, a(3)=76`
-
-The canonical program, it is in `Seq.B000.C041`.
--/
-
-namespace A269708
-
-/-- `7*a(n-1)-12*a(n-2)` -/
-def P10980544871766806232.Spec : Prop :=
-  ∀ n, P10980544871766806232.a n = A269708 n
-
-theorem P10980544871766806232.correct : P10980544871766806232.Spec := by
-  intro n
-  simp only [A269708]
 
 end A269708
 
@@ -2303,6 +2303,29 @@ def P8093291033350786468.Spec : Prop :=
 theorem P8093291033350786468.correct : P8093291033350786468.Spec := by
   intro n
   simp only [A269716]
+
+end A269716
+
+/-! ## A269716.P1385432966675775352
+
+`6*a(n-1)-8*a(n-2)` with `a(0)=1, a(1)=5, a(2)=20, a(3)=88`
+-/
+
+namespace A269716.P1385432966675775352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 20, 88] fun n a =>
+  6 * a (n - 1) - 8 * a (n - 2)
+
+end
+
+end A269716.P1385432966675775352
+
+namespace A269716
+
+/-- `6*a(n-1)-8*a(n-2)` -/
+def P1385432966675775352.Spec : Prop :=
+  ∀ n, P1385432966675775352.a n = A269716 n
 
 end A269716
 
@@ -5625,6 +5648,52 @@ theorem P14644454292022387583.correct : P14644454292022387583.Spec := by
 
 end A269760
 
+/-! ## A269760.P886798827695678158
+
+`6*5^(n-1)*n`
+-/
+
+namespace A269760.P886798827695678158
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  6 * (5 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * (n : ℚ)
+
+end
+
+end A269760.P886798827695678158
+
+namespace A269760
+
+/-- `6*5^(n-1)*n` -/
+def P886798827695678158.Spec : Prop :=
+  ∀ n, P886798827695678158.a n = (A269760 (n + 1) : ℚ)
+
+end A269760
+
+/-! ## A269760.P7017630385415608478
+
+`10*a(n-1)-25*a(n-2)` with `a(0)=0, a(1)=6`
+-/
+
+namespace A269760.P7017630385415608478
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 6] fun n a =>
+  10 * a (n - 1) - 25 * a (n - 2)
+
+end
+
+end A269760.P7017630385415608478
+
+namespace A269760
+
+/-- `10*a(n-1)-25*a(n-2)` -/
+def P7017630385415608478.Spec : Prop :=
+  ∀ n, P7017630385415608478.a n = A269760 (n + 1)
+
+end A269760
+
 /-! ## A269760.P1637458620742264051
 
 `record[5*T(n-1,k)]*n` with `a(0)=3, a(1)=6`
@@ -5651,29 +5720,6 @@ def P1637458620742264051.Spec : Prop :=
 
 end A269760
 
-/-! ## A269760.P10557278848405619847
-
-`5^(n-1)*6*n`
--/
-
-namespace A269760.P10557278848405619847
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (5 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * (6 * n : ℚ)
-
-end
-
-end A269760.P10557278848405619847
-
-namespace A269760
-
-/-- `5^(n-1)*6*n` -/
-def P10557278848405619847.Spec : Prop :=
-  ∀ n, P10557278848405619847.a n = (A269760 (n + 1) : ℚ)
-
-end A269760
-
 /-! ## A269760.P1549666129151845547
 
 `2*n*record[5*a(n-2)]` with `a(0)=0, a(1)=3`
@@ -5697,29 +5743,6 @@ namespace A269760
 /-- `2*n*record[5*a(n-2)]` -/
 def P1549666129151845547.Spec : Prop :=
   ∀ n, (P1549666129151845547.a n : ℤ) = A269760 (n + 1)
-
-end A269760
-
-/-! ## A269760.P7017630385415608478
-
-`10*a(n-1)-25*a(n-2)` with `a(0)=0, a(1)=6`
--/
-
-namespace A269760.P7017630385415608478
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 6] fun n a =>
-  10 * a (n - 1) - 25 * a (n - 2)
-
-end
-
-end A269760.P7017630385415608478
-
-namespace A269760
-
-/-- `10*a(n-1)-25*a(n-2)` -/
-def P7017630385415608478.Spec : Prop :=
-  ∀ n, P7017630385415608478.a n = A269760 (n + 1)
 
 end A269760
 
@@ -6721,7 +6744,7 @@ end A269776.P12172619927569882913
 /-!
 # A269777: Number of length-5 0..n arrays with every repeated value unequal to the previous repeated value plus one mod n+1.
 
-The programs for A269777, the canonical program `A269777.P10537955305996316362` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A269777 has offset 1).
+The programs for A269777, the canonical program `A269777.P4689614905377777311` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A269777 has offset 1).
 
 The definition of A269777 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6729,17 +6752,9 @@ The definition of A269777 is `conjectured`: the Lean definition is a formula tha
 /-! ## A269777.P4689614905377777311
 
 `ogf((24+78x+12x^2+6x^3)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
+
+The canonical program, it is in `Seq.B000.C041`.
 -/
-
-namespace A269777.P4689614905377777311
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [24, 78, 12, 6] [1, -6, 15, -20, 15, -6, 1] n
-
-end
-
-end A269777.P4689614905377777311
 
 namespace A269777
 
@@ -6747,24 +6762,32 @@ namespace A269777
 def P4689614905377777311.Spec : Prop :=
   ∀ n, P4689614905377777311.a n = A269777 (n + 1)
 
+theorem P4689614905377777311.correct : P4689614905377777311.Spec := by
+  intro n
+  simp only [A269777, Nat.add_sub_cancel]
+
 end A269777
 
-/-! ## A269777.P10537955305996316362
+/-! ## A269777.P10842768273706981588
 
-`(n+2)^5-(3*n+4)*(n+2)`
-
-The canonical program, it is in `Seq.B000.C041`.
+`(n+1)^5+5*(n+1)^4+10*(n+1)^3+7*(n+1)²+n+1`
 -/
+
+namespace A269777.P10842768273706981588
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n + 1) ^ 5 + 5 * (n + 1) ^ 4 + 10 * (n + 1) ^ 3 + 7 * (n + 1) ^ 2 + (n + 1)
+
+end
+
+end A269777.P10842768273706981588
 
 namespace A269777
 
-/-- `(n+2)^5-(3*n+4)*(n+2)` -/
-def P10537955305996316362.Spec : Prop :=
-  ∀ n, P10537955305996316362.a n = A269777 (n + 1)
-
-theorem P10537955305996316362.correct : P10537955305996316362.Spec := by
-  intro n
-  simp only [A269777, Nat.add_sub_cancel]
+/-- `(n+1)^5+5*(n+1)^4+10*(n+1)^3+7*(n+1)²+n+1` -/
+def P10842768273706981588.Spec : Prop :=
+  ∀ n, (P10842768273706981588.a n : ℤ) = A269777 (n + 1)
 
 end A269777
 
@@ -6817,12 +6840,6 @@ namespace A269777
 /-- `(n+2)*(A269495(n+1)-(n+2))` -/
 def P13068047807776714924.Spec : Prop :=
   ∀ n, P13068047807776714924.a n = A269777 (n + 1)
-
-theorem P13068047807776714924.correct : P13068047807776714924.Spec := by
-  intro n
-  simp only [A269777, Nat.add_sub_cancel, A269777.P13068047807776714924.a, A269777.P10537955305996316362.a, A269495, A269495.P17873523561892961480.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A269777
 
@@ -6905,12 +6922,6 @@ namespace A269777
 def P4725520969010388208.Spec : Prop :=
   ∀ n, P4725520969010388208.a n = A269777 (n + 1)
 
-theorem P4725520969010388208.correct : P4725520969010388208.Spec := by
-  intro n
-  simp only [A269777, Nat.add_sub_cancel, A269777.P4725520969010388208.a, A269777.P10537955305996316362.a, A258402, A258402.P4882434139232473822.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
-
 end A269777
 
 /-! ## A269777.P13396682125712267574
@@ -6933,12 +6944,6 @@ namespace A269777
 /-- `(n+2)*(A246767(n+3)-n)` -/
 def P13396682125712267574.Spec : Prop :=
   ∀ n, P13396682125712267574.a n = A269777 (n + 1)
-
-theorem P13396682125712267574.correct : P13396682125712267574.Spec := by
-  intro n
-  simp only [A269777, Nat.add_sub_cancel, A269777.P13396682125712267574.a, A269777.P10537955305996316362.a, A246767, A246767.P4788069445635632835.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A269777
 

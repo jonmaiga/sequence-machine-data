@@ -1439,6 +1439,12 @@ namespace A395241
 def P15689750822484735278.Spec : Prop :=
   ∀ n, P15689750822484735278.a n = A395241 n
 
+theorem P15689750822484735278.correct : P15689750822484735278.Spec := by
+  intro n
+  simp only [A395241, Nat.add_sub_cancel, A395241.P15689750822484735278.a, A395241.P8661816280605708552.a, A268684, A268684.P10617599458103783090.f1, A268684.P10617599458103783090.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A395241
 
 /-! ## A395241.P673883743010899634

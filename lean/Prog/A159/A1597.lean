@@ -577,6 +577,47 @@ def P10594712666128145054.Spec : Prop :=
 
 end A159715
 
+/-! ## A159715.P84791433348044853
+
+`6*a(n-1)-9*a(n-2)` with `a(0)=4, a(1)=18`
+-/
+
+namespace A159715.P84791433348044853
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [4, 18] fun n a =>
+  6 * a (n - 1) - 9 * a (n - 2)
+
+end
+
+end A159715.P84791433348044853
+
+namespace A159715
+
+/-- `6*a(n-1)-9*a(n-2)` -/
+def P84791433348044853.Spec : Prop :=
+  ∀ n, P84791433348044853.a n = A159715 (n + 2)
+
+theorem P84791433348044853.correct : P84791433348044853.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 =>
+      simp [A159715, Nat.add_sub_cancel, A159715.P84791433348044853.a, A159715.P7674003241616951973.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 2 =>
+      have h1 := ih (m + 1) (by omega)
+      have h2 := ih m (by omega)
+      simp only [A159715, Nat.add_sub_cancel, A159715.P84791433348044853.a, A159715.P7674003241616951973.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
+      push_cast at h1 h2 ⊢
+      rw [h1, h2]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+
+end A159715
+
 /-! ## A159715.P14426777610966209030
 
 `round(record[3*T(n-1,k)]*(n+2))` with `a(0)=2, a(1)=2`
@@ -1029,35 +1070,6 @@ theorem P11372060694774260352.correct : P11372060694774260352.Spec := by
       push_cast at h1 ⊢
       rw [h1]
       first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
-
-end A159715
-
-/-! ## A159715.P14795161580408851983
-
-`A212697(n+1)+A008776(n)`
--/
-
-namespace A159715.P14795161580408851983
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212697 (n + 1) + A008776 n
-
-end
-
-end A159715.P14795161580408851983
-
-namespace A159715
-
-/-- `A212697(n+1)+A008776(n)` -/
-def P14795161580408851983.Spec : Prop :=
-  ∀ n, P14795161580408851983.a n = A159715 (n + 2)
-
-theorem P14795161580408851983.correct : P14795161580408851983.Spec := by
-  intro n
-  simp only [A159715, Nat.add_sub_cancel, A159715.P14795161580408851983.a, A159715.P7674003241616951973.a, A008776, A008776.P11088121667404015999.a, A212697, A212697.P17163374785619925015.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A159715
 

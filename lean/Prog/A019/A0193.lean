@@ -1941,14 +1941,14 @@ end A019309.P10449716678374068566
 /-!
 # A019310: Number of words of length n (n >= 1) over a two-letter alphabet having a minimal period of size n-1.
 
-The programs for A019310, the canonical program `A019310.P465714717247442252` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A019310 has offset 1).
+The programs for A019310, the canonical program `A019310.P10295192754378413312` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A019310 has offset 1).
 
 The definition of A019310 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A019310.P465714717247442252
+/-! ## A019310.P10295192754378413312
 
-`2*a(n-1)+(-1)^(n+1)*a(ceil((n+1)/2)-1)` with `a(0)=0, a(1)=2, a(2)=2`
+`2*a(n-1)+(-1)^(n+1)*a(ceil((n+1)/2)-1)` with `a(0)=0, a(1)=2`
 
 The canonical program, it is in `Seq.B000.C004`.
 -/
@@ -1956,10 +1956,10 @@ The canonical program, it is in `Seq.B000.C004`.
 namespace A019310
 
 /-- `2*a(n-1)+(-1)^(n+1)*a(ceil((n+1)/2)-1)` -/
-def P465714717247442252.Spec : Prop :=
-  ∀ n, P465714717247442252.a n = A019310 (n + 1)
+def P10295192754378413312.Spec : Prop :=
+  ∀ n, P10295192754378413312.a n = A019310 (n + 1)
 
-theorem P465714717247442252.correct : P465714717247442252.Spec := by
+theorem P10295192754378413312.correct : P10295192754378413312.Spec := by
   intro n
   simp only [A019310, Nat.add_sub_cancel]
 

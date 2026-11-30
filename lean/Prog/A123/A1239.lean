@@ -4879,6 +4879,29 @@ The programs for A123946, the canonical program `A123946.P13835631544396788265` 
 The definition of A123946 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 995 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A123946.P10998083580236495801
+
+`ogf((1+x^2-x^3+x^4+x^7-x^9-x^11+2x^12-x^13+x^14+x^15-x^16-x^17+2x^18)/(1-x-x^3+x^4-x^6+x^7-2x^9+2x^10))`
+-/
+
+namespace A123946.P10998083580236495801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 1, -1, 1, 0, 0, 1, 0, -1, 0, -1, 2, -1, 1, 1, -1, -1, 2] [1, -1, 0, -1, 1, 0, -1, 1, 0, -2, 2] n
+
+end
+
+end A123946.P10998083580236495801
+
+namespace A123946
+
+/-- `ogf((1+x^2-x^3+x^4+x^7-x^9-x^11+2x^12-x^13+x^14+x^15-x^16-x^17+2x^18)/(1-x-x^3+x^4-x^6+x^7-2x^9+2x^10))` -/
+def P10998083580236495801.Spec : Prop :=
+  ∀ n, P10998083580236495801.a n = A123946 n
+
+end A123946
+
 /-! ## A123946.P13835631544396788265
 
 `A239100(round(sqrt(n²+1)))+1`
@@ -4968,29 +4991,6 @@ namespace A123946
 /-- `2-(A326670(a(n%2))-A239100(n))` -/
 def P358352852301517180.Spec : Prop :=
   ∀ n, P358352852301517180.a n = A123946 n
-
-end A123946
-
-/-! ## A123946.P10998083580236495801
-
-`ogf((1+x^2-x^3+x^4+x^7-x^9-x^11+2x^12-x^13+x^14+x^15-x^16-x^17+2x^18)/(1-x-x^3+x^4-x^6+x^7-2x^9+2x^10))`
--/
-
-namespace A123946.P10998083580236495801
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, 1, -1, 1, 0, 0, 1, 0, -1, 0, -1, 2, -1, 1, 1, -1, -1, 2] [1, -1, 0, -1, 1, 0, -1, 1, 0, -2, 2] n
-
-end
-
-end A123946.P10998083580236495801
-
-namespace A123946
-
-/-- `ogf((1+x^2-x^3+x^4+x^7-x^9-x^11+2x^12-x^13+x^14+x^15-x^16-x^17+2x^18)/(1-x-x^3+x^4-x^6+x^7-2x^9+2x^10))` -/
-def P10998083580236495801.Spec : Prop :=
-  ∀ n, P10998083580236495801.a n = A123946 n
 
 end A123946
 

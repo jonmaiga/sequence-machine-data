@@ -6,12 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A210485: Number T(n,k) of parts in all partitions of n in which no part occurs more than k times; triangle T(n,k), n>=0, 0<=k<=n, read by rows. -/
-opaque A210485 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A210485.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A210486: Number of paths starting at {3}^n to a border position where one component equals 0 using steps that decrement one component by 1. -/
 opaque A210486 : ℕ → ℤ
 
@@ -54360,12 +54354,6 @@ opaque A223905 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A223905.provenance : SequenceMachineLib.Provenance := .undefined
 
-/-- A223907: Poly-Cauchy numbers of the second kind hat c_4^(-n). -/
-opaque A223907 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A223907.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A223911: Number of tiered orders on n nodes (corrected version of A006860). -/
 opaque A223911 : ℕ → ℤ
 
@@ -60005,4 +59993,16 @@ opaque A225269 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A225269.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A225270: a(k) such that A225267 column k of T(n,k) = 3*n*k^2 - a(k) for large n. -/
+opaque A225270 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A225270.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A225271: Minimum value unattainable as the sum of 1 attained values of a*b+a*c+b*c with a,b,c 0..n integers. -/
+opaque A225271 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A225271.provenance : SequenceMachineLib.Provenance := .undefined
 

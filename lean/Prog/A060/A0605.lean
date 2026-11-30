@@ -5554,93 +5554,6 @@ theorem P6212904845215168190.correct : P6212904845215168190.Spec := by
 
 end A060544
 
-/-! ## A060544.P10074144385589184556
-
-`A001504(n)/2`
--/
-
-namespace A060544.P10074144385589184556
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001504 n : ℚ) / 2
-
-end
-
-end A060544.P10074144385589184556
-
-namespace A060544
-
-/-- `A001504(n)/2` -/
-def P10074144385589184556.Spec : Prop :=
-  ∀ n, P10074144385589184556.a n = (A060544 (n + 1) : ℚ)
-
-theorem P10074144385589184556.correct : P10074144385589184556.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A060544, Nat.add_sub_cancel, A060544.P10074144385589184556.a, A060544.P10494938980490359141.a, A001504, A001504.P13639601878872911563.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-      try ((try field_simp); ring_nf)
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A060544, Nat.add_sub_cancel, A060544.P10074144385589184556.a, A060544.P10494938980490359141.a, A001504, A001504.P13639601878872911563.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [← h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
-
-end A060544
-
-/-! ## A060544.P5139986708770722750
-
-`A000217(3*(n+1)-2)`
--/
-
-namespace A060544.P5139986708770722750
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000217 (3 * (n + 1) - 2)
-
-end
-
-end A060544.P5139986708770722750
-
-namespace A060544
-
-/-- `A000217(3*(n+1)-2)` -/
-def P5139986708770722750.Spec : Prop :=
-  ∀ n, P5139986708770722750.a n = A060544 (n + 1)
-
-end A060544
-
-/-! ## A060544.P4559296473714714667
-
-`A006566(n+1)/(n+1)`
--/
-
-namespace A060544.P4559296473714714667
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A006566 (n + 1) : ℚ) / (n + 1 : ℚ)
-
-end
-
-end A060544.P4559296473714714667
-
-namespace A060544
-
-/-- `A006566(n+1)/(n+1)` -/
-def P4559296473714714667.Spec : Prop :=
-  ∀ n, P4559296473714714667.a n = (A060544 (n + 1) : ℚ)
-
-end A060544
-
 /-! ## A060544.P12755470362735518256
 
 `filter[C(n, 2), dr(#)]`
@@ -5921,6 +5834,93 @@ namespace A060544
 /-- `(3*n)²-(a(n-1)-2)` -/
 def P16253144140214561357.Spec : Prop :=
   ∀ n, P16253144140214561357.a n = A060544 (n + 1)
+
+end A060544
+
+/-! ## A060544.P10074144385589184556
+
+`A001504(n)/2`
+-/
+
+namespace A060544.P10074144385589184556
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001504 n : ℚ) / 2
+
+end
+
+end A060544.P10074144385589184556
+
+namespace A060544
+
+/-- `A001504(n)/2` -/
+def P10074144385589184556.Spec : Prop :=
+  ∀ n, P10074144385589184556.a n = (A060544 (n + 1) : ℚ)
+
+theorem P10074144385589184556.correct : P10074144385589184556.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 =>
+      simp [A060544, Nat.add_sub_cancel, A060544.P10074144385589184556.a, A060544.P10494938980490359141.a, A001504, A001504.P13639601878872911563.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+      try ((try field_simp); ring_nf)
+    | m + 1 =>
+      have h1 := ih m (by omega)
+      simp only [A060544, Nat.add_sub_cancel, A060544.P10074144385589184556.a, A060544.P10494938980490359141.a, A001504, A001504.P13639601878872911563.a, SequenceMachineLib.memo_apply] at h1 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
+      push_cast at h1 ⊢
+      rw [← h1]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
+
+end A060544
+
+/-! ## A060544.P5790830506786063292
+
+`A000217(3*n+1)`
+-/
+
+namespace A060544.P5790830506786063292
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000217 (3 * n + 1)
+
+end
+
+end A060544.P5790830506786063292
+
+namespace A060544
+
+/-- `A000217(3*n+1)` -/
+def P5790830506786063292.Spec : Prop :=
+  ∀ n, P5790830506786063292.a n = A060544 (n + 1)
+
+end A060544
+
+/-! ## A060544.P4559296473714714667
+
+`A006566(n+1)/(n+1)`
+-/
+
+namespace A060544.P4559296473714714667
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A006566 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A060544.P4559296473714714667
+
+namespace A060544
+
+/-- `A006566(n+1)/(n+1)` -/
+def P4559296473714714667.Spec : Prop :=
+  ∀ n, P4559296473714714667.a n = (A060544 (n + 1) : ℚ)
 
 end A060544
 

@@ -7173,28 +7173,28 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A066318.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A066332.P16434321445081318444
+/-! ## A066332.P9211401172039393664
 
-`n*A007947(a(n-1))` with `a(0)=1, a(1)=1`
+`n*A007947(a(n-1))` with `a(0)=1`
 -/
 
-namespace A066332.P16434321445081318444
+namespace A066332.P9211401172039393664
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
   (n : ℤ) * A007947 (a (n - 1)).toNat
 
 end
 
-end A066332.P16434321445081318444
+end A066332.P9211401172039393664
 
 noncomputable section
 
 /-- A066332: a(1)=1; for n > 0, a(n+1) = rad(a(n))*n where rad=A007947.
 
-Offset 1, canonical program `A066332.P16434321445081318444`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A066332.P9211401172039393664`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A066332 (n : ℕ) : ℤ :=
-  A066332.P16434321445081318444.a (n - 1)
+  A066332.P9211401172039393664.a (n - 1)
 
 end
 

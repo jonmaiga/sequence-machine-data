@@ -107,14 +107,14 @@ set_option linter.unreachableTactic false
 /-!
 # A366600: a(n) = (1 + A033264(n))*a(A053645(n)) for n > 0 with a(0) = 1.
 
-The programs for A366600, the canonical program `A366600.P7705734904773832928` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A366600 has offset 0).
+The programs for A366600, the canonical program `A366600.P10655762037839471457` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A366600 has offset 0).
 
 The definition of A366600 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A366600.P7705734904773832928
+/-! ## A366600.P10655762037839471457
 
-`(1+A033264(n))*a(A053645(n))` with `a(0)=1, a(1)=1`
+`(1+A033264(n))*a(A053645(n))` with `a(0)=1`
 
 The canonical program, it is in `Seq.B005.C003`.
 -/
@@ -122,10 +122,10 @@ The canonical program, it is in `Seq.B005.C003`.
 namespace A366600
 
 /-- `(1+A033264(n))*a(A053645(n))` -/
-def P7705734904773832928.Spec : Prop :=
-  ∀ n, P7705734904773832928.a n = A366600 n
+def P10655762037839471457.Spec : Prop :=
+  ∀ n, P10655762037839471457.a n = A366600 n
 
-theorem P7705734904773832928.correct : P7705734904773832928.Spec := by
+theorem P10655762037839471457.correct : P10655762037839471457.Spec := by
   intro n
   simp only [A366600]
 

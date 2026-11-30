@@ -5155,20 +5155,20 @@ end A348461
 The programs for A348462, there is no canonical definition to state claims against.
 -/
 
-/-! ## A348462.P3908751516583288459
+/-! ## A348462.P12864200134066139370
 
-`round((n+2-sin(6))^3)`
+`A081437(n+1)+2`
 -/
 
-namespace A348462.P3908751516583288459
+namespace A348462.P12864200134066139370
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (((n + 2 : ℝ) - Real.sin (6 : ℝ)) ^ 3)
+  A081437 (n + 1) + 2
 
 end
 
-end A348462.P3908751516583288459
+end A348462.P12864200134066139370
 
 /-!
 # A348463: Size of largest bipartite biregular Moore graph of diameter 6 and degrees n and n.
@@ -5176,23 +5176,20 @@ end A348462.P3908751516583288459
 The programs for A348463, there is no canonical definition to state claims against.
 -/
 
-/-! ## A348463.P2559473565494518878
+/-! ## A348463.P9986129875751128841
 
-`2*∑{#}[5, (n+1)^#]`
+`2*(A152031(n+1)+1)`
 -/
 
-namespace A348463.P2559473565494518878
+namespace A348463.P9986129875751128841
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  5
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (∑ k ∈ Finset.range (f1 n + 1), (n + 1) ^ k)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * (A152031 (n + 1) + 1)
 
 end
 
-end A348463.P2559473565494518878
+end A348463.P9986129875751128841
 
 /-!
 # A348465: a(n) = minimum L such that a ternary linear code of length L, dimension 6, and minimum distance n exists.

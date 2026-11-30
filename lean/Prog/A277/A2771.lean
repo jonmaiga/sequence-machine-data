@@ -2553,6 +2553,12 @@ namespace A277108
 def P463216167638692159.Spec : Prop :=
   ∀ n, P463216167638692159.a n = A277108 (n + 1)
 
+theorem P463216167638692159.correct : P463216167638692159.Spec := by
+  intro n
+  simp only [A277108, Nat.add_sub_cancel, A277108.P463216167638692159.a, A277108.P10625956043023315339.a, A023457, A023457.P863186941795494776.a, A250657, A250657.P3307041040459966666.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A277108
 
 /-! ## A277108.P9216554072165397298
@@ -2604,6 +2610,12 @@ namespace A277108
 /-- `A250657(n+1)-A022971(n)` -/
 def P1334289816450489822.Spec : Prop :=
   ∀ n, P1334289816450489822.a n = A277108 (n + 1)
+
+theorem P1334289816450489822.correct : P1334289816450489822.Spec := by
+  intro n
+  simp only [A277108, Nat.add_sub_cancel, A277108.P1334289816450489822.a, A277108.P10625956043023315339.a, A022971, A022971.P312173633140377465.a, A250657, A250657.P3307041040459966666.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A277108
 

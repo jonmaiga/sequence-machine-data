@@ -59,7 +59,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C015
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -13974,6 +13974,29 @@ theorem P2539177425630704068.correct : P2539177425630704068.Spec := by
 
 end A000387
 
+/-! ## A000387.P16039298915396102591
+
+`A003221(n)+(-1)^n*(n-1)`
+-/
+
+namespace A000387.P16039298915396102591
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003221 n + (-1) ^ n * ((n : ℤ) - 1)
+
+end
+
+end A000387.P16039298915396102591
+
+namespace A000387
+
+/-- `A003221(n)+(-1)^n*(n-1)` -/
+def P16039298915396102591.Spec : Prop :=
+  ∀ n, P16039298915396102591.a n = A000387 n
+
+end A000387
+
 /-! ## A000387.P8207350105447481780
 
 `n*(a(n-1)+gcd(n, n%2))-∑[n]` with `a(0)=0`
@@ -14095,29 +14118,6 @@ namespace A000387
 /-- `A008290(∑[C(n, a(n-1))])` -/
 def P8420812435263565479.Spec : Prop :=
   ∀ n, P8420812435263565479.a n = A000387 n
-
-end A000387
-
-/-! ## A000387.P16039298915396102591
-
-`A003221(n)+(-1)^n*(n-1)`
--/
-
-namespace A000387.P16039298915396102591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A003221 n + (-1) ^ n * ((n : ℤ) - 1)
-
-end
-
-end A000387.P16039298915396102591
-
-namespace A000387
-
-/-- `A003221(n)+(-1)^n*(n-1)` -/
-def P16039298915396102591.Spec : Prop :=
-  ∀ n, P16039298915396102591.a n = A000387 n
 
 end A000387
 

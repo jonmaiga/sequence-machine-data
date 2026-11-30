@@ -204,6 +204,36 @@ end
 
 end A208402.P9145375731324604659
 
+/-! ## A208402.P2547233953706747704
+
+`21*a(n-1)-84*a(n-2)+64*a(n-3)` with `a(0)=2, a(1)=15, a(2)=187`
+-/
+
+namespace A208402.P2547233953706747704
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 15, 187] fun n a =>
+  21 * a (n - 1) - 84 * a (n - 2) + 64 * a (n - 3)
+
+end
+
+end A208402.P2547233953706747704
+
+/-! ## A208402.P1483477044756000212
+
+`(8+3*2^(1+2*(n+1))+16^(n+1))/24`
+-/
+
+namespace A208402.P1483477044756000212
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (8 + 3 * 2 ^ (1 + 2 * (n + 1)) + 16 ^ (n + 1) : ℚ) / 24
+
+end
+
+end A208402.P1483477044756000212
+
 /-! ## A208402.P5552957012776199862
 
 `lcm(4^n+1, ∑[ceil(4^n/2)])`
@@ -221,21 +251,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A208402.P5552957012776199862
-
-/-! ## A208402.P2547233953706747704
-
-`21*a(n-1)-84*a(n-2)+64*a(n-3)` with `a(0)=2, a(1)=15, a(2)=187`
--/
-
-namespace A208402.P2547233953706747704
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 15, 187] fun n a =>
-  21 * a (n - 1) - 84 * a (n - 2) + 64 * a (n - 3)
-
-end
-
-end A208402.P2547233953706747704
 
 /-! ## A208402.P12352152775872007260
 
@@ -335,21 +350,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A208402.P7868893558738920655
-
-/-! ## A208402.P17724096483076454531
-
-`A007583(n)*A052539(n)`
--/
-
-namespace A208402.P17724096483076454531
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007583 n * A052539 n
-
-end
-
-end A208402.P17724096483076454531
 
 /-!
 # A208403: Number of n X 3 0..3 arrays with new values 0..3 introduced in row major order and no element equal to more than two of its immediate leftward or upward or right-upward antidiagonal neighbors.

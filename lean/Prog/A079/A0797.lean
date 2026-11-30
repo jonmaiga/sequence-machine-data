@@ -45,7 +45,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -4853,6 +4853,29 @@ The programs for A079719, the canonical program `A079719.P4698222953987316897` i
 The definition of A079719 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 567 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A079719.P16421877388423144615
+
+`A073941(n+4)-2`
+-/
+
+namespace A079719.P16421877388423144615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073941 (n + 4) - 2
+
+end
+
+end A079719.P16421877388423144615
+
+namespace A079719
+
+/-- `A073941(n+4)-2` -/
+def P16421877388423144615.Spec : Prop :=
+  ∀ n, P16421877388423144615.a n = A079719 n
+
+end A079719
+
 /-! ## A079719.P4698222953987316897
 
 `A005428(2+n)-2`
@@ -4869,29 +4892,6 @@ def P4698222953987316897.Spec : Prop :=
 theorem P4698222953987316897.correct : P4698222953987316897.Spec := by
   intro n
   simp only [A079719]
-
-end A079719
-
-/-! ## A079719.P2946030736028795691
-
-`A073941(4+n)-2`
--/
-
-namespace A079719.P2946030736028795691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A073941 (4 + n) - 2
-
-end
-
-end A079719.P2946030736028795691
-
-namespace A079719
-
-/-- `A073941(4+n)-2` -/
-def P2946030736028795691.Spec : Prop :=
-  ∀ n, P2946030736028795691.a n = A079719 n
 
 end A079719
 
@@ -9879,14 +9879,14 @@ end A079755
 /-!
 # A079756: Operation count to create all permutations of n distinct elements using the "streamlined" version of Algorithm L (lexicographic permutation generation) from Knuth's The Art of Computer Programming, Vol. 4, chapter 7.2.1.2. Sequence gives number of interchanges in reversal step.
 
-The programs for A079756, the canonical program `A079756.P14139708062530518625` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079756 has offset 3).
+The programs for A079756, the canonical program `A079756.P6082058189742291029` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079756 has offset 3).
 
 The definition of A079756 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A079756.P14139708062530518625
+/-! ## A079756.P6082058189742291029
 
-`(n+3)*a(n-1)+(n+2)*(floor((n+2)/2)-1)` with `a(0)=0`
+`(n+3)*a(n-1)+(n+2)*(floor((n+2)/2)-1)` with `a(0)=0, a(1)=0`
 
 The canonical program, it is in `Seq.B000.C015`.
 -/
@@ -9894,10 +9894,10 @@ The canonical program, it is in `Seq.B000.C015`.
 namespace A079756
 
 /-- `(n+3)*a(n-1)+(n+2)*(floor((n+2)/2)-1)` -/
-def P14139708062530518625.Spec : Prop :=
-  ∀ n, P14139708062530518625.a n = A079756 (n + 3)
+def P6082058189742291029.Spec : Prop :=
+  ∀ n, P6082058189742291029.a n = A079756 (n + 3)
 
-theorem P14139708062530518625.correct : P14139708062530518625.Spec := by
+theorem P6082058189742291029.correct : P6082058189742291029.Spec := by
   intro n
   simp only [A079756, Nat.add_sub_cancel]
 

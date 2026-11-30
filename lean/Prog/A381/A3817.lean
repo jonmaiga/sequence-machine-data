@@ -2327,6 +2327,51 @@ end A381736.P8303084903882766382
 The programs for A381737, there is no canonical definition to state claims against.
 -/
 
+/-! ## A381737.P2628525431574280881
+
+`ogf((8+5x+5x^2-x^3-x^4)/(1-x-2x^2+2x^3+x^4-x^5))`
+-/
+
+namespace A381737.P2628525431574280881
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [8, 5, 5, -1, -1] [1, -1, -2, 2, 1, -1] n
+
+end
+
+end A381737.P2628525431574280881
+
+/-! ## A381737.P14126223801865416545
+
+`2*(n+1)*(n+3)+(n+2)*(-1)^(n+2)`
+-/
+
+namespace A381737.P14126223801865416545
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 * (n + 1) * (n + 3) : ℤ) + (n + 2 : ℤ) * (-1) ^ (n + 2)
+
+end
+
+end A381737.P14126223801865416545
+
+/-! ## A381737.P17891622294434540591
+
+`a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=8, a(1)=13, a(2)=34, a(3)=43, a(4)=76`
+-/
+
+namespace A381737.P17891622294434540591
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [8, 13, 34, 43, 76] fun n a =>
+  a (n - 1) + 2 * a (n - 2) - 2 * a (n - 3) - a (n - 4) + a (n - 5)
+
+end
+
+end A381737.P17891622294434540591
+
 /-! ## A381737.P8516095693407586083
 
 `C(or(1, n+4)+n, 2)-2`
@@ -2356,58 +2401,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A381737.P11844489709554500793
-
-/-! ## A381737.P18358636340643492717
-
-`4*(n+2)*∑[char[2*n]]+n`
--/
-
-namespace A381737.P18358636340643492717
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-open Classical in
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  if ∃ j, f2 j = n then 1 else 0
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 * ((n + 2) * (∑ j ∈ Finset.range (n + 1), f1 j)) + n
-
-end
-
-end A381737.P18358636340643492717
-
-/-! ## A381737.P2628525431574280881
-
-`ogf((8+5x+5x^2-x^3-x^4)/(1-x-2x^2+2x^3+x^4-x^5))`
--/
-
-namespace A381737.P2628525431574280881
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [8, 5, 5, -1, -1] [1, -1, -2, 2, 1, -1] n
-
-end
-
-end A381737.P2628525431574280881
-
-/-! ## A381737.P17891622294434540591
-
-`a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=8, a(1)=13, a(2)=34, a(3)=43, a(4)=76`
--/
-
-namespace A381737.P17891622294434540591
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [8, 13, 34, 43, 76] fun n a =>
-  a (n - 1) + 2 * a (n - 2) - 2 * a (n - 3) - a (n - 4) + a (n - 5)
-
-end
-
-end A381737.P17891622294434540591
 
 /-! ## A381737.P13217514612939629290
 

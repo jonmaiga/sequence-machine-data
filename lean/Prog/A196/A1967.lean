@@ -124,6 +124,29 @@ theorem P11630074786642753787.correct : P11630074786642753787.Spec := by
 
 end A196700
 
+/-! ## A196700.P5047624089470001030
+
+`a(n-1)+a(n-2)+a(n-3)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=6`
+-/
+
+namespace A196700.P5047624089470001030
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2, 4, 6] fun n a =>
+  a (n - 1) + a (n - 2) + a (n - 3)
+
+end
+
+end A196700.P5047624089470001030
+
+namespace A196700
+
+/-- `a(n-1)+a(n-2)+a(n-3)` -/
+def P5047624089470001030.Spec : Prop :=
+  ∀ n, (P5047624089470001030.a n : ℤ) = A196700 (n + 1)
+
+end A196700
+
 /-! ## A196700.P12441915072004232479
 
 `a(n-1)+a(n-2)+a(n-3)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=6`
@@ -586,32 +609,6 @@ namespace A196700
 /-- `Δ[A230216(n+2)/4]` -/
 def P17908167888236706614.Spec : Prop :=
   ∀ n, P17908167888236706614.a n = (A196700 (n + 1) : ℚ)
-
-end A196700
-
-/-! ## A196700.P1793775830076405546
-
-`record[A135491(n)%A141036(n)]`
--/
-
-namespace A196700.P1793775830076405546
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A135491 n) (A141036 n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A196700.P1793775830076405546
-
-namespace A196700
-
-/-- `record[A135491(n)%A141036(n)]` -/
-def P1793775830076405546.Spec : Prop :=
-  ∀ n, P1793775830076405546.a n = A196700 (n + 1)
 
 end A196700
 

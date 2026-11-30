@@ -35,7 +35,6 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
@@ -5690,6 +5689,25 @@ The programs for A302675, the canonical program `A302675.P14722737427642546389` 
 The definition of A302675 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 478 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A302675.P14722737427642546389
+
+`a(n-1)+a(n-2)` with `a(0)=3, a(1)=3, a(2)=8, a(3)=7, a(4)=11`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A302675
+
+/-- `a(n-1)+a(n-2)` -/
+def P14722737427642546389.Spec : Prop :=
+  ∀ n, (P14722737427642546389.a n : ℤ) = A302675 (n + 1)
+
+theorem P14722737427642546389.correct : P14722737427642546389.Spec := by
+  intro n
+  simp only [A302675, Nat.add_sub_cancel]
+
+end A302675
+
 /-! ## A302675.P16584427571254985358
 
 `ogf((-3-2x^2+4x^3+4x^4)/(-1+x+x^2))`
@@ -5733,25 +5751,6 @@ namespace A302675
 /-- `round(ϕ*a(n-1))` -/
 def P5631905315975960674.Spec : Prop :=
   ∀ n, P5631905315975960674.a n = A302675 (n + 1)
-
-end A302675
-
-/-! ## A302675.P14722737427642546389
-
-`a(n-1)+a(n-2)` with `a(0)=3, a(1)=3, a(2)=8, a(3)=7, a(4)=11`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A302675
-
-/-- `a(n-1)+a(n-2)` -/
-def P14722737427642546389.Spec : Prop :=
-  ∀ n, (P14722737427642546389.a n : ℤ) = A302675 (n + 1)
-
-theorem P14722737427642546389.correct : P14722737427642546389.Spec := by
-  intro n
-  simp only [A302675, Nat.add_sub_cancel]
 
 end A302675
 

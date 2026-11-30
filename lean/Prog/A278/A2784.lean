@@ -3061,25 +3061,6 @@ The programs for A278446, the canonical program `A278446.P1895680114426817818` i
 The definition of A278446 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A278446.P1895680114426817818
-
-`or(a(n-1), A285543(n))-a(n-1)` with `a(0)=1`
-
-The canonical program, it is in `Seq.B002.C006`.
--/
-
-namespace A278446
-
-/-- `or(a(n-1), A285543(n))-a(n-1)` -/
-def P1895680114426817818.Spec : Prop :=
-  ∀ n, P1895680114426817818.a n = A278446 n
-
-theorem P1895680114426817818.correct : P1895680114426817818.Spec := by
-  intro n
-  simp only [A278446]
-
-end A278446
-
 /-! ## A278446.P12812978527210715528
 
 `ogf((1-x^2+3x^3-6x^4)/(1-2x-x^2+2x^3-4x^4+8x^5+4x^6-8x^7))`
@@ -3100,6 +3081,25 @@ namespace A278446
 /-- `ogf((1-x^2+3x^3-6x^4)/(1-2x-x^2+2x^3-4x^4+8x^5+4x^6-8x^7))` -/
 def P12812978527210715528.Spec : Prop :=
   ∀ n, P12812978527210715528.a n = A278446 n
+
+end A278446
+
+/-! ## A278446.P1895680114426817818
+
+`or(a(n-1), A285543(n))-a(n-1)` with `a(0)=1`
+
+The canonical program, it is in `Seq.B002.C006`.
+-/
+
+namespace A278446
+
+/-- `or(a(n-1), A285543(n))-a(n-1)` -/
+def P1895680114426817818.Spec : Prop :=
+  ∀ n, P1895680114426817818.a n = A278446 n
+
+theorem P1895680114426817818.correct : P1895680114426817818.Spec := by
+  intro n
+  simp only [A278446]
 
 end A278446
 

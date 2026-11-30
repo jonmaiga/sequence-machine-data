@@ -1740,6 +1740,21 @@ end A230311.P18009390459149065414
 The programs for A230312, there is no canonical definition to state claims against.
 -/
 
+/-! ## A230312.P11450428135985624423
+
+`A001912(n+1)²`
+-/
+
+namespace A230312.P11450428135985624423
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001912 (n + 1) ^ 2
+
+end
+
+end A230312.P11450428135985624423
+
 /-! ## A230312.P11849466257394219181
 
 `floor(p?[or(1, n²)]/4)`
@@ -1811,24 +1826,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230312.P16679313247791443689
-
-/-! ## A230312.P18270293729155863562
-
-`(p?[or(1, n²)]-1)/4`
--/
-
-namespace A230312.P18270293729155863562
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.lor 1 (n ^ 2)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) - 1 : ℚ) / 4
-
-end
-
-end A230312.P18270293729155863562
 
 /-!
 # A230313: Numbers n such that A031971(47058*n) <> n (mod 47058*n).

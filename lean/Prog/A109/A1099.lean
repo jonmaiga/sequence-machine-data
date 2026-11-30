@@ -5973,6 +5973,29 @@ The programs for A109964, the canonical program `A109964.P1870306018667437260` i
 The definition of A109964 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A109964.P17678207211177388375
+
+`floor(sqrt(A109965(n)))`
+-/
+
+namespace A109964.P17678207211177388375
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.sqrt (A109965 n)
+
+end
+
+end A109964.P17678207211177388375
+
+namespace A109964
+
+/-- `floor(sqrt(A109965(n)))` -/
+def P17678207211177388375.Spec : Prop :=
+  ∀ n, P17678207211177388375.a n = A109964 n
+
+end A109964
+
 /-! ## A109964.P12132608635942894057
 
 `fp[2*n-log2(acot(2*n))]`
@@ -6219,29 +6242,6 @@ namespace A109964
 /-- `round((eq[n+1, gcd(n+1, and(n+1, n+2))]+2)/4)` -/
 def P13912288868760806069.Spec : Prop :=
   ∀ n, P13912288868760806069.a n = A109964 n
-
-end A109964
-
-/-! ## A109964.P17678207211177388375
-
-`floor(sqrt(A109965(n)))`
--/
-
-namespace A109964.P17678207211177388375
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (A109965 n)
-
-end
-
-end A109964.P17678207211177388375
-
-namespace A109964
-
-/-- `floor(sqrt(A109965(n)))` -/
-def P17678207211177388375.Spec : Prop :=
-  ∀ n, P17678207211177388375.a n = A109964 n
 
 end A109964
 

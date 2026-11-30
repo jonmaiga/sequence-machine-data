@@ -6927,27 +6927,6 @@ namespace A173962
 def P18107101171402117334.Spec : Prop :=
   ∀ n, P18107101171402117334.a n = A173962 (n + 1)
 
-theorem P18107101171402117334.correct : P18107101171402117334.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 | 2 | 3 =>
-      simp [A173962, Nat.add_sub_cancel, A173962.P18107101171402117334.a, A173962.P5696676176511650743.a, A269495, A269495.P17873523561892961480.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-      try ((try field_simp); ring_nf)
-    | m + 4 =>
-      have h1 := ih (m + 3) (by omega)
-      have h2 := ih (m + 2) (by omega)
-      have h3 := ih (m + 1) (by omega)
-      have h4 := ih m (by omega)
-      simp only [A173962, Nat.add_sub_cancel, A173962.P18107101171402117334.a, A173962.P5696676176511650743.a, A269495, A269495.P17873523561892961480.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
-      push_cast at h1 h2 h3 h4 ⊢
-      rw [← h1, ← h2, ← h3, ← h4]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
-
 end A173962
 
 /-! ## A173962.P793635438058085616
@@ -11144,6 +11123,52 @@ def P10255759146279605812.Spec : Prop :=
 
 end A173989
 
+/-! ## A173989.P12890991060989842173
+
+`ogf((x^2+x^4-x^5+x^6)/(1-x-x^4+x^5))`
+-/
+
+namespace A173989.P12890991060989842173
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 1, 0, 1, -1, 1] [1, -1, 0, 0, -1, 1] n
+
+end
+
+end A173989.P12890991060989842173
+
+namespace A173989
+
+/-- `ogf((x^2+x^4-x^5+x^6)/(1-x-x^4+x^5))` -/
+def P12890991060989842173.Spec : Prop :=
+  ∀ n, P12890991060989842173.a n = A173989 (n + 1)
+
+end A173989
+
+/-! ## A173989.P977099567858745737
+
+`a(n-1)+a(n-4)-a(n-5)` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1, a(4)=2, a(5)=1, a(6)=3`
+-/
+
+namespace A173989.P977099567858745737
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 1, 1, 2, 1, 3] fun n a =>
+  a (n - 1) + a (n - 4) - a (n - 5)
+
+end
+
+end A173989.P977099567858745737
+
+namespace A173989
+
+/-- `a(n-1)+a(n-4)-a(n-5)` -/
+def P977099567858745737.Spec : Prop :=
+  ∀ n, P977099567858745737.a n = A173989 (n + 1)
+
+end A173989
+
 /-! ## A173989.P1578893153773194595
 
 `2+a(n-4)` with `a(0)=0, a(1)=0, a(2)=1, a(3)=1, a(4)=2, a(5)=1`
@@ -11294,29 +11319,6 @@ namespace A173989
 /-- `floor(n/2-a(gcd(2, a(n-1))))` -/
 def P9958622382256149301.Spec : Prop :=
   ∀ n, P9958622382256149301.a n = A173989 (n + 1)
-
-end A173989
-
-/-! ## A173989.P12890991060989842173
-
-`ogf((x^2+x^4-x^5+x^6)/(1-x-x^4+x^5))`
--/
-
-namespace A173989.P12890991060989842173
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 1, 0, 1, -1, 1] [1, -1, 0, 0, -1, 1] n
-
-end
-
-end A173989.P12890991060989842173
-
-namespace A173989
-
-/-- `ogf((x^2+x^4-x^5+x^6)/(1-x-x^4+x^5))` -/
-def P12890991060989842173.Spec : Prop :=
-  ∀ n, P12890991060989842173.a n = A173989 (n + 1)
 
 end A173989
 
@@ -11551,29 +11553,6 @@ namespace A173989
 /-- `A047482(n+1)%A123684(n+1)` -/
 def P17335157791456650202.Spec : Prop :=
   ∀ n, P17335157791456650202.a n = A173989 (n + 1)
-
-end A173989
-
-/-! ## A173989.P17536921087247984539
-
-`and(A116921(n+1), A153788(n))`
--/
-
-namespace A173989.P17536921087247984539
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A116921 (n + 1)) (A153788 n)
-
-end
-
-end A173989.P17536921087247984539
-
-namespace A173989
-
-/-- `and(A116921(n+1), A153788(n))` -/
-def P17536921087247984539.Spec : Prop :=
-  ∀ n, P17536921087247984539.a n = A173989 (n + 1)
 
 end A173989
 

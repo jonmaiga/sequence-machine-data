@@ -14730,14 +14730,14 @@ end A111288
 /-!
 # A111289: a(1) = a(2) = a(3) = a(4) = 1. For n>= 5, a(n) = a(n-1)*a(n-4) + a(n-2)*a(n-3).
 
-The programs for A111289, the canonical program `A111289.P14274824454282699333` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111289 has offset 1).
+The programs for A111289, the canonical program `A111289.P10466366114857150639` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A111289 has offset 1).
 
-The definition of A111289 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)*a(n-4)+a(n-2)*a(n-3)` (program `A111289.P14274824454282699333`, by `A111289.P14274824454282699333.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A111289 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)*a(n-4)+a(n-2)*a(n-3)` (program `A111289.P10466366114857150639`, by `A111289.P10466366114857150639.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A111289.P14274824454282699333
+/-! ## A111289.P10466366114857150639
 
-`a(n-1)*a(n-4)+a(n-2)*a(n-3)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1`
+`a(n-1)*a(n-4)+a(n-2)*a(n-3)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=2, a(5)=3, a(6)=5`
 
 The canonical program, it is in `Seq.B000.C020`.
 -/
@@ -14745,10 +14745,10 @@ The canonical program, it is in `Seq.B000.C020`.
 namespace A111289
 
 /-- `a(n-1)*a(n-4)+a(n-2)*a(n-3)` -/
-def P14274824454282699333.Spec : Prop :=
-  ∀ n, (P14274824454282699333.a n : ℤ) = A111289 (n + 1)
+def P10466366114857150639.Spec : Prop :=
+  ∀ n, (P10466366114857150639.a n : ℤ) = A111289 (n + 1)
 
-theorem P14274824454282699333.correct : P14274824454282699333.Spec := by
+theorem P10466366114857150639.correct : P10466366114857150639.Spec := by
   intro n
   simp only [A111289, Nat.add_sub_cancel]
 

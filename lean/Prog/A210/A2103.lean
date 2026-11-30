@@ -4813,29 +4813,6 @@ The programs for A210374, the canonical program `A210374.P7942064594094104247` i
 The definition of A210374 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A210374.P13763633497569906472
-
-`a(n-1)+C(n+4, 2)` with `a(0)=0, a(1)=4`
--/
-
-namespace A210374.P13763633497569906472
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 4] fun n a =>
-  a (n - 1) + Nat.choose (n + 4) 2
-
-end
-
-end A210374.P13763633497569906472
-
-namespace A210374
-
-/-- `a(n-1)+C(n+4, 2)` -/
-def P13763633497569906472.Spec : Prop :=
-  ∀ n, (P13763633497569906472.a n : ℤ) = A210374 n
-
-end A210374
-
 /-! ## A210374.P9972433257108782055
 
 `ogf((4x+3x^2-12x^3+6x^4)/(1-4x+6x^2-4x^3+x^4))`
@@ -4856,6 +4833,48 @@ namespace A210374
 /-- `ogf((4x+3x^2-12x^3+6x^4)/(1-4x+6x^2-4x^3+x^4))` -/
 def P9972433257108782055.Spec : Prop :=
   ∀ n, P9972433257108782055.a n = A210374 n
+
+end A210374
+
+/-! ## A210374.P7942064594094104247
+
+`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=0, a(1)=4, a(2)=19, a(3)=40, a(4)=68`
+
+The canonical program, it is in `Seq.B000.C035`.
+-/
+
+namespace A210374
+
+/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
+def P7942064594094104247.Spec : Prop :=
+  ∀ n, P7942064594094104247.a n = A210374 n
+
+theorem P7942064594094104247.correct : P7942064594094104247.Spec := by
+  intro n
+  simp only [A210374]
+
+end A210374
+
+/-! ## A210374.P13763633497569906472
+
+`a(n-1)+C(n+4, 2)` with `a(0)=0, a(1)=4`
+-/
+
+namespace A210374.P13763633497569906472
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 4] fun n a =>
+  a (n - 1) + Nat.choose (n + 4) 2
+
+end
+
+end A210374.P13763633497569906472
+
+namespace A210374
+
+/-- `a(n-1)+C(n+4, 2)` -/
+def P13763633497569906472.Spec : Prop :=
+  ∀ n, (P13763633497569906472.a n : ℤ) = A210374 n
 
 end A210374
 
@@ -4882,25 +4901,6 @@ namespace A210374
 /-- `a(n-1)+∑[n+3]+3` -/
 def P6074048316536725073.Spec : Prop :=
   ∀ n, (P6074048316536725073.a n : ℤ) = A210374 n
-
-end A210374
-
-/-! ## A210374.P7942064594094104247
-
-`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=0, a(1)=4, a(2)=19, a(3)=40, a(4)=68`
-
-The canonical program, it is in `Seq.B000.C035`.
--/
-
-namespace A210374
-
-/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
-def P7942064594094104247.Spec : Prop :=
-  ∀ n, P7942064594094104247.a n = A210374 n
-
-theorem P7942064594094104247.correct : P7942064594094104247.Spec := by
-  intro n
-  simp only [A210374]
 
 end A210374
 

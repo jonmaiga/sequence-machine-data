@@ -15601,26 +15601,26 @@ The programs for A055077, the canonical program `A055077.P3691452392648588842` i
 The definition of A055077 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3472 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A055077.P4792849847347739696
+/-! ## A055077.P18009199238344778810
 
-`2^A055460(1+n)`
+`2^A055460(n+1)`
 -/
 
-namespace A055077.P4792849847347739696
+namespace A055077.P18009199238344778810
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (A055460 (1 + n) : ℤ)
+  (2 : ℚ) ^ (A055460 (n + 1) : ℤ)
 
 end
 
-end A055077.P4792849847347739696
+end A055077.P18009199238344778810
 
 namespace A055077
 
-/-- `2^A055460(1+n)` -/
-def P4792849847347739696.Spec : Prop :=
-  ∀ n, P4792849847347739696.a n = (A055077 (n + 1) : ℚ)
+/-- `2^A055460(n+1)` -/
+def P18009199238344778810.Spec : Prop :=
+  ∀ n, P18009199238344778810.a n = (A055077 (n + 1) : ℚ)
 
 end A055077
 

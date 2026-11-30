@@ -5822,6 +5822,21 @@ end A195332.P10301662751943080703
 The programs for A195334, there is no canonical definition to state claims against.
 -/
 
+/-! ## A195334.P13670677173227122678
+
+`2*A023194(n+1)`
+-/
+
+namespace A195334.P13670677173227122678
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A023194 (n + 1)
+
+end
+
+end A195334.P13670677173227122678
+
 /-! ## A195334.P15534312380280163522
 
 `1+A292446(n+1)`
@@ -5837,21 +5852,6 @@ end
 
 end A195334.P15534312380280163522
 
-/-! ## A195334.P11605211509986287369
-
-`2*A023194(1+n)`
--/
-
-namespace A195334.P11605211509986287369
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A023194 (1 + n)
-
-end
-
-end A195334.P11605211509986287369
-
 /-! ## A195334.P7158487365164978369
 
 `2*(A270413(1+n)-1)`
@@ -5866,24 +5866,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A195334.P7158487365164978369
-
-/-! ## A195334.P11841989831989498195
-
-`∑{#}[1, A023194(n+1)/#!]`
--/
-
-namespace A195334.P11841989831989498195
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (A023194 (n + 1) : ℚ) / (Nat.factorial k : ℚ)
-
-end
-
-end A195334.P11841989831989498195
 
 /-! ## A195334.P14315156540055854146
 

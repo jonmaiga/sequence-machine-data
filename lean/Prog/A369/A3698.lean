@@ -244,6 +244,21 @@ end A369801
 The programs for A369802, there is no canonical definition to state claims against.
 -/
 
+/-! ## A369802.P1583020195828926378
+
+`(A261692(n)-n)/2`
+-/
+
+namespace A369802.P1583020195828926378
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A261692 n - (n : ℤ) : ℚ) / 2
+
+end
+
+end A369802.P1583020195828926378
+
 /-! ## A369802.P10382970581043352597
 
 `∑[∑[n*char[2^n]]-n]`
@@ -418,21 +433,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369802.P11866180811447277550
-
-/-! ## A369802.P1583020195828926378
-
-`(A261692(n)-n)/2`
--/
-
-namespace A369802.P1583020195828926378
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A261692 n - (n : ℤ) : ℚ) / 2
-
-end
-
-end A369802.P1583020195828926378
 
 /-!
 # A369803: Expansion of 1/(1 - x^2/(1-x)^5).

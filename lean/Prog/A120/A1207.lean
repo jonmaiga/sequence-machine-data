@@ -3953,6 +3953,52 @@ The programs for A120740, the canonical program `A120740.P148010594773300489` is
 The definition of A120740 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A120740.P12087793326761461486
+
+`ogf((4x+x^2+4x^4)/(1-x-x^2+x^3))`
+-/
+
+namespace A120740.P12087793326761461486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 4, 1, 0, 4] [1, -1, -1, 1] n
+
+end
+
+end A120740.P12087793326761461486
+
+namespace A120740
+
+/-- `ogf((4x+x^2+4x^4)/(1-x-x^2+x^3))` -/
+def P12087793326761461486.Spec : Prop :=
+  ∀ n, P12087793326761461486.a n = A120740 (n + 1)
+
+end A120740
+
+/-! ## A120740.P418159747827603414
+
+`a(n-1)+a(n-2)-a(n-3)` with `a(0)=0, a(1)=4, a(2)=5, a(3)=9, a(4)=14`
+-/
+
+namespace A120740.P418159747827603414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 4, 5, 9, 14] fun n a =>
+  a (n - 1) + a (n - 2) - a (n - 3)
+
+end
+
+end A120740.P418159747827603414
+
+namespace A120740
+
+/-- `a(n-1)+a(n-2)-a(n-3)` -/
+def P418159747827603414.Spec : Prop :=
+  ∀ n, P418159747827603414.a n = A120740 (n + 1)
+
+end A120740
+
 /-! ## A120740.P148010594773300489
 
 `a(n-2)+9` with `a(0)=0, a(1)=4, a(2)=5, a(3)=9`
@@ -4021,29 +4067,6 @@ namespace A120740
 /-- `∑[9-a(n-1)]` -/
 def P2818420940344530814.Spec : Prop :=
   ∀ n, P2818420940344530814.a n = A120740 (n + 1)
-
-end A120740
-
-/-! ## A120740.P12087793326761461486
-
-`ogf((4x+x^2+4x^4)/(1-x-x^2+x^3))`
--/
-
-namespace A120740.P12087793326761461486
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 4, 1, 0, 4] [1, -1, -1, 1] n
-
-end
-
-end A120740.P12087793326761461486
-
-namespace A120740
-
-/-- `ogf((4x+x^2+4x^4)/(1-x-x^2+x^3))` -/
-def P12087793326761461486.Spec : Prop :=
-  ∀ n, P12087793326761461486.a n = A120740 (n + 1)
 
 end A120740
 
@@ -9950,6 +9973,29 @@ The programs for A120778, the canonical program `A120778.P3390227642440229667` i
 The definition of A120778 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 167 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A120778.P1046744040598655477
+
+`A141244(2*n+2)`
+-/
+
+namespace A120778.P1046744040598655477
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141244 (2 * n + 2)
+
+end
+
+end A120778.P1046744040598655477
+
+namespace A120778
+
+/-- `A141244(2*n+2)` -/
+def P1046744040598655477.Spec : Prop :=
+  ∀ n, P1046744040598655477.a n = A120778 n
+
+end A120778
+
 /-! ## A120778.P3390227642440229667
 
 `A046161(n+1)-A001790(n+1)`
@@ -10380,29 +10426,6 @@ namespace A120778
 /-- `A000346(n)/gcd(A000079(n), A000346(n))` -/
 def P5576233965393228021.Spec : Prop :=
   ∀ n, P5576233965393228021.a n = (A120778 n : ℚ)
-
-end A120778
-
-/-! ## A120778.P15031605976823159434
-
-`A000346(n)/gcd(A000302(n), A008549(n))`
--/
-
-namespace A120778.P15031605976823159434
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000346 n : ℚ) / (Int.gcd (A000302 n) (A008549 n) : ℚ)
-
-end
-
-end A120778.P15031605976823159434
-
-namespace A120778
-
-/-- `A000346(n)/gcd(A000302(n), A008549(n))` -/
-def P15031605976823159434.Spec : Prop :=
-  ∀ n, P15031605976823159434.a n = (A120778 n : ℚ)
 
 end A120778
 

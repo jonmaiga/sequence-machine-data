@@ -11624,20 +11624,20 @@ end A131261.P18425231241885865226
 The programs for A131262, there is no canonical definition to state claims against.
 -/
 
-/-! ## A131262.P8580779658425793443
+/-! ## A131262.P14371981587423102974
 
-`ogf((1-3x+4x^2)/(1-6x+8x^2))`
+`2^(2*n)-floor(2^n/2)`
 -/
 
-namespace A131262.P8580779658425793443
+namespace A131262.P14371981587423102974
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -3, 4] [1, -6, 8] n
+  (2 ^ (2 * n) : ℤ) - ⌊(2 ^ n : ℚ) / 2⌋
 
 end
 
-end A131262.P8580779658425793443
+end A131262.P14371981587423102974
 
 /-!
 # A131267: Self-generated: 1=1*1; 2=1*1+1*1; 5=1*2+2*1+1*1; 12=1*5+2*2+2*1+1*1; 35=1*12+2*5+5*2+2*1+1*1; 97=1*35+2*12+5*5+5*2+2*1+1*1; ...

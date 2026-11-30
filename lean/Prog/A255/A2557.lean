@@ -3274,6 +3274,21 @@ end A255746
 The programs for A255747, there is no canonical definition to state claims against.
 -/
 
+/-! ## A255747.P1175663732573872386
+
+`(A169707(n+1)-1)/4`
+-/
+
+namespace A255747.P1175663732573872386
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A169707 (n + 1) - 1 : ℚ) / 4
+
+end
+
+end A255747.P1175663732573872386
+
 /-! ## A255747.P11495103665497984604
 
 `∑[A160552(n)]`
@@ -3588,24 +3603,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A255747.P9210651693818322902
-
-/-! ## A255747.P17527276083404753595
-
-`∑[A255049(n)/2]`
--/
-
-namespace A255747.P17527276083404753595
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A255049 n : ℚ) / 2
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A255747.P17527276083404753595
 
 /-!
 # A255748: Total number of ON states after n generations of cellular automaton based on triangles in a 60-degree wedge (see Comments lines for definition).

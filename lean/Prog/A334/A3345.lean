@@ -187,25 +187,6 @@ The programs for A334501, the canonical program `A334501.P6111686827534285050` i
 The definition of A334501 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A334501.P6111686827534285050
-
-`gcd(n+1, Δ[or(n, 3%(n+1))])`
-
-The canonical program, it is in `Seq.B000.C047`.
--/
-
-namespace A334501
-
-/-- `gcd(n+1, Δ[or(n, 3%(n+1))])` -/
-def P6111686827534285050.Spec : Prop :=
-  ∀ n, (P6111686827534285050.a n : ℤ) = A334501 (n + 1)
-
-theorem P6111686827534285050.correct : P6111686827534285050.Spec := by
-  intro n
-  simp only [A334501, Nat.add_sub_cancel]
-
-end A334501
-
 /-! ## A334501.P9244134123501485626
 
 `ogf((1+x+x^2+4x^3+3x^4+4x^5+5x^6-4x^7-x^9-2x^10)/(1-2x^4+x^8))`
@@ -226,6 +207,25 @@ namespace A334501
 /-- `ogf((1+x+x^2+4x^3+3x^4+4x^5+5x^6-4x^7-x^9-2x^10)/(1-2x^4+x^8))` -/
 def P9244134123501485626.Spec : Prop :=
   ∀ n, P9244134123501485626.a n = A334501 (n + 1)
+
+end A334501
+
+/-! ## A334501.P6111686827534285050
+
+`gcd(n+1, Δ[or(n, 3%(n+1))])`
+
+The canonical program, it is in `Seq.B000.C047`.
+-/
+
+namespace A334501
+
+/-- `gcd(n+1, Δ[or(n, 3%(n+1))])` -/
+def P6111686827534285050.Spec : Prop :=
+  ∀ n, (P6111686827534285050.a n : ℤ) = A334501 (n + 1)
+
+theorem P6111686827534285050.correct : P6111686827534285050.Spec := by
+  intro n
+  simp only [A334501, Nat.add_sub_cancel]
 
 end A334501
 

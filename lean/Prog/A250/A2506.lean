@@ -2,7 +2,6 @@ import SequenceMachineLib
 import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
-import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
@@ -29,7 +28,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C034
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -37,7 +35,7 @@ import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C049
 import Seq.B000.C050
-import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -257,260 +255,27 @@ end A250604.P10642836572866679199
 /-!
 # A250605: Number of (n+1) X (2+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing x(i,j)-x(i-1,j) in the j direction.
 
-The programs for A250605, the canonical program `A250605.P9853643777940156950` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250605 has offset 1).
+The programs for A250605, the canonical program `A250605.P10809356307779175444` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250605 has offset 1).
 
 The definition of A250605 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A250605.P9853643777940156950
+/-! ## A250605.P10809356307779175444
 
-`A308579(n+3)+(n+2)²`
+`36*2^n+(n+1)²-(n+1)-10`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A250605
 
-/-- `A308579(n+3)+(n+2)²` -/
-def P9853643777940156950.Spec : Prop :=
-  ∀ n, P9853643777940156950.a n = A250605 (n + 1)
+/-- `36*2^n+(n+1)²-(n+1)-10` -/
+def P10809356307779175444.Spec : Prop :=
+  ∀ n, P10809356307779175444.a n = A250605 (n + 1)
 
-theorem P9853643777940156950.correct : P9853643777940156950.Spec := by
+theorem P10809356307779175444.correct : P10809356307779175444.Spec := by
   intro n
   simp only [A250605, Nat.add_sub_cancel]
-
-end A250605
-
-/-! ## A250605.P15913545470347639770
-
-`A099041(n+2)+(n+1)*(n+2)`
--/
-
-namespace A250605.P15913545470347639770
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A099041 (n + 2) + ((n + 1) * (n + 2) : ℤ)
-
-end
-
-end A250605.P15913545470347639770
-
-namespace A250605
-
-/-- `A099041(n+2)+(n+1)*(n+2)` -/
-def P15913545470347639770.Spec : Prop :=
-  ∀ n, P15913545470347639770.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P9014652645423205561
-
-`A048491(n+2)+(n+2)*(n-1)`
--/
-
-namespace A250605.P9014652645423205561
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048491 (n + 2) + (n + 2 : ℤ) * ((n : ℤ) - 1)
-
-end
-
-end A250605.P9014652645423205561
-
-namespace A250605
-
-/-- `A048491(n+2)+(n+2)*(n-1)` -/
-def P9014652645423205561.Spec : Prop :=
-  ∀ n, P9014652645423205561.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P14018608900391745149
-
-`A027178(n+2)+(n+2)*(n+3)`
--/
-
-namespace A250605.P14018608900391745149
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027178 (n + 2) + ((n + 2) * (n + 3) : ℤ)
-
-end
-
-end A250605.P14018608900391745149
-
-namespace A250605
-
-/-- `A027178(n+2)+(n+2)*(n+3)` -/
-def P14018608900391745149.Spec : Prop :=
-  ∀ n, P14018608900391745149.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P14909755115565190397
-
-`A053209(n+3)+(n+3)*(n-2)`
--/
-
-namespace A250605.P14909755115565190397
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053209 (n + 3) + (n + 3 : ℤ) * ((n : ℤ) - 2)
-
-end
-
-end A250605.P14909755115565190397
-
-namespace A250605
-
-/-- `A053209(n+3)+(n+3)*(n-2)` -/
-def P14909755115565190397.Spec : Prop :=
-  ∀ n, P14909755115565190397.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P4544503039405049261
-
-`A182464(n)+A014206(n)`
--/
-
-namespace A250605.P4544503039405049261
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182464 n + A014206 n
-
-end
-
-end A250605.P4544503039405049261
-
-namespace A250605
-
-/-- `A182464(n)+A014206(n)` -/
-def P4544503039405049261.Spec : Prop :=
-  ∀ n, P4544503039405049261.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P11258293206509662357
-
-`A002378(n)+A182464(n)+2`
--/
-
-namespace A250605.P11258293206509662357
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002378 n + (A182464 n + 2)
-
-end
-
-end A250605.P11258293206509662357
-
-namespace A250605
-
-/-- `A002378(n)+A182464(n)+2` -/
-def P11258293206509662357.Spec : Prop :=
-  ∀ n, P11258293206509662357.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P16038640898445508203
-
-`A027688(n)+A182464(n)-1`
--/
-
-namespace A250605.P16038640898445508203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A027688 n + (A182464 n - 1)
-
-end
-
-end A250605.P16038640898445508203
-
-namespace A250605
-
-/-- `A027688(n)+A182464(n)-1` -/
-def P16038640898445508203.Spec : Prop :=
-  ∀ n, P16038640898445508203.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P2562046719656275597
-
-`A182464(n)+2*A000124(n)`
--/
-
-namespace A250605.P2562046719656275597
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182464 n + 2 * A000124 n
-
-end
-
-end A250605.P2562046719656275597
-
-namespace A250605
-
-/-- `A182464(n)+2*A000124(n)` -/
-def P2562046719656275597.Spec : Prop :=
-  ∀ n, P2562046719656275597.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P1471206109250545867
-
-`A182464(n)+∑[A233583(2*n+1)]`
--/
-
-namespace A250605.P1471206109250545867
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A233583 (2 * n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182464 n + ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A250605.P1471206109250545867
-
-namespace A250605
-
-/-- `A182464(n)+∑[A233583(2*n+1)]` -/
-def P1471206109250545867.Spec : Prop :=
-  ∀ n, P1471206109250545867.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P8482538006102577568
-
-`A048488(n+1)+A048488(n+2)+n²+n`
--/
-
-namespace A250605.P8482538006102577568
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A048488 (n + 1) + (A048488 (n + 2) + (n ^ 2 + n : ℤ))
-
-end
-
-end A250605.P8482538006102577568
-
-namespace A250605
-
-/-- `A048488(n+1)+A048488(n+2)+n²+n` -/
-def P8482538006102577568.Spec : Prop :=
-  ∀ n, P8482538006102577568.a n = A250605 (n + 1)
 
 end A250605
 
@@ -558,76 +323,50 @@ namespace A250605
 def P15382926687987097352.Spec : Prop :=
   ∀ n, P15382926687987097352.a n = A250605 (n + 1)
 
-end A250605
-
-/-! ## A250605.P2750325538884235154
-
-`A182464(n)+A005843(A000124(n))`
--/
-
-namespace A250605.P2750325538884235154
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A182464 n + A005843 (A000124 n).toNat
-
-end
-
-end A250605.P2750325538884235154
-
-namespace A250605
-
-/-- `A182464(n)+A005843(A000124(n))` -/
-def P2750325538884235154.Spec : Prop :=
-  ∀ n, P2750325538884235154.a n = A250605 (n + 1)
-
-end A250605
-
-/-! ## A250605.P4261916188422225294
-
-`A222404(A000217(n+2))+A027178(n+2)`
--/
-
-namespace A250605.P4261916188422225294
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A222404 (A000217 (n + 2)).toNat + A027178 (n + 2)
-
-end
-
-end A250605.P4261916188422225294
-
-namespace A250605
-
-/-- `A222404(A000217(n+2))+A027178(n+2)` -/
-def P4261916188422225294.Spec : Prop :=
-  ∀ n, P4261916188422225294.a n = A250605 (n + 1)
+theorem P15382926687987097352.correct : P15382926687987097352.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      simp [A250605, Nat.add_sub_cancel, A250605.P15382926687987097352.a, A250605.P10809356307779175444.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 4 =>
+      have h1 := ih (m + 3) (by omega)
+      have h2 := ih (m + 2) (by omega)
+      have h3 := ih (m + 1) (by omega)
+      have h4 := ih m (by omega)
+      simp only [A250605, Nat.add_sub_cancel, A250605.P15382926687987097352.a, A250605.P10809356307779175444.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
+      push_cast at h1 h2 h3 h4 ⊢
+      rw [h1, h2, h3, h4]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A250605
 
 /-!
 # A250606: Number of (n+1) X (3+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing x(i,j)-x(i-1,j) in the j direction.
 
-The programs for A250606, the canonical program `A250606.P14771982227243378016` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250606 has offset 1).
+The programs for A250606, the canonical program `A250606.P8227472187256811688` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250606 has offset 1).
 
 The definition of A250606 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 327 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A250606.P14771982227243378016
+/-! ## A250606.P8227472187256811688
 
-`2^(n+6)+5*(n+1)²+4*(n+1)-16`
+`64*2^n+5*(n+1)²+4*(n+1)-16`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A250606
 
-/-- `2^(n+6)+5*(n+1)²+4*(n+1)-16` -/
-def P14771982227243378016.Spec : Prop :=
-  ∀ n, P14771982227243378016.a n = A250606 (n + 1)
+/-- `64*2^n+5*(n+1)²+4*(n+1)-16` -/
+def P8227472187256811688.Spec : Prop :=
+  ∀ n, P8227472187256811688.a n = A250606 (n + 1)
 
-theorem P14771982227243378016.correct : P14771982227243378016.Spec := by
+theorem P8227472187256811688.correct : P8227472187256811688.Spec := by
   intro n
   simp only [A250606, Nat.add_sub_cancel]
 
@@ -683,14 +422,14 @@ theorem P40475270018186173.correct : P40475270018186173.Spec := by
   | _ n ih =>
     match n with
     | 0 | 1 | 2 | 3 =>
-      simp [A250606, Nat.add_sub_cancel, A250606.P40475270018186173.a, A250606.P14771982227243378016.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      simp [A250606, Nat.add_sub_cancel, A250606.P40475270018186173.a, A250606.P8227472187256811688.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
       try norm_num
     | m + 4 =>
       have h1 := ih (m + 3) (by omega)
       have h2 := ih (m + 2) (by omega)
       have h3 := ih (m + 1) (by omega)
       have h4 := ih m (by omega)
-      simp only [A250606, Nat.add_sub_cancel, A250606.P40475270018186173.a, A250606.P14771982227243378016.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
+      simp only [A250606, Nat.add_sub_cancel, A250606.P40475270018186173.a, A250606.P8227472187256811688.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
       rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
       simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
       push_cast at h1 h2 h3 h4 ⊢
@@ -754,25 +493,25 @@ end A250606
 /-!
 # A250607: Number of (n+1) X (4+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing x(i,j)-x(i-1,j) in the j direction.
 
-The programs for A250607, the canonical program `A250607.P17620801154883643399` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250607 has offset 1).
+The programs for A250607, the canonical program `A250607.P17725678331929918653` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250607 has offset 1).
 
 The definition of A250607 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 326 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A250607.P17620801154883643399
+/-! ## A250607.P17725678331929918653
 
-`2^n*100+16*(n+1)²+22*(n+1)-18`
+`100*2^n+16*(n+1)²+22*(n+1)-18`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A250607
 
-/-- `2^n*100+16*(n+1)²+22*(n+1)-18` -/
-def P17620801154883643399.Spec : Prop :=
-  ∀ n, P17620801154883643399.a n = A250607 (n + 1)
+/-- `100*2^n+16*(n+1)²+22*(n+1)-18` -/
+def P17725678331929918653.Spec : Prop :=
+  ∀ n, P17725678331929918653.a n = A250607 (n + 1)
 
-theorem P17620801154883643399.correct : P17620801154883643399.Spec := by
+theorem P17725678331929918653.correct : P17725678331929918653.Spec := by
   intro n
   simp only [A250607, Nat.add_sub_cancel]
 
@@ -830,25 +569,25 @@ end A250607
 /-!
 # A250608: Number of (n+1) X (5+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing x(i,j)-x(i-1,j) in the j direction.
 
-The programs for A250608, the canonical program `A250608.P13429432614612304132` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250608 has offset 1).
+The programs for A250608, the canonical program `A250608.P10006167449874516969` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250608 has offset 1).
 
 The definition of A250608 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 326 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A250608.P13429432614612304132
+/-! ## A250608.P10006167449874516969
 
-`2^n*144+42*(n+1)²+69*(n+1)-8`
+`144*2^n+42*(n+1)²+69*(n+1)-8`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A250608
 
-/-- `2^n*144+42*(n+1)²+69*(n+1)-8` -/
-def P13429432614612304132.Spec : Prop :=
-  ∀ n, P13429432614612304132.a n = A250608 (n + 1)
+/-- `144*2^n+42*(n+1)²+69*(n+1)-8` -/
+def P10006167449874516969.Spec : Prop :=
+  ∀ n, P10006167449874516969.a n = A250608 (n + 1)
 
-theorem P13429432614612304132.correct : P13429432614612304132.Spec := by
+theorem P10006167449874516969.correct : P10006167449874516969.Spec := by
   intro n
   simp only [A250608, Nat.add_sub_cancel]
 
@@ -906,25 +645,25 @@ end A250608
 /-!
 # A250609: Number of (n+1) X (6+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing x(i,j)-x(i-1,j) in the j direction.
 
-The programs for A250609, the canonical program `A250609.P14194046863702151292` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250609 has offset 1).
+The programs for A250609, the canonical program `A250609.P17530561266331158023` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250609 has offset 1).
 
 The definition of A250609 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 325 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A250609.P14194046863702151292
+/-! ## A250609.P17530561266331158023
 
-`2^n*196+99*(n+1)²+(n+1)*177+30`
+`196*2^n+99*(n+1)²+177*(n+1)+30`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A250609
 
-/-- `2^n*196+99*(n+1)²+(n+1)*177+30` -/
-def P14194046863702151292.Spec : Prop :=
-  ∀ n, (P14194046863702151292.a n : ℤ) = A250609 (n + 1)
+/-- `196*2^n+99*(n+1)²+177*(n+1)+30` -/
+def P17530561266331158023.Spec : Prop :=
+  ∀ n, (P17530561266331158023.a n : ℤ) = A250609 (n + 1)
 
-theorem P14194046863702151292.correct : P14194046863702151292.Spec := by
+theorem P17530561266331158023.correct : P17530561266331158023.Spec := by
   intro n
   simp only [A250609, Nat.add_sub_cancel]
 
@@ -959,25 +698,25 @@ end A250609
 /-!
 # A250610: Number of (n+1) X (7+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing x(i,j)-x(i-1,j) in the j direction.
 
-The programs for A250610, the canonical program `A250610.P6413514380479576072` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250610 has offset 1).
+The programs for A250610, the canonical program `A250610.P11073064587794010919` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250610 has offset 1).
 
 The definition of A250610 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 325 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A250610.P6413514380479576072
+/-! ## A250610.P11073064587794010919
 
-`2^(n+8)+219*(n+1)²+(n+1)*410+128`
+`128+2^(7+n+1)+410*(n+1)+219*(n+1)²`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A250610
 
-/-- `2^(n+8)+219*(n+1)²+(n+1)*410+128` -/
-def P6413514380479576072.Spec : Prop :=
-  ∀ n, (P6413514380479576072.a n : ℤ) = A250610 (n + 1)
+/-- `128+2^(7+n+1)+410*(n+1)+219*(n+1)²` -/
+def P11073064587794010919.Spec : Prop :=
+  ∀ n, (P11073064587794010919.a n : ℤ) = A250610 (n + 1)
 
-theorem P6413514380479576072.correct : P6413514380479576072.Spec := by
+theorem P11073064587794010919.correct : P11073064587794010919.Spec := by
   intro n
   simp only [A250610, Nat.add_sub_cancel]
 
@@ -3605,27 +3344,68 @@ end A250652
 /-!
 # A250653: Number of (n+1)X(5+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250653, the canonical program `A250653.P13517741643408062147` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250653 has offset 1).
+The programs for A250653, the canonical program `A250653.P15395283541703789085` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250653 has offset 1).
 
 The definition of A250653 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 327 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A250653.P13517741643408062147
+/-! ## A250653.P15395283541703789085
 
-`22+27*∑[2^n]`
+`27*2^(n+1)-5`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A250653
 
-/-- `22+27*∑[2^n]` -/
-def P13517741643408062147.Spec : Prop :=
-  ∀ n, (P13517741643408062147.a n : ℤ) = A250653 (n + 1)
+/-- `27*2^(n+1)-5` -/
+def P15395283541703789085.Spec : Prop :=
+  ∀ n, P15395283541703789085.a n = A250653 (n + 1)
 
-theorem P13517741643408062147.correct : P13517741643408062147.Spec := by
+theorem P15395283541703789085.correct : P15395283541703789085.Spec := by
   intro n
   simp only [A250653, Nat.add_sub_cancel]
+
+end A250653
+
+/-! ## A250653.P8025378056242857068
+
+`3*a(n-1)-2*a(n-2)` with `a(0)=49, a(1)=103`
+-/
+
+namespace A250653.P8025378056242857068
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [49, 103] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2)
+
+end
+
+end A250653.P8025378056242857068
+
+namespace A250653
+
+/-- `3*a(n-1)-2*a(n-2)` -/
+def P8025378056242857068.Spec : Prop :=
+  ∀ n, P8025378056242857068.a n = A250653 (n + 1)
+
+theorem P8025378056242857068.correct : P8025378056242857068.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 =>
+      simp [A250653, Nat.add_sub_cancel, A250653.P8025378056242857068.a, A250653.P15395283541703789085.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 2 =>
+      have h1 := ih (m + 1) (by omega)
+      have h2 := ih m (by omega)
+      simp only [A250653, Nat.add_sub_cancel, A250653.P8025378056242857068.a, A250653.P15395283541703789085.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
+      push_cast at h1 h2 ⊢
+      rw [h1, h2]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A250653
 
@@ -3649,6 +3429,23 @@ namespace A250653
 /-- `2*a(n-1)+5` -/
 def P12153577547360173137.Spec : Prop :=
   ∀ n, (P12153577547360173137.a n : ℤ) = A250653 (n + 1)
+
+theorem P12153577547360173137.correct : P12153577547360173137.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 =>
+      simp [A250653, Nat.add_sub_cancel, A250653.P12153577547360173137.a, A250653.P15395283541703789085.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 1 =>
+      have h1 := ih m (by omega)
+      simp only [A250653, Nat.add_sub_cancel, A250653.P12153577547360173137.a, A250653.P15395283541703789085.a, SequenceMachineLib.memo_apply] at h1 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
+      push_cast at h1 ⊢
+      rw [h1]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A250653
 
@@ -3698,6 +3495,12 @@ namespace A250653
 /-- `A304387(1+n)` -/
 def P14855536266158941615.Spec : Prop :=
   ∀ n, P14855536266158941615.a n = A250653 (n + 1)
+
+theorem P14855536266158941615.correct : P14855536266158941615.Spec := by
+  intro n
+  simp only [A250653, Nat.add_sub_cancel, A250653.P14855536266158941615.a, A250653.P15395283541703789085.a, A304387, A304387.P6746975513748740161.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A250653
 
@@ -3802,50 +3605,73 @@ end A250653
 /-!
 # A250654: Number of (n+1) X (6+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250654, the canonical program `A250654.P2885090058342799525` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250654 has offset 1).
+The programs for A250654, the canonical program `A250654.P5230803088626083405` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250654 has offset 1).
 
 The definition of A250654 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 327 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A250654.P2885090058342799525
+/-! ## A250654.P5230803088626083405
 
-`70*2^n-6`
+`ogf((64-58x)/(1-3x+2x^2))`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A250654
 
-/-- `70*2^n-6` -/
-def P2885090058342799525.Spec : Prop :=
-  ∀ n, P2885090058342799525.a n = A250654 (n + 1)
+/-- `ogf((64-58x)/(1-3x+2x^2))` -/
+def P5230803088626083405.Spec : Prop :=
+  ∀ n, P5230803088626083405.a n = A250654 (n + 1)
 
-theorem P2885090058342799525.correct : P2885090058342799525.Spec := by
+theorem P5230803088626083405.correct : P5230803088626083405.Spec := by
   intro n
   simp only [A250654, Nat.add_sub_cancel]
 
 end A250654
 
-/-! ## A250654.P5230803088626083405
+/-! ## A250654.P18051801203334396755
 
-`ogf((64-58x)/(1-3x+2x^2))`
+`2^n*36+(5*2^n-1)*6+2^(n+2)`
 -/
 
-namespace A250654.P5230803088626083405
+namespace A250654.P18051801203334396755
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [64, -58] [1, -3, 2] n
+  (2 ^ n * 36 : ℤ) + ((5 * 2 ^ n : ℤ) - 1) * 6 + (2 ^ (n + 2) : ℤ)
 
 end
 
-end A250654.P5230803088626083405
+end A250654.P18051801203334396755
 
 namespace A250654
 
-/-- `ogf((64-58x)/(1-3x+2x^2))` -/
-def P5230803088626083405.Spec : Prop :=
-  ∀ n, P5230803088626083405.a n = A250654 (n + 1)
+/-- `2^n*36+(5*2^n-1)*6+2^(n+2)` -/
+def P18051801203334396755.Spec : Prop :=
+  ∀ n, P18051801203334396755.a n = A250654 (n + 1)
+
+end A250654
+
+/-! ## A250654.P9583625482658592993
+
+`3*a(n-1)-2*a(n-2)` with `a(0)=64, a(1)=134`
+-/
+
+namespace A250654.P9583625482658592993
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [64, 134] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2)
+
+end
+
+end A250654.P9583625482658592993
+
+namespace A250654
+
+/-- `3*a(n-1)-2*a(n-2)` -/
+def P9583625482658592993.Spec : Prop :=
+  ∀ n, P9583625482658592993.a n = A250654 (n + 1)
 
 end A250654
 
@@ -3869,23 +3695,6 @@ namespace A250654
 /-- `2*(3+a(n-1))` -/
 def P1790549277304397872.Spec : Prop :=
   ∀ n, (P1790549277304397872.a n : ℤ) = A250654 (n + 1)
-
-theorem P1790549277304397872.correct : P1790549277304397872.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A250654, Nat.add_sub_cancel, A250654.P1790549277304397872.a, A250654.P2885090058342799525.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A250654, Nat.add_sub_cancel, A250654.P1790549277304397872.a, A250654.P2885090058342799525.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A250654
 
@@ -3961,70 +3770,12 @@ namespace A250654
 def P9157292715918781648.Spec : Prop :=
   ∀ n, (P9157292715918781648.a n : ℤ) = A250654 (n + 1)
 
-theorem P9157292715918781648.correct : P9157292715918781648.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A250654, Nat.add_sub_cancel, A250654.P9157292715918781648.a, A250654.P2885090058342799525.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A250654, Nat.add_sub_cancel, A250654.P9157292715918781648.a, A250654.P2885090058342799525.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
-
-end A250654
-
-/-! ## A250654.P9583625482658592993
-
-`3*a(n-1)-2*a(n-2)` with `a(0)=64, a(1)=134`
--/
-
-namespace A250654.P9583625482658592993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [64, 134] fun n a =>
-  3 * a (n - 1) - 2 * a (n - 2)
-
-end
-
-end A250654.P9583625482658592993
-
-namespace A250654
-
-/-- `3*a(n-1)-2*a(n-2)` -/
-def P9583625482658592993.Spec : Prop :=
-  ∀ n, P9583625482658592993.a n = A250654 (n + 1)
-
-theorem P9583625482658592993.correct : P9583625482658592993.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 =>
-      simp [A250654, Nat.add_sub_cancel, A250654.P9583625482658592993.a, A250654.P2885090058342799525.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 2 =>
-      have h1 := ih (m + 1) (by omega)
-      have h2 := ih m (by omega)
-      simp only [A250654, Nat.add_sub_cancel, A250654.P9583625482658592993.a, A250654.P2885090058342799525.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
-      push_cast at h1 h2 ⊢
-      rw [h1, h2]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
-
 end A250654
 
 /-!
 # A250655: Number of (n+1) X (7+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250655, the canonical program `A250655.P9668757011835179204` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250655 has offset 1).
+The programs for A250655, the canonical program `A250655.P80028470227986854` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250655 has offset 1).
 
 The definition of A250655 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 326 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4032,17 +3783,9 @@ The definition of A250655 is `conjectured`: the Lean definition is a formula tha
 /-! ## A250655.P80028470227986854
 
 `ogf((81-74x)/(1-3x+2x^2))`
+
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A250655.P80028470227986854
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [81, -74] [1, -3, 2] n
-
-end
-
-end A250655.P80028470227986854
 
 namespace A250655
 
@@ -4050,47 +3793,9 @@ namespace A250655
 def P80028470227986854.Spec : Prop :=
   ∀ n, P80028470227986854.a n = A250655 (n + 1)
 
-end A250655
-
-/-! ## A250655.P9668757011835179204
-
-`∑[44*2^n]+37`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A250655
-
-/-- `∑[44*2^n]+37` -/
-def P9668757011835179204.Spec : Prop :=
-  ∀ n, (P9668757011835179204.a n : ℤ) = A250655 (n + 1)
-
-theorem P9668757011835179204.correct : P9668757011835179204.Spec := by
+theorem P80028470227986854.correct : P80028470227986854.Spec := by
   intro n
   simp only [A250655, Nat.add_sub_cancel]
-
-end A250655
-
-/-! ## A250655.P16467426842295574865
-
-`2*(a(n-1)+3)+1` with `a(0)=81`
--/
-
-namespace A250655.P16467426842295574865
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [81] fun n a =>
-  2 * (a (n - 1) + 3) + 1
-
-end
-
-end A250655.P16467426842295574865
-
-namespace A250655
-
-/-- `2*(a(n-1)+3)+1` -/
-def P16467426842295574865.Spec : Prop :=
-  ∀ n, (P16467426842295574865.a n : ℤ) = A250655 (n + 1)
 
 end A250655
 
@@ -4114,6 +3819,52 @@ namespace A250655
 /-- `3*a(n-1)-2*a(n-2)` -/
 def P14061480374335666850.Spec : Prop :=
   ∀ n, P14061480374335666850.a n = A250655 (n + 1)
+
+end A250655
+
+/-! ## A250655.P11906728481142094567
+
+`2^n*49+(5*2^n-1)*7+2^(n+2)`
+-/
+
+namespace A250655.P11906728481142094567
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n * 49 : ℤ) + ((5 * 2 ^ n : ℤ) - 1) * 7 + (2 ^ (n + 2) : ℤ)
+
+end
+
+end A250655.P11906728481142094567
+
+namespace A250655
+
+/-- `2^n*49+(5*2^n-1)*7+2^(n+2)` -/
+def P11906728481142094567.Spec : Prop :=
+  ∀ n, P11906728481142094567.a n = A250655 (n + 1)
+
+end A250655
+
+/-! ## A250655.P16467426842295574865
+
+`2*(a(n-1)+3)+1` with `a(0)=81`
+-/
+
+namespace A250655.P16467426842295574865
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [81] fun n a =>
+  2 * (a (n - 1) + 3) + 1
+
+end
+
+end A250655.P16467426842295574865
+
+namespace A250655
+
+/-- `2*(a(n-1)+3)+1` -/
+def P16467426842295574865.Spec : Prop :=
+  ∀ n, (P16467426842295574865.a n : ℤ) = A250655 (n + 1)
 
 end A250655
 
@@ -4212,25 +3963,25 @@ end A250655
 /-!
 # A250657: Number of (3+1)X(n+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250657, the canonical program `A250657.P17179254391650021029` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250657 has offset 1).
+The programs for A250657, the canonical program `A250657.P3307041040459966666` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250657 has offset 1).
 
 The definition of A250657 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A250657.P17179254391650021029
+/-! ## A250657.P3307041040459966666
 
-`∑[8*n+23]+16`
+`4*(n+1)²+19*(n+1)+16`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A250657
 
-/-- `∑[8*n+23]+16` -/
-def P17179254391650021029.Spec : Prop :=
-  ∀ n, (P17179254391650021029.a n : ℤ) = A250657 (n + 1)
+/-- `4*(n+1)²+19*(n+1)+16` -/
+def P3307041040459966666.Spec : Prop :=
+  ∀ n, (P3307041040459966666.a n : ℤ) = A250657 (n + 1)
 
-theorem P17179254391650021029.correct : P17179254391650021029.Spec := by
+theorem P3307041040459966666.correct : P3307041040459966666.Spec := by
   intro n
   simp only [A250657, Nat.add_sub_cancel]
 
@@ -4336,6 +4087,24 @@ namespace A250657
 /-- `floor(a(n-1)+a(n-1)+8-a(n-2))` -/
 def P7192469537012886912.Spec : Prop :=
   ∀ n, P7192469537012886912.a n = A250657 (n + 1)
+
+theorem P7192469537012886912.correct : P7192469537012886912.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 =>
+      simp [A250657, Nat.add_sub_cancel, A250657.P7192469537012886912.a, A250657.P3307041040459966666.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 2 =>
+      have h1 := ih (m + 1) (by omega)
+      have h2 := ih m (by omega)
+      simp only [A250657, Nat.add_sub_cancel, A250657.P7192469537012886912.a, A250657.P3307041040459966666.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
+      push_cast at h1 h2 ⊢
+      rw [h1, h2]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A250657
 
@@ -4541,7 +4310,7 @@ end A250657
 /-!
 # A250658: Number of (4+1) X (n+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250658, the canonical program `A250658.P8137009109840460398` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250658 has offset 1).
+The programs for A250658, the canonical program `A250658.P12525471161855872583` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250658 has offset 1).
 
 The definition of A250658 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4549,17 +4318,9 @@ The definition of A250658 is `conjectured`: the Lean definition is a formula tha
 /-! ## A250658.P12525471161855872583
 
 `ogf((79-95x+32x^2)/(1-3x+3x^2-x^3))`
+
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A250658.P12525471161855872583
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [79, -95, 32] [1, -3, 3, -1] n
-
-end
-
-end A250658.P12525471161855872583
 
 namespace A250658
 
@@ -4567,24 +4328,32 @@ namespace A250658
 def P12525471161855872583.Spec : Prop :=
   ∀ n, P12525471161855872583.a n = A250658 (n + 1)
 
+theorem P12525471161855872583.correct : P12525471161855872583.Spec := by
+  intro n
+  simp only [A250658, Nat.add_sub_cancel]
+
 end A250658
 
-/-! ## A250658.P8137009109840460398
+/-! ## A250658.P1560619900725300945
 
-`16*(∑[n+3]+2)-(n+1)`
-
-The canonical program, it is in `Seq.B000.C039`.
+`8*(n+1)²+39*(n+1)+32`
 -/
+
+namespace A250658.P1560619900725300945
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  8 * (n + 1) ^ 2 + 39 * (n + 1) + 32
+
+end
+
+end A250658.P1560619900725300945
 
 namespace A250658
 
-/-- `16*(∑[n+3]+2)-(n+1)` -/
-def P8137009109840460398.Spec : Prop :=
-  ∀ n, P8137009109840460398.a n = A250658 (n + 1)
-
-theorem P8137009109840460398.correct : P8137009109840460398.Spec := by
-  intro n
-  simp only [A250658, Nat.add_sub_cancel]
+/-- `8*(n+1)²+39*(n+1)+32` -/
+def P1560619900725300945.Spec : Prop :=
+  ∀ n, (P1560619900725300945.a n : ℤ) = A250658 (n + 1)
 
 end A250658
 
@@ -4724,7 +4493,7 @@ end A250658
 /-!
 # A250659: Number of (5+1) X (n+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250659, the canonical program `A250659.P2148775415370082525` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250659 has offset 1).
+The programs for A250659, the canonical program `A250659.P14101645898004072326` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250659 has offset 1).
 
 The definition of A250659 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4732,17 +4501,9 @@ The definition of A250659 is `conjectured`: the Lean definition is a formula tha
 /-! ## A250659.P14101645898004072326
 
 `ogf((159-191x+64x^2)/(1-3x+3x^2-x^3))`
+
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A250659.P14101645898004072326
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [159, -191, 64] [1, -3, 3, -1] n
-
-end
-
-end A250659.P14101645898004072326
 
 namespace A250659
 
@@ -4750,24 +4511,55 @@ namespace A250659
 def P14101645898004072326.Spec : Prop :=
   ∀ n, P14101645898004072326.a n = A250659 (n + 1)
 
+theorem P14101645898004072326.correct : P14101645898004072326.Spec := by
+  intro n
+  simp only [A250659, Nat.add_sub_cancel]
+
 end A250659
 
-/-! ## A250659.P2148775415370082525
+/-! ## A250659.P3051639238593034552
 
-`(n+2)*(16*(n+5)-1)+1`
-
-The canonical program, it is in `Seq.B000.C039`.
+`16*(n+1)²+79*(n+1)+64`
 -/
+
+namespace A250659.P3051639238593034552
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  16 * (n + 1) ^ 2 + 79 * (n + 1) + 64
+
+end
+
+end A250659.P3051639238593034552
 
 namespace A250659
 
-/-- `(n+2)*(16*(n+5)-1)+1` -/
-def P2148775415370082525.Spec : Prop :=
-  ∀ n, P2148775415370082525.a n = A250659 (n + 1)
+/-- `16*(n+1)²+79*(n+1)+64` -/
+def P3051639238593034552.Spec : Prop :=
+  ∀ n, (P3051639238593034552.a n : ℤ) = A250659 (n + 1)
 
-theorem P2148775415370082525.correct : P2148775415370082525.Spec := by
-  intro n
-  simp only [A250659, Nat.add_sub_cancel]
+end A250659
+
+/-! ## A250659.P12799925188434350410
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=159, a(1)=286, a(2)=445`
+-/
+
+namespace A250659.P12799925188434350410
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [159, 286, 445] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A250659.P12799925188434350410
+
+namespace A250659
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P12799925188434350410.Spec : Prop :=
+  ∀ n, P12799925188434350410.a n = A250659 (n + 1)
 
 end A250659
 
@@ -4956,7 +4748,7 @@ end A250659
 /-!
 # A250660: Number of (6+1) X (n+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250660, the canonical program `A250660.P17604842828783188897` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250660 has offset 1).
+The programs for A250660, the canonical program `A250660.P15113403406162750905` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250660 has offset 1).
 
 The definition of A250660 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4964,17 +4756,9 @@ The definition of A250660 is `conjectured`: the Lean definition is a formula tha
 /-! ## A250660.P15113403406162750905
 
 `ogf((319-383x+128x^2)/(1-3x+3x^2-x^3))`
+
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A250660.P15113403406162750905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [319, -383, 128] [1, -3, 3, -1] n
-
-end
-
-end A250660.P15113403406162750905
 
 namespace A250660
 
@@ -4982,24 +4766,32 @@ namespace A250660
 def P15113403406162750905.Spec : Prop :=
   ∀ n, P15113403406162750905.a n = A250660 (n + 1)
 
+theorem P15113403406162750905.correct : P15113403406162750905.Spec := by
+  intro n
+  simp only [A250660, Nat.add_sub_cancel]
+
 end A250660
 
-/-! ## A250660.P17604842828783188897
+/-! ## A250660.P8657093867840067945
 
-`31*(n+1)+32*(n+3)²`
-
-The canonical program, it is in `Seq.B000.C039`.
+`32*(n+1)²+159*(n+1)+128`
 -/
+
+namespace A250660.P8657093867840067945
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  32 * (n + 1) ^ 2 + 159 * (n + 1) + 128
+
+end
+
+end A250660.P8657093867840067945
 
 namespace A250660
 
-/-- `31*(n+1)+32*(n+3)²` -/
-def P17604842828783188897.Spec : Prop :=
-  ∀ n, (P17604842828783188897.a n : ℤ) = A250660 (n + 1)
-
-theorem P17604842828783188897.correct : P17604842828783188897.Spec := by
-  intro n
-  simp only [A250660, Nat.add_sub_cancel]
+/-- `32*(n+1)²+159*(n+1)+128` -/
+def P8657093867840067945.Spec : Prop :=
+  ∀ n, (P8657093867840067945.a n : ℤ) = A250660 (n + 1)
 
 end A250660
 
@@ -5023,25 +4815,6 @@ namespace A250660
 /-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
 def P6832646842369896071.Spec : Prop :=
   ∀ n, P6832646842369896071.a n = A250660 (n + 1)
-
-theorem P6832646842369896071.correct : P6832646842369896071.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 | 2 =>
-      simp [A250660, Nat.add_sub_cancel, A250660.P6832646842369896071.a, A250660.P17604842828783188897.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 3 =>
-      have h1 := ih (m + 2) (by omega)
-      have h2 := ih (m + 1) (by omega)
-      have h3 := ih m (by omega)
-      simp only [A250660, Nat.add_sub_cancel, A250660.P6832646842369896071.a, A250660.P17604842828783188897.a, SequenceMachineLib.memo_apply] at h1 h2 h3 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega, show m + 2 < m + 3 by omega, show m + 1 < m + 3 by omega, show m < m + 3 by omega, ↓reduceIte]
-      push_cast at h1 h2 h3 ⊢
-      rw [h1, h2, h3]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A250660
 
@@ -5175,7 +4948,7 @@ end A250660
 /-!
 # A250661: Number of (7+1) X (n+1) 0..1 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) in the j direction.
 
-The programs for A250661, the canonical program `A250661.P2297438628882799812` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250661 has offset 1).
+The programs for A250661, the canonical program `A250661.P14796329929780912272` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A250661 has offset 1).
 
 The definition of A250661 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5183,17 +4956,9 @@ The definition of A250661 is `conjectured`: the Lean definition is a formula tha
 /-! ## A250661.P14796329929780912272
 
 `ogf((639-767x+256x^2)/(1-3x+3x^2-x^3))`
+
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A250661.P14796329929780912272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [639, -767, 256] [1, -3, 3, -1] n
-
-end
-
-end A250661.P14796329929780912272
 
 namespace A250661
 
@@ -5201,24 +4966,32 @@ namespace A250661
 def P14796329929780912272.Spec : Prop :=
   ∀ n, P14796329929780912272.a n = A250661 (n + 1)
 
+theorem P14796329929780912272.correct : P14796329929780912272.Spec := by
+  intro n
+  simp only [A250661, Nat.add_sub_cancel]
+
 end A250661
 
-/-! ## A250661.P2297438628882799812
+/-! ## A250661.P9770252859539275233
 
-`64*(n+1)²+(n+1)*319+256`
-
-The canonical program, it is in `Seq.B000.C039`.
+`64*(n+1)²+319*(n+1)+256`
 -/
+
+namespace A250661.P9770252859539275233
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  64 * (n + 1) ^ 2 + 319 * (n + 1) + 256
+
+end
+
+end A250661.P9770252859539275233
 
 namespace A250661
 
-/-- `64*(n+1)²+(n+1)*319+256` -/
-def P2297438628882799812.Spec : Prop :=
-  ∀ n, (P2297438628882799812.a n : ℤ) = A250661 (n + 1)
-
-theorem P2297438628882799812.correct : P2297438628882799812.Spec := by
-  intro n
-  simp only [A250661, Nat.add_sub_cancel]
+/-- `64*(n+1)²+319*(n+1)+256` -/
+def P9770252859539275233.Spec : Prop :=
+  ∀ n, (P9770252859539275233.a n : ℤ) = A250661 (n + 1)
 
 end A250661
 

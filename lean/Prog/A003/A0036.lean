@@ -1653,6 +1653,25 @@ The programs for A003603, the canonical program `A003603.P16957953193221149440` 
 The definition of A003603 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A003603.P16957953193221149440
+
+`abs(floor((n+1)/ϕ)-floor((n+1)*(1/ϕ+1/(-ϕ)^(A035612(n+1)+1))))`
+
+The canonical program, it is in `Seq.B004.C000`.
+-/
+
+namespace A003603
+
+/-- `abs(floor((n+1)/ϕ)-floor((n+1)*(1/ϕ+1/(-ϕ)^(A035612(n+1)+1))))` -/
+def P16957953193221149440.Spec : Prop :=
+  ∀ n, P16957953193221149440.a n = A003603 (n + 1)
+
+theorem P16957953193221149440.correct : P16957953193221149440.Spec := by
+  intro n
+  simp only [A003603, Nat.add_sub_cancel]
+
+end A003603
+
 /-! ## A003603.P15709333480102629309
 
 `1+A019586(1+n)`
@@ -1673,25 +1692,6 @@ namespace A003603
 /-- `1+A019586(1+n)` -/
 def P15709333480102629309.Spec : Prop :=
   ∀ n, P15709333480102629309.a n = A003603 (n + 1)
-
-end A003603
-
-/-! ## A003603.P16957953193221149440
-
-`abs(floor((n+1)/ϕ)-floor((n+1)*(1/ϕ+1/(-ϕ)^(A035612(n+1)+1))))`
-
-The canonical program, it is in `Seq.B004.C000`.
--/
-
-namespace A003603
-
-/-- `abs(floor((n+1)/ϕ)-floor((n+1)*(1/ϕ+1/(-ϕ)^(A035612(n+1)+1))))` -/
-def P16957953193221149440.Spec : Prop :=
-  ∀ n, P16957953193221149440.a n = A003603 (n + 1)
-
-theorem P16957953193221149440.correct : P16957953193221149440.Spec := by
-  intro n
-  simp only [A003603, Nat.add_sub_cancel]
 
 end A003603
 
@@ -5244,6 +5244,52 @@ theorem P14143227779044563362.correct : P14143227779044563362.Spec := by
 
 end A003623
 
+/-! ## A003623.P13860049737818365804
+
+`2*A000201(n+1)+n+1`
+-/
+
+namespace A003623.P13860049737818365804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A000201 (n + 1) + (n + 1 : ℤ)
+
+end
+
+end A003623.P13860049737818365804
+
+namespace A003623
+
+/-- `2*A000201(n+1)+n+1` -/
+def P13860049737818365804.Spec : Prop :=
+  ∀ n, P13860049737818365804.a n = A003623 (n + 1)
+
+end A003623
+
+/-! ## A003623.P14438316745221780006
+
+`A000201(n+1)+A001950(n+1)`
+-/
+
+namespace A003623.P14438316745221780006
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000201 (n + 1) + A001950 (n + 1)
+
+end
+
+end A003623.P14438316745221780006
+
+namespace A003623
+
+/-- `A000201(n+1)+A001950(n+1)` -/
+def P14438316745221780006.Spec : Prop :=
+  ∀ n, P14438316745221780006.a n = A003623 (n + 1)
+
+end A003623
+
 /-! ## A003623.P17004402072910711326
 
 `∑[or(1, Δ[floor(ϕ*n)]+2)]`
@@ -5625,52 +5671,6 @@ namespace A003623
 /-- `A075317(n+1)+2+n` -/
 def P17781397920420766875.Spec : Prop :=
   ∀ n, P17781397920420766875.a n = A003623 (n + 1)
-
-end A003623
-
-/-! ## A003623.P13860049737818365804
-
-`2*A000201(n+1)+n+1`
--/
-
-namespace A003623.P13860049737818365804
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A000201 (n + 1) + (n + 1 : ℤ)
-
-end
-
-end A003623.P13860049737818365804
-
-namespace A003623
-
-/-- `2*A000201(n+1)+n+1` -/
-def P13860049737818365804.Spec : Prop :=
-  ∀ n, P13860049737818365804.a n = A003623 (n + 1)
-
-end A003623
-
-/-! ## A003623.P5908467030141058912
-
-`2*A003622(n+1)-(n-1)`
--/
-
-namespace A003623.P5908467030141058912
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A003622 (n + 1) - ((n : ℤ) - 1)
-
-end
-
-end A003623.P5908467030141058912
-
-namespace A003623
-
-/-- `2*A003622(n+1)-(n-1)` -/
-def P5908467030141058912.Spec : Prop :=
-  ∀ n, P5908467030141058912.a n = A003623 (n + 1)
 
 end A003623
 

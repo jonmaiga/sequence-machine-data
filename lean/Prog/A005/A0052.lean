@@ -437,6 +437,29 @@ def P7294900110291293641.Spec : Prop :=
 
 end A005206
 
+/-! ## A005206.P8580639895430764212
+
+`A293688(n)/(n+1)`
+-/
+
+namespace A005206.P8580639895430764212
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A293688 n : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A005206.P8580639895430764212
+
+namespace A005206
+
+/-- `A293688(n)/(n+1)` -/
+def P8580639895430764212.Spec : Prop :=
+  ∀ n, P8580639895430764212.a n = (A005206 n : ℚ)
+
+end A005206
+
 /-! ## A005206.P3133733646565590084
 
 `fp[floor(ϕ*(n+1))]`
@@ -832,29 +855,6 @@ namespace A005206
 /-- `ceil((n+1)/ϕ-and(1, 2*n+1))` -/
 def P15344899869893636662.Spec : Prop :=
   ∀ n, P15344899869893636662.a n = A005206 n
-
-end A005206
-
-/-! ## A005206.P14681559461153123228
-
-`ceil((n+1)/ϕ-xor(2*n+1, 2*n))`
--/
-
-namespace A005206.P14681559461153123228
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(n + 1 : ℝ) / Real.goldenRatio - (Nat.xor (2 * n + 1) (2 * n) : ℝ)⌉
-
-end
-
-end A005206.P14681559461153123228
-
-namespace A005206
-
-/-- `ceil((n+1)/ϕ-xor(2*n+1, 2*n))` -/
-def P14681559461153123228.Spec : Prop :=
-  ∀ n, P14681559461153123228.a n = A005206 n
 
 end A005206
 

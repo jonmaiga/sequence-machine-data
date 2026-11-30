@@ -3545,6 +3545,29 @@ theorem P13017439659545968632.correct : P13017439659545968632.Spec := by
 
 end A295045
 
+/-! ## A295045.P10756812420990211082
+
+`2*a(n-1)+a(n-2)+a(n-3)-a(n-4)` with `a(0)=3, a(1)=8, a(2)=19, a(3)=48`
+-/
+
+namespace A295045.P10756812420990211082
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 8, 19, 48] fun n a =>
+  2 * a (n - 1) + a (n - 2) + a (n - 3) - a (n - 4)
+
+end
+
+end A295045.P10756812420990211082
+
+namespace A295045
+
+/-- `2*a(n-1)+a(n-2)+a(n-3)-a(n-4)` -/
+def P10756812420990211082.Spec : Prop :=
+  ∀ n, P10756812420990211082.a n = A295045 (n + 1)
+
+end A295045
+
 /-! ## A295045.P711820531208744210
 
 `2*a(n-1)+a(n-2)+a(n-3)-a(n-4)` with `a(0)=3, a(1)=8, a(2)=19, a(3)=48`
@@ -3617,32 +3640,6 @@ namespace A295045
 /-- `A295379(∑[n+1]+2)` -/
 def P13825698869277364692.Spec : Prop :=
   ∀ n, P13825698869277364692.a n = A295045 (n + 1)
-
-end A295045
-
-/-! ## A295045.P8020058251647097606
-
-`A297457(∑[n+2])`
--/
-
-namespace A295045.P8020058251647097606
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A297457 (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A295045.P8020058251647097606
-
-namespace A295045
-
-/-- `A297457(∑[n+2])` -/
-def P8020058251647097606.Spec : Prop :=
-  ∀ n, P8020058251647097606.a n = A295045 (n + 1)
 
 end A295045
 

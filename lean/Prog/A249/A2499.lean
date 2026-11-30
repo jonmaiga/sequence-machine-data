@@ -6044,25 +6044,6 @@ The programs for A249961, the canonical program `A249961.P15568809874548241448` 
 The definition of A249961 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A249961.P15568809874548241448
-
-`3*5*∑[∑[(n+1)^4+n^4]]`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A249961
-
-/-- `3*5*∑[∑[(n+1)^4+n^4]]` -/
-def P15568809874548241448.Spec : Prop :=
-  ∀ n, (P15568809874548241448.a n : ℤ) = A249961 (n + 1)
-
-theorem P15568809874548241448.correct : P15568809874548241448.Spec := by
-  intro n
-  simp only [A249961, Nat.add_sub_cancel]
-
-end A249961
-
 /-! ## A249961.P14003879248918838469
 
 `ogf((15+180x+330x^2+180x^3+15x^4)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
@@ -6083,6 +6064,25 @@ namespace A249961
 /-- `ogf((15+180x+330x^2+180x^3+15x^4)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))` -/
 def P14003879248918838469.Spec : Prop :=
   ∀ n, P14003879248918838469.a n = A249961 (n + 1)
+
+end A249961
+
+/-! ## A249961.P15568809874548241448
+
+`3*5*∑[∑[(n+1)^4+n^4]]`
+
+The canonical program, it is in `Seq.B000.C039`.
+-/
+
+namespace A249961
+
+/-- `3*5*∑[∑[(n+1)^4+n^4]]` -/
+def P15568809874548241448.Spec : Prop :=
+  ∀ n, (P15568809874548241448.a n : ℤ) = A249961 (n + 1)
+
+theorem P15568809874548241448.correct : P15568809874548241448.Spec := by
+  intro n
+  simp only [A249961, Nat.add_sub_cancel]
 
 end A249961
 

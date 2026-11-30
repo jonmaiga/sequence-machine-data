@@ -6577,29 +6577,6 @@ def P17251264142917425172.Spec : Prop :=
 
 end A099923
 
-/-! ## A099923.P86001217788014013
-
-`(floor((-ϕ)^n)+1)^4`
--/
-
-namespace A099923.P86001217788014013
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (⌊(-Real.goldenRatio) ^ n⌋ + 1) ^ 4
-
-end
-
-end A099923.P86001217788014013
-
-namespace A099923
-
-/-- `(floor((-ϕ)^n)+1)^4` -/
-def P86001217788014013.Spec : Prop :=
-  ∀ n, P86001217788014013.a n = A099923 n
-
-end A099923
-
 /-! ## A099923.P1342418183886548901
 
 `ogf((16-79x-164x^2+76x^3+x^4)/(1-5x-15x^2+15x^3+5x^4-x^5))`
@@ -6620,6 +6597,29 @@ namespace A099923
 /-- `ogf((16-79x-164x^2+76x^3+x^4)/(1-5x-15x^2+15x^3+5x^4-x^5))` -/
 def P1342418183886548901.Spec : Prop :=
   ∀ n, P1342418183886548901.a n = A099923 n
+
+end A099923
+
+/-! ## A099923.P86001217788014013
+
+`(floor((-ϕ)^n)+1)^4`
+-/
+
+namespace A099923.P86001217788014013
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (⌊(-Real.goldenRatio) ^ n⌋ + 1) ^ 4
+
+end
+
+end A099923.P86001217788014013
+
+namespace A099923
+
+/-- `(floor((-ϕ)^n)+1)^4` -/
+def P86001217788014013.Spec : Prop :=
+  ∀ n, P86001217788014013.a n = A099923 n
 
 end A099923
 
@@ -10093,6 +10093,12 @@ namespace A099945
 /-- `4*(A250653(n+1)-2)` -/
 def P11276936412007796054.Spec : Prop :=
   ∀ n, P11276936412007796054.a n = A099945 (n + 3)
+
+theorem P11276936412007796054.correct : P11276936412007796054.Spec := by
+  intro n
+  simp only [A099945, Nat.add_sub_cancel, A099945.P11276936412007796054.a, A099945.P11683637956752618556.a, A250653, A250653.P15395283541703789085.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A099945
 

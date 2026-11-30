@@ -5860,6 +5860,29 @@ The programs for A357081, the canonical program `A357081.P11726809610074408140` 
 The definition of A357081 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 100 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A357081.P1001797878278701486
+
+`A087165(n+1)+2`
+-/
+
+namespace A357081.P1001797878278701486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087165 (n + 1) + 2
+
+end
+
+end A357081.P1001797878278701486
+
+namespace A357081
+
+/-- `A087165(n+1)+2` -/
+def P1001797878278701486.Spec : Prop :=
+  ∀ n, P1001797878278701486.a n = A357081 n
+
+end A357081
+
 /-! ## A357081.P11726809610074408140
 
 `Δ[a(floor(3*n/4))+n]+2` with `a(0)=0`
@@ -5876,29 +5899,6 @@ def P11726809610074408140.Spec : Prop :=
 theorem P11726809610074408140.correct : P11726809610074408140.Spec := by
   intro n
   simp only [A357081]
-
-end A357081
-
-/-! ## A357081.P6198151055457669631
-
-`A087165(1+n)+2`
--/
-
-namespace A357081.P6198151055457669631
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087165 (1 + n) + 2
-
-end
-
-end A357081.P6198151055457669631
-
-namespace A357081
-
-/-- `A087165(1+n)+2` -/
-def P6198151055457669631.Spec : Prop :=
-  ∀ n, P6198151055457669631.a n = A357081 n
 
 end A357081
 

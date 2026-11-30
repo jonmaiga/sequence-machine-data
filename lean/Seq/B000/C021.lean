@@ -28301,37 +28301,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 299 terms. -/
 def A121781.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A121782.P375458588776598247
+/-! ## A121782.P12029668431150300008
 
-`∑[2+4*∑[n]]*∑[n]`
+`ogf((8x+18x^2+12x^3+2x^4)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
 -/
 
-namespace A121782.P375458588776598247
+namespace A121782.P12029668431150300008
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 + 4 * (∑ j ∈ Finset.range (n + 1), f2 j)
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) * (∑ j ∈ Finset.range (n + 1), f3 j)
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 8, 18, 12, 2] [1, -6, 15, -20, 15, -6, 1] n
 
 end
 
-end A121782.P375458588776598247
+end A121782.P12029668431150300008
 
 noncomputable section
 
 /-- A121782: Series expansion for mean-squared radius of gyration of rectangles on square lattice.
 
-Offset 1, canonical program `A121782.P375458588776598247`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 1, canonical program `A121782.P12029668431150300008`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A121782 (n : ℕ) : ℤ :=
-  (A121782.P375458588776598247.a (n - 1) : ℤ)
+  A121782.P12029668431150300008.a (n - 1)
 
 end
 

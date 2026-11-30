@@ -8913,25 +8913,6 @@ The programs for A081769, the canonical program `A081769.P1839311465366829947` i
 The definition of A081769 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A081769.P1839311465366829947
-
-`∑[3*A092910(n)-4]`
-
-The canonical program, it is in `Seq.B004.C001`.
--/
-
-namespace A081769
-
-/-- `∑[3*A092910(n)-4]` -/
-def P1839311465366829947.Spec : Prop :=
-  ∀ n, P1839311465366829947.a n = A081769 (n + 1)
-
-theorem P1839311465366829947.correct : P1839311465366829947.Spec := by
-  intro n
-  simp only [A081769, Nat.add_sub_cancel]
-
-end A081769
-
 /-! ## A081769.P10790096422358637323
 
 `5*(n+1)+3*A073089(n+2)`
@@ -8952,6 +8933,25 @@ namespace A081769
 /-- `5*(n+1)+3*A073089(n+2)` -/
 def P10790096422358637323.Spec : Prop :=
   ∀ n, P10790096422358637323.a n = A081769 (n + 1)
+
+end A081769
+
+/-! ## A081769.P1839311465366829947
+
+`∑[3*A092910(n)-4]`
+
+The canonical program, it is in `Seq.B004.C001`.
+-/
+
+namespace A081769
+
+/-- `∑[3*A092910(n)-4]` -/
+def P1839311465366829947.Spec : Prop :=
+  ∀ n, P1839311465366829947.a n = A081769 (n + 1)
+
+theorem P1839311465366829947.correct : P1839311465366829947.Spec := by
+  intro n
+  simp only [A081769, Nat.add_sub_cancel]
 
 end A081769
 

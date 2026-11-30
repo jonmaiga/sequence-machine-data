@@ -8228,34 +8228,34 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(row(n), 2*col(n))*C(2*col(n), col(n))` (program `A089627.P9777895427098058840`, by `A089627.P9777895427098058840.correct`). Lean does not check the parsing of the name. -/
 def A089627.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A089649.P3060232908605830797
+/-! ## A089649.P4056918874364938918
 
-`a(n-1)+a(floor((n+2)/3)-1)` with `a(0)=1`
+`a(n-1)+a(floor((n+2)/3)-1)` with `a(0)=1, a(1)=2`
 
 The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
 
-namespace A089649.P3060232908605830797
+namespace A089649.P4056918874364938918
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n a =>
   a (n - 1) + a (⌊(n + 2 : ℚ) / 3⌋ - 1).toNat
 
 end
 
-end A089649.P3060232908605830797
+end A089649.P4056918874364938918
 
 noncomputable section
 
 /-- A089649: a(1)=1, a(2)=2, a(n) = a(n-1) + a(floor((n+1)/3)).
 
-Offset 1, canonical program `A089649.P3060232908605830797`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(floor((n+2)/3)-1)` (program `A089649.P3060232908605830797`, by `A089649.P3060232908605830797.correct`). Lean does not check the parsing of the name. -/
+Offset 1, canonical program `A089649.P4056918874364938918`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(floor((n+2)/3)-1)` (program `A089649.P4056918874364938918`, by `A089649.P4056918874364938918.correct`). Lean does not check the parsing of the name. -/
 def A089649 (n : ℕ) : ℤ :=
-  (A089649.P3060232908605830797.a (n - 1) : ℤ)
+  (A089649.P4056918874364938918.a (n - 1) : ℤ)
 
 end
 
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(floor((n+2)/3)-1)` (program `A089649.P3060232908605830797`, by `A089649.P3060232908605830797.correct`). Lean does not check the parsing of the name. -/
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(floor((n+2)/3)-1)` (program `A089649.P4056918874364938918`, by `A089649.P4056918874364938918.correct`). Lean does not check the parsing of the name. -/
 def A089649.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A089683.P15359965128311871597
@@ -27515,28 +27515,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. -/
 def A088153.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A088333.P16429257888312640545
+/-! ## A088333.P18292271710616315416
 
-`1+(a(n-1)+3)%(n+1)` with `a(0)=1`
+`(a(n-1)+3)%(n+1)+1` with `a(0)=1`
 -/
 
-namespace A088333.P16429257888312640545
+namespace A088333.P18292271710616315416
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  1 + (a (n - 1) + 3) % (n + 1)
+  (a (n - 1) + 3) % (n + 1) + 1
 
 end
 
-end A088333.P16429257888312640545
+end A088333.P18292271710616315416
 
 noncomputable section
 
 /-- A088333: A version of Josephus problem: a(n) is the surviving integer under the following elimination process. Arrange 1,2,3,...,n in a circle, increasing clockwise. Starting with i=1, delete the integer 3 places clockwise from i. Repeat, counting 3 places from the next undeleted integer, until only one integer remains.
 
-Offset 1, canonical program `A088333.P16429257888312640545`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 1, canonical program `A088333.P18292271710616315416`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A088333 (n : ℕ) : ℤ :=
-  (A088333.P16429257888312640545.a (n - 1) : ℤ)
+  (A088333.P18292271710616315416.a (n - 1) : ℤ)
 
 end
 

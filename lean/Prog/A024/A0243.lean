@@ -32,7 +32,6 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
@@ -55,7 +54,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -10401,6 +10400,29 @@ theorem P8523660482394333050.correct : P8523660482394333050.Spec := by
 
 end A024385
 
+/-! ## A024385.P2596618084299057107
+
+`2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` with `a(0)=0, a(1)=3, a(2)=9, a(3)=16, a(4)=25, a(5)=36, a(6)=49, a(7)=64`
+-/
+
+namespace A024385.P2596618084299057107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 3, 9, 16, 25, 36, 49, 64] fun n a =>
+  2 * a (n - 1) - a (n - 2) + a (n - 6) - 2 * a (n - 7) + a (n - 8)
+
+end
+
+end A024385.P2596618084299057107
+
+namespace A024385
+
+/-- `2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` -/
+def P2596618084299057107.Spec : Prop :=
+  ∀ n, P2596618084299057107.a n = A024385 (n + 1)
+
+end A024385
+
 /-! ## A024385.P12741936962529547024
 
 `record[n²-round(11*n/6)]`
@@ -10473,29 +10495,6 @@ namespace A024385
 /-- `round(∑[2*n]+or(1, 7*n)/6)` -/
 def P16470849981813581327.Spec : Prop :=
   ∀ n, P16470849981813581327.a n = A024385 (n + 1)
-
-end A024385
-
-/-! ## A024385.P2596618084299057107
-
-`2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` with `a(0)=0, a(1)=3, a(2)=9, a(3)=16, a(4)=25, a(5)=36, a(6)=49, a(7)=64`
--/
-
-namespace A024385.P2596618084299057107
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 3, 9, 16, 25, 36, 49, 64] fun n a =>
-  2 * a (n - 1) - a (n - 2) + a (n - 6) - 2 * a (n - 7) + a (n - 8)
-
-end
-
-end A024385.P2596618084299057107
-
-namespace A024385
-
-/-- `2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` -/
-def P2596618084299057107.Spec : Prop :=
-  ∀ n, P2596618084299057107.a n = A024385 (n + 1)
 
 end A024385
 

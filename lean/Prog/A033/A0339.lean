@@ -21,6 +21,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -13594,6 +13595,151 @@ def P5712085755059972127.Spec : Prop :=
 
 end A033996
 
+/-! ## A033996.P5710155109185639985
+
+`A016754(n)-1`
+-/
+
+namespace A033996.P5710155109185639985
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016754 n - 1
+
+end
+
+end A033996.P5710155109185639985
+
+namespace A033996
+
+/-- `A016754(n)-1` -/
+def P5710155109185639985.Spec : Prop :=
+  ∀ n, P5710155109185639985.a n = A033996 n
+
+theorem P5710155109185639985.correct : P5710155109185639985.Spec := by
+  intro n
+  simp only [A033996, Nat.add_sub_cancel, A033996.P5710155109185639985.a, A033996.P3972738276246908348.a, A016754, A016754.P2987865549988322084.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A033996
+
+/-! ## A033996.P10525127391952363840
+
+`A049598(n)-A046092(n)`
+-/
+
+namespace A033996.P10525127391952363840
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049598 n - A046092 n
+
+end
+
+end A033996.P10525127391952363840
+
+namespace A033996
+
+/-- `A049598(n)-A046092(n)` -/
+def P10525127391952363840.Spec : Prop :=
+  ∀ n, P10525127391952363840.a n = A033996 n
+
+theorem P10525127391952363840.correct : P10525127391952363840.Spec := by
+  intro n
+  simp only [A033996, Nat.add_sub_cancel, A033996.P10525127391952363840.a, A033996.P3972738276246908348.a, A046092, A046092.P16411658895297056450.a, A049598, A049598.P15670095646145140517.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A033996
+
+/-! ## A033996.P7685131954598455387
+
+`A124080(n)-A002378(n)`
+-/
+
+namespace A033996.P7685131954598455387
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124080 n - A002378 n
+
+end
+
+end A033996.P7685131954598455387
+
+namespace A033996
+
+/-- `A124080(n)-A002378(n)` -/
+def P7685131954598455387.Spec : Prop :=
+  ∀ n, P7685131954598455387.a n = A033996 n
+
+theorem P7685131954598455387.correct : P7685131954598455387.Spec := by
+  intro n
+  simp only [A033996, Nat.add_sub_cancel, A033996.P7685131954598455387.a, A033996.P3972738276246908348.a, A002378, A002378.P6342434596694243671.a, A124080, A124080.P13908832204994963490.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A033996
+
+/-! ## A033996.P3246128200497699423
+
+`A056220(n)+A056220(n+1)`
+-/
+
+namespace A033996.P3246128200497699423
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056220 n + A056220 (n + 1)
+
+end
+
+end A033996.P3246128200497699423
+
+namespace A033996
+
+/-- `A056220(n)+A056220(n+1)` -/
+def P3246128200497699423.Spec : Prop :=
+  ∀ n, P3246128200497699423.a n = A033996 n
+
+theorem P3246128200497699423.correct : P3246128200497699423.Spec := by
+  intro n
+  simp only [A033996, Nat.add_sub_cancel, A033996.P3246128200497699423.a, A033996.P3972738276246908348.a, A056220, A056220.P5045014962229294692.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A033996
+
+/-! ## A033996.P10177899218123011412
+
+`A000578(n+1)-A152618(n)`
+-/
+
+namespace A033996.P10177899218123011412
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000578 (n + 1) - A152618 n
+
+end
+
+end A033996.P10177899218123011412
+
+namespace A033996
+
+/-- `A000578(n+1)-A152618(n)` -/
+def P10177899218123011412.Spec : Prop :=
+  ∀ n, P10177899218123011412.a n = A033996 n
+
+theorem P10177899218123011412.correct : P10177899218123011412.Spec := by
+  intro n
+  simp only [A033996, Nat.add_sub_cancel, A033996.P10177899218123011412.a, A033996.P3972738276246908348.a, A000578, A000578.P12162961755414704816.a, A152618, A152618.P5109371313770539411.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A033996
+
 /-! ## A033996.P667261753636725124
 
 `∑[lcm(2, 8*n)]`
@@ -13897,136 +14043,6 @@ namespace A033996
 /-- `filter[n², gcd(2, #)]-1` -/
 def P921620428184963655.Spec : Prop :=
   ∀ n, P921620428184963655.a n = A033996 n
-
-end A033996
-
-/-! ## A033996.P3047206926394611418
-
-`filter[n², and(1, #)]-1`
--/
-
-namespace A033996.P3047206926394611418
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (SequenceMachineLib.nth (fun j => Nat.land 1 (f1 j) = 1) n) : ℤ) - 1
-
-end
-
-end A033996.P3047206926394611418
-
-namespace A033996
-
-/-- `filter[n², and(1, #)]-1` -/
-def P3047206926394611418.Spec : Prop :=
-  ∀ n, P3047206926394611418.a n = A033996 n
-
-end A033996
-
-/-! ## A033996.P2537597251985318638
-
-`record[n*(xor(1, n)-3)]`
--/
-
-namespace A033996.P2537597251985318638
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * ((Nat.xor 1 n : ℤ) - 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A033996.P2537597251985318638
-
-namespace A033996
-
-/-- `record[n*(xor(1, n)-3)]` -/
-def P2537597251985318638.Spec : Prop :=
-  ∀ n, P2537597251985318638.a n = A033996 n
-
-end A033996
-
-/-! ## A033996.P1750043716676486170
-
-`or(1, Δ[n²]²)-1`
--/
-
-namespace A033996.P1750043716676486170
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2) - 1
-
-end
-
-end A033996.P1750043716676486170
-
-namespace A033996
-
-/-- `or(1, Δ[n²]²)-1` -/
-def P1750043716676486170.Spec : Prop :=
-  ∀ n, P1750043716676486170.a n = A033996 n
-
-end A033996
-
-/-! ## A033996.P9269361720568913702
-
-`∑[ogf(8x/(1-2x+x^2))]`
--/
-
-namespace A033996.P9269361720568913702
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 8] [1, -2, 1] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A033996.P9269361720568913702
-
-namespace A033996
-
-/-- `∑[ogf(8x/(1-2x+x^2))]` -/
-def P9269361720568913702.Spec : Prop :=
-  ∀ n, P9269361720568913702.a n = A033996 n
-
-end A033996
-
-/-! ## A033996.P2075608859652330423
-
-`abs(∑[a(n-1)-8])` with `a(0)=0`
--/
-
-namespace A033996.P2075608859652330423
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0] fun n f1 =>
-  f1 (n - 1) - 8
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  |∑ j ∈ Finset.range (n + 1), f1 j|
-
-end
-
-end A033996.P2075608859652330423
-
-namespace A033996
-
-/-- `abs(∑[a(n-1)-8])` -/
-def P2075608859652330423.Spec : Prop :=
-  ∀ n, P2075608859652330423.a n = A033996 n
 
 end A033996
 

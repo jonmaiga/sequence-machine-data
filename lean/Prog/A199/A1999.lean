@@ -556,6 +556,52 @@ The programs for A199910, the canonical program `A199910.P7269308452235231587` i
 The definition of A199910 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A199910.P9766264590498040966
+
+`ogf((6+6x^2)/(1-2x+x^2-x^3+2x^4-x^5))`
+-/
+
+namespace A199910.P9766264590498040966
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [6, 0, 6] [1, -2, 1, -1, 2, -1] n
+
+end
+
+end A199910.P9766264590498040966
+
+namespace A199910
+
+/-- `ogf((6+6x^2)/(1-2x+x^2-x^3+2x^4-x^5))` -/
+def P9766264590498040966.Spec : Prop :=
+  ∀ n, P9766264590498040966.a n = A199910 (n + 1)
+
+end A199910
+
+/-! ## A199910.P9481813156537436275
+
+`2*a(n-1)-a(n-2)+a(n-3)-2*a(n-4)+a(n-5)` with `a(0)=6, a(1)=12, a(2)=24, a(3)=42, a(4)=60`
+-/
+
+namespace A199910.P9481813156537436275
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [6, 12, 24, 42, 60] fun n a =>
+  2 * a (n - 1) - a (n - 2) + a (n - 3) - 2 * a (n - 4) + a (n - 5)
+
+end
+
+end A199910.P9481813156537436275
+
+namespace A199910
+
+/-- `2*a(n-1)-a(n-2)+a(n-3)-2*a(n-4)+a(n-5)` -/
+def P9481813156537436275.Spec : Prop :=
+  ∀ n, P9481813156537436275.a n = A199910 (n + 1)
+
+end A199910
+
 /-! ## A199910.P7269308452235231587
 
 `∑[∑[lcm(6, 1-n%3)]]`
@@ -765,29 +811,6 @@ namespace A199910
 /-- `6*ceil((n+3)/(3*acot(n)))` -/
 def P3833223566434768837.Spec : Prop :=
   ∀ n, P3833223566434768837.a n = A199910 (n + 1)
-
-end A199910
-
-/-! ## A199910.P9766264590498040966
-
-`ogf((6+6x^2)/(1-2x+x^2-x^3+2x^4-x^5))`
--/
-
-namespace A199910.P9766264590498040966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [6, 0, 6] [1, -2, 1, -1, 2, -1] n
-
-end
-
-end A199910.P9766264590498040966
-
-namespace A199910
-
-/-- `ogf((6+6x^2)/(1-2x+x^2-x^3+2x^4-x^5))` -/
-def P9766264590498040966.Spec : Prop :=
-  ∀ n, P9766264590498040966.a n = A199910 (n + 1)
 
 end A199910
 
@@ -1050,29 +1073,6 @@ namespace A199910
 /-- `6*round((n+1)/sin(3/(n+2)))` -/
 def P110520625468032573.Spec : Prop :=
   ∀ n, P110520625468032573.a n = A199910 (n + 1)
-
-end A199910
-
-/-! ## A199910.P14543913187554247241
-
-`6*floor((n+1)/tanh(3/(n+2)))`
--/
-
-namespace A199910.P14543913187554247241
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * ⌊(n + 1 : ℝ) / Real.tanh (3 / (n + 2 : ℚ) : ℝ)⌋
-
-end
-
-end A199910.P14543913187554247241
-
-namespace A199910
-
-/-- `6*floor((n+1)/tanh(3/(n+2)))` -/
-def P14543913187554247241.Spec : Prop :=
-  ∀ n, P14543913187554247241.a n = A199910 (n + 1)
 
 end A199910
 

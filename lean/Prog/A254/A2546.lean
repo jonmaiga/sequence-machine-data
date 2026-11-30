@@ -10415,38 +10415,6 @@ The programs for A254699, the canonical program `A254699.P12697951345263652245` 
 The definition of A254699 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A254699.P1075478640768368326
-
-`Δ[Δ[n*∑[n]*C(n+2, 3)]]`
--/
-
-namespace A254699.P1075478640768368326
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n * (∑ j ∈ Finset.range (n + 1), f3 j) * Nat.choose (n + 2) 3
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f2 (n + 1) : ℤ) - (f2 n : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A254699.P1075478640768368326
-
-namespace A254699
-
-/-- `Δ[Δ[n*∑[n]*C(n+2, 3)]]` -/
-def P1075478640768368326.Spec : Prop :=
-  ∀ n, P1075478640768368326.a n = A254699 (n + 1)
-
-end A254699
-
 /-! ## A254699.P4599492890567391591
 
 `ogf((22+23x+19x^2-5x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
@@ -10482,6 +10450,38 @@ namespace A254699
 /-- `5/2*(n+1)^4+20/3*(n+1)^3+15/2*(n+1)²+13/3*(n+1)+1` -/
 def P12697951345263652245.Spec : Prop :=
   ∀ n, P12697951345263652245.a n = (A254699 (n + 1) : ℚ)
+
+end A254699
+
+/-! ## A254699.P1075478640768368326
+
+`Δ[Δ[n*∑[n]*C(n+2, 3)]]`
+-/
+
+namespace A254699.P1075478640768368326
+noncomputable section
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n * (∑ j ∈ Finset.range (n + 1), f3 j) * Nat.choose (n + 2) 3
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (f2 (n + 1) : ℤ) - (f2 n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A254699.P1075478640768368326
+
+namespace A254699
+
+/-- `Δ[Δ[n*∑[n]*C(n+2, 3)]]` -/
+def P1075478640768368326.Spec : Prop :=
+  ∀ n, P1075478640768368326.a n = A254699 (n + 1)
 
 end A254699
 

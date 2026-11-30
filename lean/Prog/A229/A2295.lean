@@ -312,6 +312,29 @@ def P454331169577776956.Spec : Prop :=
 
 end A229504
 
+/-! ## A229504.P13659461511405021169
+
+`8*a(n-1)-16*a(n-2)` with `a(0)=0, a(1)=6`
+-/
+
+namespace A229504.P13659461511405021169
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 6] fun n a =>
+  8 * a (n - 1) - 16 * a (n - 2)
+
+end
+
+end A229504.P13659461511405021169
+
+namespace A229504
+
+/-- `8*a(n-1)-16*a(n-2)` -/
+def P13659461511405021169.Spec : Prop :=
+  ∀ n, P13659461511405021169.a n = A229504 (n + 1)
+
+end A229504
+
 /-! ## A229504.P2747489987517325719
 
 `record[Δ[(-2)^n]]*n`
@@ -715,29 +738,6 @@ namespace A229504
 /-- `n*A002023(n)/4` -/
 def P11189843011115420396.Spec : Prop :=
   ∀ n, P11189843011115420396.a n = (A229504 (n + 1) : ℚ)
-
-end A229504
-
-/-! ## A229504.P56798590182925525
-
-`A036289(2*n)-A057711(2*n)`
--/
-
-namespace A229504.P56798590182925525
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A036289 (2 * n) - A057711 (2 * n)
-
-end
-
-end A229504.P56798590182925525
-
-namespace A229504
-
-/-- `A036289(2*n)-A057711(2*n)` -/
-def P56798590182925525.Spec : Prop :=
-  ∀ n, P56798590182925525.a n = A229504 (n + 1)
 
 end A229504
 
@@ -6260,6 +6260,29 @@ def P580077573078693646.Spec : Prop :=
 
 end A229572
 
+/-! ## A229572.P8016494874038051544
+
+`4*a(n-1)-4*a(n-2)` with `a(0)=1, a(1)=6, a(2)=26`
+-/
+
+namespace A229572.P8016494874038051544
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 6, 26] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2)
+
+end
+
+end A229572.P8016494874038051544
+
+namespace A229572
+
+/-- `4*a(n-1)-4*a(n-2)` -/
+def P8016494874038051544.Spec : Prop :=
+  ∀ n, P8016494874038051544.a n = A229572 (n + 1)
+
+end A229572
+
 /-! ## A229572.P1512390002542289883
 
 `A135092(n)+2*a(n-1)` with `a(0)=1, a(1)=6`
@@ -6487,29 +6510,6 @@ namespace A229572
 /-- `(A008706(n)+A004273(n))*A011782(n)` -/
 def P11858276232233356875.Spec : Prop :=
   ∀ n, P11858276232233356875.a n = A229572 (n + 1)
-
-end A229572
-
-/-! ## A229572.P8016494874038051544
-
-`4*a(n-1)-4*a(n-2)` with `a(0)=1, a(1)=6, a(2)=26`
--/
-
-namespace A229572.P8016494874038051544
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 6, 26] fun n a =>
-  4 * a (n - 1) - 4 * a (n - 2)
-
-end
-
-end A229572.P8016494874038051544
-
-namespace A229572
-
-/-- `4*a(n-1)-4*a(n-2)` -/
-def P8016494874038051544.Spec : Prop :=
-  ∀ n, P8016494874038051544.a n = A229572 (n + 1)
 
 end A229572
 
@@ -7344,49 +7344,26 @@ theorem P3206840737242883942.correct : P3206840737242883942.Spec := by
 
 end A229581
 
-/-! ## A229581.P1370211761538829859
+/-! ## A229581.P12220190829909074105
 
-`(n/3+n+1)*2*6^n`
+`2^(n+1)*3^(n-1)*(4*n+3)`
 -/
 
-namespace A229581.P1370211761538829859
+namespace A229581.P12220190829909074105
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n : ℚ) / 3 + (n + 1 : ℚ)) * (2 * 6 ^ n : ℚ)
+  (2 ^ (n + 1) : ℚ) * (3 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * (4 * n + 3 : ℚ)
 
 end
 
-end A229581.P1370211761538829859
+end A229581.P12220190829909074105
 
 namespace A229581
 
-/-- `(n/3+n+1)*2*6^n` -/
-def P1370211761538829859.Spec : Prop :=
-  ∀ n, P1370211761538829859.a n = (A229581 (n + 1) : ℚ)
-
-end A229581
-
-/-! ## A229581.P3625017520698438778
-
-`A203232(2*n+1)+A053469(n+1)`
--/
-
-namespace A229581.P3625017520698438778
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A203232 (2 * n + 1) + A053469 (n + 1)
-
-end
-
-end A229581.P3625017520698438778
-
-namespace A229581
-
-/-- `A203232(2*n+1)+A053469(n+1)` -/
-def P3625017520698438778.Spec : Prop :=
-  ∀ n, P3625017520698438778.a n = A229581 (n + 1)
+/-- `2^(n+1)*3^(n-1)*(4*n+3)` -/
+def P12220190829909074105.Spec : Prop :=
+  ∀ n, P12220190829909074105.a n = (A229581 (n + 1) : ℚ)
 
 end A229581
 
@@ -7410,6 +7387,29 @@ namespace A229581
 /-- `12*a(n-1)-36*a(n-2)` -/
 def P9151143345683525607.Spec : Prop :=
   ∀ n, P9151143345683525607.a n = A229581 (n + 1)
+
+end A229581
+
+/-! ## A229581.P3625017520698438778
+
+`A203232(2*n+1)+A053469(n+1)`
+-/
+
+namespace A229581.P3625017520698438778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A203232 (2 * n + 1) + A053469 (n + 1)
+
+end
+
+end A229581.P3625017520698438778
+
+namespace A229581
+
+/-- `A203232(2*n+1)+A053469(n+1)` -/
+def P3625017520698438778.Spec : Prop :=
+  ∀ n, P3625017520698438778.a n = A229581 (n + 1)
 
 end A229581
 
@@ -8914,6 +8914,29 @@ The programs for A229598, the canonical program `A229598.P10624151354738347624` 
 The definition of A229598 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A229598.P4019549354206368400
+
+`ogf((1-x+3x^2+3x^3-x^4+x^5)/(1-x-2x^3+2x^4+x^6-x^7))`
+-/
+
+namespace A229598.P4019549354206368400
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -1, 3, 3, -1, 1] [1, -1, 0, -2, 2, 0, 1, -1] n
+
+end
+
+end A229598.P4019549354206368400
+
+namespace A229598
+
+/-- `ogf((1-x+3x^2+3x^3-x^4+x^5)/(1-x-2x^3+2x^4+x^6-x^7))` -/
+def P4019549354206368400.Spec : Prop :=
+  ∀ n, P4019549354206368400.a n = A229598 (n + 2)
+
+end A229598
+
 /-! ## A229598.P4700232372002510596
 
 `(1+n)*Δ[ceil(∑[n/3])]`
@@ -9065,29 +9088,6 @@ namespace A229598
 /-- `(n+1)*Δ[a(n-3)+n-1]` -/
 def P15609504835284356821.Spec : Prop :=
   ∀ n, P15609504835284356821.a n = A229598 (n + 2)
-
-end A229598
-
-/-! ## A229598.P4019549354206368400
-
-`ogf((1-x+3x^2+3x^3-x^4+x^5)/(1-x-2x^3+2x^4+x^6-x^7))`
--/
-
-namespace A229598.P4019549354206368400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -1, 3, 3, -1, 1] [1, -1, 0, -2, 2, 0, 1, -1] n
-
-end
-
-end A229598.P4019549354206368400
-
-namespace A229598
-
-/-- `ogf((1-x+3x^2+3x^3-x^4+x^5)/(1-x-2x^3+2x^4+x^6-x^7))` -/
-def P4019549354206368400.Spec : Prop :=
-  ∀ n, P4019549354206368400.a n = A229598 (n + 2)
 
 end A229598
 

@@ -616,6 +616,25 @@ The programs for A303416, the canonical program `A303416.P7099389972717451502` i
 The definition of A303416 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 111 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A303416.P7099389972717451502
+
+`7*a(n-1)+6*a(n-2)+8*a(n-3)` with `a(0)=4, a(1)=32, a(2)=252`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A303416
+
+/-- `7*a(n-1)+6*a(n-2)+8*a(n-3)` -/
+def P7099389972717451502.Spec : Prop :=
+  ∀ n, (P7099389972717451502.a n : ℤ) = A303416 (n + 1)
+
+theorem P7099389972717451502.correct : P7099389972717451502.Spec := by
+  intro n
+  simp only [A303416, Nat.add_sub_cancel]
+
+end A303416
+
 /-! ## A303416.P5158279090369130191
 
 `ogf((4+4x+4x^2)/(1-7x-6x^2-8x^3))`
@@ -636,25 +655,6 @@ namespace A303416
 /-- `ogf((4+4x+4x^2)/(1-7x-6x^2-8x^3))` -/
 def P5158279090369130191.Spec : Prop :=
   ∀ n, P5158279090369130191.a n = A303416 (n + 1)
-
-end A303416
-
-/-! ## A303416.P7099389972717451502
-
-`7*a(n-1)+6*a(n-2)+8*a(n-3)` with `a(0)=4, a(1)=32, a(2)=252`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A303416
-
-/-- `7*a(n-1)+6*a(n-2)+8*a(n-3)` -/
-def P7099389972717451502.Spec : Prop :=
-  ∀ n, (P7099389972717451502.a n : ℤ) = A303416 (n + 1)
-
-theorem P7099389972717451502.correct : P7099389972717451502.Spec := by
-  intro n
-  simp only [A303416, Nat.add_sub_cancel]
 
 end A303416
 

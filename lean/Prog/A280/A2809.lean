@@ -4449,12 +4449,12 @@ The programs for A280955, the canonical program `A280955.P2465458272490337908` i
 The definition of A280955 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 146 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A280955.P9640564194951523834
+/-! ## A280955.P16558354948449048630
 
-`ogf((-2-x+2x^2+x^3)/(-1+4x+4x^2+x^3))`
+`ogf((2+x-2x^2-x^3)/(1-4x-4x^2-x^3))`
 -/
 
-namespace A280955.P9640564194951523834
+namespace A280955.P16558354948449048630
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -4462,13 +4462,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A280955.P9640564194951523834
+end A280955.P16558354948449048630
 
 namespace A280955
 
-/-- `ogf((-2-x+2x^2+x^3)/(-1+4x+4x^2+x^3))` -/
-def P9640564194951523834.Spec : Prop :=
-  ∀ n, P9640564194951523834.a n = A280955 (n + 1)
+/-- `ogf((2+x-2x^2-x^3)/(1-4x-4x^2-x^3))` -/
+def P16558354948449048630.Spec : Prop :=
+  ∀ n, P16558354948449048630.a n = A280955 (n + 1)
 
 end A280955
 

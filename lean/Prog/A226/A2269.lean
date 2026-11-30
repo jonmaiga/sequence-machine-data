@@ -1778,25 +1778,6 @@ The programs for A226917, the canonical program `A226917.P7871451663691589680` i
 The definition of A226917 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 325 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A226917.P7871451663691589680
-
-`A106472(n)+2*a(n-2)` with `a(0)=1, a(1)=4`
-
-The canonical program, it is in `Seq.B001.C010`.
--/
-
-namespace A226917
-
-/-- `A106472(n)+2*a(n-2)` -/
-def P7871451663691589680.Spec : Prop :=
-  ∀ n, P7871451663691589680.a n = A226917 (n + 2)
-
-theorem P7871451663691589680.correct : P7871451663691589680.Spec := by
-  intro n
-  simp only [A226917, Nat.add_sub_cancel]
-
-end A226917
-
 /-! ## A226917.P5329185199679735053
 
 `ogf((1-5x^2+5x^3)/(1-4x+2x^2+8x^3-8x^4))`
@@ -1840,6 +1821,25 @@ namespace A226917
 /-- `4*a(n-1)-2*a(n-2)-8*a(n-3)+8*a(n-4)` -/
 def P11513808191788555167.Spec : Prop :=
   ∀ n, P11513808191788555167.a n = A226917 (n + 2)
+
+end A226917
+
+/-! ## A226917.P7871451663691589680
+
+`A106472(n)+2*a(n-2)` with `a(0)=1, a(1)=4`
+
+The canonical program, it is in `Seq.B001.C010`.
+-/
+
+namespace A226917
+
+/-- `A106472(n)+2*a(n-2)` -/
+def P7871451663691589680.Spec : Prop :=
+  ∀ n, P7871451663691589680.a n = A226917 (n + 2)
+
+theorem P7871451663691589680.correct : P7871451663691589680.Spec := by
+  intro n
+  simp only [A226917, Nat.add_sub_cancel]
 
 end A226917
 

@@ -102,6 +102,48 @@ The programs for A240001, the canonical program `A240001.P145074708384494669` is
 The definition of A240001 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A240001.P10605879386310939359
+
+`ogf((5-7x+3x^2)/(1-4x+6x^2-4x^3+x^4))`
+-/
+
+namespace A240001.P10605879386310939359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [5, -7, 3] [1, -4, 6, -4, 1] n
+
+end
+
+end A240001.P10605879386310939359
+
+namespace A240001
+
+/-- `ogf((5-7x+3x^2)/(1-4x+6x^2-4x^3+x^4))` -/
+def P10605879386310939359.Spec : Prop :=
+  ∀ n, P10605879386310939359.a n = A240001 (n + 1)
+
+end A240001
+
+/-! ## A240001.P145074708384494669
+
+`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=5, a(1)=13, a(2)=25, a(3)=42`
+
+The canonical program, it is in `Seq.B000.C038`.
+-/
+
+namespace A240001
+
+/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
+def P145074708384494669.Spec : Prop :=
+  ∀ n, P145074708384494669.a n = A240001 (n + 1)
+
+theorem P145074708384494669.correct : P145074708384494669.Spec := by
+  intro n
+  simp only [A240001, Nat.add_sub_cancel]
+
+end A240001
+
 /-! ## A240001.P418828361284922253
 
 `∑[∑[2+n]+3]`
@@ -180,29 +222,6 @@ namespace A240001
 /-- `Δ[C(n+4, 4)+n^2]` -/
 def P6162299588701300119.Spec : Prop :=
   ∀ n, P6162299588701300119.a n = A240001 (n + 1)
-
-end A240001
-
-/-! ## A240001.P10605879386310939359
-
-`ogf((5-7x+3x^2)/(1-4x+6x^2-4x^3+x^4))`
--/
-
-namespace A240001.P10605879386310939359
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [5, -7, 3] [1, -4, 6, -4, 1] n
-
-end
-
-end A240001.P10605879386310939359
-
-namespace A240001
-
-/-- `ogf((5-7x+3x^2)/(1-4x+6x^2-4x^3+x^4))` -/
-def P10605879386310939359.Spec : Prop :=
-  ∀ n, P10605879386310939359.a n = A240001 (n + 1)
 
 end A240001
 
@@ -307,25 +326,6 @@ namespace A240001
 /-- `∑[record[(n-3)²]-(n-1)]/2` -/
 def P8532568989360037879.Spec : Prop :=
   ∀ n, P8532568989360037879.a n = (A240001 (n + 1) : ℚ)
-
-end A240001
-
-/-! ## A240001.P145074708384494669
-
-`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=5, a(1)=13, a(2)=25, a(3)=42`
-
-The canonical program, it is in `Seq.B000.C038`.
--/
-
-namespace A240001
-
-/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
-def P145074708384494669.Spec : Prop :=
-  ∀ n, P145074708384494669.a n = A240001 (n + 1)
-
-theorem P145074708384494669.correct : P145074708384494669.Spec := by
-  intro n
-  simp only [A240001, Nat.add_sub_cancel]
 
 end A240001
 

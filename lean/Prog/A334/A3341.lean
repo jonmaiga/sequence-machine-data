@@ -3767,6 +3767,21 @@ end A334124.P4734196917023542827
 The programs for A334125, there is no canonical definition to state claims against.
 -/
 
+/-! ## A334125.P2514596518326409778
+
+`2*abs(A178738(n+1))`
+-/
+
+namespace A334125.P2514596518326409778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * |A178738 (n + 1)|
+
+end
+
+end A334125.P2514596518326409778
+
 /-! ## A334125.P5016155058954883920
 
 `2*abs(A042980(2*n+1)-A042979(2*n+1))`
@@ -3826,21 +3841,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334125.P4794155553215889884
-
-/-! ## A334125.P4480654694059374624
-
-`A359496(A030032(n))`
--/
-
-namespace A334125.P4480654694059374624
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359496 (A030032 n).toNat
-
-end
-
-end A334125.P4480654694059374624
 
 /-!
 # A334129: Numbers that can be written as a product of one or more consecutive triangular numbers.

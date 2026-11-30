@@ -1157,6 +1157,48 @@ The programs for A016729, the canonical program `A016729.P5716740271180834695` i
 The definition of A016729 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A016729.P6265122841982437147
+
+`ogf((1+x+x^4+x^5-2x^6)/(1-x-x^6+x^7))`
+-/
+
+namespace A016729.P6265122841982437147
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, 0, 0, 1, 1, -2] [1, -1, 0, 0, 0, 0, -1, 1] n
+
+end
+
+end A016729.P6265122841982437147
+
+namespace A016729
+
+/-- `ogf((1+x+x^4+x^5-2x^6)/(1-x-x^6+x^7))` -/
+def P6265122841982437147.Spec : Prop :=
+  ∀ n, P6265122841982437147.a n = A016729 (n + 1)
+
+end A016729
+
+/-! ## A016729.P5716740271180834695
+
+`a(n-1)+a(n-6)-a(n-7)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=2, a(4)=3, a(5)=4, a(6)=3`
+
+The canonical program, it is in `Seq.B000.C003`.
+-/
+
+namespace A016729
+
+/-- `a(n-1)+a(n-6)-a(n-7)` -/
+def P5716740271180834695.Spec : Prop :=
+  ∀ n, P5716740271180834695.a n = A016729 (n + 1)
+
+theorem P5716740271180834695.correct : P5716740271180834695.Spec := by
+  intro n
+  simp only [A016729, Nat.add_sub_cancel]
+
+end A016729
+
 /-! ## A016729.P14962768095486909530
 
 `or(n%2, ceil(n/3))+1`
@@ -1257,48 +1299,6 @@ namespace A016729
 /-- `Δ[comp[or(5, n)]+round(n²/6)]` -/
 def P18028949653688179117.Spec : Prop :=
   ∀ n, P18028949653688179117.a n = A016729 (n + 1)
-
-end A016729
-
-/-! ## A016729.P6265122841982437147
-
-`ogf((1+x+x^4+x^5-2x^6)/(1-x-x^6+x^7))`
--/
-
-namespace A016729.P6265122841982437147
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 0, 0, 1, 1, -2] [1, -1, 0, 0, 0, 0, -1, 1] n
-
-end
-
-end A016729.P6265122841982437147
-
-namespace A016729
-
-/-- `ogf((1+x+x^4+x^5-2x^6)/(1-x-x^6+x^7))` -/
-def P6265122841982437147.Spec : Prop :=
-  ∀ n, P6265122841982437147.a n = A016729 (n + 1)
-
-end A016729
-
-/-! ## A016729.P5716740271180834695
-
-`a(n-1)+a(n-6)-a(n-7)` with `a(0)=1, a(1)=2, a(2)=2, a(3)=2, a(4)=3, a(5)=4, a(6)=3`
-
-The canonical program, it is in `Seq.B000.C003`.
--/
-
-namespace A016729
-
-/-- `a(n-1)+a(n-6)-a(n-7)` -/
-def P5716740271180834695.Spec : Prop :=
-  ∀ n, P5716740271180834695.a n = A016729 (n + 1)
-
-theorem P5716740271180834695.correct : P5716740271180834695.Spec := by
-  intro n
-  simp only [A016729, Nat.add_sub_cancel]
 
 end A016729
 

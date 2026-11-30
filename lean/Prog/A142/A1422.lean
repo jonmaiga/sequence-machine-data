@@ -10113,6 +10113,48 @@ The programs for A142248, the canonical program `A142248.P11630301448832299196` 
 The definition of A142248 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 477 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A142248.P11620280267994481675
+
+`ogf((1+2x+3x^2-3x^4-2x^5)/(1-x-x^2-x^3+x^4+x^5))`
+-/
+
+namespace A142248.P11620280267994481675
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 2, 3, 0, -3, -2] [1, -1, -1, -1, 1, 1] n
+
+end
+
+end A142248.P11620280267994481675
+
+namespace A142248
+
+/-- `ogf((1+2x+3x^2-3x^4-2x^5)/(1-x-x^2-x^3+x^4+x^5))` -/
+def P11620280267994481675.Spec : Prop :=
+  ∀ n, P11620280267994481675.a n = A142248 (n + 1)
+
+end A142248
+
+/-! ## A142248.P11630301448832299196
+
+`a(n-1)+a(n-2)+a(n-3)-a(n-4)-a(n-5)` with `a(0)=1, a(1)=3, a(2)=7, a(3)=11, a(4)=17, a(5)=29`
+
+The canonical program, it is in `Seq.B000.C025`.
+-/
+
+namespace A142248
+
+/-- `a(n-1)+a(n-2)+a(n-3)-a(n-4)-a(n-5)` -/
+def P11630301448832299196.Spec : Prop :=
+  ∀ n, P11630301448832299196.a n = A142248 (n + 1)
+
+theorem P11630301448832299196.correct : P11630301448832299196.Spec := by
+  intro n
+  simp only [A142248, Nat.add_sub_cancel]
+
+end A142248
+
 /-! ## A142248.P11492431434887651058
 
 `or(1, ceil(∑[ϕ^n]))`
@@ -10162,48 +10204,6 @@ namespace A142248
 /-- `record[or(1, round((-sqrt(ϕ))^n)-1)]` -/
 def P3234789559117200301.Spec : Prop :=
   ∀ n, P3234789559117200301.a n = A142248 (n + 1)
-
-end A142248
-
-/-! ## A142248.P11620280267994481675
-
-`ogf((1+2x+3x^2-3x^4-2x^5)/(1-x-x^2-x^3+x^4+x^5))`
--/
-
-namespace A142248.P11620280267994481675
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 2, 3, 0, -3, -2] [1, -1, -1, -1, 1, 1] n
-
-end
-
-end A142248.P11620280267994481675
-
-namespace A142248
-
-/-- `ogf((1+2x+3x^2-3x^4-2x^5)/(1-x-x^2-x^3+x^4+x^5))` -/
-def P11620280267994481675.Spec : Prop :=
-  ∀ n, P11620280267994481675.a n = A142248 (n + 1)
-
-end A142248
-
-/-! ## A142248.P11630301448832299196
-
-`a(n-1)+a(n-2)+a(n-3)-a(n-4)-a(n-5)` with `a(0)=1, a(1)=3, a(2)=7, a(3)=11, a(4)=17, a(5)=29`
-
-The canonical program, it is in `Seq.B000.C025`.
--/
-
-namespace A142248
-
-/-- `a(n-1)+a(n-2)+a(n-3)-a(n-4)-a(n-5)` -/
-def P11630301448832299196.Spec : Prop :=
-  ∀ n, P11630301448832299196.a n = A142248 (n + 1)
-
-theorem P11630301448832299196.correct : P11630301448832299196.Spec := by
-  intro n
-  simp only [A142248, Nat.add_sub_cancel]
 
 end A142248
 

@@ -23752,6 +23752,21 @@ end
 
 end A022165.P8413948694539026557
 
+/-! ## A022165.P7297923491455622670
+
+`6*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=5, a(2)=6, a(3)=26`
+-/
+
+namespace A022165.P7297923491455622670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 6, 26] fun n a =>
+  6 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A022165.P7297923491455622670
+
 /-! ## A022165.P12115318750421045257
 
 `2*round((ϕ+1)*a(n-2))` with `a(0)=1, a(1)=5`
@@ -23796,24 +23811,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5] fun n a =>
 end
 
 end A022165.P18248236461411014056
-
-/-! ## A022165.P15139222076188307747
-
-`∏[(n%2+1)²/a(n-1)+1]` with `a(0)=1`
--/
-
-namespace A022165.P15139222076188307747
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.rec [1] fun n f1 =>
-  (((n % 2 + 1) ^ 2 : ℕ) : ℚ) / f1 (n - 1) + 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A022165.P15139222076188307747
 
 /-!
 # A022166: Triangle of Gaussian binomial coefficients (or q-binomial coefficients) [n,k] for q = 2.

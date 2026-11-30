@@ -2230,6 +2230,29 @@ The programs for A203536, the canonical program `A203536.P12822191672718964706` 
 The definition of A203536 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 190 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A203536.P12987676131054349966
+
+`2*a(n-1)+3*a(n-2)+6*a(n-3)-a(n-4)-a(n-6)` with `a(0)=0, a(1)=4, a(2)=4, a(3)=16, a(4)=64, a(5)=196`
+-/
+
+namespace A203536.P12987676131054349966
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 4, 4, 16, 64, 196] fun n a =>
+  2 * a (n - 1) + 3 * a (n - 2) + 6 * a (n - 3) - a (n - 4) - a (n - 6)
+
+end
+
+end A203536.P12987676131054349966
+
+namespace A203536
+
+/-- `2*a(n-1)+3*a(n-2)+6*a(n-3)-a(n-4)-a(n-6)` -/
+def P12987676131054349966.Spec : Prop :=
+  ∀ n, P12987676131054349966.a n = A203536 (n + 1)
+
+end A203536
+
 /-! ## A203536.P12822191672718964706
 
 `Δ[2*a(n-1)-a(n-4)]²` with `a(0)=1, a(1)=1, a(2)=3, a(3)=5`
@@ -2272,29 +2295,6 @@ namespace A203536
 /-- `∑[a(n-1)+a(n-2)+a(n-3)]²` -/
 def P11954260909955294943.Spec : Prop :=
   ∀ n, (P11954260909955294943.a n : ℤ) = A203536 (n + 1)
-
-end A203536
-
-/-! ## A203536.P12987676131054349966
-
-`2*a(n-1)+3*a(n-2)+6*a(n-3)-a(n-4)-a(n-6)` with `a(0)=0, a(1)=4, a(2)=4, a(3)=16, a(4)=64, a(5)=196`
--/
-
-namespace A203536.P12987676131054349966
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 4, 4, 16, 64, 196] fun n a =>
-  2 * a (n - 1) + 3 * a (n - 2) + 6 * a (n - 3) - a (n - 4) - a (n - 6)
-
-end
-
-end A203536.P12987676131054349966
-
-namespace A203536
-
-/-- `2*a(n-1)+3*a(n-2)+6*a(n-3)-a(n-4)-a(n-6)` -/
-def P12987676131054349966.Spec : Prop :=
-  ∀ n, P12987676131054349966.a n = A203536 (n + 1)
 
 end A203536
 

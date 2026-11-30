@@ -2645,6 +2645,24 @@ end A109515.P5432181956672439940
 The programs for A109516, there is no canonical definition to state claims against.
 -/
 
+/-! ## A109516.P15798387488261672216
+
+`∑{#}[floor(n/2), C(n-#, #)*n^(n-#)]`
+-/
+
+namespace A109516.P15798387488261672216
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℚ) / 2⌋
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, (Nat.choose ((n : ℤ) - (k : ℤ)).toNat k : ℚ) * (n : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)
+
+end
+
+end A109516.P15798387488261672216
+
 /-! ## A109516.P17556329661732580249
 
 `∑{#}[n, n^#*C(#, n-#)]`

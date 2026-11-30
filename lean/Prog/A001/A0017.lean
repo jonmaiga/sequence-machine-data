@@ -596,29 +596,6 @@ def P9615058654281857858.Spec : Prop :=
 
 end A001700
 
-/-! ## A001700.P16644008311273024790
-
-`A128015(2*n)`
--/
-
-namespace A001700.P16644008311273024790
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A128015 (2 * n)
-
-end
-
-end A001700.P16644008311273024790
-
-namespace A001700
-
-/-- `A128015(2*n)` -/
-def P16644008311273024790.Spec : Prop :=
-  ∀ n, P16644008311273024790.a n = A001700 n
-
-end A001700
-
 /-!
 # A001701: Generalized Stirling numbers, [n+2,n]_2.
 
@@ -18345,6 +18322,29 @@ def P15852228597604309560.Spec : Prop :=
 
 end A001787
 
+/-! ## A001787.P18099519164826187117
+
+`4*a(n-1)-4*a(n-2)` with `a(0)=0, a(1)=1`
+-/
+
+namespace A001787.P18099519164826187117
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2)
+
+end
+
+end A001787.P18099519164826187117
+
+namespace A001787
+
+/-- `4*a(n-1)-4*a(n-2)` -/
+def P18099519164826187117.Spec : Prop :=
+  ∀ n, P18099519164826187117.a n = A001787 n
+
+end A001787
+
 /-! ## A001787.P14471631026589809826
 
 `(A000225(n)+A000337(n))/2`
@@ -18707,32 +18707,6 @@ namespace A001787
 /-- `A097067(n+1)` -/
 def P1904057719215194385.Spec : Prop :=
   ∀ n, P1904057719215194385.a n = A001787 n
-
-end A001787
-
-/-! ## A001787.P14100803502880896500
-
-`∑{#}[n-1, C(n-1, #)*n]`
--/
-
-namespace A001787.P14100803502880896500
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1).toNat, Nat.choose ((n : ℤ) - 1).toNat k * n
-
-end
-
-end A001787.P14100803502880896500
-
-namespace A001787
-
-/-- `∑{#}[n-1, C(n-1, #)*n]` -/
-def P14100803502880896500.Spec : Prop :=
-  ∀ n, (P14100803502880896500.a n : ℤ) = A001787 n
 
 end A001787
 

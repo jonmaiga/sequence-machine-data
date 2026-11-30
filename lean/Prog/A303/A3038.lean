@@ -274,6 +274,29 @@ The programs for A303802, the canonical program `A303802.P16876908417009660578` 
 The definition of A303802 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A303802.P7338122095149020044
+
+`2*a(n-1)-a(n-2)+4*a(n-3)-4*a(n-4)` with `a(0)=2, a(1)=5, a(2)=7, a(3)=17, a(4)=35`
+-/
+
+namespace A303802.P7338122095149020044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 5, 7, 17, 35] fun n a =>
+  2 * a (n - 1) - a (n - 2) + 4 * a (n - 3) - 4 * a (n - 4)
+
+end
+
+end A303802.P7338122095149020044
+
+namespace A303802
+
+/-- `2*a(n-1)-a(n-2)+4*a(n-3)-4*a(n-4)` -/
+def P7338122095149020044.Spec : Prop :=
+  ∀ n, P7338122095149020044.a n = A303802 (n + 1)
+
+end A303802
+
 /-! ## A303802.P16876908417009660578
 
 `a(n-1)+4*a(n-3)-2` with `a(0)=2, a(1)=5, a(2)=7, a(3)=17`
@@ -7450,6 +7473,35 @@ The programs for A303890, the canonical program `A303890.P1395429127591676970` i
 The definition of A303890 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 178 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A303890.P16947647148411147866
+
+`3*a(n-1)+a(n-2)+4*a(n-3)+4*a(n-4)` with `a(0)=1, a(1)=7, a(2)=23, a(3)=86`
+-/
+
+namespace A303890.P16947647148411147866
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 7, 23, 86] fun n a =>
+  3 * a (n - 1) + a (n - 2) + 4 * a (n - 3) + 4 * a (n - 4)
+
+end
+
+end A303890.P16947647148411147866
+
+namespace A303890
+
+/-- `3*a(n-1)+a(n-2)+4*a(n-3)+4*a(n-4)` -/
+def P16947647148411147866.Spec : Prop :=
+  ∀ n, (P16947647148411147866.a n : ℤ) = A303890 (n + 1)
+
+theorem P16947647148411147866.correct : P16947647148411147866.Spec := by
+  intro n
+  simp only [A303890, Nat.add_sub_cancel, A303890.P16947647148411147866.a, A303890.P1395429127591676970.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A303890
+
 /-! ## A303890.P1395429127591676970
 
 `3*a(n-1)+a(n-2)+4*a(n-3)+4*a(n-4)` with `a(0)=1, a(1)=7, a(2)=23, a(3)=86`
@@ -7544,32 +7596,6 @@ namespace A303890
 /-- `record[A303896(A278512(n+2))]` -/
 def P13799602024541604246.Spec : Prop :=
   ∀ n, P13799602024541604246.a n = A303890 (n + 1)
-
-end A303890
-
-/-! ## A303890.P12390160801250464168
-
-`record[A010054(n)*A303896(n+2)]`
--/
-
-namespace A303890.P12390160801250464168
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010054 n * A303896 (n + 2)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A303890.P12390160801250464168
-
-namespace A303890
-
-/-- `record[A010054(n)*A303896(n+2)]` -/
-def P12390160801250464168.Spec : Prop :=
-  ∀ n, P12390160801250464168.a n = A303890 (n + 1)
 
 end A303890
 

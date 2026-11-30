@@ -33,6 +33,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -3760,6 +3761,25 @@ The programs for A304421, the canonical program `A304421.P8978201053722482576` i
 The definition of A304421 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 169 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A304421.P8978201053722482576
+
+`3*a(n-1)+3*a(n-2)+2*a(n-3)` with `a(0)=1, a(1)=7, a(2)=25`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A304421
+
+/-- `3*a(n-1)+3*a(n-2)+2*a(n-3)` -/
+def P8978201053722482576.Spec : Prop :=
+  ∀ n, (P8978201053722482576.a n : ℤ) = A304421 (n + 1)
+
+theorem P8978201053722482576.correct : P8978201053722482576.Spec := by
+  intro n
+  simp only [A304421, Nat.add_sub_cancel]
+
+end A304421
+
 /-! ## A304421.P14729597879633673088
 
 `ogf((1+4x+x^2)/(1-3x-3x^2-2x^3))`
@@ -3780,25 +3800,6 @@ namespace A304421
 /-- `ogf((1+4x+x^2)/(1-3x-3x^2-2x^3))` -/
 def P14729597879633673088.Spec : Prop :=
   ∀ n, P14729597879633673088.a n = A304421 (n + 1)
-
-end A304421
-
-/-! ## A304421.P8978201053722482576
-
-`3*a(n-1)+3*a(n-2)+2*a(n-3)` with `a(0)=1, a(1)=7, a(2)=25`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A304421
-
-/-- `3*a(n-1)+3*a(n-2)+2*a(n-3)` -/
-def P8978201053722482576.Spec : Prop :=
-  ∀ n, (P8978201053722482576.a n : ℤ) = A304421 (n + 1)
-
-theorem P8978201053722482576.correct : P8978201053722482576.Spec := by
-  intro n
-  simp only [A304421, Nat.add_sub_cancel]
 
 end A304421
 

@@ -5726,25 +5726,6 @@ The programs for A284181, the canonical program `A284181.P5792355255457260658` i
 The definition of A284181 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A284181.P5792355255457260658
-
-`xor(record[A284245(n)], A000975(n))`
-
-The canonical program, it is in `Seq.B001.C011`.
--/
-
-namespace A284181
-
-/-- `xor(record[A284245(n)], A000975(n))` -/
-def P5792355255457260658.Spec : Prop :=
-  ∀ n, P5792355255457260658.a n = A284181 n
-
-theorem P5792355255457260658.correct : P5792355255457260658.Spec := by
-  intro n
-  simp only [A284181]
-
-end A284181
-
 /-! ## A284181.P12540304737377159233
 
 `ogf((1+x+3x^2+5x^3-3x^4+8x^5-8x^6+4x^7+2x^8+x^9+x^10+16x^13-16x^14)/(1-x-16x^4+16x^5))`
@@ -5765,6 +5746,25 @@ namespace A284181
 /-- `ogf((1+x+3x^2+5x^3-3x^4+8x^5-8x^6+4x^7+2x^8+x^9+x^10+16x^13-16x^14)/(1-x-16x^4+16x^5))` -/
 def P12540304737377159233.Spec : Prop :=
   ∀ n, P12540304737377159233.a n = A284181 n
+
+end A284181
+
+/-! ## A284181.P5792355255457260658
+
+`xor(record[A284245(n)], A000975(n))`
+
+The canonical program, it is in `Seq.B001.C011`.
+-/
+
+namespace A284181
+
+/-- `xor(record[A284245(n)], A000975(n))` -/
+def P5792355255457260658.Spec : Prop :=
+  ∀ n, P5792355255457260658.a n = A284181 n
+
+theorem P5792355255457260658.correct : P5792355255457260658.Spec := by
+  intro n
+  simp only [A284181]
 
 end A284181
 

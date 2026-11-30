@@ -2952,6 +2952,29 @@ The programs for A229838, the canonical program `A229838.P2681916384624365037` i
 The definition of A229838 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A229838.P34319529436124557
+
+`ogf((3+2x+2x^2+x^3+x^4-x^5)/(1-x-x^5+x^6))`
+-/
+
+namespace A229838.P34319529436124557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, 2, 2, 1, 1, -1] [1, -1, 0, 0, 0, -1, 1] n
+
+end
+
+end A229838.P34319529436124557
+
+namespace A229838
+
+/-- `ogf((3+2x+2x^2+x^3+x^4-x^5)/(1-x-x^5+x^6))` -/
+def P34319529436124557.Spec : Prop :=
+  ∀ n, P34319529436124557.a n = A229838 (n + 1)
+
+end A229838
+
 /-! ## A229838.P611473676573671631
 
 `2+comp[and(n+3, n)]`
@@ -3270,29 +3293,6 @@ namespace A229838
 /-- `∑[floor(a(n-5))]` -/
 def P6692146246273072320.Spec : Prop :=
   ∀ n, (P6692146246273072320.a n : ℤ) = A229838 (n + 1)
-
-end A229838
-
-/-! ## A229838.P34319529436124557
-
-`ogf((3+2x+2x^2+x^3+x^4-x^5)/(1-x-x^5+x^6))`
--/
-
-namespace A229838.P34319529436124557
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, 2, 2, 1, 1, -1] [1, -1, 0, 0, 0, -1, 1] n
-
-end
-
-end A229838.P34319529436124557
-
-namespace A229838
-
-/-- `ogf((3+2x+2x^2+x^3+x^4-x^5)/(1-x-x^5+x^6))` -/
-def P34319529436124557.Spec : Prop :=
-  ∀ n, P34319529436124557.a n = A229838 (n + 1)
 
 end A229838
 

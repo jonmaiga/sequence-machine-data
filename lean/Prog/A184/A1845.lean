@@ -6661,25 +6661,6 @@ The programs for A184538, the canonical program `A184538.P14291936130855731406` 
 The definition of A184538 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A184538.P14291936130855731406
-
-`floor(ceil((2*(n+1)²)²/3)/(n+1))`
-
-The canonical program, it is in `Seq.B000.C031`.
--/
-
-namespace A184538
-
-/-- `floor(ceil((2*(n+1)²)²/3)/(n+1))` -/
-def P14291936130855731406.Spec : Prop :=
-  ∀ n, P14291936130855731406.a n = A184538 (n + 1)
-
-theorem P14291936130855731406.correct : P14291936130855731406.Spec := by
-  intro n
-  simp only [A184538, Nat.add_sub_cancel]
-
-end A184538
-
 /-! ## A184538.P6414011701383905418
 
 `ogf((2+5x+9x^2+6x^3+3x^4-2x^6+x^7)/(1-3x+3x^2-2x^3+3x^4-3x^5+x^6))`
@@ -6700,6 +6681,25 @@ namespace A184538
 /-- `ogf((2+5x+9x^2+6x^3+3x^4-2x^6+x^7)/(1-3x+3x^2-2x^3+3x^4-3x^5+x^6))` -/
 def P6414011701383905418.Spec : Prop :=
   ∀ n, P6414011701383905418.a n = A184538 (n + 1)
+
+end A184538
+
+/-! ## A184538.P14291936130855731406
+
+`floor(ceil((2*(n+1)²)²/3)/(n+1))`
+
+The canonical program, it is in `Seq.B000.C031`.
+-/
+
+namespace A184538
+
+/-- `floor(ceil((2*(n+1)²)²/3)/(n+1))` -/
+def P14291936130855731406.Spec : Prop :=
+  ∀ n, P14291936130855731406.a n = A184538 (n + 1)
+
+theorem P14291936130855731406.correct : P14291936130855731406.Spec := by
+  intro n
+  simp only [A184538, Nat.add_sub_cancel]
 
 end A184538
 
@@ -6956,41 +6956,41 @@ def P17130115957643452097.Spec : Prop :=
 
 end A184540
 
-/-! ## A184540.P5493877363627898708
+/-! ## A184540.P17712667010850904812
 
-`(84+(n+1)*149+36*(n+1)²+(n+1)^3)/6`
+`(84+149*(n+1)+36*(n+1)²+(n+1)^3)/6`
 -/
 
-namespace A184540.P5493877363627898708
+namespace A184540.P17712667010850904812
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (84 + (n + 1) * 149 + 36 * (n + 1) ^ 2 + (n + 1) ^ 3 : ℚ) / 6
+  (84 + 149 * (n + 1) + 36 * (n + 1) ^ 2 + (n + 1) ^ 3 : ℚ) / 6
 
 end
 
-end A184540.P5493877363627898708
+end A184540.P17712667010850904812
 
 namespace A184540
 
-/-- `(84+(n+1)*149+36*(n+1)²+(n+1)^3)/6` -/
-def P5493877363627898708.Spec : Prop :=
-  ∀ n, P5493877363627898708.a n = (A184540 (n + 1) : ℚ)
+/-- `(84+149*(n+1)+36*(n+1)²+(n+1)^3)/6` -/
+def P17712667010850904812.Spec : Prop :=
+  ∀ n, P17712667010850904812.a n = (A184540 (n + 1) : ℚ)
 
-theorem P5493877363627898708.correct : P5493877363627898708.Spec := by
+theorem P17712667010850904812.correct : P17712667010850904812.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     match n with
     | 0 | 1 | 2 | 3 =>
-      simp [A184540, Nat.add_sub_cancel, A184540.P5493877363627898708.a, A184540.P13991020522684179685.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      simp [A184540, Nat.add_sub_cancel, A184540.P17712667010850904812.a, A184540.P13991020522684179685.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
       try norm_num
     | m + 4 =>
       have h1 := ih (m + 3) (by omega)
       have h2 := ih (m + 2) (by omega)
       have h3 := ih (m + 1) (by omega)
       have h4 := ih m (by omega)
-      simp only [A184540, Nat.add_sub_cancel, A184540.P5493877363627898708.a, A184540.P13991020522684179685.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
+      simp only [A184540, Nat.add_sub_cancel, A184540.P17712667010850904812.a, A184540.P13991020522684179685.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
       rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
       simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
       push_cast at h1 h2 h3 h4 ⊢

@@ -3873,14 +3873,14 @@ end A088521
 /-!
 # A088522: a(1) = 2; for n > 1, a(n) = (a(n-1) + n) mod prime(n).
 
-The programs for A088522, the canonical program `A088522.P11906078963057081575` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A088522 has offset 1).
+The programs for A088522, the canonical program `A088522.P15008963340697852807` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A088522 has offset 1).
 
-The definition of A088522 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+n+1)%A000040(n+1)` (program `A088522.P11906078963057081575`, by `A088522.P11906078963057081575.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A088522 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+n+1)%A000040(n+1)` (program `A088522.P15008963340697852807`, by `A088522.P15008963340697852807.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A088522.P11906078963057081575
+/-! ## A088522.P15008963340697852807
 
-`(a(n-1)+n+1)%A000040(n+1)` with `a(0)=2`
+`(a(n-1)+n+1)%A000040(n+1)` with `a(0)=2, a(1)=1`
 
 The canonical program, it is in `Seq.B001.C004`.
 -/
@@ -3888,10 +3888,10 @@ The canonical program, it is in `Seq.B001.C004`.
 namespace A088522
 
 /-- `(a(n-1)+n+1)%A000040(n+1)` -/
-def P11906078963057081575.Spec : Prop :=
-  ∀ n, P11906078963057081575.a n = A088522 (n + 1)
+def P15008963340697852807.Spec : Prop :=
+  ∀ n, P15008963340697852807.a n = A088522 (n + 1)
 
-theorem P11906078963057081575.correct : P11906078963057081575.Spec := by
+theorem P15008963340697852807.correct : P15008963340697852807.Spec := by
   intro n
   simp only [A088522, Nat.add_sub_cancel]
 
@@ -3993,12 +3993,6 @@ namespace A088522
 def P4243461261444888335.Spec : Prop :=
   ∀ n, P4243461261444888335.a n = A088522 (n + 1)
 
-theorem P4243461261444888335.correct : P4243461261444888335.Spec := by
-  intro n
-  simp only [A088522, Nat.add_sub_cancel, A088522.P4243461261444888335.a, A088522.P11906078963057081575.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
-
 end A088522
 
 /-! ## A088522.P13095214471061188941
@@ -4053,14 +4047,14 @@ end A088522
 /-!
 # A088523: a(1) = 2; for n > 1, a(n) = (a(n-1) + prime(n)) mod n.
 
-The programs for A088523, the canonical program `A088523.P9671387272913707520` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A088523 has offset 1).
+The programs for A088523, the canonical program `A088523.P12303199110380744159` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A088523 has offset 1).
 
-The definition of A088523 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+A000040(n+1))%(n+1)` (program `A088523.P9671387272913707520`, by `A088523.P9671387272913707520.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A088523 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(a(n-1)+A000040(n+1))%(n+1)` (program `A088523.P12303199110380744159`, by `A088523.P12303199110380744159.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A088523.P9671387272913707520
+/-! ## A088523.P12303199110380744159
 
-`(a(n-1)+A000040(n+1))%(n+1)` with `a(0)=2`
+`(a(n-1)+A000040(n+1))%(n+1)` with `a(0)=2, a(1)=1`
 
 The canonical program, it is in `Seq.B001.C004`.
 -/
@@ -4068,10 +4062,10 @@ The canonical program, it is in `Seq.B001.C004`.
 namespace A088523
 
 /-- `(a(n-1)+A000040(n+1))%(n+1)` -/
-def P9671387272913707520.Spec : Prop :=
-  ∀ n, P9671387272913707520.a n = A088523 (n + 1)
+def P12303199110380744159.Spec : Prop :=
+  ∀ n, P12303199110380744159.a n = A088523 (n + 1)
 
-theorem P9671387272913707520.correct : P9671387272913707520.Spec := by
+theorem P12303199110380744159.correct : P12303199110380744159.Spec := by
   intro n
   simp only [A088523, Nat.add_sub_cancel]
 
@@ -4169,12 +4163,6 @@ namespace A088523
 /-- `(a(n-1)+A052147(n+1)-2)%(n+1)` -/
 def P621084131982381360.Spec : Prop :=
   ∀ n, P621084131982381360.a n = A088523 (n + 1)
-
-theorem P621084131982381360.correct : P621084131982381360.Spec := by
-  intro n
-  simp only [A088523, Nat.add_sub_cancel, A088523.P621084131982381360.a, A088523.P9671387272913707520.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A052147, A052147.P15217781913070555828.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A088523
 
@@ -6070,6 +6058,32 @@ The programs for A088536, the canonical program `A088536.P386780501361076008` is
 
 The definition of A088536 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 110 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A088536.P2494001971021850676
+
+`∑{#}[2*(n+1)-2, (-1)^#*C(n+1+#, #)]`
+-/
+
+namespace A088536.P2494001971021850676
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 * (n + 1) : ℤ) - 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, (-1) ^ k * (Nat.choose (n + 1 + k) k : ℤ)
+
+end
+
+end A088536.P2494001971021850676
+
+namespace A088536
+
+/-- `∑{#}[2*(n+1)-2, (-1)^#*C(n+1+#, #)]` -/
+def P2494001971021850676.Spec : Prop :=
+  ∀ n, P2494001971021850676.a n = A088536 (n + 1)
+
+end A088536
 
 /-! ## A088536.P386780501361076008
 

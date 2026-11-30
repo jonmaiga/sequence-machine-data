@@ -2753,25 +2753,25 @@ end A190034.P11194197245840137864
 /-!
 # A190035: Number of nondecreasing arrangements of n+2 numbers in 0..3 with the last equal to 3 and each after the second equal to the sum of one or two of the preceding three.
 
-The programs for A190035, the canonical program `A190035.P9435894140794674534` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190035 has offset 1).
+The programs for A190035, the canonical program `A190035.P14980386151820840604` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190035 has offset 1).
 
 The definition of A190035 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A190035.P9435894140794674534
+/-! ## A190035.P14980386151820840604
 
-`4+a(n-1)` with `a(0)=5, a(1)=7, a(2)=10`
+`ogf((5-3x+x^2+x^3)/(1-2x+x^2))`
 
 The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A190035
 
-/-- `4+a(n-1)` -/
-def P9435894140794674534.Spec : Prop :=
-  ∀ n, (P9435894140794674534.a n : ℤ) = A190035 (n + 1)
+/-- `ogf((5-3x+x^2+x^3)/(1-2x+x^2))` -/
+def P14980386151820840604.Spec : Prop :=
+  ∀ n, P14980386151820840604.a n = A190035 (n + 1)
 
-theorem P9435894140794674534.correct : P9435894140794674534.Spec := by
+theorem P14980386151820840604.correct : P14980386151820840604.Spec := by
   intro n
   simp only [A190035, Nat.add_sub_cancel]
 
@@ -9312,6 +9312,52 @@ The programs for A190091, the canonical program `A190091.P6094034355666588017` i
 The definition of A190091 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A190091.P17179930421828365766
+
+`ogf((2+2x-2x^2-x^3)/(1-2x+2x^3-x^4))`
+-/
+
+namespace A190091.P17179930421828365766
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 2, -2, -1] [1, -2, 0, 2, -1] n
+
+end
+
+end A190091.P17179930421828365766
+
+namespace A190091
+
+/-- `ogf((2+2x-2x^2-x^3)/(1-2x+2x^3-x^4))` -/
+def P17179930421828365766.Spec : Prop :=
+  ∀ n, P17179930421828365766.a n = A190091 (n + 1)
+
+end A190091
+
+/-! ## A190091.P2535396177722096517
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=2, a(1)=6, a(2)=10, a(3)=15`
+-/
+
+namespace A190091.P2535396177722096517
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 6, 10, 15] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A190091.P2535396177722096517
+
+namespace A190091
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P2535396177722096517.Spec : Prop :=
+  ∀ n, P2535396177722096517.a n = A190091 (n + 1)
+
+end A190091
+
 /-! ## A190091.P6094034355666588017
 
 `floor(((n+7)/2)²)-10`
@@ -9435,29 +9481,6 @@ namespace A190091
 /-- `∑[∑[1-a(n-1)]]` -/
 def P13621325706962087132.Spec : Prop :=
   ∀ n, P13621325706962087132.a n = A190091 (n + 1)
-
-end A190091
-
-/-! ## A190091.P17179930421828365766
-
-`ogf((2+2x-2x^2-x^3)/(1-2x+2x^3-x^4))`
--/
-
-namespace A190091.P17179930421828365766
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 2, -2, -1] [1, -2, 0, 2, -1] n
-
-end
-
-end A190091.P17179930421828365766
-
-namespace A190091
-
-/-- `ogf((2+2x-2x^2-x^3)/(1-2x+2x^3-x^4))` -/
-def P17179930421828365766.Spec : Prop :=
-  ∀ n, P17179930421828365766.a n = A190091 (n + 1)
 
 end A190091
 
@@ -9784,32 +9807,6 @@ namespace A190091
 /-- `∑[∑[A166333(A166333(n))]-n]` -/
 def P10687667860371811844.Spec : Prop :=
   ∀ n, P10687667860371811844.a n = A190091 (n + 1)
-
-end A190091
-
-/-! ## A190091.P12346864984241683607
-
-`Δ[A005744(n)+n²]`
--/
-
-namespace A190091.P12346864984241683607
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005744 n + (n ^ 2 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A190091.P12346864984241683607
-
-namespace A190091
-
-/-- `Δ[A005744(n)+n²]` -/
-def P12346864984241683607.Spec : Prop :=
-  ∀ n, P12346864984241683607.a n = A190091 (n + 1)
 
 end A190091
 

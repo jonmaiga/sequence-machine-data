@@ -6004,12 +6004,12 @@ end A352993.P15211417951884778397
 /-!
 # A352994: Number of copies of the star graph S(2,2,1) contained within the n-dimensional hypercube graph.
 
-The programs for A352994, the canonical program `A352994.P17800754539529480019` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352994 has offset 1).
+The programs for A352994, the canonical program `A352994.P12794878723960370675` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352994 has offset 1).
 
 The definition of A352994 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A352994.P17800754539529480019
+/-! ## A352994.P12794878723960370675
 
 `2^(n+1)*C(n+1, 3)*3*(n+1)*(n-1)`
 
@@ -6019,10 +6019,10 @@ The canonical program, it is in `Seq.B000.C048`.
 namespace A352994
 
 /-- `2^(n+1)*C(n+1, 3)*3*(n+1)*(n-1)` -/
-def P17800754539529480019.Spec : Prop :=
-  ∀ n, P17800754539529480019.a n = A352994 (n + 1)
+def P12794878723960370675.Spec : Prop :=
+  ∀ n, P12794878723960370675.a n = A352994 (n + 1)
 
-theorem P17800754539529480019.correct : P17800754539529480019.Spec := by
+theorem P12794878723960370675.correct : P12794878723960370675.Spec := by
   intro n
   simp only [A352994, Nat.add_sub_cancel]
 
@@ -6074,7 +6074,7 @@ def P3699686715654430495.Spec : Prop :=
 
 theorem P3699686715654430495.correct : P3699686715654430495.Spec := by
   intro n
-  simp only [A352994, Nat.add_sub_cancel, A352994.P3699686715654430495.a, A352994.P17800754539529480019.a, SequenceMachineLib.memo_apply]
+  simp only [A352994, Nat.add_sub_cancel, A352994.P3699686715654430495.a, A352994.P12794878723960370675.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 

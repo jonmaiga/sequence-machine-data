@@ -3894,29 +3894,6 @@ The programs for A253062, the canonical program `A253062.P9378358428103636899` i
 The definition of A253062 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 627 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A253062.P13926416270711157827
-
-`or(4-3*(1-a(n-3)), A000035(n+1))` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3`
--/
-
-namespace A253062.P13926416270711157827
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2, 3] fun n a =>
-  Int.lor (4 - 3 * (1 - a (n - 3))) (A000035 (n + 1))
-
-end
-
-end A253062.P13926416270711157827
-
-namespace A253062
-
-/-- `or(4-3*(1-a(n-3)), A000035(n+1))` -/
-def P13926416270711157827.Spec : Prop :=
-  ∀ n, P13926416270711157827.a n = A253062 (n + 1)
-
-end A253062
-
 /-! ## A253062.P10330064785599356648
 
 `ogf((x+x^2+x^3-x^4-x^5+x^6-x^7+x^8-x^9)/(1-x-3x^3+3x^4))`
@@ -3956,6 +3933,29 @@ def P9378358428103636899.Spec : Prop :=
 theorem P9378358428103636899.correct : P9378358428103636899.Spec := by
   intro n
   simp only [A253062, Nat.add_sub_cancel]
+
+end A253062
+
+/-! ## A253062.P13926416270711157827
+
+`or(4-3*(1-a(n-3)), A000035(n+1))` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3`
+-/
+
+namespace A253062.P13926416270711157827
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2, 3] fun n a =>
+  Int.lor (4 - 3 * (1 - a (n - 3))) (A000035 (n + 1))
+
+end
+
+end A253062.P13926416270711157827
+
+namespace A253062
+
+/-- `or(4-3*(1-a(n-3)), A000035(n+1))` -/
+def P13926416270711157827.Spec : Prop :=
+  ∀ n, P13926416270711157827.a n = A253062 (n + 1)
 
 end A253062
 

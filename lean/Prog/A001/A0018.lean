@@ -10456,6 +10456,29 @@ def P453805607481988587.Spec : Prop :=
 
 end A001845
 
+/-! ## A001845.P11063993631471857597
+
+`ogf((1+3x+3x^2+x^3)/(1-4x+6x^2-4x^3+x^4))`
+-/
+
+namespace A001845.P11063993631471857597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 3, 3, 1] [1, -4, 6, -4, 1] n
+
+end
+
+end A001845.P11063993631471857597
+
+namespace A001845
+
+/-- `ogf((1+3x+3x^2+x^3)/(1-4x+6x^2-4x^3+x^4))` -/
+def P11063993631471857597.Spec : Prop :=
+  ∀ n, P11063993631471857597.a n = A001845 n
+
+end A001845
+
 /-! ## A001845.P41366095814310780
 
 `∑[floor((2/acot(n))²)]`
@@ -10693,29 +10716,6 @@ namespace A001845
 /-- `∑[record[or(1, n)²-n]]-n²` -/
 def P5179262186816384938.Spec : Prop :=
   ∀ n, P5179262186816384938.a n = A001845 n
-
-end A001845
-
-/-! ## A001845.P11063993631471857597
-
-`ogf((1+3x+3x^2+x^3)/(1-4x+6x^2-4x^3+x^4))`
--/
-
-namespace A001845.P11063993631471857597
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 3, 3, 1] [1, -4, 6, -4, 1] n
-
-end
-
-end A001845.P11063993631471857597
-
-namespace A001845
-
-/-- `ogf((1+3x+3x^2+x^3)/(1-4x+6x^2-4x^3+x^4))` -/
-def P11063993631471857597.Spec : Prop :=
-  ∀ n, P11063993631471857597.a n = A001845 n
 
 end A001845
 
@@ -14572,6 +14572,42 @@ end A001860
 The programs for A001861, there is no canonical definition to state claims against.
 -/
 
+/-! ## A001861.P7651124290747025568
+
+`∑{#}[n, A033306(C(n+1, 2)+#)]`
+-/
+
+namespace A001861.P7651124290747025568
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), A033306 (Nat.choose (n + 1) 2 + k)
+
+end
+
+end A001861.P7651124290747025568
+
+/-! ## A001861.P859344401152008103
+
+`∑{#}[n, C(n, #)*A000110(#)*A000110(n-#)]`
+-/
+
+namespace A001861.P859344401152008103
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (Nat.choose n k : ℤ) * A000110 k * A000110 (n - k)
+
+end
+
+end A001861.P859344401152008103
+
 /-! ## A001861.P10709262356415417549
 
 `A078937(∑[n])`
@@ -14659,24 +14695,6 @@ end
 
 end A001861.P13552400481520872482
 
-/-! ## A001861.P7651124290747025568
-
-`∑{#}[n, A033306(C(n+1, 2)+#)]`
--/
-
-namespace A001861.P7651124290747025568
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), A033306 (Nat.choose (n + 1) 2 + k)
-
-end
-
-end A001861.P7651124290747025568
-
 /-! ## A001861.P16270807150198191943
 
 `A035009(n)*A040000(n)`
@@ -14721,24 +14739,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A001861.P4555159658161364575
-
-/-! ## A001861.P859344401152008103
-
-`∑{#}[n, C(n, #)*A000110(#)*A000110(n-#)]`
--/
-
-namespace A001861.P859344401152008103
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (Nat.choose n k : ℤ) * A000110 k * A000110 (n - k)
-
-end
-
-end A001861.P859344401152008103
 
 /-!
 # A001862: Number of forests of least height with n nodes.

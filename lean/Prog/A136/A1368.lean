@@ -6913,32 +6913,6 @@ theorem P8728193770570760844.correct : P8728193770570760844.Spec := by
 
 end A136859
 
-/-! ## A136859.P6666701197323303270
-
-`record[10*T(n-1,k-1)]` with `a(0)=0, a(1)=1, a(2)=4`
--/
-
-namespace A136859.P6666701197323303270
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 4] fun n f1 =>
-  10 * SequenceMachineLib.triUpLeft f1 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A136859.P6666701197323303270
-
-namespace A136859
-
-/-- `record[10*T(n-1,k-1)]` -/
-def P6666701197323303270.Spec : Prop :=
-  ∀ n, (P6666701197323303270.a n : ℤ) = A136859 (n + 1)
-
-end A136859
-
 /-! ## A136859.P298866994290786849
 
 `ogf((x+4x^2)/(1-10x^2))`
@@ -6982,6 +6956,32 @@ namespace A136859
 /-- `10*a(n-2)` -/
 def P8638019729773281219.Spec : Prop :=
   ∀ n, (P8638019729773281219.a n : ℤ) = A136859 (n + 1)
+
+end A136859
+
+/-! ## A136859.P6666701197323303270
+
+`record[10*T(n-1,k-1)]` with `a(0)=0, a(1)=1, a(2)=4`
+-/
+
+namespace A136859.P6666701197323303270
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1, 4] fun n f1 =>
+  10 * SequenceMachineLib.triUpLeft f1 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A136859.P6666701197323303270
+
+namespace A136859
+
+/-- `record[10*T(n-1,k-1)]` -/
+def P6666701197323303270.Spec : Prop :=
+  ∀ n, (P6666701197323303270.a n : ℤ) = A136859 (n + 1)
 
 end A136859
 

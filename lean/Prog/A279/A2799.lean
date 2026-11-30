@@ -6201,6 +6201,29 @@ The programs for A279971, the canonical program `A279971.P6870823635937475161` i
 The definition of A279971 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 232 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A279971.P15898267046471250748
+
+`ogf((1-6x+12x^2-5x^3-6x^4)/(1-9x+30x^2-45x^3+30x^4-9x^5+x^6))`
+-/
+
+namespace A279971.P15898267046471250748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -6, 12, -5, -6] [1, -9, 30, -45, 30, -9, 1] n
+
+end
+
+end A279971.P15898267046471250748
+
+namespace A279971
+
+/-- `ogf((1-6x+12x^2-5x^3-6x^4)/(1-9x+30x^2-45x^3+30x^4-9x^5+x^6))` -/
+def P15898267046471250748.Spec : Prop :=
+  ∀ n, P15898267046471250748.a n = A279971 (n + 1)
+
+end A279971
+
 /-! ## A279971.P6870823635937475161
 
 `A105423(2*n)`
@@ -6347,29 +6370,6 @@ namespace A279971
 /-- `record[A105423(A315213(n)-A008574(n))]` -/
 def P14979934879669407420.Spec : Prop :=
   ∀ n, P14979934879669407420.a n = A279971 (n + 1)
-
-end A279971
-
-/-! ## A279971.P15898267046471250748
-
-`ogf((1-6x+12x^2-5x^3-6x^4)/(1-9x+30x^2-45x^3+30x^4-9x^5+x^6))`
--/
-
-namespace A279971.P15898267046471250748
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -6, 12, -5, -6] [1, -9, 30, -45, 30, -9, 1] n
-
-end
-
-end A279971.P15898267046471250748
-
-namespace A279971
-
-/-- `ogf((1-6x+12x^2-5x^3-6x^4)/(1-9x+30x^2-45x^3+30x^4-9x^5+x^6))` -/
-def P15898267046471250748.Spec : Prop :=
-  ∀ n, P15898267046471250748.a n = A279971 (n + 1)
 
 end A279971
 

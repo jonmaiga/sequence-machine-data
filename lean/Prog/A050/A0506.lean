@@ -12589,6 +12589,29 @@ The programs for A050686, the canonical program `A050686.P13686185828913678521` 
 The definition of A050686 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A050686.P4235563869751355245
+
+`ogf((1+x-x^2-x^3)/(1-19x^2+90x^4))`
+-/
+
+namespace A050686.P4235563869751355245
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, -1, -1] [1, 0, -19, 0, 90] n
+
+end
+
+end A050686.P4235563869751355245
+
+namespace A050686
+
+/-- `ogf((1+x-x^2-x^3)/(1-19x^2+90x^4))` -/
+def P4235563869751355245.Spec : Prop :=
+  ∀ n, P4235563869751355245.a n = A050686 (n + 1)
+
+end A050686
+
 /-! ## A050686.P16645490274439251450
 
 `A088924(∑[char[2*n]])`
@@ -12704,29 +12727,6 @@ namespace A050686
 /-- `A004669(A168236(n+1))-A117861(n+1)` -/
 def P2561704957466436443.Spec : Prop :=
   ∀ n, P2561704957466436443.a n = A050686 (n + 1)
-
-end A050686
-
-/-! ## A050686.P4235563869751355245
-
-`ogf((1+x-x^2-x^3)/(1-19x^2+90x^4))`
--/
-
-namespace A050686.P4235563869751355245
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, -1, -1] [1, 0, -19, 0, 90] n
-
-end
-
-end A050686.P4235563869751355245
-
-namespace A050686
-
-/-- `ogf((1+x-x^2-x^3)/(1-19x^2+90x^4))` -/
-def P4235563869751355245.Spec : Prop :=
-  ∀ n, P4235563869751355245.a n = A050686 (n + 1)
 
 end A050686
 

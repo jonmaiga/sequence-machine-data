@@ -8869,25 +8869,6 @@ The programs for A187336, the canonical program `A187336.P4295077283304323813` i
 The definition of A187336 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A187336.P4295077283304323813
-
-`∑[gcd(2, n)²]-4-gcd(6, n)%3`
-
-The canonical program, it is in `Seq.B000.C031`.
--/
-
-namespace A187336
-
-/-- `∑[gcd(2, n)²]-4-gcd(6, n)%3` -/
-def P4295077283304323813.Spec : Prop :=
-  ∀ n, P4295077283304323813.a n = A187336 n
-
-theorem P4295077283304323813.correct : P4295077283304323813.Spec := by
-  intro n
-  simp only [A187336]
-
-end A187336
-
 /-! ## A187336.P8419056962189598178
 
 `ogf((3x^2+3x^3+2x^4+2x^5+5x^6)/(1-x-x^6+x^7))`
@@ -8908,6 +8889,25 @@ namespace A187336
 /-- `ogf((3x^2+3x^3+2x^4+2x^5+5x^6)/(1-x-x^6+x^7))` -/
 def P8419056962189598178.Spec : Prop :=
   ∀ n, P8419056962189598178.a n = A187336 n
+
+end A187336
+
+/-! ## A187336.P4295077283304323813
+
+`∑[gcd(2, n)²]-4-gcd(6, n)%3`
+
+The canonical program, it is in `Seq.B000.C031`.
+-/
+
+namespace A187336
+
+/-- `∑[gcd(2, n)²]-4-gcd(6, n)%3` -/
+def P4295077283304323813.Spec : Prop :=
+  ∀ n, P4295077283304323813.a n = A187336 n
+
+theorem P4295077283304323813.correct : P4295077283304323813.Spec := by
+  intro n
+  simp only [A187336]
 
 end A187336
 
@@ -9273,6 +9273,29 @@ theorem P6969403010327520040.correct : P6969403010327520040.Spec := by
 
 end A187337
 
+/-! ## A187337.P7136825450171440667
+
+`ogf((3x^2+3x^3+3x^4+3x^5+3x^6+6x^7)/(1-x-x^7+x^8))`
+-/
+
+namespace A187337.P7136825450171440667
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 3, 3, 3, 3, 3, 6] [1, -1, 0, 0, 0, 0, 0, -1, 1] n
+
+end
+
+end A187337.P7136825450171440667
+
+namespace A187337
+
+/-- `ogf((3x^2+3x^3+3x^4+3x^5+3x^6+6x^7)/(1-x-x^7+x^8))` -/
+def P7136825450171440667.Spec : Prop :=
+  ∀ n, P7136825450171440667.a n = A187337 n
+
+end A187337
+
 /-! ## A187337.P14472589949932598068
 
 `3*(n-(n^6)%7)`
@@ -9370,29 +9393,6 @@ namespace A187337
 /-- `3*n-3*(n²%7)²%3` -/
 def P17556953050011300358.Spec : Prop :=
   ∀ n, P17556953050011300358.a n = A187337 n
-
-end A187337
-
-/-! ## A187337.P7136825450171440667
-
-`ogf((3x^2+3x^3+3x^4+3x^5+3x^6+6x^7)/(1-x-x^7+x^8))`
--/
-
-namespace A187337.P7136825450171440667
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 3, 3, 3, 3, 3, 6] [1, -1, 0, 0, 0, 0, 0, -1, 1] n
-
-end
-
-end A187337.P7136825450171440667
-
-namespace A187337
-
-/-- `ogf((3x^2+3x^3+3x^4+3x^5+3x^6+6x^7)/(1-x-x^7+x^8))` -/
-def P7136825450171440667.Spec : Prop :=
-  ∀ n, P7136825450171440667.a n = A187337 n
 
 end A187337
 
@@ -14995,7 +14995,7 @@ end A187384.P2038481831068270125
 /-!
 # A187385: a(n) = floor(r*n), where r=1+sqrt(3)+sqrt(2); complement of A187386.
 
-The programs for A187385, the canonical program `A187385.P9348827551069510067` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187385 has offset 1).
+The programs for A187385, the canonical program `A187385.P9348827551069510067` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187385 has offset 1).
 
 The definition of A187385 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15004,7 +15004,7 @@ The definition of A187385 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((n+1)*(1+sqrt(2)+sqrt(3)))`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A187385
@@ -15243,7 +15243,7 @@ end A187385
 /-!
 # A187386: a(n) = floor(s*n), where s=1+sqrt(3)-sqrt(2); complement of A187385.
 
-The programs for A187386, the canonical program `A187386.P4335957662308116662` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187386 has offset 1).
+The programs for A187386, the canonical program `A187386.P4335957662308116662` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187386 has offset 1).
 
 The definition of A187386 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15252,7 +15252,7 @@ The definition of A187386 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((n+1)*(sqrt(3)-sqrt(2)+1))`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A187386
@@ -16435,7 +16435,7 @@ end A187390
 /-!
 # A187391: Floor(r*n), where r=1+sqrt(8)+sqrt(7); complement of A187392.
 
-The programs for A187391, the canonical program `A187391.P4184659058899346799` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187391 has offset 1).
+The programs for A187391, the canonical program `A187391.P4184659058899346799` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187391 has offset 1).
 
 The definition of A187391 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -16444,7 +16444,7 @@ The definition of A187391 is `conjectured`: the Lean definition is a formula tha
 
 `floor((sqrt(7)+sqrt(8)+1)*(n+1))`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A187391

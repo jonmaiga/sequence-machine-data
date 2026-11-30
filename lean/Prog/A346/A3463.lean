@@ -3921,6 +3921,21 @@ end A346309
 The programs for A346310, there is no canonical definition to state claims against.
 -/
 
+/-! ## A346310.P16596368315919509534
+
+`A053738(n+2)-1`
+-/
+
+namespace A346310.P16596368315919509534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053738 (n + 2) - 1
+
+end
+
+end A346310.P16596368315919509534
+
 /-! ## A346310.P4640416490686531141
 
 `lt[xor(84, n+1), 84]`
@@ -4021,21 +4036,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A346310.P17762889784504970564
-
-/-! ## A346310.P16596368315919509534
-
-`A053738(n+2)-1`
--/
-
-namespace A346310.P16596368315919509534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053738 (n + 2) - 1
-
-end
-
-end A346310.P16596368315919509534
 
 /-! ## A346310.P1499702220125943795
 

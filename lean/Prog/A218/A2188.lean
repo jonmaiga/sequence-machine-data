@@ -1805,27 +1805,50 @@ end A218831.P2516912117769414799
 /-!
 # A218832: Number of positive integer solutions to the Diophantine equation x + y + 2z = n^2.
 
-The programs for A218832, the canonical program `A218832.P7311377756891444470` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A218832 has offset 1).
+The programs for A218832, the canonical program `A218832.P9968458408171919654` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A218832 has offset 1).
 
 The definition of A218832 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A218832.P7311377756891444470
+/-! ## A218832.P9968458408171919654
 
-`floor((1-(1+n)²/2)²)`
+`ogf((x+8x^2+6x^3-4x^4+x^5)/(1-4x+5x^2-5x^4+4x^5-x^6))`
 
 The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A218832
 
-/-- `floor((1-(1+n)²/2)²)` -/
-def P7311377756891444470.Spec : Prop :=
-  ∀ n, P7311377756891444470.a n = A218832 (n + 1)
+/-- `ogf((x+8x^2+6x^3-4x^4+x^5)/(1-4x+5x^2-5x^4+4x^5-x^6))` -/
+def P9968458408171919654.Spec : Prop :=
+  ∀ n, P9968458408171919654.a n = A218832 (n + 1)
 
-theorem P7311377756891444470.correct : P7311377756891444470.Spec := by
+theorem P9968458408171919654.correct : P9968458408171919654.Spec := by
   intro n
   simp only [A218832, Nat.add_sub_cancel]
+
+end A218832
+
+/-! ## A218832.P2337299012687232909
+
+`(7+(-1)^(n+1)-8*(n+1)²+2*(n+1)^4)/8`
+-/
+
+namespace A218832.P2337299012687232909
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (7 + (-1) ^ (n + 1) - (8 * (n + 1) ^ 2 : ℤ) + (2 * (n + 1) ^ 4 : ℤ) : ℚ) / 8
+
+end
+
+end A218832.P2337299012687232909
+
+namespace A218832
+
+/-- `(7+(-1)^(n+1)-8*(n+1)²+2*(n+1)^4)/8` -/
+def P2337299012687232909.Spec : Prop :=
+  ∀ n, P2337299012687232909.a n = (A218832 (n + 1) : ℚ)
 
 end A218832
 
@@ -1950,29 +1973,6 @@ namespace A218832
 /-- `round(cosh(log((n+1)²))²)-(n+1)²` -/
 def P1278989763254333583.Spec : Prop :=
   ∀ n, P1278989763254333583.a n = A218832 (n + 1)
-
-end A218832
-
-/-! ## A218832.P9968458408171919654
-
-`ogf((x+8x^2+6x^3-4x^4+x^5)/(1-4x+5x^2-5x^4+4x^5-x^6))`
--/
-
-namespace A218832.P9968458408171919654
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 8, 6, -4, 1] [1, -4, 5, 0, -5, 4, -1] n
-
-end
-
-end A218832.P9968458408171919654
-
-namespace A218832
-
-/-- `ogf((x+8x^2+6x^3-4x^4+x^5)/(1-4x+5x^2-5x^4+4x^5-x^6))` -/
-def P9968458408171919654.Spec : Prop :=
-  ∀ n, P9968458408171919654.a n = A218832 (n + 1)
 
 end A218832
 

@@ -8377,6 +8377,21 @@ end A160551
 The programs for A160552, there is no canonical definition to state claims against.
 -/
 
+/-! ## A160552.P5978441005794249191
+
+`A139251(n)-a(n-1)` with `a(0)=0`
+-/
+
+namespace A160552.P5978441005794249191
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  A139251 n - a (n - 1)
+
+end
+
+end A160552.P5978441005794249191
+
 /-! ## A160552.P6955990243891052148
 
 `round(A151569(n)/3)`
@@ -8406,21 +8421,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A160552.P493064259442399480
-
-/-! ## A160552.P5978441005794249191
-
-`A139251(n)-a(n-1)` with `a(0)=0`
--/
-
-namespace A160552.P5978441005794249191
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
-  A139251 n - a (n - 1)
-
-end
-
-end A160552.P5978441005794249191
 
 /-! ## A160552.P7504266142298325987
 

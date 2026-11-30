@@ -678,6 +678,21 @@ end A264610.P17621054675815764328
 The programs for A264613, there is no canonical definition to state claims against.
 -/
 
+/-! ## A264613.P5932471879450722815
+
+`ogf((2+5x+8x^2+x^3-2x^4-8x^5)/(1-5x^3+4x^6))`
+-/
+
+namespace A264613.P5932471879450722815
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 5, 8, 1, -2, -8] [1, 0, 0, -5, 0, 0, 4] n
+
+end
+
+end A264613.P5932471879450722815
+
 /-! ## A264613.P2465922419204858437
 
 `∪[2*4^n, 3*2^n-1]`
@@ -699,21 +714,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A264613.P2465922419204858437
-
-/-! ## A264613.P5932471879450722815
-
-`ogf((2+5x+8x^2+x^3-2x^4-8x^5)/(1-5x^3+4x^6))`
--/
-
-namespace A264613.P5932471879450722815
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 5, 8, 1, -2, -8] [1, 0, 0, -5, 0, 0, 4] n
-
-end
-
-end A264613.P5932471879450722815
 
 /-! ## A264613.P11352500439687583476
 
@@ -1873,29 +1873,6 @@ theorem P8121172894792148276.correct : P8121172894792148276.Spec := by
 
 end A264622
 
-/-! ## A264622.P5540866699274586007
-
-`A052920(2*(2+n))`
--/
-
-namespace A264622.P5540866699274586007
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052920 (2 * (2 + n))
-
-end
-
-end A264622.P5540866699274586007
-
-namespace A264622
-
-/-- `A052920(2*(2+n))` -/
-def P5540866699274586007.Spec : Prop :=
-  ∀ n, P5540866699274586007.a n = A264622 (n + 1)
-
-end A264622
-
 /-! ## A264622.P2489995408479363457
 
 `ogf((x+2x^2+x^3)/(1-x^3-2x^4-x^5))`
@@ -1916,6 +1893,29 @@ namespace A264622
 /-- `ogf((x+2x^2+x^3)/(1-x^3-2x^4-x^5))` -/
 def P2489995408479363457.Spec : Prop :=
   ∀ n, P2489995408479363457.a n = A264622 (n + 1)
+
+end A264622
+
+/-! ## A264622.P5540866699274586007
+
+`A052920(2*(2+n))`
+-/
+
+namespace A264622.P5540866699274586007
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052920 (2 * (2 + n))
+
+end
+
+end A264622.P5540866699274586007
+
+namespace A264622
+
+/-- `A052920(2*(2+n))` -/
+def P5540866699274586007.Spec : Prop :=
+  ∀ n, P5540866699274586007.a n = A264622 (n + 1)
 
 end A264622
 

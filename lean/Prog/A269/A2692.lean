@@ -2488,26 +2488,28 @@ theorem P6056888066640517290.correct : P6056888066640517290.Spec := by
 
 end A269232
 
-/-! ## A269232.P4846757635116612893
+/-! ## A269232.P3606821106756377299
 
 `(n+1)*(6*n²+15*n+4)/2`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
 
-namespace A269232.P4846757635116612893
+namespace A269232.P3606821106756377299
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) * ((6 * n ^ 2 + 15 * n + 4 : ℚ) / 2)
+  ((n + 1) * (6 * n ^ 2 + 15 * n + 4) : ℚ) / 2
 
 end
 
-end A269232.P4846757635116612893
+end A269232.P3606821106756377299
 
 namespace A269232
 
 /-- `(n+1)*(6*n²+15*n+4)/2` -/
-def P4846757635116612893.Spec : Prop :=
-  ∀ n, P4846757635116612893.a n = (A269232 n : ℚ)
+def P3606821106756377299.Spec : Prop :=
+  ∀ n, P3606821106756377299.a n = (A269232 n : ℚ)
 
 end A269232
 
@@ -3204,17 +3206,25 @@ end A269236.P13020750550780028953
 /-!
 # A269237: a(n) = (n + 1)^2*(5*n^2 + 10*n + 2)/2.
 
-The programs for A269237, the canonical program `A269237.P10000917189315167852` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A269237 has offset 0).
+The programs for A269237, the canonical program `A269237.P5983247258928371231` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A269237 has offset 0).
 
-The definition of A269237 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A269237 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n+1)²*(5*n²+10*n+2)/2` (program `A269237.P11350782798657220293`, by `A269237.P11350782798657220293.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A269237.P10000917189315167852
 
 `ogf((1+29x+29x^2+x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))`
-
-The canonical program, it is in `Seq.B000.C041`.
 -/
+
+namespace A269237.P10000917189315167852
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 29, 29, 1] [1, -5, 10, -10, 5, -1] n
+
+end
+
+end A269237.P10000917189315167852
 
 namespace A269237
 
@@ -3222,34 +3232,36 @@ namespace A269237
 def P10000917189315167852.Spec : Prop :=
   ∀ n, P10000917189315167852.a n = A269237 n
 
-theorem P10000917189315167852.correct : P10000917189315167852.Spec := by
-  intro n
-  simp only [A269237]
-
 end A269237
 
-/-! ## A269237.P7413541849381140577
+/-! ## A269237.P11350782798657220293
 
 `(n+1)²*(5*n²+10*n+2)/2`
 
 The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
 
-namespace A269237.P7413541849381140577
+namespace A269237.P11350782798657220293
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n + 1) ^ 2 : ℚ) * ((5 * n ^ 2 + 10 * n + 2 : ℚ) / 2)
+  ((n + 1) ^ 2 * (5 * n ^ 2 + 10 * n + 2) : ℚ) / 2
 
 end
 
-end A269237.P7413541849381140577
+end A269237.P11350782798657220293
 
 namespace A269237
 
 /-- `(n+1)²*(5*n²+10*n+2)/2` -/
-def P7413541849381140577.Spec : Prop :=
-  ∀ n, P7413541849381140577.a n = (A269237 n : ℚ)
+def P11350782798657220293.Spec : Prop :=
+  ∀ n, P11350782798657220293.a n = (A269237 n : ℚ)
+
+theorem P11350782798657220293.correct : P11350782798657220293.Spec := by
+  intro n
+  simp only [A269237, Nat.add_sub_cancel, A269237.P11350782798657220293.a, A269237.P5983247258928371231.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A269237
 
@@ -3320,23 +3332,19 @@ end A269237
 /-! ## A269237.P5983247258928371231
 
 `(n+1)²+5*C((n+1)², 2)`
+
+The canonical program, it is in `Seq.B000.C041`.
 -/
-
-namespace A269237.P5983247258928371231
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) ^ 2 + 5 * Nat.choose ((n + 1) ^ 2) 2
-
-end
-
-end A269237.P5983247258928371231
 
 namespace A269237
 
 /-- `(n+1)²+5*C((n+1)², 2)` -/
 def P5983247258928371231.Spec : Prop :=
   ∀ n, (P5983247258928371231.a n : ℤ) = A269237 n
+
+theorem P5983247258928371231.correct : P5983247258928371231.Spec := by
+  intro n
+  simp only [A269237]
 
 end A269237
 
@@ -3416,6 +3424,12 @@ namespace A269237
 def P1127956031628112765.Spec : Prop :=
   ∀ n, P1127956031628112765.a n = A269237 n
 
+theorem P1127956031628112765.correct : P1127956031628112765.Spec := by
+  intro n
+  simp only [A269237, Nat.add_sub_cancel, A269237.P1127956031628112765.a, A269237.P5983247258928371231.a, A006564, A006564.P15430177408506957222.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A269237
 
 /-! ## A269237.P1335406740405513848
@@ -3438,6 +3452,12 @@ namespace A269237
 /-- `A000217(n)+A000217(n+1)*A062786(n+1)` -/
 def P1335406740405513848.Spec : Prop :=
   ∀ n, P1335406740405513848.a n = A269237 n
+
+theorem P1335406740405513848.correct : P1335406740405513848.Spec := by
+  intro n
+  simp only [A269237, Nat.add_sub_cancel, A269237.P1335406740405513848.a, A269237.P5983247258928371231.a, A000217, A000217.P10269402890581615239.a, A062786, A062786.P7119948337593956357.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A269237
 
@@ -7907,7 +7927,7 @@ end A269269.P2531434224143676624
 /-!
 # A269270: Number of n X 2 0..3 arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling three exactly once.
 
-The programs for A269270, the canonical program `A269270.P15003202493367902363` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A269270 has offset 1).
+The programs for A269270, the canonical program `A269270.P771955795899553641` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A269270 has offset 1).
 
 The definition of A269270 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 102 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7915,17 +7935,9 @@ The definition of A269270 is `conjectured`: the Lean definition is a formula tha
 /-! ## A269270.P771955795899553641
 
 `ogf((4+36x)/(1-18x+81x^2))`
+
+The canonical program, it is in `Seq.B000.C041`.
 -/
-
-namespace A269270.P771955795899553641
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, 36] [1, -18, 81] n
-
-end
-
-end A269270.P771955795899553641
 
 namespace A269270
 
@@ -7933,24 +7945,55 @@ namespace A269270
 def P771955795899553641.Spec : Prop :=
   ∀ n, P771955795899553641.a n = A269270 (n + 1)
 
+theorem P771955795899553641.correct : P771955795899553641.Spec := by
+  intro n
+  simp only [A269270, Nat.add_sub_cancel]
+
 end A269270
 
-/-! ## A269270.P15003202493367902363
+/-! ## A269270.P13576787852954229587
 
-`(8*n+4)*9^n`
-
-The canonical program, it is in `Seq.B000.C041`.
+`9^n*(8*(n+1)-4)`
 -/
+
+namespace A269270.P13576787852954229587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (9 ^ n : ℤ) * ((8 * (n + 1) : ℤ) - 4)
+
+end
+
+end A269270.P13576787852954229587
 
 namespace A269270
 
-/-- `(8*n+4)*9^n` -/
-def P15003202493367902363.Spec : Prop :=
-  ∀ n, (P15003202493367902363.a n : ℤ) = A269270 (n + 1)
+/-- `9^n*(8*(n+1)-4)` -/
+def P13576787852954229587.Spec : Prop :=
+  ∀ n, P13576787852954229587.a n = A269270 (n + 1)
 
-theorem P15003202493367902363.correct : P15003202493367902363.Spec := by
-  intro n
-  simp only [A269270, Nat.add_sub_cancel]
+end A269270
+
+/-! ## A269270.P11003379450827744302
+
+`18*a(n-1)-81*a(n-2)` with `a(0)=4, a(1)=108`
+-/
+
+namespace A269270.P11003379450827744302
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [4, 108] fun n a =>
+  18 * a (n - 1) - 81 * a (n - 2)
+
+end
+
+end A269270.P11003379450827744302
+
+namespace A269270
+
+/-- `18*a(n-1)-81*a(n-2)` -/
+def P11003379450827744302.Spec : Prop :=
+  ∀ n, P11003379450827744302.a n = A269270 (n + 1)
 
 end A269270
 
@@ -8055,47 +8098,6 @@ namespace A269270
 /-- `(2*n+1)*record[-(3*a(n-1))]` -/
 def P9350633512298165725.Spec : Prop :=
   ∀ n, P9350633512298165725.a n = A269270 (n + 1)
-
-end A269270
-
-/-! ## A269270.P11003379450827744302
-
-`18*a(n-1)-81*a(n-2)` with `a(0)=4, a(1)=108`
--/
-
-namespace A269270.P11003379450827744302
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4, 108] fun n a =>
-  18 * a (n - 1) - 81 * a (n - 2)
-
-end
-
-end A269270.P11003379450827744302
-
-namespace A269270
-
-/-- `18*a(n-1)-81*a(n-2)` -/
-def P11003379450827744302.Spec : Prop :=
-  ∀ n, P11003379450827744302.a n = A269270 (n + 1)
-
-theorem P11003379450827744302.correct : P11003379450827744302.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 =>
-      simp [A269270, Nat.add_sub_cancel, A269270.P11003379450827744302.a, A269270.P15003202493367902363.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 2 =>
-      have h1 := ih (m + 1) (by omega)
-      have h2 := ih m (by omega)
-      simp only [A269270, Nat.add_sub_cancel, A269270.P11003379450827744302.a, A269270.P15003202493367902363.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
-      push_cast at h1 h2 ⊢
-      rw [h1, h2]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A269270
 

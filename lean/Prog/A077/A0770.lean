@@ -7321,6 +7321,21 @@ end A077044
 The programs for A077045, there is no canonical definition to state claims against.
 -/
 
+/-! ## A077045.P18173749443198716098
+
+`A077042(C(n+n+1, 2)+n)`
+-/
+
+namespace A077045.P18173749443198716098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077042 (Nat.choose (n + n + 1) 2 + n)
+
+end
+
+end A077045.P18173749443198716098
+
 /-! ## A077045.P14909146791908413440
 
 `A077042(∑[4*n])`
@@ -7338,21 +7353,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A077045.P14909146791908413440
-
-/-! ## A077045.P9911243929496930953
-
-`A090499(A036766(n))`
--/
-
-namespace A077045.P9911243929496930953
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A090499 (A036766 n).toNat
-
-end
-
-end A077045.P9911243929496930953
 
 /-!
 # A077046: Doubly restricted composition numbers: number of compositions of [n^2/2] into exactly n positive integers each strictly less than n.

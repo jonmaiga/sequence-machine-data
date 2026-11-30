@@ -8340,6 +8340,48 @@ The programs for A273676, the canonical program `A273676.P14966747540978991222` 
 The definition of A273676 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A273676.P11974788787317261785
+
+`ogf((1-3x+19x^2-22x^3+8x^4)/(1-7x+14x^2-8x^3))`
+-/
+
+namespace A273676.P11974788787317261785
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -3, 19, -22, 8] [1, -7, 14, -8] n
+
+end
+
+end A273676.P11974788787317261785
+
+namespace A273676
+
+/-- `ogf((1-3x+19x^2-22x^3+8x^4)/(1-7x+14x^2-8x^3))` -/
+def P11974788787317261785.Spec : Prop :=
+  ∀ n, P11974788787317261785.a n = A273676 n
+
+end A273676
+
+/-! ## A273676.P14966747540978991222
+
+`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=4, a(2)=33, a(3)=161, a(4)=705`
+
+The canonical program, it is in `Seq.B000.C042`.
+-/
+
+namespace A273676
+
+/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
+def P14966747540978991222.Spec : Prop :=
+  ∀ n, P14966747540978991222.a n = A273676 n
+
+theorem P14966747540978991222.correct : P14966747540978991222.Spec := by
+  intro n
+  simp only [A273676]
+
+end A273676
+
 /-! ## A273676.P13404951592214980235
 
 `Δ[floor(2^n-atan(n))²]+1`
@@ -8389,29 +8431,6 @@ namespace A273676
 /-- `Δ[(2^n-ceil(atan(n)))²]+1` -/
 def P11443267419277651284.Spec : Prop :=
   ∀ n, P11443267419277651284.a n = A273676 n
-
-end A273676
-
-/-! ## A273676.P11974788787317261785
-
-`ogf((1-3x+19x^2-22x^3+8x^4)/(1-7x+14x^2-8x^3))`
--/
-
-namespace A273676.P11974788787317261785
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -3, 19, -22, 8] [1, -7, 14, -8] n
-
-end
-
-end A273676.P11974788787317261785
-
-namespace A273676
-
-/-- `ogf((1-3x+19x^2-22x^3+8x^4)/(1-7x+14x^2-8x^3))` -/
-def P11974788787317261785.Spec : Prop :=
-  ∀ n, P11974788787317261785.a n = A273676 n
 
 end A273676
 
@@ -8584,25 +8603,6 @@ def P16286706663414137205.Spec : Prop :=
 
 end A273676
 
-/-! ## A273676.P14966747540978991222
-
-`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=4, a(2)=33, a(3)=161, a(4)=705`
-
-The canonical program, it is in `Seq.B000.C042`.
--/
-
-namespace A273676
-
-/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
-def P14966747540978991222.Spec : Prop :=
-  ∀ n, P14966747540978991222.a n = A273676 n
-
-theorem P14966747540978991222.correct : P14966747540978991222.Spec := by
-  intro n
-  simp only [A273676]
-
-end A273676
-
 /-!
 # A273677: Partial sums of the number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 833", based on the 5-celled von Neumann neighborhood.
 
@@ -8610,36 +8610,6 @@ The programs for A273677, the canonical program `A273677.P2617134231490839144` i
 
 The definition of A273677 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2938 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
-
-/-! ## A273677.P14199216681998241990
-
-`(2*n+3)*∑[n]+1-char[1]`
--/
-
-namespace A273677.P14199216681998241990
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-open Classical in
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (((2 * n + 3) * (∑ j ∈ Finset.range (n + 1), f1 j) : ℕ) : ℤ) + (1 - ((if ∃ j, f2 j = n then 1 else 0 : ℕ) : ℤ))
-
-end
-
-end A273677.P14199216681998241990
-
-namespace A273677
-
-/-- `(2*n+3)*∑[n]+1-char[1]` -/
-def P14199216681998241990.Spec : Prop :=
-  ∀ n, P14199216681998241990.a n = A273677 n
-
-end A273677
 
 /-! ## A273677.P2617134231490839144
 
@@ -8680,6 +8650,36 @@ namespace A273677
 /-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
 def P17396439535505474729.Spec : Prop :=
   ∀ n, P17396439535505474729.a n = A273677 n
+
+end A273677
+
+/-! ## A273677.P14199216681998241990
+
+`(2*n+3)*∑[n]+1-char[1]`
+-/
+
+namespace A273677.P14199216681998241990
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (((2 * n + 3) * (∑ j ∈ Finset.range (n + 1), f1 j) : ℕ) : ℤ) + (1 - ((if ∃ j, f2 j = n then 1 else 0 : ℕ) : ℤ))
+
+end
+
+end A273677.P14199216681998241990
+
+namespace A273677
+
+/-- `(2*n+3)*∑[n]+1-char[1]` -/
+def P14199216681998241990.Spec : Prop :=
+  ∀ n, P14199216681998241990.a n = A273677 n
 
 end A273677
 

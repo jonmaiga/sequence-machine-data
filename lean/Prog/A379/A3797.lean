@@ -1998,6 +1998,21 @@ end
 
 end A379724.P3913790014005502410
 
+/-! ## A379724.P14189635825616567953
+
+`A072868(n+1)-2`
+-/
+
+namespace A379724.P14189635825616567953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072868 (n + 1) - 2
+
+end
+
+end A379724.P14189635825616567953
+
 /-! ## A379724.P17927428609654689459
 
 `A343733(2+n)-1`
@@ -2042,21 +2057,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379724.P17927732591003695410
-
-/-! ## A379724.P2185092608951209283
-
-`floor(sqrt(A139223(n+1)))`
--/
-
-namespace A379724.P2185092608951209283
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (A139223 (n + 1))
-
-end
-
-end A379724.P2185092608951209283
 
 /-!
 # A379725: a(n) = A023900(n*A000396(n)).

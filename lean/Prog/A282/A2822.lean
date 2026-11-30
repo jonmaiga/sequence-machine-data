@@ -30,7 +30,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
-import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -3603,6 +3603,25 @@ The programs for A282263, the canonical program `A282263.P2167136499363371967` i
 The definition of A282263 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 326 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A282263.P2167136499363371967
+
+`ogf((1+3x+5x^2+12x^3+18x^4+41x^5+82x^6+199x^7+24x^8-124x^9+40x^10+124x^11-152x^12-172x^13+96x^14-256x^15+32x^17)/(1-x^2-256x^8+256x^10))`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A282263
+
+/-- `ogf((1+3x+5x^2+12x^3+18x^4+41x^5+82x^6+199x^7+24x^8-124x^9+40x^10+124x^11-152x^12-172x^13+96x^14-256x^15+32x^17)/(1-x^2-256x^8+256x^10))` -/
+def P2167136499363371967.Spec : Prop :=
+  ∀ n, P2167136499363371967.a n = A282263 n
+
+theorem P2167136499363371967.correct : P2167136499363371967.Spec := by
+  intro n
+  simp only [A282263]
+
+end A282263
+
 /-! ## A282263.P12900734516309545522
 
 `A095121(n)+1-A282828(n)`
@@ -3796,25 +3815,6 @@ namespace A282263
 /-- `A126646(n)+A057428(n)*A282828(n)` -/
 def P3538814520834474710.Spec : Prop :=
   ∀ n, P3538814520834474710.a n = A282263 n
-
-end A282263
-
-/-! ## A282263.P2167136499363371967
-
-`ogf((1+3x+5x^2+12x^3+18x^4+41x^5+82x^6+199x^7+24x^8-124x^9+40x^10+124x^11-152x^12-172x^13+96x^14-256x^15+32x^17)/(1-x^2-256x^8+256x^10))`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A282263
-
-/-- `ogf((1+3x+5x^2+12x^3+18x^4+41x^5+82x^6+199x^7+24x^8-124x^9+40x^10+124x^11-152x^12-172x^13+96x^14-256x^15+32x^17)/(1-x^2-256x^8+256x^10))` -/
-def P2167136499363371967.Spec : Prop :=
-  ∀ n, P2167136499363371967.a n = A282263 n
-
-theorem P2167136499363371967.correct : P2167136499363371967.Spec := by
-  intro n
-  simp only [A282263]
 
 end A282263
 

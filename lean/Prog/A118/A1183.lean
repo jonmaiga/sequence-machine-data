@@ -5676,6 +5676,21 @@ end A118373.P9741865605956947794
 The programs for A118374, there is no canonical definition to state claims against.
 -/
 
+/-! ## A118374.P12454879031537569511
+
+`a(n-1)+A119350(n)` with `a(0)=1`
+-/
+
+namespace A118374.P12454879031537569511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) + A119350 n
+
+end
+
+end A118374.P12454879031537569511
+
 /-! ## A118374.P14559855849532935919
 
 `∑[A119350(floor(acot(n)+n))]`
@@ -5711,21 +5726,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A118374.P18307666300778756265
-
-/-! ## A118374.P12454879031537569511
-
-`a(n-1)+A119350(n)` with `a(0)=1`
--/
-
-namespace A118374.P12454879031537569511
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + A119350 n
-
-end
-
-end A118374.P12454879031537569511
 
 /-! ## A118374.P7197689603996119167
 

@@ -2899,25 +2899,6 @@ The programs for A252970, the canonical program `A252970.P17127633440235983922` 
 The definition of A252970 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A252970.P17127633440235983922
-
-`∑[C(n, 5)+(∑[n]-2)*C(n, 2)]`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A252970
-
-/-- `∑[C(n, 5)+(∑[n]-2)*C(n, 2)]` -/
-def P17127633440235983922.Spec : Prop :=
-  ∀ n, P17127633440235983922.a n = A252970 (n + 1)
-
-theorem P17127633440235983922.correct : P17127633440235983922.Spec := by
-  intro n
-  simp only [A252970, Nat.add_sub_cancel]
-
-end A252970
-
 /-! ## A252970.P10570670854555629093
 
 `ogf((x^2+6x^3-9x^4+3x^5)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
@@ -2941,26 +2922,45 @@ def P10570670854555629093.Spec : Prop :=
 
 end A252970
 
-/-! ## A252970.P12637234163542921970
+/-! ## A252970.P2240607642378784336
 
 `(n+1)*n*(n-1)*((n+1)^3+24*(n+1)²+65*(n+1)-318)/720`
 -/
 
-namespace A252970.P12637234163542921970
+namespace A252970.P2240607642378784336
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) * ((n : ℚ) * (((n : ℤ) - 1 : ℚ) * ((((n + 1) ^ 3 + 24 * (n + 1) ^ 2 + 65 * (n + 1) : ℤ) - 318 : ℚ) / 720)))
+  (((n + 1) * n : ℤ) * ((n : ℤ) - 1) * (((n + 1) ^ 3 + 24 * (n + 1) ^ 2 + 65 * (n + 1) : ℤ) - 318) : ℚ) / 720
 
 end
 
-end A252970.P12637234163542921970
+end A252970.P2240607642378784336
 
 namespace A252970
 
 /-- `(n+1)*n*(n-1)*((n+1)^3+24*(n+1)²+65*(n+1)-318)/720` -/
-def P12637234163542921970.Spec : Prop :=
-  ∀ n, P12637234163542921970.a n = (A252970 (n + 1) : ℚ)
+def P2240607642378784336.Spec : Prop :=
+  ∀ n, P2240607642378784336.a n = (A252970 (n + 1) : ℚ)
+
+end A252970
+
+/-! ## A252970.P17127633440235983922
+
+`∑[C(n, 5)+(∑[n]-2)*C(n, 2)]`
+
+The canonical program, it is in `Seq.B000.C039`.
+-/
+
+namespace A252970
+
+/-- `∑[C(n, 5)+(∑[n]-2)*C(n, 2)]` -/
+def P17127633440235983922.Spec : Prop :=
+  ∀ n, P17127633440235983922.a n = A252970 (n + 1)
+
+theorem P17127633440235983922.correct : P17127633440235983922.Spec := by
+  intro n
+  simp only [A252970, Nat.add_sub_cancel]
 
 end A252970
 

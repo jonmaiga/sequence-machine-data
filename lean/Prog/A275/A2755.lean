@@ -252,32 +252,6 @@ The programs for A275505, the canonical program `A275505.P14987469937065214546` 
 The definition of A275505 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 158 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A275505.P12788378589782003739
-
-`Δ[ogf(4/(1-4x-2x^2+4x^3+x^4))]`
--/
-
-namespace A275505.P12788378589782003739
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4] [1, -4, -2, 4, 1] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A275505.P12788378589782003739
-
-namespace A275505
-
-/-- `Δ[ogf(4/(1-4x-2x^2+4x^3+x^4))]` -/
-def P12788378589782003739.Spec : Prop :=
-  ∀ n, P12788378589782003739.a n = A275505 (n + 1)
-
-end A275505
-
 /-! ## A275505.P13411871757152028005
 
 `ogf((12+20x+4x^2)/(1-3x-5x^2-x^3))`
@@ -317,6 +291,32 @@ def P14987469937065214546.Spec : Prop :=
 theorem P14987469937065214546.correct : P14987469937065214546.Spec := by
   intro n
   simp only [A275505, Nat.add_sub_cancel]
+
+end A275505
+
+/-! ## A275505.P12788378589782003739
+
+`Δ[ogf(4/(1-4x-2x^2+4x^3+x^4))]`
+-/
+
+namespace A275505.P12788378589782003739
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4] [1, -4, -2, 4, 1] n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A275505.P12788378589782003739
+
+namespace A275505
+
+/-- `Δ[ogf(4/(1-4x-2x^2+4x^3+x^4))]` -/
+def P12788378589782003739.Spec : Prop :=
+  ∀ n, P12788378589782003739.a n = A275505 (n + 1)
 
 end A275505
 

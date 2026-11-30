@@ -5656,21 +5656,6 @@ end A344959.P3785885196525466478
 The programs for A344960, there is no canonical definition to state claims against.
 -/
 
-/-! ## A344960.P9724186612054708014
-
-`A232560(A358654(n+2))-1`
--/
-
-namespace A344960.P9724186612054708014
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A232560 (A358654 (n + 2)).toNat - 1
-
-end
-
-end A344960.P9724186612054708014
-
 /-! ## A344960.P8467921849989652187
 
 `A345253(A348366(n+2))-1`
@@ -5685,6 +5670,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A344960.P8467921849989652187
+
+/-! ## A344960.P9724186612054708014
+
+`A232560(A358654(n+2))-1`
+-/
+
+namespace A344960.P9724186612054708014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A232560 (A358654 (n + 2)).toNat - 1
+
+end
+
+end A344960.P9724186612054708014
 
 /-!
 # A344961: a(n) is the number of runs in the n-th word in A341258.

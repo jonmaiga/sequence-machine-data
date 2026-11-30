@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -78,6 +79,10 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A297700: Number of 7Xn 0..1 arrays with every 1 horizontally, diagonally or antidiagonally adjacent to 0, 2 or 4 neighboring 1s.
@@ -1192,6 +1197,35 @@ The programs for A297734, the canonical program `A297734.P1452109387055537136` i
 The definition of A297734 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 303 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A297734.P8786536631478715471
+
+`2*a(n-1)+a(n-2)-3*a(n-3)+6*a(n-4)-6*a(n-5)` with `a(0)=1, a(1)=2, a(2)=8, a(3)=15, a(4)=32`
+-/
+
+namespace A297734.P8786536631478715471
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 8, 15, 32] fun n a =>
+  2 * a (n - 1) + a (n - 2) - 3 * a (n - 3) + 6 * a (n - 4) - 6 * a (n - 5)
+
+end
+
+end A297734.P8786536631478715471
+
+namespace A297734
+
+/-- `2*a(n-1)+a(n-2)-3*a(n-3)+6*a(n-4)-6*a(n-5)` -/
+def P8786536631478715471.Spec : Prop :=
+  ∀ n, P8786536631478715471.a n = A297734 (n + 1)
+
+theorem P8786536631478715471.correct : P8786536631478715471.Spec := by
+  intro n
+  simp only [A297734, Nat.add_sub_cancel, A297734.P8786536631478715471.a, A297734.P1452109387055537136.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A297734
+
 /-! ## A297734.P1452109387055537136
 
 `2*a(n-1)+a(n-2)-3*a(n-3)+6*a(n-4)-6*a(n-5)` with `a(0)=1, a(1)=2, a(2)=8, a(3)=15, a(4)=32`
@@ -1289,32 +1323,6 @@ namespace A297734
 /-- `record[A297733(A252460(n+1))]` -/
 def P14189435249622269352.Spec : Prop :=
   ∀ n, P14189435249622269352.a n = A297734 (n + 1)
-
-end A297734
-
-/-! ## A297734.P12960553958824174337
-
-`record[A297733(A255128(n+1))]`
--/
-
-namespace A297734.P12960553958824174337
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A297733 (A255128 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A297734.P12960553958824174337
-
-namespace A297734
-
-/-- `record[A297733(A255128(n+1))]` -/
-def P12960553958824174337.Spec : Prop :=
-  ∀ n, P12960553958824174337.a n = A297734 (n + 1)
 
 end A297734
 
@@ -2442,6 +2450,35 @@ The programs for A297763, the canonical program `A297763.P6234533170900557292` i
 The definition of A297763 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 201 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A297763.P5160143779462266623
+
+`4*a(n-1)-3*a(n-2)+a(n-3)+6*a(n-4)-18*a(n-5)` with `a(0)=1, a(1)=2, a(2)=12, a(3)=31, a(4)=78`
+-/
+
+namespace A297763.P5160143779462266623
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 12, 31, 78] fun n a =>
+  4 * a (n - 1) - 3 * a (n - 2) + a (n - 3) + 6 * a (n - 4) - 18 * a (n - 5)
+
+end
+
+end A297763.P5160143779462266623
+
+namespace A297763
+
+/-- `4*a(n-1)-3*a(n-2)+a(n-3)+6*a(n-4)-18*a(n-5)` -/
+def P5160143779462266623.Spec : Prop :=
+  ∀ n, P5160143779462266623.a n = A297763 (n + 1)
+
+theorem P5160143779462266623.correct : P5160143779462266623.Spec := by
+  intro n
+  simp only [A297763, Nat.add_sub_cancel, A297763.P5160143779462266623.a, A297763.P6234533170900557292.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A297763
+
 /-! ## A297763.P6234533170900557292
 
 `4*a(n-1)-3*a(n-2)+a(n-3)+6*a(n-4)-18*a(n-5)` with `a(0)=1, a(1)=2, a(2)=12, a(3)=31, a(4)=78`
@@ -2539,32 +2576,6 @@ namespace A297763
 /-- `record[A297762(n+2)/A202979(n+1)]` -/
 def P5302343786349949027.Spec : Prop :=
   ∀ n, P5302343786349949027.a n = (A297763 (n + 1) : ℚ)
-
-end A297763
-
-/-! ## A297763.P11402188559728159045
-
-`record[A297762(n+2)/A297544(n+1)]`
--/
-
-namespace A297763.P11402188559728159045
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A297762 (n + 2) : ℚ) / (A297544 (n + 1) : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A297763.P11402188559728159045
-
-namespace A297763
-
-/-- `record[A297762(n+2)/A297544(n+1)]` -/
-def P11402188559728159045.Spec : Prop :=
-  ∀ n, P11402188559728159045.a n = (A297763 (n + 1) : ℚ)
 
 end A297763
 

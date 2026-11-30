@@ -33,7 +33,6 @@ import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -3752,6 +3751,21 @@ end A354138.P14467925407434952191
 The programs for A354139, there is no canonical definition to state claims against.
 -/
 
+/-! ## A354139.P2744511606113641094
+
+`A007947(n+1)*A193267(n+1)`
+-/
+
+namespace A354139.P2744511606113641094
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007947 (n + 1) * A193267 (n + 1)
+
+end
+
+end A354139.P2744511606113641094
+
 /-! ## A354139.P6841928893500568996
 
 `∏{p}[n+1, #]*A193267(n+1)`
@@ -3769,21 +3783,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354139.P6841928893500568996
-
-/-! ## A354139.P10378874712439243609
-
-`A007947(1+n)*A193267(n+1)`
--/
-
-namespace A354139.P10378874712439243609
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007947 (1 + n) * A193267 (n + 1)
-
-end
-
-end A354139.P10378874712439243609
 
 /-! ## A354139.P9374031106506038101
 

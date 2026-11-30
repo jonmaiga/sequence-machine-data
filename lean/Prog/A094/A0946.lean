@@ -198,6 +198,21 @@ end A094602.P9546692358754499194
 The programs for A094603, there is no canonical definition to state claims against.
 -/
 
+/-! ## A094603.P1005282595657485389
+
+`A094604(A007814(n+1))`
+-/
+
+namespace A094603.P1005282595657485389
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094604 (A007814 (n + 1)).toNat
+
+end
+
+end A094603.P1005282595657485389
+
 /-! ## A094603.P10968169206078053130
 
 `A094604(val(1+n, 2))`
@@ -335,21 +350,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A094603.P13841948508864596912
-
-/-! ## A094603.P17766390156120404443
-
-`A038605(A059152(n))`
--/
-
-namespace A094603.P17766390156120404443
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A038605 (A059152 n).toNat
-
-end
-
-end A094603.P17766390156120404443
 
 /-!
 # A094604: Largest number (up to that point) of consecutive rightmost black cells in the rows of Rule 30 (begun from an initial black cell). a(n) = b(2^n), where b(m) is sequence A094603.

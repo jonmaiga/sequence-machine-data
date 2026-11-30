@@ -9876,6 +9876,48 @@ The programs for A325689, the canonical program `A325689.P14183200293584798041` 
 The definition of A325689 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A325689.P14036984509174344844
+
+`ogf((x^3-x^4+4x^5)/(1-x-2x^2+2x^3+x^4-x^5))`
+-/
+
+namespace A325689.P14036984509174344844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 0, 1, -1, 4] [1, -1, -2, 2, 1, -1] n
+
+end
+
+end A325689.P14036984509174344844
+
+namespace A325689
+
+/-- `ogf((x^3-x^4+4x^5)/(1-x-2x^2+2x^3+x^4-x^5))` -/
+def P14036984509174344844.Spec : Prop :=
+  ∀ n, P14036984509174344844.a n = A325689 n
+
+end A325689
+
+/-! ## A325689.P14183200293584798041
+
+`a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=0, a(5)=6`
+
+The canonical program, it is in `Seq.B000.C046`.
+-/
+
+namespace A325689
+
+/-- `a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` -/
+def P14183200293584798041.Spec : Prop :=
+  ∀ n, P14183200293584798041.a n = A325689 n
+
+theorem P14183200293584798041.correct : P14183200293584798041.Spec := by
+  intro n
+  simp only [A325689]
+
+end A325689
+
 /-! ## A325689.P3092031400577495309
 
 `xor(1, n-3)*floor(∑[n]/(n+2))`
@@ -9928,29 +9970,6 @@ def P871770378886128463.Spec : Prop :=
 
 end A325689
 
-/-! ## A325689.P14036984509174344844
-
-`ogf((x^3-x^4+4x^5)/(1-x-2x^2+2x^3+x^4-x^5))`
--/
-
-namespace A325689.P14036984509174344844
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 1, -1, 4] [1, -1, -2, 2, 1, -1] n
-
-end
-
-end A325689.P14036984509174344844
-
-namespace A325689
-
-/-- `ogf((x^3-x^4+4x^5)/(1-x-2x^2+2x^3+x^4-x^5))` -/
-def P14036984509174344844.Spec : Prop :=
-  ∀ n, P14036984509174344844.a n = A325689 n
-
-end A325689
-
 /-! ## A325689.P3385921944230694528
 
 `(n-2)*(2*n+1)%(floor(n/2)+1)`
@@ -9997,25 +10016,6 @@ namespace A325689
 /-- `∑[4%n-a(n-1)]+a(n-2)` -/
 def P14551658754778456986.Spec : Prop :=
   ∀ n, P14551658754778456986.a n = A325689 n
-
-end A325689
-
-/-! ## A325689.P14183200293584798041
-
-`a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=0, a(5)=6`
-
-The canonical program, it is in `Seq.B000.C046`.
--/
-
-namespace A325689
-
-/-- `a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` -/
-def P14183200293584798041.Spec : Prop :=
-  ∀ n, P14183200293584798041.a n = A325689 n
-
-theorem P14183200293584798041.correct : P14183200293584798041.Spec := by
-  intro n
-  simp only [A325689]
 
 end A325689
 
@@ -10582,6 +10582,29 @@ theorem P1920078443294648485.correct : P1920078443294648485.Spec := by
 
 end A325691
 
+/-! ## A325691.P11394207597294718236
+
+`ogf((x^3+x^4-x^7)/(1-x^2-x^3-x^4+x^5+x^6+x^7-x^9))`
+-/
+
+namespace A325691.P11394207597294718236
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 0, 1, 1, 0, 0, -1] [1, 0, -1, -1, -1, 1, 1, 1, 0, -1] n
+
+end
+
+end A325691.P11394207597294718236
+
+namespace A325691
+
+/-- `ogf((x^3+x^4-x^7)/(1-x^2-x^3-x^4+x^5+x^6+x^7-x^9))` -/
+def P11394207597294718236.Spec : Prop :=
+  ∀ n, P11394207597294718236.a n = A325691 n
+
+end A325691
+
 /-! ## A325691.P9594778024267597969
 
 `round((n+3*(2-n%2))²/48)-(n+1)%2`
@@ -10628,29 +10651,6 @@ namespace A325691
 /-- `∑[floor(floor(n/3)+1-n/4)]-a(n-1)-1` -/
 def P10509045499759615049.Spec : Prop :=
   ∀ n, P10509045499759615049.a n = A325691 n
-
-end A325691
-
-/-! ## A325691.P11394207597294718236
-
-`ogf((x^3+x^4-x^7)/(1-x^2-x^3-x^4+x^5+x^6+x^7-x^9))`
--/
-
-namespace A325691.P11394207597294718236
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 1, 1, 0, 0, -1] [1, 0, -1, -1, -1, 1, 1, 1, 0, -1] n
-
-end
-
-end A325691.P11394207597294718236
-
-namespace A325691
-
-/-- `ogf((x^3+x^4-x^7)/(1-x^2-x^3-x^4+x^5+x^6+x^7-x^9))` -/
-def P11394207597294718236.Spec : Prop :=
-  ∀ n, P11394207597294718236.a n = A325691 n
 
 end A325691
 

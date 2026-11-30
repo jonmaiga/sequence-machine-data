@@ -5098,6 +5098,21 @@ end A098554
 The programs for A098557, there is no canonical definition to state claims against.
 -/
 
+/-! ## A098557.P15660349276034738957
+
+`a(n-1)+(n-1)*(n-3)*a(n-2)` with `a(0)=0, a(1)=1, a(2)=2`
+-/
+
+namespace A098557.P15660349276034738957
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2] fun n a =>
+  a (n - 1) + ((n : ℤ) - 1) * ((n : ℤ) - 3) * a (n - 2)
+
+end
+
+end A098557.P15660349276034738957
+
 /-! ## A098557.P7055862690780881785
 
 `(xor(1, n)-1)*a(n-1)` with `a(0)=0, a(1)=1`
@@ -5187,21 +5202,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
 end
 
 end A098557.P3160770203958488113
-
-/-! ## A098557.P276921507565369229
-
-`A237996(A152947(n+1))+A132393(A000124(n))`
--/
-
-namespace A098557.P276921507565369229
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A237996 (A152947 (n + 1)).toNat + A132393 (A000124 n).toNat
-
-end
-
-end A098557.P276921507565369229
 
 /-!
 # A098558: Expansion of e.g.f. (1+x)/(1-x).

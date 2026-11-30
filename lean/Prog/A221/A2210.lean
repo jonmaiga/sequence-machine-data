@@ -4312,6 +4312,21 @@ end
 
 end A221082.P14802014428633732915
 
+/-! ## A221082.P11017288499438885683
+
+`12*a(n-1)-9*a(n-2)` with `a(0)=2, a(1)=24`
+-/
+
+namespace A221082.P11017288499438885683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 24] fun n a =>
+  12 * a (n - 1) - 9 * a (n - 2)
+
+end
+
+end A221082.P11017288499438885683
+
 /-! ## A221082.P4052347187483820200
 
 `3*ceil((sqrt(3)+2)*a(n-1))` with `a(0)=2`
@@ -4326,24 +4341,6 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [2] fun n a =>
 end
 
 end A221082.P4052347187483820200
-
-/-! ## A221082.P5895071485039500308
-
-`record[3*(4*a(n-2)-3*a(n-4))]` with `a(0)=2, a(1)=0, a(2)=1, a(3)=2`
--/
-
-namespace A221082.P5895071485039500308
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [2, 0, 1, 2] fun n f1 =>
-  3 * (4 * f1 (n - 2) - 3 * f1 (n - 4))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A221082.P5895071485039500308
 
 /-! ## A221082.P14146020290167785619
 
@@ -4631,6 +4628,25 @@ def P10353538723791279653.Spec : Prop :=
 
 end A221088
 
+/-! ## A221088.P14214089262791962939
+
+`7*a(n-1)-7*a(n-3)+a(n-4)` with `a(0)=0, a(1)=4, a(2)=24, a(3)=169`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A221088
+
+/-- `7*a(n-1)-7*a(n-3)+a(n-4)` -/
+def P14214089262791962939.Spec : Prop :=
+  ∀ n, P14214089262791962939.a n = A221088 (n + 1)
+
+theorem P14214089262791962939.correct : P14214089262791962939.Spec := by
+  intro n
+  simp only [A221088, Nat.add_sub_cancel]
+
+end A221088
+
 /-! ## A221088.P15488238513538094891
 
 `floor(∑[(-ϕ²)^n])²-log2(gcd(2, n))`
@@ -4654,25 +4670,6 @@ namespace A221088
 /-- `floor(∑[(-ϕ²)^n])²-log2(gcd(2, n))` -/
 def P15488238513538094891.Spec : Prop :=
   ∀ n, P15488238513538094891.a n = (A221088 (n + 1) : ℝ)
-
-end A221088
-
-/-! ## A221088.P14214089262791962939
-
-`7*a(n-1)-7*a(n-3)+a(n-4)` with `a(0)=0, a(1)=4, a(2)=24, a(3)=169`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A221088
-
-/-- `7*a(n-1)-7*a(n-3)+a(n-4)` -/
-def P14214089262791962939.Spec : Prop :=
-  ∀ n, P14214089262791962939.a n = A221088 (n + 1)
-
-theorem P14214089262791962939.correct : P14214089262791962939.Spec := by
-  intro n
-  simp only [A221088, Nat.add_sub_cancel]
 
 end A221088
 

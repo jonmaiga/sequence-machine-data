@@ -3423,9 +3423,9 @@ end A153228.P16892678845871893378
 /-!
 # A153229: a(0) = 0, a(1) = 1, and for n >= 2, a(n) = (n-1) * a(n-2) + (n-2) * a(n-1).
 
-The programs for A153229, the canonical program `A153229.P2548032963622578929` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A153229 has offset 0).
+The programs for A153229, the canonical program `A153229.P10801622585969919620` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A153229 has offset 0).
 
-The definition of A153229 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n-1)*a(n-2)+(n-2)*a(n-1)` (program `A153229.P2548032963622578929`, by `A153229.P2548032963622578929.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A153229 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n-1)*a(n-2)+(n-2)*a(n-1)` (program `A153229.P10801622585969919620`, by `A153229.P10801622585969919620.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A153229.P14283836554840283667
@@ -3454,9 +3454,9 @@ def P14283836554840283667.Spec : Prop :=
 
 end A153229
 
-/-! ## A153229.P2548032963622578929
+/-! ## A153229.P10801622585969919620
 
-`(n-1)*a(n-2)+(n-2)*a(n-1)` with `a(0)=0, a(1)=1`
+`(n-1)*a(n-2)+(n-2)*a(n-1)` with `a(0)=0, a(1)=1, a(2)=0, a(3)=2`
 
 The canonical program, it is in `Seq.B000.C026`.
 -/
@@ -3464,10 +3464,10 @@ The canonical program, it is in `Seq.B000.C026`.
 namespace A153229
 
 /-- `(n-1)*a(n-2)+(n-2)*a(n-1)` -/
-def P2548032963622578929.Spec : Prop :=
-  ∀ n, P2548032963622578929.a n = A153229 n
+def P10801622585969919620.Spec : Prop :=
+  ∀ n, P10801622585969919620.a n = A153229 n
 
-theorem P2548032963622578929.correct : P2548032963622578929.Spec := by
+theorem P10801622585969919620.correct : P10801622585969919620.Spec := by
   intro n
   simp only [A153229]
 

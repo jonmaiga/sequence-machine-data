@@ -6407,6 +6407,21 @@ end A242447.P6800684036640482501
 The programs for A242448, there is no canonical definition to state claims against.
 -/
 
+/-! ## A242448.P12310045340046188044
+
+`2*a(n-1)-a(n-3)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=12, a(4)=22`
+-/
+
+namespace A242448.P12310045340046188044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 6, 12, 22] fun n a =>
+  2 * a (n - 1) - a (n - 3)
+
+end
+
+end A242448.P12310045340046188044
+
 /-! ## A242448.P15795796590615359843
 
 `ogf((1+x+x^3+x^4)/(1-2x+x^3))`
@@ -6469,21 +6484,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A242448.P14484062983603397708
-
-/-! ## A242448.P17878329700181597104
-
-`round(ϕ*(a(n-1)+ϕ))` with `a(0)=1, a(1)=3, a(2)=6`
--/
-
-namespace A242448.P17878329700181597104
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 6] fun n a =>
-  SequenceMachineLib.roundAway (Real.goldenRatio * ((a (n - 1) : ℝ) + Real.goldenRatio))
-
-end
-
-end A242448.P17878329700181597104
 
 /-!
 # A242449: a(n) = Sum_{k=0..n} C(n,k) * (2*k+1)^(2*n+1).

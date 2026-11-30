@@ -4020,6 +4020,21 @@ end
 
 end A152661.P15456310793786261887
 
+/-! ## A152661.P10698709474594213835
+
+`2*A077613(n+1)`
+-/
+
+namespace A152661.P10698709474594213835
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A077613 (n + 1)
+
+end
+
+end A152661.P10698709474594213835
+
 /-! ## A152661.P4379319798805807744
 
 `∑[n%2+n]*n!`
@@ -4136,21 +4151,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A152661.P2360247965416310955
-
-/-! ## A152661.P10698709474594213835
-
-`2*A077613(n+1)`
--/
-
-namespace A152661.P10698709474594213835
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A077613 (n + 1)
-
-end
-
-end A152661.P10698709474594213835
 
 /-! ## A152661.P2936629040836953266
 

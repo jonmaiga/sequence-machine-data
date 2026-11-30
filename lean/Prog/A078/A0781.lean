@@ -1126,6 +1126,21 @@ end A078112
 The programs for A078113, there is no canonical definition to state claims against.
 -/
 
+/-! ## A078113.P4627261783357721155
+
+`2*a(n-2)+3` with `a(0)=2, a(1)=6`
+-/
+
+namespace A078113.P4627261783357721155
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [2, 6] fun n a =>
+  2 * a (n - 2) + 3
+
+end
+
+end A078113.P4627261783357721155
+
 /-! ## A078113.P9688193653192399205
 
 `record[3+2*T(n-1,k-1)]` with `a(0)=2, a(1)=6`
@@ -1176,21 +1191,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A078113.P12872812108994033056
-
-/-! ## A078113.P4627261783357721155
-
-`2*a(n-2)+3` with `a(0)=2, a(1)=6`
--/
-
-namespace A078113.P4627261783357721155
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [2, 6] fun n a =>
-  2 * a (n - 2) + 3
-
-end
-
-end A078113.P4627261783357721155
 
 /-! ## A078113.P12886347908167394379
 

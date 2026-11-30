@@ -3068,6 +3068,29 @@ The programs for A253742, the canonical program `A253742.P4463119957109084300` i
 The definition of A253742 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 204 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A253742.P4926241875325990257
+
+`ogf((81-279x+459x^2-360x^3+108x^4)/(1-9x+31x^2-51x^3+40x^4-12x^5))`
+-/
+
+namespace A253742.P4926241875325990257
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [81, -279, 459, -360, 108] [1, -9, 31, -51, 40, -12] n
+
+end
+
+end A253742.P4926241875325990257
+
+namespace A253742
+
+/-- `ogf((81-279x+459x^2-360x^3+108x^4)/(1-9x+31x^2-51x^3+40x^4-12x^5))` -/
+def P4926241875325990257.Spec : Prop :=
+  ∀ n, P4926241875325990257.a n = A253742 (n + 1)
+
+end A253742
+
 /-! ## A253742.P4463119957109084300
 
 `9*Δ[A112502(n)]`
@@ -3136,29 +3159,6 @@ namespace A253742
 /-- `Δ[9*∑[A222993(A028310(n))]]` -/
 def P9850362320656053797.Spec : Prop :=
   ∀ n, P9850362320656053797.a n = A253742 (n + 1)
-
-end A253742
-
-/-! ## A253742.P4926241875325990257
-
-`ogf((81-279x+459x^2-360x^3+108x^4)/(1-9x+31x^2-51x^3+40x^4-12x^5))`
--/
-
-namespace A253742.P4926241875325990257
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [81, -279, 459, -360, 108] [1, -9, 31, -51, 40, -12] n
-
-end
-
-end A253742.P4926241875325990257
-
-namespace A253742
-
-/-- `ogf((81-279x+459x^2-360x^3+108x^4)/(1-9x+31x^2-51x^3+40x^4-12x^5))` -/
-def P4926241875325990257.Spec : Prop :=
-  ∀ n, P4926241875325990257.a n = A253742 (n + 1)
 
 end A253742
 

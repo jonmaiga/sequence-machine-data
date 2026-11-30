@@ -6,36 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A392528: G.f. Sum_{n>=0} x^n / (1 - x)^A002262(n), where A002262 is a triangle read by rows in which row n lists the first n+1 nonnegative integers. -/
-opaque A392528 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A392528.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A392529: G.f. Sum_{n>=0} x^n / (1 - x)^A053186(n), where A053186(n) is the difference between n and the largest square <= n. -/
-opaque A392529 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A392529.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A392532: G.f. A(x) satisfies: A(x) = 1 + x * A(2*x/(1 - x)^2) / (1 - x)^2. -/
-opaque A392532 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A392532.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A392533: Total number of 321 patterns in all heapable permutations of length n. -/
-opaque A392533 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A392533.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A392534: a(n) is the least number k such that j * n! + 1 is prime for all j from k to k + n - 1. -/
-opaque A392534 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A392534.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A392535: Numbers k such that 2^k + 2*k - 3 is prime. -/
 opaque A392535 : ℕ → ℤ
 

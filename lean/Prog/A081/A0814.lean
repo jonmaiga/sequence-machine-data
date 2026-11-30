@@ -4127,6 +4127,29 @@ The programs for A081422, the canonical program `A081422.P18094173215600058086` 
 The definition of A081422 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A081422.P8457546514087150560
+
+`(col(n)+1)*((row(n)-2)*(col(n)+1)-(row(n)-4))/2`
+-/
+
+namespace A081422.P8457546514087150560
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((SequenceMachineLib.triCol n + 1 : ℤ) * (((SequenceMachineLib.triRow n : ℤ) - 2) * (SequenceMachineLib.triCol n + 1 : ℤ) - ((SequenceMachineLib.triRow n : ℤ) - 4)) : ℚ) / 2
+
+end
+
+end A081422.P8457546514087150560
+
+namespace A081422
+
+/-- `(col(n)+1)*((row(n)-2)*(col(n)+1)-(row(n)-4))/2` -/
+def P8457546514087150560.Spec : Prop :=
+  ∀ n, P8457546514087150560.a n = (A081422 n : ℚ)
+
+end A081422
+
 /-! ## A081422.P18094173215600058086
 
 `T(n,k-1)+1+(row(n)-2)*col(n)` with `a(0)=1`

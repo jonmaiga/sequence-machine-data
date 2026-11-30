@@ -3177,14 +3177,14 @@ end A366835
 /-!
 # A366836: a(1) = 1 and a(n) = prime(a(n-1)+n) mod (a(n-1)+n).
 
-The programs for A366836, the canonical program `A366836.P9857269580957326092` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A366836 has offset 1).
+The programs for A366836, the canonical program `A366836.P4615556857994354340` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A366836 has offset 1).
 
-The definition of A366836 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(a(n-1)+n+1)%(a(n-1)+n+1)` (program `A366836.P9857269580957326092`, by `A366836.P9857269580957326092.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A366836 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(a(n-1)+n+1)%(a(n-1)+n+1)` (program `A366836.P4615556857994354340`, by `A366836.P4615556857994354340.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A366836.P9857269580957326092
+/-! ## A366836.P4615556857994354340
 
-`A000040(a(n-1)+n+1)%(a(n-1)+n+1)` with `a(0)=1, a(1)=2, a(2)=1`
+`A000040(a(n-1)+n+1)%(a(n-1)+n+1)` with `a(0)=1`
 
 The canonical program, it is in `Seq.B001.C014`.
 -/
@@ -3192,10 +3192,10 @@ The canonical program, it is in `Seq.B001.C014`.
 namespace A366836
 
 /-- `A000040(a(n-1)+n+1)%(a(n-1)+n+1)` -/
-def P9857269580957326092.Spec : Prop :=
-  ∀ n, P9857269580957326092.a n = A366836 (n + 1)
+def P4615556857994354340.Spec : Prop :=
+  ∀ n, P4615556857994354340.a n = A366836 (n + 1)
 
-theorem P9857269580957326092.correct : P9857269580957326092.Spec := by
+theorem P4615556857994354340.correct : P4615556857994354340.Spec := by
   intro n
   simp only [A366836, Nat.add_sub_cancel]
 

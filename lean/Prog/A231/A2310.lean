@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -86,6 +87,10 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A231000: Number of years after which a date can fall on the same day of the week, in the Julian calendar.
@@ -4831,12 +4836,12 @@ The programs for A231057, the canonical program `A231057.P12907186779717525578` 
 The definition of A231057 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 190 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A231057.P4511373514243495186
+/-! ## A231057.P18071930200893036179
 
-`ogf(-2x/(-1+3x+x^2+x^3))`
+`ogf(2x/(1-3x-x^2-x^3))`
 -/
 
-namespace A231057.P4511373514243495186
+namespace A231057.P18071930200893036179
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -4844,13 +4849,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A231057.P4511373514243495186
+end A231057.P18071930200893036179
 
 namespace A231057
 
-/-- `ogf(-2x/(-1+3x+x^2+x^3))` -/
-def P4511373514243495186.Spec : Prop :=
-  ∀ n, P4511373514243495186.a n = A231057 (n + 1)
+/-- `ogf(2x/(1-3x-x^2-x^3))` -/
+def P18071930200893036179.Spec : Prop :=
+  ∀ n, P18071930200893036179.a n = A231057 (n + 1)
+
+end A231057
+
+/-! ## A231057.P12939755907027411157
+
+`3*a(n-1)+a(n-2)+a(n-3)` with `a(0)=0, a(1)=2, a(2)=6`
+-/
+
+namespace A231057.P12939755907027411157
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 2, 6] fun n a =>
+  3 * a (n - 1) + a (n - 2) + a (n - 3)
+
+end
+
+end A231057.P12939755907027411157
+
+namespace A231057
+
+/-- `3*a(n-1)+a(n-2)+a(n-3)` -/
+def P12939755907027411157.Spec : Prop :=
+  ∀ n, (P12939755907027411157.a n : ℤ) = A231057 (n + 1)
+
+theorem P12939755907027411157.correct : P12939755907027411157.Spec := by
+  intro n
+  simp only [A231057, Nat.add_sub_cancel, A231057.P12939755907027411157.a, A231057.P12907186779717525578.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
 
 end A231057
 
@@ -5282,29 +5316,6 @@ namespace A231057
 /-- `A073717(n)+A000073(2*n)` -/
 def P15376859475439515660.Spec : Prop :=
   ∀ n, P15376859475439515660.a n = A231057 (n + 1)
-
-end A231057
-
-/-! ## A231057.P14537296930621772379
-
-`A099463(n)+A075536(2*n)`
--/
-
-namespace A231057.P14537296930621772379
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A099463 n + A075536 (2 * n)
-
-end
-
-end A231057.P14537296930621772379
-
-namespace A231057
-
-/-- `A099463(n)+A075536(2*n)` -/
-def P14537296930621772379.Spec : Prop :=
-  ∀ n, P14537296930621772379.a n = A231057 (n + 1)
 
 end A231057
 

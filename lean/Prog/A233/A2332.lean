@@ -946,6 +946,21 @@ end
 
 end A233211.P4756006176293305544
 
+/-! ## A233211.P2465943727151280859
+
+`(75+10*9^(n+1)+3*25^(n+1))/120`
+-/
+
+namespace A233211.P2465943727151280859
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (75 + 10 * 9 ^ (n + 1) + 3 * 25 ^ (n + 1) : ℚ) / 120
+
+end
+
+end A233211.P2465943727151280859
+
 /-! ## A233211.P3395430325525919770
 
 `A087439(2*n)+1`
@@ -1039,26 +1054,26 @@ end
 
 end A233211.P12449089663411023585
 
-/-! ## A233211.P2465943727151280859
-
-`(75+10*9^(n+1)+3*25^(n+1))/120`
--/
-
-namespace A233211.P2465943727151280859
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (75 + 10 * 9 ^ (n + 1) + 3 * 25 ^ (n + 1) : ℚ) / 120
-
-end
-
-end A233211.P2465943727151280859
-
 /-!
 # A233212: Number of n X 3 0..5 arrays with no element x(i,j) adjacent to value 5-x(i,j) horizontally or antidiagonally, top left element zero, and 1 appearing before 2 3 and 4, and 2 appearing before 3 in row major order.
 
 The programs for A233212, there is no canonical definition to state claims against.
 -/
+
+/-! ## A233212.P14455489083477875501
+
+`(105+2*3^(2+n+1)*7^(n+1)+5^(1+n+1)*21^(n+1))/168`
+-/
+
+namespace A233212.P14455489083477875501
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (105 + 2 * 3 ^ (2 + (n + 1)) * 7 ^ (n + 1) + 5 ^ (1 + (n + 1)) * 21 ^ (n + 1) : ℚ) / 168
+
+end
+
+end A233212.P14455489083477875501
 
 /-! ## A233212.P9357141150213141600
 
@@ -2636,20 +2651,20 @@ end
 
 end A233251.P6479069910178827629
 
-/-! ## A233251.P11290546816650058957
+/-! ## A233251.P5166337494834024986
 
 `8^n*(6^(n+1)+3)/3`
 -/
 
-namespace A233251.P11290546816650058957
+namespace A233251.P5166337494834024986
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (8 ^ n : ℚ) * ((6 ^ (n + 1) + 3 : ℚ) / 3)
+  (8 ^ n * (6 ^ (n + 1) + 3) : ℚ) / 3
 
 end
 
-end A233251.P11290546816650058957
+end A233251.P5166337494834024986
 
 /-! ## A233251.P12915993103527378441
 
@@ -2717,20 +2732,20 @@ end A233251.P13871631681534839790
 The programs for A233252, there is no canonical definition to state claims against.
 -/
 
-/-! ## A233252.P5755816754311026445
+/-! ## A233252.P5279029944433301706
 
 `2^(4*(n+1)-3)*(4*9^(n+1)+9)/9`
 -/
 
-namespace A233252.P5755816754311026445
+namespace A233252.P5279029944433301706
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ ((4 * (n + 1) : ℤ) - 3 : ℤ) * ((4 * 9 ^ (n + 1) + 9 : ℚ) / 9)
+  (2 : ℚ) ^ ((4 * (n + 1) : ℤ) - 3 : ℤ) * (4 * 9 ^ (n + 1) + 9 : ℚ) / 9
 
 end
 
-end A233252.P5755816754311026445
+end A233252.P5279029944433301706
 
 /-! ## A233252.P12055424804986858343
 
@@ -2875,6 +2890,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A233257.P17265049437861666688
+
+/-! ## A233257.P13430403945392674507
+
+`16*a(n-1)-48*a(n-2)` with `a(0)=3, a(1)=10, a(2)=104`
+-/
+
+namespace A233257.P13430403945392674507
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 10, 104] fun n a =>
+  16 * a (n - 1) - 48 * a (n - 2)
+
+end
+
+end A233257.P13430403945392674507
 
 /-! ## A233257.P6755220532725110986
 

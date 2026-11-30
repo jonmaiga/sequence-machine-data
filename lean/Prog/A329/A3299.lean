@@ -1005,20 +1005,20 @@ end A329906.P13038251659074931851
 The programs for A329907, there is no canonical definition to state claims against.
 -/
 
-/-! ## A329907.P10557048659313900590
+/-! ## A329907.P17001053421170370329
 
-`1+a(A329904(n+1)-1)` with `a(0)=0`
+`1+a(A329904(n+1)-1)` with `a(0)=0, a(1)=1`
 -/
 
-namespace A329907.P10557048659313900590
+namespace A329907.P17001053421170370329
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [0] fun n a =>
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n a =>
   1 + a (A329904 (n + 1) - 1).toNat
 
 end
 
-end A329907.P10557048659313900590
+end A329907.P17001053421170370329
 
 /-! ## A329907.P5148863881525671389
 

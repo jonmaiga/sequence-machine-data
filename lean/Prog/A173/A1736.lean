@@ -856,6 +856,21 @@ end A173613.P17424059960833692471
 The programs for A173614, there is no canonical definition to state claims against.
 -/
 
+/-! ## A173614.P7613130213988438083
+
+`A002322(A007947(n+2))`
+-/
+
+namespace A173614.P7613130213988438083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002322 (A007947 (n + 2)).toNat
+
+end
+
+end A173614.P7613130213988438083
+
 /-! ## A173614.P1384830205626961508
 
 `A002322(∏{p}[2+n, #])`

@@ -1191,25 +1191,6 @@ The programs for A089109, the canonical program `A089109.P16104004456827407604` 
 The definition of A089109 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A089109.P16104004456827407604
-
-`∑[C(floor(n/2)+4, 2)-2]+1`
-
-The canonical program, it is in `Seq.B000.C016`.
--/
-
-namespace A089109
-
-/-- `∑[C(floor(n/2)+4, 2)-2]+1` -/
-def P16104004456827407604.Spec : Prop :=
-  ∀ n, P16104004456827407604.a n = A089109 (n + 1)
-
-theorem P16104004456827407604.correct : P16104004456827407604.Spec := by
-  intro n
-  simp only [A089109, Nat.add_sub_cancel]
-
-end A089109
-
 /-! ## A089109.P14047928520356094403
 
 `ogf((5-x-6x^2+2x^3+2x^4-x^5)/(1-2x-x^2+4x^3-x^4-2x^5+x^6))`
@@ -1253,6 +1234,25 @@ namespace A089109
 /-- `(66-18*(-1)^(n+1)+(115-3*(-1)^(n+1))*(n+1)+36*(n+1)²+2*(n+1)^3)/48` -/
 def P2370944241176315901.Spec : Prop :=
   ∀ n, P2370944241176315901.a n = (A089109 (n + 1) : ℚ)
+
+end A089109
+
+/-! ## A089109.P16104004456827407604
+
+`∑[C(floor(n/2)+4, 2)-2]+1`
+
+The canonical program, it is in `Seq.B000.C016`.
+-/
+
+namespace A089109
+
+/-- `∑[C(floor(n/2)+4, 2)-2]+1` -/
+def P16104004456827407604.Spec : Prop :=
+  ∀ n, P16104004456827407604.a n = A089109 (n + 1)
+
+theorem P16104004456827407604.correct : P16104004456827407604.Spec := by
+  intro n
+  simp only [A089109, Nat.add_sub_cancel]
 
 end A089109
 
@@ -13707,7 +13707,7 @@ def P14104828365282231617.Spec : Prop :=
 
 theorem P14104828365282231617.correct : P14104828365282231617.Spec := by
   intro n
-  simp only [A089196, Nat.add_sub_cancel, A089196.P14104828365282231617.a, A089196.P3123109094841670840.a, A032742, A032742.P14489579072839730134.a, A180486, A180486.P2654958433491961861.a, A182084, A182084.P18102455415669275859.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  simp only [A089196, Nat.add_sub_cancel, A089196.P14104828365282231617.a, A089196.P3123109094841670840.a, A032742, A032742.P14489579072839730134.a, A180486, A180486.P9975033792256733256.a, A182084, A182084.P18102455415669275859.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 

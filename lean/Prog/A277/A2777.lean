@@ -9106,6 +9106,25 @@ def P6193903759512942752.Spec : Prop :=
 
 end A277798
 
+/-! ## A277798.P12113487240279420772
+
+`101*a(n-2)-100*a(n-4)` with `a(0)=1, a(1)=0, a(2)=100, a(3)=11`
+
+The canonical program, it is in `Seq.B000.C042`.
+-/
+
+namespace A277798
+
+/-- `101*a(n-2)-100*a(n-4)` -/
+def P12113487240279420772.Spec : Prop :=
+  ∀ n, P12113487240279420772.a n = A277798 n
+
+theorem P12113487240279420772.correct : P12113487240279420772.Spec := by
+  intro n
+  simp only [A277798]
+
+end A277798
+
 /-! ## A277798.P12427180259654829448
 
 `(1-char[1])*A287196(n)`
@@ -9202,25 +9221,6 @@ def P3567741346707335067.Spec : Prop :=
 
 end A277798
 
-/-! ## A277798.P12113487240279420772
-
-`101*a(n-2)-100*a(n-4)` with `a(0)=1, a(1)=0, a(2)=100, a(3)=11`
-
-The canonical program, it is in `Seq.B000.C042`.
--/
-
-namespace A277798
-
-/-- `101*a(n-2)-100*a(n-4)` -/
-def P12113487240279420772.Spec : Prop :=
-  ∀ n, P12113487240279420772.a n = A277798 n
-
-theorem P12113487240279420772.correct : P12113487240279420772.Spec := by
-  intro n
-  simp only [A277798]
-
-end A277798
-
 /-! ## A277798.P12216950968385937614
 
 `A287196(n)%A287196(n+2)`
@@ -9293,7 +9293,7 @@ end A277798
 /-!
 # A277799: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 1", based on the 5-celled von Neumann neighborhood.
 
-The programs for A277799, the canonical program `A277799.P10560706908825292983` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277799 has offset 0).
+The programs for A277799, the canonical program `A277799.P11232339337012291754` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277799 has offset 0).
 
 The definition of A277799 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9301,17 +9301,9 @@ The definition of A277799 is `conjectured`: the Lean definition is a formula tha
 /-! ## A277799.P11232339337012291754
 
 `ogf((1-4x^2+12x^3)/(1-5x^2+4x^4))`
+
+The canonical program, it is in `Seq.B000.C042`.
 -/
-
-namespace A277799.P11232339337012291754
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, -4, 12] [1, 0, -5, 0, 4] n
-
-end
-
-end A277799.P11232339337012291754
 
 namespace A277799
 
@@ -9319,24 +9311,32 @@ namespace A277799
 def P11232339337012291754.Spec : Prop :=
   ∀ n, P11232339337012291754.a n = A277799 n
 
+theorem P11232339337012291754.correct : P11232339337012291754.Spec := by
+  intro n
+  simp only [A277799]
+
 end A277799
 
-/-! ## A277799.P10560706908825292983
+/-! ## A277799.P7036986284469523092
 
-`gcd(1-a(n-1), 4*(a(n-2)+3))` with `a(0)=1, a(1)=0`
-
-The canonical program, it is in `Seq.B000.C042`.
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=0, a(2)=1, a(3)=12`
 -/
+
+namespace A277799.P7036986284469523092
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1, 12] fun n a =>
+  5 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A277799.P7036986284469523092
 
 namespace A277799
 
-/-- `gcd(1-a(n-1), 4*(a(n-2)+3))` -/
-def P10560706908825292983.Spec : Prop :=
-  ∀ n, (P10560706908825292983.a n : ℤ) = A277799 n
-
-theorem P10560706908825292983.correct : P10560706908825292983.Spec := by
-  intro n
-  simp only [A277799]
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P7036986284469523092.Spec : Prop :=
+  ∀ n, P7036986284469523092.a n = A277799 n
 
 end A277799
 

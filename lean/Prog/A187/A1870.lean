@@ -2301,6 +2301,52 @@ The programs for A187035, the canonical program `A187035.P16093715064669881523` 
 The definition of A187035 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A187035.P8255629216057371471
+
+`ogf(1/(1-x^2+x^3-x^5))`
+-/
+
+namespace A187035.P8255629216057371471
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1] [1, 0, -1, 1, 0, -1] n
+
+end
+
+end A187035.P8255629216057371471
+
+namespace A187035
+
+/-- `ogf(1/(1-x^2+x^3-x^5))` -/
+def P8255629216057371471.Spec : Prop :=
+  ∀ n, P8255629216057371471.a n = A187035 n
+
+end A187035
+
+/-! ## A187035.P14576187205593133991
+
+`a(n-2)-a(n-3)+a(n-5)` with `a(0)=1, a(1)=0, a(2)=1, a(3)=-1, a(4)=1`
+-/
+
+namespace A187035.P14576187205593133991
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1, -1, 1] fun n a =>
+  a (n - 2) - a (n - 3) + a (n - 5)
+
+end
+
+end A187035.P14576187205593133991
+
+namespace A187035
+
+/-- `a(n-2)-a(n-3)+a(n-5)` -/
+def P14576187205593133991.Spec : Prop :=
+  ∀ n, P14576187205593133991.a n = A187035 n
+
+end A187035
+
 /-! ## A187035.P16093715064669881523
 
 `round(Δ[lcm(2, 2+n)]/6)`
@@ -2343,29 +2389,6 @@ namespace A187035
 /-- `∑[ogf(1/(1+x+x^3+x^4))]` -/
 def P14118302191281362514.Spec : Prop :=
   ∀ n, P14118302191281362514.a n = A187035 n
-
-end A187035
-
-/-! ## A187035.P8255629216057371471
-
-`ogf(1/(1-x^2+x^3-x^5))`
--/
-
-namespace A187035.P8255629216057371471
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1] [1, 0, -1, 1, 0, -1] n
-
-end
-
-end A187035.P8255629216057371471
-
-namespace A187035
-
-/-- `ogf(1/(1-x^2+x^3-x^5))` -/
-def P8255629216057371471.Spec : Prop :=
-  ∀ n, P8255629216057371471.a n = A187035 n
 
 end A187035
 
@@ -2513,29 +2536,6 @@ namespace A187035
 /-- `floor(Δ[(n+2)*a(n-2)/n])` -/
 def P14946362554759067767.Spec : Prop :=
   ∀ n, P14946362554759067767.a n = A187035 n
-
-end A187035
-
-/-! ## A187035.P10713241840323137507
-
-`a(n-2)+a(n-5)-a(n-3)` with `a(0)=1, a(1)=0, a(2)=1, a(3)=-1, a(4)=1`
--/
-
-namespace A187035.P10713241840323137507
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 1, -1, 1] fun n a =>
-  a (n - 2) + (a (n - 5) - a (n - 3))
-
-end
-
-end A187035.P10713241840323137507
-
-namespace A187035
-
-/-- `a(n-2)+a(n-5)-a(n-3)` -/
-def P10713241840323137507.Spec : Prop :=
-  ∀ n, P10713241840323137507.a n = A187035 n
 
 end A187035
 

@@ -1644,22 +1644,22 @@ end A302030.P16883974527045187355
 The programs for A302031, there is no canonical definition to state claims against.
 -/
 
-/-! ## A302031.P6180096431321990361
+/-! ## A302031.P14850545599863459854
 
-`1+a(A302034(n+1)-1)` with `a(0)=0`
+`1+a(A302034(n+1)-1)` with `a(0)=0, a(1)=1`
 
 The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
 
-namespace A302031.P6180096431321990361
+namespace A302031.P14850545599863459854
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [0] fun n a =>
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n a =>
   1 + a (A302034 (n + 1) - 1).toNat
 
 end
 
-end A302031.P6180096431321990361
+end A302031.P14850545599863459854
 
 /-! ## A302031.P12362041779526916314
 
@@ -2649,20 +2649,20 @@ end A302038.P13194079766696065892
 The programs for A302039, there is no canonical definition to state claims against.
 -/
 
-/-! ## A302039.P9574420735096714320
+/-! ## A302039.P16334757651914266501
 
-`A055396(n+1)+a(A302042(n+1)-1)` with `a(0)=0`
+`A055396(n+1)+a(A302042(n+1)-1)` with `a(0)=0, a(1)=1`
 -/
 
-namespace A302039.P9574420735096714320
+namespace A302039.P16334757651914266501
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
   A055396 (n + 1) + a (A302042 (n + 1) - 1).toNat
 
 end
 
-end A302039.P9574420735096714320
+end A302039.P16334757651914266501
 
 /-! ## A302039.P15841120003531156243
 
@@ -2988,20 +2988,20 @@ end A302040.P7116552401664596722
 The programs for A302041, there is no canonical definition to state claims against.
 -/
 
-/-! ## A302041.P2592287559211753115
+/-! ## A302041.P4445217392333152001
 
-`1+a(A302044(n+1)-1)` with `a(0)=0`
+`1+a(A302044(n+1)-1)` with `a(0)=0, a(1)=1`
 -/
 
-namespace A302041.P2592287559211753115
+namespace A302041.P4445217392333152001
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [0] fun n a =>
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n a =>
   1 + a (A302044 (n + 1) - 1).toNat
 
 end
 
-end A302041.P2592287559211753115
+end A302041.P4445217392333152001
 
 /-! ## A302041.P2655295822400835487
 
@@ -7488,6 +7488,25 @@ The programs for A302064, the canonical program `A302064.P11861503428538905035` 
 The definition of A302064 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 128 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A302064.P11861503428538905035
+
+`8*a(n-1)-12*a(n-2)` with `a(0)=4, a(1)=25, a(2)=148`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A302064
+
+/-- `8*a(n-1)-12*a(n-2)` -/
+def P11861503428538905035.Spec : Prop :=
+  ∀ n, P11861503428538905035.a n = A302064 (n + 1)
+
+theorem P11861503428538905035.correct : P11861503428538905035.Spec := by
+  intro n
+  simp only [A302064, Nat.add_sub_cancel]
+
+end A302064
+
 /-! ## A302064.P2301865749995667840
 
 `ogf((4-7x-4x^2)/(1-8x+12x^2))`
@@ -7508,25 +7527,6 @@ namespace A302064
 /-- `ogf((4-7x-4x^2)/(1-8x+12x^2))` -/
 def P2301865749995667840.Spec : Prop :=
   ∀ n, P2301865749995667840.a n = A302064 (n + 1)
-
-end A302064
-
-/-! ## A302064.P11861503428538905035
-
-`8*a(n-1)-12*a(n-2)` with `a(0)=4, a(1)=25, a(2)=148`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A302064
-
-/-- `8*a(n-1)-12*a(n-2)` -/
-def P11861503428538905035.Spec : Prop :=
-  ∀ n, P11861503428538905035.a n = A302064 (n + 1)
-
-theorem P11861503428538905035.correct : P11861503428538905035.Spec := by
-  intro n
-  simp only [A302064, Nat.add_sub_cancel]
 
 end A302064
 
@@ -7925,6 +7925,25 @@ The programs for A302076, the canonical program `A302076.P2603173100680774651` i
 The definition of A302076 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 188 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A302076.P2603173100680774651
+
+`a(n-1)+7*a(n-2)+4*a(n-3)` with `a(0)=3, a(1)=10, a(2)=33`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A302076
+
+/-- `a(n-1)+7*a(n-2)+4*a(n-3)` -/
+def P2603173100680774651.Spec : Prop :=
+  ∀ n, (P2603173100680774651.a n : ℤ) = A302076 (n + 1)
+
+theorem P2603173100680774651.correct : P2603173100680774651.Spec := by
+  intro n
+  simp only [A302076, Nat.add_sub_cancel]
+
+end A302076
+
 /-! ## A302076.P15196433824813899148
 
 `ogf((3+7x+2x^2)/(1-x-7x^2-4x^3))`
@@ -7945,25 +7964,6 @@ namespace A302076
 /-- `ogf((3+7x+2x^2)/(1-x-7x^2-4x^3))` -/
 def P15196433824813899148.Spec : Prop :=
   ∀ n, P15196433824813899148.a n = A302076 (n + 1)
-
-end A302076
-
-/-! ## A302076.P2603173100680774651
-
-`a(n-1)+7*a(n-2)+4*a(n-3)` with `a(0)=3, a(1)=10, a(2)=33`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A302076
-
-/-- `a(n-1)+7*a(n-2)+4*a(n-3)` -/
-def P2603173100680774651.Spec : Prop :=
-  ∀ n, (P2603173100680774651.a n : ℤ) = A302076 (n + 1)
-
-theorem P2603173100680774651.correct : P2603173100680774651.Spec := by
-  intro n
-  simp only [A302076, Nat.add_sub_cancel]
 
 end A302076
 

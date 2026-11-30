@@ -19758,6 +19758,36 @@ end A285998
 The programs for A285999, there is no canonical definition to state claims against.
 -/
 
+/-! ## A285999.P3544529479893223587
+
+`A060831(n+1)-A240542(n+1)`
+-/
+
+namespace A285999.P3544529479893223587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060831 (n + 1) - A240542 (n + 1)
+
+end
+
+end A285999.P3544529479893223587
+
+/-! ## A285999.P15581351776056573897
+
+`2*A285902(n+1)`
+-/
+
+namespace A285999.P15581351776056573897
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A285902 (n + 1)
+
+end
+
+end A285999.P15581351776056573897
+
 /-! ## A285999.P16408416661821168574
 
 `∑[A281009(1+n)]`
@@ -19850,36 +19880,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A285999.P11779708762611717438
-
-/-! ## A285999.P3544529479893223587
-
-`A060831(n+1)-A240542(n+1)`
--/
-
-namespace A285999.P3544529479893223587
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A060831 (n + 1) - A240542 (n + 1)
-
-end
-
-end A285999.P3544529479893223587
-
-/-! ## A285999.P15581351776056573897
-
-`2*A285902(n+1)`
--/
-
-namespace A285999.P15581351776056573897
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A285902 (n + 1)
-
-end
-
-end A285999.P15581351776056573897
 
 /-! ## A285999.P5847043730115422280
 

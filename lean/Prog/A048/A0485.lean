@@ -10966,6 +10966,29 @@ def P7525660913206268895.Spec : Prop :=
 
 end A048580
 
+/-! ## A048580.P12185459884622303676
+
+`ogf((3-2x)/(1-4x+2x^2))`
+-/
+
+namespace A048580.P12185459884622303676
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, -2] [1, -4, 2] n
+
+end
+
+end A048580.P12185459884622303676
+
+namespace A048580
+
+/-- `ogf((3-2x)/(1-4x+2x^2))` -/
+def P12185459884622303676.Spec : Prop :=
+  ∀ n, P12185459884622303676.a n = A048580 n
+
+end A048580
+
 /-! ## A048580.P8062605511834779481
 
 `Δ[ogf(1/(1-4x+2x^2))]`
@@ -10989,29 +11012,6 @@ namespace A048580
 /-- `Δ[ogf(1/(1-4x+2x^2))]` -/
 def P8062605511834779481.Spec : Prop :=
   ∀ n, P8062605511834779481.a n = A048580 n
-
-end A048580
-
-/-! ## A048580.P12185459884622303676
-
-`ogf((3-2x)/(1-4x+2x^2))`
--/
-
-namespace A048580.P12185459884622303676
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, -2] [1, -4, 2] n
-
-end
-
-end A048580.P12185459884622303676
-
-namespace A048580
-
-/-- `ogf((3-2x)/(1-4x+2x^2))` -/
-def P12185459884622303676.Spec : Prop :=
-  ∀ n, P12185459884622303676.a n = A048580 n
 
 end A048580
 

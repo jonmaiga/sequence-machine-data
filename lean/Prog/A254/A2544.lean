@@ -2901,6 +2901,29 @@ The programs for A254460, the canonical program `A254460.P14155362609445488413` 
 The definition of A254460 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A254460.P12103920134572941762
+
+`ogf((1+8x+x^2-64x^3-8x^4-64x^5)/(1-65x^3+64x^6))`
+-/
+
+namespace A254460.P12103920134572941762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 8, 1, -64, -8, -64] [1, 0, 0, -65, 0, 0, 64] n
+
+end
+
+end A254460.P12103920134572941762
+
+namespace A254460
+
+/-- `ogf((1+8x+x^2-64x^3-8x^4-64x^5)/(1-65x^3+64x^6))` -/
+def P12103920134572941762.Spec : Prop :=
+  ∀ n, P12103920134572941762.a n = A254460 (n + 1)
+
+end A254460
+
 /-! ## A254460.P3414618371857460925
 
 `8^Δ[round(n/3)²]`
@@ -3358,29 +3381,6 @@ namespace A254460
 /-- `A274817((2*n+1)*A131531(2*n+1))` -/
 def P1810767777495308828.Spec : Prop :=
   ∀ n, P1810767777495308828.a n = A254460 (n + 1)
-
-end A254460
-
-/-! ## A254460.P12103920134572941762
-
-`ogf((1+8x+x^2-64x^3-8x^4-64x^5)/(1-65x^3+64x^6))`
--/
-
-namespace A254460.P12103920134572941762
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 8, 1, -64, -8, -64] [1, 0, 0, -65, 0, 0, 64] n
-
-end
-
-end A254460.P12103920134572941762
-
-namespace A254460
-
-/-- `ogf((1+8x+x^2-64x^3-8x^4-64x^5)/(1-65x^3+64x^6))` -/
-def P12103920134572941762.Spec : Prop :=
-  ∀ n, P12103920134572941762.a n = A254460 (n + 1)
 
 end A254460
 

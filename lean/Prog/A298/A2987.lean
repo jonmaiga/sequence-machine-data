@@ -3606,6 +3606,25 @@ The programs for A298777, the canonical program `A298777.P12818519690739495720` 
 The definition of A298777 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 480 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A298777.P12818519690739495720
+
+`a(n-1)+a(n-2)` with `a(0)=1, a(1)=1, a(2)=6, a(3)=2, a(4)=4, a(5)=7, a(6)=8`
+
+The canonical program, it is in `Seq.B000.C044`.
+-/
+
+namespace A298777
+
+/-- `a(n-1)+a(n-2)` -/
+def P12818519690739495720.Spec : Prop :=
+  ∀ n, (P12818519690739495720.a n : ℤ) = A298777 (n + 1)
+
+theorem P12818519690739495720.correct : P12818519690739495720.Spec := by
+  intro n
+  simp only [A298777, Nat.add_sub_cancel]
+
+end A298777
+
 /-! ## A298777.P11225946874028031590
 
 `ogf((-1-4x^2+5x^3+4x^4-x^5+3x^6)/(-1+x+x^2))`
@@ -3626,25 +3645,6 @@ namespace A298777
 /-- `ogf((-1-4x^2+5x^3+4x^4-x^5+3x^6)/(-1+x+x^2))` -/
 def P11225946874028031590.Spec : Prop :=
   ∀ n, P11225946874028031590.a n = A298777 (n + 1)
-
-end A298777
-
-/-! ## A298777.P12818519690739495720
-
-`a(n-1)+a(n-2)` with `a(0)=1, a(1)=1, a(2)=6, a(3)=2, a(4)=4, a(5)=7, a(6)=8`
-
-The canonical program, it is in `Seq.B000.C044`.
--/
-
-namespace A298777
-
-/-- `a(n-1)+a(n-2)` -/
-def P12818519690739495720.Spec : Prop :=
-  ∀ n, (P12818519690739495720.a n : ℤ) = A298777 (n + 1)
-
-theorem P12818519690739495720.correct : P12818519690739495720.Spec := by
-  intro n
-  simp only [A298777, Nat.add_sub_cancel]
 
 end A298777
 
@@ -6651,6 +6651,29 @@ theorem P12604245327711716861.correct : P12604245327711716861.Spec := by
 
 end A298790
 
+/-! ## A298790.P15438403944406877605
+
+`a(n-1)+2*a(n-3)-2*a(n-4)-a(n-6)+a(n-7)` with `a(0)=1, a(1)=4, a(2)=11, a(3)=23, a(4)=36, a(5)=53, a(6)=77`
+-/
+
+namespace A298790.P15438403944406877605
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4, 11, 23, 36, 53, 77] fun n a =>
+  a (n - 1) + 2 * a (n - 3) - 2 * a (n - 4) - a (n - 6) + a (n - 7)
+
+end
+
+end A298790.P15438403944406877605
+
+namespace A298790
+
+/-- `a(n-1)+2*a(n-3)-2*a(n-4)-a(n-6)+a(n-7)` -/
+def P15438403944406877605.Spec : Prop :=
+  ∀ n, P15438403944406877605.a n = A298790 n
+
+end A298790
+
 /-! ## A298790.P8153209078452583679
 
 `n²+(n+1)²-∑[ceil(n/3)²-floor(n/3)²]`
@@ -6674,29 +6697,6 @@ namespace A298790
 /-- `n²+(n+1)²-∑[ceil(n/3)²-floor(n/3)²]` -/
 def P8153209078452583679.Spec : Prop :=
   ∀ n, P8153209078452583679.a n = A298790 n
-
-end A298790
-
-/-! ## A298790.P15438403944406877605
-
-`a(n-1)+2*a(n-3)-2*a(n-4)-a(n-6)+a(n-7)` with `a(0)=1, a(1)=4, a(2)=11, a(3)=23, a(4)=36, a(5)=53, a(6)=77`
--/
-
-namespace A298790.P15438403944406877605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4, 11, 23, 36, 53, 77] fun n a =>
-  a (n - 1) + 2 * a (n - 3) - 2 * a (n - 4) - a (n - 6) + a (n - 7)
-
-end
-
-end A298790.P15438403944406877605
-
-namespace A298790
-
-/-- `a(n-1)+2*a(n-3)-2*a(n-4)-a(n-6)+a(n-7)` -/
-def P15438403944406877605.Spec : Prop :=
-  ∀ n, P15438403944406877605.a n = A298790 n
 
 end A298790
 
@@ -6962,6 +6962,25 @@ def P5962364701375300831.Spec : Prop :=
 
 end A298791
 
+/-! ## A298791.P1570153081482171846
+
+`a(n-1)+2*a(n-3)-2*a(n-4)-a(n-6)+a(n-7)` with `a(0)=1, a(1)=5, a(2)=12, a(3)=22, a(4)=37, a(5)=55, a(6)=75`
+
+The canonical program, it is in `Seq.B000.C044`.
+-/
+
+namespace A298791
+
+/-- `a(n-1)+2*a(n-3)-2*a(n-4)-a(n-6)+a(n-7)` -/
+def P1570153081482171846.Spec : Prop :=
+  ∀ n, P1570153081482171846.a n = A298791 n
+
+theorem P1570153081482171846.correct : P1570153081482171846.Spec := by
+  intro n
+  simp only [A298791]
+
+end A298791
+
 /-! ## A298791.P1076195037745372926
 
 `∑[ceil(abs(1-8*n)/3)+(lcm(3, n)/3+n)/2]`
@@ -6985,25 +7004,6 @@ namespace A298791
 /-- `∑[ceil(abs(1-8*n)/3)+(lcm(3, n)/3+n)/2]` -/
 def P1076195037745372926.Spec : Prop :=
   ∀ n, P1076195037745372926.a n = (A298791 n : ℚ)
-
-end A298791
-
-/-! ## A298791.P1570153081482171846
-
-`a(n-1)+2*a(n-3)-2*a(n-4)-a(n-6)+a(n-7)` with `a(0)=1, a(1)=5, a(2)=12, a(3)=22, a(4)=37, a(5)=55, a(6)=75`
-
-The canonical program, it is in `Seq.B000.C044`.
--/
-
-namespace A298791
-
-/-- `a(n-1)+2*a(n-3)-2*a(n-4)-a(n-6)+a(n-7)` -/
-def P1570153081482171846.Spec : Prop :=
-  ∀ n, P1570153081482171846.a n = A298791 n
-
-theorem P1570153081482171846.correct : P1570153081482171846.Spec := by
-  intro n
-  simp only [A298791]
 
 end A298791
 

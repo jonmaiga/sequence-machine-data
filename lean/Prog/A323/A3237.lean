@@ -3899,6 +3899,21 @@ end A323735
 The programs for A323739, there is no canonical definition to state claims against.
 -/
 
+/-! ## A323739.P16227816180760971937
+
+`a(n-1)*(A000040(n)-1)/2` with `a(0)=2`
+-/
+
+namespace A323739.P16227816180760971937
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [2] fun n a =>
+  a (n - 1) * (A000040 n - 1 : ℚ) / 2
+
+end
+
+end A323739.P16227816180760971937
+
 /-! ## A323739.P12811515576502974616
 
 `a(n-1)*A102781(n)` with `a(0)=2, a(1)=1`
@@ -3973,21 +3988,6 @@ def a : ℕ → ℚ := SequenceMachineLib.rec [2, 1, 1] fun n a =>
 end
 
 end A323739.P9356552288473174537
-
-/-! ## A323739.P16227816180760971937
-
-`a(n-1)*(A000040(n)-1)/2` with `a(0)=2`
--/
-
-namespace A323739.P16227816180760971937
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.rec [2] fun n a =>
-  a (n - 1) * (A000040 n - 1 : ℚ) / 2
-
-end
-
-end A323739.P16227816180760971937
 
 /-! ## A323739.P3563945444566581027
 

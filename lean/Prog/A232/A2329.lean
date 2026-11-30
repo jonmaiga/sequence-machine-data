@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -32,6 +33,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
@@ -72,7 +74,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -80,6 +81,10 @@ import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A232900: Number of (n+1)X(n+1) 0..2 arrays with every element next to itself plus and minus one within the range 0..2 horizontally or antidiagonally.
@@ -1543,6 +1548,35 @@ def P1646398558623906818.Spec : Prop :=
 
 end A232921
 
+/-! ## A232921.P17027459564531165500
+
+`2*a(n-1)+2*a(n-2)` with `a(0)=9, a(1)=18`
+-/
+
+namespace A232921.P17027459564531165500
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [9, 18] fun n a =>
+  2 * a (n - 1) + 2 * a (n - 2)
+
+end
+
+end A232921.P17027459564531165500
+
+namespace A232921
+
+/-- `2*a(n-1)+2*a(n-2)` -/
+def P17027459564531165500.Spec : Prop :=
+  ∀ n, (P17027459564531165500.a n : ℤ) = A232921 (n + 1)
+
+theorem P17027459564531165500.correct : P17027459564531165500.Spec := by
+  intro n
+  simp only [A232921, Nat.add_sub_cancel, A232921.P17027459564531165500.a, A232921.P5382062113630533139.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A232921
+
 /-! ## A232921.P5382062113630533139
 
 `2*(a(n-1)+a(n-2))` with `a(0)=9, a(1)=18`
@@ -1994,35 +2028,6 @@ namespace A232921
 /-- `Δ[Δ[A108898(n+1)+A002605(n+1)]]` -/
 def P15930164183355625115.Spec : Prop :=
   ∀ n, P15930164183355625115.a n = A232921 (n + 1)
-
-end A232921
-
-/-! ## A232921.P375877266474741116
-
-`Δ[Δ[A162562(n)-A080040(n)]]`
--/
-
-namespace A232921.P375877266474741116
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A162562 n - A080040 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A232921.P375877266474741116
-
-namespace A232921
-
-/-- `Δ[Δ[A162562(n)-A080040(n)]]` -/
-def P375877266474741116.Spec : Prop :=
-  ∀ n, P375877266474741116.a n = A232921 (n + 1)
 
 end A232921
 
@@ -4144,6 +4149,29 @@ def P15681767262251401603.Spec : Prop :=
 
 end A232956
 
+/-! ## A232956.P15901975206797725155
+
+`5*a(n-1)+6*a(n-2)` with `a(0)=4, a(1)=21`
+-/
+
+namespace A232956.P15901975206797725155
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [4, 21] fun n a =>
+  5 * a (n - 1) + 6 * a (n - 2)
+
+end
+
+end A232956.P15901975206797725155
+
+namespace A232956
+
+/-- `5*a(n-1)+6*a(n-2)` -/
+def P15901975206797725155.Spec : Prop :=
+  ∀ n, (P15901975206797725155.a n : ℤ) = A232956 (n + 1)
+
+end A232956
+
 /-! ## A232956.P4427344254962836584
 
 `3*((-1)^n+2*a(n-1))` with `a(0)=4`
@@ -4183,29 +4211,6 @@ namespace A232956
 /-- `3*(2*(a(n-1)-n%2)+1)` -/
 def P11405873809141333289.Spec : Prop :=
   ∀ n, P11405873809141333289.a n = A232956 (n + 1)
-
-end A232956
-
-/-! ## A232956.P15901975206797725155
-
-`5*a(n-1)+6*a(n-2)` with `a(0)=4, a(1)=21`
--/
-
-namespace A232956.P15901975206797725155
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [4, 21] fun n a =>
-  5 * a (n - 1) + 6 * a (n - 2)
-
-end
-
-end A232956.P15901975206797725155
-
-namespace A232956
-
-/-- `5*a(n-1)+6*a(n-2)` -/
-def P15901975206797725155.Spec : Prop :=
-  ∀ n, (P15901975206797725155.a n : ℤ) = A232956 (n + 1)
 
 end A232956
 

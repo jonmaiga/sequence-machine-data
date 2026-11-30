@@ -6601,50 +6601,50 @@ end A255991
 /-!
 # A255993: Number of length n+2 0..1 arrays with at most one downstep in every n consecutive neighbor pairs.
 
-The programs for A255993, the canonical program `A255993.P10307990905456994655` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255993 has offset 1).
+The programs for A255993, the canonical program `A255993.P3830235630027567348` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255993 has offset 1).
 
 The definition of A255993 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A255993.P10307990905456994655
+/-! ## A255993.P3830235630027567348
 
-`∑[∑[2+n]+3]+3`
+`ogf((8-16x+12x^2-3x^3)/(1-4x+6x^2-4x^3+x^4))`
 
 The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A255993
 
-/-- `∑[∑[2+n]+3]+3` -/
-def P10307990905456994655.Spec : Prop :=
-  ∀ n, (P10307990905456994655.a n : ℤ) = A255993 (n + 1)
+/-- `ogf((8-16x+12x^2-3x^3)/(1-4x+6x^2-4x^3+x^4))` -/
+def P3830235630027567348.Spec : Prop :=
+  ∀ n, P3830235630027567348.a n = A255993 (n + 1)
 
-theorem P10307990905456994655.correct : P10307990905456994655.Spec := by
+theorem P3830235630027567348.correct : P3830235630027567348.Spec := by
   intro n
   simp only [A255993, Nat.add_sub_cancel]
 
 end A255993
 
-/-! ## A255993.P3830235630027567348
+/-! ## A255993.P6572085692154538915
 
-`ogf((8-16x+12x^2-3x^3)/(1-4x+6x^2-4x^3+x^4))`
+`1/6*(n+1)^3+(n+1)²+23/6*(n+1)+3`
 -/
 
-namespace A255993.P3830235630027567348
+namespace A255993.P6572085692154538915
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [8, -16, 12, -3] [1, -4, 6, -4, 1] n
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 6 * ((n + 1) ^ 3 : ℚ) + ((n + 1) ^ 2 : ℚ) + (23 : ℚ) / 6 * (n + 1 : ℚ) + 3
 
 end
 
-end A255993.P3830235630027567348
+end A255993.P6572085692154538915
 
 namespace A255993
 
-/-- `ogf((8-16x+12x^2-3x^3)/(1-4x+6x^2-4x^3+x^4))` -/
-def P3830235630027567348.Spec : Prop :=
-  ∀ n, P3830235630027567348.a n = A255993 (n + 1)
+/-- `1/6*(n+1)^3+(n+1)²+23/6*(n+1)+3` -/
+def P6572085692154538915.Spec : Prop :=
+  ∀ n, P6572085692154538915.a n = (A255993 (n + 1) : ℚ)
 
 end A255993
 
@@ -7115,50 +7115,50 @@ end A255993
 /-!
 # A255994: Number of length n+3 0..1 arrays with at most one downstep in every n consecutive neighbor pairs.
 
-The programs for A255994, the canonical program `A255994.P13054416561479588644` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255994 has offset 1).
+The programs for A255994, the canonical program `A255994.P9392173357383394701` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255994 has offset 1).
 
 The definition of A255994 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A255994.P13054416561479588644
+/-! ## A255994.P9392173357383394701
 
-`∑[∑[3+n]+9]+4`
+`ogf((16-32x+21x^2-4x^3)/(1-4x+6x^2-4x^3+x^4))`
 
 The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A255994
 
-/-- `∑[∑[3+n]+9]+4` -/
-def P13054416561479588644.Spec : Prop :=
-  ∀ n, (P13054416561479588644.a n : ℤ) = A255994 (n + 1)
+/-- `ogf((16-32x+21x^2-4x^3)/(1-4x+6x^2-4x^3+x^4))` -/
+def P9392173357383394701.Spec : Prop :=
+  ∀ n, P9392173357383394701.a n = A255994 (n + 1)
 
-theorem P13054416561479588644.correct : P13054416561479588644.Spec := by
+theorem P9392173357383394701.correct : P9392173357383394701.Spec := by
   intro n
   simp only [A255994, Nat.add_sub_cancel]
 
 end A255994
 
-/-! ## A255994.P9392173357383394701
+/-! ## A255994.P10143474498155885460
 
-`ogf((16-32x+21x^2-4x^3)/(1-4x+6x^2-4x^3+x^4))`
+`1/6*(n+1)^3+3/2*(n+1)²+31/3*(n+1)+4`
 -/
 
-namespace A255994.P9392173357383394701
+namespace A255994.P10143474498155885460
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, -32, 21, -4] [1, -4, 6, -4, 1] n
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 6 * ((n + 1) ^ 3 : ℚ) + (3 : ℚ) / 2 * ((n + 1) ^ 2 : ℚ) + (31 : ℚ) / 3 * (n + 1 : ℚ) + 4
 
 end
 
-end A255994.P9392173357383394701
+end A255994.P10143474498155885460
 
 namespace A255994
 
-/-- `ogf((16-32x+21x^2-4x^3)/(1-4x+6x^2-4x^3+x^4))` -/
-def P9392173357383394701.Spec : Prop :=
-  ∀ n, P9392173357383394701.a n = A255994 (n + 1)
+/-- `1/6*(n+1)^3+3/2*(n+1)²+31/3*(n+1)+4` -/
+def P10143474498155885460.Spec : Prop :=
+  ∀ n, P10143474498155885460.a n = (A255994 (n + 1) : ℚ)
 
 end A255994
 

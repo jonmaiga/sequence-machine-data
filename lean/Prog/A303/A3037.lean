@@ -5953,23 +5953,20 @@ end A303768
 The programs for A303769, there is no canonical definition to state claims against.
 -/
 
-/-! ## A303769.P10110149784099400124
+/-! ## A303769.P18377351758714548531
 
-`∑{p}[A303762(n), A048675(#)]`
+`A048675(A303762(n))`
 -/
 
-namespace A303769.P10110149784099400124
+namespace A303769.P18377351758714548531
 noncomputable section
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A303762 n
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, A048675 p
+  A048675 (A303762 n).toNat
 
 end
 
-end A303769.P10110149784099400124
+end A303769.P18377351758714548531
 
 /-! ## A303769.P12765841058619029625
 

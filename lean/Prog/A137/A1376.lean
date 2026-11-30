@@ -1438,6 +1438,21 @@ end
 
 end A137613.P7685724317971013656
 
+/-! ## A137613.P14756826611231981056
+
+`A168008(2*(n+1)+4)`
+-/
+
+namespace A137613.P14756826611231981056
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168008 (2 * (n + 1) + 4)
+
+end
+
+end A137613.P14756826611231981056
+
 /-! ## A137613.P2984928478438476508
 
 `Δ[A190894(n+1)]+1`
@@ -1575,21 +1590,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A137613.P13420776865228815938
-
-/-! ## A137613.P12684419440945498946
-
-`gcd(A190894(n+1), A190895(n+2))`
--/
-
-namespace A137613.P12684419440945498946
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A190894 (n + 1)) (A190895 (n + 2))
-
-end
-
-end A137613.P12684419440945498946
 
 /-!
 # A137614: Triangle read by rows: A000012 * A047812 as infinite lower triangular matrices.

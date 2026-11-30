@@ -461,6 +461,29 @@ def P1773058981990615825.Spec : Prop :=
 
 end A282004
 
+/-! ## A282004.P4505252163699198596
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=2, a(2)=3, a(3)=14, a(4)=3`
+-/
+
+namespace A282004.P4505252163699198596
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 3, 14, 3] fun n a =>
+  5 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A282004.P4505252163699198596
+
+namespace A282004
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P4505252163699198596.Spec : Prop :=
+  ∀ n, P4505252163699198596.a n = A282004 n
+
+end A282004
+
 /-! ## A282004.P15050065439083989369
 
 `and(2, A000975(n))+abs(2-gcd(2, n+1)^(n+1))`
@@ -871,29 +894,6 @@ def P18171291433433555074.Spec : Prop :=
 
 end A282004
 
-/-! ## A282004.P8421298310104948500
-
-`and(A277866(n)+2, A282658(n))`
--/
-
-namespace A282004.P8421298310104948500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A277866 n + 2) (A282658 n)
-
-end
-
-end A282004.P8421298310104948500
-
-namespace A282004
-
-/-- `and(A277866(n)+2, A282658(n))` -/
-def P8421298310104948500.Spec : Prop :=
-  ∀ n, P8421298310104948500.a n = A282004 n
-
-end A282004
-
 /-!
 # A282005: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 413", based on the 5-celled von Neumann neighborhood.
 
@@ -925,6 +925,25 @@ def P13950814202665877208.Spec : Prop :=
 
 end A282005
 
+/-! ## A282005.P6948125954037535404
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=1, a(2)=6, a(3)=7, a(4)=24`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A282005
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P6948125954037535404.Spec : Prop :=
+  ∀ n, P6948125954037535404.a n = A282005 n
+
+theorem P6948125954037535404.correct : P6948125954037535404.Spec := by
+  intro n
+  simp only [A282005]
+
+end A282005
+
 /-! ## A282005.P16461595619547615535
 
 `3*n%2+4*a(n-2)` with `a(0)=1, a(1)=1, a(2)=6`
@@ -945,25 +964,6 @@ namespace A282005
 /-- `3*n%2+4*a(n-2)` -/
 def P16461595619547615535.Spec : Prop :=
   ∀ n, (P16461595619547615535.a n : ℤ) = A282005 n
-
-end A282005
-
-/-! ## A282005.P6948125954037535404
-
-`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=1, a(2)=6, a(3)=7, a(4)=24`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A282005
-
-/-- `5*a(n-2)-4*a(n-4)` -/
-def P6948125954037535404.Spec : Prop :=
-  ∀ n, P6948125954037535404.a n = A282005 n
-
-theorem P6948125954037535404.correct : P6948125954037535404.Spec := by
-  intro n
-  simp only [A282005]
 
 end A282005
 

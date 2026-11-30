@@ -5419,6 +5419,52 @@ The programs for A337484, the canonical program `A337484.P6680476856395155300` i
 The definition of A337484 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A337484.P13147382361144965735
+
+`ogf((x^3+2x^4+2x^5-x^6)/(1-x-x^2+x^4+x^5-x^6))`
+-/
+
+namespace A337484.P13147382361144965735
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 0, 1, 2, 2, -1] [1, -1, -1, 0, 1, 1, -1] n
+
+end
+
+end A337484.P13147382361144965735
+
+namespace A337484
+
+/-- `ogf((x^3+2x^4+2x^5-x^6)/(1-x-x^2+x^4+x^5-x^6))` -/
+def P13147382361144965735.Spec : Prop :=
+  ∀ n, P13147382361144965735.a n = A337484 n
+
+end A337484
+
+/-! ## A337484.P13495876919079178436
+
+`a(n-1)+a(n-2)-a(n-4)-a(n-5)+a(n-6)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=3, a(5)=6, a(6)=8`
+-/
+
+namespace A337484.P13495876919079178436
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0, 1, 3, 6, 8] fun n a =>
+  a (n - 1) + a (n - 2) - a (n - 4) - a (n - 5) + a (n - 6)
+
+end
+
+end A337484.P13495876919079178436
+
+namespace A337484
+
+/-- `a(n-1)+a(n-2)-a(n-4)-a(n-5)+a(n-6)` -/
+def P13495876919079178436.Spec : Prop :=
+  ∀ n, P13495876919079178436.a n = A337484 n
+
+end A337484
+
 /-! ## A337484.P6680476856395155300
 
 `∑[xor(1, a(n-3)+2)]` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=2`
@@ -5490,29 +5536,6 @@ def P623679050564370954.Spec : Prop :=
 
 end A337484
 
-/-! ## A337484.P13147382361144965735
-
-`ogf((x^3+2x^4+2x^5-x^6)/(1-x-x^2+x^4+x^5-x^6))`
--/
-
-namespace A337484.P13147382361144965735
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 1, 2, 2, -1] [1, -1, -1, 0, 1, 1, -1] n
-
-end
-
-end A337484.P13147382361144965735
-
-namespace A337484
-
-/-- `ogf((x^3+2x^4+2x^5-x^6)/(1-x-x^2+x^4+x^5-x^6))` -/
-def P13147382361144965735.Spec : Prop :=
-  ∀ n, P13147382361144965735.a n = A337484 n
-
-end A337484
-
 /-! ## A337484.P597348823219643009
 
 `ceil(2/3*n²)%ceil((2*n+1)*(n+1)/6)`
@@ -5533,29 +5556,6 @@ namespace A337484
 /-- `ceil(2/3*n²)%ceil((2*n+1)*(n+1)/6)` -/
 def P597348823219643009.Spec : Prop :=
   ∀ n, P597348823219643009.a n = A337484 n
-
-end A337484
-
-/-! ## A337484.P13495876919079178436
-
-`a(n-1)+a(n-2)-a(n-4)-a(n-5)+a(n-6)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=3, a(5)=6, a(6)=8`
--/
-
-namespace A337484.P13495876919079178436
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0, 1, 3, 6, 8] fun n a =>
-  a (n - 1) + a (n - 2) - a (n - 4) - a (n - 5) + a (n - 6)
-
-end
-
-end A337484.P13495876919079178436
-
-namespace A337484
-
-/-- `a(n-1)+a(n-2)-a(n-4)-a(n-5)+a(n-6)` -/
-def P13495876919079178436.Spec : Prop :=
-  ∀ n, P13495876919079178436.a n = A337484 n
 
 end A337484
 

@@ -3048,20 +3048,20 @@ end A049423.P4664507791530967024
 The programs for A049425, there is no canonical definition to state claims against.
 -/
 
-/-! ## A049425.P6634044364278632268
+/-! ## A049425.P14954019378236220208
 
-`a(n-1)+2*(n-1)*a(n-2)+(2-3*n+n²)*a(n-3)` with `a(0)=1, a(1)=1, a(2)=3`
+`a(n-1)+(2*n-2)*a(n-2)+(2-3*n+n²)*a(n-3)` with `a(0)=1, a(1)=1, a(2)=3`
 -/
 
-namespace A049425.P6634044364278632268
+namespace A049425.P14954019378236220208
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 3] fun n a =>
-  a (n - 1) + 2 * ((n : ℤ) - 1) * a (n - 2) + (2 - (3 * n : ℤ) + (n ^ 2 : ℤ)) * a (n - 3)
+  a (n - 1) + ((2 * n : ℤ) - 2) * a (n - 2) + (2 - (3 * n : ℤ) + (n ^ 2 : ℤ)) * a (n - 3)
 
 end
 
-end A049425.P6634044364278632268
+end A049425.P14954019378236220208
 
 /-! ## A049425.P8579875094156023722
 

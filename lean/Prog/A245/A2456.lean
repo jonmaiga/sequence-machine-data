@@ -1697,25 +1697,6 @@ The programs for A245621, the canonical program `A245621.P10852088761521384163` 
 The definition of A245621 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A245621.P10852088761521384163
-
-`Δ[floor(n/2)^3*n]`
-
-The canonical program, it is in `Seq.B000.C038`.
--/
-
-namespace A245621
-
-/-- `Δ[floor(n/2)^3*n]` -/
-def P10852088761521384163.Spec : Prop :=
-  ∀ n, P10852088761521384163.a n = A245621 (n + 1)
-
-theorem P10852088761521384163.correct : P10852088761521384163.Spec := by
-  intro n
-  simp only [A245621, Nat.add_sub_cancel]
-
-end A245621
-
 /-! ## A245621.P13381492547862760919
 
 `ogf((2x+x^2+21x^3+4x^4+18x^5+x^6+x^7)/(1-4x^2+6x^4-4x^6+x^8))`
@@ -1759,6 +1740,25 @@ namespace A245621
 /-- `4*a(n-2)-6*a(n-4)+4*a(n-6)-a(n-8)` -/
 def P4859887326466246484.Spec : Prop :=
   ∀ n, P4859887326466246484.a n = A245621 (n + 1)
+
+end A245621
+
+/-! ## A245621.P10852088761521384163
+
+`Δ[floor(n/2)^3*n]`
+
+The canonical program, it is in `Seq.B000.C038`.
+-/
+
+namespace A245621
+
+/-- `Δ[floor(n/2)^3*n]` -/
+def P10852088761521384163.Spec : Prop :=
+  ∀ n, P10852088761521384163.a n = A245621 (n + 1)
+
+theorem P10852088761521384163.correct : P10852088761521384163.Spec := by
+  intro n
+  simp only [A245621, Nat.add_sub_cancel]
 
 end A245621
 

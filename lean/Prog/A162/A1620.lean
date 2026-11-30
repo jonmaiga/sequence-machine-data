@@ -2022,6 +2022,52 @@ The programs for A162024, the canonical program `A162024.P2522845698747893363` i
 The definition of A162024 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A162024.P11866452221417397777
+
+`ogf((7-x+x^2+x^3)/(1-3x+3x^2-x^3))`
+-/
+
+namespace A162024.P11866452221417397777
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [7, -1, 1, 1] [1, -3, 3, -1] n
+
+end
+
+end A162024.P11866452221417397777
+
+namespace A162024
+
+/-- `ogf((7-x+x^2+x^3)/(1-3x+3x^2-x^3))` -/
+def P11866452221417397777.Spec : Prop :=
+  ∀ n, P11866452221417397777.a n = A162024 (n + 2)
+
+end A162024
+
+/-! ## A162024.P11871653141673820757
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=7, a(1)=20, a(2)=40, a(3)=68`
+-/
+
+namespace A162024.P11871653141673820757
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [7, 20, 40, 68] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A162024.P11871653141673820757
+
+namespace A162024
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P11871653141673820757.Spec : Prop :=
+  ∀ n, P11871653141673820757.a n = A162024 (n + 2)
+
+end A162024
+
 /-! ## A162024.P2522845698747893363
 
 `∑[a(n-1)+8]` with `a(0)=7, a(1)=13, a(2)=20`
@@ -2061,29 +2107,6 @@ namespace A162024
 /-- `round((2/acot(n+1))²)+1` -/
 def P13362712933909087741.Spec : Prop :=
   ∀ n, P13362712933909087741.a n = A162024 (n + 2)
-
-end A162024
-
-/-! ## A162024.P11866452221417397777
-
-`ogf((7-x+x^2+x^3)/(1-3x+3x^2-x^3))`
--/
-
-namespace A162024.P11866452221417397777
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [7, -1, 1, 1] [1, -3, 3, -1] n
-
-end
-
-end A162024.P11866452221417397777
-
-namespace A162024
-
-/-- `ogf((7-x+x^2+x^3)/(1-3x+3x^2-x^3))` -/
-def P11866452221417397777.Spec : Prop :=
-  ∀ n, P11866452221417397777.a n = A162024 (n + 2)
 
 end A162024
 
@@ -2467,29 +2490,6 @@ namespace A162024
 /-- `A184635(n+1)+2*A040000(n)` -/
 def P10686444274779570933.Spec : Prop :=
   ∀ n, P10686444274779570933.a n = A162024 (n + 2)
-
-end A162024
-
-/-! ## A162024.P11575116497585461821
-
-`2*A005893(n+1)-A000007(n)`
--/
-
-namespace A162024.P11575116497585461821
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A005893 (n + 1) - A000007 n
-
-end
-
-end A162024.P11575116497585461821
-
-namespace A162024
-
-/-- `2*A005893(n+1)-A000007(n)` -/
-def P11575116497585461821.Spec : Prop :=
-  ∀ n, P11575116497585461821.a n = A162024 (n + 2)
 
 end A162024
 

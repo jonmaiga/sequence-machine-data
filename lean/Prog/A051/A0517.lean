@@ -11614,23 +11614,48 @@ end A051784.P6143827135122019266
 /-!
 # A051786: Propp's cubic recurrence: a(0)=a(1)=a(2)=a(3)=1; for n>3, a(n)=(1+a(n-1)*a(n-2)*a(n-3))/a(n-4).
 
-The programs for A051786, the canonical program `A051786.P18114121042096949482` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A051786 has offset 0).
+The programs for A051786, the canonical program `A051786.P1780017622112303399` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A051786 has offset 0).
 
 The definition of A051786 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A051786.P18114121042096949482
+/-! ## A051786.P1780017622112303399
 
-`(1+a(n-1)*a(n-2)*a(n-3))/a(n-4)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1`
+`(a(n-1)*a(n-2)*a(n-3)+1)/a(n-4)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1`
 
 The canonical program, it is in `Seq.B000.C010`.
 -/
 
 namespace A051786
 
+/-- `(a(n-1)*a(n-2)*a(n-3)+1)/a(n-4)` -/
+def P1780017622112303399.Spec : Prop :=
+  ∀ n, P1780017622112303399.a n = (A051786 n : ℚ)
+
+end A051786
+
+/-! ## A051786.P15472772684527540526
+
+`(1+a(n-1)*a(n-2)*a(n-3))/a(n-4)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=2, a(5)=3`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A051786.P15472772684527540526
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [1, 1, 1, 1, 2, 3] fun n a =>
+  (1 + a (n - 1) * a (n - 2) * a (n - 3)) / a (n - 4)
+
+end
+
+end A051786.P15472772684527540526
+
+namespace A051786
+
 /-- `(1+a(n-1)*a(n-2)*a(n-3))/a(n-4)` -/
-def P18114121042096949482.Spec : Prop :=
-  ∀ n, P18114121042096949482.a n = (A051786 n : ℚ)
+def P15472772684527540526.Spec : Prop :=
+  ∀ n, P15472772684527540526.a n = (A051786 n : ℚ)
 
 end A051786
 

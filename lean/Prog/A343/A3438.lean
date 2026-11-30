@@ -8981,6 +8981,32 @@ def P9004107595756724286.Spec : Prop :=
 
 end A343896
 
+/-! ## A343896.P4841498425287823638
+
+`(2*n+1)!*∑{#}[n, (-1)^#*C(n, #)/(#+n+1)!]`
+-/
+
+namespace A343896.P4841498425287823638
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (2 * n + 1) : ℚ) * (∑ k ∈ Finset.range (f1 n + 1), ((-1) ^ k * (Nat.choose n k : ℤ) : ℚ) / (Nat.factorial (k + n + 1) : ℚ))
+
+end
+
+end A343896.P4841498425287823638
+
+namespace A343896
+
+/-- `(2*n+1)!*∑{#}[n, (-1)^#*C(n, #)/(#+n+1)!]` -/
+def P4841498425287823638.Spec : Prop :=
+  ∀ n, P4841498425287823638.a n = (A343896 n : ℚ)
+
+end A343896
+
 /-!
 # A343898: a(n) = Sum_{k=0..n} (k!)^3 * binomial(n,k).
 

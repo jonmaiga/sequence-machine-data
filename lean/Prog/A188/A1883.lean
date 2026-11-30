@@ -5005,25 +5005,6 @@ The programs for A188334, the canonical program `A188334.P22450946842164204` is 
 The definition of A188334 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A188334.P22450946842164204
-
-`round(floor((2*n+7)^3/3)/12)`
-
-The canonical program, it is in `Seq.B000.C032`.
--/
-
-namespace A188334
-
-/-- `round(floor((2*n+7)^3/3)/12)` -/
-def P22450946842164204.Spec : Prop :=
-  ∀ n, P22450946842164204.a n = A188334 (n + 1)
-
-theorem P22450946842164204.correct : P22450946842164204.Spec := by
-  intro n
-  simp only [A188334, Nat.add_sub_cancel]
-
-end A188334
-
 /-! ## A188334.P6817600839610349186
 
 `ogf((10-3x^2-3x^3+2x^4+5x^5-3x^6)/(1-2x+x^3+x^4-2x^6+x^7))`
@@ -5067,6 +5048,25 @@ namespace A188334
 /-- `2*a(n-1)-a(n-3)-a(n-4)+2*a(n-6)-a(n-7)` -/
 def P14655072941094469952.Spec : Prop :=
   ∀ n, P14655072941094469952.a n = A188334 (n + 1)
+
+end A188334
+
+/-! ## A188334.P22450946842164204
+
+`round(floor((2*n+7)^3/3)/12)`
+
+The canonical program, it is in `Seq.B000.C032`.
+-/
+
+namespace A188334
+
+/-- `round(floor((2*n+7)^3/3)/12)` -/
+def P22450946842164204.Spec : Prop :=
+  ∀ n, P22450946842164204.a n = A188334 (n + 1)
+
+theorem P22450946842164204.correct : P22450946842164204.Spec := by
+  intro n
+  simp only [A188334, Nat.add_sub_cancel]
 
 end A188334
 

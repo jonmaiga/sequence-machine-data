@@ -151,32 +151,6 @@ The programs for A230701, the canonical program `A230701.P1955058878905862822` i
 The definition of A230701 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 189 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A230701.P3327319593430820355
-
-`∑[ogf((2+2x)/(1-2x-5x^2+x^3+x^4))]`
--/
-
-namespace A230701.P3327319593430820355
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 2] [1, -2, -5, 1, 1] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A230701.P3327319593430820355
-
-namespace A230701
-
-/-- `∑[ogf((2+2x)/(1-2x-5x^2+x^3+x^4))]` -/
-def P3327319593430820355.Spec : Prop :=
-  ∀ n, P3327319593430820355.a n = A230701 (n + 1)
-
-end A230701
-
 /-! ## A230701.P4410067983726403484
 
 `ogf((2+2x)/(1-3x-3x^2+6x^3-x^5))`
@@ -216,6 +190,32 @@ def P1955058878905862822.Spec : Prop :=
 theorem P1955058878905862822.correct : P1955058878905862822.Spec := by
   intro n
   simp only [A230701, Nat.add_sub_cancel]
+
+end A230701
+
+/-! ## A230701.P3327319593430820355
+
+`∑[ogf((2+2x)/(1-2x-5x^2+x^3+x^4))]`
+-/
+
+namespace A230701.P3327319593430820355
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 2] [1, -2, -5, 1, 1] n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A230701.P3327319593430820355
+
+namespace A230701
+
+/-- `∑[ogf((2+2x)/(1-2x-5x^2+x^3+x^4))]` -/
+def P3327319593430820355.Spec : Prop :=
+  ∀ n, P3327319593430820355.a n = A230701 (n + 1)
 
 end A230701
 

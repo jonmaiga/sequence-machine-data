@@ -10603,6 +10603,25 @@ The programs for A028359, the canonical program `A028359.P8194169755371611908` i
 The definition of A028359 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 149 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A028359.P8194169755371611908
+
+`ogf((1+2x+12x^2+20x^3+10x^4)/(1-101x^3+100x^6))`
+
+The canonical program, it is in `Seq.B000.C006`.
+-/
+
+namespace A028359
+
+/-- `ogf((1+2x+12x^2+20x^3+10x^4)/(1-101x^3+100x^6))` -/
+def P8194169755371611908.Spec : Prop :=
+  ∀ n, P8194169755371611908.a n = A028359 (n + 1)
+
+theorem P8194169755371611908.correct : P8194169755371611908.Spec := by
+  intro n
+  simp only [A028359, Nat.add_sub_cancel]
+
+end A028359
+
 /-! ## A028359.P9544966651707762569
 
 `record[A165300(1+n)]`
@@ -10649,25 +10668,6 @@ namespace A028359
 /-- `A165300(A319371(1+n))` -/
 def P16424106240714150002.Spec : Prop :=
   ∀ n, P16424106240714150002.a n = A028359 (n + 1)
-
-end A028359
-
-/-! ## A028359.P8194169755371611908
-
-`ogf((1+2x+12x^2+20x^3+10x^4)/(1-101x^3+100x^6))`
-
-The canonical program, it is in `Seq.B000.C006`.
--/
-
-namespace A028359
-
-/-- `ogf((1+2x+12x^2+20x^3+10x^4)/(1-101x^3+100x^6))` -/
-def P8194169755371611908.Spec : Prop :=
-  ∀ n, P8194169755371611908.a n = A028359 (n + 1)
-
-theorem P8194169755371611908.correct : P8194169755371611908.Spec := by
-  intro n
-  simp only [A028359, Nat.add_sub_cancel]
 
 end A028359
 

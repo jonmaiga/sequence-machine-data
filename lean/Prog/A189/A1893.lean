@@ -3472,6 +3472,29 @@ The programs for A189327, the canonical program `A189327.P6122547685204206992` i
 The definition of A189327 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A189327.P7503963242561143952
+
+`2*a(n-2)-a(n-4)` with `a(0)=2, a(1)=6, a(2)=7, a(3)=12`
+-/
+
+namespace A189327.P7503963242561143952
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 6, 7, 12] fun n a =>
+  2 * a (n - 2) - a (n - 4)
+
+end
+
+end A189327.P7503963242561143952
+
+namespace A189327
+
+/-- `2*a(n-2)-a(n-4)` -/
+def P7503963242561143952.Spec : Prop :=
+  ∀ n, P7503963242561143952.a n = A189327 (n + 1)
+
+end A189327
+
 /-! ## A189327.P6122547685204206992
 
 `∑[3-∑[xor(n, (-1)^n)]]`
@@ -3896,29 +3919,6 @@ namespace A189327
 /-- `∑[n+2]%(n+2)+2*(n+1)` -/
 def P16334545477897419347.Spec : Prop :=
   ∀ n, (P16334545477897419347.a n : ℤ) = A189327 (n + 1)
-
-end A189327
-
-/-! ## A189327.P7503963242561143952
-
-`2*a(n-2)-a(n-4)` with `a(0)=2, a(1)=6, a(2)=7, a(3)=12`
--/
-
-namespace A189327.P7503963242561143952
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 6, 7, 12] fun n a =>
-  2 * a (n - 2) - a (n - 4)
-
-end
-
-end A189327.P7503963242561143952
-
-namespace A189327
-
-/-- `2*a(n-2)-a(n-4)` -/
-def P7503963242561143952.Spec : Prop :=
-  ∀ n, P7503963242561143952.a n = A189327 (n + 1)
 
 end A189327
 

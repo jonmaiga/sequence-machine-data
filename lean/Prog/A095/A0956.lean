@@ -10100,25 +10100,6 @@ def P9891410432959287280.Spec : Prop :=
 
 end A095698
 
-/-! ## A095698.P10922258953679555537
-
-`a(or(1, n-2))+2*a(n-2)` with `a(0)=1, a(1)=2`
-
-The canonical program, it is in `Seq.B000.C017`.
--/
-
-namespace A095698
-
-/-- `a(or(1, n-2))+2*a(n-2)` -/
-def P10922258953679555537.Spec : Prop :=
-  ∀ n, (P10922258953679555537.a n : ℤ) = A095698 (n + 1)
-
-theorem P10922258953679555537.correct : P10922258953679555537.Spec := by
-  intro n
-  simp only [A095698, Nat.add_sub_cancel]
-
-end A095698
-
 /-! ## A095698.P3561111622615662912
 
 `5*a(n-2)-6*a(n-4)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=6`
@@ -10139,6 +10120,25 @@ namespace A095698
 /-- `5*a(n-2)-6*a(n-4)` -/
 def P3561111622615662912.Spec : Prop :=
   ∀ n, P3561111622615662912.a n = A095698 (n + 1)
+
+end A095698
+
+/-! ## A095698.P10922258953679555537
+
+`a(or(1, n-2))+2*a(n-2)` with `a(0)=1, a(1)=2`
+
+The canonical program, it is in `Seq.B000.C017`.
+-/
+
+namespace A095698
+
+/-- `a(or(1, n-2))+2*a(n-2)` -/
+def P10922258953679555537.Spec : Prop :=
+  ∀ n, (P10922258953679555537.a n : ℤ) = A095698 (n + 1)
+
+theorem P10922258953679555537.correct : P10922258953679555537.Spec := by
+  intro n
+  simp only [A095698, Nat.add_sub_cancel]
 
 end A095698
 

@@ -16432,6 +16432,29 @@ The programs for A131093, the canonical program `A131093.P10695179413613687962` 
 The definition of A131093 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 302 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A131093.P17459996381146399003
+
+`ogf((1+2x+3x^2-3x^3-2x^4-x^5)/(1-10x^3+x^6))`
+-/
+
+namespace A131093.P17459996381146399003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 2, 3, -3, -2, -1] [1, 0, 0, -10, 0, 0, 1] n
+
+end
+
+end A131093.P17459996381146399003
+
+namespace A131093
+
+/-- `ogf((1+2x+3x^2-3x^3-2x^4-x^5)/(1-10x^3+x^6))` -/
+def P17459996381146399003.Spec : Prop :=
+  ∀ n, P17459996381146399003.a n = A131093 (n + 1)
+
+end A131093
+
 /-! ## A131093.P10695179413613687962
 
 `lcm(2, a(n-1))+a(n-1)-a(n-2)` with `a(0)=1, a(1)=2`
@@ -16540,29 +16563,6 @@ namespace A131093
 /-- `a(n-1)*a(2-val(a(n-1), 2))-a(n-2)` -/
 def P9072578894945236357.Spec : Prop :=
   ∀ n, P9072578894945236357.a n = A131093 (n + 1)
-
-end A131093
-
-/-! ## A131093.P17459996381146399003
-
-`ogf((1+2x+3x^2-3x^3-2x^4-x^5)/(1-10x^3+x^6))`
--/
-
-namespace A131093.P17459996381146399003
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 2, 3, -3, -2, -1] [1, 0, 0, -10, 0, 0, 1] n
-
-end
-
-end A131093.P17459996381146399003
-
-namespace A131093
-
-/-- `ogf((1+2x+3x^2-3x^3-2x^4-x^5)/(1-10x^3+x^6))` -/
-def P17459996381146399003.Spec : Prop :=
-  ∀ n, P17459996381146399003.a n = A131093 (n + 1)
 
 end A131093
 

@@ -336,6 +336,29 @@ theorem P7265253502429447971.correct : P7265253502429447971.Spec := by
 
 end A243201
 
+/-! ## A243201.P7463539791406847059
+
+`1+A187156((n²+n+4)/2)`
+-/
+
+namespace A243201.P7463539791406847059
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  1 + A187156 (SequenceMachineLib.roundAway ((n ^ 2 + n + 4 : ℚ) / 2)).toNat
+
+end
+
+end A243201.P7463539791406847059
+
+namespace A243201
+
+/-- `1+A187156((n²+n+4)/2)` -/
+def P7463539791406847059.Spec : Prop :=
+  ∀ n, P7463539791406847059.a n = A243201 n
+
+end A243201
+
 /-! ## A243201.P12757620133204929779
 
 `or(1, ∑[2*n])*Δ[n^3]`
@@ -666,35 +689,6 @@ namespace A243201
 /-- `lcm(∑[A004277(n)], A003215(n))` -/
 def P3550921362097164168.Spec : Prop :=
   ∀ n, (P3550921362097164168.a n : ℤ) = A243201 n
-
-end A243201
-
-/-! ## A243201.P13947026079983683449
-
-`A035287(n+1)+A008514(n)`
--/
-
-namespace A243201.P13947026079983683449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A035287 (n + 1) + A008514 n
-
-end
-
-end A243201.P13947026079983683449
-
-namespace A243201
-
-/-- `A035287(n+1)+A008514(n)` -/
-def P13947026079983683449.Spec : Prop :=
-  ∀ n, P13947026079983683449.a n = A243201 n
-
-theorem P13947026079983683449.correct : P13947026079983683449.Spec := by
-  intro n
-  simp only [A243201, Nat.add_sub_cancel, A243201.P13947026079983683449.a, A243201.P1770549597896343998.a, A002061, A002061.P13016590216674735232.a, A003215, A003215.P5851317289441473820.a, A008514, A008514.P8515702522567387291.a, A035287, A035287.P16843695516421463004.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A243201
 

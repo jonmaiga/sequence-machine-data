@@ -3019,20 +3019,20 @@ end A177353
 The programs for A177354, there is no canonical definition to state claims against.
 -/
 
-/-! ## A177354.P17960151049806710818
+/-! ## A177354.P5357987317658250943
 
-`5*A111532(1+n)`
+`5*A111532(n+1)`
 -/
 
-namespace A177354.P17960151049806710818
+namespace A177354.P5357987317658250943
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  5 * A111532 (1 + n)
+  5 * A111532 (n + 1)
 
 end
 
-end A177354.P17960151049806710818
+end A177354.P5357987317658250943
 
 /-! ## A177354.P14875315079040437984
 

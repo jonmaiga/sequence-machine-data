@@ -36,7 +36,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B001.C000
@@ -618,6 +618,29 @@ The programs for A328005, the canonical program `A328005.P8349493042729117322` i
 The definition of A328005 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A328005.P4930264291685432891
+
+`ogf((x+2x^4-x^6-x^7+x^8)/(1-2x+2x^3-x^4))`
+-/
+
+namespace A328005.P4930264291685432891
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, 0, 0, 2, 0, -1, -1, 1] [1, -2, 0, 2, -1] n
+
+end
+
+end A328005.P4930264291685432891
+
+namespace A328005
+
+/-- `ogf((x+2x^4-x^6-x^7+x^8)/(1-2x+2x^3-x^4))` -/
+def P4930264291685432891.Spec : Prop :=
+  ∀ n, P4930264291685432891.a n = A328005 n
+
+end A328005
+
 /-! ## A328005.P12687169241179393660
 
 `∑[char[C(2, n)+2*n]]+C(n, 2)`
@@ -675,29 +698,6 @@ namespace A328005
 /-- `∑[abs(char[a(n-1)+2]-n)]` -/
 def P14803757674465333840.Spec : Prop :=
   ∀ n, P14803757674465333840.a n = A328005 n
-
-end A328005
-
-/-! ## A328005.P4930264291685432891
-
-`ogf((x+2x^4-x^6-x^7+x^8)/(1-2x+2x^3-x^4))`
--/
-
-namespace A328005.P4930264291685432891
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 0, 0, 2, 0, -1, -1, 1] [1, -2, 0, 2, -1] n
-
-end
-
-end A328005.P4930264291685432891
-
-namespace A328005
-
-/-- `ogf((x+2x^4-x^6-x^7+x^8)/(1-2x+2x^3-x^4))` -/
-def P4930264291685432891.Spec : Prop :=
-  ∀ n, P4930264291685432891.a n = A328005 n
 
 end A328005
 
@@ -6117,6 +6117,25 @@ The programs for A328078, the canonical program `A328078.P11042232679107505894` 
 The definition of A328078 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 342 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A328078.P11042232679107505894
+
+`ogf((1-3x^2+x^3-2x^4-5x^5+8x^6-x^7-4x^8+8x^9-4x^10+4x^12)/(1-2x-2x^2+6x^3-7x^4+4x^5+12x^6-20x^7+12x^8-12x^10+16x^11-8x^12))`
+
+The canonical program, it is in `Seq.B000.C046`.
+-/
+
+namespace A328078
+
+/-- `ogf((1-3x^2+x^3-2x^4-5x^5+8x^6-x^7-4x^8+8x^9-4x^10+4x^12)/(1-2x-2x^2+6x^3-7x^4+4x^5+12x^6-20x^7+12x^8-12x^10+16x^11-8x^12))` -/
+def P11042232679107505894.Spec : Prop :=
+  ∀ n, P11042232679107505894.a n = A328078 n
+
+theorem P11042232679107505894.correct : P11042232679107505894.Spec := by
+  intro n
+  simp only [A328078]
+
+end A328078
+
 /-! ## A328078.P3766319904107585863
 
 `∑[A328079(abs(1-n))]`
@@ -6196,25 +6215,6 @@ def P2660099070167659456.Spec : Prop :=
 
 end A328078
 
-/-! ## A328078.P11042232679107505894
-
-`ogf((1-3x^2+x^3-2x^4-5x^5+8x^6-x^7-4x^8+8x^9-4x^10+4x^12)/(1-2x-2x^2+6x^3-7x^4+4x^5+12x^6-20x^7+12x^8-12x^10+16x^11-8x^12))`
-
-The canonical program, it is in `Seq.B000.C046`.
--/
-
-namespace A328078
-
-/-- `ogf((1-3x^2+x^3-2x^4-5x^5+8x^6-x^7-4x^8+8x^9-4x^10+4x^12)/(1-2x-2x^2+6x^3-7x^4+4x^5+12x^6-20x^7+12x^8-12x^10+16x^11-8x^12))` -/
-def P11042232679107505894.Spec : Prop :=
-  ∀ n, P11042232679107505894.a n = A328078 n
-
-theorem P11042232679107505894.correct : P11042232679107505894.Spec := by
-  intro n
-  simp only [A328078]
-
-end A328078
-
 /-! ## A328078.P10987614226795961541
 
 `∪[A328080(n), A337262(n)]`
@@ -6252,6 +6252,29 @@ The programs for A328079, the canonical program `A328079.P9017768457743944213` i
 
 The definition of A328079 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 343 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A328079.P2961422709343668017
+
+`ogf((1-2x^2+2x^3-5x^4-4x^5+7x^6-8x^7+4x^8+4x^9-8x^10+4x^11)/(1-x-3x^2+3x^3-4x^4+12x^6-8x^7+4x^8+4x^9-8x^10+8x^11))`
+-/
+
+namespace A328079.P2961422709343668017
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, -2, 2, -5, -4, 7, -8, 4, 4, -8, 4] [1, -1, -3, 3, -4, 0, 12, -8, 4, 4, -8, 8] n
+
+end
+
+end A328079.P2961422709343668017
+
+namespace A328079
+
+/-- `ogf((1-2x^2+2x^3-5x^4-4x^5+7x^6-8x^7+4x^8+4x^9-8x^10+4x^11)/(1-x-3x^2+3x^3-4x^4+12x^6-8x^7+4x^8+4x^9-8x^10+8x^11))` -/
+def P2961422709343668017.Spec : Prop :=
+  ∀ n, P2961422709343668017.a n = A328079 n
+
+end A328079
 
 /-! ## A328079.P9017768457743944213
 
@@ -6324,29 +6347,6 @@ namespace A328079
 /-- `record[A328078(A008616(n))]-A328078(n)` -/
 def P12655255594186564588.Spec : Prop :=
   ∀ n, P12655255594186564588.a n = A328079 n
-
-end A328079
-
-/-! ## A328079.P2961422709343668017
-
-`ogf((1-2x^2+2x^3-5x^4-4x^5+7x^6-8x^7+4x^8+4x^9-8x^10+4x^11)/(1-x-3x^2+3x^3-4x^4+12x^6-8x^7+4x^8+4x^9-8x^10+8x^11))`
--/
-
-namespace A328079.P2961422709343668017
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, -2, 2, -5, -4, 7, -8, 4, 4, -8, 4] [1, -1, -3, 3, -4, 0, 12, -8, 4, 4, -8, 8] n
-
-end
-
-end A328079.P2961422709343668017
-
-namespace A328079
-
-/-- `ogf((1-2x^2+2x^3-5x^4-4x^5+7x^6-8x^7+4x^8+4x^9-8x^10+4x^11)/(1-x-3x^2+3x^3-4x^4+12x^6-8x^7+4x^8+4x^9-8x^10+8x^11))` -/
-def P2961422709343668017.Spec : Prop :=
-  ∀ n, P2961422709343668017.a n = A328079 n
 
 end A328079
 

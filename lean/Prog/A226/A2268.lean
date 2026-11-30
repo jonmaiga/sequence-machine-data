@@ -5238,25 +5238,6 @@ The programs for A226866, the canonical program `A226866.P5715886951332747832` i
 The definition of A226866 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A226866.P5715886951332747832
-
-`∑[3*(∑[n²+1]+C(n, 4))]+1`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A226866
-
-/-- `∑[3*(∑[n²+1]+C(n, 4))]+1` -/
-def P5715886951332747832.Spec : Prop :=
-  ∀ n, (P5715886951332747832.a n : ℤ) = A226866 (n + 1)
-
-theorem P5715886951332747832.correct : P5715886951332747832.Spec := by
-  intro n
-  simp only [A226866, Nat.add_sub_cancel]
-
-end A226866
-
 /-! ## A226866.P8990704812756111795
 
 `ogf((4-11x+19x^2-16x^3+8x^4-x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
@@ -5277,6 +5258,48 @@ namespace A226866
 /-- `ogf((4-11x+19x^2-16x^3+8x^4-x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))` -/
 def P8990704812756111795.Spec : Prop :=
   ∀ n, P8990704812756111795.a n = A226866 (n + 1)
+
+end A226866
+
+/-! ## A226866.P11188720794005933677
+
+`1/40*(n+1)^5+7/8*(n+1)^3+21/10*(n+1)+1`
+-/
+
+namespace A226866.P11188720794005933677
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 40 * ((n + 1) ^ 5 : ℚ) + (7 : ℚ) / 8 * ((n + 1) ^ 3 : ℚ) + (21 : ℚ) / 10 * (n + 1 : ℚ) + 1
+
+end
+
+end A226866.P11188720794005933677
+
+namespace A226866
+
+/-- `1/40*(n+1)^5+7/8*(n+1)^3+21/10*(n+1)+1` -/
+def P11188720794005933677.Spec : Prop :=
+  ∀ n, P11188720794005933677.a n = (A226866 (n + 1) : ℚ)
+
+end A226866
+
+/-! ## A226866.P5715886951332747832
+
+`∑[3*(∑[n²+1]+C(n, 4))]+1`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A226866
+
+/-- `∑[3*(∑[n²+1]+C(n, 4))]+1` -/
+def P5715886951332747832.Spec : Prop :=
+  ∀ n, (P5715886951332747832.a n : ℤ) = A226866 (n + 1)
+
+theorem P5715886951332747832.correct : P5715886951332747832.Spec := by
+  intro n
+  simp only [A226866, Nat.add_sub_cancel]
 
 end A226866
 
@@ -5309,29 +5332,6 @@ namespace A226866
 /-- `3*∑[∑[∑[C(n, 2)+2]-2]+1]+1` -/
 def P15915258421155667257.Spec : Prop :=
   ∀ n, P15915258421155667257.a n = A226866 (n + 1)
-
-end A226866
-
-/-! ## A226866.P11188720794005933677
-
-`1/40*(n+1)^5+7/8*(n+1)^3+21/10*(n+1)+1`
--/
-
-namespace A226866.P11188720794005933677
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (1 : ℚ) / 40 * ((n + 1) ^ 5 : ℚ) + (7 : ℚ) / 8 * ((n + 1) ^ 3 : ℚ) + (21 : ℚ) / 10 * (n + 1 : ℚ) + 1
-
-end
-
-end A226866.P11188720794005933677
-
-namespace A226866
-
-/-- `1/40*(n+1)^5+7/8*(n+1)^3+21/10*(n+1)+1` -/
-def P11188720794005933677.Spec : Prop :=
-  ∀ n, P11188720794005933677.a n = (A226866 (n + 1) : ℚ)
 
 end A226866
 

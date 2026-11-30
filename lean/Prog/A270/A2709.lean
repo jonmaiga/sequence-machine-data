@@ -25,6 +25,7 @@ import Seq.B000.C030
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C050
@@ -2179,6 +2180,25 @@ def P5578660965478494400.Spec : Prop :=
 
 end A270935
 
+/-! ## A270935.P14632262992002523967
+
+`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=8, a(2)=44, a(3)=220, a(4)=956`
+
+The canonical program, it is in `Seq.B000.C041`.
+-/
+
+namespace A270935
+
+/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
+def P14632262992002523967.Spec : Prop :=
+  ∀ n, P14632262992002523967.a n = A270935 n
+
+theorem P14632262992002523967.correct : P14632262992002523967.Spec := by
+  intro n
+  simp only [A270935]
+
+end A270935
+
 /-! ## A270935.P11156561185120184715
 
 `∑[2^n]²-5%(n+1)²`
@@ -2436,25 +2456,6 @@ namespace A270935
 /-- `A074764(A074764(n+1))+A273313(n)-A074764(n+1)` -/
 def P1901903621470103300.Spec : Prop :=
   ∀ n, P1901903621470103300.a n = A270935 n
-
-end A270935
-
-/-! ## A270935.P14632262992002523967
-
-`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=8, a(2)=44, a(3)=220, a(4)=956`
-
-The canonical program, it is in `Seq.B000.C041`.
--/
-
-namespace A270935
-
-/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
-def P14632262992002523967.Spec : Prop :=
-  ∀ n, P14632262992002523967.a n = A270935 n
-
-theorem P14632262992002523967.correct : P14632262992002523967.Spec := by
-  intro n
-  simp only [A270935]
 
 end A270935
 

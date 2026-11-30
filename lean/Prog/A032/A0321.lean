@@ -9219,26 +9219,26 @@ theorem P10104564279056933292.correct : P10104564279056933292.Spec := by
 
 end A032192
 
-/-! ## A032192.P6371995408676674917
+/-! ## A032192.P9575733079392089316
 
-`ceil(C(n+6, 6)/7)`
+`ceil(C(n+7, 7)/(n+7))`
 -/
 
-namespace A032192.P6371995408676674917
+namespace A032192.P9575733079392089316
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(Nat.choose (n + 6) 6 : ℚ) / 7⌉
+  ⌈(Nat.choose (n + 7) 7 : ℚ) / (n + 7 : ℚ)⌉
 
 end
 
-end A032192.P6371995408676674917
+end A032192.P9575733079392089316
 
 namespace A032192
 
-/-- `ceil(C(n+6, 6)/7)` -/
-def P6371995408676674917.Spec : Prop :=
-  ∀ n, P6371995408676674917.a n = A032192 (n + 7)
+/-- `ceil(C(n+7, 7)/(n+7))` -/
+def P9575733079392089316.Spec : Prop :=
+  ∀ n, P9575733079392089316.a n = A032192 (n + 7)
 
 end A032192
 

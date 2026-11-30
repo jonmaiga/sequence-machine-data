@@ -4277,27 +4277,23 @@ end A228740.P3830357420395169984
 /-!
 # A228741: Number of arrays of the median of three adjacent elements of some length-6 0..n array.
 
-The programs for A228741, the canonical program `A228741.P23079829013154655` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228741 has offset 1).
+The programs for A228741, the canonical program `A228741.P6309379149328995806` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228741 has offset 1).
 
 The definition of A228741 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A228741.P23079829013154655
+/-! ## A228741.P6309379149328995806
 
-`(n+2)^4-∑[∑[(2*n)²]]`
+`(n+2)*(2*(n+1)^3+10*(n+1)²+9*(n+1)+3)/3`
 
 The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A228741
 
-/-- `(n+2)^4-∑[∑[(2*n)²]]` -/
-def P23079829013154655.Spec : Prop :=
-  ∀ n, P23079829013154655.a n = A228741 (n + 1)
-
-theorem P23079829013154655.correct : P23079829013154655.Spec := by
-  intro n
-  simp only [A228741, Nat.add_sub_cancel]
+/-- `(n+2)*(2*(n+1)^3+10*(n+1)²+9*(n+1)+3)/3` -/
+def P6309379149328995806.Spec : Prop :=
+  ∀ n, P6309379149328995806.a n = (A228741 (n + 1) : ℚ)
 
 end A228741
 
@@ -4333,23 +4329,23 @@ end A228741
 /-!
 # A228742: Number of arrays of the median of three adjacent elements of some length 7 0..n array.
 
-The programs for A228742, the canonical program `A228742.P12924046566555992712` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228742 has offset 1).
+The programs for A228742, the canonical program `A228742.P9376480412994708334` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228742 has offset 1).
 
 The definition of A228742 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A228742.P12924046566555992712
+/-! ## A228742.P9376480412994708334
 
-`(n+2)*(19*(n+1)^4+186*(n+1)^3+349*(n+1)²+(n+1)*226+60)/60`
+`(n+2)*(19*(n+1)^4+186*(n+1)^3+349*(n+1)²+226*(n+1)+60)/60`
 
 The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A228742
 
-/-- `(n+2)*(19*(n+1)^4+186*(n+1)^3+349*(n+1)²+(n+1)*226+60)/60` -/
-def P12924046566555992712.Spec : Prop :=
-  ∀ n, P12924046566555992712.a n = (A228742 (n + 1) : ℚ)
+/-- `(n+2)*(19*(n+1)^4+186*(n+1)^3+349*(n+1)²+226*(n+1)+60)/60` -/
+def P9376480412994708334.Spec : Prop :=
+  ∀ n, P9376480412994708334.a n = (A228742 (n + 1) : ℚ)
 
 end A228742
 
@@ -5563,6 +5559,29 @@ def P7437148663657247377.Spec : Prop :=
 
 end A228750
 
+/-! ## A228750.P2687556296040716212
+
+`8*a(n-1)-12*a(n-2)+4*a(n-3)` with `a(0)=3, a(1)=20, a(2)=126`
+-/
+
+namespace A228750.P2687556296040716212
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 20, 126] fun n a =>
+  8 * a (n - 1) - 12 * a (n - 2) + 4 * a (n - 3)
+
+end
+
+end A228750.P2687556296040716212
+
+namespace A228750
+
+/-- `8*a(n-1)-12*a(n-2)+4*a(n-3)` -/
+def P2687556296040716212.Spec : Prop :=
+  ∀ n, P2687556296040716212.a n = A228750 (n + 1)
+
+end A228750
+
 /-! ## A228750.P1629409348856326109
 
 `record[Δ[A110158(n)-A077981(n)]]`
@@ -5631,29 +5650,6 @@ namespace A228750
 /-- `A052528(2*n)+2*A052528(2*n+1)` -/
 def P6306937673741927042.Spec : Prop :=
   ∀ n, P6306937673741927042.a n = A228750 (n + 1)
-
-end A228750
-
-/-! ## A228750.P2687556296040716212
-
-`8*a(n-1)-12*a(n-2)+4*a(n-3)` with `a(0)=3, a(1)=20, a(2)=126`
--/
-
-namespace A228750.P2687556296040716212
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 20, 126] fun n a =>
-  8 * a (n - 1) - 12 * a (n - 2) + 4 * a (n - 3)
-
-end
-
-end A228750.P2687556296040716212
-
-namespace A228750
-
-/-- `8*a(n-1)-12*a(n-2)+4*a(n-3)` -/
-def P2687556296040716212.Spec : Prop :=
-  ∀ n, P2687556296040716212.a n = A228750 (n + 1)
 
 end A228750
 
@@ -7591,12 +7587,12 @@ The programs for A228797, the canonical program `A228797.P7229525731169083612` i
 The definition of A228797 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 262 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A228797.P1882616359598831303
+/-! ## A228797.P9835734812918583802
 
-`ogf(-2/(-1+x+3x^2+x^3))`
+`ogf(2/(1-x-3x^2-x^3))`
 -/
 
-namespace A228797.P1882616359598831303
+namespace A228797.P9835734812918583802
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -7604,13 +7600,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A228797.P1882616359598831303
+end A228797.P9835734812918583802
 
 namespace A228797
 
-/-- `ogf(-2/(-1+x+3x^2+x^3))` -/
-def P1882616359598831303.Spec : Prop :=
-  ∀ n, P1882616359598831303.a n = A228797 (n + 1)
+/-- `ogf(2/(1-x-3x^2-x^3))` -/
+def P9835734812918583802.Spec : Prop :=
+  ∀ n, P9835734812918583802.a n = A228797 (n + 1)
 
 end A228797
 

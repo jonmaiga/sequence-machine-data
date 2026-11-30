@@ -7889,29 +7889,6 @@ theorem P13984172268637378675.correct : P13984172268637378675.Spec := by
 
 end A089640
 
-/-! ## A089640.P80333713136162929
-
-`A052920(2*n+1)+A052920(2*n)`
--/
-
-namespace A089640.P80333713136162929
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A052920 (2 * n + 1) + A052920 (2 * n)
-
-end
-
-end A089640.P80333713136162929
-
-namespace A089640
-
-/-- `A052920(2*n+1)+A052920(2*n)` -/
-def P80333713136162929.Spec : Prop :=
-  ∀ n, P80333713136162929.a n = A089640 (n + 1)
-
-end A089640
-
 /-! ## A089640.P14745158786157418788
 
 `ogf((1+x+x^2)/(1-x^3-2x^4-x^5))`
@@ -7932,6 +7909,29 @@ namespace A089640
 /-- `ogf((1+x+x^2)/(1-x^3-2x^4-x^5))` -/
 def P14745158786157418788.Spec : Prop :=
   ∀ n, P14745158786157418788.a n = A089640 (n + 1)
+
+end A089640
+
+/-! ## A089640.P80333713136162929
+
+`A052920(2*n+1)+A052920(2*n)`
+-/
+
+namespace A089640.P80333713136162929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052920 (2 * n + 1) + A052920 (2 * n)
+
+end
+
+end A089640.P80333713136162929
+
+namespace A089640
+
+/-- `A052920(2*n+1)+A052920(2*n)` -/
+def P80333713136162929.Spec : Prop :=
+  ∀ n, P80333713136162929.a n = A089640 (n + 1)
 
 end A089640
 
@@ -10088,14 +10088,14 @@ end A089648
 /-!
 # A089649: a(1)=1, a(2)=2, a(n) = a(n-1) + a(floor((n+1)/3)).
 
-The programs for A089649, the canonical program `A089649.P3060232908605830797` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A089649 has offset 1).
+The programs for A089649, the canonical program `A089649.P4056918874364938918` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A089649 has offset 1).
 
-The definition of A089649 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(floor((n+2)/3)-1)` (program `A089649.P3060232908605830797`, by `A089649.P3060232908605830797.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A089649 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+a(floor((n+2)/3)-1)` (program `A089649.P4056918874364938918`, by `A089649.P4056918874364938918.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A089649.P3060232908605830797
+/-! ## A089649.P4056918874364938918
 
-`a(n-1)+a(floor((n+2)/3)-1)` with `a(0)=1`
+`a(n-1)+a(floor((n+2)/3)-1)` with `a(0)=1, a(1)=2`
 
 The canonical program, it is in `Seq.B000.C016`.
 -/
@@ -10103,10 +10103,10 @@ The canonical program, it is in `Seq.B000.C016`.
 namespace A089649
 
 /-- `a(n-1)+a(floor((n+2)/3)-1)` -/
-def P3060232908605830797.Spec : Prop :=
-  ∀ n, (P3060232908605830797.a n : ℤ) = A089649 (n + 1)
+def P4056918874364938918.Spec : Prop :=
+  ∀ n, (P4056918874364938918.a n : ℤ) = A089649 (n + 1)
 
-theorem P3060232908605830797.correct : P3060232908605830797.Spec := by
+theorem P4056918874364938918.correct : P4056918874364938918.Spec := by
   intro n
   simp only [A089649, Nat.add_sub_cancel]
 

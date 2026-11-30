@@ -1137,6 +1137,25 @@ The programs for A290414, the canonical program `A290414.P18325941941187645291` 
 The definition of A290414 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 331 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A290414.P18325941941187645291
+
+`ogf((1-2x^2+4x^3-4x^4+x^5-3x^6+6x^8-4x^9)/(1-2x-3x^2+6x^3+2x^4-4x^5))`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A290414
+
+/-- `ogf((1-2x^2+4x^3-4x^4+x^5-3x^6+6x^8-4x^9)/(1-2x-3x^2+6x^3+2x^4-4x^5))` -/
+def P18325941941187645291.Spec : Prop :=
+  ∀ n, P18325941941187645291.a n = A290414 n
+
+theorem P18325941941187645291.correct : P18325941941187645291.Spec := by
+  intro n
+  simp only [A290414]
+
+end A290414
+
 /-! ## A290414.P12251098035877597080
 
 `xor(A185014(floor((n+5)/2)), A290527(n))`
@@ -1206,25 +1225,6 @@ def P9082516524398612699.Spec : Prop :=
 
 end A290414
 
-/-! ## A290414.P18325941941187645291
-
-`ogf((1-2x^2+4x^3-4x^4+x^5-3x^6+6x^8-4x^9)/(1-2x-3x^2+6x^3+2x^4-4x^5))`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A290414
-
-/-- `ogf((1-2x^2+4x^3-4x^4+x^5-3x^6+6x^8-4x^9)/(1-2x-3x^2+6x^3+2x^4-4x^5))` -/
-def P18325941941187645291.Spec : Prop :=
-  ∀ n, P18325941941187645291.a n = A290414 n
-
-theorem P18325941941187645291.correct : P18325941941187645291.Spec := by
-  intro n
-  simp only [A290414]
-
-end A290414
-
 /-! ## A290414.P17097865751165275837
 
 `xor(A290527(n), A320003(A030664(n)))`
@@ -1279,25 +1279,6 @@ The programs for A290415, the canonical program `A290415.P13294576493658578083` 
 The definition of A290415 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A290415.P13294576493658578083
-
-`xor(or(n²+1, A000225(n)), A014236(n))`
-
-The canonical program, it is in `Seq.B001.C012`.
--/
-
-namespace A290415
-
-/-- `xor(or(n²+1, A000225(n)), A014236(n))` -/
-def P13294576493658578083.Spec : Prop :=
-  ∀ n, P13294576493658578083.a n = A290415 n
-
-theorem P13294576493658578083.correct : P13294576493658578083.Spec := by
-  intro n
-  simp only [A290415]
-
-end A290415
-
 /-! ## A290415.P14355225500513947347
 
 `ogf((1-2x^2+2x^3-4x^4+32x^5-96x^6+192x^8-128x^9)/(1-x-6x^2+6x^3+8x^4-8x^5))`
@@ -1318,6 +1299,25 @@ namespace A290415
 /-- `ogf((1-2x^2+2x^3-4x^4+32x^5-96x^6+192x^8-128x^9)/(1-x-6x^2+6x^3+8x^4-8x^5))` -/
 def P14355225500513947347.Spec : Prop :=
   ∀ n, P14355225500513947347.a n = A290415 n
+
+end A290415
+
+/-! ## A290415.P13294576493658578083
+
+`xor(or(n²+1, A000225(n)), A014236(n))`
+
+The canonical program, it is in `Seq.B001.C012`.
+-/
+
+namespace A290415
+
+/-- `xor(or(n²+1, A000225(n)), A014236(n))` -/
+def P13294576493658578083.Spec : Prop :=
+  ∀ n, P13294576493658578083.a n = A290415 n
+
+theorem P13294576493658578083.correct : P13294576493658578083.Spec := by
+  intro n
+  simp only [A290415]
 
 end A290415
 

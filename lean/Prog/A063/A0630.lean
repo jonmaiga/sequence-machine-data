@@ -6936,6 +6936,21 @@ end
 
 end A063074.P11013863548937576008
 
+/-! ## A063074.P17913817497882021566
+
+`A067059(C(2*n+2*n+1, 2)+2*n)`
+-/
+
+namespace A063074.P17913817497882021566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067059 (Nat.choose (2 * n + 2 * n + 1) 2 + 2 * n)
+
+end
+
+end A063074.P17913817497882021566
+
 /-! ## A063074.P8321112223186975601
 
 `record[A029895(and(n+1, n))]`
@@ -7079,24 +7094,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A063074.P3278049797265770987
-
-/-! ## A063074.P14789333149490606798
-
-`record[A029895(n)/A000034(n)²]`
--/
-
-namespace A063074.P14789333149490606798
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A029895 n : ℚ) / (A000034 n ^ 2 : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A063074.P14789333149490606798
 
 /-!
 # A063075: Number of partitions of 2n^2 whose Ferrers-plot fits within a 2n X 2n box and cover an n X n box; number of ways to cut a 2n X 2n chessboard into two equal-area pieces along a non-descending line from lower left to upper right and passing through the center.

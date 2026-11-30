@@ -4404,6 +4404,25 @@ The programs for A302266, the canonical program `A302266.P2891554484872098359` i
 The definition of A302266 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 178 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A302266.P2891554484872098359
+
+`3*a(n-1)+a(n-2)+4*a(n-3)+4*a(n-4)` with `a(0)=2, a(1)=8, a(2)=29, a(3)=105`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A302266
+
+/-- `3*a(n-1)+a(n-2)+4*a(n-3)+4*a(n-4)` -/
+def P2891554484872098359.Spec : Prop :=
+  ∀ n, (P2891554484872098359.a n : ℤ) = A302266 (n + 1)
+
+theorem P2891554484872098359.correct : P2891554484872098359.Spec := by
+  intro n
+  simp only [A302266, Nat.add_sub_cancel]
+
+end A302266
+
 /-! ## A302266.P13599266347680522315
 
 `ogf((2+2x+3x^2+2x^3)/(1-3x-x^2-4x^3-4x^4))`
@@ -4424,25 +4443,6 @@ namespace A302266
 /-- `ogf((2+2x+3x^2+2x^3)/(1-3x-x^2-4x^3-4x^4))` -/
 def P13599266347680522315.Spec : Prop :=
   ∀ n, P13599266347680522315.a n = A302266 (n + 1)
-
-end A302266
-
-/-! ## A302266.P2891554484872098359
-
-`3*a(n-1)+a(n-2)+4*a(n-3)+4*a(n-4)` with `a(0)=2, a(1)=8, a(2)=29, a(3)=105`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A302266
-
-/-- `3*a(n-1)+a(n-2)+4*a(n-3)+4*a(n-4)` -/
-def P2891554484872098359.Spec : Prop :=
-  ∀ n, (P2891554484872098359.a n : ℤ) = A302266 (n + 1)
-
-theorem P2891554484872098359.correct : P2891554484872098359.Spec := by
-  intro n
-  simp only [A302266, Nat.add_sub_cancel]
 
 end A302266
 
@@ -6202,7 +6202,7 @@ end A302297.P178895975180932084
 /-!
 # A302298: Wiener index of the graph of nodes (i,j) of the square lattice such that abs(i) + abs(j) <= n.
 
-The programs for A302298, the canonical program `A302298.P3649473776143126268` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A302298 has offset 0).
+The programs for A302298, the canonical program `A302298.P17318302260496418321` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A302298 has offset 0).
 
 The definition of A302298 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6210,17 +6210,9 @@ The definition of A302298 is `conjectured`: the Lean definition is a formula tha
 /-! ## A302298.P17318302260496418321
 
 `ogf((16x+96x^2+96x^3+16x^4)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
+
+The canonical program, it is in `Seq.B000.C045`.
 -/
-
-namespace A302298.P17318302260496418321
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 16, 96, 96, 16] [1, -6, 15, -20, 15, -6, 1] n
-
-end
-
-end A302298.P17318302260496418321
 
 namespace A302298
 
@@ -6228,20 +6220,32 @@ namespace A302298
 def P17318302260496418321.Spec : Prop :=
   ∀ n, P17318302260496418321.a n = A302298 n
 
+theorem P17318302260496418321.correct : P17318302260496418321.Spec := by
+  intro n
+  simp only [A302298]
+
 end A302298
 
-/-! ## A302298.P3649473776143126268
+/-! ## A302298.P5986812780602904071
 
 `2*n*(6+25*n+40*n²+35*n^3+14*n^4)/15`
-
-The canonical program, it is in `Seq.B000.C045`.
 -/
+
+namespace A302298.P5986812780602904071
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 * (n * (6 + 25 * n + 40 * n ^ 2 + 35 * n ^ 3 + 14 * n ^ 4)) : ℚ) / 15
+
+end
+
+end A302298.P5986812780602904071
 
 namespace A302298
 
 /-- `2*n*(6+25*n+40*n²+35*n^3+14*n^4)/15` -/
-def P3649473776143126268.Spec : Prop :=
-  ∀ n, P3649473776143126268.a n = (A302298 n : ℚ)
+def P5986812780602904071.Spec : Prop :=
+  ∀ n, P5986812780602904071.a n = (A302298 n : ℚ)
 
 end A302298
 

@@ -33,7 +33,6 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C051
 import Seq.B000.C052
@@ -3078,7 +3077,7 @@ end A358347
 /-!
 # A358348: Numbers k such that k == k^k (mod 9).
 
-The programs for A358348, the canonical program `A358348.P5889146117893591878` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358348 has offset 1).
+The programs for A358348, the canonical program `A358348.P5889146117893591878` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358348 has offset 1).
 
 The definition of A358348 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3087,7 +3086,7 @@ The definition of A358348 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+3x^2+2x^3+x^4+3x^5+3x^6+x^7+x^8)/(1-x-x^9+x^10))`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A358348
@@ -3935,16 +3934,39 @@ end A358359.P11512370266186012055
 /-!
 # A358360: The 3-adic valuation of the central Delannoy numbers (sequence A001850).
 
-The programs for A358360, the canonical program `A358360.P11832566218067114586` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358360 has offset 0).
+The programs for A358360, the canonical program `A358360.P11832566218067114586` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358360 has offset 0).
 
 The definition of A358360 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A358360.P603606278871448
+
+`A000989(floor((n+1)/2))+A168570(n+1)`
+-/
+
+namespace A358360.P603606278871448
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000989 ⌊(n + 1 : ℚ) / 2⌋.toNat + A168570 (n + 1)
+
+end
+
+end A358360.P603606278871448
+
+namespace A358360
+
+/-- `A000989(floor((n+1)/2))+A168570(n+1)` -/
+def P603606278871448.Spec : Prop :=
+  ∀ n, P603606278871448.a n = A358360 n
+
+end A358360
 
 /-! ## A358360.P11832566218067114586
 
 `n%2+a(floor(n/3))` with `a(0)=0`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A358360
@@ -4110,29 +4132,6 @@ namespace A358360
 /-- `A209281(A356248(n))` -/
 def P11645008129621366568.Spec : Prop :=
   ∀ n, P11645008129621366568.a n = A358360 n
-
-end A358360
-
-/-! ## A358360.P603606278871448
-
-`A000989(floor((n+1)/2))+A168570(n+1)`
--/
-
-namespace A358360.P603606278871448
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000989 ⌊(n + 1 : ℚ) / 2⌋.toNat + A168570 (n + 1)
-
-end
-
-end A358360.P603606278871448
-
-namespace A358360
-
-/-- `A000989(floor((n+1)/2))+A168570(n+1)` -/
-def P603606278871448.Spec : Prop :=
-  ∀ n, P603606278871448.a n = A358360 n
 
 end A358360
 
@@ -4415,7 +4414,7 @@ end A358360
 /-!
 # A358362: a(n) = 16^n * Sum_{k=0..n} (-1)^k*binomial(-1/2, k)^2.
 
-The programs for A358362, the canonical program `A358362.P1876469184516276486` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358362 has offset 0).
+The programs for A358362, the canonical program `A358362.P1876469184516276486` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358362 has offset 0).
 
 The definition of A358362 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4424,7 +4423,7 @@ The definition of A358362 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(64*(2*n-1)²*a(n-2)+(16*n-4)*a(n-1))/n²` with `a(0)=1, a(1)=12`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A358362

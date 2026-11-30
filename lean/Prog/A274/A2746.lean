@@ -3636,6 +3636,29 @@ The programs for A274627, the canonical program `A274627.P2178317026050334139` i
 The definition of A274627 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A274627.P5844966156209152523
+
+`ogf((x^4+2x^6+6x^7+4x^8+8x^10)/(1-3x+2x^2-14x^4+42x^5-28x^6+56x^8-168x^9+112x^10-64x^12+192x^13-128x^14))`
+-/
+
+namespace A274627.P5844966156209152523
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 0, 0, 1, 0, 2, 6, 4, 0, 8] [1, -3, 2, 0, -14, 42, -28, 0, 56, -168, 112, 0, -64, 192, -128] n
+
+end
+
+end A274627.P5844966156209152523
+
+namespace A274627
+
+/-- `ogf((x^4+2x^6+6x^7+4x^8+8x^10)/(1-3x+2x^2-14x^4+42x^5-28x^6+56x^8-168x^9+112x^10-64x^12+192x^13-128x^14))` -/
+def P5844966156209152523.Spec : Prop :=
+  ∀ n, P5844966156209152523.a n = A274627 n
+
+end A274627
+
 /-! ## A274627.P2178317026050334139
 
 `A274230(A065033(n))*A274230(A123108(n))`
@@ -3698,29 +3721,6 @@ namespace A274627
 /-- `A274230(A004526(n+1))*A274230(A004526(n))` -/
 def P12554195352046631421.Spec : Prop :=
   ∀ n, P12554195352046631421.a n = A274627 n
-
-end A274627
-
-/-! ## A274627.P5844966156209152523
-
-`ogf((x^4+2x^6+6x^7+4x^8+8x^10)/(1-3x+2x^2-14x^4+42x^5-28x^6+56x^8-168x^9+112x^10-64x^12+192x^13-128x^14))`
--/
-
-namespace A274627.P5844966156209152523
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 0, 1, 0, 2, 6, 4, 0, 8] [1, -3, 2, 0, -14, 42, -28, 0, 56, -168, 112, 0, -64, 192, -128] n
-
-end
-
-end A274627.P5844966156209152523
-
-namespace A274627
-
-/-- `ogf((x^4+2x^6+6x^7+4x^8+8x^10)/(1-3x+2x^2-14x^4+42x^5-28x^6+56x^8-168x^9+112x^10-64x^12+192x^13-128x^14))` -/
-def P5844966156209152523.Spec : Prop :=
-  ∀ n, P5844966156209152523.a n = A274627 n
 
 end A274627
 

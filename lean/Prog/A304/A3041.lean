@@ -3485,25 +3485,6 @@ The programs for A304143, the canonical program `A304143.P16625252342008015632` 
 The definition of A304143 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 281 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A304143.P16625252342008015632
-
-`A297860(n+3)+A171449(n)`
-
-The canonical program, it is in `Seq.B001.C012`.
--/
-
-namespace A304143
-
-/-- `A297860(n+3)+A171449(n)` -/
-def P16625252342008015632.Spec : Prop :=
-  ∀ n, P16625252342008015632.a n = A304143 (n + 1)
-
-theorem P16625252342008015632.correct : P16625252342008015632.Spec := by
-  intro n
-  simp only [A304143, Nat.add_sub_cancel]
-
-end A304143
-
 /-! ## A304143.P15010912737392408730
 
 `ogf((1+5x-3x^2-14x^3-18x^4-8x^5)/(1-2x-3x^2+2x^3+6x^4+4x^5))`
@@ -3524,6 +3505,25 @@ namespace A304143
 /-- `ogf((1+5x-3x^2-14x^3-18x^4-8x^5)/(1-2x-3x^2+2x^3+6x^4+4x^5))` -/
 def P15010912737392408730.Spec : Prop :=
   ∀ n, P15010912737392408730.a n = A304143 (n + 1)
+
+end A304143
+
+/-! ## A304143.P16625252342008015632
+
+`A297860(n+3)+A171449(n)`
+
+The canonical program, it is in `Seq.B001.C012`.
+-/
+
+namespace A304143
+
+/-- `A297860(n+3)+A171449(n)` -/
+def P16625252342008015632.Spec : Prop :=
+  ∀ n, P16625252342008015632.a n = A304143 (n + 1)
+
+theorem P16625252342008015632.correct : P16625252342008015632.Spec := by
+  intro n
+  simp only [A304143, Nat.add_sub_cancel]
 
 end A304143
 

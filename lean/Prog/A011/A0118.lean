@@ -1252,6 +1252,29 @@ def P2362848013436231510.Spec : Prop :=
 
 end A011826
 
+/-! ## A011826.P671531346081252512
+
+`ogf((2-5x+5x^2-x^3)/(1-4x+6x^2-4x^3+x^4))`
+-/
+
+namespace A011826.P671531346081252512
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, -5, 5, -1] [1, -4, 6, -4, 1] n
+
+end
+
+end A011826.P671531346081252512
+
+namespace A011826
+
+/-- `ogf((2-5x+5x^2-x^3)/(1-4x+6x^2-4x^3+x^4))` -/
+def P671531346081252512.Spec : Prop :=
+  ∀ n, P671531346081252512.a n = A011826 (n + 1)
+
+end A011826
+
 /-! ## A011826.P11345854677956437398
 
 `1+∑{#}[3, C(n, #)]`
@@ -1431,29 +1454,6 @@ namespace A011826
 /-- `∑[n-(1-a(n-1))]` -/
 def P3394742056612774537.Spec : Prop :=
   ∀ n, P3394742056612774537.a n = A011826 (n + 1)
-
-end A011826
-
-/-! ## A011826.P671531346081252512
-
-`ogf((2-5x+5x^2-x^3)/(1-4x+6x^2-4x^3+x^4))`
--/
-
-namespace A011826.P671531346081252512
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, -5, 5, -1] [1, -4, 6, -4, 1] n
-
-end
-
-end A011826.P671531346081252512
-
-namespace A011826
-
-/-- `ogf((2-5x+5x^2-x^3)/(1-4x+6x^2-4x^3+x^4))` -/
-def P671531346081252512.Spec : Prop :=
-  ∀ n, P671531346081252512.a n = A011826 (n + 1)
 
 end A011826
 
@@ -8076,52 +8076,6 @@ def P5039639358706744343.Spec : Prop :=
 
 end A011863
 
-/-! ## A011863.P13732469337566245073
-
-`A212714(n)/2`
--/
-
-namespace A011863.P13732469337566245073
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A212714 n : ℚ) / 2
-
-end
-
-end A011863.P13732469337566245073
-
-namespace A011863
-
-/-- `A212714(n)/2` -/
-def P13732469337566245073.Spec : Prop :=
-  ∀ n, P13732469337566245073.a n = (A011863 n : ℚ)
-
-end A011863
-
-/-! ## A011863.P820089829447128514
-
-`(2*A000583(n)+(-1)^n-1)/32`
--/
-
-namespace A011863.P820089829447128514
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 * A000583 n + (-1) ^ n - 1 : ℚ) / 32
-
-end
-
-end A011863.P820089829447128514
-
-namespace A011863
-
-/-- `(2*A000583(n)+(-1)^n-1)/32` -/
-def P820089829447128514.Spec : Prop :=
-  ∀ n, P820089829447128514.a n = (A011863 n : ℚ)
-
-end A011863
-
 /-! ## A011863.P303352070474511039
 
 `floor(n*and(n*n², -1)/16)`
@@ -8200,6 +8154,29 @@ namespace A011863
 /-- `floor(n*n*record[round(lcm(n+1, 1-n)/4)]/16)` -/
 def P864882287810578603.Spec : Prop :=
   ∀ n, P864882287810578603.a n = A011863 n
+
+end A011863
+
+/-! ## A011863.P13732469337566245073
+
+`A212714(n)/2`
+-/
+
+namespace A011863.P13732469337566245073
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A212714 n : ℚ) / 2
+
+end
+
+end A011863.P13732469337566245073
+
+namespace A011863
+
+/-- `A212714(n)/2` -/
+def P13732469337566245073.Spec : Prop :=
+  ∀ n, P13732469337566245073.a n = (A011863 n : ℚ)
 
 end A011863
 
@@ -8298,6 +8275,29 @@ namespace A011863
 /-- `∑[A002717(n)-n²]` -/
 def P10045994845338303259.Spec : Prop :=
   ∀ n, P10045994845338303259.a n = A011863 n
+
+end A011863
+
+/-! ## A011863.P820089829447128514
+
+`(2*A000583(n)+(-1)^n-1)/32`
+-/
+
+namespace A011863.P820089829447128514
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 * A000583 n + (-1) ^ n - 1 : ℚ) / 32
+
+end
+
+end A011863.P820089829447128514
+
+namespace A011863
+
+/-- `(2*A000583(n)+(-1)^n-1)/32` -/
+def P820089829447128514.Spec : Prop :=
+  ∀ n, P820089829447128514.a n = (A011863 n : ℚ)
 
 end A011863
 

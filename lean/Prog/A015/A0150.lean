@@ -275,14 +275,14 @@ end A015000
 /-!
 # A015001: q-factorial numbers for q=3.
 
-The programs for A015001, the canonical program `A015001.P4336605817624175512` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015001 has offset 0).
+The programs for A015001, the canonical program `A015001.P16715836200427200684` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015001 has offset 0).
 
 The definition of A015001 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A015001.P4336605817624175512
+/-! ## A015001.P16715836200427200684
 
-`(3^n-1)*a(n-1)/2` with `a(0)=1`
+`(3^n-1)*a(n-1)/2` with `a(0)=1, a(1)=1`
 
 The canonical program, it is in `Seq.B000.C003`.
 -/
@@ -290,8 +290,8 @@ The canonical program, it is in `Seq.B000.C003`.
 namespace A015001
 
 /-- `(3^n-1)*a(n-1)/2` -/
-def P4336605817624175512.Spec : Prop :=
-  ∀ n, P4336605817624175512.a n = (A015001 n : ℚ)
+def P16715836200427200684.Spec : Prop :=
+  ∀ n, P16715836200427200684.a n = (A015001 n : ℚ)
 
 end A015001
 
@@ -402,14 +402,14 @@ end A015001
 /-!
 # A015002: q-factorial numbers for q=4.
 
-The programs for A015002, the canonical program `A015002.P17752374141133129018` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015002 has offset 0).
+The programs for A015002, the canonical program `A015002.P16208053078519046532` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015002 has offset 0).
 
 The definition of A015002 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A015002.P17752374141133129018
+/-! ## A015002.P16208053078519046532
 
-`(4^n-1)*a(n-1)/3` with `a(0)=1`
+`(4^n-1)*a(n-1)/3` with `a(0)=1, a(1)=1`
 
 The canonical program, it is in `Seq.B000.C003`.
 -/
@@ -417,8 +417,8 @@ The canonical program, it is in `Seq.B000.C003`.
 namespace A015002
 
 /-- `(4^n-1)*a(n-1)/3` -/
-def P17752374141133129018.Spec : Prop :=
-  ∀ n, P17752374141133129018.a n = (A015002 n : ℚ)
+def P16208053078519046532.Spec : Prop :=
+  ∀ n, P16208053078519046532.a n = (A015002 n : ℚ)
 
 end A015002
 
@@ -674,14 +674,14 @@ end A015004
 /-!
 # A015005: q-factorial numbers for q=6.
 
-The programs for A015005, the canonical program `A015005.P15247733199297215773` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015005 has offset 0).
+The programs for A015005, the canonical program `A015005.P14610494491017664976` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015005 has offset 0).
 
 The definition of A015005 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A015005.P15247733199297215773
+/-! ## A015005.P14610494491017664976
 
-`(6^n-1)*a(n-1)/5` with `a(0)=1`
+`(6^n-1)*a(n-1)/5` with `a(0)=1, a(1)=1`
 
 The canonical program, it is in `Seq.B000.C003`.
 -/
@@ -689,8 +689,8 @@ The canonical program, it is in `Seq.B000.C003`.
 namespace A015005
 
 /-- `(6^n-1)*a(n-1)/5` -/
-def P15247733199297215773.Spec : Prop :=
-  ∀ n, P15247733199297215773.a n = (A015005 n : ℚ)
+def P14610494491017664976.Spec : Prop :=
+  ∀ n, P14610494491017664976.a n = (A015005 n : ℚ)
 
 end A015005
 
@@ -1182,14 +1182,14 @@ end A015008
 /-!
 # A015009: q-factorial numbers for q=10.
 
-The programs for A015009, the canonical program `A015009.P3768471358616252661` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015009 has offset 0).
+The programs for A015009, the canonical program `A015009.P12255071492626218849` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015009 has offset 0).
 
 The definition of A015009 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A015009.P3768471358616252661
+/-! ## A015009.P12255071492626218849
 
-`(10^n-1)*a(n-1)/9` with `a(0)=1`
+`(10^n-1)*a(n-1)/9` with `a(0)=1, a(1)=1`
 
 The canonical program, it is in `Seq.B000.C003`.
 -/
@@ -1197,8 +1197,8 @@ The canonical program, it is in `Seq.B000.C003`.
 namespace A015009
 
 /-- `(10^n-1)*a(n-1)/9` -/
-def P3768471358616252661.Spec : Prop :=
-  ∀ n, P3768471358616252661.a n = (A015009 n : ℚ)
+def P12255071492626218849.Spec : Prop :=
+  ∀ n, P12255071492626218849.a n = (A015009 n : ℚ)
 
 end A015009
 
@@ -1390,14 +1390,14 @@ end A015010.P2902084585358545528
 /-!
 # A015011: q-factorial numbers for q=11.
 
-The programs for A015011, the canonical program `A015011.P4981731908642903968` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015011 has offset 0).
+The programs for A015011, the canonical program `A015011.P876427803233427724` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A015011 has offset 0).
 
 The definition of A015011 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A015011.P4981731908642903968
+/-! ## A015011.P876427803233427724
 
-`(11^n-1)*a(n-1)/10` with `a(0)=1`
+`(11^n-1)*a(n-1)/10` with `a(0)=1, a(1)=1`
 
 The canonical program, it is in `Seq.B000.C003`.
 -/
@@ -1405,8 +1405,8 @@ The canonical program, it is in `Seq.B000.C003`.
 namespace A015011
 
 /-- `(11^n-1)*a(n-1)/10` -/
-def P4981731908642903968.Spec : Prop :=
-  ∀ n, P4981731908642903968.a n = (A015011 n : ℚ)
+def P876427803233427724.Spec : Prop :=
+  ∀ n, P876427803233427724.a n = (A015011 n : ℚ)
 
 end A015011
 

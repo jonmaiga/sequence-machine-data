@@ -6034,25 +6034,25 @@ end A352176.P16956281752990197359
 /-!
 # A352177: a(n) is the number of symmetric Toeplitz anti-Hadamard matrices of order n whose sum of the inverse squares of their singular values is maximal.
 
-The programs for A352177, the canonical program `A352177.P15061197474559679959` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352177 has offset 1).
+The programs for A352177, the canonical program `A352177.P7072792430937718436` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A352177 has offset 1).
 
 The definition of A352177 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A352177.P15061197474559679959
+/-! ## A352177.P7072792430937718436
 
-`a(n-1)` with `a(0)=1, a(1)=2, a(2)=1, a(3)=2, a(4)=1, a(5)=3, a(6)=1, a(7)=1, a(8)=2, a(9)=1`
+`ogf((1+x-x^2+x^3-x^4+2x^5-2x^6+x^8-x^9)/(1-x))`
 
 The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A352177
 
-/-- `a(n-1)` -/
-def P15061197474559679959.Spec : Prop :=
-  ∀ n, (P15061197474559679959.a n : ℤ) = A352177 (n + 1)
+/-- `ogf((1+x-x^2+x^3-x^4+2x^5-2x^6+x^8-x^9)/(1-x))` -/
+def P7072792430937718436.Spec : Prop :=
+  ∀ n, P7072792430937718436.a n = A352177 (n + 1)
 
-theorem P15061197474559679959.correct : P15061197474559679959.Spec := by
+theorem P7072792430937718436.correct : P7072792430937718436.Spec := by
   intro n
   simp only [A352177, Nat.add_sub_cancel]
 

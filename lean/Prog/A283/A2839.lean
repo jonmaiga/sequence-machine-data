@@ -29,7 +29,6 @@ import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -11193,6 +11192,21 @@ end
 
 end A283991.P4292616028364835990
 
+/-! ## A283991.P10247916579219479254
+
+`A010051(n+1)+A305892(n+1)`
+-/
+
+namespace A283991.P10247916579219479254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (n + 1) + A305892 (n + 1)
+
+end
+
+end A283991.P10247916579219479254
+
 /-! ## A283991.P16309602654303773351
 
 `Δ[fp[A186891(n+2)]]`
@@ -11430,21 +11444,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283991.P10627578297215939976
-
-/-! ## A283991.P10247916579219479254
-
-`A010051(n+1)+A305892(n+1)`
--/
-
-namespace A283991.P10247916579219479254
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A010051 (n + 1) + A305892 (n + 1)
-
-end
-
-end A283991.P10247916579219479254
 
 /-! ## A283991.P13566134212070186843
 

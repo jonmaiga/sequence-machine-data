@@ -85,6 +85,52 @@ The programs for A201500, the canonical program `A201500.P4056965815137527815` i
 The definition of A201500 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A201500.P6660456836287754890
+
+`ogf((2+2x+2x^2+x^3-2x^5+x^7)/(1-2x^2+2x^6-x^8))`
+-/
+
+namespace A201500.P6660456836287754890
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 2, 2, 1, 0, -2, 0, 1] [1, 0, -2, 0, 0, 0, 2, 0, -1] n
+
+end
+
+end A201500.P6660456836287754890
+
+namespace A201500
+
+/-- `ogf((2+2x+2x^2+x^3-2x^5+x^7)/(1-2x^2+2x^6-x^8))` -/
+def P6660456836287754890.Spec : Prop :=
+  ∀ n, P6660456836287754890.a n = A201500 (n + 1)
+
+end A201500
+
+/-! ## A201500.P7801042282859926779
+
+`2*a(n-2)-2*a(n-6)+a(n-8)` with `a(0)=2, a(1)=2, a(2)=6, a(3)=5, a(4)=12, a(5)=8, a(6)=20, a(7)=13`
+-/
+
+namespace A201500.P7801042282859926779
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2, 6, 5, 12, 8, 20, 13] fun n a =>
+  2 * a (n - 2) - 2 * a (n - 6) + a (n - 8)
+
+end
+
+end A201500.P7801042282859926779
+
+namespace A201500
+
+/-- `2*a(n-2)-2*a(n-6)+a(n-8)` -/
+def P7801042282859926779.Spec : Prop :=
+  ∀ n, P7801042282859926779.a n = A201500 (n + 1)
+
+end A201500
+
 /-! ## A201500.P4056965815137527815
 
 `round(lcm(2, (3+n)²)/8)`
@@ -205,52 +251,6 @@ namespace A201500
 /-- `4*round((n+3)²/8)/Δ[or(1, 3*n+2)]` -/
 def P1544369247211790926.Spec : Prop :=
   ∀ n, P1544369247211790926.a n = (A201500 (n + 1) : ℚ)
-
-end A201500
-
-/-! ## A201500.P6660456836287754890
-
-`ogf((2+2x+2x^2+x^3-2x^5+x^7)/(1-2x^2+2x^6-x^8))`
--/
-
-namespace A201500.P6660456836287754890
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 2, 2, 1, 0, -2, 0, 1] [1, 0, -2, 0, 0, 0, 2, 0, -1] n
-
-end
-
-end A201500.P6660456836287754890
-
-namespace A201500
-
-/-- `ogf((2+2x+2x^2+x^3-2x^5+x^7)/(1-2x^2+2x^6-x^8))` -/
-def P6660456836287754890.Spec : Prop :=
-  ∀ n, P6660456836287754890.a n = A201500 (n + 1)
-
-end A201500
-
-/-! ## A201500.P7801042282859926779
-
-`2*a(n-2)-2*a(n-6)+a(n-8)` with `a(0)=2, a(1)=2, a(2)=6, a(3)=5, a(4)=12, a(5)=8, a(6)=20, a(7)=13`
--/
-
-namespace A201500.P7801042282859926779
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 2, 6, 5, 12, 8, 20, 13] fun n a =>
-  2 * a (n - 2) - 2 * a (n - 6) + a (n - 8)
-
-end
-
-end A201500.P7801042282859926779
-
-namespace A201500
-
-/-- `2*a(n-2)-2*a(n-6)+a(n-8)` -/
-def P7801042282859926779.Spec : Prop :=
-  ∀ n, P7801042282859926779.a n = A201500 (n + 1)
 
 end A201500
 
@@ -2750,12 +2750,12 @@ end A201552.P4253988035783142168
 /-!
 # A201553: Number of arrays of 6 integers in -n..n with sum zero.
 
-The programs for A201553, the canonical program `A201553.P13851924418768866556` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201553 has offset 0).
+The programs for A201553, the canonical program `A201553.P2378536963365867927` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201553 has offset 0).
 
 The definition of A201553 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A201553.P13851924418768866556
+/-! ## A201553.P2378536963365867927
 
 `(2*n+1)*(44*n^4+88*n^3+71*n²+27*n+5)/5`
 
@@ -2765,8 +2765,8 @@ The canonical program, it is in `Seq.B000.C034`.
 namespace A201553
 
 /-- `(2*n+1)*(44*n^4+88*n^3+71*n²+27*n+5)/5` -/
-def P13851924418768866556.Spec : Prop :=
-  ∀ n, P13851924418768866556.a n = (A201553 n : ℚ)
+def P2378536963365867927.Spec : Prop :=
+  ∀ n, P2378536963365867927.a n = (A201553 n : ℚ)
 
 end A201553
 

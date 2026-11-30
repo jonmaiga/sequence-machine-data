@@ -12968,6 +12968,29 @@ The programs for A006364, the canonical program `A006364.P18180856889258136777` 
 The definition of A006364 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A006364.P2441887029359093896
+
+`2*(n+1)+(-1)^(n+1-A000120(n))-(3+(-1)^(n+1))/2`
+-/
+
+namespace A006364.P2441887029359093896
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 * (n + 1) : ℚ) + (-1 : ℚ) ^ ((n + 1 : ℤ) - A000120 n : ℤ) - (3 + (-1) ^ (n + 1) : ℚ) / 2
+
+end
+
+end A006364.P2441887029359093896
+
+namespace A006364
+
+/-- `2*(n+1)+(-1)^(n+1-A000120(n))-(3+(-1)^(n+1))/2` -/
+def P2441887029359093896.Spec : Prop :=
+  ∀ n, P2441887029359093896.a n = (A006364 (n + 1) : ℚ)
+
+end A006364
+
 /-! ## A006364.P10302550387995837596
 
 `comp[xor(2*or(1, n), n)]`
@@ -13317,29 +13340,6 @@ namespace A006364
 /-- `2*A286727(n+1)-(n+2)` -/
 def P13820867060341654440.Spec : Prop :=
   ∀ n, P13820867060341654440.a n = A006364 (n + 1)
-
-end A006364
-
-/-! ## A006364.P2441887029359093896
-
-`2*(n+1)+(-1)^(n+1-A000120(n))-(3+(-1)^(n+1))/2`
--/
-
-namespace A006364.P2441887029359093896
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 * (n + 1) : ℚ) + (-1 : ℚ) ^ ((n + 1 : ℤ) - A000120 n : ℤ) - (3 + (-1) ^ (n + 1) : ℚ) / 2
-
-end
-
-end A006364.P2441887029359093896
-
-namespace A006364
-
-/-- `2*(n+1)+(-1)^(n+1-A000120(n))-(3+(-1)^(n+1))/2` -/
-def P2441887029359093896.Spec : Prop :=
-  ∀ n, P2441887029359093896.a n = (A006364 (n + 1) : ℚ)
 
 end A006364
 

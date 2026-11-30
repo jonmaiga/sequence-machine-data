@@ -760,6 +760,21 @@ end A045505
 The programs for A045506, there is no canonical definition to state claims against.
 -/
 
+/-! ## A045506.P17950478595463390704
+
+`ogf((-1+3x+2x^2-x^3)/(1-x-x^2+x^3))`
+-/
+
+namespace A045506.P17950478595463390704
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [-1, 3, 2, -1] [1, -1, -1, 1] n
+
+end
+
+end A045506.P17950478595463390704
+
 /-! ## A045506.P8618793144361210070
 
 `record[3+T(n-1,k)]` with `a(0)=-1`
@@ -913,24 +928,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045506.P4404809310904202456
-
-/-! ## A045506.P4253079071192852923
-
-`record[lcm(3, n+3)/3-2]`
--/
-
-namespace A045506.P4253079071192852923
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.lcm 3 (n + 3) : ℚ) / 3 - 2
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A045506.P4253079071192852923
 
 /-!
 # A045507: Concatenate powers of 2.

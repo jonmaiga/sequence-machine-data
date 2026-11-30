@@ -6655,6 +6655,35 @@ theorem P13293371295639096642.correct : P13293371295639096642.Spec := by
 
 end A317297
 
+/-! ## A317297.P12107115208229035592
+
+`A033430(n+1)-A135453(n+1)+A008595(n+1)-5`
+-/
+
+namespace A317297.P12107115208229035592
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033430 (n + 1) - A135453 (n + 1) + A008595 (n + 1) - 5
+
+end
+
+end A317297.P12107115208229035592
+
+namespace A317297
+
+/-- `A033430(n+1)-A135453(n+1)+A008595(n+1)-5` -/
+def P12107115208229035592.Spec : Prop :=
+  ∀ n, P12107115208229035592.a n = A317297 (n + 1)
+
+theorem P12107115208229035592.correct : P12107115208229035592.Spec := by
+  intro n
+  simp only [A317297, Nat.add_sub_cancel, A317297.P12107115208229035592.a, A317297.P8241889574889995076.a, A008595, A008595.P16021929412859907016.a, A033430, A033430.P5214425656551841819.a, A135453, A135453.P11012822800042862878.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A317297
+
 /-! ## A317297.P6811294074617032569
 
 `lcm(1+(2*n)², n)`
@@ -7027,35 +7056,6 @@ namespace A317297
 /-- `n*(and(1, 2*n+1)+(2*n)²)` -/
 def P11359564832681071309.Spec : Prop :=
   ∀ n, (P11359564832681071309.a n : ℤ) = A317297 (n + 1)
-
-end A317297
-
-/-! ## A317297.P12107115208229035592
-
-`A033430(n+1)-A135453(n+1)+A008595(n+1)-5`
--/
-
-namespace A317297.P12107115208229035592
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A033430 (n + 1) - A135453 (n + 1) + A008595 (n + 1) - 5
-
-end
-
-end A317297.P12107115208229035592
-
-namespace A317297
-
-/-- `A033430(n+1)-A135453(n+1)+A008595(n+1)-5` -/
-def P12107115208229035592.Spec : Prop :=
-  ∀ n, P12107115208229035592.a n = A317297 (n + 1)
-
-theorem P12107115208229035592.correct : P12107115208229035592.Spec := by
-  intro n
-  simp only [A317297, Nat.add_sub_cancel, A317297.P12107115208229035592.a, A317297.P8241889574889995076.a, A008595, A008595.P16021929412859907016.a, A033430, A033430.P5214425656551841819.a, A135453, A135453.P11012822800042862878.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A317297
 

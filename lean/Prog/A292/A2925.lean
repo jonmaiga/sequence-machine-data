@@ -10597,14 +10597,14 @@ end A292598
 /-!
 # A292599: a(1) = 0; for n > 1, a(n) = A010051(n) + 2*a(floor(n/2)).
 
-The programs for A292599, the canonical program `A292599.P8177924625487192254` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A292599 has offset 1).
+The programs for A292599, the canonical program `A292599.P5652801317517926549` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A292599 has offset 1).
 
-The definition of A292599 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A010051(n+1)+2*a(floor((n+1)/2)-1)` (program `A292599.P8177924625487192254`, by `A292599.P8177924625487192254.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A292599 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A010051(n+1)+2*a(floor((n+1)/2)-1)` (program `A292599.P5652801317517926549`, by `A292599.P5652801317517926549.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A292599.P8177924625487192254
+/-! ## A292599.P5652801317517926549
 
-`A010051(n+1)+2*a(floor((n+1)/2)-1)` with `a(0)=0`
+`A010051(n+1)+2*a(floor((n+1)/2)-1)` with `a(0)=0, a(1)=1`
 
 The canonical program, it is in `Seq.B001.C012`.
 -/
@@ -10612,10 +10612,10 @@ The canonical program, it is in `Seq.B001.C012`.
 namespace A292599
 
 /-- `A010051(n+1)+2*a(floor((n+1)/2)-1)` -/
-def P8177924625487192254.Spec : Prop :=
-  ∀ n, P8177924625487192254.a n = A292599 (n + 1)
+def P5652801317517926549.Spec : Prop :=
+  ∀ n, P5652801317517926549.a n = A292599 (n + 1)
 
-theorem P8177924625487192254.correct : P8177924625487192254.Spec := by
+theorem P5652801317517926549.correct : P5652801317517926549.Spec := by
   intro n
   simp only [A292599, Nat.add_sub_cancel]
 

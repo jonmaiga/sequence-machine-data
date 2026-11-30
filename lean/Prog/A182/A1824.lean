@@ -39,6 +39,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -8815,6 +8816,25 @@ namespace A182464
 /-- `A250605(n+1)-A014206(n)` -/
 def P14746551812064500755.Spec : Prop :=
   ∀ n, P14746551812064500755.a n = A182464 n
+
+theorem P14746551812064500755.correct : P14746551812064500755.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 =>
+      simp [A182464, Nat.add_sub_cancel, A182464.P14746551812064500755.a, A182464.P153693524279824314.a, A014206, A014206.P11460808999648819084.a, A250605, A250605.P10809356307779175444.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+      try ((try field_simp); ring_nf)
+    | m + 2 =>
+      have h1 := ih (m + 1) (by omega)
+      have h2 := ih m (by omega)
+      simp only [A182464, Nat.add_sub_cancel, A182464.P14746551812064500755.a, A182464.P153693524279824314.a, A014206, A014206.P11460808999648819084.a, A250605, A250605.P10809356307779175444.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
+      push_cast at h1 h2 ⊢
+      rw [← h1, ← h2]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
 
 end A182464
 

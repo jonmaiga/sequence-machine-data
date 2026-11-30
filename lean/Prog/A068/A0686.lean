@@ -5377,14 +5377,14 @@ end A068638.P13405993476304309302
 /-!
 # A068639: a(0) = 0, a(n) = a(n-1) + (-1)^p(n) for n >= 1, where p(n) = highest power of 2 dividing n.
 
-The programs for A068639, the canonical program `A068639.P2559799445806666263` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A068639 has offset 0).
+The programs for A068639, the canonical program `A068639.P13920701701106592336` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A068639 has offset 0).
 
 The definition of A068639 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A068639.P2559799445806666263
+/-! ## A068639.P13920701701106592336
 
-`ceil(n/2)-a(n-ceil(n/2))` with `a(0)=0, a(1)=1, a(2)=0`
+`ceil(n/2)-a(n-ceil(n/2))` with `a(0)=0`
 
 The canonical program, it is in `Seq.B000.C013`.
 -/
@@ -5392,10 +5392,10 @@ The canonical program, it is in `Seq.B000.C013`.
 namespace A068639
 
 /-- `ceil(n/2)-a(n-ceil(n/2))` -/
-def P2559799445806666263.Spec : Prop :=
-  ∀ n, P2559799445806666263.a n = A068639 n
+def P13920701701106592336.Spec : Prop :=
+  ∀ n, P13920701701106592336.a n = A068639 n
 
-theorem P2559799445806666263.correct : P2559799445806666263.Spec := by
+theorem P13920701701106592336.correct : P13920701701106592336.Spec := by
   intro n
   simp only [A068639]
 

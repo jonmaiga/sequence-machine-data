@@ -3614,86 +3614,20 @@ end A343754
 The programs for A343755, there is no canonical definition to state claims against.
 -/
 
-/-! ## A343755.P14262597105321723629
+/-! ## A343755.P645219628196158962
 
-`A344279(n+1)+A145979(A003215(n))`
+`A344279(n+1)+6*((n+1)²-(n+1)+1)`
 -/
 
-namespace A343755.P14262597105321723629
+namespace A343755.P645219628196158962
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344279 (n + 1) + A145979 (A003215 n).toNat
+  A344279 (n + 1) + 6 * (((n + 1) ^ 2 : ℤ) - (n + 1 : ℤ) + 1)
 
 end
 
-end A343755.P14262597105321723629
-
-/-! ## A343755.P6341804521074953272
-
-`A344279(n+1)+A008486(A016825(∑[n]))`
--/
-
-namespace A343755.P6341804521074953272
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344279 (n + 1) + A008486 (A016825 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
-
-end
-
-end A343755.P6341804521074953272
-
-/-! ## A343755.P455395327439735040
-
-`A344279(n+1)+A145979(∑[A008458(n)])`
--/
-
-namespace A343755.P455395327439735040
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008458 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344279 (n + 1) + A145979 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
-
-end
-
-end A343755.P455395327439735040
-
-/-! ## A343755.P17476885814095725933
-
-`A344279(n+1)+A016825(A005448(n+1))`
--/
-
-namespace A343755.P17476885814095725933
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344279 (n + 1) + A016825 (A005448 (n + 1)).toNat
-
-end
-
-end A343755.P17476885814095725933
-
-/-! ## A343755.P9744281491111947857
-
-`A344279(n+1)+A008486(A051890(n+1))`
--/
-
-namespace A343755.P9744281491111947857
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344279 (n + 1) + A008486 (A051890 (n + 1)).toNat
-
-end
-
-end A343755.P9744281491111947857
+end A343755.P645219628196158962
 
 /-!
 # A343756: Number of nondecreasing sequences s1, s2, ..., s_n of powers of 2 such that s_i <= 1 + Sum_{j=1..i-1} s_j.

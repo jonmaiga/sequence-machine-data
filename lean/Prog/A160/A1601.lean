@@ -2822,35 +2822,6 @@ def P1930031933066416713.Spec : Prop :=
 
 end A160128
 
-/-! ## A160128.P2127495604555527994
-
-`∑[record[A167193(n)+2]]`
--/
-
-namespace A160128.P2127495604555527994
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167193 n + 2
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A160128.P2127495604555527994
-
-namespace A160128
-
-/-- `∑[record[A167193(n)+2]]` -/
-def P2127495604555527994.Spec : Prop :=
-  ∀ n, P2127495604555527994.a n = A160128 n
-
-end A160128
-
 /-!
 # A160129: a(n) = least prime p such that both p-+6*n are prime.
 

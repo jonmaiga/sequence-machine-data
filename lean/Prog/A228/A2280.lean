@@ -1144,6 +1144,25 @@ def P13477837126452365834.Spec : Prop :=
 
 end A228025
 
+/-! ## A228025.P9421536422606138428
+
+`5*a(n-1)-5*a(n-2)+a(n-3)` with `a(0)=20, a(1)=76, a(2)=285`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A228025
+
+/-- `5*a(n-1)-5*a(n-2)+a(n-3)` -/
+def P9421536422606138428.Spec : Prop :=
+  ∀ n, P9421536422606138428.a n = A228025 (n + 1)
+
+theorem P9421536422606138428.correct : P9421536422606138428.Spec := by
+  intro n
+  simp only [A228025, Nat.add_sub_cancel]
+
+end A228025
+
 /-! ## A228025.P10257535540935526932
 
 `ceil((sqrt(3)+2)*a(n-1))+1` with `a(0)=20`
@@ -1164,25 +1183,6 @@ namespace A228025
 /-- `ceil((sqrt(3)+2)*a(n-1))+1` -/
 def P10257535540935526932.Spec : Prop :=
   ∀ n, P10257535540935526932.a n = A228025 (n + 1)
-
-end A228025
-
-/-! ## A228025.P9421536422606138428
-
-`5*a(n-1)-5*a(n-2)+a(n-3)` with `a(0)=20, a(1)=76, a(2)=285`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A228025
-
-/-- `5*a(n-1)-5*a(n-2)+a(n-3)` -/
-def P9421536422606138428.Spec : Prop :=
-  ∀ n, P9421536422606138428.a n = A228025 (n + 1)
-
-theorem P9421536422606138428.correct : P9421536422606138428.Spec := by
-  intro n
-  simp only [A228025, Nat.add_sub_cancel]
 
 end A228025
 

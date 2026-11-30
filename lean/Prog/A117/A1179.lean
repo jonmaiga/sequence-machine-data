@@ -16132,6 +16132,29 @@ theorem P3500614632528046177.correct : P3500614632528046177.Spec := by
 
 end A117998
 
+/-! ## A117998.P134277433558159028
+
+`A099885(2*n)`
+-/
+
+namespace A117998.P134277433558159028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A099885 (2 * n)
+
+end
+
+end A117998.P134277433558159028
+
+namespace A117998
+
+/-- `A099885(2*n)` -/
+def P134277433558159028.Spec : Prop :=
+  ∀ n, P134277433558159028.a n = A117998 n
+
+end A117998
+
 /-! ## A117998.P5861063459124624075
 
 `2*xor(2*a(n-1), a(n-1))` with `a(0)=1`

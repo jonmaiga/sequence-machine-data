@@ -137,6 +137,29 @@ def P802328848454949501.Spec : Prop :=
 
 end A281200
 
+/-! ## A281200.P13092697572600168892
+
+`4*a(n-1)-4*a(n-2)` with `a(0)=1, a(1)=14, a(2)=56`
+-/
+
+namespace A281200.P13092697572600168892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 14, 56] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2)
+
+end
+
+end A281200.P13092697572600168892
+
+namespace A281200
+
+/-- `4*a(n-1)-4*a(n-2)` -/
+def P13092697572600168892.Spec : Prop :=
+  ∀ n, P13092697572600168892.a n = A281200 (n + 1)
+
+end A281200
+
 /-! ## A281200.P11669349467954963539
 
 `2^n*A028310(7*n)`
@@ -550,29 +573,6 @@ def P3470497105687276712.Spec : Prop :=
 
 end A281200
 
-/-! ## A281200.P2280973422191802772
-
-`(A008486(2*n)+n)*A017911(2*n)`
--/
-
-namespace A281200.P2280973422191802772
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A008486 (2 * n) + (n : ℤ)) * A017911 (2 * n)
-
-end
-
-end A281200.P2280973422191802772
-
-namespace A281200
-
-/-- `(A008486(2*n)+n)*A017911(2*n)` -/
-def P2280973422191802772.Spec : Prop :=
-  ∀ n, P2280973422191802772.a n = A281200 (n + 1)
-
-end A281200
-
 /-!
 # A281201: Number of n X 4 0..1 arrays with no element equal to more than one of its horizontal and antidiagonal neighbors, with the exception of exactly one element, and with new values introduced in order 0 sequentially upwards.
 
@@ -813,25 +813,6 @@ def P8298280323243237018.Spec : Prop :=
 
 end A281206
 
-/-! ## A281206.P5937654758335153391
-
-`2*(A029907((n+1)%(n^4+1))+A001911(n))`
-
-The canonical program, it is in `Seq.B002.C006`.
--/
-
-namespace A281206
-
-/-- `2*(A029907((n+1)%(n^4+1))+A001911(n))` -/
-def P5937654758335153391.Spec : Prop :=
-  ∀ n, P5937654758335153391.a n = A281206 (n + 1)
-
-theorem P5937654758335153391.correct : P5937654758335153391.Spec := by
-  intro n
-  simp only [A281206, Nat.add_sub_cancel]
-
-end A281206
-
 /-! ## A281206.P7176058707351912135
 
 `3*a(n-1)-a(n-2)-3*a(n-3)+a(n-4)+a(n-5)` with `a(0)=0, a(1)=2, a(2)=14, a(3)=28, a(4)=52, a(5)=94, a(6)=166`
@@ -852,6 +833,25 @@ namespace A281206
 /-- `3*a(n-1)-a(n-2)-3*a(n-3)+a(n-4)+a(n-5)` -/
 def P7176058707351912135.Spec : Prop :=
   ∀ n, P7176058707351912135.a n = A281206 (n + 1)
+
+end A281206
+
+/-! ## A281206.P5937654758335153391
+
+`2*(A029907((n+1)%(n^4+1))+A001911(n))`
+
+The canonical program, it is in `Seq.B002.C006`.
+-/
+
+namespace A281206
+
+/-- `2*(A029907((n+1)%(n^4+1))+A001911(n))` -/
+def P5937654758335153391.Spec : Prop :=
+  ∀ n, P5937654758335153391.a n = A281206 (n + 1)
+
+theorem P5937654758335153391.correct : P5937654758335153391.Spec := by
+  intro n
+  simp only [A281206, Nat.add_sub_cancel]
 
 end A281206
 
@@ -1494,6 +1494,25 @@ def P5015339505649891979.Spec : Prop :=
 
 end A281216
 
+/-! ## A281216.P14237770664857951209
+
+`4*a(n-2)+a(n-4)-4*a(n-6)` with `a(0)=1, a(1)=3, a(2)=4, a(3)=14, a(4)=17, a(5)=59`
+
+The canonical program, it is in `Seq.B000.C042`.
+-/
+
+namespace A281216
+
+/-- `4*a(n-2)+a(n-4)-4*a(n-6)` -/
+def P14237770664857951209.Spec : Prop :=
+  ∀ n, P14237770664857951209.a n = A281216 n
+
+theorem P14237770664857951209.correct : P14237770664857951209.Spec := by
+  intro n
+  simp only [A281216]
+
+end A281216
+
 /-! ## A281216.P16677899624394900708
 
 `and(3, 1-a(n-2))+4*a(n-2)` with `a(0)=1, a(1)=3`
@@ -1560,25 +1579,6 @@ namespace A281216
 /-- `xor(2, or(3, a(n-2))+3*a(n-2))` -/
 def P14038716990850027107.Spec : Prop :=
   ∀ n, (P14038716990850027107.a n : ℤ) = A281216 n
-
-end A281216
-
-/-! ## A281216.P14237770664857951209
-
-`4*a(n-2)+a(n-4)-4*a(n-6)` with `a(0)=1, a(1)=3, a(2)=4, a(3)=14, a(4)=17, a(5)=59`
-
-The canonical program, it is in `Seq.B000.C042`.
--/
-
-namespace A281216
-
-/-- `4*a(n-2)+a(n-4)-4*a(n-6)` -/
-def P14237770664857951209.Spec : Prop :=
-  ∀ n, P14237770664857951209.a n = A281216 n
-
-theorem P14237770664857951209.correct : P14237770664857951209.Spec := by
-  intro n
-  simp only [A281216]
 
 end A281216
 

@@ -6172,6 +6172,48 @@ The programs for A308160, the canonical program `A308160.P2832969002386944529` i
 The definition of A308160 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A308160.P1977680097610026632
+
+`ogf((x^2-x^3+2x^4+x^6)/(1-x-2x^4+2x^5+x^8-x^9))`
+-/
+
+namespace A308160.P1977680097610026632
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 1, -1, 2, 0, 1] [1, -1, 0, 0, -2, 2, 0, 0, 1, -1] n
+
+end
+
+end A308160.P1977680097610026632
+
+namespace A308160
+
+/-- `ogf((x^2-x^3+2x^4+x^6)/(1-x-2x^4+2x^5+x^8-x^9))` -/
+def P1977680097610026632.Spec : Prop :=
+  ∀ n, P1977680097610026632.a n = A308160 (n + 1)
+
+end A308160
+
+/-! ## A308160.P2832969002386944529
+
+`a(n-1)+2*a(n-4)-2*a(n-5)-a(n-8)+a(n-9)` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0, a(4)=2, a(5)=2, a(6)=5, a(7)=3, a(8)=7`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A308160
+
+/-- `a(n-1)+2*a(n-4)-2*a(n-5)-a(n-8)+a(n-9)` -/
+def P2832969002386944529.Spec : Prop :=
+  ∀ n, P2832969002386944529.a n = A308160 (n + 1)
+
+theorem P2832969002386944529.correct : P2832969002386944529.Spec := by
+  intro n
+  simp only [A308160, Nat.add_sub_cancel]
+
+end A308160
+
 /-! ## A308160.P9821797758915228349
 
 `∑[lcm(4, n+1)/4-(1+floor(n/2))]`
@@ -6221,48 +6263,6 @@ namespace A308160
 /-- `∑[floor(2*n/gcd(n+1, n-3)-n)]/2` -/
 def P3116388974615975926.Spec : Prop :=
   ∀ n, P3116388974615975926.a n = (A308160 (n + 1) : ℚ)
-
-end A308160
-
-/-! ## A308160.P1977680097610026632
-
-`ogf((x^2-x^3+2x^4+x^6)/(1-x-2x^4+2x^5+x^8-x^9))`
--/
-
-namespace A308160.P1977680097610026632
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 1, -1, 2, 0, 1] [1, -1, 0, 0, -2, 2, 0, 0, 1, -1] n
-
-end
-
-end A308160.P1977680097610026632
-
-namespace A308160
-
-/-- `ogf((x^2-x^3+2x^4+x^6)/(1-x-2x^4+2x^5+x^8-x^9))` -/
-def P1977680097610026632.Spec : Prop :=
-  ∀ n, P1977680097610026632.a n = A308160 (n + 1)
-
-end A308160
-
-/-! ## A308160.P2832969002386944529
-
-`a(n-1)+2*a(n-4)-2*a(n-5)-a(n-8)+a(n-9)` with `a(0)=0, a(1)=0, a(2)=1, a(3)=0, a(4)=2, a(5)=2, a(6)=5, a(7)=3, a(8)=7`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A308160
-
-/-- `a(n-1)+2*a(n-4)-2*a(n-5)-a(n-8)+a(n-9)` -/
-def P2832969002386944529.Spec : Prop :=
-  ∀ n, P2832969002386944529.a n = A308160 (n + 1)
-
-theorem P2832969002386944529.correct : P2832969002386944529.Spec := by
-  intro n
-  simp only [A308160, Nat.add_sub_cancel]
 
 end A308160
 

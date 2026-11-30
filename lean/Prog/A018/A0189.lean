@@ -41,6 +41,7 @@ import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -3904,6 +3905,52 @@ def P4100211861284736179.Spec : Prop :=
 
 end A018917
 
+/-! ## A018917.P6728157212986859393
+
+`a(n-1)+A000931(n+8)` with `a(0)=3`
+-/
+
+namespace A018917.P6728157212986859393
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
+  a (n - 1) + A000931 (n + 8)
+
+end
+
+end A018917.P6728157212986859393
+
+namespace A018917
+
+/-- `a(n-1)+A000931(n+8)` -/
+def P6728157212986859393.Spec : Prop :=
+  ∀ n, P6728157212986859393.a n = A018917 n
+
+end A018917
+
+/-! ## A018917.P5159310322146744759
+
+`a(n-1)+a(n-2)-a(n-4)` with `a(0)=3, a(1)=5, a(2)=8, a(3)=12`
+-/
+
+namespace A018917.P5159310322146744759
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 5, 8, 12] fun n a =>
+  a (n - 1) + a (n - 2) - a (n - 4)
+
+end
+
+end A018917.P5159310322146744759
+
+namespace A018917
+
+/-- `a(n-1)+a(n-2)-a(n-4)` -/
+def P5159310322146744759.Spec : Prop :=
+  ∀ n, P5159310322146744759.a n = A018917 n
+
+end A018917
+
 /-! ## A018917.P4731134266779832471
 
 `a(n-2)+a(n-3)+4` with `a(0)=3, a(1)=5, a(2)=8`
@@ -4308,55 +4355,6 @@ def P3335232890711185338.Spec : Prop :=
 
 end A018917
 
-/-! ## A018917.P18195836191886836411
-
-`∑[A023434(n+1)]+n+2`
--/
-
-namespace A018917.P18195836191886836411
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023434 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + (n + 2 : ℤ)
-
-end
-
-end A018917.P18195836191886836411
-
-namespace A018917
-
-/-- `∑[A023434(n+1)]+n+2` -/
-def P18195836191886836411.Spec : Prop :=
-  ∀ n, P18195836191886836411.a n = A018917 n
-
-end A018917
-
-/-! ## A018917.P6728157212986859393
-
-`a(n-1)+A000931(n+8)` with `a(0)=3`
--/
-
-namespace A018917.P6728157212986859393
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  a (n - 1) + A000931 (n + 8)
-
-end
-
-end A018917.P6728157212986859393
-
-namespace A018917
-
-/-- `a(n-1)+A000931(n+8)` -/
-def P6728157212986859393.Spec : Prop :=
-  ∀ n, P6728157212986859393.a n = A018917 n
-
-end A018917
-
 /-!
 # A018918: Define the generalized Pisot sequence T(a(0),a(1)) by: a(n+2) is the greatest integer such that a(n+2)/a(n+1) < a(n+1)/a(n). This is T(3,6).
 
@@ -4404,6 +4402,29 @@ namespace A018918
 /-- `ogf((3-3x+2x^2-x^3)/(1-3x+3x^2-2x^3+x^4))` -/
 def P13912872427262517501.Spec : Prop :=
   ∀ n, P13912872427262517501.a n = A018918 n
+
+end A018918
+
+/-! ## A018918.P9318192915495376739
+
+`3*a(n-1)-3*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=3, a(1)=6, a(2)=11, a(3)=20`
+-/
+
+namespace A018918.P9318192915495376739
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 6, 11, 20] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + 2 * a (n - 3) - a (n - 4)
+
+end
+
+end A018918.P9318192915495376739
+
+namespace A018918
+
+/-- `3*a(n-1)-3*a(n-2)+2*a(n-3)-a(n-4)` -/
+def P9318192915495376739.Spec : Prop :=
+  ∀ n, P9318192915495376739.a n = A018918 n
 
 end A018918
 
@@ -4819,32 +4840,6 @@ namespace A018918
 /-- `A134816(2*n+7)-1` -/
 def P10009699024685078362.Spec : Prop :=
   ∀ n, P10009699024685078362.a n = A018918 n
-
-end A018918
-
-/-! ## A018918.P5272510434142829434
-
-`∑[A164001(2*n+1)]+2`
--/
-
-namespace A018918.P5272510434142829434
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A164001 (2 * n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 2
-
-end
-
-end A018918.P5272510434142829434
-
-namespace A018918
-
-/-- `∑[A164001(2*n+1)]+2` -/
-def P5272510434142829434.Spec : Prop :=
-  ∀ n, P5272510434142829434.a n = A018918 n
 
 end A018918
 

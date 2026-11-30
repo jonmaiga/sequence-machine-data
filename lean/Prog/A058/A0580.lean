@@ -1097,20 +1097,20 @@ end A058007.P8903075443637948323
 The programs for A058008, there is no canonical definition to state claims against.
 -/
 
-/-! ## A058008.P8802727842683700086
+/-! ## A058008.P5084842874258708313
 
-`A067348(1+n)/2`
+`A067348(n+1)/2`
 -/
 
-namespace A058008.P8802727842683700086
+namespace A058008.P5084842874258708313
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A067348 (1 + n) : ℚ) / 2
+  (A067348 (n + 1) : ℚ) / 2
 
 end
 
-end A058008.P8802727842683700086
+end A058008.P5084842874258708313
 
 /-! ## A058008.P6943403157077191315
 

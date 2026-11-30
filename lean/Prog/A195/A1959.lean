@@ -1592,6 +1592,29 @@ The programs for A195913, the canonical program `A195913.P6690968909208504189` i
 The definition of A195913 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A195913.P501794917848409735
+
+`ogf((2+x+9x^2+14x^3+3x^4+3x^5)/(1-x-2x^3+2x^4+x^6-x^7))`
+-/
+
+namespace A195913.P501794917848409735
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 1, 9, 14, 3, 3] [1, -1, 0, -2, 2, 0, 1, -1] n
+
+end
+
+end A195913.P501794917848409735
+
+namespace A195913
+
+/-- `ogf((2+x+9x^2+14x^3+3x^4+3x^5)/(1-x-2x^3+2x^4+x^6-x^7))` -/
+def P501794917848409735.Spec : Prop :=
+  ∀ n, P501794917848409735.a n = A195913 (n + 1)
+
+end A195913
+
 /-! ## A195913.P6690968909208504189
 
 `record[(n+2)*(and(n, n+1)+1)]`
@@ -1716,29 +1739,6 @@ namespace A195913
 /-- `record[(n+2)*(n+2-gcd(4, n+1))]` -/
 def P3092996584484015066.Spec : Prop :=
   ∀ n, P3092996584484015066.a n = A195913 (n + 1)
-
-end A195913
-
-/-! ## A195913.P501794917848409735
-
-`ogf((2+x+9x^2+14x^3+3x^4+3x^5)/(1-x-2x^3+2x^4+x^6-x^7))`
--/
-
-namespace A195913.P501794917848409735
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 1, 9, 14, 3, 3] [1, -1, 0, -2, 2, 0, 1, -1] n
-
-end
-
-end A195913.P501794917848409735
-
-namespace A195913
-
-/-- `ogf((2+x+9x^2+14x^3+3x^4+3x^5)/(1-x-2x^3+2x^4+x^6-x^7))` -/
-def P501794917848409735.Spec : Prop :=
-  ∀ n, P501794917848409735.a n = A195913 (n + 1)
 
 end A195913
 

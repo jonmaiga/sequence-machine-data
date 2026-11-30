@@ -14475,6 +14475,29 @@ def P16534033749009019403.Spec : Prop :=
 
 end A006068
 
+/-! ## A006068.P9996591635375593077
+
+`a(A053645(A063946(n)))+A053644(n)` with `a(0)=0`
+-/
+
+namespace A006068.P9996591635375593077
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+  a (A053645 (A063946 n).toNat).toNat + A053644 n
+
+end
+
+end A006068.P9996591635375593077
+
+namespace A006068
+
+/-- `a(A053645(A063946(n)))+A053644(n)` -/
+def P9996591635375593077.Spec : Prop :=
+  ∀ n, P9996591635375593077.a n = A006068 n
+
+end A006068
+
 /-! ## A006068.P7251986995031975754
 
 `xor(a(floor(n/2)), n)` with `a(0)=0`
@@ -14914,29 +14937,6 @@ namespace A006068
 /-- `A065620(A000069(n+1))-1` -/
 def P6723199443640272689.Spec : Prop :=
   ∀ n, P6723199443640272689.a n = A006068 n
-
-end A006068
-
-/-! ## A006068.P7249112515483693629
-
-`xor(A001969(n+1), A268716(n))`
--/
-
-namespace A006068.P7249112515483693629
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor (A001969 (n + 1)) (A268716 n)
-
-end
-
-end A006068.P7249112515483693629
-
-namespace A006068
-
-/-- `xor(A001969(n+1), A268716(n))` -/
-def P7249112515483693629.Spec : Prop :=
-  ∀ n, P7249112515483693629.a n = A006068 n
 
 end A006068
 

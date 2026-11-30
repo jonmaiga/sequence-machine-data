@@ -11312,6 +11312,75 @@ The programs for A136289, the canonical program `A136289.P5685548749294884616` i
 The definition of A136289 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A136289.P15188209666604293060
+
+`a(n-3)+6` with `a(0)=3, a(1)=3, a(2)=6`
+-/
+
+namespace A136289.P15188209666604293060
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [3, 3, 6] fun n a =>
+  a (n - 3) + 6
+
+end
+
+end A136289.P15188209666604293060
+
+namespace A136289
+
+/-- `a(n-3)+6` -/
+def P15188209666604293060.Spec : Prop :=
+  ∀ n, (P15188209666604293060.a n : ℤ) = A136289 n
+
+end A136289
+
+/-! ## A136289.P16777016434372885191
+
+`3*floor(2*n/3)+3`
+-/
+
+namespace A136289.P16777016434372885191
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * ⌊(2 * n : ℚ) / 3⌋ + 3
+
+end
+
+end A136289.P16777016434372885191
+
+namespace A136289
+
+/-- `3*floor(2*n/3)+3` -/
+def P16777016434372885191.Spec : Prop :=
+  ∀ n, P16777016434372885191.a n = A136289 n
+
+end A136289
+
+/-! ## A136289.P16050834639798119429
+
+`2*(n+1+sin(2*(n+1)*π/3)/sqrt(3))`
+-/
+
+namespace A136289.P16050834639798119429
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  2 * ((n + 1 : ℝ) + Real.sin ((2 * (n + 1) : ℝ) * Real.pi / 3) / Real.sqrt (3 : ℝ))
+
+end
+
+end A136289.P16050834639798119429
+
+namespace A136289
+
+/-- `2*(n+1+sin(2*(n+1)*π/3)/sqrt(3))` -/
+def P16050834639798119429.Spec : Prop :=
+  ∀ n, P16050834639798119429.a n = (A136289 n : ℝ)
+
+end A136289
+
 /-! ## A136289.P5685548749294884616
 
 `∑[C(gcd(3, ∑[n]), 2)]`
@@ -11354,32 +11423,6 @@ namespace A136289
 /-- `∑[lcm(3, 1-n%3)]` -/
 def P1267805998925308780.Spec : Prop :=
   ∀ n, (P1267805998925308780.a n : ℤ) = A136289 n
-
-end A136289
-
-/-! ## A136289.P6538801157659189340
-
-`3*ceil(Δ[n²]/3)`
--/
-
-namespace A136289.P6538801157659189340
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * ⌈((f1 (n + 1) : ℤ) - (f1 n : ℤ) : ℚ) / 3⌉
-
-end
-
-end A136289.P6538801157659189340
-
-namespace A136289
-
-/-- `3*ceil(Δ[n²]/3)` -/
-def P6538801157659189340.Spec : Prop :=
-  ∀ n, P6538801157659189340.a n = A136289 n
 
 end A136289
 
@@ -11467,29 +11510,6 @@ namespace A136289
 /-- `∑[C(3, dr(Δ[n^3]))]` -/
 def P16763516461742119924.Spec : Prop :=
   ∀ n, (P16763516461742119924.a n : ℤ) = A136289 n
-
-end A136289
-
-/-! ## A136289.P15188209666604293060
-
-`a(n-3)+6` with `a(0)=3, a(1)=3, a(2)=6`
--/
-
-namespace A136289.P15188209666604293060
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [3, 3, 6] fun n a =>
-  a (n - 3) + 6
-
-end
-
-end A136289.P15188209666604293060
-
-namespace A136289
-
-/-- `a(n-3)+6` -/
-def P15188209666604293060.Spec : Prop :=
-  ∀ n, (P15188209666604293060.a n : ℤ) = A136289 n
 
 end A136289
 
@@ -11782,32 +11802,6 @@ namespace A136289
 /-- `∑[and(3, a(n-3))]` -/
 def P13392687898149508824.Spec : Prop :=
   ∀ n, (P13392687898149508824.a n : ℤ) = A136289 n
-
-end A136289
-
-/-! ## A136289.P5593344506858333713
-
-`record[xor(3, 3*n)]-2*n`
--/
-
-namespace A136289.P5593344506858333713
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.xor 3 (3 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) : ℤ) - (2 * n : ℤ)
-
-end
-
-end A136289.P5593344506858333713
-
-namespace A136289
-
-/-- `record[xor(3, 3*n)]-2*n` -/
-def P5593344506858333713.Spec : Prop :=
-  ∀ n, P5593344506858333713.a n = A136289 n
 
 end A136289
 

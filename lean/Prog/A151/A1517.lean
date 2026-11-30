@@ -2807,6 +2807,21 @@ end A151722.P10989921749830762158
 The programs for A151723, there is no canonical definition to state claims against.
 -/
 
+/-! ## A151723.P14862897661121711611
+
+`a(n-2)+3*(A256537(n)-1)` with `a(0)=0, a(1)=1, a(2)=7`
+-/
+
+namespace A151723.P14862897661121711611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 7] fun n a =>
+  a (n - 2) + 3 * (A256537 n - 1)
+
+end
+
+end A151723.P14862897661121711611
+
 /-! ## A151723.P8243809023967453714
 
 `∑[A151724(n)]`
@@ -2932,21 +2947,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A151723.P11226680551181035366
-
-/-! ## A151723.P14862897661121711611
-
-`a(n-2)+3*(A256537(n)-1)` with `a(0)=0, a(1)=1, a(2)=7`
--/
-
-namespace A151723.P14862897661121711611
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 7] fun n a =>
-  a (n - 2) + 3 * (A256537 n - 1)
-
-end
-
-end A151723.P14862897661121711611
 
 /-! ## A151723.P7938660812801673263
 

@@ -2093,6 +2093,52 @@ The programs for A250230, the canonical program `A250230.P718338646285831309` is
 The definition of A250230 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A250230.P8767915632096521854
+
+`ogf((8+11x-2x^2+x^3)/(1-2x+2x^3-x^4))`
+-/
+
+namespace A250230.P8767915632096521854
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [8, 11, -2, 1] [1, -2, 0, 2, -1] n
+
+end
+
+end A250230.P8767915632096521854
+
+namespace A250230
+
+/-- `ogf((8+11x-2x^2+x^3)/(1-2x+2x^3-x^4))` -/
+def P8767915632096521854.Spec : Prop :=
+  ∀ n, P8767915632096521854.a n = A250230 (n + 1)
+
+end A250230
+
+/-! ## A250230.P13742374022273990267
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=8, a(1)=27, a(2)=52, a(3)=89`
+-/
+
+namespace A250230.P13742374022273990267
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [8, 27, 52, 89] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A250230.P13742374022273990267
+
+namespace A250230
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P13742374022273990267.Spec : Prop :=
+  ∀ n, P13742374022273990267.a n = A250230 (n + 1)
+
+end A250230
+
 /-! ## A250230.P718338646285831309
 
 `∑[a(n-2)+18]` with `a(0)=8, a(1)=19, a(2)=25`
@@ -2201,29 +2247,6 @@ def P5445819828324186557.Spec : Prop :=
 
 end A250230
 
-/-! ## A250230.P8767915632096521854
-
-`ogf((8+11x-2x^2+x^3)/(1-2x+2x^3-x^4))`
--/
-
-namespace A250230.P8767915632096521854
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [8, 11, -2, 1] [1, -2, 0, 2, -1] n
-
-end
-
-end A250230.P8767915632096521854
-
-namespace A250230
-
-/-- `ogf((8+11x-2x^2+x^3)/(1-2x+2x^3-x^4))` -/
-def P8767915632096521854.Spec : Prop :=
-  ∀ n, P8767915632096521854.a n = A250230 (n + 1)
-
-end A250230
-
 /-! ## A250230.P352439497231505207
 
 `∑[∑[6*(n%2+1)]+1]+1`
@@ -2296,29 +2319,6 @@ namespace A250230
 /-- `(3*(n+1))²-(a(n-1)+n)` -/
 def P1834314000412085790.Spec : Prop :=
   ∀ n, P1834314000412085790.a n = A250230 (n + 1)
-
-end A250230
-
-/-! ## A250230.P13742374022273990267
-
-`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=8, a(1)=27, a(2)=52, a(3)=89`
--/
-
-namespace A250230.P13742374022273990267
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [8, 27, 52, 89] fun n a =>
-  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
-
-end
-
-end A250230.P13742374022273990267
-
-namespace A250230
-
-/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
-def P13742374022273990267.Spec : Prop :=
-  ∀ n, P13742374022273990267.a n = A250230 (n + 1)
 
 end A250230
 

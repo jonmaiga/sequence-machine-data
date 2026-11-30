@@ -2535,20 +2535,20 @@ end A291875.P6309746589325566025
 The programs for A291876, there is no canonical definition to state claims against.
 -/
 
-/-! ## A291876.P17514048422274618759
+/-! ## A291876.P16678978005988784249
 
-`2*A259823(1+n)`
+`2*A259823(n+1)`
 -/
 
-namespace A291876.P17514048422274618759
+namespace A291876.P16678978005988784249
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A259823 (1 + n)
+  2 * A259823 (n + 1)
 
 end
 
-end A291876.P17514048422274618759
+end A291876.P16678978005988784249
 
 /-! ## A291876.P12379214678547453921
 
@@ -2642,21 +2642,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291876.P438702117635702640
-
-/-! ## A291876.P14895208167350809759
-
-`A259823(n+1)+A259823(n+1)`
--/
-
-namespace A291876.P14895208167350809759
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A259823 (n + 1) + A259823 (n + 1)
-
-end
-
-end A291876.P14895208167350809759
 
 /-! ## A291876.P12519878822671040159
 

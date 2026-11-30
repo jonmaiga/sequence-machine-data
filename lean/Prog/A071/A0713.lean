@@ -378,23 +378,20 @@ end A071305.P18205169682761229906
 The programs for A071307, there is no canonical definition to state claims against.
 -/
 
-/-! ## A071307.P13790864540472829161
+/-! ## A071307.P10014987119902382542
 
-`∏[3^n]*A071302(n+1)`
+`3^((n+1)*n/2)*A071302(n+1)`
 -/
 
-namespace A071307.P13790864540472829161
+namespace A071307.P10014987119902382542
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∏ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) * A071302 (n + 1)
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (3 : ℝ) ^ (((n + 1) * n : ℚ) / 2 : ℝ) * (A071302 (n + 1) : ℝ)
 
 end
 
-end A071307.P13790864540472829161
+end A071307.P10014987119902382542
 
 /-!
 # A071308: a(n) = (1/2) * (number of n X n 0..9 matrices with MM' mod 10 = I).

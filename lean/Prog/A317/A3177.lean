@@ -3869,25 +3869,6 @@ The programs for A317759, the canonical program `A317759.P17189046862264662736` 
 The definition of A317759 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 301 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A317759.P17189046862264662736
-
-`record[-(a(n-3)+a(n-1))]+1` with `a(0)=1, a(1)=5, a(2)=0, a(3)=1, a(4)=0`
-
-The canonical program, it is in `Seq.B000.C046`.
--/
-
-namespace A317759
-
-/-- `record[-(a(n-3)+a(n-1))]+1` -/
-def P17189046862264662736.Spec : Prop :=
-  ∀ n, P17189046862264662736.a n = A317759 (n + 1)
-
-theorem P17189046862264662736.correct : P17189046862264662736.Spec := by
-  intro n
-  simp only [A317759, Nat.add_sub_cancel]
-
-end A317759
-
 /-! ## A317759.P13486686410231471957
 
 `2*a(n-1)+a(n-2)-a(n-3)-a(n-4)` with `a(0)=2, a(1)=6, a(2)=10, a(3)=20, a(4)=42, a(5)=89`
@@ -3908,6 +3889,25 @@ namespace A317759
 /-- `2*a(n-1)+a(n-2)-a(n-3)-a(n-4)` -/
 def P13486686410231471957.Spec : Prop :=
   ∀ n, P13486686410231471957.a n = A317759 (n + 1)
+
+end A317759
+
+/-! ## A317759.P17189046862264662736
+
+`record[-(a(n-3)+a(n-1))]+1` with `a(0)=1, a(1)=5, a(2)=0, a(3)=1, a(4)=0`
+
+The canonical program, it is in `Seq.B000.C046`.
+-/
+
+namespace A317759
+
+/-- `record[-(a(n-3)+a(n-1))]+1` -/
+def P17189046862264662736.Spec : Prop :=
+  ∀ n, P17189046862264662736.a n = A317759 (n + 1)
+
+theorem P17189046862264662736.correct : P17189046862264662736.Spec := by
+  intro n
+  simp only [A317759, Nat.add_sub_cancel]
 
 end A317759
 

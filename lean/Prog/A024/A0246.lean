@@ -12665,6 +12665,29 @@ def P8828707484409011229.Spec : Prop :=
 
 end A024675
 
+/-! ## A024675.P10688085991436175593
+
+`ceil(sqrt(A000040(n+2)*A000040(n+3)))`
+-/
+
+namespace A024675.P10688085991436175593
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈Real.sqrt (A000040 (n + 2) * A000040 (n + 3) : ℝ)⌉
+
+end
+
+end A024675.P10688085991436175593
+
+namespace A024675
+
+/-- `ceil(sqrt(A000040(n+2)*A000040(n+3)))` -/
+def P10688085991436175593.Spec : Prop :=
+  ∀ n, P10688085991436175593.a n = A024675 (n + 1)
+
+end A024675
+
 /-! ## A024675.P16796179093320262738
 
 `floor(sqrt(A293206(n+1)))`
@@ -13059,29 +13082,6 @@ namespace A024675
 /-- `A011974(n+3)/2` -/
 def P7590541996658114467.Spec : Prop :=
   ∀ n, P7590541996658114467.a n = (A024675 (n + 1) : ℚ)
-
-end A024675
-
-/-! ## A024675.P7114718346399171406
-
-`floor(sqrt(A123134(n+2)))`
--/
-
-namespace A024675.P7114718346399171406
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.sqrt (A123134 (n + 2))
-
-end
-
-end A024675.P7114718346399171406
-
-namespace A024675
-
-/-- `floor(sqrt(A123134(n+2)))` -/
-def P7114718346399171406.Spec : Prop :=
-  ∀ n, P7114718346399171406.a n = A024675 (n + 1)
 
 end A024675
 

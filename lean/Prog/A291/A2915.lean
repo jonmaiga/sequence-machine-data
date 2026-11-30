@@ -5787,25 +5787,25 @@ end A291566.P11864534176760687083
 /-!
 # A291568: The arithmetic function uhat(n,5,5).
 
-The programs for A291568, the canonical program `A291568.P15968601446561352524` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291568 has offset 1).
+The programs for A291568, the canonical program `A291568.P12622221924223977238` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291568 has offset 1).
 
 The definition of A291568 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A291568.P15968601446561352524
+/-! ## A291568.P12622221924223977238
 
-`Δ[lcm(5, n)]%4`
+`a(n-5)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=-3`
 
 The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291568
 
-/-- `Δ[lcm(5, n)]%4` -/
-def P15968601446561352524.Spec : Prop :=
-  ∀ n, P15968601446561352524.a n = A291568 (n + 1)
+/-- `a(n-5)` -/
+def P12622221924223977238.Spec : Prop :=
+  ∀ n, P12622221924223977238.a n = A291568 (n + 1)
 
-theorem P15968601446561352524.correct : P15968601446561352524.Spec := by
+theorem P12622221924223977238.correct : P12622221924223977238.Spec := by
   intro n
   simp only [A291568, Nat.add_sub_cancel]
 
@@ -5814,25 +5814,25 @@ end A291568
 /-!
 # A291574: The arithmetic function uhat(n,6,6).
 
-The programs for A291574, the canonical program `A291574.P9785818021365882081` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291574 has offset 1).
+The programs for A291574, the canonical program `A291574.P6491994288969877877` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291574 has offset 1).
 
 The definition of A291574 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A291574.P9785818021365882081
+/-! ## A291574.P6491994288969877877
 
-`2-gcd(1+n, 6)`
+`a(n-6)` with `a(0)=1, a(1)=0, a(2)=-1, a(3)=0, a(4)=1, a(5)=-4`
 
 The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291574
 
-/-- `2-gcd(1+n, 6)` -/
-def P9785818021365882081.Spec : Prop :=
-  ∀ n, P9785818021365882081.a n = A291574 (n + 1)
+/-- `a(n-6)` -/
+def P6491994288969877877.Spec : Prop :=
+  ∀ n, P6491994288969877877.a n = A291574 (n + 1)
 
-theorem P9785818021365882081.correct : P9785818021365882081.Spec := by
+theorem P6491994288969877877.correct : P6491994288969877877.Spec := by
   intro n
   simp only [A291574, Nat.add_sub_cancel]
 
@@ -6731,25 +6731,25 @@ end A291583.P7165500723186207658
 /-!
 # A291584: The arithmetic function uhat(n,8,8).
 
-The programs for A291584, the canonical program `A291584.P16742799383626376598` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291584 has offset 1).
+The programs for A291584, the canonical program `A291584.P7000884948088638321` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A291584 has offset 1).
 
 The definition of A291584 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A291584.P16742799383626376598
+/-! ## A291584.P7000884948088638321
 
-`2-gcd(1+n, 8)`
+`a(n-8)` with `a(0)=1, a(1)=0, a(2)=1, a(3)=-2, a(4)=1, a(5)=0, a(6)=1, a(7)=-6`
 
 The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A291584
 
-/-- `2-gcd(1+n, 8)` -/
-def P16742799383626376598.Spec : Prop :=
-  ∀ n, P16742799383626376598.a n = A291584 (n + 1)
+/-- `a(n-8)` -/
+def P7000884948088638321.Spec : Prop :=
+  ∀ n, P7000884948088638321.a n = A291584 (n + 1)
 
-theorem P16742799383626376598.correct : P16742799383626376598.Spec := by
+theorem P7000884948088638321.correct : P7000884948088638321.Spec := by
   intro n
   simp only [A291584, Nat.add_sub_cancel]
 

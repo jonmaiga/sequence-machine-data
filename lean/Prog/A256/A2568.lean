@@ -34,7 +34,6 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -887,25 +886,6 @@ The programs for A256817, the canonical program `A256817.P8517774556824550253` i
 The definition of A256817 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A256817.P8517774556824550253
-
-`∑[∑[∑[∑[n]]+1]+n²+4]+3`
-
-The canonical program, it is in `Seq.B000.C040`.
--/
-
-namespace A256817
-
-/-- `∑[∑[∑[∑[n]]+1]+n²+4]+3` -/
-def P8517774556824550253.Spec : Prop :=
-  ∀ n, (P8517774556824550253.a n : ℤ) = A256817 (n + 1)
-
-theorem P8517774556824550253.correct : P8517774556824550253.Spec := by
-  intro n
-  simp only [A256817, Nat.add_sub_cancel]
-
-end A256817
-
 /-! ## A256817.P4071948567826570044
 
 `ogf((8-32x+56x^2-48x^3+20x^4-3x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
@@ -926,6 +906,25 @@ namespace A256817
 /-- `ogf((8-32x+56x^2-48x^3+20x^4-3x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))` -/
 def P4071948567826570044.Spec : Prop :=
   ∀ n, P4071948567826570044.a n = A256817 (n + 1)
+
+end A256817
+
+/-! ## A256817.P8517774556824550253
+
+`∑[∑[∑[∑[n]]+1]+n²+4]+3`
+
+The canonical program, it is in `Seq.B000.C040`.
+-/
+
+namespace A256817
+
+/-- `∑[∑[∑[∑[n]]+1]+n²+4]+3` -/
+def P8517774556824550253.Spec : Prop :=
+  ∀ n, (P8517774556824550253.a n : ℤ) = A256817 (n + 1)
+
+theorem P8517774556824550253.correct : P8517774556824550253.Spec := by
+  intro n
+  simp only [A256817, Nat.add_sub_cancel]
 
 end A256817
 

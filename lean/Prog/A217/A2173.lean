@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -99,6 +100,10 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A217300: Number of height maximal AVL trees with n (leaf-) nodes.
@@ -876,6 +881,29 @@ The programs for A217319, the canonical program `A217319.P14031240011812620055` 
 The definition of A217319 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A217319.P2167491463998555218
+
+`A171949(n+2)`
+-/
+
+namespace A217319.P2167491463998555218
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171949 (n + 2)
+
+end
+
+end A217319.P2167491463998555218
+
+namespace A217319
+
+/-- `A171949(n+2)` -/
+def P2167491463998555218.Spec : Prop :=
+  ∀ n, P2167491463998555218.a n = A217319 (n + 1)
+
+end A217319
+
 /-! ## A217319.P11151582935316275586
 
 `lt[2, and(n, -n)%5]`
@@ -1402,35 +1430,6 @@ namespace A217319
 /-- `record[A307267(A307150(n+1))]` -/
 def P6653122317686543059.Spec : Prop :=
   ∀ n, P6653122317686543059.a n = A217319 (n + 1)
-
-end A217319
-
-/-! ## A217319.P15873713849999301619
-
-`lt[A136480(n+1), A136480(A136480(2*n))]`
--/
-
-namespace A217319.P15873713849999301619
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136480 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A136480 (A136480 (2 * n)).toNat
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A217319.P15873713849999301619
-
-namespace A217319
-
-/-- `lt[A136480(n+1), A136480(A136480(2*n))]` -/
-def P15873713849999301619.Spec : Prop :=
-  ∀ n, (P15873713849999301619.a n : ℤ) = A217319 (n + 1)
 
 end A217319
 
@@ -2851,6 +2850,35 @@ def P6711346748323962940.Spec : Prop :=
 
 end A217340
 
+/-! ## A217340.P15702728103984425981
+
+`7*a(n-1)-11*a(n-2)+a(n-3)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=7, a(3)=38`
+-/
+
+namespace A217340.P15702728103984425981
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 7, 38] fun n a =>
+  7 * a (n - 1) - 11 * a (n - 2) + a (n - 3) - a (n - 4)
+
+end
+
+end A217340.P15702728103984425981
+
+namespace A217340
+
+/-- `7*a(n-1)-11*a(n-2)+a(n-3)-a(n-4)` -/
+def P15702728103984425981.Spec : Prop :=
+  ∀ n, P15702728103984425981.a n = A217340 (n + 1)
+
+theorem P15702728103984425981.correct : P15702728103984425981.Spec := by
+  intro n
+  simp only [A217340, Nat.add_sub_cancel, A217340.P15702728103984425981.a, A217340.P17654265812203887852.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A217340
+
 /-! ## A217340.P17654265812203887852
 
 `7*a(n-1)-11*a(n-2)+a(n-3)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=7, a(3)=38`
@@ -2919,32 +2947,6 @@ namespace A217340
 /-- `record[A221388(n+1)/A288972(n)]` -/
 def P10808302171841663673.Spec : Prop :=
   ∀ n, P10808302171841663673.a n = (A217340 (n + 1) : ℚ)
-
-end A217340
-
-/-! ## A217340.P6649905888613670115
-
-`A217227(∑[n+1]+2)`
--/
-
-namespace A217340.P6649905888613670115
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A217227 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
-
-end
-
-end A217340.P6649905888613670115
-
-namespace A217340
-
-/-- `A217227(∑[n+1]+2)` -/
-def P6649905888613670115.Spec : Prop :=
-  ∀ n, P6649905888613670115.a n = A217340 (n + 1)
 
 end A217340
 

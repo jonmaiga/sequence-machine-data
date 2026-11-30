@@ -3093,6 +3093,29 @@ The programs for A134512, the canonical program `A134512.P14449246097379148271` 
 The definition of A134512 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 470 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A134512.P16059094288088498549
+
+`ogf((1-2x^2+x^4)/(1-x-4x^2+3x^3+4x^4-x^5-x^6))`
+-/
+
+namespace A134512.P16059094288088498549
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, -2, 0, 1] [1, -1, -4, 3, 4, -1, -1] n
+
+end
+
+end A134512.P16059094288088498549
+
+namespace A134512
+
+/-- `ogf((1-2x^2+x^4)/(1-x-4x^2+3x^3+4x^4-x^5-x^6))` -/
+def P16059094288088498549.Spec : Prop :=
+  ∀ n, P16059094288088498549.a n = A134512 n
+
+end A134512
+
 /-! ## A134512.P14449246097379148271
 
 `A291241(n-1)+a(n-2)` with `a(0)=1, a(1)=1`
@@ -3357,29 +3380,6 @@ namespace A134512
 /-- `A129722(n)+A053602(A317440(n+1))` -/
 def P4631450710959479757.Spec : Prop :=
   ∀ n, P4631450710959479757.a n = A134512 n
-
-end A134512
-
-/-! ## A134512.P16059094288088498549
-
-`ogf((1-2x^2+x^4)/(1-x-4x^2+3x^3+4x^4-x^5-x^6))`
--/
-
-namespace A134512.P16059094288088498549
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, -2, 0, 1] [1, -1, -4, 3, 4, -1, -1] n
-
-end
-
-end A134512.P16059094288088498549
-
-namespace A134512
-
-/-- `ogf((1-2x^2+x^4)/(1-x-4x^2+3x^3+4x^4-x^5-x^6))` -/
-def P16059094288088498549.Spec : Prop :=
-  ∀ n, P16059094288088498549.a n = A134512 n
 
 end A134512
 

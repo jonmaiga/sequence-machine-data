@@ -18,6 +18,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -867,6 +868,29 @@ theorem P7435305331188080512.correct : P7435305331188080512.Spec := by
 
 end A096121
 
+/-! ## A096121.P6066127594425364611
+
+`2*(n+1)!*A102038(n+1)`
+-/
+
+namespace A096121.P6066127594425364611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 * Nat.factorial (n + 1) : ℤ) * A102038 (n + 1)
+
+end
+
+end A096121.P6066127594425364611
+
+namespace A096121
+
+/-- `2*(n+1)!*A102038(n+1)` -/
+def P6066127594425364611.Spec : Prop :=
+  ∀ n, P6066127594425364611.a n = A096121 (n + 1)
+
+end A096121
+
 /-! ## A096121.P15181753610274928901
 
 `(a(n-1)+a(n-2))*∑[2*n]` with `a(0)=2, a(1)=8`
@@ -947,34 +971,6 @@ namespace A096121
 /-- `(a(n-1)-ceil(-a(n-2)))*∑[2*n]` -/
 def P1079247721102090559.Spec : Prop :=
   ∀ n, P1079247721102090559.a n = A096121 (n + 1)
-
-end A096121
-
-/-! ## A096121.P14733675367034571514
-
-`(a(n-1)-round(-a(n-2)))*∑[2*n]` with `a(0)=2, a(1)=8`
-
-`round` is left out, it is the identity on integers.
--/
-
-namespace A096121.P14733675367034571514
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * n
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 8] fun n a =>
-  (a (n - 1) - (-a (n - 2))) * ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A096121.P14733675367034571514
-
-namespace A096121
-
-/-- `(a(n-1)-round(-a(n-2)))*∑[2*n]` -/
-def P14733675367034571514.Spec : Prop :=
-  ∀ n, P14733675367034571514.a n = A096121 (n + 1)
 
 end A096121
 

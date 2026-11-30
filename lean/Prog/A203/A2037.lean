@@ -3779,6 +3779,29 @@ The programs for A203789, the canonical program `A203789.P15656247475297853928` 
 The definition of A203789 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 116 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A203789.P2896006036350056960
+
+`16*7^(n+1)`
+-/
+
+namespace A203789.P2896006036350056960
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  16 * 7 ^ (n + 1)
+
+end
+
+end A203789.P2896006036350056960
+
+namespace A203789
+
+/-- `16*7^(n+1)` -/
+def P2896006036350056960.Spec : Prop :=
+  ∀ n, (P2896006036350056960.a n : ℤ) = A203789 (n + 1)
+
+end A203789
+
 /-! ## A203789.P15656247475297853928
 
 `record[7*T(n-1,k-1)]` with `a(0)=112, a(1)=5`
@@ -3795,29 +3818,6 @@ def P15656247475297853928.Spec : Prop :=
 theorem P15656247475297853928.correct : P15656247475297853928.Spec := by
   intro n
   simp only [A203789, Nat.add_sub_cancel]
-
-end A203789
-
-/-! ## A203789.P18423711781936447738
-
-`16*7^(1+n)`
--/
-
-namespace A203789.P18423711781936447738
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  16 * 7 ^ (1 + n)
-
-end
-
-end A203789.P18423711781936447738
-
-namespace A203789
-
-/-- `16*7^(1+n)` -/
-def P18423711781936447738.Spec : Prop :=
-  ∀ n, (P18423711781936447738.a n : ℤ) = A203789 (n + 1)
 
 end A203789
 

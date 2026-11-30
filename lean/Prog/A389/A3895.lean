@@ -4493,21 +4493,6 @@ end A389583
 The programs for A389591, there is no canonical definition to state claims against.
 -/
 
-/-! ## A389591.P15823865266372479203
-
-`A383147(n+1)+A146076(n+1)`
--/
-
-namespace A389591.P15823865266372479203
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A383147 (n + 1) + A146076 (n + 1)
-
-end
-
-end A389591.P15823865266372479203
-
 /-! ## A389591.P16908816286118490829
 
 `A000203(n+1)-A379379(n+1)`
@@ -4522,6 +4507,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A389591.P16908816286118490829
+
+/-! ## A389591.P15823865266372479203
+
+`A383147(n+1)+A146076(n+1)`
+-/
+
+namespace A389591.P15823865266372479203
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A383147 (n + 1) + A146076 (n + 1)
+
+end
+
+end A389591.P15823865266372479203
 
 /-! ## A389591.P2900174173912424083
 

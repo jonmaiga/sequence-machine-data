@@ -3612,6 +3612,35 @@ The programs for A196537, the canonical program `A196537.P15866537588512720878` 
 The definition of A196537 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 296 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A196537.P4888769295728380199
+
+`a(n-1)+a(n-2)+3*a(n-3)+a(n-4)` with `a(0)=1, a(1)=3, a(2)=2, a(3)=7`
+-/
+
+namespace A196537.P4888769295728380199
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 2, 7] fun n a =>
+  a (n - 1) + a (n - 2) + 3 * a (n - 3) + a (n - 4)
+
+end
+
+end A196537.P4888769295728380199
+
+namespace A196537
+
+/-- `a(n-1)+a(n-2)+3*a(n-3)+a(n-4)` -/
+def P4888769295728380199.Spec : Prop :=
+  ∀ n, (P4888769295728380199.a n : ℤ) = A196537 (n + 1)
+
+theorem P4888769295728380199.correct : P4888769295728380199.Spec := by
+  intro n
+  simp only [A196537, Nat.add_sub_cancel, A196537.P4888769295728380199.a, A196537.P15866537588512720878.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A196537
+
 /-! ## A196537.P12435091911320978575
 
 `ogf((-1-2x+2x^2+x^3)/(-1+x+x^2+3x^3+x^4))`

@@ -5043,6 +5043,29 @@ theorem P11542416564399414876.correct : P11542416564399414876.Spec := by
 
 end A191450
 
+/-! ## A191450.P9353484781384680656
+
+`(3+(2*A032766(col(n)+1)-1)*A000244(row(n)-col(n)+1))/6`
+-/
+
+namespace A191450.P9353484781384680656
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (3 + (2 * A032766 (SequenceMachineLib.triCol n + 1) - 1) * A000244 ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) + 1).toNat : ℚ) / 6
+
+end
+
+end A191450.P9353484781384680656
+
+namespace A191450
+
+/-- `(3+(2*A032766(col(n)+1)-1)*A000244(row(n)-col(n)+1))/6` -/
+def P9353484781384680656.Spec : Prop :=
+  ∀ n, P9353484781384680656.a n = (A191450 (n + 1) : ℚ)
+
+end A191450
+
 /-! ## A191450.P9254295574413823258
 
 `(3+3^(row(n)-col(n)+1)*(2*floor(3*(col(n)+1)/2)-1))/6`
@@ -5119,29 +5142,6 @@ namespace A191450
 /-- `1/2*(1+A000244(row(n)-col(n))*A007310(col(n)+1))` -/
 def P8449817628768090049.Spec : Prop :=
   ∀ n, P8449817628768090049.a n = (A191450 (n + 1) : ℚ)
-
-end A191450
-
-/-! ## A191450.P9353484781384680656
-
-`(3+(2*A032766(col(n)+1)-1)*A000244(row(n)-col(n)+1))/6`
--/
-
-namespace A191450.P9353484781384680656
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 + (2 * A032766 (SequenceMachineLib.triCol n + 1) - 1) * A000244 ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) + 1).toNat : ℚ) / 6
-
-end
-
-end A191450.P9353484781384680656
-
-namespace A191450
-
-/-- `(3+(2*A032766(col(n)+1)-1)*A000244(row(n)-col(n)+1))/6` -/
-def P9353484781384680656.Spec : Prop :=
-  ∀ n, P9353484781384680656.a n = (A191450 (n + 1) : ℚ)
 
 end A191450
 

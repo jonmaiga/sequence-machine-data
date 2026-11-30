@@ -3774,6 +3774,35 @@ def P18264159910065704580.Spec : Prop :=
 
 end A231337
 
+/-! ## A231337.P7356229030691672549
+
+`3*a(n-1)+a(n-2)-7*a(n-3)+a(n-4)+3*a(n-5)` with `a(0)=3, a(1)=4, a(2)=7, a(3)=12, a(4)=24`
+-/
+
+namespace A231337.P7356229030691672549
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 4, 7, 12, 24] fun n a =>
+  3 * a (n - 1) + a (n - 2) - 7 * a (n - 3) + a (n - 4) + 3 * a (n - 5)
+
+end
+
+end A231337.P7356229030691672549
+
+namespace A231337
+
+/-- `3*a(n-1)+a(n-2)-7*a(n-3)+a(n-4)+3*a(n-5)` -/
+def P7356229030691672549.Spec : Prop :=
+  ∀ n, P7356229030691672549.a n = A231337 (n + 1)
+
+theorem P7356229030691672549.correct : P7356229030691672549.Spec := by
+  intro n
+  simp only [A231337, Nat.add_sub_cancel, A231337.P7356229030691672549.a, A231337.P8869999464452470283.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A231337
+
 /-! ## A231337.P8869999464452470283
 
 `3*a(n-1)+a(n-2)-7*a(n-3)+a(n-4)+3*a(n-5)` with `a(0)=3, a(1)=4, a(2)=7, a(3)=12, a(4)=24`
@@ -7953,25 +7982,6 @@ def P91519086474207440.Spec : Prop :=
 
 end A231390
 
-/-! ## A231390.P974205117332261547
-
-`or(4, a(n-2)+2^n)` with `a(0)=7, a(1)=8`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A231390
-
-/-- `or(4, a(n-2)+2^n)` -/
-def P974205117332261547.Spec : Prop :=
-  ∀ n, (P974205117332261547.a n : ℤ) = A231390 (n + 1)
-
-theorem P974205117332261547.correct : P974205117332261547.Spec := by
-  intro n
-  simp only [A231390, Nat.add_sub_cancel]
-
-end A231390
-
 /-! ## A231390.P5883418252574585730
 
 `2*a(n-1)+a(n-2)-2*a(n-3)` with `a(0)=7, a(1)=8, a(2)=15, a(3)=20, a(4)=31`
@@ -7992,6 +8002,25 @@ namespace A231390
 /-- `2*a(n-1)+a(n-2)-2*a(n-3)` -/
 def P5883418252574585730.Spec : Prop :=
   ∀ n, P5883418252574585730.a n = A231390 (n + 1)
+
+end A231390
+
+/-! ## A231390.P974205117332261547
+
+`or(4, a(n-2)+2^n)` with `a(0)=7, a(1)=8`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A231390
+
+/-- `or(4, a(n-2)+2^n)` -/
+def P974205117332261547.Spec : Prop :=
+  ∀ n, (P974205117332261547.a n : ℤ) = A231390 (n + 1)
+
+theorem P974205117332261547.correct : P974205117332261547.Spec := by
+  intro n
+  simp only [A231390, Nat.add_sub_cancel]
 
 end A231390
 

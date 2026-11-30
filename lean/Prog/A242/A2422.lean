@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -102,6 +103,10 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A242206: Number of length n binary words which contain 00 and 01 and 10 and 11 as (possibly overlapping) contiguous subsequences.
@@ -2416,22 +2421,32 @@ def P12902388046769099581.Spec : Prop :=
 
 end A242234
 
-/-! ## A242234.P15829621477588436566
+/-! ## A242234.P15277108435492680317
 
 `a(n-1)+a(n-2)+a(n-3)+a(n-4)` with `a(0)=10, a(1)=22, a(2)=43, a(3)=82`
-
-The canonical program, it is in `Seq.B000.C038`.
 -/
+
+namespace A242234.P15277108435492680317
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [10, 22, 43, 82] fun n a =>
+  a (n - 1) + a (n - 2) + a (n - 3) + a (n - 4)
+
+end
+
+end A242234.P15277108435492680317
 
 namespace A242234
 
 /-- `a(n-1)+a(n-2)+a(n-3)+a(n-4)` -/
-def P15829621477588436566.Spec : Prop :=
-  ∀ n, (P15829621477588436566.a n : ℤ) = A242234 (n + 1)
+def P15277108435492680317.Spec : Prop :=
+  ∀ n, (P15277108435492680317.a n : ℤ) = A242234 (n + 1)
 
-theorem P15829621477588436566.correct : P15829621477588436566.Spec := by
+theorem P15277108435492680317.correct : P15277108435492680317.Spec := by
   intro n
-  simp only [A242234, Nat.add_sub_cancel]
+  simp only [A242234, Nat.add_sub_cancel, A242234.P15277108435492680317.a, A242234.P15829621477588436566.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
 
 end A242234
 
@@ -2455,6 +2470,25 @@ namespace A242234
 /-- `9*A145112(n)+A016777(n)` -/
 def P6529327964678531818.Spec : Prop :=
   ∀ n, P6529327964678531818.a n = A242234 (n + 1)
+
+end A242234
+
+/-! ## A242234.P15829621477588436566
+
+`a(n-1)+a(n-2)+a(n-3)+a(n-4)` with `a(0)=10, a(1)=22, a(2)=43, a(3)=82`
+
+The canonical program, it is in `Seq.B000.C038`.
+-/
+
+namespace A242234
+
+/-- `a(n-1)+a(n-2)+a(n-3)+a(n-4)` -/
+def P15829621477588436566.Spec : Prop :=
+  ∀ n, (P15829621477588436566.a n : ℤ) = A242234 (n + 1)
+
+theorem P15829621477588436566.correct : P15829621477588436566.Spec := by
+  intro n
+  simp only [A242234, Nat.add_sub_cancel]
 
 end A242234
 

@@ -2064,6 +2064,21 @@ end A293820
 The programs for A293821, there is no canonical definition to state claims against.
 -/
 
+/-! ## A293821.P4045201726895241187
+
+`ogf((1-x^2+2x^3)/(1-x-2x^2+2x^3+2x^6-2x^7-x^8+x^9))`
+-/
+
+namespace A293821.P4045201726895241187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, -1, 2] [1, -1, -2, 2, 0, 0, 2, -2, -1, 1] n
+
+end
+
+end A293821.P4045201726895241187
+
 /-! ## A293821.P14888199626988790480
 
 `ceil(∑[gcd(∑[n+1]², ∑[∑[n%2]])]/2)`
@@ -2108,21 +2123,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A293821.P9503337423075336108
-
-/-! ## A293821.P4045201726895241187
-
-`ogf((1-x^2+2x^3)/(1-x-2x^2+2x^3+2x^6-2x^7-x^8+x^9))`
--/
-
-namespace A293821.P4045201726895241187
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, -1, 2] [1, -1, -2, 2, 0, 0, 2, -2, -1, 1] n
-
-end
-
-end A293821.P4045201726895241187
 
 /-! ## A293821.P9241786317638850181
 

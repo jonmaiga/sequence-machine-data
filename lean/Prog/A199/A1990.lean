@@ -6191,6 +6191,29 @@ The programs for A199085, the canonical program `A199085.P15800722594958209619` 
 The definition of A199085 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A199085.P92312015799795533
+
+`ogf((1-x+x^2+2x^4-x^6)/(1-2x+x^2-x^3+2x^4-x^5))`
+-/
+
+namespace A199085.P92312015799795533
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -1, 1, 0, 2, 0, -1] [1, -2, 1, -1, 2, -1] n
+
+end
+
+end A199085.P92312015799795533
+
+namespace A199085
+
+/-- `ogf((1-x+x^2+2x^4-x^6)/(1-2x+x^2-x^3+2x^4-x^5))` -/
+def P92312015799795533.Spec : Prop :=
+  ∀ n, P92312015799795533.a n = A199085 (n + 1)
+
+end A199085
+
 /-! ## A199085.P15800722594958209619
 
 `round((abs(2-n²)+2*n)/3)`
@@ -6426,29 +6449,6 @@ namespace A199085
 /-- `a(n-1)-floor(n/3-n)` -/
 def P3225645146522500594.Spec : Prop :=
   ∀ n, P3225645146522500594.a n = A199085 (n + 1)
-
-end A199085
-
-/-! ## A199085.P92312015799795533
-
-`ogf((1-x+x^2+2x^4-x^6)/(1-2x+x^2-x^3+2x^4-x^5))`
--/
-
-namespace A199085.P92312015799795533
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -1, 1, 0, 2, 0, -1] [1, -2, 1, -1, 2, -1] n
-
-end
-
-end A199085.P92312015799795533
-
-namespace A199085
-
-/-- `ogf((1-x+x^2+2x^4-x^6)/(1-2x+x^2-x^3+2x^4-x^5))` -/
-def P92312015799795533.Spec : Prop :=
-  ∀ n, P92312015799795533.a n = A199085 (n + 1)
 
 end A199085
 

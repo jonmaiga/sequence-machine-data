@@ -4379,6 +4379,35 @@ def P8023546402580553495.Spec : Prop :=
 
 end A180762
 
+/-! ## A180762.P7867586130501886797
+
+`3*a(n-1)+a(n-2)-2*a(n-4)` with `a(0)=1, a(1)=3, a(2)=11, a(3)=34`
+-/
+
+namespace A180762.P7867586130501886797
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 11, 34] fun n a =>
+  3 * a (n - 1) + a (n - 2) - 2 * a (n - 4)
+
+end
+
+end A180762.P7867586130501886797
+
+namespace A180762
+
+/-- `3*a(n-1)+a(n-2)-2*a(n-4)` -/
+def P7867586130501886797.Spec : Prop :=
+  ∀ n, P7867586130501886797.a n = A180762 (n + 1)
+
+theorem P7867586130501886797.correct : P7867586130501886797.Spec := by
+  intro n
+  simp only [A180762, Nat.add_sub_cancel, A180762.P7867586130501886797.a, A180762.P14794715841614087808.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A180762
+
 /-! ## A180762.P14794715841614087808
 
 `3*a(n-1)+a(n-2)-2*a(n-4)` with `a(0)=1, a(1)=3, a(2)=11, a(3)=34`
@@ -4450,32 +4479,6 @@ namespace A180762
 /-- `A281469(∑[n+2])-Δ[A220726(n+1)]` -/
 def P6237398238392816189.Spec : Prop :=
   ∀ n, P6237398238392816189.a n = A180762 (n + 1)
-
-end A180762
-
-/-! ## A180762.P17795350940887428013
-
-`A180771(∑[n+1]+2)`
--/
-
-namespace A180762.P17795350940887428013
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A180771 (∑ j ∈ Finset.range (n + 1), f1 j + 2)
-
-end
-
-end A180762.P17795350940887428013
-
-namespace A180762
-
-/-- `A180771(∑[n+1]+2)` -/
-def P17795350940887428013.Spec : Prop :=
-  ∀ n, P17795350940887428013.a n = A180762 (n + 1)
 
 end A180762
 

@@ -414,50 +414,73 @@ end A252813.P11867577548701179040
 /-!
 # A252814: Number of n X 2 nonnegative integer arrays with upper left 0 and every value within 2 of its city block distance from the upper left and every value increasing by 0 or 1 with every step right or down.
 
-The programs for A252814, the canonical program `A252814.P13042484664632392877` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252814 has offset 1).
+The programs for A252814, the canonical program `A252814.P2075518753503540766` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252814 has offset 1).
 
 The definition of A252814 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A252814.P13042484664632392877
+/-! ## A252814.P2075518753503540766
 
-`∑[∑[∑[n]+1]+n²]+1`
+`ogf((2-4x+7x^2-5x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A252814
 
-/-- `∑[∑[∑[n]+1]+n²]+1` -/
-def P13042484664632392877.Spec : Prop :=
-  ∀ n, (P13042484664632392877.a n : ℤ) = A252814 (n + 1)
+/-- `ogf((2-4x+7x^2-5x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
+def P2075518753503540766.Spec : Prop :=
+  ∀ n, P2075518753503540766.a n = A252814 (n + 1)
 
-theorem P13042484664632392877.correct : P13042484664632392877.Spec := by
+theorem P2075518753503540766.correct : P2075518753503540766.Spec := by
   intro n
   simp only [A252814, Nat.add_sub_cancel]
 
 end A252814
 
-/-! ## A252814.P2075518753503540766
+/-! ## A252814.P1958016249896116054
 
-`ogf((2-4x+7x^2-5x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
+`5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=2, a(1)=6, a(2)=17, a(3)=40, a(4)=81`
 -/
 
-namespace A252814.P2075518753503540766
+namespace A252814.P1958016249896116054
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, -4, 7, -5, 1] [1, -5, 10, -10, 5, -1] n
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 6, 17, 40, 81] fun n a =>
+  5 * a (n - 1) - 10 * a (n - 2) + 10 * a (n - 3) - 5 * a (n - 4) + a (n - 5)
 
 end
 
-end A252814.P2075518753503540766
+end A252814.P1958016249896116054
 
 namespace A252814
 
-/-- `ogf((2-4x+7x^2-5x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
-def P2075518753503540766.Spec : Prop :=
-  ∀ n, P2075518753503540766.a n = A252814 (n + 1)
+/-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
+def P1958016249896116054.Spec : Prop :=
+  ∀ n, P1958016249896116054.a n = A252814 (n + 1)
+
+end A252814
+
+/-! ## A252814.P4775251499147096157
+
+`1/24*(n+1)^4+5/12*(n+1)^3-1/24*(n+1)²+7/12*(n+1)+1`
+-/
+
+namespace A252814.P4775251499147096157
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 24 * ((n + 1) ^ 4 : ℚ) + (5 : ℚ) / 12 * ((n + 1) ^ 3 : ℚ) - (1 : ℚ) / 24 * ((n + 1) ^ 2 : ℚ) + (7 : ℚ) / 12 * (n + 1 : ℚ) + 1
+
+end
+
+end A252814.P4775251499147096157
+
+namespace A252814
+
+/-- `1/24*(n+1)^4+5/12*(n+1)^3-1/24*(n+1)²+7/12*(n+1)+1` -/
+def P4775251499147096157.Spec : Prop :=
+  ∀ n, P4775251499147096157.a n = (A252814 (n + 1) : ℚ)
 
 end A252814
 
@@ -519,29 +542,6 @@ namespace A252814
 /-- `∑[∑[a(n-1)+n+2]]+n+2` -/
 def P12927369928023477994.Spec : Prop :=
   ∀ n, (P12927369928023477994.a n : ℤ) = A252814 (n + 1)
-
-end A252814
-
-/-! ## A252814.P1958016249896116054
-
-`5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=2, a(1)=6, a(2)=17, a(3)=40, a(4)=81`
--/
-
-namespace A252814.P1958016249896116054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 6, 17, 40, 81] fun n a =>
-  5 * a (n - 1) - 10 * a (n - 2) + 10 * a (n - 3) - 5 * a (n - 4) + a (n - 5)
-
-end
-
-end A252814.P1958016249896116054
-
-namespace A252814
-
-/-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
-def P1958016249896116054.Spec : Prop :=
-  ∀ n, P1958016249896116054.a n = A252814 (n + 1)
 
 end A252814
 
@@ -4598,21 +4598,6 @@ end A252862.P9809842290804526253
 The programs for A252863, there is no canonical definition to state claims against.
 -/
 
-/-! ## A252863.P13604585832875758712
-
-`ogf((1-4x)/(1-20x+16x^2))`
--/
-
-namespace A252863.P13604585832875758712
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -4] [1, -20, 16] n
-
-end
-
-end A252863.P13604585832875758712
-
 /-! ## A252863.P9606358876111775124
 
 `20*a(n-1)-16*a(n-2)` with `a(0)=1, a(1)=16`
@@ -4627,6 +4612,21 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 16] fun n a =>
 end
 
 end A252863.P9606358876111775124
+
+/-! ## A252863.P13604585832875758712
+
+`ogf((1-4x)/(1-20x+16x^2))`
+-/
+
+namespace A252863.P13604585832875758712
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -4] [1, -20, 16] n
+
+end
+
+end A252863.P13604585832875758712
 
 /-! ## A252863.P13917621849488680506
 
@@ -5086,27 +5086,50 @@ end A252869.P12605316014973075569
 /-!
 # A252870: Number of n X 2 nonnegative integer arrays with upper left 0 and lower right n+2-4 and value increasing by 0 or 1 with every step right or down.
 
-The programs for A252870, the canonical program `A252870.P7753488232557334425` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252870 has offset 1).
+The programs for A252870, the canonical program `A252870.P5301739732758672103` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252870 has offset 1).
 
 The definition of A252870 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A252870.P7753488232557334425
+/-! ## A252870.P5301739732758672103
 
-`∑[∑[∑[n]]+n²]-n`
+`ogf((x+3x^2-4x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
 The canonical program, it is in `Seq.B000.C039`.
 -/
 
 namespace A252870
 
-/-- `∑[∑[∑[n]]+n²]-n` -/
-def P7753488232557334425.Spec : Prop :=
-  ∀ n, P7753488232557334425.a n = A252870 (n + 1)
+/-- `ogf((x+3x^2-4x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
+def P5301739732758672103.Spec : Prop :=
+  ∀ n, P5301739732758672103.a n = A252870 (n + 1)
 
-theorem P7753488232557334425.correct : P7753488232557334425.Spec := by
+theorem P5301739732758672103.correct : P5301739732758672103.Spec := by
   intro n
   simp only [A252870, Nat.add_sub_cancel]
+
+end A252870
+
+/-! ## A252870.P15527063887166229287
+
+`1/24*(n+1)^4+5/12*(n+1)^3-13/24*(n+1)²-11/12*(n+1)+1`
+-/
+
+namespace A252870.P15527063887166229287
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 24 * ((n + 1) ^ 4 : ℚ) + (5 : ℚ) / 12 * ((n + 1) ^ 3 : ℚ) - (13 : ℚ) / 24 * ((n + 1) ^ 2 : ℚ) - (11 : ℚ) / 12 * (n + 1 : ℚ) + 1
+
+end
+
+end A252870.P15527063887166229287
+
+namespace A252870
+
+/-- `1/24*(n+1)^4+5/12*(n+1)^3-13/24*(n+1)²-11/12*(n+1)+1` -/
+def P15527063887166229287.Spec : Prop :=
+  ∀ n, P15527063887166229287.a n = (A252870 (n + 1) : ℚ)
 
 end A252870
 
@@ -5162,29 +5185,6 @@ namespace A252870
 /-- `∑[∑[∑[a(n-1)+1]]]` -/
 def P7459886710235238318.Spec : Prop :=
   ∀ n, (P7459886710235238318.a n : ℤ) = A252870 (n + 1)
-
-end A252870
-
-/-! ## A252870.P5301739732758672103
-
-`ogf((x+3x^2-4x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
--/
-
-namespace A252870.P5301739732758672103
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 3, -4, 1] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A252870.P5301739732758672103
-
-namespace A252870
-
-/-- `ogf((x+3x^2-4x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
-def P5301739732758672103.Spec : Prop :=
-  ∀ n, P5301739732758672103.a n = A252870 (n + 1)
 
 end A252870
 

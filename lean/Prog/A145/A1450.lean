@@ -7044,6 +7044,52 @@ The programs for A145052, the canonical program `A145052.P7508577205988973082` i
 The definition of A145052 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 624 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A145052.P4569970969275094683
+
+`ogf((3+4x+4x^2-5x^3)/(1-x-3x^3+3x^4))`
+-/
+
+namespace A145052.P4569970969275094683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, 4, 4, -5] [1, -1, 0, -3, 3] n
+
+end
+
+end A145052.P4569970969275094683
+
+namespace A145052
+
+/-- `ogf((3+4x+4x^2-5x^3)/(1-x-3x^3+3x^4))` -/
+def P4569970969275094683.Spec : Prop :=
+  ∀ n, P4569970969275094683.a n = A145052 (n + 3)
+
+end A145052
+
+/-! ## A145052.P17595316106893488991
+
+`6*(3^floor((n+3)/3)/3-1)+3+4*(n+3)%3*3^floor((n+3)/3)/3`
+-/
+
+namespace A145052.P17595316106893488991
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  6 * ((3 : ℚ) ^ (⌊(n + 3 : ℚ) / 3⌋ : ℤ) / 3 - 1) + 3 + ((4 * ((n + 3) % 3) : ℕ) : ℚ) * (3 : ℚ) ^ (⌊(n + 3 : ℚ) / 3⌋ : ℤ) / 3
+
+end
+
+end A145052.P17595316106893488991
+
+namespace A145052
+
+/-- `6*(3^floor((n+3)/3)/3-1)+3+4*(n+3)%3*3^floor((n+3)/3)/3` -/
+def P17595316106893488991.Spec : Prop :=
+  ∀ n, P17595316106893488991.a n = (A145052 (n + 3) : ℚ)
+
+end A145052
+
 /-! ## A145052.P7508577205988973082
 
 `3*(a(n-3)+2)` with `a(0)=3, a(1)=7, a(2)=11`
@@ -7112,55 +7158,6 @@ namespace A145052
 /-- `4*∑[3^floor(n*γ²)]-1` -/
 def P16165880451085293219.Spec : Prop :=
   ∀ n, P16165880451085293219.a n = (A145052 (n + 3) : ℚ)
-
-end A145052
-
-/-! ## A145052.P4569970969275094683
-
-`ogf((3+4x+4x^2-5x^3)/(1-x-3x^3+3x^4))`
--/
-
-namespace A145052.P4569970969275094683
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, 4, 4, -5] [1, -1, 0, -3, 3] n
-
-end
-
-end A145052.P4569970969275094683
-
-namespace A145052
-
-/-- `ogf((3+4x+4x^2-5x^3)/(1-x-3x^3+3x^4))` -/
-def P4569970969275094683.Spec : Prop :=
-  ∀ n, P4569970969275094683.a n = A145052 (n + 3)
-
-end A145052
-
-/-! ## A145052.P11293077350023334495
-
-`∑[A008486(a(n-3))]` with `a(0)=3, a(1)=4, a(2)=4, a(3)=4`
--/
-
-namespace A145052.P11293077350023334495
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [3, 4, 4, 4] fun n f1 =>
-  A008486 (f1 (n - 3)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A145052.P11293077350023334495
-
-namespace A145052
-
-/-- `∑[A008486(a(n-3))]` -/
-def P11293077350023334495.Spec : Prop :=
-  ∀ n, P11293077350023334495.a n = A145052 (n + 3)
 
 end A145052
 

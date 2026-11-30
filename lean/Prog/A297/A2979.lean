@@ -2905,6 +2905,29 @@ The programs for A297937, the canonical program `A297937.P16781275991554241127` 
 The definition of A297937 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A297937.P1008193994223780241
+
+`a(n-1)+3*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=5, a(2)=7, a(3)=18, a(4)=31`
+-/
+
+namespace A297937.P1008193994223780241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 7, 18, 31] fun n a =>
+  a (n - 1) + 3 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A297937.P1008193994223780241
+
+namespace A297937
+
+/-- `a(n-1)+3*a(n-2)-4*a(n-4)` -/
+def P1008193994223780241.Spec : Prop :=
+  ∀ n, P1008193994223780241.a n = A297937 (n + 1)
+
+end A297937
+
 /-! ## A297937.P6790717106111308253
 
 `∑[A297870(2+n)+char[1]]`
@@ -3029,29 +3052,6 @@ namespace A297937
 /-- `∑[A297870(n+2)]+A001222(A105560(n+1))` -/
 def P18174167320540568891.Spec : Prop :=
   ∀ n, P18174167320540568891.a n = A297937 (n + 1)
-
-end A297937
-
-/-! ## A297937.P1008193994223780241
-
-`a(n-1)+3*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=5, a(2)=7, a(3)=18, a(4)=31`
--/
-
-namespace A297937.P1008193994223780241
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 7, 18, 31] fun n a =>
-  a (n - 1) + 3 * a (n - 2) - 4 * a (n - 4)
-
-end
-
-end A297937.P1008193994223780241
-
-namespace A297937
-
-/-- `a(n-1)+3*a(n-2)-4*a(n-4)` -/
-def P1008193994223780241.Spec : Prop :=
-  ∀ n, P1008193994223780241.a n = A297937 (n + 1)
 
 end A297937
 

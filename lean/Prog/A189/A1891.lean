@@ -38,7 +38,6 @@ import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -6118,6 +6117,29 @@ theorem P14736352262998142675.correct : P14736352262998142675.Spec := by
 
 end A189154
 
+/-! ## A189154.P16926177415907315707
+
+`ogf((4+4x^2-15x^3+4x^4+x^5+8x^6-x^7-x^9)/(1-4x+x^2+14x^4-4x^5-2x^6-8x^7+x^8+x^10))`
+-/
+
+namespace A189154.P16926177415907315707
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4, 0, 4, -15, 4, 1, 8, -1, 0, -1] [1, -4, 1, 0, 14, -4, -2, -8, 1, 0, 1] n
+
+end
+
+end A189154.P16926177415907315707
+
+namespace A189154
+
+/-- `ogf((4+4x^2-15x^3+4x^4+x^5+8x^6-x^7-x^9)/(1-4x+x^2+14x^4-4x^5-2x^6-8x^7+x^8+x^10))` -/
+def P16926177415907315707.Spec : Prop :=
+  ∀ n, P16926177415907315707.a n = A189154 (n + 1)
+
+end A189154
+
 /-! ## A189154.P9870725243553972038
 
 `record[a(n-3)+a(n-2)+a(n-1)+1]²` with `a(0)=2, a(1)=0, a(2)=1, a(3)=2, a(4)=4`
@@ -6141,29 +6163,6 @@ namespace A189154
 /-- `record[a(n-3)+a(n-2)+a(n-1)+1]²` -/
 def P9870725243553972038.Spec : Prop :=
   ∀ n, (P9870725243553972038.a n : ℤ) = A189154 (n + 1)
-
-end A189154
-
-/-! ## A189154.P16926177415907315707
-
-`ogf((4+4x^2-15x^3+4x^4+x^5+8x^6-x^7-x^9)/(1-4x+x^2+14x^4-4x^5-2x^6-8x^7+x^8+x^10))`
--/
-
-namespace A189154.P16926177415907315707
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, 0, 4, -15, 4, 1, 8, -1, 0, -1] [1, -4, 1, 0, 14, -4, -2, -8, 1, 0, 1] n
-
-end
-
-end A189154.P16926177415907315707
-
-namespace A189154
-
-/-- `ogf((4+4x^2-15x^3+4x^4+x^5+8x^6-x^7-x^9)/(1-4x+x^2+14x^4-4x^5-2x^6-8x^7+x^8+x^10))` -/
-def P16926177415907315707.Spec : Prop :=
-  ∀ n, P16926177415907315707.a n = A189154 (n + 1)
 
 end A189154
 

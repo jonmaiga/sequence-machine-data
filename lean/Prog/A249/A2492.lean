@@ -1,4 +1,5 @@
 import SequenceMachineLib.Basic
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -74,6 +75,10 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A249200: Number of length 3+6 0..n arrays with no seven consecutive terms having four times the sum of any three elements equal to three times the sum of the remaining four.
@@ -1321,6 +1326,46 @@ The programs for A249227, the canonical program `A249227.P12364537944248605275` 
 
 The definition of A249227 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 324 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A249227.P15039650377304924070
+
+`2*a(n-1)` with `a(0)=486`
+-/
+
+namespace A249227.P15039650377304924070
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [486] fun n a =>
+  2 * a (n - 1)
+
+end
+
+end A249227.P15039650377304924070
+
+namespace A249227
+
+/-- `2*a(n-1)` -/
+def P15039650377304924070.Spec : Prop :=
+  ∀ n, (P15039650377304924070.a n : ℤ) = A249227 (n + 1)
+
+theorem P15039650377304924070.correct : P15039650377304924070.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 =>
+      simp [A249227, Nat.add_sub_cancel, A249227.P15039650377304924070.a, A249227.P12364537944248605275.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 1 =>
+      have h1 := ih m (by omega)
+      simp only [A249227, Nat.add_sub_cancel, A249227.P15039650377304924070.a, A249227.P12364537944248605275.a, SequenceMachineLib.memo_apply] at h1 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
+      push_cast at h1 ⊢
+      rw [h1]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+
+end A249227
 
 /-! ## A249227.P12364537944248605275
 

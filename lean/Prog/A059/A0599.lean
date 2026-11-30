@@ -717,6 +717,32 @@ theorem P1892842096491780914.correct : P1892842096491780914.Spec := by
 
 end A059906
 
+/-! ## A059906.P17247129204445590637
+
+`-∑{#}[n-1, (-1)^(#+1)*2^floor((#+1)/2)*floor(n/2^(#+1))]`
+-/
+
+namespace A059906.P17247129204445590637
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  -(∑ k ∈ Finset.range (f1 n + 1).toNat, ((-1) ^ (k + 1) : ℚ) * (2 : ℚ) ^ (⌊(k + 1 : ℚ) / 2⌋ : ℤ) * (⌊(n : ℚ) / (2 ^ (k + 1) : ℚ)⌋ : ℚ))
+
+end
+
+end A059906.P17247129204445590637
+
+namespace A059906
+
+/-- `-∑{#}[n-1, (-1)^(#+1)*2^floor((#+1)/2)*floor(n/2^(#+1))]` -/
+def P17247129204445590637.Spec : Prop :=
+  ∀ n, P17247129204445590637.a n = (A059906 n : ℚ)
+
+end A059906
+
 /-! ## A059906.P9304068740322328048
 
 `col(A054239(n))`
@@ -1134,55 +1160,6 @@ namespace A059906
 /-- `A059905(A063694(2*n))/2` -/
 def P5074284701106885802.Spec : Prop :=
   ∀ n, P5074284701106885802.a n = (A059906 n : ℚ)
-
-end A059906
-
-/-! ## A059906.P16745415004918868281
-
-`A059905(2*n)/2`
--/
-
-namespace A059906.P16745415004918868281
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A059905 (2 * n) : ℚ) / 2
-
-end
-
-end A059906.P16745415004918868281
-
-namespace A059906
-
-/-- `A059905(2*n)/2` -/
-def P16745415004918868281.Spec : Prop :=
-  ∀ n, P16745415004918868281.a n = (A059906 n : ℚ)
-
-end A059906
-
-/-! ## A059906.P17247129204445590637
-
-`-∑{#}[n-1, (-1)^(#+1)*2^floor((#+1)/2)*floor(n/2^(#+1))]`
--/
-
-namespace A059906.P17247129204445590637
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  -(∑ k ∈ Finset.range (f1 n + 1).toNat, ((-1) ^ (k + 1) : ℚ) * (2 : ℚ) ^ (⌊(k + 1 : ℚ) / 2⌋ : ℤ) * (⌊(n : ℚ) / (2 ^ (k + 1) : ℚ)⌋ : ℚ))
-
-end
-
-end A059906.P17247129204445590637
-
-namespace A059906
-
-/-- `-∑{#}[n-1, (-1)^(#+1)*2^floor((#+1)/2)*floor(n/2^(#+1))]` -/
-def P17247129204445590637.Spec : Prop :=
-  ∀ n, P17247129204445590637.a n = (A059906 n : ℚ)
 
 end A059906
 
@@ -5621,20 +5598,20 @@ end A059942.P18129786375692930523
 The programs for A059943, there is no canonical definition to state claims against.
 -/
 
-/-! ## A059943.P4947514496088515829
+/-! ## A059943.P1158165248851449755
 
-`2*A059942(1+n)`
+`2*A059942(n+1)`
 -/
 
-namespace A059943.P4947514496088515829
+namespace A059943.P1158165248851449755
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A059942 (1 + n)
+  2 * A059942 (n + 1)
 
 end
 
-end A059943.P4947514496088515829
+end A059943.P1158165248851449755
 
 /-! ## A059943.P1905005765312493650
 

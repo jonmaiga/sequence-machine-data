@@ -5063,6 +5063,25 @@ The programs for A228655, the canonical program `A228655.P9752073511485238032` i
 The definition of A228655 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 163 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A228655.P9752073511485238032
+
+`5*a(n-1)-3*a(n-2)-3*a(n-3)` with `a(0)=2, a(1)=8, a(2)=34`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A228655
+
+/-- `5*a(n-1)-3*a(n-2)-3*a(n-3)` -/
+def P9752073511485238032.Spec : Prop :=
+  ∀ n, P9752073511485238032.a n = A228655 (n + 1)
+
+theorem P9752073511485238032.correct : P9752073511485238032.Spec := by
+  intro n
+  simp only [A228655, Nat.add_sub_cancel]
+
+end A228655
+
 /-! ## A228655.P255497286155004766
 
 `ogf((2-2x)/(1-5x+3x^2+3x^3))`
@@ -5083,25 +5102,6 @@ namespace A228655
 /-- `ogf((2-2x)/(1-5x+3x^2+3x^3))` -/
 def P255497286155004766.Spec : Prop :=
   ∀ n, P255497286155004766.a n = A228655 (n + 1)
-
-end A228655
-
-/-! ## A228655.P9752073511485238032
-
-`5*a(n-1)-3*a(n-2)-3*a(n-3)` with `a(0)=2, a(1)=8, a(2)=34`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A228655
-
-/-- `5*a(n-1)-3*a(n-2)-3*a(n-3)` -/
-def P9752073511485238032.Spec : Prop :=
-  ∀ n, P9752073511485238032.a n = A228655 (n + 1)
-
-theorem P9752073511485238032.correct : P9752073511485238032.Spec := by
-  intro n
-  simp only [A228655, Nat.add_sub_cancel]
 
 end A228655
 
@@ -5139,6 +5139,25 @@ The programs for A228656, the canonical program `A228656.P9228152673163601359` i
 The definition of A228656 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 137 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A228656.P9228152673163601359
+
+`6*a(n-1)-2*a(n-2)-8*a(n-3)` with `a(0)=3, a(1)=14, a(2)=78`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A228656
+
+/-- `6*a(n-1)-2*a(n-2)-8*a(n-3)` -/
+def P9228152673163601359.Spec : Prop :=
+  ∀ n, P9228152673163601359.a n = A228656 (n + 1)
+
+theorem P9228152673163601359.correct : P9228152673163601359.Spec := by
+  intro n
+  simp only [A228656, Nat.add_sub_cancel]
+
+end A228656
+
 /-! ## A228656.P4991961788169195133
 
 `ogf((3-4x)/(1-6x+2x^2+8x^3))`
@@ -5159,25 +5178,6 @@ namespace A228656
 /-- `ogf((3-4x)/(1-6x+2x^2+8x^3))` -/
 def P4991961788169195133.Spec : Prop :=
   ∀ n, P4991961788169195133.a n = A228656 (n + 1)
-
-end A228656
-
-/-! ## A228656.P9228152673163601359
-
-`6*a(n-1)-2*a(n-2)-8*a(n-3)` with `a(0)=3, a(1)=14, a(2)=78`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A228656
-
-/-- `6*a(n-1)-2*a(n-2)-8*a(n-3)` -/
-def P9228152673163601359.Spec : Prop :=
-  ∀ n, P9228152673163601359.a n = A228656 (n + 1)
-
-theorem P9228152673163601359.correct : P9228152673163601359.Spec := by
-  intro n
-  simp only [A228656, Nat.add_sub_cancel]
 
 end A228656
 
@@ -6602,6 +6602,25 @@ The programs for A228678, the canonical program `A228678.P13064267424282029957` 
 The definition of A228678 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 163 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A228678.P13064267424282029957
+
+`5*a(n-1)-3*a(n-2)-3*a(n-3)` with `a(0)=5, a(1)=19, a(2)=77`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A228678
+
+/-- `5*a(n-1)-3*a(n-2)-3*a(n-3)` -/
+def P13064267424282029957.Spec : Prop :=
+  ∀ n, P13064267424282029957.a n = A228678 (n + 1)
+
+theorem P13064267424282029957.correct : P13064267424282029957.Spec := by
+  intro n
+  simp only [A228678, Nat.add_sub_cancel]
+
+end A228678
+
 /-! ## A228678.P3555534921106178034
 
 `ogf((5-6x-3x^2)/(1-5x+3x^2+3x^3))`
@@ -6622,25 +6641,6 @@ namespace A228678
 /-- `ogf((5-6x-3x^2)/(1-5x+3x^2+3x^3))` -/
 def P3555534921106178034.Spec : Prop :=
   ∀ n, P3555534921106178034.a n = A228678 (n + 1)
-
-end A228678
-
-/-! ## A228678.P13064267424282029957
-
-`5*a(n-1)-3*a(n-2)-3*a(n-3)` with `a(0)=5, a(1)=19, a(2)=77`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A228678
-
-/-- `5*a(n-1)-3*a(n-2)-3*a(n-3)` -/
-def P13064267424282029957.Spec : Prop :=
-  ∀ n, P13064267424282029957.a n = A228678 (n + 1)
-
-theorem P13064267424282029957.correct : P13064267424282029957.Spec := by
-  intro n
-  simp only [A228678, Nat.add_sub_cancel]
 
 end A228678
 
@@ -6727,6 +6727,25 @@ The programs for A228679, the canonical program `A228679.P7325300098850460232` i
 The definition of A228679 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 137 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A228679.P7325300098850460232
+
+`6*a(n-1)-2*a(n-2)-8*a(n-3)` with `a(0)=8, a(1)=40, a(2)=216`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A228679
+
+/-- `6*a(n-1)-2*a(n-2)-8*a(n-3)` -/
+def P7325300098850460232.Spec : Prop :=
+  ∀ n, P7325300098850460232.a n = A228679 (n + 1)
+
+theorem P7325300098850460232.correct : P7325300098850460232.Spec := by
+  intro n
+  simp only [A228679, Nat.add_sub_cancel]
+
+end A228679
+
 /-! ## A228679.P11549643213623419809
 
 `ogf((8-8x-8x^2)/(1-6x+2x^2+8x^3))`
@@ -6747,25 +6766,6 @@ namespace A228679
 /-- `ogf((8-8x-8x^2)/(1-6x+2x^2+8x^3))` -/
 def P11549643213623419809.Spec : Prop :=
   ∀ n, P11549643213623419809.a n = A228679 (n + 1)
-
-end A228679
-
-/-! ## A228679.P7325300098850460232
-
-`6*a(n-1)-2*a(n-2)-8*a(n-3)` with `a(0)=8, a(1)=40, a(2)=216`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A228679
-
-/-- `6*a(n-1)-2*a(n-2)-8*a(n-3)` -/
-def P7325300098850460232.Spec : Prop :=
-  ∀ n, P7325300098850460232.a n = A228679 (n + 1)
-
-theorem P7325300098850460232.correct : P7325300098850460232.Spec := by
-  intro n
-  simp only [A228679, Nat.add_sub_cancel]
 
 end A228679
 

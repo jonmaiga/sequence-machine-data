@@ -954,6 +954,29 @@ The programs for A300622, the canonical program `A300622.P9660768521783304710` i
 The definition of A300622 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 666 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A300622.P3825746246065156740
+
+`ogf((1+x+2x^2+x^3)/(1-4x^4))`
+-/
+
+namespace A300622.P3825746246065156740
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, 2, 1] [1, 0, 0, 0, -4] n
+
+end
+
+end A300622.P3825746246065156740
+
+namespace A300622
+
+/-- `ogf((1+x+2x^2+x^3)/(1-4x^4))` -/
+def P3825746246065156740.Spec : Prop :=
+  ∀ n, P3825746246065156740.a n = A300622 n
+
+end A300622
+
 /-! ## A300622.P9660768521783304710
 
 `4*a(n-4)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=1`
@@ -1184,29 +1207,6 @@ namespace A300622
 /-- `A137399(n)/A138191(n+1)` -/
 def P1076872711406947912.Spec : Prop :=
   ∀ n, P1076872711406947912.a n = (A300622 n : ℚ)
-
-end A300622
-
-/-! ## A300622.P3825746246065156740
-
-`ogf((1+x+2x^2+x^3)/(1-4x^4))`
--/
-
-namespace A300622.P3825746246065156740
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 2, 1] [1, 0, 0, 0, -4] n
-
-end
-
-end A300622.P3825746246065156740
-
-namespace A300622
-
-/-- `ogf((1+x+2x^2+x^3)/(1-4x^4))` -/
-def P3825746246065156740.Spec : Prop :=
-  ∀ n, P3825746246065156740.a n = A300622 n
 
 end A300622
 

@@ -1,5 +1,4 @@
 import SequenceMachineLib.Basic
-import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -94,10 +93,6 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
-
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
 
 /-!
 # A291300: Signed domination number of Fibonacci cube Gamma_n.
@@ -1033,12 +1028,6 @@ namespace A291306
 /-- `A291574(n+2)+n` -/
 def P5960354671002526838.Spec : Prop :=
   ∀ n, P5960354671002526838.a n = A291306 (n + 2)
-
-theorem P5960354671002526838.correct : P5960354671002526838.Spec := by
-  intro n
-  simp only [A291306, Nat.add_sub_cancel, A291306.P5960354671002526838.a, A291306.P2030825225721977624.a, A291574, A291574.P9785818021365882081.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A291306
 

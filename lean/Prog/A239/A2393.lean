@@ -5687,6 +5687,29 @@ The programs for A239367, the canonical program `A239367.P2814063726413799169` i
 The definition of A239367 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 168 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A239367.P10625058813716024184
+
+`ogf((1-2x-7x^2)/(1-7x+15x^2-13x^3+4x^4))`
+-/
+
+namespace A239367.P10625058813716024184
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -2, -7] [1, -7, 15, -13, 4] n
+
+end
+
+end A239367.P10625058813716024184
+
+namespace A239367
+
+/-- `ogf((1-2x-7x^2)/(1-7x+15x^2-13x^3+4x^4))` -/
+def P10625058813716024184.Spec : Prop :=
+  ∀ n, P10625058813716024184.a n = A239367 (n + 1)
+
+end A239367
+
 /-! ## A239367.P4013849163766579656
 
 `∑[∑[∑[ogf((-1+2x+7x^2)/(-1+4x))]]]`
@@ -5716,29 +5739,6 @@ namespace A239367
 /-- `∑[∑[∑[ogf((-1+2x+7x^2)/(-1+4x))]]]` -/
 def P4013849163766579656.Spec : Prop :=
   ∀ n, P4013849163766579656.a n = A239367 (n + 1)
-
-end A239367
-
-/-! ## A239367.P10625058813716024184
-
-`ogf((1-2x-7x^2)/(1-7x+15x^2-13x^3+4x^4))`
--/
-
-namespace A239367.P10625058813716024184
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -2, -7] [1, -7, 15, -13, 4] n
-
-end
-
-end A239367.P10625058813716024184
-
-namespace A239367
-
-/-- `ogf((1-2x-7x^2)/(1-7x+15x^2-13x^3+4x^4))` -/
-def P10625058813716024184.Spec : Prop :=
-  ∀ n, P10625058813716024184.a n = A239367 (n + 1)
 
 end A239367
 

@@ -8584,6 +8584,52 @@ The programs for A128153, the canonical program `A128153.P13130245534919567417` 
 The definition of A128153 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A128153.P13250591793043046414
+
+`ogf((1+7x+2x^2-x^3+x^4)/(1-2x+2x^3-x^4))`
+-/
+
+namespace A128153.P13250591793043046414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 7, 2, -1, 1] [1, -2, 0, 2, -1] n
+
+end
+
+end A128153.P13250591793043046414
+
+namespace A128153
+
+/-- `ogf((1+7x+2x^2-x^3+x^4)/(1-2x+2x^3-x^4))` -/
+def P13250591793043046414.Spec : Prop :=
+  ∀ n, P13250591793043046414.a n = A128153 n
+
+end A128153
+
+/-! ## A128153.P16923746437283399462
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=1, a(1)=9, a(2)=20, a(3)=37, a(4)=58`
+-/
+
+namespace A128153.P16923746437283399462
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 9, 20, 37, 58] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A128153.P16923746437283399462
+
+namespace A128153
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P16923746437283399462.Spec : Prop :=
+  ∀ n, P16923746437283399462.a n = A128153 n
+
+end A128153
+
 /-! ## A128153.P13130245534919567417
 
 `∑[ceil(ratio[or(1, n)])+5*n]`
@@ -8690,29 +8736,6 @@ def P4728183287080771567.Spec : Prop :=
 
 end A128153
 
-/-! ## A128153.P13250591793043046414
-
-`ogf((1+7x+2x^2-x^3+x^4)/(1-2x+2x^3-x^4))`
--/
-
-namespace A128153.P13250591793043046414
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 7, 2, -1, 1] [1, -2, 0, 2, -1] n
-
-end
-
-end A128153.P13250591793043046414
-
-namespace A128153
-
-/-- `ogf((1+7x+2x^2-x^3+x^4)/(1-2x+2x^3-x^4))` -/
-def P13250591793043046414.Spec : Prop :=
-  ∀ n, P13250591793043046414.a n = A128153 n
-
-end A128153
-
 /-! ## A128153.P15636628993710589622
 
 `∑[∑[7-round(a(n-1)²/12)]]` with `a(0)=1`
@@ -8739,29 +8762,6 @@ namespace A128153
 /-- `∑[∑[7-round(a(n-1)²/12)]]` -/
 def P15636628993710589622.Spec : Prop :=
   ∀ n, P15636628993710589622.a n = A128153 n
-
-end A128153
-
-/-! ## A128153.P16923746437283399462
-
-`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=1, a(1)=9, a(2)=20, a(3)=37, a(4)=58`
--/
-
-namespace A128153.P16923746437283399462
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 9, 20, 37, 58] fun n a =>
-  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
-
-end
-
-end A128153.P16923746437283399462
-
-namespace A128153
-
-/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
-def P16923746437283399462.Spec : Prop :=
-  ∀ n, P16923746437283399462.a n = A128153 n
 
 end A128153
 

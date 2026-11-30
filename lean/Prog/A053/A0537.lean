@@ -10576,6 +10576,35 @@ theorem P5677711039583189200.correct : P5677711039583189200.Spec := by
 
 end A053755
 
+/-! ## A053755.P5620261341541090310
+
+`A156701(n)/A087475(n)`
+-/
+
+namespace A053755.P5620261341541090310
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A156701 n : ℚ) / (A087475 n : ℚ)
+
+end
+
+end A053755.P5620261341541090310
+
+namespace A053755
+
+/-- `A156701(n)/A087475(n)` -/
+def P5620261341541090310.Spec : Prop :=
+  ∀ n, P5620261341541090310.a n = (A053755 n : ℚ)
+
+theorem P5620261341541090310.correct : P5620261341541090310.Spec := by
+  intro n
+  simp only [A053755, Nat.add_sub_cancel, A053755.P5620261341541090310.a, A053755.P11748163540145338459.a, A087475, A087475.P4372105407425732933.a, A156701, A156701.P9914790661993607378.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A053755
+
 /-! ## A053755.P3091168102626275528
 
 `A176271(C(2*n, 2)+n+1)`
@@ -10965,35 +10994,6 @@ namespace A053755
 /-- `ceil(cot(cos(atan((2*n)²))))` -/
 def P18253626935188818466.Spec : Prop :=
   ∀ n, P18253626935188818466.a n = A053755 n
-
-end A053755
-
-/-! ## A053755.P5620261341541090310
-
-`A156701(n)/A087475(n)`
--/
-
-namespace A053755.P5620261341541090310
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A156701 n : ℚ) / (A087475 n : ℚ)
-
-end
-
-end A053755.P5620261341541090310
-
-namespace A053755
-
-/-- `A156701(n)/A087475(n)` -/
-def P5620261341541090310.Spec : Prop :=
-  ∀ n, P5620261341541090310.a n = (A053755 n : ℚ)
-
-theorem P5620261341541090310.correct : P5620261341541090310.Spec := by
-  intro n
-  simp only [A053755, Nat.add_sub_cancel, A053755.P5620261341541090310.a, A053755.P11748163540145338459.a, A087475, A087475.P4372105407425732933.a, A156701, A156701.P9914790661993607378.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A053755
 

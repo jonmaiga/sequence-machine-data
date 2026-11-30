@@ -6,36 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A327468: Numbers m that divide 8^m + 7. -/
-opaque A327468 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327468.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327469: Number of nonempty subsets of [1..n] which are geometric progressions of length >= 3 with rational ratio and are locally maximal. -/
-opaque A327469 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327469.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327470: Maximum valency of the central line in a certain smooth 2D-polarized K3-surface in P^{n+1}. -/
-opaque A327470 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327470.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327472: Number of integer partitions of n not containing their mean. -/
-opaque A327472 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327472.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327473: Heinz numbers of integer partitions whose mean A326567/A326568 is a part. -/
-opaque A327473 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327473.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A327476: Heinz numbers of integer partitions whose mean A326567/A326568 is not a part. -/
 opaque A327476 : ℕ → ℤ
 
@@ -60005,4 +59975,34 @@ opaque A342529 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A342529.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A342531: Triangle read by rows where T(n,k) is the number of strict integer partitions of n with maximal descent k, n >= 0, 0 <= k <= n. -/
+opaque A342531 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A342531.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A342532: Number of even-length compositions of n with alternating parts distinct. -/
+opaque A342532 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A342532.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A342533: a(n) is the number of n-gons in A000940 that display symmetry (reflection / rotation). -/
+opaque A342533 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A342533.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A342536: Number of self-avoiding polygons on the square lattice, of perimeter 2n, with the property that all the right-angles of the same orientation are contiguous. -/
+opaque A342536 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A342536.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A342537: Number of free polyominoes with n cells having simply-connected interiors. -/
+opaque A342537 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A342537.provenance : SequenceMachineLib.Provenance := .undefined
 

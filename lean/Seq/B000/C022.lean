@@ -27655,31 +27655,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A127802.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A127854.P873467029589218199
+/-! ## A127854.P321861941678813418
 
-`∑[18+24*n]+1`
+`ogf((19+4x+x^2)/(1-3x+3x^2-x^3))`
 -/
 
-namespace A127854.P873467029589218199
+namespace A127854.P321861941678813418
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  18 + 24 * n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 1
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [19, 4, 1] [1, -3, 3, -1] n
 
 end
 
-end A127854.P873467029589218199
+end A127854.P321861941678813418
 
 noncomputable section
 
 /-- A127854: Largest number k such that k^2 divides A007781(6n+1).
 
-Offset 1, canonical program `A127854.P873467029589218199`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 1, canonical program `A127854.P321861941678813418`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A127854 (n : ℕ) : ℤ :=
-  (A127854.P873467029589218199.a (n - 1) : ℤ)
+  A127854.P321861941678813418.a (n - 1)
 
 end
 

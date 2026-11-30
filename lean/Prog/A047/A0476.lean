@@ -9515,6 +9515,29 @@ def P10494127417649991531.Spec : Prop :=
 
 end A047618
 
+/-! ## A047618.P12106822866585925302
+
+`8*(n-1)-a(n-1)-a(n-2)-1` with `a(0)=0, a(1)=2`
+-/
+
+namespace A047618.P12106822866585925302
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 2] fun n a =>
+  8 * ((n : ℤ) - 1) - a (n - 1) - a (n - 2) - 1
+
+end
+
+end A047618.P12106822866585925302
+
+namespace A047618
+
+/-- `8*(n-1)-a(n-1)-a(n-2)-1` -/
+def P12106822866585925302.Spec : Prop :=
+  ∀ n, P12106822866585925302.a n = A047618 (n + 1)
+
+end A047618
+
 /-! ## A047618.P13107326751746836849
 
 `∑[row(dr(3*n))]`
@@ -9914,32 +9937,6 @@ namespace A047618
 /-- `record[or(3, 3*n)-(n+3)]` -/
 def P11836021426689538813.Spec : Prop :=
   ∀ n, P11836021426689538813.a n = A047618 (n + 1)
-
-end A047618
-
-/-! ## A047618.P6093503391788662980
-
-`record[2*n-xor(5, n+5)]`
--/
-
-namespace A047618.P6093503391788662980
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 * n : ℤ) - (Nat.xor 5 (n + 5) : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A047618.P6093503391788662980
-
-namespace A047618
-
-/-- `record[2*n-xor(5, n+5)]` -/
-def P6093503391788662980.Spec : Prop :=
-  ∀ n, P6093503391788662980.a n = A047618 (n + 1)
 
 end A047618
 

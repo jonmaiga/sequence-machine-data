@@ -6061,6 +6061,29 @@ theorem P15143111333930356715.correct : P15143111333930356715.Spec := by
 
 end A154141
 
+/-! ## A154141.P12773562629491524313
+
+`ogf((1+6x+3x^2-6x^3-2x^4)/(1-x-6x^2+6x^3+x^4-x^5))`
+-/
+
+namespace A154141.P12773562629491524313
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 6, 3, -6, -2] [1, -1, -6, 6, 1, -1] n
+
+end
+
+end A154141.P12773562629491524313
+
+namespace A154141
+
+/-- `ogf((1+6x+3x^2-6x^3-2x^4)/(1-x-6x^2+6x^3+x^4-x^5))` -/
+def P12773562629491524313.Spec : Prop :=
+  ∀ n, P12773562629491524313.a n = A154141 (n + 1)
+
+end A154141
+
 /-! ## A154141.P7182571222476090487
 
 `1+3*A006451(n)`
@@ -6288,29 +6311,6 @@ namespace A154141
 /-- `A077446(n+1)+A077446(n+1)-A364319(n+1)` -/
 def P4898254445995984694.Spec : Prop :=
   ∀ n, P4898254445995984694.a n = A154141 (n + 1)
-
-end A154141
-
-/-! ## A154141.P12773562629491524313
-
-`ogf((1+6x+3x^2-6x^3-2x^4)/(1-x-6x^2+6x^3+x^4-x^5))`
--/
-
-namespace A154141.P12773562629491524313
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 6, 3, -6, -2] [1, -1, -6, 6, 1, -1] n
-
-end
-
-end A154141.P12773562629491524313
-
-namespace A154141
-
-/-- `ogf((1+6x+3x^2-6x^3-2x^4)/(1-x-6x^2+6x^3+x^4-x^5))` -/
-def P12773562629491524313.Spec : Prop :=
-  ∀ n, P12773562629491524313.a n = A154141 (n + 1)
 
 end A154141
 
@@ -7917,6 +7917,25 @@ The programs for A154146, the canonical program `A154146.P2615686752762627851` i
 The definition of A154146 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 259 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A154146.P2615686752762627851
+
+`a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` with `a(0)=0, a(1)=14, a(2)=17, a(3)=87, a(4)=104`
+
+The canonical program, it is in `Seq.B000.C026`.
+-/
+
+namespace A154146
+
+/-- `a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` -/
+def P2615686752762627851.Spec : Prop :=
+  ∀ n, P2615686752762627851.a n = A154146 n
+
+theorem P2615686752762627851.correct : P2615686752762627851.Spec := by
+  intro n
+  simp only [A154146]
+
+end A154146
+
 /-! ## A154146.P3883955654320740074
 
 `A154150(1+n)-A001333(A109613(n))`
@@ -8098,25 +8117,6 @@ namespace A154146
 /-- `A154149(n+1)+A154149(n+1)-A154152(n+1)` -/
 def P8178909416484926732.Spec : Prop :=
   ∀ n, P8178909416484926732.a n = A154146 n
-
-end A154146
-
-/-! ## A154146.P2615686752762627851
-
-`a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` with `a(0)=0, a(1)=14, a(2)=17, a(3)=87, a(4)=104`
-
-The canonical program, it is in `Seq.B000.C026`.
--/
-
-namespace A154146
-
-/-- `a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` -/
-def P2615686752762627851.Spec : Prop :=
-  ∀ n, P2615686752762627851.a n = A154146 n
-
-theorem P2615686752762627851.correct : P2615686752762627851.Spec := by
-  intro n
-  simp only [A154146]
 
 end A154146
 
@@ -9175,6 +9175,25 @@ def P1346357978084976372.Spec : Prop :=
 
 end A154150
 
+/-! ## A154150.P8930341919736203005
+
+`a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` with `a(0)=1, a(1)=15, a(2)=24, a(3)=94, a(4)=145`
+
+The canonical program, it is in `Seq.B000.C026`.
+-/
+
+namespace A154150
+
+/-- `a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` -/
+def P8930341919736203005.Spec : Prop :=
+  ∀ n, P8930341919736203005.a n = A154150 (n + 1)
+
+theorem P8930341919736203005.correct : P8930341919736203005.Spec := by
+  intro n
+  simp only [A154150, Nat.add_sub_cancel]
+
+end A154150
+
 /-! ## A154150.P14473074490350224049
 
 `A154142(n+1)+A077446(n+1)`
@@ -9359,25 +9378,6 @@ namespace A154150
 /-- `A154141(n+1)+A154149(n+1)-A154140(n+1)` -/
 def P1516514419290218115.Spec : Prop :=
   ∀ n, P1516514419290218115.a n = A154150 (n + 1)
-
-end A154150
-
-/-! ## A154150.P8930341919736203005
-
-`a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` with `a(0)=1, a(1)=15, a(2)=24, a(3)=94, a(4)=145`
-
-The canonical program, it is in `Seq.B000.C026`.
--/
-
-namespace A154150
-
-/-- `a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` -/
-def P8930341919736203005.Spec : Prop :=
-  ∀ n, P8930341919736203005.a n = A154150 (n + 1)
-
-theorem P8930341919736203005.correct : P8930341919736203005.Spec := by
-  intro n
-  simp only [A154150, Nat.add_sub_cancel]
 
 end A154150
 
@@ -10087,6 +10087,25 @@ def P16737399758090034585.Spec : Prop :=
 
 end A154153
 
+/-! ## A154153.P334636549273016014
+
+`a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` with `a(0)=6, a(1)=8, a(2)=47, a(3)=57, a(4)=278`
+
+The canonical program, it is in `Seq.B000.C026`.
+-/
+
+namespace A154153
+
+/-- `a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` -/
+def P334636549273016014.Spec : Prop :=
+  ∀ n, P334636549273016014.a n = A154153 (n + 1)
+
+theorem P334636549273016014.correct : P334636549273016014.Spec := by
+  intro n
+  simp only [A154153, Nat.add_sub_cancel]
+
+end A154153
+
 /-! ## A154153.P2126436713917342399
 
 `2*A154143(1+n)-A006451(n)`
@@ -10202,25 +10221,6 @@ def P5066204089258698105.Spec : Prop :=
 
 end A154153
 
-/-! ## A154153.P334636549273016014
-
-`a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` with `a(0)=6, a(1)=8, a(2)=47, a(3)=57, a(4)=278`
-
-The canonical program, it is in `Seq.B000.C026`.
--/
-
-namespace A154153
-
-/-- `a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` -/
-def P334636549273016014.Spec : Prop :=
-  ∀ n, P334636549273016014.a n = A154153 (n + 1)
-
-theorem P334636549273016014.correct : P334636549273016014.Spec := by
-  intro n
-  simp only [A154153, Nat.add_sub_cancel]
-
-end A154153
-
 /-! ## A154153.P16860774438031547291
 
 `2*A154147(n+1)-A154142(n+1)`
@@ -10295,6 +10295,25 @@ namespace A154154
 /-- `ogf((3+10x+3x^2-10x^3-4x^4)/(1-x-6x^2+6x^3+x^4-x^5))` -/
 def P14115976640110783599.Spec : Prop :=
   ∀ n, P14115976640110783599.a n = A154154 (n + 1)
+
+end A154154
+
+/-! ## A154154.P16311721674498044286
+
+`a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` with `a(0)=3, a(1)=13, a(2)=34, a(3)=84, a(4)=203`
+
+The canonical program, it is in `Seq.B000.C026`.
+-/
+
+namespace A154154
+
+/-- `a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` -/
+def P16311721674498044286.Spec : Prop :=
+  ∀ n, P16311721674498044286.a n = A154154 (n + 1)
+
+theorem P16311721674498044286.correct : P16311721674498044286.Spec := by
+  intro n
+  simp only [A154154, Nat.add_sub_cancel]
 
 end A154154
 
@@ -10548,25 +10567,6 @@ namespace A154154
 /-- `A154147(n+1)+A154147(n+1)-A154143(n+1)` -/
 def P11355904224354851376.Spec : Prop :=
   ∀ n, P11355904224354851376.a n = A154154 (n + 1)
-
-end A154154
-
-/-! ## A154154.P16311721674498044286
-
-`a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` with `a(0)=3, a(1)=13, a(2)=34, a(3)=84, a(4)=203`
-
-The canonical program, it is in `Seq.B000.C026`.
--/
-
-namespace A154154
-
-/-- `a(n-1)+6*a(n-2)-6*a(n-3)-a(n-4)+a(n-5)` -/
-def P16311721674498044286.Spec : Prop :=
-  ∀ n, P16311721674498044286.a n = A154154 (n + 1)
-
-theorem P16311721674498044286.correct : P16311721674498044286.Spec := by
-  intro n
-  simp only [A154154, Nat.add_sub_cancel]
 
 end A154154
 

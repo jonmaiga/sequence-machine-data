@@ -114,6 +114,48 @@ The programs for A277800, the canonical program `A277800.P17841282104543833248` 
 The definition of A277800 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 334 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A277800.P17841282104543833248
+
+`ogf((1-x^2+3x^3)/(1-5x^2+4x^4))`
+
+The canonical program, it is in `Seq.B000.C042`.
+-/
+
+namespace A277800
+
+/-- `ogf((1-x^2+3x^3)/(1-5x^2+4x^4))` -/
+def P17841282104543833248.Spec : Prop :=
+  ∀ n, P17841282104543833248.a n = A277800 n
+
+theorem P17841282104543833248.correct : P17841282104543833248.Spec := by
+  intro n
+  simp only [A277800]
+
+end A277800
+
+/-! ## A277800.P7809783812272822751
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=0, a(2)=4, a(3)=3`
+-/
+
+namespace A277800.P7809783812272822751
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 4, 3] fun n a =>
+  5 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A277800.P7809783812272822751
+
+namespace A277800
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P7809783812272822751.Spec : Prop :=
+  ∀ n, P7809783812272822751.a n = A277800 n
+
+end A277800
+
 /-! ## A277800.P13082482008085651510
 
 `4^floor(n/2)-n%2`
@@ -187,25 +229,6 @@ namespace A277800
 /-- `4^floor(n/2)-char[Δ[n²]]` -/
 def P6135827383694732854.Spec : Prop :=
   ∀ n, P6135827383694732854.a n = (A277800 n : ℚ)
-
-end A277800
-
-/-! ## A277800.P17841282104543833248
-
-`ogf((1-x^2+3x^3)/(1-5x^2+4x^4))`
-
-The canonical program, it is in `Seq.B000.C042`.
--/
-
-namespace A277800
-
-/-- `ogf((1-x^2+3x^3)/(1-5x^2+4x^4))` -/
-def P17841282104543833248.Spec : Prop :=
-  ∀ n, P17841282104543833248.a n = A277800 n
-
-theorem P17841282104543833248.correct : P17841282104543833248.Spec := by
-  intro n
-  simp only [A277800]
 
 end A277800
 
@@ -528,29 +551,6 @@ namespace A277800
 /-- `and(A277867(n), A289370(n))` -/
 def P437314202516875102.Spec : Prop :=
   ∀ n, P437314202516875102.a n = A277800 n
-
-end A277800
-
-/-! ## A277800.P7809783812272822751
-
-`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=0, a(2)=4, a(3)=3`
--/
-
-namespace A277800.P7809783812272822751
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0, 4, 3] fun n a =>
-  5 * a (n - 2) - 4 * a (n - 4)
-
-end
-
-end A277800.P7809783812272822751
-
-namespace A277800
-
-/-- `5*a(n-2)-4*a(n-4)` -/
-def P7809783812272822751.Spec : Prop :=
-  ∀ n, P7809783812272822751.a n = A277800 n
 
 end A277800
 

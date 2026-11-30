@@ -7929,12 +7929,12 @@ The programs for A278088, the canonical program `A278088.P16670035884971470006` 
 The definition of A278088 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 224 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A278088.P15210207714560789994
+/-! ## A278088.P6560066331078312791
 
-`ogf((-2x-x^2+x^3+x^4)/(-1+x+4x^2+3x^3))`
+`ogf((2x+x^2-x^3-x^4)/(1-x-4x^2-3x^3))`
 -/
 
-namespace A278088.P15210207714560789994
+namespace A278088.P6560066331078312791
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -7942,13 +7942,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A278088.P15210207714560789994
+end A278088.P6560066331078312791
 
 namespace A278088
 
-/-- `ogf((-2x-x^2+x^3+x^4)/(-1+x+4x^2+3x^3))` -/
-def P15210207714560789994.Spec : Prop :=
-  ∀ n, P15210207714560789994.a n = A278088 (n + 1)
+/-- `ogf((2x+x^2-x^3-x^4)/(1-x-4x^2-3x^3))` -/
+def P6560066331078312791.Spec : Prop :=
+  ∀ n, P6560066331078312791.a n = A278088 (n + 1)
 
 end A278088
 

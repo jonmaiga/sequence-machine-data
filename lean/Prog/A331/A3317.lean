@@ -8254,6 +8254,48 @@ The programs for A331786, the canonical program `A331786.P9966342584364042783` i
 The definition of A331786 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 894 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A331786.P9966342584364042783
+
+`a(n-1)+10*a(n-9)-10*a(n-10)` with `a(0)=0, a(1)=2, a(2)=2, a(3)=6, a(4)=8, a(5)=8, a(6)=12, a(7)=14, a(8)=8, a(9)=18`
+
+The canonical program, it is in `Seq.B000.C047`.
+-/
+
+namespace A331786
+
+/-- `a(n-1)+10*a(n-9)-10*a(n-10)` -/
+def P9966342584364042783.Spec : Prop :=
+  ∀ n, P9966342584364042783.a n = A331786 (n + 1)
+
+theorem P9966342584364042783.correct : P9966342584364042783.Spec := by
+  intro n
+  simp only [A331786, Nat.add_sub_cancel]
+
+end A331786
+
+/-! ## A331786.P5337731548874044895
+
+`ogf((2x+4x^3+2x^4+4x^6+2x^7-6x^8+10x^9)/(1-x-10x^9+10x^10))`
+-/
+
+namespace A331786.P5337731548874044895
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 2, 0, 4, 2, 0, 4, 2, -6, 10] [1, -1, 0, 0, 0, 0, 0, 0, 0, -10, 10] n
+
+end
+
+end A331786.P5337731548874044895
+
+namespace A331786
+
+/-- `ogf((2x+4x^3+2x^4+4x^6+2x^7-6x^8+10x^9)/(1-x-10x^9+10x^10))` -/
+def P5337731548874044895.Spec : Prop :=
+  ∀ n, P5337731548874044895.a n = A331786 (n + 1)
+
+end A331786
+
 /-! ## A331786.P12290304912589215757
 
 `A331788(1+n)-1`
@@ -8297,48 +8339,6 @@ namespace A331786
 /-- `xor(1, A331788(n+1))` -/
 def P8528110055299001044.Spec : Prop :=
   ∀ n, P8528110055299001044.a n = A331786 (n + 1)
-
-end A331786
-
-/-! ## A331786.P9966342584364042783
-
-`a(n-1)+10*a(n-9)-10*a(n-10)` with `a(0)=0, a(1)=2, a(2)=2, a(3)=6, a(4)=8, a(5)=8, a(6)=12, a(7)=14, a(8)=8, a(9)=18`
-
-The canonical program, it is in `Seq.B000.C047`.
--/
-
-namespace A331786
-
-/-- `a(n-1)+10*a(n-9)-10*a(n-10)` -/
-def P9966342584364042783.Spec : Prop :=
-  ∀ n, P9966342584364042783.a n = A331786 (n + 1)
-
-theorem P9966342584364042783.correct : P9966342584364042783.Spec := by
-  intro n
-  simp only [A331786, Nat.add_sub_cancel]
-
-end A331786
-
-/-! ## A331786.P5337731548874044895
-
-`ogf((2x+4x^3+2x^4+4x^6+2x^7-6x^8+10x^9)/(1-x-10x^9+10x^10))`
--/
-
-namespace A331786.P5337731548874044895
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 2, 0, 4, 2, 0, 4, 2, -6, 10] [1, -1, 0, 0, 0, 0, 0, 0, 0, -10, 10] n
-
-end
-
-end A331786.P5337731548874044895
-
-namespace A331786
-
-/-- `ogf((2x+4x^3+2x^4+4x^6+2x^7-6x^8+10x^9)/(1-x-10x^9+10x^10))` -/
-def P5337731548874044895.Spec : Prop :=
-  ∀ n, P5337731548874044895.a n = A331786 (n + 1)
 
 end A331786
 
@@ -8596,32 +8596,6 @@ theorem P17157103669528982093.correct : P17157103669528982093.Spec := by
 
 end A331788
 
-/-! ## A331788.P6623292116418755475
-
-`or(1, A331786(Δ[n²]-n))`
--/
-
-namespace A331788.P6623292116418755475
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.lor 1 (A331786 ((f1 (n + 1) : ℤ) - (f1 n : ℤ) - (n : ℤ)).toNat)
-
-end
-
-end A331788.P6623292116418755475
-
-namespace A331788
-
-/-- `or(1, A331786(Δ[n²]-n))` -/
-def P6623292116418755475.Spec : Prop :=
-  ∀ n, P6623292116418755475.a n = A331788 (n + 1)
-
-end A331788
-
 /-! ## A331788.P8077261453744400822
 
 `a(n-1)+10*a(n-9)-10*a(n-10)` with `a(0)=1, a(1)=3, a(2)=3, a(3)=7, a(4)=9, a(5)=9, a(6)=13, a(7)=15, a(8)=9, a(9)=19`
@@ -8665,6 +8639,32 @@ namespace A331788
 /-- `ogf((1+2x+4x^3+2x^4+4x^6+2x^7-6x^8)/(1-x-10x^9+10x^10))` -/
 def P284814128991207224.Spec : Prop :=
   ∀ n, P284814128991207224.a n = A331788 (n + 1)
+
+end A331788
+
+/-! ## A331788.P6623292116418755475
+
+`or(1, A331786(Δ[n²]-n))`
+-/
+
+namespace A331788.P6623292116418755475
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor 1 (A331786 ((f1 (n + 1) : ℤ) - (f1 n : ℤ) - (n : ℤ)).toNat)
+
+end
+
+end A331788.P6623292116418755475
+
+namespace A331788
+
+/-- `or(1, A331786(Δ[n²]-n))` -/
+def P6623292116418755475.Spec : Prop :=
+  ∀ n, P6623292116418755475.a n = A331788 (n + 1)
 
 end A331788
 

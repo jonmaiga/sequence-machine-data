@@ -7491,20 +7491,20 @@ end A321579
 The programs for A321580, there is no canonical definition to state claims against.
 -/
 
-/-! ## A321580.P15641930365862248266
+/-! ## A321580.P14137329458050312325
 
-`A014657(2+n)-1`
+`A014657(n+2)-1`
 -/
 
-namespace A321580.P15641930365862248266
+namespace A321580.P14137329458050312325
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014657 (2 + n) - 1
+  A014657 (n + 2) - 1
 
 end
 
-end A321580.P15641930365862248266
+end A321580.P14137329458050312325
 
 /-! ## A321580.P9779937377262096995
 

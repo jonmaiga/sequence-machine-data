@@ -6784,6 +6784,29 @@ theorem P13742847344536970003.correct : P13742847344536970003.Spec := by
 
 end A189274
 
+/-! ## A189274.P13427021945377934568
+
+`5*a(n-1)` with `a(0)=1, a(1)=9`
+-/
+
+namespace A189274.P13427021945377934568
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 9] fun n a =>
+  5 * a (n - 1)
+
+end
+
+end A189274.P13427021945377934568
+
+namespace A189274
+
+/-- `5*a(n-1)` -/
+def P13427021945377934568.Spec : Prop :=
+  ∀ n, (P13427021945377934568.a n : ℤ) = A189274 (n + 1)
+
+end A189274
+
 /-! ## A189274.P15111381586330547455
 
 `record[5*T(n-1,k)]` with `a(0)=1, a(1)=9`
@@ -6833,29 +6856,6 @@ namespace A189274
 /-- `record[5*T(n-1,k-1)]` -/
 def P13514406448277915776.Spec : Prop :=
   ∀ n, (P13514406448277915776.a n : ℤ) = A189274 (n + 1)
-
-end A189274
-
-/-! ## A189274.P13427021945377934568
-
-`5*a(n-1)` with `a(0)=1, a(1)=9`
--/
-
-namespace A189274.P13427021945377934568
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 9] fun n a =>
-  5 * a (n - 1)
-
-end
-
-end A189274.P13427021945377934568
-
-namespace A189274
-
-/-- `5*a(n-1)` -/
-def P13427021945377934568.Spec : Prop :=
-  ∀ n, (P13427021945377934568.a n : ℤ) = A189274 (n + 1)
 
 end A189274
 

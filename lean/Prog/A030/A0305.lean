@@ -541,6 +541,52 @@ theorem P6477364905189183250.correct : P6477364905189183250.Spec := by
 
 end A030503
 
+/-! ## A030503.P292818388264811689
+
+`ogf((2+2x^2-x^3+x^4)/(1-2x+x^2-x^3+2x^4-x^5))`
+-/
+
+namespace A030503.P292818388264811689
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 0, 2, -1, 1] [1, -2, 1, -1, 2, -1] n
+
+end
+
+end A030503.P292818388264811689
+
+namespace A030503
+
+/-- `ogf((2+2x^2-x^3+x^4)/(1-2x+x^2-x^3+2x^4-x^5))` -/
+def P292818388264811689.Spec : Prop :=
+  ∀ n, P292818388264811689.a n = A030503 (n + 3)
+
+end A030503
+
+/-! ## A030503.P3855671499214516169
+
+`2*a(n-1)-a(n-2)+a(n-3)-2*a(n-4)+a(n-5)` with `a(0)=2, a(1)=4, a(2)=8, a(3)=13, a(4)=19`
+-/
+
+namespace A030503.P3855671499214516169
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4, 8, 13, 19] fun n a =>
+  2 * a (n - 1) - a (n - 2) + a (n - 3) - 2 * a (n - 4) + a (n - 5)
+
+end
+
+end A030503.P3855671499214516169
+
+namespace A030503
+
+/-- `2*a(n-1)-a(n-2)+a(n-3)-2*a(n-4)+a(n-5)` -/
+def P3855671499214516169.Spec : Prop :=
+  ∀ n, P3855671499214516169.a n = A030503 (n + 3)
+
+end A030503
+
 /-! ## A030503.P17624712061173354801
 
 `∑[∑[(n%3)!]]+1`
@@ -824,29 +870,6 @@ def P16648346493801942406.Spec : Prop :=
 
 end A030503
 
-/-! ## A030503.P292818388264811689
-
-`ogf((2+2x^2-x^3+x^4)/(1-2x+x^2-x^3+2x^4-x^5))`
--/
-
-namespace A030503.P292818388264811689
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 0, 2, -1, 1] [1, -2, 1, -1, 2, -1] n
-
-end
-
-end A030503.P292818388264811689
-
-namespace A030503
-
-/-- `ogf((2+2x^2-x^3+x^4)/(1-2x+x^2-x^3+2x^4-x^5))` -/
-def P292818388264811689.Spec : Prop :=
-  ∀ n, P292818388264811689.a n = A030503 (n + 3)
-
-end A030503
-
 /-! ## A030503.P4336366683367138987
 
 `floor(a(n-1)+4*(n+1)/3)` with `a(0)=2`
@@ -965,29 +988,6 @@ namespace A030503
 /-- `floor(n-(a(n-1)/n-2-a(n-1)-n))` -/
 def P15814589745594594015.Spec : Prop :=
   ∀ n, P15814589745594594015.a n = A030503 (n + 3)
-
-end A030503
-
-/-! ## A030503.P3855671499214516169
-
-`2*a(n-1)-a(n-2)+a(n-3)-2*a(n-4)+a(n-5)` with `a(0)=2, a(1)=4, a(2)=8, a(3)=13, a(4)=19`
--/
-
-namespace A030503.P3855671499214516169
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4, 8, 13, 19] fun n a =>
-  2 * a (n - 1) - a (n - 2) + a (n - 3) - 2 * a (n - 4) + a (n - 5)
-
-end
-
-end A030503.P3855671499214516169
-
-namespace A030503
-
-/-- `2*a(n-1)-a(n-2)+a(n-3)-2*a(n-4)+a(n-5)` -/
-def P3855671499214516169.Spec : Prop :=
-  ∀ n, P3855671499214516169.a n = A030503 (n + 3)
 
 end A030503
 

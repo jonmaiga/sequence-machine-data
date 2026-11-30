@@ -350,6 +350,21 @@ end A336303.P15471182087293597753
 The programs for A336305, there is no canonical definition to state claims against.
 -/
 
+/-! ## A336305.P9578785521306771548
+
+`(A000203(n+1)+A067742(n+1))/2`
+-/
+
+namespace A336305.P9578785521306771548
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000203 (n + 1) + A067742 (n + 1) : ℚ) / 2
+
+end
+
+end A336305.P9578785521306771548
+
 /-! ## A336305.P153707995311090655
 
 `(A067742(n+1)+∑{d}[n+1, #])/2`
@@ -415,21 +430,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A336305.P13249204994228683671
-
-/-! ## A336305.P9578785521306771548
-
-`(A000203(n+1)+A067742(n+1))/2`
--/
-
-namespace A336305.P9578785521306771548
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000203 (n + 1) + A067742 (n + 1) : ℚ) / 2
-
-end
-
-end A336305.P9578785521306771548
 
 /-! ## A336305.P11813856670022933983
 

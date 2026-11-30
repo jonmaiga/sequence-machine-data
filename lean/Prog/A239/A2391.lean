@@ -28,7 +28,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C035
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -4973,6 +4972,35 @@ def P7543857316459540758.Spec : Prop :=
 
 end A239171
 
+/-! ## A239171.P17067319694643525651
+
+`2*a(n-1)+2*a(n-2)` with `a(0)=6, a(1)=12`
+-/
+
+namespace A239171.P17067319694643525651
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [6, 12] fun n a =>
+  2 * a (n - 1) + 2 * a (n - 2)
+
+end
+
+end A239171.P17067319694643525651
+
+namespace A239171
+
+/-- `2*a(n-1)+2*a(n-2)` -/
+def P17067319694643525651.Spec : Prop :=
+  ∀ n, (P17067319694643525651.a n : ℤ) = A239171 (n + 1)
+
+theorem P17067319694643525651.correct : P17067319694643525651.Spec := by
+  intro n
+  simp only [A239171, Nat.add_sub_cancel, A239171.P17067319694643525651.a, A239171.P5942598577120448476.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A239171
+
 /-! ## A239171.P5942598577120448476
 
 `2*(a(n-1)+a(n-2))` with `a(0)=6, a(1)=12`
@@ -5424,29 +5452,6 @@ namespace A239171
 /-- `3/2*A116556(n+1)` -/
 def P4934690368296382668.Spec : Prop :=
   ∀ n, P4934690368296382668.a n = (A239171 (n + 1) : ℚ)
-
-end A239171
-
-/-! ## A239171.P13931779624664218437
-
-`2/3*A232921(n+1)`
--/
-
-namespace A239171.P13931779624664218437
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) / 3 * (A232921 (n + 1) : ℚ)
-
-end
-
-end A239171.P13931779624664218437
-
-namespace A239171
-
-/-- `2/3*A232921(n+1)` -/
-def P13931779624664218437.Spec : Prop :=
-  ∀ n, P13931779624664218437.a n = (A239171 (n + 1) : ℚ)
 
 end A239171
 

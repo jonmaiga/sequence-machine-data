@@ -385,6 +385,21 @@ end
 
 end A263907.P17429274248491964475
 
+/-! ## A263907.P15359883621001766475
+
+`(3-4*7^(1+n+1)+25^(1+n+1))/27`
+-/
+
+namespace A263907.P15359883621001766475
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (3 - (4 * 7 ^ (1 + (n + 1)) : ℤ) + (25 ^ (1 + (n + 1)) : ℤ) : ℚ) / 27
+
+end
+
+end A263907.P15359883621001766475
+
 /-! ## A263907.P6941724491010952868
 
 `A263913(A096376(n+1))`
@@ -400,26 +415,26 @@ end
 
 end A263907.P6941724491010952868
 
-/-! ## A263907.P423148270623563482
-
-`A263913(A014106(n+1))`
--/
-
-namespace A263907.P423148270623563482
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A263913 (A014106 (n + 1)).toNat
-
-end
-
-end A263907.P423148270623563482
-
 /-!
 # A263908: Number of (2n+1) X (3+2) 0..1 arrays with each row and column modulo 3 equal to 1, read as a binary number with top and left being the most significant bits.
 
 The programs for A263908, there is no canonical definition to state claims against.
 -/
+
+/-! ## A263908.P16343047200149672832
+
+`(5*2^(1+2*(n+1))+11^(1+2*(n+1))+31*13^(n+1)+29*31^(n+1))/81`
+-/
+
+namespace A263908.P16343047200149672832
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (5 * 2 ^ (1 + 2 * (n + 1)) + 11 ^ (1 + 2 * (n + 1)) + 31 * 13 ^ (n + 1) + 29 * 31 ^ (n + 1) : ℚ) / 81
+
+end
+
+end A263908.P16343047200149672832
 
 /-! ## A263908.P1723718934643099209
 
@@ -453,21 +468,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263908.P16850922187879748468
-
-/-! ## A263908.P16343047200149672832
-
-`(5*2^(1+2*(n+1))+11^(1+2*(n+1))+31*13^(n+1)+29*31^(n+1))/81`
--/
-
-namespace A263908.P16343047200149672832
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (5 * 2 ^ (1 + 2 * (n + 1)) + 11 ^ (1 + 2 * (n + 1)) + 31 * 13 ^ (n + 1) + 29 * 31 ^ (n + 1) : ℚ) / 81
-
-end
-
-end A263908.P16343047200149672832
 
 /-!
 # A263910: Number of (2n+1) X (5+2) 0..1 arrays with each row and column modulo 3 equal to 1, read as a binary number with top and left being the most significant bits.
@@ -7673,6 +7673,29 @@ The programs for A263999, the canonical program `A263999.P9182187807932857106` i
 The definition of A263999 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 108 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A263999.P12034903782191118259
+
+`ogf((18+9x-236x^2-192x^3+320x^4+256x^5)/(1-5x-37x^2+44x^3+256x^4-64x^5-256x^6))`
+-/
+
+namespace A263999.P12034903782191118259
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [18, 9, -236, -192, 320, 256] [1, -5, -37, 44, 256, -64, -256] n
+
+end
+
+end A263999.P12034903782191118259
+
+namespace A263999
+
+/-- `ogf((18+9x-236x^2-192x^3+320x^4+256x^5)/(1-5x-37x^2+44x^3+256x^4-64x^5-256x^6))` -/
+def P12034903782191118259.Spec : Prop :=
+  ∀ n, P12034903782191118259.a n = A263999 (n + 1)
+
+end A263999
+
 /-! ## A263999.P9182187807932857106
 
 `A020695(n)*A189179(n+2)`
@@ -7712,29 +7735,6 @@ namespace A263999
 /-- `(A000071(n+3)+1)*A189179(n+2)` -/
 def P6612174145327176394.Spec : Prop :=
   ∀ n, P6612174145327176394.a n = A263999 (n + 1)
-
-end A263999
-
-/-! ## A263999.P12034903782191118259
-
-`ogf((18+9x-236x^2-192x^3+320x^4+256x^5)/(1-5x-37x^2+44x^3+256x^4-64x^5-256x^6))`
--/
-
-namespace A263999.P12034903782191118259
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [18, 9, -236, -192, 320, 256] [1, -5, -37, 44, 256, -64, -256] n
-
-end
-
-end A263999.P12034903782191118259
-
-namespace A263999
-
-/-- `ogf((18+9x-236x^2-192x^3+320x^4+256x^5)/(1-5x-37x^2+44x^3+256x^4-64x^5-256x^6))` -/
-def P12034903782191118259.Spec : Prop :=
-  ∀ n, P12034903782191118259.a n = A263999 (n + 1)
 
 end A263999
 

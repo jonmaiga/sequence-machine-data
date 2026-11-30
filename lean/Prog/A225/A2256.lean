@@ -613,12 +613,12 @@ The programs for A225605, the canonical program `A225605.P6904868935400976792` i
 The definition of A225605 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 300 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A225605.P6589336457302442289
+/-! ## A225605.P3872410123533188237
 
-`ogf((-5+x+2x^2+3x^3)/(-1+2x-x^4))`
+`ogf((5-x-2x^2-3x^3)/(1-2x+x^4))`
 -/
 
-namespace A225605.P6589336457302442289
+namespace A225605.P3872410123533188237
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -626,13 +626,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A225605.P6589336457302442289
+end A225605.P3872410123533188237
 
 namespace A225605
 
-/-- `ogf((-5+x+2x^2+3x^3)/(-1+2x-x^4))` -/
-def P6589336457302442289.Spec : Prop :=
-  ∀ n, P6589336457302442289.a n = A225605 (n + 1)
+/-- `ogf((5-x-2x^2-3x^3)/(1-2x+x^4))` -/
+def P3872410123533188237.Spec : Prop :=
+  ∀ n, P3872410123533188237.a n = A225605 (n + 1)
 
 end A225605
 
@@ -652,29 +652,6 @@ def P6904868935400976792.Spec : Prop :=
 theorem P6904868935400976792.correct : P6904868935400976792.Spec := by
   intro n
   simp only [A225605, Nat.add_sub_cancel]
-
-end A225605
-
-/-! ## A225605.P2770650886655455143
-
-`A018921(n)+1`
--/
-
-namespace A225605.P2770650886655455143
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018921 n + 1
-
-end
-
-end A225605.P2770650886655455143
-
-namespace A225605
-
-/-- `A018921(n)+1` -/
-def P2770650886655455143.Spec : Prop :=
-  ∀ n, P2770650886655455143.a n = A225605 (n + 1)
 
 end A225605
 
@@ -698,6 +675,29 @@ namespace A225605
 /-- `A192804(n+5)` -/
 def P9332505145632128405.Spec : Prop :=
   ∀ n, P9332505145632128405.a n = A225605 (n + 1)
+
+end A225605
+
+/-! ## A225605.P2770650886655455143
+
+`A018921(n)+1`
+-/
+
+namespace A225605.P2770650886655455143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018921 n + 1
+
+end
+
+end A225605.P2770650886655455143
+
+namespace A225605
+
+/-- `A018921(n)+1` -/
+def P2770650886655455143.Spec : Prop :=
+  ∀ n, P2770650886655455143.a n = A225605 (n + 1)
 
 end A225605
 

@@ -3096,20 +3096,20 @@ end A209532.P13775423376258417086
 The programs for A209533, there is no canonical definition to state claims against.
 -/
 
-/-! ## A209533.P10658570261124460819
+/-! ## A209533.P16844223188084912505
 
-`1+16^(2+n)`
+`16^(n+2)+1`
 -/
 
-namespace A209533.P10658570261124460819
+namespace A209533.P16844223188084912505
 noncomputable section
 
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1 + 16 ^ (2 + n)
+  16 ^ (n + 2) + 1
 
 end
 
-end A209533.P10658570261124460819
+end A209533.P16844223188084912505
 
 /-! ## A209533.P10771165618191420976
 
@@ -4787,29 +4787,6 @@ theorem P9940212017476106576.correct : P9940212017476106576.Spec := by
 
 end A209546
 
-/-! ## A209546.P12313902697437327374
-
-`A184189(1+n)+1`
--/
-
-namespace A209546.P12313902697437327374
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A184189 (1 + n) + 1
-
-end
-
-end A209546.P12313902697437327374
-
-namespace A209546
-
-/-- `A184189(1+n)+1` -/
-def P12313902697437327374.Spec : Prop :=
-  ∀ n, P12313902697437327374.a n = A209546 (n + 1)
-
-end A209546
-
 /-! ## A209546.P8243002123512403631
 
 `5*a(n-1)-6*a(n-2)+2*a(n-4)` with `a(0)=7, a(1)=20, a(2)=61, a(3)=191`
@@ -4830,6 +4807,29 @@ namespace A209546
 /-- `5*a(n-1)-6*a(n-2)+2*a(n-4)` -/
 def P8243002123512403631.Spec : Prop :=
   ∀ n, P8243002123512403631.a n = A209546 (n + 1)
+
+end A209546
+
+/-! ## A209546.P12313902697437327374
+
+`A184189(1+n)+1`
+-/
+
+namespace A209546.P12313902697437327374
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184189 (1 + n) + 1
+
+end
+
+end A209546.P12313902697437327374
+
+namespace A209546
+
+/-- `A184189(1+n)+1` -/
+def P12313902697437327374.Spec : Prop :=
+  ∀ n, P12313902697437327374.a n = A209546 (n + 1)
 
 end A209546
 

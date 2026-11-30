@@ -9683,50 +9683,73 @@ end A064670
 /-!
 # A064671: Number of n-digit base 4 biquanimous numbers (with leading 0's allowed, but not all-0 string).
 
-The programs for A064671, the canonical program `A064671.P4508910619740119428` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064671 has offset 1).
+The programs for A064671, the canonical program `A064671.P15173728911015776880` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064671 has offset 1).
 
 The definition of A064671 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A064671.P4508910619740119428
+/-! ## A064671.P17059777069489631635
 
-`2^n*∑[2^n-1]+n`
-
-The canonical program, it is in `Seq.B000.C012`.
+`(2^(n+1)-2)*(1+2^(n+1)-(n+1))/2`
 -/
+
+namespace A064671.P17059777069489631635
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((2 ^ (n + 1) : ℤ) - 2) * ((1 + 2 ^ (n + 1) : ℤ) - (n + 1 : ℤ)) : ℚ) / 2
+
+end
+
+end A064671.P17059777069489631635
 
 namespace A064671
 
-/-- `2^n*∑[2^n-1]+n` -/
-def P4508910619740119428.Spec : Prop :=
-  ∀ n, P4508910619740119428.a n = A064671 (n + 1)
+/-- `(2^(n+1)-2)*(1+2^(n+1)-(n+1))/2` -/
+def P17059777069489631635.Spec : Prop :=
+  ∀ n, P17059777069489631635.a n = (A064671 (n + 1) : ℚ)
 
-theorem P4508910619740119428.correct : P4508910619740119428.Spec := by
-  intro n
-  simp only [A064671, Nat.add_sub_cancel]
+end A064671
+
+/-! ## A064671.P3578298505009751015
+
+`ogf((3x-12x^2+22x^3-16x^4)/(1-10x+37x^2-64x^3+52x^4-16x^5))`
+-/
+
+namespace A064671.P3578298505009751015
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 3, -12, 22, -16] [1, -10, 37, -64, 52, -16] n
+
+end
+
+end A064671.P3578298505009751015
+
+namespace A064671
+
+/-- `ogf((3x-12x^2+22x^3-16x^4)/(1-10x+37x^2-64x^3+52x^4-16x^5))` -/
+def P3578298505009751015.Spec : Prop :=
+  ∀ n, P3578298505009751015.a n = A064671 (n + 1)
 
 end A064671
 
 /-! ## A064671.P15173728911015776880
 
 `(xor(n, 2*(2^n-1)+1)+1)*(2^n-1)`
+
+The canonical program, it is in `Seq.B000.C012`.
 -/
-
-namespace A064671.P15173728911015776880
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Int.xor (n : ℤ) (2 * ((2 ^ n : ℤ) - 1) + 1) + 1) * ((2 ^ n : ℤ) - 1)
-
-end
-
-end A064671.P15173728911015776880
 
 namespace A064671
 
 /-- `(xor(n, 2*(2^n-1)+1)+1)*(2^n-1)` -/
 def P15173728911015776880.Spec : Prop :=
   ∀ n, P15173728911015776880.a n = A064671 (n + 1)
+
+theorem P15173728911015776880.correct : P15173728911015776880.Spec := by
+  intro n
+  simp only [A064671, Nat.add_sub_cancel]
 
 end A064671
 
@@ -10032,29 +10055,6 @@ namespace A064671
 /-- `(A105811(n+1)-A225883(n+1))*A225883(n)` -/
 def P8608104462273040594.Spec : Prop :=
   ∀ n, P8608104462273040594.a n = A064671 (n + 1)
-
-end A064671
-
-/-! ## A064671.P3578298505009751015
-
-`ogf((3x-12x^2+22x^3-16x^4)/(1-10x+37x^2-64x^3+52x^4-16x^5))`
--/
-
-namespace A064671.P3578298505009751015
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 3, -12, 22, -16] [1, -10, 37, -64, 52, -16] n
-
-end
-
-end A064671.P3578298505009751015
-
-namespace A064671
-
-/-- `ogf((3x-12x^2+22x^3-16x^4)/(1-10x+37x^2-64x^3+52x^4-16x^5))` -/
-def P3578298505009751015.Spec : Prop :=
-  ∀ n, P3578298505009751015.a n = A064671 (n + 1)
 
 end A064671
 

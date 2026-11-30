@@ -2103,6 +2103,29 @@ def P13368590865249298657.Spec : Prop :=
 
 end A270218
 
+/-! ## A270218.P386608259403027826
+
+`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=4, a(2)=28, a(3)=140`
+-/
+
+namespace A270218.P386608259403027826
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4, 28, 140] fun n a =>
+  7 * a (n - 1) - 14 * a (n - 2) + 8 * a (n - 3)
+
+end
+
+end A270218.P386608259403027826
+
+namespace A270218
+
+/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
+def P386608259403027826.Spec : Prop :=
+  ∀ n, P386608259403027826.a n = A270218 n
+
+end A270218
+
 /-! ## A270218.P5419904298688201475
 
 `lcm(4, a(n-1)+2^n-1)` with `a(0)=1`
@@ -2534,29 +2557,6 @@ def P4413151289914621922.Spec : Prop :=
 
 end A270218
 
-/-! ## A270218.P8227919798510173940
-
-`A006095(n+1)+A000225(n+1)*A255047(n)`
--/
-
-namespace A270218.P8227919798510173940
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006095 (n + 1) + A000225 (n + 1) * A255047 n
-
-end
-
-end A270218.P8227919798510173940
-
-namespace A270218
-
-/-- `A006095(n+1)+A000225(n+1)*A255047(n)` -/
-def P8227919798510173940.Spec : Prop :=
-  ∀ n, P8227919798510173940.a n = A270218 n
-
-end A270218
-
 /-!
 # A270219: Partial sums of the number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 129", based on the 5-celled von Neumann neighborhood.
 
@@ -2918,6 +2918,29 @@ namespace A270222
 /-- `ogf((1-2x+12x^2-8x^3)/(1-7x+14x^2-8x^3))` -/
 def P6225684006651182539.Spec : Prop :=
   ∀ n, P6225684006651182539.a n = A270222 n
+
+end A270222
+
+/-! ## A270222.P10975623167371220695
+
+`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=5, a(2)=33, a(3)=161`
+-/
+
+namespace A270222.P10975623167371220695
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 33, 161] fun n a =>
+  7 * a (n - 1) - 14 * a (n - 2) + 8 * a (n - 3)
+
+end
+
+end A270222.P10975623167371220695
+
+namespace A270222
+
+/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
+def P10975623167371220695.Spec : Prop :=
+  ∀ n, P10975623167371220695.a n = A270222 n
 
 end A270222
 
@@ -3346,29 +3369,6 @@ namespace A270222
 /-- `A198693(n)-A134067(n)` -/
 def P8246364228405994516.Spec : Prop :=
   ∀ n, P8246364228405994516.a n = A270222 n
-
-end A270222
-
-/-! ## A270222.P1562278799821564024
-
-`A273676(n)-A159075(n)`
--/
-
-namespace A270222.P1562278799821564024
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273676 n - A159075 n
-
-end
-
-end A270222.P1562278799821564024
-
-namespace A270222
-
-/-- `A273676(n)-A159075(n)` -/
-def P1562278799821564024.Spec : Prop :=
-  ∀ n, P1562278799821564024.a n = A270222 n
 
 end A270222
 
@@ -6296,6 +6296,29 @@ The programs for A270257, the canonical program `A270257.P4051801681679246845` i
 The definition of A270257 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A270257.P1138549578601819258
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=0, a(1)=12, a(2)=24, a(3)=48`
+-/
+
+namespace A270257.P1138549578601819258
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 12, 24, 48] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A270257.P1138549578601819258
+
+namespace A270257
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P1138549578601819258.Spec : Prop :=
+  ∀ n, P1138549578601819258.a n = A270257 (n + 1)
+
+end A270257
+
 /-! ## A270257.P4051801681679246845
 
 `∑[12*ceil(n/2)]`
@@ -6769,29 +6792,6 @@ namespace A270257
 /-- `3*(1-A141354(n))` -/
 def P18373189115692386118.Spec : Prop :=
   ∀ n, P18373189115692386118.a n = A270257 (n + 1)
-
-end A270257
-
-/-! ## A270257.P3017243997096450928
-
-`3/2*A139598(n)`
--/
-
-namespace A270257.P3017243997096450928
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 : ℚ) / 2 * (A139598 n : ℚ)
-
-end
-
-end A270257.P3017243997096450928
-
-namespace A270257
-
-/-- `3/2*A139598(n)` -/
-def P3017243997096450928.Spec : Prop :=
-  ∀ n, P3017243997096450928.a n = (A270257 (n + 1) : ℚ)
 
 end A270257
 
@@ -8893,6 +8893,25 @@ def P14536882796438449621.Spec : Prop :=
 
 end A270287
 
+/-! ## A270287.P12996540026628555626
+
+`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=4, a(2)=32, a(3)=157, a(4)=689`
+
+The canonical program, it is in `Seq.B000.C041`.
+-/
+
+namespace A270287
+
+/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
+def P12996540026628555626.Spec : Prop :=
+  ∀ n, P12996540026628555626.a n = A270287 n
+
+theorem P12996540026628555626.correct : P12996540026628555626.Spec := by
+  intro n
+  simp only [A270287]
+
+end A270287
+
 /-! ## A270287.P16716497649468394935
 
 `Δ[and(2^n-1, -2)²]+1-round(2^(n-2))²`
@@ -8988,25 +9007,6 @@ namespace A270287
 /-- `A270222(n)+A166444(n)²*A153881(n+1)` -/
 def P7331344626654540696.Spec : Prop :=
   ∀ n, P7331344626654540696.a n = A270287 n
-
-end A270287
-
-/-! ## A270287.P12996540026628555626
-
-`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=4, a(2)=32, a(3)=157, a(4)=689`
-
-The canonical program, it is in `Seq.B000.C041`.
--/
-
-namespace A270287
-
-/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
-def P12996540026628555626.Spec : Prop :=
-  ∀ n, P12996540026628555626.a n = A270287 n
-
-theorem P12996540026628555626.correct : P12996540026628555626.Spec := by
-  intro n
-  simp only [A270287]
 
 end A270287
 

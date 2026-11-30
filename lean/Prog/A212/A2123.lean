@@ -7040,6 +7040,48 @@ The programs for A212346, the canonical program `A212346.P15507247594294215674` 
 The definition of A212346 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A212346.P10423069975267927732
+
+`ogf((1-3x+4x^2-x^3+3x^4-5x^5+2x^6)/(1-4x+6x^2-4x^3+x^4))`
+-/
+
+namespace A212346.P10423069975267927732
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -3, 4, -1, 3, -5, 2] [1, -4, 6, -4, 1] n
+
+end
+
+end A212346.P10423069975267927732
+
+namespace A212346
+
+/-- `ogf((1-3x+4x^2-x^3+3x^4-5x^5+2x^6)/(1-4x+6x^2-4x^3+x^4))` -/
+def P10423069975267927732.Spec : Prop :=
+  ∀ n, P10423069975267927732.a n = A212346 n
+
+end A212346
+
+/-! ## A212346.P15507247594294215674
+
+`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=5, a(4)=14, a(5)=28, a(6)=48`
+
+The canonical program, it is in `Seq.B000.C035`.
+-/
+
+namespace A212346
+
+/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
+def P15507247594294215674.Spec : Prop :=
+  ∀ n, P15507247594294215674.a n = A212346 n
+
+theorem P15507247594294215674.correct : P15507247594294215674.Spec := by
+  intro n
+  simp only [A212346]
+
+end A212346
+
 /-! ## A212346.P13914340820317011094
 
 `∑[a(n-1)+n]` with `a(0)=1, a(1)=0, a(2)=1, a(3)=3, a(4)=9`
@@ -7089,48 +7131,6 @@ namespace A212346
 /-- `∑[n]-(1-a(n-1))` -/
 def P9511312572343959748.Spec : Prop :=
   ∀ n, P9511312572343959748.a n = A212346 n
-
-end A212346
-
-/-! ## A212346.P10423069975267927732
-
-`ogf((1-3x+4x^2-x^3+3x^4-5x^5+2x^6)/(1-4x+6x^2-4x^3+x^4))`
--/
-
-namespace A212346.P10423069975267927732
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -3, 4, -1, 3, -5, 2] [1, -4, 6, -4, 1] n
-
-end
-
-end A212346.P10423069975267927732
-
-namespace A212346
-
-/-- `ogf((1-3x+4x^2-x^3+3x^4-5x^5+2x^6)/(1-4x+6x^2-4x^3+x^4))` -/
-def P10423069975267927732.Spec : Prop :=
-  ∀ n, P10423069975267927732.a n = A212346 n
-
-end A212346
-
-/-! ## A212346.P15507247594294215674
-
-`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=5, a(4)=14, a(5)=28, a(6)=48`
-
-The canonical program, it is in `Seq.B000.C035`.
--/
-
-namespace A212346
-
-/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
-def P15507247594294215674.Spec : Prop :=
-  ∀ n, P15507247594294215674.a n = A212346 n
-
-theorem P15507247594294215674.correct : P15507247594294215674.Spec := by
-  intro n
-  simp only [A212346]
 
 end A212346
 

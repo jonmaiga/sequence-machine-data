@@ -1908,6 +1908,52 @@ theorem P17536418174032618054.correct : P17536418174032618054.Spec := by
 
 end A055210
 
+/-! ## A055210.P6792169897200922368
+
+`A001157(A008833(n+1))/A000203(A008833(n+1))`
+-/
+
+namespace A055210.P6792169897200922368
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001157 (A008833 (n + 1)).toNat : ℚ) / (A000203 (A008833 (n + 1)).toNat : ℚ)
+
+end
+
+end A055210.P6792169897200922368
+
+namespace A055210
+
+/-- `A001157(A008833(n+1))/A000203(A008833(n+1))` -/
+def P6792169897200922368.Spec : Prop :=
+  ∀ n, P6792169897200922368.a n = (A055210 (n + 1) : ℚ)
+
+end A055210
+
+/-! ## A055210.P6334166132871090488
+
+`A001157((n+1)/A007913(n+1))/A000203((n+1)/A007913(n+1))`
+-/
+
+namespace A055210.P6334166132871090488
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001157 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (A007913 (n + 1) : ℚ))).toNat : ℚ) / (A000203 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (A007913 (n + 1) : ℚ))).toNat : ℚ)
+
+end
+
+end A055210.P6334166132871090488
+
+namespace A055210
+
+/-- `A001157((n+1)/A007913(n+1))/A000203((n+1)/A007913(n+1))` -/
+def P6334166132871090488.Spec : Prop :=
+  ∀ n, P6334166132871090488.a n = (A055210 (n + 1) : ℚ)
+
+end A055210
+
 /-! ## A055210.P16568501339563043580
 
 `A206369(∏{p}[n+1, #^val(n+1, #²)]²)`
@@ -2211,52 +2257,6 @@ namespace A055210
 /-- `∑{d}[n+1, A344326(#)*A358272((n+1)/#)]` -/
 def P7998144516046084741.Spec : Prop :=
   ∀ n, P7998144516046084741.a n = A055210 (n + 1)
-
-end A055210
-
-/-! ## A055210.P6792169897200922368
-
-`A001157(A008833(n+1))/A000203(A008833(n+1))`
--/
-
-namespace A055210.P6792169897200922368
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001157 (A008833 (n + 1)).toNat : ℚ) / (A000203 (A008833 (n + 1)).toNat : ℚ)
-
-end
-
-end A055210.P6792169897200922368
-
-namespace A055210
-
-/-- `A001157(A008833(n+1))/A000203(A008833(n+1))` -/
-def P6792169897200922368.Spec : Prop :=
-  ∀ n, P6792169897200922368.a n = (A055210 (n + 1) : ℚ)
-
-end A055210
-
-/-! ## A055210.P6334166132871090488
-
-`A001157((n+1)/A007913(n+1))/A000203((n+1)/A007913(n+1))`
--/
-
-namespace A055210.P6334166132871090488
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A001157 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (A007913 (n + 1) : ℚ))).toNat : ℚ) / (A000203 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (A007913 (n + 1) : ℚ))).toNat : ℚ)
-
-end
-
-end A055210.P6334166132871090488
-
-namespace A055210
-
-/-- `A001157((n+1)/A007913(n+1))/A000203((n+1)/A007913(n+1))` -/
-def P6334166132871090488.Spec : Prop :=
-  ∀ n, P6334166132871090488.a n = (A055210 (n + 1) : ℚ)
 
 end A055210
 
@@ -9816,6 +9816,52 @@ def P11915725125403240494.Spec : Prop :=
 
 end A055246
 
+/-! ## A055246.P5963100003569225699
+
+`2*A191107(n+1)-1`
+-/
+
+namespace A055246.P5963100003569225699
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A191107 (n + 1) - 1
+
+end
+
+end A055246.P5963100003569225699
+
+namespace A055246
+
+/-- `2*A191107(n+1)-1` -/
+def P5963100003569225699.Spec : Prop :=
+  ∀ n, P5963100003569225699.a n = A055246 (n + 1)
+
+end A055246
+
+/-! ## A055246.P17338637869435788692
+
+`6*A003278(n+1)-5`
+-/
+
+namespace A055246.P17338637869435788692
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  6 * A003278 (n + 1) - 5
+
+end
+
+end A055246.P17338637869435788692
+
+namespace A055246
+
+/-- `6*A003278(n+1)-5` -/
+def P17338637869435788692.Spec : Prop :=
+  ∀ n, P17338637869435788692.a n = A055246 (n + 1)
+
+end A055246
+
 /-! ## A055246.P16779173709374360993
 
 `3*(∑[and(n, -n)^log2(3)]+n)+1`
@@ -10018,29 +10064,6 @@ theorem P6335983351723782655.correct : P6335983351723782655.Spec := by
 
 end A055246
 
-/-! ## A055246.P5963100003569225699
-
-`2*A191107(n+1)-1`
--/
-
-namespace A055246.P5963100003569225699
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A191107 (n + 1) - 1
-
-end
-
-end A055246.P5963100003569225699
-
-namespace A055246
-
-/-- `2*A191107(n+1)-1` -/
-def P5963100003569225699.Spec : Prop :=
-  ∀ n, P5963100003569225699.a n = A055246 (n + 1)
-
-end A055246
-
 /-! ## A055246.P2233639990446848975
 
 `2*A356426(n+1)-3`
@@ -10061,29 +10084,6 @@ namespace A055246
 /-- `2*A356426(n+1)-3` -/
 def P2233639990446848975.Spec : Prop :=
   ∀ n, P2233639990446848975.a n = A055246 (n + 1)
-
-end A055246
-
-/-! ## A055246.P17338637869435788692
-
-`6*A003278(n+1)-5`
--/
-
-namespace A055246.P17338637869435788692
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * A003278 (n + 1) - 5
-
-end
-
-end A055246.P17338637869435788692
-
-namespace A055246
-
-/-- `6*A003278(n+1)-5` -/
-def P17338637869435788692.Spec : Prop :=
-  ∀ n, P17338637869435788692.a n = A055246 (n + 1)
 
 end A055246
 
@@ -19197,25 +19197,6 @@ The programs for A055278, the canonical program `A055278.P16689247859635371740` 
 The definition of A055278 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A055278.P16689247859635371740
-
-`∑[∑[∑[n-a(n-gcd(3, n))]]]` with `a(0)=1`
-
-The canonical program, it is in `Seq.B000.C011`.
--/
-
-namespace A055278
-
-/-- `∑[∑[∑[n-a(n-gcd(3, n))]]]` -/
-def P16689247859635371740.Spec : Prop :=
-  ∀ n, P16689247859635371740.a n = A055278 (n + 4)
-
-theorem P16689247859635371740.correct : P16689247859635371740.Spec := by
-  intro n
-  simp only [A055278, Nat.add_sub_cancel]
-
-end A055278
-
 /-! ## A055278.P14401440446376431355
 
 `ogf((1+x^2+x^3)/(1-3x+2x^2+x^3-x^5-2x^6+3x^7-x^8))`
@@ -19236,6 +19217,25 @@ namespace A055278
 /-- `ogf((1+x^2+x^3)/(1-3x+2x^2+x^3-x^5-2x^6+3x^7-x^8))` -/
 def P14401440446376431355.Spec : Prop :=
   ∀ n, P14401440446376431355.a n = A055278 (n + 4)
+
+end A055278
+
+/-! ## A055278.P16689247859635371740
+
+`∑[∑[∑[n-a(n-gcd(3, n))]]]` with `a(0)=1`
+
+The canonical program, it is in `Seq.B000.C011`.
+-/
+
+namespace A055278
+
+/-- `∑[∑[∑[n-a(n-gcd(3, n))]]]` -/
+def P16689247859635371740.Spec : Prop :=
+  ∀ n, P16689247859635371740.a n = A055278 (n + 4)
+
+theorem P16689247859635371740.correct : P16689247859635371740.Spec := by
+  intro n
+  simp only [A055278, Nat.add_sub_cancel]
 
 end A055278
 

@@ -8173,6 +8173,29 @@ theorem P15460615406075581206.correct : P15460615406075581206.Spec := by
 
 end A128063
 
+/-! ## A128063.P8905676219178956544
+
+`ogf((1-8x^3)/(1-2x+4x^2-8x^3+16x^4))`
+-/
+
+namespace A128063.P8905676219178956544
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 0, -8] [1, -2, 4, -8, 16] n
+
+end
+
+end A128063.P8905676219178956544
+
+namespace A128063
+
+/-- `ogf((1-8x^3)/(1-2x+4x^2-8x^3+16x^4))` -/
+def P8905676219178956544.Spec : Prop :=
+  ∀ n, P8905676219178956544.a n = A128063 n
+
+end A128063
+
 /-! ## A128063.P15528587769099800887
 
 `2^n*A163812(n+3)`
@@ -8291,29 +8314,6 @@ namespace A128063
 /-- `(A253262(n+1)-A253262(n))*A000079(n)` -/
 def P9012386437115411375.Spec : Prop :=
   ∀ n, P9012386437115411375.a n = A128063 n
-
-end A128063
-
-/-! ## A128063.P8905676219178956544
-
-`ogf((1-8x^3)/(1-2x+4x^2-8x^3+16x^4))`
--/
-
-namespace A128063.P8905676219178956544
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, 0, -8] [1, -2, 4, -8, 16] n
-
-end
-
-end A128063.P8905676219178956544
-
-namespace A128063
-
-/-- `ogf((1-8x^3)/(1-2x+4x^2-8x^3+16x^4))` -/
-def P8905676219178956544.Spec : Prop :=
-  ∀ n, P8905676219178956544.a n = A128063 n
 
 end A128063
 

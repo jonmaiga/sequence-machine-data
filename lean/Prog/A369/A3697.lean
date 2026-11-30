@@ -5379,14 +5379,14 @@ end A369767.P54891541279937175
 /-!
 # A369772: a(1) = 1, a(2) = 2; for n >= 3, a(n) = a(GCD(n - 1, a(n - 1))) + a(n - GCD(n - 1, a(n - 2))).
 
-The programs for A369772, the canonical program `A369772.P4343433294298983663` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A369772 has offset 1).
+The programs for A369772, the canonical program `A369772.P8168012744899667824` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A369772 has offset 1).
 
-The definition of A369772 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(gcd(n, a(n-1))-1)+a(n-gcd(n, a(n-2)))` (program `A369772.P4343433294298983663`, by `A369772.P4343433294298983663.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A369772 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(gcd(n, a(n-1))-1)+a(n-gcd(n, a(n-2)))` (program `A369772.P8168012744899667824`, by `A369772.P8168012744899667824.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A369772.P4343433294298983663
+/-! ## A369772.P8168012744899667824
 
-`a(gcd(n, a(n-1))-1)+a(n-gcd(n, a(n-2)))` with `a(0)=1, a(1)=2`
+`a(gcd(n, a(n-1))-1)+a(n-gcd(n, a(n-2)))` with `a(0)=1, a(1)=2, a(2)=4, a(3)=5, a(4)=2, a(5)=2, a(6)=4, a(7)=5, a(8)=3`
 
 The canonical program, it is in `Seq.B000.C050`.
 -/
@@ -5394,10 +5394,10 @@ The canonical program, it is in `Seq.B000.C050`.
 namespace A369772
 
 /-- `a(gcd(n, a(n-1))-1)+a(n-gcd(n, a(n-2)))` -/
-def P4343433294298983663.Spec : Prop :=
-  ∀ n, (P4343433294298983663.a n : ℤ) = A369772 (n + 1)
+def P8168012744899667824.Spec : Prop :=
+  ∀ n, (P8168012744899667824.a n : ℤ) = A369772 (n + 1)
 
-theorem P4343433294298983663.correct : P4343433294298983663.Spec := by
+theorem P8168012744899667824.correct : P8168012744899667824.Spec := by
   intro n
   simp only [A369772, Nat.add_sub_cancel]
 

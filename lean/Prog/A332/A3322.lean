@@ -2747,14 +2747,14 @@ end A332219
 /-!
 # A332220: a(n) is the number of Mersenne exponents (terms of A000043) <= n.
 
-The programs for A332220, the canonical program `A332220.P15777178191920930137` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A332220 has offset 1).
+The programs for A332220, the canonical program `A332220.P2393649498383612153` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A332220 has offset 1).
 
 The definition of A332220 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A332219, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A332220.P15777178191920930137
+/-! ## A332220.P2393649498383612153
 
-`A332219(n+1)+a(n-1)` with `a(0)=0`
+`A332219(n+1)+a(n-1)` with `a(0)=0, a(1)=1`
 
 The canonical program, it is in `Seq.B003.C005`.
 -/
@@ -2762,10 +2762,10 @@ The canonical program, it is in `Seq.B003.C005`.
 namespace A332220
 
 /-- `A332219(n+1)+a(n-1)` -/
-def P15777178191920930137.Spec : Prop :=
-  ∀ n, P15777178191920930137.a n = A332220 (n + 1)
+def P2393649498383612153.Spec : Prop :=
+  ∀ n, P2393649498383612153.a n = A332220 (n + 1)
 
-theorem P15777178191920930137.correct : P15777178191920930137.Spec := by
+theorem P2393649498383612153.correct : P2393649498383612153.Spec := by
   intro n
   simp only [A332220, Nat.add_sub_cancel]
 

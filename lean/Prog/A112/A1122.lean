@@ -7480,6 +7480,21 @@ end A112292.P9084959682834566048
 The programs for A112293, there is no canonical definition to state claims against.
 -/
 
+/-! ## A112293.P17833359474279859663
+
+`a(n-1)*(2*n-1)+1` with `a(0)=1`
+-/
+
+namespace A112293.P17833359474279859663
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) * ((2 * n : ℤ) - 1) + 1
+
+end
+
+end A112293.P17833359474279859663
+
 /-! ## A112293.P15781128700254196323
 
 `record[1+n*a(n-2)]` with `a(0)=1, a(1)=2, a(2)=0`
@@ -7516,50 +7531,20 @@ end
 
 end A112293.P13674550559764089824
 
-/-! ## A112293.P10653540343548311560
+/-! ## A112293.P9115921632828162804
 
-`1+(2*n-1)*a(n-1)` with `a(0)=1`
+`1-(1-2*n)*a(n-1)` with `a(0)=1`
 -/
 
-namespace A112293.P10653540343548311560
+namespace A112293.P9115921632828162804
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  1 + ((2 * n : ℤ) - 1) * a (n - 1)
+  1 - (1 - (2 * n : ℤ)) * a (n - 1)
 
 end
 
-end A112293.P10653540343548311560
-
-/-! ## A112293.P7352278533073392449
-
-`abs(1-(1-2*n)*a(n-1))` with `a(0)=1`
--/
-
-namespace A112293.P7352278533073392449
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  |1 - (1 - (2 * n : ℤ)) * a (n - 1)|
-
-end
-
-end A112293.P7352278533073392449
-
-/-! ## A112293.P5641396952395594431
-
-`or(1, 2*n*a(n-1))-a(n-1)` with `a(0)=1`
--/
-
-namespace A112293.P5641396952395594431
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  Int.lor 1 (2 * ((n : ℤ) * a (n - 1))) - a (n - 1)
-
-end
-
-end A112293.P5641396952395594431
+end A112293.P9115921632828162804
 
 /-! ## A112293.P156161084801659989
 
@@ -7575,51 +7560,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A112293.P156161084801659989
-
-/-! ## A112293.P12594043017624340434
-
-`a(n-1)*A004273(n)+1` with `a(0)=1`
--/
-
-namespace A112293.P12594043017624340434
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) * A004273 n + 1
-
-end
-
-end A112293.P12594043017624340434
-
-/-! ## A112293.P11878237782348928621
-
-`a(n-1)*A060747(n)+1` with `a(0)=1`
--/
-
-namespace A112293.P11878237782348928621
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) * A060747 n + 1
-
-end
-
-end A112293.P11878237782348928621
-
-/-! ## A112293.P14283956192265594168
-
-`a(n-1)*A247328(n)+1` with `a(0)=1`
--/
-
-namespace A112293.P14283956192265594168
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) * A247328 n + 1
-
-end
-
-end A112293.P14283956192265594168
 
 /-! ## A112293.P7190666776684843430
 

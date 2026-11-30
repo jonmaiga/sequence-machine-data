@@ -8173,26 +8173,26 @@ The programs for A011946, the canonical program `A011946.P13849652241662667985` 
 The definition of A011946 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A011946.P12092761781121434585
+/-! ## A011946.P3834963182581901088
 
-`A045683((1+n)*2)`
+`A045683(2*(n+1))`
 -/
 
-namespace A011946.P12092761781121434585
+namespace A011946.P3834963182581901088
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A045683 ((1 + n) * 2)
+  A045683 (2 * (n + 1))
 
 end
 
-end A011946.P12092761781121434585
+end A011946.P3834963182581901088
 
 namespace A011946
 
-/-- `A045683((1+n)*2)` -/
-def P12092761781121434585.Spec : Prop :=
-  ∀ n, P12092761781121434585.a n = A011946 (n + 1)
+/-- `A045683(2*(n+1))` -/
+def P3834963182581901088.Spec : Prop :=
+  ∀ n, P3834963182581901088.a n = A011946 (n + 1)
 
 end A011946
 

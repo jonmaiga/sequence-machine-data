@@ -10684,6 +10684,29 @@ theorem P6727706024009228584.correct : P6727706024009228584.Spec := by
 
 end A173276
 
+/-! ## A173276.P13625260984011052957
+
+`ogf((1+x^3)/(1-x-x^5+x^6))`
+-/
+
+namespace A173276.P13625260984011052957
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 0, 1] [1, -1, 0, 0, 0, -1, 1] n
+
+end
+
+end A173276.P13625260984011052957
+
+namespace A173276
+
+/-- `ogf((1+x^3)/(1-x-x^5+x^6))` -/
+def P13625260984011052957.Spec : Prop :=
+  ∀ n, P13625260984011052957.a n = A173276 n
+
+end A173276
+
 /-! ## A173276.P1947214106591521192
 
 `ceil(record[xor(1, n)/5])`
@@ -11071,32 +11094,6 @@ namespace A173276
 /-- `∑[abs(a(n-5))]` -/
 def P10731085009131351421.Spec : Prop :=
   ∀ n, (P10731085009131351421.a n : ℤ) = A173276 n
-
-end A173276
-
-/-! ## A173276.P585028514447208758
-
-`∑[a(n-5)²]` with `a(0)=1, a(1)=0, a(2)=0, a(3)=1, a(4)=0`
--/
-
-namespace A173276.P585028514447208758
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 0, 0, 1, 0] fun n f1 =>
-  f1 (n - 5) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A173276.P585028514447208758
-
-namespace A173276
-
-/-- `∑[a(n-5)²]` -/
-def P585028514447208758.Spec : Prop :=
-  ∀ n, (P585028514447208758.a n : ℤ) = A173276 n
 
 end A173276
 

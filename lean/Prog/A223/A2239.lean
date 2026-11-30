@@ -215,25 +215,25 @@ end A223905.P8522546542978568270
 /-!
 # A223906: Poly-Cauchy numbers of the second kind -hat c_3^(-n).
 
-The programs for A223906, the canonical program `A223906.P7995523623625918735` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A223906 has offset 1).
+The programs for A223906, the canonical program `A223906.P6020058839691415047` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A223906 has offset 1).
 
 The definition of A223906 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A223906.P7995523623625918735
+/-! ## A223906.P6020058839691415047
 
-`2^(n+2)+3^(n+2)+4^(n+1)`
+`2^(1+n+1)+3^(1+n+1)+4^(n+1)`
 
 The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A223906
 
-/-- `2^(n+2)+3^(n+2)+4^(n+1)` -/
-def P7995523623625918735.Spec : Prop :=
-  ∀ n, (P7995523623625918735.a n : ℤ) = A223906 (n + 1)
+/-- `2^(1+n+1)+3^(1+n+1)+4^(n+1)` -/
+def P6020058839691415047.Spec : Prop :=
+  ∀ n, (P6020058839691415047.a n : ℤ) = A223906 (n + 1)
 
-theorem P7995523623625918735.correct : P7995523623625918735.Spec := by
+theorem P6020058839691415047.correct : P6020058839691415047.Spec := by
   intro n
   simp only [A223906, Nat.add_sub_cancel]
 
@@ -265,23 +265,29 @@ end A223906
 /-!
 # A223907: Poly-Cauchy numbers of the second kind hat c_4^(-n).
 
-The programs for A223907, there is no canonical definition to state claims against.
+The programs for A223907, the canonical program `A223907.P14313414658582820210` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A223907 has offset 1).
+
+The definition of A223907 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 143 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A223907.P7642361191971364638
+/-! ## A223907.P14313414658582820210
 
-`A344639(A052905(n+3))`
+`3*2^(1+n+1)+3*2^(1+2*(n+1))+11*3^(n+1)+5^(n+1)`
+
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
-namespace A223907.P7642361191971364638
-noncomputable section
+namespace A223907
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A344639 (A052905 (n + 3)).toNat
+/-- `3*2^(1+n+1)+3*2^(1+2*(n+1))+11*3^(n+1)+5^(n+1)` -/
+def P14313414658582820210.Spec : Prop :=
+  ∀ n, (P14313414658582820210.a n : ℤ) = A223907 (n + 1)
 
-end
+theorem P14313414658582820210.correct : P14313414658582820210.Spec := by
+  intro n
+  simp only [A223907, Nat.add_sub_cancel]
 
-end A223907.P7642361191971364638
+end A223907
 
 /-!
 # A223909: Numbers for which the maximal run of 1's in their binary representation contains odd number of 1's.

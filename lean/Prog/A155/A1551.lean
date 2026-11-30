@@ -579,6 +579,21 @@ end A155104.P2231489678560175068
 The programs for A155105, there is no canonical definition to state claims against.
 -/
 
+/-! ## A155105.P10437729485357717662
+
+`a(n-1)*(1+3*2^(n-1))` with `a(0)=1`
+-/
+
+namespace A155105.P10437729485357717662
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+  a (n - 1) * (1 + 3 * (2 : ℚ) ^ ((n : ℤ) - 1 : ℤ))
+
+end
+
+end A155105.P10437729485357717662
+
 /-! ## A155105.P4458414331078128211
 
 `∏[3*record[and(n, -n)]+1]`
@@ -659,24 +674,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A155105.P7188560243992441580
-
-/-! ## A155105.P9114383102841790814
-
-`∏[a(n-1)+a(n-1)-1]` with `a(0)=1, a(1)=4`
--/
-
-namespace A155105.P9114383102841790814
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [1, 4] fun n f1 =>
-  f1 (n - 1) + (f1 (n - 1) - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A155105.P9114383102841790814
 
 /-!
 # A155106: Numbers k such that both k and k+1 can be expressed as the sum of three distinct nonzero squares in 2 or more ways.

@@ -2978,12 +2978,12 @@ The programs for A221537, the canonical program `A221537.P17254461578470812363` 
 The definition of A221537 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 184 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A221537.P5150013338605618037
+/-! ## A221537.P8862740286498787300
 
-`ogf((-3x+x^2)/(-1+3x+2x^2-x^3+x^4))`
+`ogf((3x-x^2)/(1-3x-2x^2+x^3-x^4))`
 -/
 
-namespace A221537.P5150013338605618037
+namespace A221537.P8862740286498787300
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -2991,13 +2991,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A221537.P5150013338605618037
+end A221537.P8862740286498787300
 
 namespace A221537
 
-/-- `ogf((-3x+x^2)/(-1+3x+2x^2-x^3+x^4))` -/
-def P5150013338605618037.Spec : Prop :=
-  ∀ n, P5150013338605618037.a n = A221537 (n + 1)
+/-- `ogf((3x-x^2)/(1-3x-2x^2+x^3-x^4))` -/
+def P8862740286498787300.Spec : Prop :=
+  ∀ n, P8862740286498787300.a n = A221537 (n + 1)
 
 end A221537
 
@@ -4961,6 +4961,72 @@ The programs for A221574, the canonical program `A221574.P454251733563677121` is
 The definition of A221574 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A221574.P5600959626774402897
+
+`ogf((2+x+2x^2+x^3)/(1-4x+6x^2-4x^3+x^4))`
+-/
+
+namespace A221574.P5600959626774402897
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 1, 2, 1] [1, -4, 6, -4, 1] n
+
+end
+
+end A221574.P5600959626774402897
+
+namespace A221574
+
+/-- `ogf((2+x+2x^2+x^3)/(1-4x+6x^2-4x^3+x^4))` -/
+def P5600959626774402897.Spec : Prop :=
+  ∀ n, P5600959626774402897.a n = A221574 (n + 1)
+
+end A221574
+
+/-! ## A221574.P11059953577398623187
+
+`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=2, a(1)=9, a(2)=26, a(3)=59`
+-/
+
+namespace A221574.P11059953577398623187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 9, 26, 59] fun n a =>
+  4 * a (n - 1) - 6 * a (n - 2) + 4 * a (n - 3) - a (n - 4)
+
+end
+
+end A221574.P11059953577398623187
+
+namespace A221574
+
+/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
+def P11059953577398623187.Spec : Prop :=
+  ∀ n, P11059953577398623187.a n = A221574 (n + 1)
+
+theorem P11059953577398623187.correct : P11059953577398623187.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      simp [A221574, Nat.add_sub_cancel, A221574.P11059953577398623187.a, A221574.P454251733563677121.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 4 =>
+      have h1 := ih (m + 3) (by omega)
+      have h2 := ih (m + 2) (by omega)
+      have h3 := ih (m + 1) (by omega)
+      have h4 := ih m (by omega)
+      simp only [A221574, Nat.add_sub_cancel, A221574.P11059953577398623187.a, A221574.P454251733563677121.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
+      push_cast at h1 h2 h3 h4 ⊢
+      rw [h1, h2, h3, h4]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+
+end A221574
+
 /-! ## A221574.P454251733563677121
 
 `((1+n)²+3)*n+2`
@@ -5058,72 +5124,6 @@ namespace A221574
 /-- `floor((n+1)/Δ[acot(acot(n))]+n)` -/
 def P17227383554692618065.Spec : Prop :=
   ∀ n, P17227383554692618065.a n = A221574 (n + 1)
-
-end A221574
-
-/-! ## A221574.P5600959626774402897
-
-`ogf((2+x+2x^2+x^3)/(1-4x+6x^2-4x^3+x^4))`
--/
-
-namespace A221574.P5600959626774402897
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 1, 2, 1] [1, -4, 6, -4, 1] n
-
-end
-
-end A221574.P5600959626774402897
-
-namespace A221574
-
-/-- `ogf((2+x+2x^2+x^3)/(1-4x+6x^2-4x^3+x^4))` -/
-def P5600959626774402897.Spec : Prop :=
-  ∀ n, P5600959626774402897.a n = A221574 (n + 1)
-
-end A221574
-
-/-! ## A221574.P11059953577398623187
-
-`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=2, a(1)=9, a(2)=26, a(3)=59`
--/
-
-namespace A221574.P11059953577398623187
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 9, 26, 59] fun n a =>
-  4 * a (n - 1) - 6 * a (n - 2) + 4 * a (n - 3) - a (n - 4)
-
-end
-
-end A221574.P11059953577398623187
-
-namespace A221574
-
-/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
-def P11059953577398623187.Spec : Prop :=
-  ∀ n, P11059953577398623187.a n = A221574 (n + 1)
-
-theorem P11059953577398623187.correct : P11059953577398623187.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 | 2 | 3 =>
-      simp [A221574, Nat.add_sub_cancel, A221574.P11059953577398623187.a, A221574.P454251733563677121.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 4 =>
-      have h1 := ih (m + 3) (by omega)
-      have h2 := ih (m + 2) (by omega)
-      have h3 := ih (m + 1) (by omega)
-      have h4 := ih m (by omega)
-      simp only [A221574, Nat.add_sub_cancel, A221574.P11059953577398623187.a, A221574.P454251733563677121.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
-      push_cast at h1 h2 h3 h4 ⊢
-      rw [h1, h2, h3, h4]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A221574
 

@@ -4958,6 +4958,48 @@ The programs for A318946, the canonical program `A318946.P11274604301574928591` 
 The definition of A318946 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 240 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A318946.P15850423739158577939
+
+`ogf((x^3-2x^4+x^5)/(1-7x+17x^2-16x^3+4x^4))`
+-/
+
+namespace A318946.P15850423739158577939
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 0, 1, -2, 1] [1, -7, 17, -16, 4] n
+
+end
+
+end A318946.P15850423739158577939
+
+namespace A318946
+
+/-- `ogf((x^3-2x^4+x^5)/(1-7x+17x^2-16x^3+4x^4))` -/
+def P15850423739158577939.Spec : Prop :=
+  ∀ n, P15850423739158577939.a n = A318946 n
+
+end A318946
+
+/-! ## A318946.P11274604301574928591
+
+`7*a(n-1)-17*a(n-2)+16*a(n-3)-4*a(n-4)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=5, a(5)=19`
+
+The canonical program, it is in `Seq.B000.C046`.
+-/
+
+namespace A318946
+
+/-- `7*a(n-1)-17*a(n-2)+16*a(n-3)-4*a(n-4)` -/
+def P11274604301574928591.Spec : Prop :=
+  ∀ n, P11274604301574928591.a n = A318946 n
+
+theorem P11274604301574928591.correct : P11274604301574928591.Spec := by
+  intro n
+  simp only [A318946]
+
+end A318946
+
 /-! ## A318946.P3910028863998427290
 
 `A088305(n)-A045891(n)`
@@ -5148,48 +5190,6 @@ namespace A318946
 /-- `A000045(2*n)+A000007(n)-A045891(n)` -/
 def P4071204931174422367.Spec : Prop :=
   ∀ n, P4071204931174422367.a n = A318946 n
-
-end A318946
-
-/-! ## A318946.P15850423739158577939
-
-`ogf((x^3-2x^4+x^5)/(1-7x+17x^2-16x^3+4x^4))`
--/
-
-namespace A318946.P15850423739158577939
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 1, -2, 1] [1, -7, 17, -16, 4] n
-
-end
-
-end A318946.P15850423739158577939
-
-namespace A318946
-
-/-- `ogf((x^3-2x^4+x^5)/(1-7x+17x^2-16x^3+4x^4))` -/
-def P15850423739158577939.Spec : Prop :=
-  ∀ n, P15850423739158577939.a n = A318946 n
-
-end A318946
-
-/-! ## A318946.P11274604301574928591
-
-`7*a(n-1)-17*a(n-2)+16*a(n-3)-4*a(n-4)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=1, a(4)=5, a(5)=19`
-
-The canonical program, it is in `Seq.B000.C046`.
--/
-
-namespace A318946
-
-/-- `7*a(n-1)-17*a(n-2)+16*a(n-3)-4*a(n-4)` -/
-def P11274604301574928591.Spec : Prop :=
-  ∀ n, P11274604301574928591.a n = A318946 n
-
-theorem P11274604301574928591.correct : P11274604301574928591.Spec := by
-  intro n
-  simp only [A318946]
 
 end A318946
 

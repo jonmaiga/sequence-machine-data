@@ -7501,6 +7501,29 @@ The programs for A106637, the canonical program `A106637.P9828308032645277911` i
 The definition of A106637 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A106637.P11184855849732853136
+
+`ogf((2+x+2x^2+3x^3+3x^4+2x^5+x^6+x^7+2x^8+x^9)/(1-x-x^9+x^10))`
+-/
+
+namespace A106637.P11184855849732853136
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [2, 1, 2, 3, 3, 2, 1, 1, 2, 1] [1, -1, 0, 0, 0, 0, 0, 0, 0, -1, 1] n
+
+end
+
+end A106637.P11184855849732853136
+
+namespace A106637
+
+/-- `ogf((2+x+2x^2+3x^3+3x^4+2x^5+x^6+x^7+2x^8+x^9)/(1-x-x^9+x^10))` -/
+def P11184855849732853136.Spec : Prop :=
+  ∀ n, P11184855849732853136.a n = A106637 (n + 1)
+
+end A106637
+
 /-! ## A106637.P16686391512821759434
 
 `round(2*(n+1)-sin(dr(n)))`
@@ -7613,29 +7636,6 @@ namespace A106637
 /-- `2*n-round(sin(n%9))+2` -/
 def P3203762622266539487.Spec : Prop :=
   ∀ n, P3203762622266539487.a n = A106637 (n + 1)
-
-end A106637
-
-/-! ## A106637.P11184855849732853136
-
-`ogf((2+x+2x^2+3x^3+3x^4+2x^5+x^6+x^7+2x^8+x^9)/(1-x-x^9+x^10))`
--/
-
-namespace A106637.P11184855849732853136
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 1, 2, 3, 3, 2, 1, 1, 2, 1] [1, -1, 0, 0, 0, 0, 0, 0, 0, -1, 1] n
-
-end
-
-end A106637.P11184855849732853136
-
-namespace A106637
-
-/-- `ogf((2+x+2x^2+3x^3+3x^4+2x^5+x^6+x^7+2x^8+x^9)/(1-x-x^9+x^10))` -/
-def P11184855849732853136.Spec : Prop :=
-  ∀ n, P11184855849732853136.a n = A106637 (n + 1)
 
 end A106637
 

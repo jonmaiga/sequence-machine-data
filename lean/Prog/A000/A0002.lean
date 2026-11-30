@@ -7595,6 +7595,29 @@ The programs for A000241, the canonical program `A000241.P6558930274160675944` i
 The definition of A000241 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A000241.P11949289614525923433
+
+`ogf((x^5+x^6+x^7)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))`
+-/
+
+namespace A000241.P11949289614525923433
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 0, 0, 0, 1, 1, 1] [1, -2, -2, 6, 0, -6, 2, 2, -1] n
+
+end
+
+end A000241.P11949289614525923433
+
+namespace A000241
+
+/-- `ogf((x^5+x^6+x^7)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))` -/
+def P11949289614525923433.Spec : Prop :=
+  ∀ n, P11949289614525923433.a n = A000241 n
+
+end A000241
+
 /-! ## A000241.P6558930274160675944
 
 `round(((gcd(2, n)-(n+2)²)/8+n)²)`
@@ -7634,29 +7657,6 @@ namespace A000241
 /-- `floor(((ceil((2-n)²/2)-1)/2)²)/4` -/
 def P1203870043944116415.Spec : Prop :=
   ∀ n, P1203870043944116415.a n = (A000241 n : ℚ)
-
-end A000241
-
-/-! ## A000241.P11949289614525923433
-
-`ogf((x^5+x^6+x^7)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))`
--/
-
-namespace A000241.P11949289614525923433
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 0, 0, 1, 1, 1] [1, -2, -2, 6, 0, -6, 2, 2, -1] n
-
-end
-
-end A000241.P11949289614525923433
-
-namespace A000241
-
-/-- `ogf((x^5+x^6+x^7)/(1-2x-2x^2+6x^3-6x^5+2x^6+2x^7-x^8))` -/
-def P11949289614525923433.Spec : Prop :=
-  ∀ n, P11949289614525923433.a n = A000241 n
 
 end A000241
 
@@ -12423,6 +12423,32 @@ def P2330270637832422883.Spec : Prop :=
 
 end A000265
 
+/-! ## A000265.P8196811665435103029
+
+`∑{#}[n, A127793(C(n+1, 2)+#)*floor((#+2)/2)]`
+-/
+
+namespace A000265.P8196811665435103029
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), A127793 (Nat.choose (n + 1) 2 + k) * ⌊(k + 2 : ℚ) / 2⌋
+
+end
+
+end A000265.P8196811665435103029
+
+namespace A000265
+
+/-- `∑{#}[n, A127793(C(n+1, 2)+#)*floor((#+2)/2)]` -/
+def P8196811665435103029.Spec : Prop :=
+  ∀ n, P8196811665435103029.a n = A000265 (n + 1)
+
+end A000265
+
 /-! ## A000265.P9172309409855061427
 
 `(n+1)/(or(n, n+1)-n)`
@@ -12676,29 +12702,6 @@ def P1921021450104481582.Spec : Prop :=
 
 end A000265
 
-/-! ## A000265.P3027556278240505332
-
-`(n+1)/xor(n+1, and(n, n+1))`
--/
-
-namespace A000265.P3027556278240505332
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 1 : ℚ) / (Nat.xor (n + 1) (Nat.land n (n + 1)) : ℚ)
-
-end
-
-end A000265.P3027556278240505332
-
-namespace A000265
-
-/-- `(n+1)/xor(n+1, and(n, n+1))` -/
-def P3027556278240505332.Spec : Prop :=
-  ∀ n, P3027556278240505332.a n = (A000265 (n + 1) : ℚ)
-
-end A000265
-
 /-!
 # A000266: Expansion of e.g.f. exp(-x^2/2) / (1-x).
 
@@ -12900,6 +12903,29 @@ namespace A000267
 /-- `A000196(4*n+1)` -/
 def P13815967492844591403.Spec : Prop :=
   ∀ n, P13815967492844591403.a n = A000267 n
+
+end A000267
+
+/-! ## A000267.P9054606219834030014
+
+`A070939(A227368(n+1))`
+-/
+
+namespace A000267.P9054606219834030014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070939 (A227368 (n + 1)).toNat
+
+end
+
+end A000267.P9054606219834030014
+
+namespace A000267
+
+/-- `A070939(A227368(n+1))` -/
+def P9054606219834030014.Spec : Prop :=
+  ∀ n, P9054606219834030014.a n = A000267 n
 
 end A000267
 
@@ -13329,31 +13355,6 @@ namespace A000267
 /-- `2-floor(1/n-a(n-a(n-1)))` -/
 def P17562768340644467809.Spec : Prop :=
   ∀ n, P17562768340644467809.a n = A000267 n
-
-end A000267
-
-/-! ## A000267.P3548665426191716909
-
-`2-(floor(n-a(n-a(n-1)))-n)` with `a(0)=1, a(1)=2`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A000267.P3548665426191716909
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
-  2 - ((n : ℤ) - a ((n : ℤ) - a (n - 1)).toNat - (n : ℤ))
-
-end
-
-end A000267.P3548665426191716909
-
-namespace A000267
-
-/-- `2-(floor(n-a(n-a(n-1)))-n)` -/
-def P3548665426191716909.Spec : Prop :=
-  ∀ n, P3548665426191716909.a n = A000267 n
 
 end A000267
 

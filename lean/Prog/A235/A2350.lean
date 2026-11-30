@@ -7481,6 +7481,75 @@ The programs for A235088, the canonical program `A235088.P15003846086016300947` 
 The definition of A235088 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A235088.P17807826763904182605
+
+`ogf((3+5x^2)/(1-2x+2x^3-x^4))`
+-/
+
+namespace A235088.P17807826763904182605
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, 0, 5] [1, -2, 0, 2, -1] n
+
+end
+
+end A235088.P17807826763904182605
+
+namespace A235088
+
+/-- `ogf((3+5x^2)/(1-2x+2x^3-x^4))` -/
+def P17807826763904182605.Spec : Prop :=
+  ∀ n, P17807826763904182605.a n = A235088 (n + 1)
+
+end A235088
+
+/-! ## A235088.P14923448691497833646
+
+`2*floor(n²/4)+3*ceil((n+1)²/2)`
+-/
+
+namespace A235088.P14923448691497833646
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * ⌊(n ^ 2 : ℚ) / 4⌋ + 3 * ⌈((n + 1) ^ 2 : ℚ) / 2⌉
+
+end
+
+end A235088.P14923448691497833646
+
+namespace A235088
+
+/-- `2*floor(n²/4)+3*ceil((n+1)²/2)` -/
+def P14923448691497833646.Spec : Prop :=
+  ∀ n, P14923448691497833646.a n = A235088 (n + 1)
+
+end A235088
+
+/-! ## A235088.P2500705860485989127
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=3, a(1)=6, a(2)=17, a(3)=28`
+-/
+
+namespace A235088.P2500705860485989127
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 6, 17, 28] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A235088.P2500705860485989127
+
+namespace A235088
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P2500705860485989127.Spec : Prop :=
+  ∀ n, P2500705860485989127.a n = A235088 (n + 1)
+
+end A235088
+
 /-! ## A235088.P15003846086016300947
 
 `∑[and(record[xor(3, n)], -5)]`
@@ -7633,32 +7702,6 @@ def P10991199540184426463.Spec : Prop :=
 
 end A235088
 
-/-! ## A235088.P18374897532323990735
-
-`∑[8*floor(n/2)+3]`
--/
-
-namespace A235088.P18374897532323990735
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  8 * ⌊(n : ℚ) / 2⌋ + 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A235088.P18374897532323990735
-
-namespace A235088
-
-/-- `∑[8*floor(n/2)+3]` -/
-def P18374897532323990735.Spec : Prop :=
-  ∀ n, P18374897532323990735.a n = A235088 (n + 1)
-
-end A235088
-
 /-! ## A235088.P13289139208992976064
 
 `xor(1, ∑[4*n+1]+1)`
@@ -7760,29 +7803,6 @@ namespace A235088
 /-- `xor(3, n²)+n*(n+3)` -/
 def P12525281497224696593.Spec : Prop :=
   ∀ n, (P12525281497224696593.a n : ℤ) = A235088 (n + 1)
-
-end A235088
-
-/-! ## A235088.P17807826763904182605
-
-`ogf((3+5x^2)/(1-2x+2x^3-x^4))`
--/
-
-namespace A235088.P17807826763904182605
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, 0, 5] [1, -2, 0, 2, -1] n
-
-end
-
-end A235088.P17807826763904182605
-
-namespace A235088
-
-/-- `ogf((3+5x^2)/(1-2x+2x^3-x^4))` -/
-def P17807826763904182605.Spec : Prop :=
-  ∀ n, P17807826763904182605.a n = A235088 (n + 1)
 
 end A235088
 
@@ -7950,32 +7970,6 @@ def P15344293574835430227.Spec : Prop :=
 
 end A235088
 
-/-! ## A235088.P6898583774874921995
-
-`record[2*xor(2, n)]+(2*n+1)*(n-1)`
--/
-
-namespace A235088.P6898583774874921995
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * Nat.xor 2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) : ℤ) + (2 * n + 1 : ℤ) * ((n : ℤ) - 1)
-
-end
-
-end A235088.P6898583774874921995
-
-namespace A235088
-
-/-- `record[2*xor(2, n)]+(2*n+1)*(n-1)` -/
-def P6898583774874921995.Spec : Prop :=
-  ∀ n, P6898583774874921995.a n = A235088 (n + 1)
-
-end A235088
-
 /-!
 # A235089: a(n)*Pi is the total length of irregular spiral (center points: 2, 1, 3, 4) after n rotations.
 
@@ -7983,6 +7977,75 @@ The programs for A235089, the canonical program `A235089.P997155930788155875` is
 
 The definition of A235089 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A235089.P7947753241499311336
+
+`ogf((3+7x)/(1-x-x^2+x^3))`
+-/
+
+namespace A235089.P7947753241499311336
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, 7] [1, -1, -1, 1] n
+
+end
+
+end A235089.P7947753241499311336
+
+namespace A235089
+
+/-- `ogf((3+7x)/(1-x-x^2+x^3))` -/
+def P7947753241499311336.Spec : Prop :=
+  ∀ n, P7947753241499311336.a n = A235089 (n + 1)
+
+end A235089
+
+/-! ## A235089.P17681952942956057500
+
+`a(n-1)+a(n-2)-a(n-3)` with `a(0)=3, a(1)=10, a(2)=13`
+-/
+
+namespace A235089.P17681952942956057500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 10, 13] fun n a =>
+  a (n - 1) + a (n - 2) - a (n - 3)
+
+end
+
+end A235089.P17681952942956057500
+
+namespace A235089
+
+/-- `a(n-1)+a(n-2)-a(n-3)` -/
+def P17681952942956057500.Spec : Prop :=
+  ∀ n, P17681952942956057500.a n = A235089 (n + 1)
+
+end A235089
+
+/-! ## A235089.P3203545694191624982
+
+`5*(n+1)-2*floor((n+2)/2)+2*floor((n+1)/2)`
+-/
+
+namespace A235089.P3203545694191624982
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (5 * (n + 1) : ℤ) - 2 * ⌊(n + 2 : ℚ) / 2⌋ + 2 * ⌊(n + 1 : ℚ) / 2⌋
+
+end
+
+end A235089.P3203545694191624982
+
+namespace A235089
+
+/-- `5*(n+1)-2*floor((n+2)/2)+2*floor((n+1)/2)` -/
+def P3203545694191624982.Spec : Prop :=
+  ∀ n, P3203545694191624982.a n = A235089 (n + 1)
+
+end A235089
 
 /-! ## A235089.P997155930788155875
 
@@ -8411,55 +8474,6 @@ def P913596727715675983.Spec : Prop :=
 
 end A235089
 
-/-! ## A235089.P12039707789667824437
-
-`∑[5-2*(-1)^n]`
--/
-
-namespace A235089.P12039707789667824437
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  5 - 2 * (-1) ^ n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A235089.P12039707789667824437
-
-namespace A235089
-
-/-- `∑[5-2*(-1)^n]` -/
-def P12039707789667824437.Spec : Prop :=
-  ∀ n, P12039707789667824437.a n = A235089 (n + 1)
-
-end A235089
-
-/-! ## A235089.P7947753241499311336
-
-`ogf((3+7x)/(1-x-x^2+x^3))`
--/
-
-namespace A235089.P7947753241499311336
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, 7] [1, -1, -1, 1] n
-
-end
-
-end A235089.P7947753241499311336
-
-namespace A235089
-
-/-- `ogf((3+7x)/(1-x-x^2+x^3))` -/
-def P7947753241499311336.Spec : Prop :=
-  ∀ n, P7947753241499311336.a n = A235089 (n + 1)
-
-end A235089
-
 /-! ## A235089.P12428980895027307627
 
 `xor(1, 5*(n+1))-1`
@@ -8480,31 +8494,6 @@ namespace A235089
 /-- `xor(1, 5*(n+1))-1` -/
 def P12428980895027307627.Spec : Prop :=
   ∀ n, P12428980895027307627.a n = A235089 (n + 1)
-
-end A235089
-
-/-! ## A235089.P231253799619496924
-
-`10-floor(-a(n-2))` with `a(0)=3, a(1)=10`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A235089.P231253799619496924
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 10] fun n a =>
-  10 - (-a (n - 2))
-
-end
-
-end A235089.P231253799619496924
-
-namespace A235089
-
-/-- `10-floor(-a(n-2))` -/
-def P231253799619496924.Spec : Prop :=
-  ∀ n, P231253799619496924.a n = A235089 (n + 1)
 
 end A235089
 

@@ -698,6 +698,29 @@ The programs for A270510, the canonical program `A270510.P8534910118944429918` i
 The definition of A270510 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A270510.P18351507790135981845
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=3, a(1)=6, a(2)=21, a(3)=36`
+-/
+
+namespace A270510.P18351507790135981845
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 6, 21, 36] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A270510.P18351507790135981845
+
+namespace A270510
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P18351507790135981845.Spec : Prop :=
+  ∀ n, P18351507790135981845.a n = A270510 (n + 1)
+
+end A270510
+
 /-! ## A270510.P8534910118944429918
 
 `∑[6*or(1, n)-3]`
@@ -1075,29 +1098,6 @@ namespace A270510
 /-- `3*∑[∑[∑[ogf((1+3x^2)/(1+x))]]]` -/
 def P9350159469076975870.Spec : Prop :=
   ∀ n, P9350159469076975870.a n = A270510 (n + 1)
-
-end A270510
-
-/-! ## A270510.P18351507790135981845
-
-`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=3, a(1)=6, a(2)=21, a(3)=36`
--/
-
-namespace A270510.P18351507790135981845
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 6, 21, 36] fun n a =>
-  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
-
-end
-
-end A270510.P18351507790135981845
-
-namespace A270510
-
-/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
-def P18351507790135981845.Spec : Prop :=
-  ∀ n, P18351507790135981845.a n = A270510 (n + 1)
 
 end A270510
 

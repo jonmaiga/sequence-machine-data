@@ -4357,6 +4357,21 @@ end A127328
 The programs for A127329, there is no canonical definition to state claims against.
 -/
 
+/-! ## A127329.P13141066755690889872
+
+`3*A000040(n+3)`
+-/
+
+namespace A127329.P13141066755690889872
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * A000040 (n + 3)
+
+end
+
+end A127329.P13141066755690889872
+
 /-! ## A127329.P6827342377052202450
 
 `3*p?[2*n+5]`
@@ -4524,21 +4539,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A127329.P7769718845668462849
-
-/-! ## A127329.P13464883710383997761
-
-`3*A066047(n+1)`
--/
-
-namespace A127329.P13464883710383997761
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * A066047 (n + 1)
-
-end
-
-end A127329.P13464883710383997761
 
 /-!
 # A127330: Begin with the empty sequence and a starting number s = 0. At step k (k >= 1) append the k consecutive numbers s to s+k-1 and change the starting number (for the next step) to 2s+2.

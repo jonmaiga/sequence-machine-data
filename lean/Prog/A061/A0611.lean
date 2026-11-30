@@ -617,6 +617,29 @@ The programs for A061101, the canonical program `A061101.P362801817217052755` is
 The definition of A061101 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A061101.P404919354335673340
+
+`ogf((16+9x+112x^2+9x^3+16x^4)/(1-x-2x^2+2x^3+x^4-x^5))`
+-/
+
+namespace A061101.P404919354335673340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [16, 9, 112, 9, 16] [1, -1, -2, 2, 1, -1] n
+
+end
+
+end A061101.P404919354335673340
+
+namespace A061101
+
+/-- `ogf((16+9x+112x^2+9x^3+16x^4)/(1-x-2x^2+2x^3+x^4-x^5))` -/
+def P404919354335673340.Spec : Prop :=
+  ∀ n, P404919354335673340.a n = A061101 (n + 1)
+
+end A061101
+
 /-! ## A061101.P11175159836603753147
 
 `filter[n², dr(#+3)]`
@@ -934,29 +957,6 @@ namespace A061101
 /-- `lt[n*dr((2*n)²), 2*n]²` -/
 def P4253980343380858168.Spec : Prop :=
   ∀ n, (P4253980343380858168.a n : ℤ) = A061101 (n + 1)
-
-end A061101
-
-/-! ## A061101.P404919354335673340
-
-`ogf((16+9x+112x^2+9x^3+16x^4)/(1-x-2x^2+2x^3+x^4-x^5))`
--/
-
-namespace A061101.P404919354335673340
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, 9, 112, 9, 16] [1, -1, -2, 2, 1, -1] n
-
-end
-
-end A061101.P404919354335673340
-
-namespace A061101
-
-/-- `ogf((16+9x+112x^2+9x^3+16x^4)/(1-x-2x^2+2x^3+x^4-x^5))` -/
-def P404919354335673340.Spec : Prop :=
-  ∀ n, P404919354335673340.a n = A061101 (n + 1)
 
 end A061101
 

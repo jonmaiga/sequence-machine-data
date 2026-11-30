@@ -2731,6 +2731,21 @@ end A362431.P1381511319747289241
 The programs for A362434, there is no canonical definition to state claims against.
 -/
 
+/-! ## A362434.P10199154960086289584
+
+`1+A000045(6*(n+1))²/4`
+-/
+
+namespace A362434.P10199154960086289584
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  1 + (A000045 (6 * (n + 1)) ^ 2 : ℚ) / 4
+
+end
+
+end A362434.P10199154960086289584
+
 /-! ## A362434.P15985343649442505456
 
 `A060645(1+n)²+1`
@@ -2760,21 +2775,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A362434.P18046287653568044405
-
-/-! ## A362434.P10199154960086289584
-
-`1+A000045(6*(n+1))²/4`
--/
-
-namespace A362434.P10199154960086289584
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  1 + (A000045 (6 * (n + 1)) ^ 2 : ℚ) / 4
-
-end
-
-end A362434.P10199154960086289584
 
 /-! ## A362434.P4466797486786133946
 

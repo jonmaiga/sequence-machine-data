@@ -2360,26 +2360,26 @@ theorem P7347583955055424283.correct : P7347583955055424283.Spec := by
 
 end A270111
 
-/-! ## A270111.P7983268421965249358
+/-! ## A270111.P12407096831569159225
 
-`7^(n-1)*8*n`
+`8*7^(n-1)*n`
 -/
 
-namespace A270111.P7983268421965249358
+namespace A270111.P12407096831569159225
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (7 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * (8 * n : ℚ)
+  8 * (7 : ℚ) ^ ((n : ℤ) - 1 : ℤ) * (n : ℚ)
 
 end
 
-end A270111.P7983268421965249358
+end A270111.P12407096831569159225
 
 namespace A270111
 
-/-- `7^(n-1)*8*n` -/
-def P7983268421965249358.Spec : Prop :=
-  ∀ n, P7983268421965249358.a n = (A270111 (n + 1) : ℚ)
+/-- `8*7^(n-1)*n` -/
+def P12407096831569159225.Spec : Prop :=
+  ∀ n, P12407096831569159225.a n = (A270111 (n + 1) : ℚ)
 
 end A270111
 
@@ -3954,29 +3954,6 @@ The programs for A270129, the canonical program `A270129.P2634472060672973297` i
 The definition of A270129 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3118 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A270129.P1460406708123253528
-
-`((2*n+1)²-a(n-1))*and(1, n)` with `a(0)=1, a(1)=4, a(2)=5`
--/
-
-namespace A270129.P1460406708123253528
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4, 5] fun n a =>
-  (((2 * n + 1) ^ 2 : ℤ) - a (n - 1)) * (Nat.land 1 n : ℤ)
-
-end
-
-end A270129.P1460406708123253528
-
-namespace A270129
-
-/-- `((2*n+1)²-a(n-1))*and(1, n)` -/
-def P1460406708123253528.Spec : Prop :=
-  ∀ n, P1460406708123253528.a n = A270129 n
-
-end A270129
-
 /-! ## A270129.P1880730978101368215
 
 `ogf((1+4x+2x^2+32x^3-12x^4+x^5+14x^6-10x^7-5x^8+5x^9)/(1-3x^2+3x^4-x^6))`
@@ -4016,6 +3993,29 @@ def P2634472060672973297.Spec : Prop :=
 theorem P2634472060672973297.correct : P2634472060672973297.Spec := by
   intro n
   simp only [A270129]
+
+end A270129
+
+/-! ## A270129.P1460406708123253528
+
+`((2*n+1)²-a(n-1))*and(1, n)` with `a(0)=1, a(1)=4, a(2)=5`
+-/
+
+namespace A270129.P1460406708123253528
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 4, 5] fun n a =>
+  (((2 * n + 1) ^ 2 : ℤ) - a (n - 1)) * (Nat.land 1 n : ℤ)
+
+end
+
+end A270129.P1460406708123253528
+
+namespace A270129
+
+/-- `((2*n+1)²-a(n-1))*and(1, n)` -/
+def P1460406708123253528.Spec : Prop :=
+  ∀ n, P1460406708123253528.a n = A270129 n
 
 end A270129
 

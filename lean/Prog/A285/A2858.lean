@@ -46,6 +46,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
@@ -3399,25 +3400,6 @@ The programs for A285835, the canonical program `A285835.P1667667644447564479` i
 The definition of A285835 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A285835.P1667667644447564479
-
-`lcm(A106664(n), A285834(n))`
-
-The canonical program, it is in `Seq.B001.C011`.
--/
-
-namespace A285835
-
-/-- `lcm(A106664(n), A285834(n))` -/
-def P1667667644447564479.Spec : Prop :=
-  ∀ n, (P1667667644447564479.a n : ℤ) = A285835 n
-
-theorem P1667667644447564479.correct : P1667667644447564479.Spec := by
-  intro n
-  simp only [A285835]
-
-end A285835
-
 /-! ## A285835.P964168586211408708
 
 `ogf((1+3x-x^2-6x^3-16x^4+16x^6+192x^8-448x^10+256x^12)/(1-7x^2+14x^4-8x^6))`
@@ -3438,6 +3420,25 @@ namespace A285835
 /-- `ogf((1+3x-x^2-6x^3-16x^4+16x^6+192x^8-448x^10+256x^12)/(1-7x^2+14x^4-8x^6))` -/
 def P964168586211408708.Spec : Prop :=
   ∀ n, P964168586211408708.a n = A285835 n
+
+end A285835
+
+/-! ## A285835.P1667667644447564479
+
+`lcm(A106664(n), A285834(n))`
+
+The canonical program, it is in `Seq.B001.C011`.
+-/
+
+namespace A285835
+
+/-- `lcm(A106664(n), A285834(n))` -/
+def P1667667644447564479.Spec : Prop :=
+  ∀ n, (P1667667644447564479.a n : ℤ) = A285835 n
+
+theorem P1667667644447564479.correct : P1667667644447564479.Spec := by
+  intro n
+  simp only [A285835]
 
 end A285835
 

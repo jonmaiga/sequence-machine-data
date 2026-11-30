@@ -8573,26 +8573,26 @@ The programs for A339876, the canonical program `A339876.P9808336526575929163` i
 The definition of A339876 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A336466, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
-/-! ## A339876.P15802686081336008402
+/-! ## A339876.P14885752610669941915
 
-`A000265(A105560(n+1)-1)*a(A064989(n+1)-1)` with `a(0)=1`
+`A000265(A105560(n+1)-1)*a(A064989(n+1)-1)` with `a(0)=1, a(1)=1`
 -/
 
-namespace A339876.P15802686081336008402
+namespace A339876.P14885752610669941915
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
   A000265 (A105560 (n + 1) - 1).toNat * a (A064989 (n + 1) - 1).toNat
 
 end
 
-end A339876.P15802686081336008402
+end A339876.P14885752610669941915
 
 namespace A339876
 
 /-- `A000265(A105560(n+1)-1)*a(A064989(n+1)-1)` -/
-def P15802686081336008402.Spec : Prop :=
-  ∀ n, P15802686081336008402.a n = A339876 (n + 1)
+def P14885752610669941915.Spec : Prop :=
+  ∀ n, P14885752610669941915.a n = A339876 (n + 1)
 
 end A339876
 

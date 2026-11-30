@@ -122,23 +122,20 @@ set_option linter.unreachableTactic false
 The programs for A071900, there is no canonical definition to state claims against.
 -/
 
-/-! ## A071900.P13784514519783230910
+/-! ## A071900.P13396482949380720020
 
-`∏[2*(n+1)*4^n]/2`
+`2^((n+1)*n/2)*A071303(n+1)`
 -/
 
-namespace A071900.P13784514519783230910
+namespace A071900.P13396482949380720020
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * (n + 1) * 4 ^ n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((∏ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℚ) / 2
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (2 : ℝ) ^ (((n + 1) * n : ℚ) / 2 : ℝ) * (A071303 (n + 1) : ℝ)
 
 end
 
-end A071900.P13784514519783230910
+end A071900.P13396482949380720020
 
 /-!
 # A071901: n-th decimal digit of the fractional part of the square root of the n-th prime.

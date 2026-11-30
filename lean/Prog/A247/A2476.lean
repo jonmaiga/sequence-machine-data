@@ -2129,6 +2129,47 @@ theorem P3501996909612434225.correct : P3501996909612434225.Spec := by
 
 end A247620
 
+/-! ## A247620.P2107314774532215876
+
+`6*A000225(n)+a(n-1)` with `a(0)=1`
+-/
+
+namespace A247620.P2107314774532215876
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  6 * A000225 n + a (n - 1)
+
+end
+
+end A247620.P2107314774532215876
+
+namespace A247620
+
+/-- `6*A000225(n)+a(n-1)` -/
+def P2107314774532215876.Spec : Prop :=
+  ∀ n, P2107314774532215876.a n = A247620 n
+
+theorem P2107314774532215876.correct : P2107314774532215876.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 =>
+      simp [A247620, Nat.add_sub_cancel, A247620.P2107314774532215876.a, A247620.P3501996909612434225.a, A000225, A000225.P6535533121115206393.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+      try ((try field_simp); ring_nf)
+    | m + 1 =>
+      have h1 := ih m (by omega)
+      simp only [A247620, Nat.add_sub_cancel, A247620.P2107314774532215876.a, A247620.P3501996909612434225.a, A000225, A000225.P6535533121115206393.a, SequenceMachineLib.memo_apply] at h1 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
+      push_cast at h1 ⊢
+      rw [h1]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+
+end A247620
+
 /-! ## A247620.P5466107928665468855
 
 `4*a(n-1)-5*a(n-2)+2*a(n-3)` with `a(0)=1, a(1)=7, a(2)=25`

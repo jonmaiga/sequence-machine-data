@@ -2013,25 +2013,6 @@ The programs for A201975, the canonical program `A201975.P8699609633938881539` i
 The definition of A201975 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A201975.P8699609633938881539
-
-`∑[a(n-1)+14+n]` with `a(0)=4, a(1)=26`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A201975
-
-/-- `∑[a(n-1)+14+n]` -/
-def P8699609633938881539.Spec : Prop :=
-  ∀ n, (P8699609633938881539.a n : ℤ) = A201975 (n + 1)
-
-theorem P8699609633938881539.correct : P8699609633938881539.Spec := by
-  intro n
-  simp only [A201975, Nat.add_sub_cancel]
-
-end A201975
-
 /-! ## A201975.P12306683468002837865
 
 `ogf((4+14x-24x^2+7x^3)/(1-4x+6x^2-4x^3+x^4))`
@@ -2055,55 +2036,26 @@ def P12306683468002837865.Spec : Prop :=
 
 end A201975
 
-/-! ## A201975.P12298884709983348584
+/-! ## A201975.P17602203443804444022
 
-`C(n, 3)+2*(n+2)*(4*n+1)`
+`1/6*(n+1)^3+7*(n+1)²+23/6*(n+1)-7`
 -/
 
-namespace A201975.P12298884709983348584
+namespace A201975.P17602203443804444022
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose n 3 + 2 * (n + 2) * (4 * n + 1)
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 6 * ((n + 1) ^ 3 : ℚ) + (7 * (n + 1) ^ 2 : ℚ) + (23 : ℚ) / 6 * (n + 1 : ℚ) - 7
 
 end
 
-end A201975.P12298884709983348584
+end A201975.P17602203443804444022
 
 namespace A201975
 
-/-- `C(n, 3)+2*(n+2)*(4*n+1)` -/
-def P12298884709983348584.Spec : Prop :=
-  ∀ n, (P12298884709983348584.a n : ℤ) = A201975 (n + 1)
-
-end A201975
-
-/-! ## A201975.P16047533973490916015
-
-`∑[∑[n+6]-3]+(2*n+3)²-8`
--/
-
-namespace A201975.P16047533973490916015
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 6
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + (((2 * n + 3) ^ 2 : ℤ) - 8)
-
-end
-
-end A201975.P16047533973490916015
-
-namespace A201975
-
-/-- `∑[∑[n+6]-3]+(2*n+3)²-8` -/
-def P16047533973490916015.Spec : Prop :=
-  ∀ n, P16047533973490916015.a n = A201975 (n + 1)
+/-- `1/6*(n+1)^3+7*(n+1)²+23/6*(n+1)-7` -/
+def P17602203443804444022.Spec : Prop :=
+  ∀ n, P17602203443804444022.a n = (A201975 (n + 1) : ℚ)
 
 end A201975
 
@@ -2127,6 +2079,48 @@ namespace A201975
 /-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
 def P13393330812320921213.Spec : Prop :=
   ∀ n, P13393330812320921213.a n = A201975 (n + 1)
+
+end A201975
+
+/-! ## A201975.P8699609633938881539
+
+`∑[a(n-1)+14+n]` with `a(0)=4, a(1)=26`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A201975
+
+/-- `∑[a(n-1)+14+n]` -/
+def P8699609633938881539.Spec : Prop :=
+  ∀ n, (P8699609633938881539.a n : ℤ) = A201975 (n + 1)
+
+theorem P8699609633938881539.correct : P8699609633938881539.Spec := by
+  intro n
+  simp only [A201975, Nat.add_sub_cancel]
+
+end A201975
+
+/-! ## A201975.P12298884709983348584
+
+`C(n, 3)+2*(n+2)*(4*n+1)`
+-/
+
+namespace A201975.P12298884709983348584
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose n 3 + 2 * (n + 2) * (4 * n + 1)
+
+end
+
+end A201975.P12298884709983348584
+
+namespace A201975
+
+/-- `C(n, 3)+2*(n+2)*(4*n+1)` -/
+def P12298884709983348584.Spec : Prop :=
+  ∀ n, (P12298884709983348584.a n : ℤ) = A201975 (n + 1)
 
 end A201975
 

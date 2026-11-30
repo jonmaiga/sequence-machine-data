@@ -7539,6 +7539,35 @@ The programs for A276273, the canonical program `A276273.P16785661812156744009` 
 The definition of A276273 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A276273.P13831339370869153658
+
+`A000120(A064706(n))+1`
+-/
+
+namespace A276273.P13831339370869153658
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000120 (A064706 n).toNat + 1
+
+end
+
+end A276273.P13831339370869153658
+
+namespace A276273
+
+/-- `A000120(A064706(n))+1` -/
+def P13831339370869153658.Spec : Prop :=
+  ∀ n, P13831339370869153658.a n = A276273 (n + 1)
+
+theorem P13831339370869153658.correct : P13831339370869153658.Spec := by
+  intro n
+  simp only [A276273, Nat.add_sub_cancel, A276273.P13831339370869153658.a, A276273.P16785661812156744009.a, A000120, A000120.P2816527436160941581.a, A003188, A003188.P10544524695508875182.a, A064706, A064706.P11682189123624134312.a, A088748, A088748.P405959534239069085.a, A005187, A005187.P3874015513960485494.a, A005811, A005811.P8696411420205566785.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A276273
+
 /-! ## A276273.P16785661812156744009
 
 `A088748(A003188(n))`
@@ -7647,35 +7676,6 @@ namespace A276273
 /-- `A136004(ceil(xor(n-1, 2*n)/2))-3` -/
 def P10655409495671182775.Spec : Prop :=
   ∀ n, P10655409495671182775.a n = A276273 (n + 1)
-
-end A276273
-
-/-! ## A276273.P13831339370869153658
-
-`A000120(A064706(n))+1`
--/
-
-namespace A276273.P13831339370869153658
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000120 (A064706 n).toNat + 1
-
-end
-
-end A276273.P13831339370869153658
-
-namespace A276273
-
-/-- `A000120(A064706(n))+1` -/
-def P13831339370869153658.Spec : Prop :=
-  ∀ n, P13831339370869153658.a n = A276273 (n + 1)
-
-theorem P13831339370869153658.correct : P13831339370869153658.Spec := by
-  intro n
-  simp only [A276273, Nat.add_sub_cancel, A276273.P13831339370869153658.a, A276273.P16785661812156744009.a, A000120, A000120.P2816527436160941581.a, A003188, A003188.P10544524695508875182.a, A064706, A064706.P11682189123624134312.a, A088748, A088748.P405959534239069085.a, A005187, A005187.P3874015513960485494.a, A005811, A005811.P8696411420205566785.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A276273
 

@@ -37,7 +37,6 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -630,6 +629,29 @@ The programs for A073504, the canonical program `A073504.P14068879206626629400` 
 
 The definition of A073504 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A073504.P6987525355105510477
+
+`2*(n+1-A027615(n+1))/3`
+-/
+
+namespace A073504.P6987525355105510477
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 * ((n + 1 : ℤ) - A027615 (n + 1)) : ℚ) / 3
+
+end
+
+end A073504.P6987525355105510477
+
+namespace A073504
+
+/-- `2*(n+1-A027615(n+1))/3` -/
+def P6987525355105510477.Spec : Prop :=
+  ∀ n, P6987525355105510477.a n = (A073504 (n + 1) : ℚ)
+
+end A073504
 
 /-! ## A073504.P14068879206626629400
 
@@ -2620,6 +2642,29 @@ The programs for A073536, the canonical program `A073536.P10763818334807226386` 
 The definition of A073536 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A073536.P3618679401895546891
+
+`A077468(n+2)`
+-/
+
+namespace A073536.P3618679401895546891
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077468 (n + 2)
+
+end
+
+end A073536.P3618679401895546891
+
+namespace A073536
+
+/-- `A077468(n+2)` -/
+def P3618679401895546891.Spec : Prop :=
+  ∀ n, P3618679401895546891.a n = A073536 (n + 1)
+
+end A073536
+
 /-! ## A073536.P10763818334807226386
 
 `∑[1+A058841(n+1)]+1`
@@ -3103,35 +3148,6 @@ namespace A073536
 /-- `filter[A038459(n+2), A058840(#)]` -/
 def P9458916525655648938.Spec : Prop :=
   ∀ n, P9458916525655648938.a n = A073536 (n + 1)
-
-end A073536
-
-/-! ## A073536.P12859654059132919743
-
-`eq[A058840(n), A294619(2*n)]`
--/
-
-namespace A073536.P12859654059132919743
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A058840 n
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A294619 (2 * n)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
-
-end
-
-end A073536.P12859654059132919743
-
-namespace A073536
-
-/-- `eq[A058840(n), A294619(2*n)]` -/
-def P12859654059132919743.Spec : Prop :=
-  ∀ n, (P12859654059132919743.a n : ℤ) = A073536 (n + 1)
 
 end A073536
 

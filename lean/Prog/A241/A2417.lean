@@ -3058,6 +3058,21 @@ end A241755.P18313009215620070770
 The programs for A241756, there is no canonical definition to state claims against.
 -/
 
+/-! ## A241756.P681693053230726805
+
+`8^A005187(n)`
+-/
+
+namespace A241756.P681693053230726805
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (8 : ℚ) ^ (A005187 n : ℤ)
+
+end
+
+end A241756.P681693053230726805
+
 /-! ## A241756.P13264837696666175705
 
 `8^(val(n!, 2)+n)`
@@ -3180,21 +3195,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A241756.P11685754956560623682
-
-/-! ## A241756.P681693053230726805
-
-`8^A005187(n)`
--/
-
-namespace A241756.P681693053230726805
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (8 : ℚ) ^ (A005187 n : ℤ)
-
-end
-
-end A241756.P681693053230726805
 
 /-! ## A241756.P14179154665492003248
 

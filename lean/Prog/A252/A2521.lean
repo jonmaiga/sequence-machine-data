@@ -2348,7 +2348,7 @@ end A252176.P12796456527917713855
 /-!
 # A252178: Number of length 2+2 0..n arrays with the sum of the maximum minus the minimum of adjacent triples multiplied by some arrangement of +-1 equal to zero.
 
-The programs for A252178, the canonical program `A252178.P5229348059605843036` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252178 has offset 1).
+The programs for A252178, the canonical program `A252178.P6302645900030879334` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252178 has offset 1).
 
 The definition of A252178 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2356,17 +2356,9 @@ The definition of A252178 is `conjectured`: the Lean definition is a formula tha
 /-! ## A252178.P6302645900030879334
 
 `ogf((12-11x+7x^2-5x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A252178.P6302645900030879334
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [12, -11, 7, -5, 1] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A252178.P6302645900030879334
 
 namespace A252178
 
@@ -2374,20 +2366,9 @@ namespace A252178
 def P6302645900030879334.Spec : Prop :=
   ∀ n, P6302645900030879334.a n = A252178 (n + 1)
 
-end A252178
-
-/-! ## A252178.P5229348059605843036
-
-`(n+1)^4/6+7*(n+1)^3/3+29*(n+1)²/6+11*(n+1)/3+1`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A252178
-
-/-- `(n+1)^4/6+7*(n+1)^3/3+29*(n+1)²/6+11*(n+1)/3+1` -/
-def P5229348059605843036.Spec : Prop :=
-  ∀ n, P5229348059605843036.a n = (A252178 (n + 1) : ℚ)
+theorem P6302645900030879334.correct : P6302645900030879334.Spec := by
+  intro n
+  simp only [A252178, Nat.add_sub_cancel]
 
 end A252178
 
@@ -2411,6 +2392,29 @@ namespace A252178
 /-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
 def P5712701289408954963.Spec : Prop :=
   ∀ n, P5712701289408954963.a n = A252178 (n + 1)
+
+end A252178
+
+/-! ## A252178.P16151816407763815934
+
+`1/6*(n+1)^4+7/3*(n+1)^3+29/6*(n+1)²+11/3*(n+1)+1`
+-/
+
+namespace A252178.P16151816407763815934
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 6 * ((n + 1) ^ 4 : ℚ) + (7 : ℚ) / 3 * ((n + 1) ^ 3 : ℚ) + (29 : ℚ) / 6 * ((n + 1) ^ 2 : ℚ) + (11 : ℚ) / 3 * (n + 1 : ℚ) + 1
+
+end
+
+end A252178.P16151816407763815934
+
+namespace A252178
+
+/-- `1/6*(n+1)^4+7/3*(n+1)^3+29/6*(n+1)²+11/3*(n+1)+1` -/
+def P16151816407763815934.Spec : Prop :=
+  ∀ n, P16151816407763815934.a n = (A252178 (n + 1) : ℚ)
 
 end A252178
 

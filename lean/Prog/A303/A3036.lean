@@ -2937,6 +2937,35 @@ The programs for A303631, the canonical program `A303631.P10673546494694736776` 
 The definition of A303631 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A303631.P6042473356695462927
+
+`a(n-1)+2*a(n-2)+a(n-4)-a(n-5)` with `a(0)=0, a(1)=1, a(2)=0, a(3)=1, a(4)=0`
+-/
+
+namespace A303631.P6042473356695462927
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 0, 1, 0] fun n a =>
+  a (n - 1) + 2 * a (n - 2) + a (n - 4) - a (n - 5)
+
+end
+
+end A303631.P6042473356695462927
+
+namespace A303631
+
+/-- `a(n-1)+2*a(n-2)+a(n-4)-a(n-5)` -/
+def P6042473356695462927.Spec : Prop :=
+  ∀ n, P6042473356695462927.a n = A303631 (n + 1)
+
+theorem P6042473356695462927.correct : P6042473356695462927.Spec := by
+  intro n
+  simp only [A303631, Nat.add_sub_cancel, A303631.P6042473356695462927.a, A303631.P10673546494694736776.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A303631
+
 /-! ## A303631.P10673546494694736776
 
 `a(n-1)+2*a(n-2)+a(n-4)-a(n-5)` with `a(0)=0, a(1)=1, a(2)=0, a(3)=1, a(4)=0`
@@ -3652,6 +3681,29 @@ def P8063783442538010074.Spec : Prop :=
 
 end A303647
 
+/-! ## A303647.P14896012147101105868
+
+`A301483(n+2)-A195350(n+2)+A195339(n)`
+-/
+
+namespace A303647.P14896012147101105868
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A301483 (n + 2) - A195350 (n + 2) + A195339 n
+
+end
+
+end A303647.P14896012147101105868
+
+namespace A303647
+
+/-- `A301483(n+2)-A195350(n+2)+A195339(n)` -/
+def P14896012147101105868.Spec : Prop :=
+  ∀ n, P14896012147101105868.a n = A303647 (n + 1)
+
+end A303647
+
 /-! ## A303647.P14383650545000775931
 
 `∑[record[Δ[A237988(n)]]]`
@@ -3817,29 +3869,6 @@ namespace A303647
 /-- `Δ[A301483(n+1)-A195350(n)]-A195350(n)` -/
 def P9976907677635885995.Spec : Prop :=
   ∀ n, P9976907677635885995.a n = A303647 (n + 1)
-
-end A303647
-
-/-! ## A303647.P14896012147101105868
-
-`A301483(n+2)-A195350(n+2)+A195339(n)`
--/
-
-namespace A303647.P14896012147101105868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301483 (n + 2) - A195350 (n + 2) + A195339 n
-
-end
-
-end A303647.P14896012147101105868
-
-namespace A303647
-
-/-- `A301483(n+2)-A195350(n+2)+A195339(n)` -/
-def P14896012147101105868.Spec : Prop :=
-  ∀ n, P14896012147101105868.a n = A303647 (n + 1)
 
 end A303647
 

@@ -4720,6 +4720,29 @@ The programs for A339760, the canonical program `A339760.P4038209715128270755` i
 The definition of A339760 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 195 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A339760.P12106243040545995255
+
+`ogf((1+6x-16x^2+24x^3-16x^4)/(1-6x+8x^2+8x^3-16x^4))`
+-/
+
+namespace A339760.P12106243040545995255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 6, -16, 24, -16] [1, -6, 8, 8, -16] n
+
+end
+
+end A339760.P12106243040545995255
+
+namespace A339760
+
+/-- `ogf((1+6x-16x^2+24x^3-16x^4)/(1-6x+8x^2+8x^3-16x^4))` -/
+def P12106243040545995255.Spec : Prop :=
+  ∀ n, P12106243040545995255.a n = A339760 (n + 1)
+
+end A339760
+
 /-! ## A339760.P4038209715128270755
 
 `2^n*A177282(n+1)`
@@ -4817,29 +4840,6 @@ namespace A339760
 /-- `record[A177282(A078898(n))]*A000079(n)` -/
 def P3351778730758197065.Spec : Prop :=
   ∀ n, P3351778730758197065.a n = A339760 (n + 1)
-
-end A339760
-
-/-! ## A339760.P12106243040545995255
-
-`ogf((1+6x-16x^2+24x^3-16x^4)/(1-6x+8x^2+8x^3-16x^4))`
--/
-
-namespace A339760.P12106243040545995255
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 6, -16, 24, -16] [1, -6, 8, 8, -16] n
-
-end
-
-end A339760.P12106243040545995255
-
-namespace A339760
-
-/-- `ogf((1+6x-16x^2+24x^3-16x^4)/(1-6x+8x^2+8x^3-16x^4))` -/
-def P12106243040545995255.Spec : Prop :=
-  ∀ n, P12106243040545995255.a n = A339760 (n + 1)
 
 end A339760
 

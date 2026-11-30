@@ -1215,6 +1215,21 @@ end
 
 end A079006.P7714690572191141125
 
+/-! ## A079006.P10665755655432223883
+
+`A208933(4*n+1)-A215348(4*n+1)`
+-/
+
+namespace A079006.P10665755655432223883
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A208933 (4 * n + 1) - A215348 (4 * n + 1)
+
+end
+
+end A079006.P10665755655432223883
+
 /-! ## A079006.P15657872582924882910
 
 `A127392(n)/2`
@@ -1334,21 +1349,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A079006.P9988345435314902629
-
-/-! ## A079006.P10665755655432223883
-
-`A208933(4*n+1)-A215348(4*n+1)`
--/
-
-namespace A079006.P10665755655432223883
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A208933 (4 * n + 1) - A215348 (4 * n + 1)
-
-end
-
-end A079006.P10665755655432223883
 
 /-! ## A079006.P5840065789884555088
 
@@ -4467,12 +4467,12 @@ end A079043.P7243892272400602824
 /-!
 # A079044: Numbers k such that Sum_{j=0..k} sin(j/Pi) < 0.
 
-The programs for A079044, the canonical program `A079044.P14226253682505345238` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079044 has offset 1).
+The programs for A079044, the canonical program `A079044.P9310845266514396326` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079044 has offset 1).
 
 The definition of A079044 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A079044.P14226253682505345238
+/-! ## A079044.P9310845266514396326
 
 `floor(2*π²*(n+1))`
 
@@ -4482,10 +4482,10 @@ The canonical program, it is in `Seq.B000.C015`.
 namespace A079044
 
 /-- `floor(2*π²*(n+1))` -/
-def P14226253682505345238.Spec : Prop :=
-  ∀ n, P14226253682505345238.a n = A079044 (n + 1)
+def P9310845266514396326.Spec : Prop :=
+  ∀ n, P9310845266514396326.a n = A079044 (n + 1)
 
-theorem P14226253682505345238.correct : P14226253682505345238.Spec := by
+theorem P9310845266514396326.correct : P9310845266514396326.Spec := by
   intro n
   simp only [A079044, Nat.add_sub_cancel]
 
@@ -4514,7 +4514,7 @@ def P16489513169055593184.Spec : Prop :=
 
 theorem P16489513169055593184.correct : P16489513169055593184.Spec := by
   intro n
-  simp only [A079044, Nat.add_sub_cancel, A079044.P16489513169055593184.a, A079044.P14226253682505345238.a, A037085, A037085.P10307067740225399944.a, SequenceMachineLib.memo_apply]
+  simp only [A079044, Nat.add_sub_cancel, A079044.P16489513169055593184.a, A079044.P9310845266514396326.a, A037085, A037085.P10307067740225399944.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 

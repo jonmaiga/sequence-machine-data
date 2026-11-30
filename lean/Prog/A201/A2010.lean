@@ -8542,6 +8542,25 @@ The programs for A201081, the canonical program `A201081.P7926656445555104519` i
 The definition of A201081 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 358 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A201081.P7926656445555104519
+
+`2*a(n-1)-a(n-2)+a(n-3)+a(n-4)` with `a(0)=3, a(1)=7, a(2)=13, a(3)=25`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A201081
+
+/-- `2*a(n-1)-a(n-2)+a(n-3)+a(n-4)` -/
+def P7926656445555104519.Spec : Prop :=
+  ∀ n, P7926656445555104519.a n = A201081 (n + 1)
+
+theorem P7926656445555104519.correct : P7926656445555104519.Spec := by
+  intro n
+  simp only [A201081, Nat.add_sub_cancel]
+
+end A201081
+
 /-! ## A201081.P8185636433040750054
 
 `ogf((3+x+2x^2+3x^3)/(1-2x+x^2-x^3-x^4))`
@@ -8562,25 +8581,6 @@ namespace A201081
 /-- `ogf((3+x+2x^2+3x^3)/(1-2x+x^2-x^3-x^4))` -/
 def P8185636433040750054.Spec : Prop :=
   ∀ n, P8185636433040750054.a n = A201081 (n + 1)
-
-end A201081
-
-/-! ## A201081.P7926656445555104519
-
-`2*a(n-1)-a(n-2)+a(n-3)+a(n-4)` with `a(0)=3, a(1)=7, a(2)=13, a(3)=25`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A201081
-
-/-- `2*a(n-1)-a(n-2)+a(n-3)+a(n-4)` -/
-def P7926656445555104519.Spec : Prop :=
-  ∀ n, P7926656445555104519.a n = A201081 (n + 1)
-
-theorem P7926656445555104519.correct : P7926656445555104519.Spec := by
-  intro n
-  simp only [A201081, Nat.add_sub_cancel]
 
 end A201081
 

@@ -5778,7 +5778,7 @@ end A076639
 
 The programs for A076640, the canonical program `A076640.P16940052079035633537` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A076640 has offset 1).
 
-The definition of A076640 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-A000010(n+1))+1` (program `A076640.P16940052079035633537`, by `A076640.P16940052079035633537.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A076640 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `1+a(n-A000010(n+1))` (program `A076640.P2890691185910199973`, by `A076640.P2890691185910199973.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A076640.P10692691478282624648
@@ -5810,6 +5810,37 @@ theorem P10692691478282624648.correct : P10692691478282624648.Spec := by
 
 end A076640
 
+/-! ## A076640.P2890691185910199973
+
+`1+a(n-A000010(n+1))` with `a(0)=1`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A076640.P2890691185910199973
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  1 + a ((n : ℤ) - A000010 (n + 1)).toNat
+
+end
+
+end A076640.P2890691185910199973
+
+namespace A076640
+
+/-- `1+a(n-A000010(n+1))` -/
+def P2890691185910199973.Spec : Prop :=
+  ∀ n, (P2890691185910199973.a n : ℤ) = A076640 (n + 1)
+
+theorem P2890691185910199973.correct : P2890691185910199973.Spec := by
+  intro n
+  simp only [A076640, Nat.add_sub_cancel, A076640.P2890691185910199973.a, A076640.P16940052079035633537.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A076640
+
 /-! ## A076640.P16940052079035633537
 
 `a(n-A000010(n+1))+1` with `a(0)=1`
@@ -5826,31 +5857,6 @@ def P16940052079035633537.Spec : Prop :=
 theorem P16940052079035633537.correct : P16940052079035633537.Spec := by
   intro n
   simp only [A076640, Nat.add_sub_cancel]
-
-end A076640
-
-/-! ## A076640.P16130336334670160954
-
-`1+a(n-A000010(n+1))` with `a(0)=1, a(1)=2`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A076640.P16130336334670160954
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n a =>
-  1 + a ((n : ℤ) - A000010 (n + 1)).toNat
-
-end
-
-end A076640.P16130336334670160954
-
-namespace A076640
-
-/-- `1+a(n-A000010(n+1))` -/
-def P16130336334670160954.Spec : Prop :=
-  ∀ n, (P16130336334670160954.a n : ℤ) = A076640 (n + 1)
 
 end A076640
 

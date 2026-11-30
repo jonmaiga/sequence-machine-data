@@ -7492,6 +7492,29 @@ The programs for A084351, the canonical program `A084351.P16633846142287889478` 
 The definition of A084351 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A084351.P15852504899142521519
+
+`ogf((1+4x+12x^2+4x^3+18x^4+4x^5+4x^6-3x^8)/(1-2x^4+x^8))`
+-/
+
+namespace A084351.P15852504899142521519
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 4, 12, 4, 18, 4, 4, 0, -3] [1, 0, 0, 0, -2, 0, 0, 0, 1] n
+
+end
+
+end A084351.P15852504899142521519
+
+namespace A084351
+
+/-- `ogf((1+4x+12x^2+4x^3+18x^4+4x^5+4x^6-3x^8)/(1-2x^4+x^8))` -/
+def P15852504899142521519.Spec : Prop :=
+  ∀ n, P15852504899142521519.a n = A084351 (n + 1)
+
+end A084351
+
 /-! ## A084351.P4905152070994464254
 
 `lcm(n+1, 4%record[xor(3, n)])`
@@ -7587,29 +7610,6 @@ namespace A084351
 /-- `4*(n+1)/gcd(4, (n+1)%(n+1)²)` -/
 def P15686723344437412077.Spec : Prop :=
   ∀ n, P15686723344437412077.a n = (A084351 (n + 1) : ℚ)
-
-end A084351
-
-/-! ## A084351.P15852504899142521519
-
-`ogf((1+4x+12x^2+4x^3+18x^4+4x^5+4x^6-3x^8)/(1-2x^4+x^8))`
--/
-
-namespace A084351.P15852504899142521519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 4, 12, 4, 18, 4, 4, 0, -3] [1, 0, 0, 0, -2, 0, 0, 0, 1] n
-
-end
-
-end A084351.P15852504899142521519
-
-namespace A084351
-
-/-- `ogf((1+4x+12x^2+4x^3+18x^4+4x^5+4x^6-3x^8)/(1-2x^4+x^8))` -/
-def P15852504899142521519.Spec : Prop :=
-  ∀ n, P15852504899142521519.a n = A084351 (n + 1)
 
 end A084351
 

@@ -540,48 +540,6 @@ The programs for A135908, the canonical program `A135908.P10742750767115336838` 
 The definition of A135908 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 629 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A135908.P10742750767115336838
-
-`A000792(n)-(char[2]+1)`
-
-The canonical program, it is in `Seq.B001.C006`.
--/
-
-namespace A135908
-
-/-- `A000792(n)-(char[2]+1)` -/
-def P10742750767115336838.Spec : Prop :=
-  ∀ n, P10742750767115336838.a n = A135908 n
-
-theorem P10742750767115336838.correct : P10742750767115336838.Spec := by
-  intro n
-  simp only [A135908]
-
-end A135908
-
-/-! ## A135908.P12126004261172160678
-
-`A300547(A003172(n+2))+A000792(n)`
--/
-
-namespace A135908.P12126004261172160678
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A300547 (A003172 (n + 2)).toNat + A000792 n
-
-end
-
-end A135908.P12126004261172160678
-
-namespace A135908
-
-/-- `A300547(A003172(n+2))+A000792(n)` -/
-def P12126004261172160678.Spec : Prop :=
-  ∀ n, P12126004261172160678.a n = A135908 n
-
-end A135908
-
 /-! ## A135908.P14277073418224897578
 
 `ogf((2x^3+x^4+2x^5-3x^6)/(1-x-3x^3+3x^4))`
@@ -625,6 +583,48 @@ namespace A135908
 /-- `a(n-1)+3*a(n-3)-3*a(n-4)` -/
 def P4518039427378029865.Spec : Prop :=
   ∀ n, P4518039427378029865.a n = A135908 n
+
+end A135908
+
+/-! ## A135908.P10742750767115336838
+
+`A000792(n)-(char[2]+1)`
+
+The canonical program, it is in `Seq.B001.C006`.
+-/
+
+namespace A135908
+
+/-- `A000792(n)-(char[2]+1)` -/
+def P10742750767115336838.Spec : Prop :=
+  ∀ n, P10742750767115336838.a n = A135908 n
+
+theorem P10742750767115336838.correct : P10742750767115336838.Spec := by
+  intro n
+  simp only [A135908]
+
+end A135908
+
+/-! ## A135908.P12126004261172160678
+
+`A300547(A003172(n+2))+A000792(n)`
+-/
+
+namespace A135908.P12126004261172160678
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300547 (A003172 (n + 2)).toNat + A000792 n
+
+end
+
+end A135908.P12126004261172160678
+
+namespace A135908
+
+/-- `A300547(A003172(n+2))+A000792(n)` -/
+def P12126004261172160678.Spec : Prop :=
+  ∀ n, P12126004261172160678.a n = A135908 n
 
 end A135908
 

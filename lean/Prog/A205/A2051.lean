@@ -7425,29 +7425,6 @@ The programs for A205186, the canonical program `A205186.P5184661369533014844` i
 The definition of A205186 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 320 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A205186.P8915790799765913968
-
-`(A184418(3*n+4)+6)*A000079(n)`
--/
-
-namespace A205186.P8915790799765913968
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (A184418 (3 * n + 4) + 6) * A000079 n
-
-end
-
-end A205186.P8915790799765913968
-
-namespace A205186
-
-/-- `(A184418(3*n+4)+6)*A000079(n)` -/
-def P8915790799765913968.Spec : Prop :=
-  ∀ n, P8915790799765913968.a n = A205186 (n + 1)
-
-end A205186
-
 /-! ## A205186.P5980221249686648334
 
 `ogf((16+40x-4x^2-64x^3)/(1-8x^2+16x^4))`
@@ -7490,6 +7467,29 @@ theorem P5184661369533014844.correct : P5184661369533014844.Spec := by
 
 end A205186
 
+/-! ## A205186.P8915790799765913968
+
+`(A184418(3*n+4)+6)*A000079(n)`
+-/
+
+namespace A205186.P8915790799765913968
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A184418 (3 * n + 4) + 6) * A000079 n
+
+end
+
+end A205186.P8915790799765913968
+
+namespace A205186
+
+/-- `(A184418(3*n+4)+6)*A000079(n)` -/
+def P8915790799765913968.Spec : Prop :=
+  ∀ n, P8915790799765913968.a n = A205186 (n + 1)
+
+end A205186
+
 /-! ## A205186.P13272826266563649606
 
 `A205193(∑[4*n]+1)`
@@ -7524,6 +7524,25 @@ The programs for A205187, the canonical program `A205187.P15223913048801798390` 
 The definition of A205187 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 415 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A205187.P15223913048801798390
+
+`3*a(n-2)` with `a(0)=16, a(1)=24`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A205187
+
+/-- `3*a(n-2)` -/
+def P15223913048801798390.Spec : Prop :=
+  ∀ n, (P15223913048801798390.a n : ℤ) = A205187 (n + 1)
+
+theorem P15223913048801798390.correct : P15223913048801798390.Spec := by
+  intro n
+  simp only [A205187, Nat.add_sub_cancel]
+
+end A205187
+
 /-! ## A205187.P11752331061164921742
 
 `ogf((16+24x)/(1-3x^2))`
@@ -7544,25 +7563,6 @@ namespace A205187
 /-- `ogf((16+24x)/(1-3x^2))` -/
 def P11752331061164921742.Spec : Prop :=
   ∀ n, P11752331061164921742.a n = A205187 (n + 1)
-
-end A205187
-
-/-! ## A205187.P15223913048801798390
-
-`3*a(n-2)` with `a(0)=16, a(1)=24`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A205187
-
-/-- `3*a(n-2)` -/
-def P15223913048801798390.Spec : Prop :=
-  ∀ n, (P15223913048801798390.a n : ℤ) = A205187 (n + 1)
-
-theorem P15223913048801798390.correct : P15223913048801798390.Spec := by
-  intro n
-  simp only [A205187, Nat.add_sub_cancel]
 
 end A205187
 

@@ -155,6 +155,35 @@ The programs for A301402, the canonical program `A301402.P5725263456662410360` i
 The definition of A301402 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 111 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301402.P13743060263597679414
+
+`7*a(n-1)+7*a(n-2)` with `a(0)=4, a(1)=32`
+-/
+
+namespace A301402.P13743060263597679414
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [4, 32] fun n a =>
+  7 * a (n - 1) + 7 * a (n - 2)
+
+end
+
+end A301402.P13743060263597679414
+
+namespace A301402
+
+/-- `7*a(n-1)+7*a(n-2)` -/
+def P13743060263597679414.Spec : Prop :=
+  ∀ n, (P13743060263597679414.a n : ℤ) = A301402 (n + 1)
+
+theorem P13743060263597679414.correct : P13743060263597679414.Spec := by
+  intro n
+  simp only [A301402, Nat.add_sub_cancel, A301402.P13743060263597679414.a, A301402.P5725263456662410360.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A301402
+
 /-! ## A301402.P5582873707638005125
 
 `ogf((4+4x)/(1-7x-7x^2))`
@@ -1551,6 +1580,25 @@ The programs for A301438, the canonical program `A301438.P2584885111232426969` i
 The definition of A301438 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 115 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301438.P2584885111232426969
+
+`8*a(n-1)-4*a(n-2)-5*a(n-3)` with `a(0)=4, a(1)=32, a(2)=232`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A301438
+
+/-- `8*a(n-1)-4*a(n-2)-5*a(n-3)` -/
+def P2584885111232426969.Spec : Prop :=
+  ∀ n, P2584885111232426969.a n = A301438 (n + 1)
+
+theorem P2584885111232426969.correct : P2584885111232426969.Spec := by
+  intro n
+  simp only [A301438, Nat.add_sub_cancel]
+
+end A301438
+
 /-! ## A301438.P3565856384954238031
 
 `ogf((4-8x^2)/(1-8x+4x^2+5x^3))`
@@ -1571,25 +1619,6 @@ namespace A301438
 /-- `ogf((4-8x^2)/(1-8x+4x^2+5x^3))` -/
 def P3565856384954238031.Spec : Prop :=
   ∀ n, P3565856384954238031.a n = A301438 (n + 1)
-
-end A301438
-
-/-! ## A301438.P2584885111232426969
-
-`8*a(n-1)-4*a(n-2)-5*a(n-3)` with `a(0)=4, a(1)=32, a(2)=232`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A301438
-
-/-- `8*a(n-1)-4*a(n-2)-5*a(n-3)` -/
-def P2584885111232426969.Spec : Prop :=
-  ∀ n, P2584885111232426969.a n = A301438 (n + 1)
-
-theorem P2584885111232426969.correct : P2584885111232426969.Spec := by
-  intro n
-  simp only [A301438, Nat.add_sub_cancel]
 
 end A301438
 
@@ -3790,32 +3819,6 @@ theorem P3475255687004051054.correct : P3475255687004051054.Spec := by
 
 end A301483
 
-/-! ## A301483.P6931812048455324997
-
-`∑[ogf((-1+x+x^2)/(-1+3x+3x^2+x^3))]`
--/
-
-namespace A301483.P6931812048455324997
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -1, -1] [1, -3, -3, -1] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A301483.P6931812048455324997
-
-namespace A301483
-
-/-- `∑[ogf((-1+x+x^2)/(-1+3x+3x^2+x^3))]` -/
-def P6931812048455324997.Spec : Prop :=
-  ∀ n, P6931812048455324997.a n = A301483 (n + 1)
-
-end A301483
-
 /-! ## A301483.P12144330137627558908
 
 `ogf((1-x-x^2)/(1-4x+2x^3+x^4))`
@@ -3859,6 +3862,32 @@ namespace A301483
 /-- `4*a(n-1)-2*a(n-3)-a(n-4)` -/
 def P12044537443377731643.Spec : Prop :=
   ∀ n, P12044537443377731643.a n = A301483 (n + 1)
+
+end A301483
+
+/-! ## A301483.P6931812048455324997
+
+`∑[ogf((-1+x+x^2)/(-1+3x+3x^2+x^3))]`
+-/
+
+namespace A301483.P6931812048455324997
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -1, -1] [1, -3, -3, -1] n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A301483.P6931812048455324997
+
+namespace A301483
+
+/-- `∑[ogf((-1+x+x^2)/(-1+3x+3x^2+x^3))]` -/
+def P6931812048455324997.Spec : Prop :=
+  ∀ n, P6931812048455324997.a n = A301483 (n + 1)
 
 end A301483
 

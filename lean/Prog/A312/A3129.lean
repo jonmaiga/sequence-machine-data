@@ -4840,34 +4840,6 @@ The programs for A312928, the canonical program `A312928.P657395255871882406` is
 The definition of A312928 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A312928.P6941310670126992060
-
-`∑[floor(a(n-5))]` with `a(0)=1, a(1)=3, a(2)=5, a(3)=4, a(4)=5, a(5)=4, a(6)=4`
-
-`floor` is left out, it is the identity on integers.
--/
-
-namespace A312928.P6941310670126992060
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 5, 4, 5, 4, 4] fun n f1 =>
-  f1 (n - 5)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A312928.P6941310670126992060
-
-namespace A312928
-
-/-- `∑[floor(a(n-5))]` -/
-def P6941310670126992060.Spec : Prop :=
-  ∀ n, (P6941310670126992060.a n : ℤ) = A312928 n
-
-end A312928
-
 /-! ## A312928.P6611231323133495049
 
 `ogf((1+3x+5x^2+4x^3+5x^4+3x^5+x^6)/(1-x-x^5+x^6))`
@@ -4907,6 +4879,34 @@ def P657395255871882406.Spec : Prop :=
 theorem P657395255871882406.correct : P657395255871882406.Spec := by
   intro n
   simp only [A312928]
+
+end A312928
+
+/-! ## A312928.P6941310670126992060
+
+`∑[floor(a(n-5))]` with `a(0)=1, a(1)=3, a(2)=5, a(3)=4, a(4)=5, a(5)=4, a(6)=4`
+
+`floor` is left out, it is the identity on integers.
+-/
+
+namespace A312928.P6941310670126992060
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 5, 4, 5, 4, 4] fun n f1 =>
+  f1 (n - 5)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A312928.P6941310670126992060
+
+namespace A312928
+
+/-- `∑[floor(a(n-5))]` -/
+def P6941310670126992060.Spec : Prop :=
+  ∀ n, (P6941310670126992060.a n : ℤ) = A312928 n
 
 end A312928
 
@@ -7883,29 +7883,6 @@ The programs for A312943, the canonical program `A312943.P15149972139158582154` 
 The definition of A312943 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A312943.P1974157453204007404
-
-`a(n-1)+dr(xor(4, 27*n))` with `a(0)=1, a(1)=4`
--/
-
-namespace A312943.P1974157453204007404
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 4] fun n a =>
-  a (n - 1) + SequenceMachineLib.digitalRoot (Nat.xor 4 (27 * n) : ℤ)
-
-end
-
-end A312943.P1974157453204007404
-
-namespace A312943
-
-/-- `a(n-1)+dr(xor(4, 27*n))` -/
-def P1974157453204007404.Spec : Prop :=
-  ∀ n, (P1974157453204007404.a n : ℤ) = A312943 n
-
-end A312943
-
 /-! ## A312943.P1689994132082726825
 
 `ogf((1+2x+2x^2-x^3+2x^4+2x^5+x^6)/(1-2x+x^2+x^4-2x^5+x^6))`
@@ -7945,6 +7922,29 @@ def P15149972139158582154.Spec : Prop :=
 theorem P15149972139158582154.correct : P15149972139158582154.Spec := by
   intro n
   simp only [A312943]
+
+end A312943
+
+/-! ## A312943.P1974157453204007404
+
+`a(n-1)+dr(xor(4, 27*n))` with `a(0)=1, a(1)=4`
+-/
+
+namespace A312943.P1974157453204007404
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 4] fun n a =>
+  a (n - 1) + SequenceMachineLib.digitalRoot (Nat.xor 4 (27 * n) : ℤ)
+
+end
+
+end A312943.P1974157453204007404
+
+namespace A312943
+
+/-- `a(n-1)+dr(xor(4, 27*n))` -/
+def P1974157453204007404.Spec : Prop :=
+  ∀ n, (P1974157453204007404.a n : ℤ) = A312943 n
 
 end A312943
 

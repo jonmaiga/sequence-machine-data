@@ -7059,6 +7059,52 @@ The programs for A275673, the canonical program `A275673.P8836593917224760115` i
 The definition of A275673 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A275673.P7344590460620698768
+
+`ogf((1-x^6+x^7)/(1-2x+x^2-x^6+2x^7-x^8))`
+-/
+
+namespace A275673.P7344590460620698768
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 0, 0, 0, 0, -1, 1] [1, -2, 1, 0, 0, 0, -1, 2, -1] n
+
+end
+
+end A275673.P7344590460620698768
+
+namespace A275673
+
+/-- `ogf((1-x^6+x^7)/(1-2x+x^2-x^6+2x^7-x^8))` -/
+def P7344590460620698768.Spec : Prop :=
+  ∀ n, P7344590460620698768.a n = A275673 (n + 1)
+
+end A275673
+
+/-! ## A275673.P17547338023134642055
+
+`2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` with `a(0)=1, a(1)=2, a(2)=3, a(3)=4, a(4)=5, a(5)=6, a(6)=7, a(7)=9`
+-/
+
+namespace A275673.P17547338023134642055
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 3, 4, 5, 6, 7, 9] fun n a =>
+  2 * a (n - 1) - a (n - 2) + a (n - 6) - 2 * a (n - 7) + a (n - 8)
+
+end
+
+end A275673.P17547338023134642055
+
+namespace A275673
+
+/-- `2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` -/
+def P17547338023134642055.Spec : Prop :=
+  ∀ n, P17547338023134642055.a n = A275673 (n + 1)
+
+end A275673
+
 /-! ## A275673.P8836593917224760115
 
 `1+∑[ceil(n/6)]`
@@ -7167,29 +7213,6 @@ namespace A275673
 /-- `a(n-1)-floor((n/2-n)/3)` -/
 def P8425355220321933003.Spec : Prop :=
   ∀ n, P8425355220321933003.a n = A275673 (n + 1)
-
-end A275673
-
-/-! ## A275673.P7344590460620698768
-
-`ogf((1-x^6+x^7)/(1-2x+x^2-x^6+2x^7-x^8))`
--/
-
-namespace A275673.P7344590460620698768
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, 0, 0, 0, 0, -1, 1] [1, -2, 1, 0, 0, 0, -1, 2, -1] n
-
-end
-
-end A275673.P7344590460620698768
-
-namespace A275673
-
-/-- `ogf((1-x^6+x^7)/(1-2x+x^2-x^6+2x^7-x^8))` -/
-def P7344590460620698768.Spec : Prop :=
-  ∀ n, P7344590460620698768.a n = A275673 (n + 1)
 
 end A275673
 
@@ -7546,29 +7569,6 @@ namespace A275673
 /-- `fp[sqrt(12*n)-3]` -/
 def P16109498361467193360.Spec : Prop :=
   ∀ n, (P16109498361467193360.a n : ℤ) = A275673 (n + 1)
-
-end A275673
-
-/-! ## A275673.P15694973898731817716
-
-`A183220(a(n-1))` with `a(0)=1`
--/
-
-namespace A275673.P15694973898731817716
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A183220 (a (n - 1)).toNat
-
-end
-
-end A275673.P15694973898731817716
-
-namespace A275673
-
-/-- `A183220(a(n-1))` -/
-def P15694973898731817716.Spec : Prop :=
-  ∀ n, P15694973898731817716.a n = A275673 (n + 1)
 
 end A275673
 

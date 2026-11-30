@@ -852,6 +852,29 @@ def P1604492445392074478.Spec : Prop :=
 
 end A197424
 
+/-! ## A197424.P1906809472934078252
+
+`A189145(2*n+3)`
+-/
+
+namespace A197424.P1906809472934078252
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A189145 (2 * n + 3)
+
+end
+
+end A197424.P1906809472934078252
+
+namespace A197424
+
+/-- `A189145(2*n+3)` -/
+def P1906809472934078252.Spec : Prop :=
+  ∀ n, P1906809472934078252.a n = A197424 n
+
+end A197424
+
 /-! ## A197424.P967390223905687212
 
 `record[2*(a(n-1)+a(n-2))-a(n-3)]²` with `a(0)=2, a(1)=0, a(2)=1, a(3)=2`
@@ -956,29 +979,6 @@ namespace A197424
 /-- `Δ[Δ[A080145(n)]]²` -/
 def P4870717697610626830.Spec : Prop :=
   ∀ n, P4870717697610626830.a n = A197424 n
-
-end A197424
-
-/-! ## A197424.P1906809472934078252
-
-`A189145(2*n+3)`
--/
-
-namespace A197424.P1906809472934078252
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A189145 (2 * n + 3)
-
-end
-
-end A197424.P1906809472934078252
-
-namespace A197424
-
-/-- `A189145(2*n+3)` -/
-def P1906809472934078252.Spec : Prop :=
-  ∀ n, P1906809472934078252.a n = A197424 n
 
 end A197424
 
@@ -3677,6 +3677,35 @@ namespace A197497
 /-- `ogf((1+7x^2-3x^3)/(1-x-x^2-2x^3+x^4))` -/
 def P13692600752757414787.Spec : Prop :=
   ∀ n, P13692600752757414787.a n = A197497 (n + 1)
+
+end A197497
+
+/-! ## A197497.P3053348234417502537
+
+`a(n-1)+a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=1, a(1)=1, a(2)=9, a(3)=9`
+-/
+
+namespace A197497.P3053348234417502537
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 9, 9] fun n a =>
+  a (n - 1) + a (n - 2) + 2 * a (n - 3) - a (n - 4)
+
+end
+
+end A197497.P3053348234417502537
+
+namespace A197497
+
+/-- `a(n-1)+a(n-2)+2*a(n-3)-a(n-4)` -/
+def P3053348234417502537.Spec : Prop :=
+  ∀ n, P3053348234417502537.a n = A197497 (n + 1)
+
+theorem P3053348234417502537.correct : P3053348234417502537.Spec := by
+  intro n
+  simp only [A197497, Nat.add_sub_cancel, A197497.P3053348234417502537.a, A197497.P10955437317375094330.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
 
 end A197497
 

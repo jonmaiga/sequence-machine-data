@@ -835,20 +835,20 @@ end A376112.P5843125819943857427
 The programs for A376114, there is no canonical definition to state claims against.
 -/
 
-/-! ## A376114.P15238849655952895223
+/-! ## A376114.P11473841330973342290
 
-`A181795(1+n)/2`
+`A181795(n+1)/2`
 -/
 
-namespace A376114.P15238849655952895223
+namespace A376114.P11473841330973342290
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A181795 (1 + n) : ℚ) / 2
+  (A181795 (n + 1) : ℚ) / 2
 
 end
 
-end A376114.P15238849655952895223
+end A376114.P11473841330973342290
 
 /-! ## A376114.P13921201253083461203
 

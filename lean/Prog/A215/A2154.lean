@@ -33,6 +33,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -3644,6 +3645,25 @@ The programs for A215448, the canonical program `A215448.P9384846522557923361` i
 The definition of A215448 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 220 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A215448.P9384846522557923361
+
+`3*a(n-1)-a(n-3)` with `a(0)=1, a(1)=0, a(2)=2`
+
+The canonical program, it is in `Seq.B000.C035`.
+-/
+
+namespace A215448
+
+/-- `3*a(n-1)-a(n-3)` -/
+def P9384846522557923361.Spec : Prop :=
+  ∀ n, P9384846522557923361.a n = A215448 n
+
+theorem P9384846522557923361.correct : P9384846522557923361.Spec := by
+  intro n
+  simp only [A215448]
+
+end A215448
+
 /-! ## A215448.P8417274496774263333
 
 `ogf((1-3x+2x^2)/(1-3x+x^3))`
@@ -3664,25 +3684,6 @@ namespace A215448
 /-- `ogf((1-3x+2x^2)/(1-3x+x^3))` -/
 def P8417274496774263333.Spec : Prop :=
   ∀ n, P8417274496774263333.a n = A215448 n
-
-end A215448
-
-/-! ## A215448.P9384846522557923361
-
-`3*a(n-1)-a(n-3)` with `a(0)=1, a(1)=0, a(2)=2`
-
-The canonical program, it is in `Seq.B000.C035`.
--/
-
-namespace A215448
-
-/-- `3*a(n-1)-a(n-3)` -/
-def P9384846522557923361.Spec : Prop :=
-  ∀ n, P9384846522557923361.a n = A215448 n
-
-theorem P9384846522557923361.correct : P9384846522557923361.Spec := by
-  intro n
-  simp only [A215448]
 
 end A215448
 

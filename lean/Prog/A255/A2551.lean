@@ -276,25 +276,6 @@ The programs for A255108, the canonical program `A255108.P11137238212846088843` 
 The definition of A255108 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A255108.P11137238212846088843
-
-`∑[∑[∑[∑[n+3]]+1]+2]+3`
-
-The canonical program, it is in `Seq.B000.C040`.
--/
-
-namespace A255108
-
-/-- `∑[∑[∑[∑[n+3]]+1]+2]+3` -/
-def P11137238212846088843.Spec : Prop :=
-  ∀ n, (P11137238212846088843.a n : ℤ) = A255108 (n + 1)
-
-theorem P11137238212846088843.correct : P11137238212846088843.Spec := by
-  intro n
-  simp only [A255108, Nat.add_sub_cancel]
-
-end A255108
-
 /-! ## A255108.P2687050997998998743
 
 `ogf((9-28x+45x^2-39x^3+17x^4-3x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
@@ -315,6 +296,25 @@ namespace A255108
 /-- `ogf((9-28x+45x^2-39x^3+17x^4-3x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))` -/
 def P2687050997998998743.Spec : Prop :=
   ∀ n, P2687050997998998743.a n = A255108 (n + 1)
+
+end A255108
+
+/-! ## A255108.P11137238212846088843
+
+`∑[∑[∑[∑[n+3]]+1]+2]+3`
+
+The canonical program, it is in `Seq.B000.C040`.
+-/
+
+namespace A255108
+
+/-- `∑[∑[∑[∑[n+3]]+1]+2]+3` -/
+def P11137238212846088843.Spec : Prop :=
+  ∀ n, (P11137238212846088843.a n : ℤ) = A255108 (n + 1)
+
+theorem P11137238212846088843.correct : P11137238212846088843.Spec := by
+  intro n
+  simp only [A255108, Nat.add_sub_cancel]
 
 end A255108
 
@@ -4997,26 +4997,32 @@ def P2083327497667657734.Spec : Prop :=
 
 end A255165
 
-/-! ## A255165.P3654824097524606728
+/-! ## A255165.P17053047145035925291
 
-`A089361(1+n)+n`
+`A089361(n+1)+n`
 -/
 
-namespace A255165.P3654824097524606728
+namespace A255165.P17053047145035925291
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A089361 (1 + n) + (n : ℤ)
+  A089361 (n + 1) + (n : ℤ)
 
 end
 
-end A255165.P3654824097524606728
+end A255165.P17053047145035925291
 
 namespace A255165
 
-/-- `A089361(1+n)+n` -/
-def P3654824097524606728.Spec : Prop :=
-  ∀ n, P3654824097524606728.a n = A255165 (n + 1)
+/-- `A089361(n+1)+n` -/
+def P17053047145035925291.Spec : Prop :=
+  ∀ n, P17053047145035925291.a n = A255165 (n + 1)
+
+theorem P17053047145035925291.correct : P17053047145035925291.Spec := by
+  intro n
+  simp only [A255165, Nat.add_sub_cancel, A255165.P17053047145035925291.a, A255165.P14114084822709087673.f1, A255165.P14114084822709087673.a, A089361, A089361.P8455572977291173497.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A255165
 

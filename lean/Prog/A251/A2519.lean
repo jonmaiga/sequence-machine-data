@@ -1568,6 +1568,29 @@ def P13307904977839819185.Spec : Prop :=
 
 end A251928
 
+/-! ## A251928.P6720079893335581491
+
+`4*a(n-1)-6*a(n-2)+6*a(n-3)-4*a(n-4)` with `a(0)=5, a(1)=10, a(2)=18, a(3)=34`
+-/
+
+namespace A251928.P6720079893335581491
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [5, 10, 18, 34] fun n a =>
+  4 * a (n - 1) - 6 * a (n - 2) + 6 * a (n - 3) - 4 * a (n - 4)
+
+end
+
+end A251928.P6720079893335581491
+
+namespace A251928
+
+/-- `4*a(n-1)-6*a(n-2)+6*a(n-3)-4*a(n-4)` -/
+def P6720079893335581491.Spec : Prop :=
+  ∀ n, P6720079893335581491.a n = A251928 (n + 1)
+
+end A251928
+
 /-! ## A251928.P15244553157165878968
 
 `A077943(n)+2^(n+2)`
@@ -1711,29 +1734,6 @@ namespace A251928
 /-- `A000079(n+2)+∑[A122788(n+1)]` -/
 def P11177107071865779261.Spec : Prop :=
   ∀ n, P11177107071865779261.a n = A251928 (n + 1)
-
-end A251928
-
-/-! ## A251928.P6720079893335581491
-
-`4*a(n-1)-6*a(n-2)+6*a(n-3)-4*a(n-4)` with `a(0)=5, a(1)=10, a(2)=18, a(3)=34`
--/
-
-namespace A251928.P6720079893335581491
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5, 10, 18, 34] fun n a =>
-  4 * a (n - 1) - 6 * a (n - 2) + 6 * a (n - 3) - 4 * a (n - 4)
-
-end
-
-end A251928.P6720079893335581491
-
-namespace A251928
-
-/-- `4*a(n-1)-6*a(n-2)+6*a(n-3)-4*a(n-4)` -/
-def P6720079893335581491.Spec : Prop :=
-  ∀ n, P6720079893335581491.a n = A251928 (n + 1)
 
 end A251928
 
@@ -1986,7 +1986,7 @@ end A251934.P12526663671693045842
 /-!
 # A251936: Number of length 2+2 0..n arrays with the sum of the maximum minus the median of adjacent triples multiplied by some arrangement of +-1 equal to zero.
 
-The programs for A251936, the canonical program `A251936.P593543211679927712` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A251936 has offset 1).
+The programs for A251936, the canonical program `A251936.P9599235335624336336` is in `Seq.B000.C039`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A251936 has offset 1).
 
 The definition of A251936 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1994,17 +1994,9 @@ The definition of A251936 is `conjectured`: the Lean definition is a formula tha
 /-! ## A251936.P9599235335624336336
 
 `ogf((10-7x+5x^2-5x^3+x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C039`.
 -/
-
-namespace A251936.P9599235335624336336
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [10, -7, 5, -5, 1] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A251936.P9599235335624336336
 
 namespace A251936
 
@@ -2012,20 +2004,9 @@ namespace A251936
 def P9599235335624336336.Spec : Prop :=
   ∀ n, P9599235335624336336.a n = A251936 (n + 1)
 
-end A251936
-
-/-! ## A251936.P593543211679927712
-
-`(n+1)^4/6+7*(n+1)^3/3+23*(n+1)²/6+8*(n+1)/3+1`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A251936
-
-/-- `(n+1)^4/6+7*(n+1)^3/3+23*(n+1)²/6+8*(n+1)/3+1` -/
-def P593543211679927712.Spec : Prop :=
-  ∀ n, P593543211679927712.a n = (A251936 (n + 1) : ℚ)
+theorem P9599235335624336336.correct : P9599235335624336336.Spec := by
+  intro n
+  simp only [A251936, Nat.add_sub_cancel]
 
 end A251936
 
@@ -2049,6 +2030,29 @@ namespace A251936
 /-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
 def P1853242683888625401.Spec : Prop :=
   ∀ n, P1853242683888625401.a n = A251936 (n + 1)
+
+end A251936
+
+/-! ## A251936.P5182104897030764158
+
+`1/6*(n+1)^4+7/3*(n+1)^3+23/6*(n+1)²+8/3*(n+1)+1`
+-/
+
+namespace A251936.P5182104897030764158
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 6 * ((n + 1) ^ 4 : ℚ) + (7 : ℚ) / 3 * ((n + 1) ^ 3 : ℚ) + (23 : ℚ) / 6 * ((n + 1) ^ 2 : ℚ) + (8 : ℚ) / 3 * (n + 1 : ℚ) + 1
+
+end
+
+end A251936.P5182104897030764158
+
+namespace A251936
+
+/-- `1/6*(n+1)^4+7/3*(n+1)^3+23/6*(n+1)²+8/3*(n+1)+1` -/
+def P5182104897030764158.Spec : Prop :=
+  ∀ n, P5182104897030764158.a n = (A251936 (n + 1) : ℚ)
 
 end A251936
 

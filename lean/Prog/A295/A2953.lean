@@ -6800,6 +6800,21 @@ end A295338.P8631818873305559036
 The programs for A295339, there is no canonical definition to state claims against.
 -/
 
+/-! ## A295339.P343090442929565139
+
+`A072895(n+1)-2`
+-/
+
+namespace A295339.P343090442929565139
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072895 (n + 1) - 2
+
+end
+
+end A295339.P343090442929565139
+
 /-! ## A295339.P5674756354817698057
 
 `∑[A296179(1+n)]`
@@ -6832,21 +6847,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A295339.P7299560002053393191
-
-/-! ## A295339.P343090442929565139
-
-`A072895(n+1)-2`
--/
-
-namespace A295339.P343090442929565139
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A072895 (n + 1) - 2
-
-end
-
-end A295339.P343090442929565139
 
 /-! ## A295339.P9111966121157746625
 

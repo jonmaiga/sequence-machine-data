@@ -12692,12 +12692,12 @@ end A047871.P349544700248103988
 /-!
 # A047872: a(n) = floor(abs(B(2*n + 2)/B(2*n))) where B(n) is the n-th Bernoulli number.
 
-The programs for A047872, the canonical program `A047872.P8992249102371300441` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047872 has offset 0).
+The programs for A047872, the canonical program `A047872.P15602234687956760883` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047872 has offset 0).
 
 The definition of A047872 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A047872.P8992249102371300441
+/-! ## A047872.P15602234687956760883
 
 `floor((n+1)*(2*n+1)/(2*π²))`
 
@@ -12707,10 +12707,10 @@ The canonical program, it is in `Seq.B000.C010`.
 namespace A047872
 
 /-- `floor((n+1)*(2*n+1)/(2*π²))` -/
-def P8992249102371300441.Spec : Prop :=
-  ∀ n, P8992249102371300441.a n = A047872 n
+def P15602234687956760883.Spec : Prop :=
+  ∀ n, P15602234687956760883.a n = A047872 n
 
-theorem P8992249102371300441.correct : P8992249102371300441.Spec := by
+theorem P15602234687956760883.correct : P15602234687956760883.Spec := by
   intro n
   simp only [A047872]
 

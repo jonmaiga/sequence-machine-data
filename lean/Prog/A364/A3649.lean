@@ -1793,14 +1793,14 @@ end A364917.P3399308100503308453
 /-!
 # A364918: a(1) = 1; for n >= 2, a(n) = a(n - GCD(n - 1, a(n - 1))) + GCD(n, a(n - 1)).
 
-The programs for A364918, the canonical program `A364918.P12952797681925947801` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A364918 has offset 1).
+The programs for A364918, the canonical program `A364918.P14341669635456222547` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A364918 has offset 1).
 
-The definition of A364918 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-gcd(n, a(n-1)))+gcd(n+1, a(n-1))` (program `A364918.P12952797681925947801`, by `A364918.P12952797681925947801.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A364918 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-gcd(n, a(n-1)))+gcd(n+1, a(n-1))` (program `A364918.P14341669635456222547`, by `A364918.P14341669635456222547.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A364918.P12952797681925947801
+/-! ## A364918.P14341669635456222547
 
-`a(n-gcd(n, a(n-1)))+gcd(n+1, a(n-1))` with `a(0)=1`
+`a(n-gcd(n, a(n-1)))+gcd(n+1, a(n-1))` with `a(0)=1, a(1)=2`
 
 The canonical program, it is in `Seq.B000.C049`.
 -/
@@ -1808,10 +1808,10 @@ The canonical program, it is in `Seq.B000.C049`.
 namespace A364918
 
 /-- `a(n-gcd(n, a(n-1)))+gcd(n+1, a(n-1))` -/
-def P12952797681925947801.Spec : Prop :=
-  ∀ n, (P12952797681925947801.a n : ℤ) = A364918 (n + 1)
+def P14341669635456222547.Spec : Prop :=
+  ∀ n, (P14341669635456222547.a n : ℤ) = A364918 (n + 1)
 
-theorem P12952797681925947801.correct : P12952797681925947801.Spec := by
+theorem P14341669635456222547.correct : P14341669635456222547.Spec := by
   intro n
   simp only [A364918, Nat.add_sub_cancel]
 
@@ -3250,6 +3250,35 @@ The programs for A364933, the canonical program `A364933.P7847543960833524069` i
 
 The definition of A364933 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A364933.P10398979988492208946
+
+`A057859(n+1)-A008472(n+1)-1`
+-/
+
+namespace A364933.P10398979988492208946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057859 (n + 1) - A008472 (n + 1) - 1
+
+end
+
+end A364933.P10398979988492208946
+
+namespace A364933
+
+/-- `A057859(n+1)-A008472(n+1)-1` -/
+def P10398979988492208946.Spec : Prop :=
+  ∀ n, P10398979988492208946.a n = A364933 (n + 1)
+
+theorem P10398979988492208946.correct : P10398979988492208946.Spec := by
+  intro n
+  simp only [A364933, Nat.add_sub_cancel, A364933.P10398979988492208946.a, A364933.P7847543960833524069.a, A008472, A008472.P6567490011312877583.f1, A008472.P6567490011312877583.a, A055631, A055631.P8885936990558110793.a, A057859, A057859.P5441024818850006693.a, A109606, A109606.P2415810041766612210.a, A000010, A000010.P4673923239450215316.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
+end A364933
 
 /-! ## A364933.P9047010097103870133
 

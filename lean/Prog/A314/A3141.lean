@@ -14245,29 +14245,6 @@ The programs for A314161, the canonical program `A314161.P400528877634276167` is
 The definition of A314161 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2259 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A314161.P16117186234750660812
-
-`a(n-1)+dr(xor(4, 27*n))+1` with `a(0)=1, a(1)=5`
--/
-
-namespace A314161.P16117186234750660812
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 5] fun n a =>
-  a (n - 1) + SequenceMachineLib.digitalRoot (Nat.xor 4 (27 * n) : ℤ) + 1
-
-end
-
-end A314161.P16117186234750660812
-
-namespace A314161
-
-/-- `a(n-1)+dr(xor(4, 27*n))+1` -/
-def P16117186234750660812.Spec : Prop :=
-  ∀ n, (P16117186234750660812.a n : ℤ) = A314161 n
-
-end A314161
-
 /-! ## A314161.P15778946037921797750
 
 `ogf((1+3x+2x^2-x^3+2x^4+3x^5+x^6)/(1-2x+x^2+x^4-2x^5+x^6))`
@@ -14307,6 +14284,29 @@ def P400528877634276167.Spec : Prop :=
 theorem P400528877634276167.correct : P400528877634276167.Spec := by
   intro n
   simp only [A314161]
+
+end A314161
+
+/-! ## A314161.P16117186234750660812
+
+`a(n-1)+dr(xor(4, 27*n))+1` with `a(0)=1, a(1)=5`
+-/
+
+namespace A314161.P16117186234750660812
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 5] fun n a =>
+  a (n - 1) + SequenceMachineLib.digitalRoot (Nat.xor 4 (27 * n) : ℤ) + 1
+
+end
+
+end A314161.P16117186234750660812
+
+namespace A314161
+
+/-- `a(n-1)+dr(xor(4, 27*n))+1` -/
+def P16117186234750660812.Spec : Prop :=
+  ∀ n, (P16117186234750660812.a n : ℤ) = A314161 n
 
 end A314161
 

@@ -1884,6 +1884,21 @@ end A327118.P9798918534585397191
 The programs for A327119, there is no canonical definition to state claims against.
 -/
 
+/-! ## A327119.P17469288763094202365
+
+`A004442(A327420(n))`
+-/
+
+namespace A327119.P17469288763094202365
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004442 (A327420 n).toNat
+
+end
+
+end A327119.P17469288763094202365
+
 /-! ## A327119.P14798201590885646977
 
 `xor(1, A327420(n))`
@@ -1916,21 +1931,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A327119.P5884259175974455192
-
-/-! ## A327119.P17469288763094202365
-
-`A004442(A327420(n))`
--/
-
-namespace A327119.P17469288763094202365
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A004442 (A327420 n).toNat
-
-end
-
-end A327119.P17469288763094202365
 
 /-! ## A327119.P16827941389647439471
 
@@ -2434,6 +2434,32 @@ theorem P6146272412047072646.correct : P6146272412047072646.Spec := by
 
 end A327123
 
+/-! ## A327123.P3339005267700290626
+
+`∑{#}[n, sin(gcd(#+1, n+1)*π/2)]`
+-/
+
+namespace A327123.P3339005267700290626
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), Real.sin ((Nat.gcd (k + 1) (n + 1) : ℝ) * Real.pi / 2)
+
+end
+
+end A327123.P3339005267700290626
+
+namespace A327123
+
+/-- `∑{#}[n, sin(gcd(#+1, n+1)*π/2)]` -/
+def P3339005267700290626.Spec : Prop :=
+  ∀ n, P3339005267700290626.a n = (A327123 (n + 1) : ℝ)
+
+end A327123
+
 /-! ## A327123.P6932937114801271765
 
 `∑{d}[n+1, (n+1)/#*A275966(#)]`
@@ -2743,32 +2769,6 @@ namespace A327123
 /-- `∑{d}[n+1, A185276(#)*A359101((n+1)/#)]` -/
 def P12001336218865897107.Spec : Prop :=
   ∀ n, P12001336218865897107.a n = A327123 (n + 1)
-
-end A327123
-
-/-! ## A327123.P3339005267700290626
-
-`∑{#}[n, sin(gcd(#+1, n+1)*π/2)]`
--/
-
-namespace A327123.P3339005267700290626
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), Real.sin ((Nat.gcd (k + 1) (n + 1) : ℝ) * Real.pi / 2)
-
-end
-
-end A327123.P3339005267700290626
-
-namespace A327123
-
-/-- `∑{#}[n, sin(gcd(#+1, n+1)*π/2)]` -/
-def P3339005267700290626.Spec : Prop :=
-  ∀ n, P3339005267700290626.a n = (A327123 (n + 1) : ℝ)
 
 end A327123
 

@@ -10223,32 +10223,6 @@ The programs for A124999, the canonical program `A124999.P9159828767988104326` i
 The definition of A124999 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 150 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A124999.P10496650324249533111
-
-`∑[ogf((-1+x^2+6x^3)/(-1+4x+3x^2))]`
--/
-
-namespace A124999.P10496650324249533111
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, -1, -6] [1, -4, -3] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A124999.P10496650324249533111
-
-namespace A124999
-
-/-- `∑[ogf((-1+x^2+6x^3)/(-1+4x+3x^2))]` -/
-def P10496650324249533111.Spec : Prop :=
-  ∀ n, P10496650324249533111.a n = A124999 n
-
-end A124999
-
 /-! ## A124999.P6428027544240212896
 
 `ogf((1-x^2-6x^3)/(1-5x+x^2+3x^3))`
@@ -10288,6 +10262,32 @@ def P9159828767988104326.Spec : Prop :=
 theorem P9159828767988104326.correct : P9159828767988104326.Spec := by
   intro n
   simp only [A124999]
+
+end A124999
+
+/-! ## A124999.P10496650324249533111
+
+`∑[ogf((-1+x^2+6x^3)/(-1+4x+3x^2))]`
+-/
+
+namespace A124999.P10496650324249533111
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, -1, -6] [1, -4, -3] n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A124999.P10496650324249533111
+
+namespace A124999
+
+/-- `∑[ogf((-1+x^2+6x^3)/(-1+4x+3x^2))]` -/
+def P10496650324249533111.Spec : Prop :=
+  ∀ n, P10496650324249533111.a n = A124999 n
 
 end A124999
 

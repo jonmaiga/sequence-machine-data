@@ -15595,25 +15595,6 @@ The programs for A099590, the canonical program `A099590.P17229970317893452470` 
 The definition of A099590 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 324 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A099590.P17229970317893452470
-
-`A038608(∑[A001057(n+1)])+A001787(n+1)`
-
-The canonical program, it is in `Seq.B001.C004`.
--/
-
-namespace A099590
-
-/-- `A038608(∑[A001057(n+1)])+A001787(n+1)` -/
-def P17229970317893452470.Spec : Prop :=
-  ∀ n, P17229970317893452470.a n = A099590 (n + 1)
-
-theorem P17229970317893452470.correct : P17229970317893452470.Spec := by
-  intro n
-  simp only [A099590, Nat.add_sub_cancel]
-
-end A099590
-
 /-! ## A099590.P11077436493992011455
 
 `ogf((4x-2x^2+x^4)/(1-4x+6x^2-8x^3+9x^4-4x^5+4x^6))`
@@ -15634,6 +15615,25 @@ namespace A099590
 /-- `ogf((4x-2x^2+x^4)/(1-4x+6x^2-8x^3+9x^4-4x^5+4x^6))` -/
 def P11077436493992011455.Spec : Prop :=
   ∀ n, P11077436493992011455.a n = A099590 (n + 1)
+
+end A099590
+
+/-! ## A099590.P17229970317893452470
+
+`A038608(∑[A001057(n+1)])+A001787(n+1)`
+
+The canonical program, it is in `Seq.B001.C004`.
+-/
+
+namespace A099590
+
+/-- `A038608(∑[A001057(n+1)])+A001787(n+1)` -/
+def P17229970317893452470.Spec : Prop :=
+  ∀ n, P17229970317893452470.a n = A099590 (n + 1)
+
+theorem P17229970317893452470.correct : P17229970317893452470.Spec := by
+  intro n
+  simp only [A099590, Nat.add_sub_cancel]
 
 end A099590
 

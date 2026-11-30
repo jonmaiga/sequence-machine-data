@@ -1298,6 +1298,35 @@ def P14933735981393701027.Spec : Prop :=
 
 end A238923
 
+/-! ## A238923.P7997719192643263209
+
+`3*a(n-1)+3*a(n-2)` with `a(0)=12, a(1)=36`
+-/
+
+namespace A238923.P7997719192643263209
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [12, 36] fun n a =>
+  3 * a (n - 1) + 3 * a (n - 2)
+
+end
+
+end A238923.P7997719192643263209
+
+namespace A238923
+
+/-- `3*a(n-1)+3*a(n-2)` -/
+def P7997719192643263209.Spec : Prop :=
+  ∀ n, (P7997719192643263209.a n : ℤ) = A238923 (n + 1)
+
+theorem P7997719192643263209.correct : P7997719192643263209.Spec := by
+  intro n
+  simp only [A238923, Nat.add_sub_cancel, A238923.P7997719192643263209.a, A238923.P8978643604632959965.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A238923
+
 /-! ## A238923.P8978643604632959965
 
 `3*(a(n-1)+a(n-2))` with `a(0)=12, a(1)=36`

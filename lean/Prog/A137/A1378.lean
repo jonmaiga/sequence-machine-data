@@ -7511,14 +7511,14 @@ end A137864
 /-!
 # A137866: a(1)=0. For n >= 2, a(n) = gcd(a(n-1)+1, n).
 
-The programs for A137866, the canonical program `A137866.P13339184535082810882` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A137866 has offset 1).
+The programs for A137866, the canonical program `A137866.P1514823896338491882` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A137866 has offset 1).
 
-The definition of A137866 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `gcd(a(n-1)+1, n+1)` (program `A137866.P13339184535082810882`, by `A137866.P13339184535082810882.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A137866 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `gcd(a(n-1)+1, n+1)` (program `A137866.P1514823896338491882`, by `A137866.P1514823896338491882.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A137866.P13339184535082810882
+/-! ## A137866.P1514823896338491882
 
-`gcd(a(n-1)+1, n+1)` with `a(0)=0`
+`gcd(a(n-1)+1, n+1)` with `a(0)=0, a(1)=1, a(2)=1, a(3)=2`
 
 The canonical program, it is in `Seq.B000.C024`.
 -/
@@ -7526,10 +7526,10 @@ The canonical program, it is in `Seq.B000.C024`.
 namespace A137866
 
 /-- `gcd(a(n-1)+1, n+1)` -/
-def P13339184535082810882.Spec : Prop :=
-  ∀ n, (P13339184535082810882.a n : ℤ) = A137866 (n + 1)
+def P1514823896338491882.Spec : Prop :=
+  ∀ n, (P1514823896338491882.a n : ℤ) = A137866 (n + 1)
 
-theorem P13339184535082810882.correct : P13339184535082810882.Spec := by
+theorem P1514823896338491882.correct : P1514823896338491882.Spec := by
   intro n
   simp only [A137866, Nat.add_sub_cancel]
 

@@ -11160,28 +11160,28 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A079755.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A079756.P14139708062530518625
+/-! ## A079756.P6082058189742291029
 
-`(n+3)*a(n-1)+(n+2)*(floor((n+2)/2)-1)` with `a(0)=0`
+`(n+3)*a(n-1)+(n+2)*(floor((n+2)/2)-1)` with `a(0)=0, a(1)=0`
 -/
 
-namespace A079756.P14139708062530518625
+namespace A079756.P6082058189742291029
 noncomputable section
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [0] fun n a =>
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0] fun n a =>
   (n + 3 : ℤ) * a (n - 1) + (n + 2 : ℤ) * (⌊(n + 2 : ℚ) / 2⌋ - 1)
 
 end
 
-end A079756.P14139708062530518625
+end A079756.P6082058189742291029
 
 noncomputable section
 
 /-- A079756: Operation count to create all permutations of n distinct elements using the "streamlined" version of Algorithm L (lexicographic permutation generation) from Knuth's The Art of Computer Programming, Vol. 4, chapter 7.2.1.2. Sequence gives number of interchanges in reversal step.
 
-Offset 3, canonical program `A079756.P14139708062530518625`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 3, canonical program `A079756.P6082058189742291029`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A079756 (n : ℕ) : ℤ :=
-  A079756.P14139708062530518625.a (n - 3)
+  A079756.P6082058189742291029.a (n - 3)
 
 end
 
@@ -25253,28 +25253,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A078929.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A079044.P14226253682505345238
+/-! ## A079044.P9310845266514396326
 
 `floor(2*π²*(n+1))`
 -/
 
-namespace A079044.P14226253682505345238
+namespace A079044.P9310845266514396326
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊2 * (Real.pi ^ 2 * (n + 1 : ℝ))⌋
+  ⌊2 * Real.pi ^ 2 * (n + 1 : ℝ)⌋
 
 end
 
-end A079044.P14226253682505345238
+end A079044.P9310845266514396326
 
 noncomputable section
 
 /-- A079044: Numbers k such that Sum_{j=0..k} sin(j/Pi) < 0.
 
-Offset 1, canonical program `A079044.P14226253682505345238`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 1, canonical program `A079044.P9310845266514396326`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A079044 (n : ℕ) : ℤ :=
-  A079044.P14226253682505345238.a (n - 1)
+  A079044.P9310845266514396326.a (n - 1)
 
 end
 

@@ -9881,6 +9881,52 @@ The programs for A265382, the canonical program `A265382.P2950419796614065103` i
 The definition of A265382 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A265382.P8785688016230698477
+
+`ogf((1+3x+2x^2-x^3)/(1-x-2x^2+2x^3+x^4-x^5))`
+-/
+
+namespace A265382.P8785688016230698477
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 3, 2, -1] [1, -1, -2, 2, 1, -1] n
+
+end
+
+end A265382.P8785688016230698477
+
+namespace A265382
+
+/-- `ogf((1+3x+2x^2-x^3)/(1-x-2x^2+2x^3+x^4-x^5))` -/
+def P8785688016230698477.Spec : Prop :=
+  ∀ n, P8785688016230698477.a n = A265382 n
+
+end A265382
+
+/-! ## A265382.P4513624492781051819
+
+`1/16*(10*n²+2*(-1)^n*n+34*n-3*(-1)^n+19)`
+-/
+
+namespace A265382.P4513624492781051819
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 16 * ((10 * n ^ 2 : ℤ) + 2 * (-1) ^ n * (n : ℤ) + (34 * n : ℤ) - 3 * (-1) ^ n + 19 : ℚ)
+
+end
+
+end A265382.P4513624492781051819
+
+namespace A265382
+
+/-- `1/16*(10*n²+2*(-1)^n*n+34*n-3*(-1)^n+19)` -/
+def P4513624492781051819.Spec : Prop :=
+  ∀ n, P4513624492781051819.a n = (A265382 n : ℚ)
+
+end A265382
+
 /-! ## A265382.P2950419796614065103
 
 `∑[1+gcd(floor(n/2), n)+n]`
@@ -9965,29 +10011,6 @@ def P6605425159137020486.Spec : Prop :=
 
 end A265382
 
-/-! ## A265382.P8785688016230698477
-
-`ogf((1+3x+2x^2-x^3)/(1-x-2x^2+2x^3+x^4-x^5))`
--/
-
-namespace A265382.P8785688016230698477
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 3, 2, -1] [1, -1, -2, 2, 1, -1] n
-
-end
-
-end A265382.P8785688016230698477
-
-namespace A265382
-
-/-- `ogf((1+3x+2x^2-x^3)/(1-x-2x^2+2x^3+x^4-x^5))` -/
-def P8785688016230698477.Spec : Prop :=
-  ∀ n, P8785688016230698477.a n = A265382 n
-
-end A265382
-
 /-! ## A265382.P12786135625147064884
 
 `∑[a(n-2)+3-n%2]` with `a(0)=1, a(1)=3`
@@ -10066,35 +10089,6 @@ namespace A265382
 /-- `∑[∑[a(n-2)+(-1)^n]]` -/
 def P1050493339042080386.Spec : Prop :=
   ∀ n, P1050493339042080386.a n = A265382 n
-
-end A265382
-
-/-! ## A265382.P8636284298633403792
-
-`∑[(n/2)^∑[(-1)^n]+n+1]`
--/
-
-namespace A265382.P8636284298633403792
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (-1) ^ n
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n : ℚ) / 2) ^ (∑ j ∈ Finset.range (n + 1), f2 j : ℤ) + (n + 1 : ℚ)
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A265382.P8636284298633403792
-
-namespace A265382
-
-/-- `∑[(n/2)^∑[(-1)^n]+n+1]` -/
-def P8636284298633403792.Spec : Prop :=
-  ∀ n, P8636284298633403792.a n = (A265382 n : ℚ)
 
 end A265382
 
@@ -10196,32 +10190,6 @@ namespace A265382
 /-- `A195014(n)+1+n` -/
 def P1644992686599659879.Spec : Prop :=
   ∀ n, P1644992686599659879.a n = A265382 n
-
-end A265382
-
-/-! ## A265382.P1130380642451145782
-
-`2*∑[A071054(n)/2]`
--/
-
-namespace A265382.P1130380642451145782
-noncomputable section
-
-def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A071054 n : ℚ) / 2
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  2 * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A265382.P1130380642451145782
-
-namespace A265382
-
-/-- `2*∑[A071054(n)/2]` -/
-def P1130380642451145782.Spec : Prop :=
-  ∀ n, P1130380642451145782.a n = (A265382 n : ℚ)
 
 end A265382
 
@@ -10596,7 +10564,7 @@ end A265384.P6991191984467711559
 /-!
 # A265385: Sequence defined by a(1)=a(2)=1 and a(n) = gray(a(n-1) + a(n-2)), with gray(m) = A003188(m).
 
-The programs for A265385, the canonical program `A265385.P18236968103338119462` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265385 has offset 1).
+The programs for A265385, the canonical program `A265385.P18236968103338119462` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265385 has offset 1).
 
 The definition of A265385 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10605,7 +10573,7 @@ The definition of A265385 is `conjectured`: the Lean definition is a formula tha
 
 `xor(a(n-1)+a(n-2), floor((a(n-1)+a(n-2))/2))` with `a(0)=1, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C040`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A265385

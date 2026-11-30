@@ -3181,6 +3181,29 @@ The programs for A193229, the canonical program `A193229.P10999994925577061172` 
 The definition of A193229 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1891 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A193229.P1787850109496620408
+
+`(2*row(n)-col(n))!/(2^(row(n)-col(n))*(row(n)-col(n))!)`
+-/
+
+namespace A193229.P1787850109496620408
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial ((2 * SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)).toNat : ℚ) / ((2 : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ) * (Nat.factorial ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)).toNat : ℚ))
+
+end
+
+end A193229.P1787850109496620408
+
+namespace A193229
+
+/-- `(2*row(n)-col(n))!/(2^(row(n)-col(n))*(row(n)-col(n))!)` -/
+def P1787850109496620408.Spec : Prop :=
+  ∀ n, P1787850109496620408.a n = (A193229 n : ℚ)
+
+end A193229
+
 /-! ## A193229.P13777360938582679505
 
 `col(n)*T(n-1,k-1)+(2*row(n)-(col(n)+1))*T(n-1,k)` with `a(0)=1`
@@ -3393,29 +3416,6 @@ namespace A193229
 /-- `A001497(n)/A007318(n)*A008279(n)` -/
 def P5423018631332353024.Spec : Prop :=
   ∀ n, P5423018631332353024.a n = (A193229 n : ℚ)
-
-end A193229
-
-/-! ## A193229.P1787850109496620408
-
-`(2*row(n)-col(n))!/(2^(row(n)-col(n))*(row(n)-col(n))!)`
--/
-
-namespace A193229.P1787850109496620408
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial ((2 * SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)).toNat : ℚ) / ((2 : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ) * (Nat.factorial ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ)).toNat : ℚ))
-
-end
-
-end A193229.P1787850109496620408
-
-namespace A193229
-
-/-- `(2*row(n)-col(n))!/(2^(row(n)-col(n))*(row(n)-col(n))!)` -/
-def P1787850109496620408.Spec : Prop :=
-  ∀ n, P1787850109496620408.a n = (A193229 n : ℚ)
 
 end A193229
 

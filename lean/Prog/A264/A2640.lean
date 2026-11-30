@@ -6557,25 +6557,6 @@ The programs for A264091, the canonical program `A264091.P14940514699528466811` 
 The definition of A264091 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 128 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A264091.P14940514699528466811
-
-`abs(A097948(1+n))*A020695(n)`
-
-The canonical program, it is in `Seq.B002.C006`.
--/
-
-namespace A264091
-
-/-- `abs(A097948(1+n))*A020695(n)` -/
-def P14940514699528466811.Spec : Prop :=
-  ∀ n, P14940514699528466811.a n = A264091 (n + 1)
-
-theorem P14940514699528466811.correct : P14940514699528466811.Spec := by
-  intro n
-  simp only [A264091, Nat.add_sub_cancel]
-
-end A264091
-
 /-! ## A264091.P564573446466238965
 
 `ogf((8+7x-39x^2-28x^3+28x^4+12x^5-5x^6-x^7)/(1-4x-16x^2+16x^3+41x^4-16x^5-16x^6+4x^7+x^8))`
@@ -6596,6 +6577,25 @@ namespace A264091
 /-- `ogf((8+7x-39x^2-28x^3+28x^4+12x^5-5x^6-x^7)/(1-4x-16x^2+16x^3+41x^4-16x^5-16x^6+4x^7+x^8))` -/
 def P564573446466238965.Spec : Prop :=
   ∀ n, P564573446466238965.a n = A264091 (n + 1)
+
+end A264091
+
+/-! ## A264091.P14940514699528466811
+
+`abs(A097948(1+n))*A020695(n)`
+
+The canonical program, it is in `Seq.B002.C006`.
+-/
+
+namespace A264091
+
+/-- `abs(A097948(1+n))*A020695(n)` -/
+def P14940514699528466811.Spec : Prop :=
+  ∀ n, P14940514699528466811.a n = A264091 (n + 1)
+
+theorem P14940514699528466811.correct : P14940514699528466811.Spec := by
+  intro n
+  simp only [A264091, Nat.add_sub_cancel]
 
 end A264091
 

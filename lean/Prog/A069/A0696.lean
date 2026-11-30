@@ -479,6 +479,29 @@ The programs for A069623, the canonical program `A069623.P8726476016285291526` i
 The definition of A069623 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A069623.P16188465153472375596
+
+`A076411(n+2)`
+-/
+
+namespace A069623.P16188465153472375596
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076411 (n + 2)
+
+end
+
+end A069623.P16188465153472375596
+
+namespace A069623
+
+/-- `A076411(n+2)` -/
+def P16188465153472375596.Spec : Prop :=
+  ∀ n, P16188465153472375596.a n = A069623 (n + 1)
+
+end A069623
+
 /-! ## A069623.P10367103028505275499
 
 `∑[A075802(1+n)]`
@@ -711,29 +734,6 @@ theorem P8726476016285291526.correct : P8726476016285291526.Spec := by
 
 end A069623
 
-/-! ## A069623.P15965130257840850874
-
-`A076411(A081676(n+1))+1`
--/
-
-namespace A069623.P15965130257840850874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076411 (A081676 (n + 1)).toNat + 1
-
-end
-
-end A069623.P15965130257840850874
-
-namespace A069623
-
-/-- `A076411(A081676(n+1))+1` -/
-def P15965130257840850874.Spec : Prop :=
-  ∀ n, P15965130257840850874.a n = A069623 (n + 1)
-
-end A069623
-
 /-! ## A069623.P329899311497473641
 
 `∑[A001221(A327502(n+1))]+1`
@@ -783,35 +783,6 @@ namespace A069623
 /-- `∑[A020639(A316789(n+1))]-n` -/
 def P1987314182826086220.Spec : Prop :=
   ∀ n, P1987314182826086220.a n = A069623 (n + 1)
-
-end A069623
-
-/-! ## A069623.P14439416063811422925
-
-`A076411(n+1)+A075802(n+1)`
--/
-
-namespace A069623.P14439416063811422925
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076411 (n + 1) + A075802 (n + 1)
-
-end
-
-end A069623.P14439416063811422925
-
-namespace A069623
-
-/-- `A076411(n+1)+A075802(n+1)` -/
-def P14439416063811422925.Spec : Prop :=
-  ∀ n, P14439416063811422925.a n = A069623 (n + 1)
-
-theorem P14439416063811422925.correct : P14439416063811422925.Spec := by
-  intro n
-  simp only [A069623, Nat.add_sub_cancel, A069623.P14439416063811422925.a, A069623.P8726476016285291526.f3, A069623.P8726476016285291526.f4, A069623.P8726476016285291526.f2, A069623.P8726476016285291526.f1, A069623.P8726476016285291526.a, A075802, A075802.P15418155707765850726.a, A076411, A076411.P17634982879801196163.f2, A076411.P17634982879801196163.f1, A076411.P17634982879801196163.a, A295931, A295931.P15567185849400187992.f1, A295931.P15567185849400187992.a, A000005, A000005.P16091521709108585461.a, A007916, A007916.P1021710988916154839.f1, A007916.P1021710988916154839.a, A253641, A253641.P14128375645506887075.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A052409, A052409.P6239454430129886752.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A051731, A051731.P11318043630102858095.a, A067029, A067029.P8935409760018782162.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A069623
 
@@ -893,29 +864,6 @@ namespace A069623
 /-- `∑[A334195(∑{e}[A295920(n+1), #]+1)]+1` -/
 def P16399336752521100239.Spec : Prop :=
   ∀ n, P16399336752521100239.a n = A069623 (n + 1)
-
-end A069623
-
-/-! ## A069623.P788274512068663099
-
-`A076411(2+n)`
--/
-
-namespace A069623.P788274512068663099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A076411 (2 + n)
-
-end
-
-end A069623.P788274512068663099
-
-namespace A069623
-
-/-- `A076411(2+n)` -/
-def P788274512068663099.Spec : Prop :=
-  ∀ n, P788274512068663099.a n = A069623 (n + 1)
 
 end A069623
 

@@ -20505,28 +20505,28 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A075528.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A075535.P12650225572769853463
+/-! ## A075535.P15539869512026532174
 
-`a(n-1)+a(floor((n+1)/2)-1)` with `a(0)=1, a(1)=1`
+`a(n-1)+a(floor((n+1)/2)-1)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3`
 -/
 
-namespace A075535.P12650225572769853463
+namespace A075535.P15539869512026532174
 noncomputable section
 
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n a =>
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1, 2, 3] fun n a =>
   a (n - 1) + a (⌊(n + 1 : ℚ) / 2⌋ - 1).toNat
 
 end
 
-end A075535.P12650225572769853463
+end A075535.P15539869512026532174
 
 noncomputable section
 
 /-- A075535: a(1)=1, a(n) = Sum_{k=1..n-1} min(a(k), a(n-k)).
 
-Offset 1, canonical program `A075535.P12650225572769853463`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A075535.P15539869512026532174`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A075535 (n : ℕ) : ℤ :=
-  (A075535.P12650225572769853463.a (n - 1) : ℤ)
+  (A075535.P15539869512026532174.a (n - 1) : ℤ)
 
 end
 

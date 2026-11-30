@@ -4382,26 +4382,49 @@ The programs for A126235, the canonical program `A126235.P11423296502349282390` 
 The definition of A126235 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 102 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A126235.P5612708689881129645
+/-! ## A126235.P18003454761485502713
 
-`ceil(log2((4+n)/3))`
+`floor(log2(2*(n+3)/3))`
 -/
 
-namespace A126235.P5612708689881129645
+namespace A126235.P18003454761485502713
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈Real.logb 2 ((4 + n : ℚ) / 3 : ℝ)⌉
+  ⌊Real.logb 2 ((2 * (n + 3) : ℚ) / 3 : ℝ)⌋
 
 end
 
-end A126235.P5612708689881129645
+end A126235.P18003454761485502713
 
 namespace A126235
 
-/-- `ceil(log2((4+n)/3))` -/
-def P5612708689881129645.Spec : Prop :=
-  ∀ n, P5612708689881129645.a n = A126235 (n + 2)
+/-- `floor(log2(2*(n+3)/3))` -/
+def P18003454761485502713.Spec : Prop :=
+  ∀ n, P18003454761485502713.a n = A126235 (n + 2)
+
+end A126235
+
+/-! ## A126235.P10945261873173961221
+
+`A099396(n+3)`
+-/
+
+namespace A126235.P10945261873173961221
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A099396 (n + 3)
+
+end
+
+end A126235.P10945261873173961221
+
+namespace A126235
+
+/-- `A099396(n+3)` -/
+def P10945261873173961221.Spec : Prop :=
+  ∀ n, P10945261873173961221.a n = A126235 (n + 2)
 
 end A126235
 
@@ -4623,32 +4646,6 @@ namespace A126235
 /-- `∑[char[lcm(3, 2^n)-3]]` -/
 def P11823483229723028945.Spec : Prop :=
   ∀ n, (P11823483229723028945.a n : ℤ) = A126235 (n + 2)
-
-end A126235
-
-/-! ## A126235.P12863253029490524080
-
-`floor(log2(∑[(n²+2)%3]))`
--/
-
-namespace A126235.P12863253029490524080
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n ^ 2 + 2) % 3
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.log 2 (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A126235.P12863253029490524080
-
-namespace A126235
-
-/-- `floor(log2(∑[(n²+2)%3]))` -/
-def P12863253029490524080.Spec : Prop :=
-  ∀ n, (P12863253029490524080.a n : ℤ) = A126235 (n + 2)
 
 end A126235
 
@@ -4942,6 +4939,21 @@ end A126235
 The programs for A126236, there is no canonical definition to state claims against.
 -/
 
+/-! ## A126236.P14141515767923171931
+
+`floor(log2(n+2))+floor(log2(2*(n+2)/3))`
+-/
+
+namespace A126236.P14141515767923171931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.log 2 (n + 2) : ℤ) + ⌊Real.logb 2 ((2 * (n + 2) : ℚ) / 3 : ℝ)⌋
+
+end
+
+end A126236.P14141515767923171931
+
 /-! ## A126236.P3261120461755350363
 
 `∑[char[2*(1+T(n-1,k))]]` with `a(0)=0, a(1)=1`
@@ -5117,24 +5129,6 @@ end
 
 end A126236.P6565795777123898398
 
-/-! ## A126236.P16377834591506179093
-
-`fp[2*(a(n-2)+1)]` with `a(0)=0, a(1)=1`
--/
-
-namespace A126236.P16377834591506179093
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n f1 =>
-  2 * (f1 (n - 2) + 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => n < f1 j) 0
-
-end
-
-end A126236.P16377834591506179093
-
 /-!
 # A126237: Length of row n in table A126014.
 
@@ -5142,6 +5136,29 @@ The programs for A126237, the canonical program `A126237.P15877421361932700042` 
 
 The definition of A126237 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 102 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A126237.P4334284416077053269
+
+`A126236(n+3)-A126235(n+3)`
+-/
+
+namespace A126237.P4334284416077053269
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126236 (n + 3) - A126235 (n + 3)
+
+end
+
+end A126237.P4334284416077053269
+
+namespace A126237
+
+/-- `A126236(n+3)-A126235(n+3)` -/
+def P4334284416077053269.Spec : Prop :=
+  ∀ n, P4334284416077053269.a n = A126237 (n + 3)
+
+end A126237
 
 /-! ## A126237.P15945847028676936236
 
@@ -5343,29 +5360,6 @@ namespace A126237
 /-- `A059939(A346301(A081241(n+3)))` -/
 def P4226102887948953519.Spec : Prop :=
   ∀ n, P4226102887948953519.a n = A126237 (n + 3)
-
-end A126237
-
-/-! ## A126237.P4334284416077053269
-
-`A126236(n+3)-A126235(n+3)`
--/
-
-namespace A126237.P4334284416077053269
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A126236 (n + 3) - A126235 (n + 3)
-
-end
-
-end A126237.P4334284416077053269
-
-namespace A126237
-
-/-- `A126236(n+3)-A126235(n+3)` -/
-def P4334284416077053269.Spec : Prop :=
-  ∀ n, P4334284416077053269.a n = A126237 (n + 3)
 
 end A126237
 
@@ -8718,6 +8712,36 @@ end A126268.P3829754777693043354
 The programs for A126269, there is no canonical definition to state claims against.
 -/
 
+/-! ## A126269.P6075523514535369225
+
+`ogf((3+4x-2x^3)/(1-3x^2+2x^4))`
+-/
+
+namespace A126269.P6075523514535369225
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, 4, 0, -2] [1, 0, -3, 0, 2] n
+
+end
+
+end A126269.P6075523514535369225
+
+/-! ## A126269.P14043753771579645714
+
+`3*a(n-2)-2*a(n-4)` with `a(0)=3, a(1)=4, a(2)=9, a(3)=10`
+-/
+
+namespace A126269.P14043753771579645714
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 4, 9, 10] fun n a =>
+  3 * a (n - 2) - 2 * a (n - 4)
+
+end
+
+end A126269.P14043753771579645714
+
 /-! ## A126269.P13125369050589963903
 
 `record[n-xor(n, -(n+3))]`
@@ -8768,21 +8792,6 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [3] fun n a =>
 end
 
 end A126269.P2862690519983403255
-
-/-! ## A126269.P14537558470044202272
-
-`1-or(n, -2)*a(n-1)` with `a(0)=3`
--/
-
-namespace A126269.P14537558470044202272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
-  1 - Int.lor (n : ℤ) (-2) * a (n - 1)
-
-end
-
-end A126269.P14537558470044202272
 
 /-!
 # A126271: a(n) = order of Galois group of the polynomial P(x) + n if P(x) + n (after dividing by the gcd of its coefficients) is irreducible, otherwise a(n) = 0, where P(x) = 128*x^8 - 256*x^6 + 160*x^4 - 32*x^2 + 1.

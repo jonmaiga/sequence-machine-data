@@ -6996,6 +6996,25 @@ def P16936270569628616416.Spec : Prop :=
 
 end A358587
 
+/-! ## A358587.P9009827710571892593
+
+`5*a(n-1)-7*a(n-2)-a(n-3)+8*a(n-4)-4*a(n-5)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=0, a(4)=1, a(5)=4, a(6)=14`
+
+The canonical program, it is in `Seq.B000.C049`.
+-/
+
+namespace A358587
+
+/-- `5*a(n-1)-7*a(n-2)-a(n-3)+8*a(n-4)-4*a(n-5)` -/
+def P9009827710571892593.Spec : Prop :=
+  ∀ n, P9009827710571892593.a n = A358587 (n + 1)
+
+theorem P9009827710571892593.correct : P9009827710571892593.Spec := by
+  intro n
+  simp only [A358587, Nat.add_sub_cancel]
+
+end A358587
+
 /-! ## A358587.P378580952658107128
 
 `A109975(n)-A084172(n)`
@@ -7116,25 +7135,6 @@ namespace A358587
 /-- `A034007(n+1)+char[A181581(2*n+3)]-A084172(n)` -/
 def P8345192556097517222.Spec : Prop :=
   ∀ n, P8345192556097517222.a n = A358587 (n + 1)
-
-end A358587
-
-/-! ## A358587.P9009827710571892593
-
-`5*a(n-1)-7*a(n-2)-a(n-3)+8*a(n-4)-4*a(n-5)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=0, a(4)=1, a(5)=4, a(6)=14`
-
-The canonical program, it is in `Seq.B000.C049`.
--/
-
-namespace A358587
-
-/-- `5*a(n-1)-7*a(n-2)-a(n-3)+8*a(n-4)-4*a(n-5)` -/
-def P9009827710571892593.Spec : Prop :=
-  ∀ n, P9009827710571892593.a n = A358587 (n + 1)
-
-theorem P9009827710571892593.correct : P9009827710571892593.Spec := by
-  intro n
-  simp only [A358587, Nat.add_sub_cancel]
 
 end A358587
 

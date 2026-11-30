@@ -2833,6 +2833,21 @@ end A160418.P15471441905891550139
 The programs for A160420, there is no canonical definition to state claims against.
 -/
 
+/-! ## A160420.P16527905147274379027
+
+`A147614(n)+2*A139250(n)`
+-/
+
+namespace A160420.P16527905147274379027
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147614 n + 2 * A139250 n
+
+end
+
+end A160420.P16527905147274379027
+
 /-! ## A160420.P1012682695716584204
 
 `A160421(n)+a(n-1)` with `a(0)=0`
@@ -2877,21 +2892,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A160420.P3077395564881722202
-
-/-! ## A160420.P16527905147274379027
-
-`A147614(n)+2*A139250(n)`
--/
-
-namespace A160420.P16527905147274379027
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A147614 n + 2 * A139250 n
-
-end
-
-end A160420.P16527905147274379027
 
 /-! ## A160420.P16000997767751225154
 
@@ -7166,6 +7166,21 @@ end
 
 end A160481.P10447783202566700151
 
+/-! ## A160481.P15107894011883254072
+
+`A009445(n)-A002474(n)`
+-/
+
+namespace A160481.P15107894011883254072
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009445 n - A002474 n
+
+end
+
+end A160481.P15107894011883254072
+
 /-! ## A160481.P5097980455685645276
 
 `Δ[n²]!-A002474(n)`
@@ -7198,21 +7213,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A160481.P18388334425968831148
-
-/-! ## A160481.P15107894011883254072
-
-`A009445(n)-A002474(n)`
--/
-
-namespace A160481.P15107894011883254072
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A009445 n - A002474 n
-
-end
-
-end A160481.P15107894011883254072
 
 /-! ## A160481.P14485240608397315117
 

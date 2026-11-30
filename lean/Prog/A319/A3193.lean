@@ -5074,6 +5074,52 @@ The programs for A319371, the canonical program `A319371.P4775293655570008450` i
 The definition of A319371 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A319371.P13187184476385495138
+
+`ogf((1+x+x^2+x^4)/(1-x-x^3+x^4))`
+-/
+
+namespace A319371.P13187184476385495138
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, 1, 0, 1] [1, -1, 0, -1, 1] n
+
+end
+
+end A319371.P13187184476385495138
+
+namespace A319371
+
+/-- `ogf((1+x+x^2+x^4)/(1-x-x^3+x^4))` -/
+def P13187184476385495138.Spec : Prop :=
+  ∀ n, P13187184476385495138.a n = A319371 (n + 1)
+
+end A319371
+
+/-! ## A319371.P13974842155527483446
+
+`a(n-1)+a(n-3)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=3, a(3)=4, a(4)=6`
+-/
+
+namespace A319371.P13974842155527483446
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 3, 4, 6] fun n a =>
+  a (n - 1) + a (n - 3) - a (n - 4)
+
+end
+
+end A319371.P13974842155527483446
+
+namespace A319371
+
+/-- `a(n-1)+a(n-3)-a(n-4)` -/
+def P13974842155527483446.Spec : Prop :=
+  ∀ n, P13974842155527483446.a n = A319371 (n + 1)
+
+end A319371
+
 /-! ## A319371.P7074113154285979315
 
 `1+comp[4*(1+n)]`
@@ -5552,52 +5598,6 @@ namespace A319371
 /-- `record[n-a(n-4)]` -/
 def P4961912768966492872.Spec : Prop :=
   ∀ n, P4961912768966492872.a n = A319371 (n + 1)
-
-end A319371
-
-/-! ## A319371.P7236744251235821876
-
-`floor(2/atan(3/(2*n+1)))`
--/
-
-namespace A319371.P7236744251235821876
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊2 / Real.arctan (3 / (2 * n + 1 : ℚ) : ℝ)⌋
-
-end
-
-end A319371.P7236744251235821876
-
-namespace A319371
-
-/-- `floor(2/atan(3/(2*n+1)))` -/
-def P7236744251235821876.Spec : Prop :=
-  ∀ n, P7236744251235821876.a n = A319371 (n + 1)
-
-end A319371
-
-/-! ## A319371.P8515432606513845130
-
-`floor(2/acot((2*n+1)/3))`
--/
-
-namespace A319371.P8515432606513845130
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊2 / SequenceMachineLib.acot ((2 * n + 1 : ℚ) / 3 : ℝ)⌋
-
-end
-
-end A319371.P8515432606513845130
-
-namespace A319371
-
-/-- `floor(2/acot((2*n+1)/3))` -/
-def P8515432606513845130.Spec : Prop :=
-  ∀ n, P8515432606513845130.a n = A319371 (n + 1)
 
 end A319371
 

@@ -1180,12 +1180,12 @@ The programs for A231213, the canonical program `A231213.P6688433294403413118` i
 The definition of A231213 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 235 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A231213.P2122707886965401080
+/-! ## A231213.P10505536159266579898
 
-`ogf((-4+3x+x^2+2x^3)/(-1+3x-x^2+x^3-2x^4))`
+`ogf((4-3x-x^2-2x^3)/(1-3x+x^2-x^3+2x^4))`
 -/
 
-namespace A231213.P2122707886965401080
+namespace A231213.P10505536159266579898
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -1193,13 +1193,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A231213.P2122707886965401080
+end A231213.P10505536159266579898
 
 namespace A231213
 
-/-- `ogf((-4+3x+x^2+2x^3)/(-1+3x-x^2+x^3-2x^4))` -/
-def P2122707886965401080.Spec : Prop :=
-  ∀ n, P2122707886965401080.a n = A231213 (n + 1)
+/-- `ogf((4-3x-x^2-2x^3)/(1-3x+x^2-x^3+2x^4))` -/
+def P10505536159266579898.Spec : Prop :=
+  ∀ n, P10505536159266579898.a n = A231213 (n + 1)
 
 end A231213
 
@@ -6320,12 +6320,12 @@ The programs for A231295, the canonical program `A231295.P9150873120635633509` i
 The definition of A231295 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 219 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A231295.P5151563773768105954
+/-! ## A231295.P9669138494279744124
 
-`ogf((-1+3x^2+2x^3)/(-1+2x+3x^2-4x^4))`
+`ogf((1-3x^2-2x^3)/(1-2x-3x^2+4x^4))`
 -/
 
-namespace A231295.P5151563773768105954
+namespace A231295.P9669138494279744124
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -6333,13 +6333,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A231295.P5151563773768105954
+end A231295.P9669138494279744124
 
 namespace A231295
 
-/-- `ogf((-1+3x^2+2x^3)/(-1+2x+3x^2-4x^4))` -/
-def P5151563773768105954.Spec : Prop :=
-  ∀ n, P5151563773768105954.a n = A231295 (n + 1)
+/-- `ogf((1-3x^2-2x^3)/(1-2x-3x^2+4x^4))` -/
+def P9669138494279744124.Spec : Prop :=
+  ∀ n, P9669138494279744124.a n = A231295 (n + 1)
 
 end A231295
 

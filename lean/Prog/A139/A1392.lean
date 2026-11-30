@@ -1353,21 +1353,6 @@ end A139214.P14128159779663680227
 The programs for A139217, there is no canonical definition to state claims against.
 -/
 
-/-! ## A139217.P18086117308744765892
-
-`ogf((-1-3x-2x^2+6x^4)/(-1+x+x^2+2x^3))`
--/
-
-namespace A139217.P18086117308744765892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 3, 2, 0, -6] [1, -1, -1, -2] n
-
-end
-
-end A139217.P18086117308744765892
-
 /-! ## A139217.P10043420595434956608
 
 `a(n-1)+a(n-2)+2*a(n-3)` with `a(0)=1, a(1)=4, a(2)=7, a(3)=13, a(4)=22`
@@ -1382,6 +1367,21 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [1, 4, 7, 13, 22] fun n a =>
 end
 
 end A139217.P10043420595434956608
+
+/-! ## A139217.P18086117308744765892
+
+`ogf((-1-3x-2x^2+6x^4)/(-1+x+x^2+2x^3))`
+-/
+
+namespace A139217.P18086117308744765892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 3, 2, 0, -6] [1, -1, -1, -2] n
+
+end
+
+end A139217.P18086117308744765892
 
 /-! ## A139217.P14904926670494311828
 
@@ -5225,6 +5225,21 @@ end A139249
 The programs for A139250, there is no canonical definition to state claims against.
 -/
 
+/-! ## A139250.P4224880241555499239
+
+`(A187220(n+1)-1)/2`
+-/
+
+namespace A139250.P4224880241555499239
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A187220 (n + 1) - 1 : ℚ) / 2
+
+end
+
+end A139250.P4224880241555499239
+
 /-! ## A139250.P8680206193424638963
 
 `∑[A139251(n)]`
@@ -5293,21 +5308,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A139250.P7195179968875155523
-
-/-! ## A139250.P4224880241555499239
-
-`(A187220(n+1)-1)/2`
--/
-
-namespace A139250.P4224880241555499239
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A187220 (n + 1) - 1 : ℚ) / 2
-
-end
-
-end A139250.P4224880241555499239
 
 /-! ## A139250.P1975442790223546061
 

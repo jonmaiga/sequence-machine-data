@@ -1105,6 +1105,52 @@ The programs for A299641, the canonical program `A299641.P12124779047206357815` 
 The definition of A299641 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A299641.P5785065232475308262
+
+`ogf((4+4x+5x^2+4x^3)/(1-x-x^4+x^5))`
+-/
+
+namespace A299641.P5785065232475308262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4, 4, 5, 4] [1, -1, 0, 0, -1, 1] n
+
+end
+
+end A299641.P5785065232475308262
+
+namespace A299641
+
+/-- `ogf((4+4x+5x^2+4x^3)/(1-x-x^4+x^5))` -/
+def P5785065232475308262.Spec : Prop :=
+  ∀ n, P5785065232475308262.a n = A299641 n
+
+end A299641
+
+/-! ## A299641.P15450094667464831068
+
+`a(n-1)+a(n-4)-a(n-5)` with `a(0)=4, a(1)=8, a(2)=13, a(3)=17, a(4)=21`
+-/
+
+namespace A299641.P15450094667464831068
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [4, 8, 13, 17, 21] fun n a =>
+  a (n - 1) + a (n - 4) - a (n - 5)
+
+end
+
+end A299641.P15450094667464831068
+
+namespace A299641
+
+/-- `a(n-1)+a(n-4)-a(n-5)` -/
+def P15450094667464831068.Spec : Prop :=
+  ∀ n, P15450094667464831068.a n = A299641 n
+
+end A299641
+
 /-! ## A299641.P7738238130598419519
 
 `∑[col(n%4)+4]`
@@ -1508,29 +1554,6 @@ def P16064106975056210826.Spec : Prop :=
 
 end A299641
 
-/-! ## A299641.P5785065232475308262
-
-`ogf((4+4x+5x^2+4x^3)/(1-x-x^4+x^5))`
--/
-
-namespace A299641.P5785065232475308262
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, 4, 5, 4] [1, -1, 0, 0, -1, 1] n
-
-end
-
-end A299641.P5785065232475308262
-
-namespace A299641
-
-/-- `ogf((4+4x+5x^2+4x^3)/(1-x-x^4+x^5))` -/
-def P5785065232475308262.Spec : Prop :=
-  ∀ n, P5785065232475308262.a n = A299641 n
-
-end A299641
-
 /-! ## A299641.P1035837645241720657
 
 `∑[2*a(n-4)-a(n-4)]` with `a(0)=4, a(1)=4, a(2)=5, a(3)=4`
@@ -1606,32 +1629,6 @@ namespace A299641
 /-- `∑[gcd(a(n-4)²², a(n-4))]` -/
 def P11865513129420809293.Spec : Prop :=
   ∀ n, (P11865513129420809293.a n : ℤ) = A299641 n
-
-end A299641
-
-/-! ## A299641.P6561007066606473770
-
-`∑[5-A152822(n)]`
--/
-
-namespace A299641.P6561007066606473770
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  5 - A152822 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A299641.P6561007066606473770
-
-namespace A299641
-
-/-- `∑[5-A152822(n)]` -/
-def P6561007066606473770.Spec : Prop :=
-  ∀ n, P6561007066606473770.a n = A299641 n
 
 end A299641
 

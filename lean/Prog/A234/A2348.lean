@@ -4306,7 +4306,7 @@ end A234874.P5780751432122891089
 /-!
 # A234875: Number of (n+1) X (1+1) 0..4 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 1, with no adjacent elements equal (constant-stress tilted 1 X 1 tilings).
 
-The programs for A234875, the canonical program `A234875.P10616451242970156290` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234875 has offset 1).
+The programs for A234875, the canonical program `A234875.P1837695969951277521` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234875 has offset 1).
 
 The definition of A234875 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4314,17 +4314,9 @@ The definition of A234875 is `conjectured`: the Lean definition is a formula tha
 /-! ## A234875.P1837695969951277521
 
 `ogf((32+68x-32x^2-72x^3)/(1-5x^2+4x^4))`
+
+The canonical program, it is in `Seq.B000.C038`.
 -/
-
-namespace A234875.P1837695969951277521
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [32, 68, -32, -72] [1, 0, -5, 0, 4] n
-
-end
-
-end A234875.P1837695969951277521
 
 namespace A234875
 
@@ -4332,24 +4324,32 @@ namespace A234875
 def P1837695969951277521.Spec : Prop :=
   ∀ n, P1837695969951277521.a n = A234875 (n + 1)
 
+theorem P1837695969951277521.correct : P1837695969951277521.Spec := by
+  intro n
+  simp only [A234875, Nat.add_sub_cancel]
+
 end A234875
 
-/-! ## A234875.P10616451242970156290
+/-! ## A234875.P14791530757377624907
 
-`xor(2*(a(n-1)+n%2)-1, A153643(n+2))` with `a(0)=32`
-
-The canonical program, it is in `Seq.B001.C010`.
+`5*a(n-2)-4*a(n-4)` with `a(0)=32, a(1)=68, a(2)=128, a(3)=268`
 -/
+
+namespace A234875.P14791530757377624907
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [32, 68, 128, 268] fun n a =>
+  5 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A234875.P14791530757377624907
 
 namespace A234875
 
-/-- `xor(2*(a(n-1)+n%2)-1, A153643(n+2))` -/
-def P10616451242970156290.Spec : Prop :=
-  ∀ n, P10616451242970156290.a n = A234875 (n + 1)
-
-theorem P10616451242970156290.correct : P10616451242970156290.Spec := by
-  intro n
-  simp only [A234875, Nat.add_sub_cancel]
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P14791530757377624907.Spec : Prop :=
+  ∀ n, P14791530757377624907.a n = A234875 (n + 1)
 
 end A234875
 
@@ -4396,29 +4396,6 @@ namespace A234875
 /-- `A001045(n+2)+A137208(n+3)+A001045(n+6)` -/
 def P3891159011681655129.Spec : Prop :=
   ∀ n, P3891159011681655129.a n = A234875 (n + 1)
-
-end A234875
-
-/-! ## A234875.P14791530757377624907
-
-`5*a(n-2)-4*a(n-4)` with `a(0)=32, a(1)=68, a(2)=128, a(3)=268`
--/
-
-namespace A234875.P14791530757377624907
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [32, 68, 128, 268] fun n a =>
-  5 * a (n - 2) - 4 * a (n - 4)
-
-end
-
-end A234875.P14791530757377624907
-
-namespace A234875
-
-/-- `5*a(n-2)-4*a(n-4)` -/
-def P14791530757377624907.Spec : Prop :=
-  ∀ n, P14791530757377624907.a n = A234875 (n + 1)
 
 end A234875
 

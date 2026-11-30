@@ -37,7 +37,6 @@ import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C002
 import Seq.B004.C000
-import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C007
 import Seq.Opaque.C010
@@ -1986,6 +1985,29 @@ def P3015441319887442511.Spec : Prop :=
 
 end A250554
 
+/-! ## A250554.P16293404673815119038
+
+`2*a(n-1)+a(n-2)-2*a(n-3)` with `a(0)=2, a(1)=8, a(2)=14`
+-/
+
+namespace A250554.P16293404673815119038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 8, 14] fun n a =>
+  2 * a (n - 1) + a (n - 2) - 2 * a (n - 3)
+
+end
+
+end A250554.P16293404673815119038
+
+namespace A250554
+
+/-- `2*a(n-1)+a(n-2)-2*a(n-3)` -/
+def P16293404673815119038.Spec : Prop :=
+  ∀ n, P16293404673815119038.a n = A250554 (n + 1)
+
+end A250554
+
 /-! ## A250554.P11660294058464506872
 
 `2*(∑[2^n]+n%2)`
@@ -2417,32 +2439,6 @@ namespace A250554
 /-- `A010698(n)*A282453(n)` -/
 def P11837029580614905579.Spec : Prop :=
   ∀ n, P11837029580614905579.a n = A250554 (n + 1)
-
-end A250554
-
-/-! ## A250554.P12712933861926790295
-
-`record[A062510(A007599(n))-1]`
--/
-
-namespace A250554.P12712933861926790295
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062510 (A007599 n).toNat - 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A250554.P12712933861926790295
-
-namespace A250554
-
-/-- `record[A062510(A007599(n))-1]` -/
-def P12712933861926790295.Spec : Prop :=
-  ∀ n, P12712933861926790295.a n = A250554 (n + 1)
 
 end A250554
 

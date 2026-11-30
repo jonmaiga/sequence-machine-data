@@ -36,6 +36,7 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -598,25 +599,25 @@ end A319609.P6341538558661930430
 /-!
 # A319610: a(n) is the minimal number of successive OFF cells that appears in n-th generation of rule-30 1D cellular automaton started from a single ON cell.
 
-The programs for A319610, the canonical program `A319610.P7561952724239552141` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319610 has offset 0).
+The programs for A319610, the canonical program `A319610.P17291398602604929067` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A319610 has offset 0).
 
 The definition of A319610 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A319610.P7561952724239552141
+/-! ## A319610.P17291398602604929067
 
-`ceil(acot(and(n-2, -7)))`
+`ogf((2x^2-x^3+x^4-x^5+x^6-x^7+x^8-x^9)/(1-x))`
 
 The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A319610
 
-/-- `ceil(acot(and(n-2, -7)))` -/
-def P7561952724239552141.Spec : Prop :=
-  ∀ n, P7561952724239552141.a n = A319610 n
+/-- `ogf((2x^2-x^3+x^4-x^5+x^6-x^7+x^8-x^9)/(1-x))` -/
+def P17291398602604929067.Spec : Prop :=
+  ∀ n, P17291398602604929067.a n = A319610 n
 
-theorem P7561952724239552141.correct : P7561952724239552141.Spec := by
+theorem P17291398602604929067.correct : P17291398602604929067.Spec := by
   intro n
   simp only [A319610]
 

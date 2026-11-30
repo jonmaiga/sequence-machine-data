@@ -12992,6 +12992,29 @@ The programs for A051283, the canonical program `A051283.P12676069233016146012` 
 The definition of A051283 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A051283.P14205843001689320995
+
+`A080170(n+1)+1`
+-/
+
+namespace A051283.P14205843001689320995
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080170 (n + 1) + 1
+
+end
+
+end A051283.P14205843001689320995
+
+namespace A051283
+
+/-- `A080170(n+1)+1` -/
+def P14205843001689320995.Spec : Prop :=
+  ∀ n, P14205843001689320995.a n = A051283 (n + 1)
+
+end A051283
+
 /-! ## A051283.P12676069233016146012
 
 `eq[1, A354996(n+1)]+1`
@@ -13479,32 +13502,6 @@ namespace A051283
 /-- `filter[A319707(n+1), A354996(#)]` -/
 def P8190978449090603378.Spec : Prop :=
   ∀ n, P8190978449090603378.a n = A051283 (n + 1)
-
-end A051283
-
-/-! ## A051283.P11891792997809798488
-
-`filter[A324401(n+1), A354996(#)]`
--/
-
-namespace A051283.P11891792997809798488
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324401 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => A354996 (f1 j).toNat = 1) n)
-
-end
-
-end A051283.P11891792997809798488
-
-namespace A051283
-
-/-- `filter[A324401(n+1), A354996(#)]` -/
-def P11891792997809798488.Spec : Prop :=
-  ∀ n, P11891792997809798488.a n = A051283 (n + 1)
 
 end A051283
 

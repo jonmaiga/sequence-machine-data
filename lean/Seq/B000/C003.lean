@@ -24567,56 +24567,56 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015000.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A015001.P4336605817624175512
+/-! ## A015001.P16715836200427200684
 
-`(3^n-1)*a(n-1)/2` with `a(0)=1`
+`(3^n-1)*a(n-1)/2` with `a(0)=1, a(1)=1`
 -/
 
-namespace A015001.P4336605817624175512
+namespace A015001.P16715836200427200684
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+def a : ℕ → ℚ := SequenceMachineLib.rec [1, 1] fun n a =>
   ((3 ^ n : ℤ) - 1 : ℚ) * a (n - 1) / 2
 
 end
 
-end A015001.P4336605817624175512
+end A015001.P16715836200427200684
 
 noncomputable section
 
 /-- A015001: q-factorial numbers for q=3.
 
-Offset 0, canonical program `A015001.P4336605817624175512`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A015001.P16715836200427200684`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015001 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A015001.P4336605817624175512.a n)
+  SequenceMachineLib.roundAway (A015001.P16715836200427200684.a n)
 
 end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015001.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A015002.P17752374141133129018
+/-! ## A015002.P16208053078519046532
 
-`(4^n-1)*a(n-1)/3` with `a(0)=1`
+`(4^n-1)*a(n-1)/3` with `a(0)=1, a(1)=1`
 -/
 
-namespace A015002.P17752374141133129018
+namespace A015002.P16208053078519046532
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+def a : ℕ → ℚ := SequenceMachineLib.rec [1, 1] fun n a =>
   ((4 ^ n : ℤ) - 1 : ℚ) * a (n - 1) / 3
 
 end
 
-end A015002.P17752374141133129018
+end A015002.P16208053078519046532
 
 noncomputable section
 
 /-- A015002: q-factorial numbers for q=4.
 
-Offset 0, canonical program `A015002.P17752374141133129018`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A015002.P16208053078519046532`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015002 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A015002.P17752374141133129018.a n)
+  SequenceMachineLib.roundAway (A015002.P16208053078519046532.a n)
 
 end
 
@@ -24651,28 +24651,28 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015004.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A015005.P15247733199297215773
+/-! ## A015005.P14610494491017664976
 
-`(6^n-1)*a(n-1)/5` with `a(0)=1`
+`(6^n-1)*a(n-1)/5` with `a(0)=1, a(1)=1`
 -/
 
-namespace A015005.P15247733199297215773
+namespace A015005.P14610494491017664976
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+def a : ℕ → ℚ := SequenceMachineLib.rec [1, 1] fun n a =>
   ((6 ^ n : ℤ) - 1 : ℚ) * a (n - 1) / 5
 
 end
 
-end A015005.P15247733199297215773
+end A015005.P14610494491017664976
 
 noncomputable section
 
 /-- A015005: q-factorial numbers for q=6.
 
-Offset 0, canonical program `A015005.P15247733199297215773`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A015005.P14610494491017664976`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015005 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A015005.P15247733199297215773.a n)
+  SequenceMachineLib.roundAway (A015005.P14610494491017664976.a n)
 
 end
 
@@ -24763,56 +24763,56 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015008.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A015009.P3768471358616252661
+/-! ## A015009.P12255071492626218849
 
-`(10^n-1)*a(n-1)/9` with `a(0)=1`
+`(10^n-1)*a(n-1)/9` with `a(0)=1, a(1)=1`
 -/
 
-namespace A015009.P3768471358616252661
+namespace A015009.P12255071492626218849
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+def a : ℕ → ℚ := SequenceMachineLib.rec [1, 1] fun n a =>
   ((10 ^ n : ℤ) - 1 : ℚ) * a (n - 1) / 9
 
 end
 
-end A015009.P3768471358616252661
+end A015009.P12255071492626218849
 
 noncomputable section
 
 /-- A015009: q-factorial numbers for q=10.
 
-Offset 0, canonical program `A015009.P3768471358616252661`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A015009.P12255071492626218849`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015009 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A015009.P3768471358616252661.a n)
+  SequenceMachineLib.roundAway (A015009.P12255071492626218849.a n)
 
 end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015009.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A015011.P4981731908642903968
+/-! ## A015011.P876427803233427724
 
-`(11^n-1)*a(n-1)/10` with `a(0)=1`
+`(11^n-1)*a(n-1)/10` with `a(0)=1, a(1)=1`
 -/
 
-namespace A015011.P4981731908642903968
+namespace A015011.P876427803233427724
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.rec [1] fun n a =>
+def a : ℕ → ℚ := SequenceMachineLib.rec [1, 1] fun n a =>
   ((11 ^ n : ℤ) - 1 : ℚ) * a (n - 1) / 10
 
 end
 
-end A015011.P4981731908642903968
+end A015011.P876427803233427724
 
 noncomputable section
 
 /-- A015011: q-factorial numbers for q=11.
 
-Offset 0, canonical program `A015011.P4981731908642903968`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A015011.P876427803233427724`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A015011 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A015011.P4981731908642903968.a n)
+  SequenceMachineLib.roundAway (A015011.P876427803233427724.a n)
 
 end
 

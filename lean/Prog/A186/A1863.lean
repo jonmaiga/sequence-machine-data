@@ -21706,6 +21706,29 @@ theorem P2666841339550235275.correct : P2666841339550235275.Spec := by
 
 end A186388
 
+/-! ## A186388.P14506583702046496225
+
+`ogf((1+x^2-2x^3+x^4-x^5+2x^6-x^9)/(1-2x+x^2-x^3+2x^4-x^5+x^6-2x^7+x^8-x^9+2x^10-x^11))`
+-/
+
+namespace A186388.P14506583702046496225
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 1, -2, 1, -1, 2, 0, 0, -1] [1, -2, 1, -1, 2, -1, 1, -2, 1, -1, 2, -1] n
+
+end
+
+end A186388.P14506583702046496225
+
+namespace A186388
+
+/-- `ogf((1+x^2-2x^3+x^4-x^5+2x^6-x^9)/(1-2x+x^2-x^3+2x^4-x^5+x^6-2x^7+x^8-x^9+2x^10-x^11))` -/
+def P14506583702046496225.Spec : Prop :=
+  ∀ n, P14506583702046496225.a n = A186388 (n + 1)
+
+end A186388
+
 /-! ## A186388.P1726496347212166273
 
 `floor(xor(∑[n+7], 1)/6)`
@@ -21836,29 +21859,6 @@ namespace A186388
 /-- `floor(∑[(n+1)/6-or(n-1, -n)])` -/
 def P15675267452512599925.Spec : Prop :=
   ∀ n, P15675267452512599925.a n = A186388 (n + 1)
-
-end A186388
-
-/-! ## A186388.P14506583702046496225
-
-`ogf((1+x^2-2x^3+x^4-x^5+2x^6-x^9)/(1-2x+x^2-x^3+2x^4-x^5+x^6-2x^7+x^8-x^9+2x^10-x^11))`
--/
-
-namespace A186388.P14506583702046496225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, 1, -2, 1, -1, 2, 0, 0, -1] [1, -2, 1, -1, 2, -1, 1, -2, 1, -1, 2, -1] n
-
-end
-
-end A186388.P14506583702046496225
-
-namespace A186388
-
-/-- `ogf((1+x^2-2x^3+x^4-x^5+2x^6-x^9)/(1-2x+x^2-x^3+2x^4-x^5+x^6-2x^7+x^8-x^9+2x^10-x^11))` -/
-def P14506583702046496225.Spec : Prop :=
-  ∀ n, P14506583702046496225.a n = A186388 (n + 1)
 
 end A186388
 
@@ -22682,6 +22682,29 @@ The programs for A186390, the canonical program `A186390.P5701094208308204696` i
 The definition of A186390 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A186390.P11386488631740565291
+
+`ogf((1+x^2-x^6)/(1-2x+2x^2-3x^3+3x^4-2x^5+2x^6-x^7))`
+-/
+
+namespace A186390.P11386488631740565291
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, 1, 0, 0, 0, -1] [1, -2, 2, -3, 3, -2, 2, -1] n
+
+end
+
+end A186390.P11386488631740565291
+
+namespace A186390
+
+/-- `ogf((1+x^2-x^6)/(1-2x+2x^2-3x^3+3x^4-2x^5+2x^6-x^7))` -/
+def P11386488631740565291.Spec : Prop :=
+  ∀ n, P11386488631740565291.a n = A186390 (n + 1)
+
+end A186390
+
 /-! ## A186390.P5701094208308204696
 
 `floor((∑[n+7]-1)/6)`
@@ -22826,29 +22849,6 @@ namespace A186390
 /-- `∑[round(n/3-a(n-2))]+n` -/
 def P5846969801678982858.Spec : Prop :=
   ∀ n, P5846969801678982858.a n = A186390 (n + 1)
-
-end A186390
-
-/-! ## A186390.P11386488631740565291
-
-`ogf((1+x^2-x^6)/(1-2x+2x^2-3x^3+3x^4-2x^5+2x^6-x^7))`
--/
-
-namespace A186390.P11386488631740565291
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, 1, 0, 0, 0, -1] [1, -2, 2, -3, 3, -2, 2, -1] n
-
-end
-
-end A186390.P11386488631740565291
-
-namespace A186390
-
-/-- `ogf((1+x^2-x^6)/(1-2x+2x^2-3x^3+3x^4-2x^5+2x^6-x^7))` -/
-def P11386488631740565291.Spec : Prop :=
-  ∀ n, P11386488631740565291.a n = A186390 (n + 1)
 
 end A186390
 

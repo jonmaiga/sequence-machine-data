@@ -4768,6 +4768,21 @@ end A246858.P10307047899727660079
 The programs for A246860, there is no canonical definition to state claims against.
 -/
 
+/-! ## A246860.P3314019902498222917
+
+`A000108(n+1)*(A000108(n+1)+1)/2`
+-/
+
+namespace A246860.P3314019902498222917
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000108 (n + 1) * (A000108 (n + 1) + 1) : ℚ) / 2
+
+end
+
+end A246860.P3314019902498222917
+
 /-! ## A246860.P12618558856132991172
 
 `C(C(2*(n+1), n)/(n+1)+1, 2)`
@@ -4830,24 +4845,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A246860.P5994565052549182138
-
-/-! ## A246860.P13057149516278575661
-
-`C(∑[A000245(n)]+2, 2)`
--/
-
-namespace A246860.P13057149516278575661
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000245 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (∑ j ∈ Finset.range (n + 1), f1 j + 2).toNat 2
-
-end
-
-end A246860.P13057149516278575661
 
 /-!
 # A246861: G.f. satisfies: A(x) = Sum_{n>=0} x^n * Sum_{k=0..n} C(n,k)^2 * (x*A(x))^(2*k).

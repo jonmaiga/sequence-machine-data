@@ -14072,25 +14072,6 @@ The programs for A173777, the canonical program `A173777.P17327771560779323052` 
 The definition of A173777 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A173777.P17327771560779323052
-
-`ceil(a(n-3)+n/5)` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2`
-
-The canonical program, it is in `Seq.B000.C030`.
--/
-
-namespace A173777
-
-/-- `ceil(a(n-3)+n/5)` -/
-def P17327771560779323052.Spec : Prop :=
-  ∀ n, P17327771560779323052.a n = A173777 (n + 1)
-
-theorem P17327771560779323052.correct : P17327771560779323052.Spec := by
-  intro n
-  simp only [A173777, Nat.add_sub_cancel]
-
-end A173777
-
 /-! ## A173777.P656535573758405972
 
 `ogf((2-2x^3+x^4-2x^5+x^6+2x^8-x^9)/(1-x-x^3+x^4-x^5+x^6+x^8-x^9))`
@@ -14111,6 +14092,25 @@ namespace A173777
 /-- `ogf((2-2x^3+x^4-2x^5+x^6+2x^8-x^9)/(1-x-x^3+x^4-x^5+x^6+x^8-x^9))` -/
 def P656535573758405972.Spec : Prop :=
   ∀ n, P656535573758405972.a n = A173777 (n + 1)
+
+end A173777
+
+/-! ## A173777.P17327771560779323052
+
+`ceil(a(n-3)+n/5)` with `a(0)=2, a(1)=2, a(2)=2, a(3)=2`
+
+The canonical program, it is in `Seq.B000.C030`.
+-/
+
+namespace A173777
+
+/-- `ceil(a(n-3)+n/5)` -/
+def P17327771560779323052.Spec : Prop :=
+  ∀ n, P17327771560779323052.a n = A173777 (n + 1)
+
+theorem P17327771560779323052.correct : P17327771560779323052.Spec := by
+  intro n
+  simp only [A173777, Nat.add_sub_cancel]
 
 end A173777
 

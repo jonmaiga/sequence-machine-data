@@ -550,44 +550,6 @@ The programs for A290011, the canonical program `A290011.P6438235908657788238` i
 The definition of A290011 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A290011.P6438235908657788238
-
-`n*(n+4)!/8+((n+4)*(n+3)/2-3)*(n+4)!/12`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A290011
-
-/-- `n*(n+4)!/8+((n+4)*(n+3)/2-3)*(n+4)!/12` -/
-def P6438235908657788238.Spec : Prop :=
-  ∀ n, P6438235908657788238.a n = (A290011 (n + 4) : ℚ)
-
-end A290011
-
-/-! ## A290011.P3400059050739620684
-
-`((n+4)²+2*(n+4)-18)*(n+4)!/24`
--/
-
-namespace A290011.P3400059050739620684
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((((n + 4) ^ 2 + 2 * (n + 4) : ℤ) - 18) * (Nat.factorial (n + 4) : ℤ) : ℚ) / 24
-
-end
-
-end A290011.P3400059050739620684
-
-namespace A290011
-
-/-- `((n+4)²+2*(n+4)-18)*(n+4)!/24` -/
-def P3400059050739620684.Spec : Prop :=
-  ∀ n, P3400059050739620684.a n = (A290011 (n + 4) : ℚ)
-
-end A290011
-
 /-! ## A290011.P16876738271534097391
 
 `((n+4)²+2*(n+4)-18)*(n+4)!/24`
@@ -608,6 +570,21 @@ namespace A290011
 /-- `((n+4)²+2*(n+4)-18)*(n+4)!/24` -/
 def P16876738271534097391.Spec : Prop :=
   ∀ n, P16876738271534097391.a n = (A290011 (n + 4) : ℚ)
+
+end A290011
+
+/-! ## A290011.P6438235908657788238
+
+`n*(n+4)!/8+((n+4)*(n+3)/2-3)*(n+4)!/12`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A290011
+
+/-- `n*(n+4)!/8+((n+4)*(n+3)/2-3)*(n+4)!/12` -/
+def P6438235908657788238.Spec : Prop :=
+  ∀ n, P6438235908657788238.a n = (A290011 (n + 4) : ℚ)
 
 end A290011
 
@@ -6175,6 +6152,48 @@ The programs for A290073, the canonical program `A290073.P2813329921165927220` i
 The definition of A290073 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A290073.P2813329921165927220
+
+`ogf((1+2x^3+4x^4)/(1-2x-x^2+2x^3))`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A290073
+
+/-- `ogf((1+2x^3+4x^4)/(1-2x-x^2+2x^3))` -/
+def P2813329921165927220.Spec : Prop :=
+  ∀ n, P2813329921165927220.a n = A290073 n
+
+theorem P2813329921165927220.correct : P2813329921165927220.Spec := by
+  intro n
+  simp only [A290073]
+
+end A290073
+
+/-! ## A290073.P5646453648965262103
+
+`2*a(n-1)+a(n-2)-2*a(n-3)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=12, a(4)=29`
+-/
+
+namespace A290073.P5646453648965262103
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 5, 12, 29] fun n a =>
+  2 * a (n - 1) + a (n - 2) - 2 * a (n - 3)
+
+end
+
+end A290073.P5646453648965262103
+
+namespace A290073
+
+/-- `2*a(n-1)+a(n-2)-2*a(n-3)` -/
+def P5646453648965262103.Spec : Prop :=
+  ∀ n, P5646453648965262103.a n = A290073 n
+
+end A290073
+
 /-! ## A290073.P17655404409959189503
 
 `xor(∑[2^(n-char[2])], and(1, n))`
@@ -6202,25 +6221,6 @@ namespace A290073
 /-- `xor(∑[2^(n-char[2])], and(1, n))` -/
 def P17655404409959189503.Spec : Prop :=
   ∀ n, P17655404409959189503.a n = A290073 n
-
-end A290073
-
-/-! ## A290073.P2813329921165927220
-
-`ogf((1+2x^3+4x^4)/(1-2x-x^2+2x^3))`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A290073
-
-/-- `ogf((1+2x^3+4x^4)/(1-2x-x^2+2x^3))` -/
-def P2813329921165927220.Spec : Prop :=
-  ∀ n, P2813329921165927220.a n = A290073 n
-
-theorem P2813329921165927220.correct : P2813329921165927220.Spec := by
-  intro n
-  simp only [A290073]
 
 end A290073
 
@@ -6630,29 +6630,6 @@ def P12987168285984379659.Spec : Prop :=
 
 end A290073
 
-/-! ## A290073.P17452431474151034555
-
-`or(7, 3*a(n-1))-a(n-1)+2` with `a(0)=1, a(1)=2, a(2)=5`
--/
-
-namespace A290073.P17452431474151034555
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 5] fun n a =>
-  Int.lor 7 (3 * a (n - 1)) - a (n - 1) + 2
-
-end
-
-end A290073.P17452431474151034555
-
-namespace A290073
-
-/-- `or(7, 3*a(n-1))-a(n-1)+2` -/
-def P17452431474151034555.Spec : Prop :=
-  ∀ n, P17452431474151034555.a n = A290073 n
-
-end A290073
-
 /-!
 # A290074: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 641", based on the 5-celled von Neumann neighborhood.
 
@@ -6677,6 +6654,29 @@ def P13651105132228346623.Spec : Prop :=
 theorem P13651105132228346623.correct : P13651105132228346623.Spec := by
   intro n
   simp only [A290074]
+
+end A290074
+
+/-! ## A290074.P7702457920903127356
+
+`a(n-1)+4*a(n-2)-4*a(n-3)` with `a(0)=1, a(1)=1, a(2)=5, a(3)=3, a(4)=23`
+-/
+
+namespace A290074.P7702457920903127356
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 5, 3, 23] fun n a =>
+  a (n - 1) + 4 * a (n - 2) - 4 * a (n - 3)
+
+end
+
+end A290074.P7702457920903127356
+
+namespace A290074
+
+/-- `a(n-1)+4*a(n-2)-4*a(n-3)` -/
+def P7702457920903127356.Spec : Prop :=
+  ∀ n, P7702457920903127356.a n = A290074 n
 
 end A290074
 
@@ -7110,29 +7110,6 @@ namespace A290074
 /-- `or(A011782(n)-1, A011782(A004442(n)))` -/
 def P2306621477571967719.Spec : Prop :=
   ∀ n, P2306621477571967719.a n = A290074 n
-
-end A290074
-
-/-! ## A290074.P1570372837153735526
-
-`and(A099035(n+1), A290114(n))`
--/
-
-namespace A290074.P1570372837153735526
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.land (A099035 (n + 1)) (A290114 n)
-
-end
-
-end A290074.P1570372837153735526
-
-namespace A290074
-
-/-- `and(A099035(n+1), A290114(n))` -/
-def P1570372837153735526.Spec : Prop :=
-  ∀ n, P1570372837153735526.a n = A290074 n
 
 end A290074
 

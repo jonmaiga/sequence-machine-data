@@ -4064,6 +4064,52 @@ def P16882941865914037431.Spec : Prop :=
 
 end A289761
 
+/-! ## A289761.P13560215434503518905
+
+`ogf((3+4x^5-3x^6)/(1-2x+x^2-x^6+2x^7-x^8))`
+-/
+
+namespace A289761.P13560215434503518905
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, 0, 0, 0, 0, 4, -3] [1, -2, 1, 0, 0, 0, -1, 2, -1] n
+
+end
+
+end A289761.P13560215434503518905
+
+namespace A289761
+
+/-- `ogf((3+4x^5-3x^6)/(1-2x+x^2-x^6+2x^7-x^8))` -/
+def P13560215434503518905.Spec : Prop :=
+  ∀ n, P13560215434503518905.a n = A289761 (n + 2)
+
+end A289761
+
+/-! ## A289761.P681654511000457054
+
+`2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` with `a(0)=3, a(1)=6, a(2)=9, a(3)=12, a(4)=15, a(5)=22, a(6)=29, a(7)=36`
+-/
+
+namespace A289761.P681654511000457054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 6, 9, 12, 15, 22, 29, 36] fun n a =>
+  2 * a (n - 1) - a (n - 2) + a (n - 6) - 2 * a (n - 7) + a (n - 8)
+
+end
+
+end A289761.P681654511000457054
+
+namespace A289761
+
+/-- `2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` -/
+def P681654511000457054.Spec : Prop :=
+  ∀ n, P681654511000457054.a n = A289761 (n + 2)
+
+end A289761
+
 /-! ## A289761.P7600308580093950313
 
 `∑[or(3, ∑[n²%3])]`
@@ -4171,52 +4217,6 @@ namespace A289761
 /-- `∑[4*floor((n+1)/6)+3]` -/
 def P2780233233003343924.Spec : Prop :=
   ∀ n, P2780233233003343924.a n = A289761 (n + 2)
-
-end A289761
-
-/-! ## A289761.P13560215434503518905
-
-`ogf((3+4x^5-3x^6)/(1-2x+x^2-x^6+2x^7-x^8))`
--/
-
-namespace A289761.P13560215434503518905
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, 0, 0, 0, 0, 4, -3] [1, -2, 1, 0, 0, 0, -1, 2, -1] n
-
-end
-
-end A289761.P13560215434503518905
-
-namespace A289761
-
-/-- `ogf((3+4x^5-3x^6)/(1-2x+x^2-x^6+2x^7-x^8))` -/
-def P13560215434503518905.Spec : Prop :=
-  ∀ n, P13560215434503518905.a n = A289761 (n + 2)
-
-end A289761
-
-/-! ## A289761.P681654511000457054
-
-`2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` with `a(0)=3, a(1)=6, a(2)=9, a(3)=12, a(4)=15, a(5)=22, a(6)=29, a(7)=36`
--/
-
-namespace A289761.P681654511000457054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [3, 6, 9, 12, 15, 22, 29, 36] fun n a =>
-  2 * a (n - 1) - a (n - 2) + a (n - 6) - 2 * a (n - 7) + a (n - 8)
-
-end
-
-end A289761.P681654511000457054
-
-namespace A289761
-
-/-- `2*a(n-1)-a(n-2)+a(n-6)-2*a(n-7)+a(n-8)` -/
-def P681654511000457054.Spec : Prop :=
-  ∀ n, P681654511000457054.a n = A289761 (n + 2)
 
 end A289761
 
@@ -4826,6 +4826,29 @@ The programs for A289765, the canonical program `A289765.P8307938005075288678` i
 The definition of A289765 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A289765.P15760379447235119098
+
+`ogf((1-2x+4x^2-8x^4)/(1-3x+4x^2-6x^3-4x^4+24x^5-16x^6))`
+-/
+
+namespace A289765.P15760379447235119098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -2, 4, 0, -8] [1, -3, 4, -6, -4, 24, -16] n
+
+end
+
+end A289765.P15760379447235119098
+
+namespace A289765
+
+/-- `ogf((1-2x+4x^2-8x^4)/(1-3x+4x^2-6x^3-4x^4+24x^5-16x^6))` -/
+def P15760379447235119098.Spec : Prop :=
+  ∀ n, P15760379447235119098.a n = A289765 n
+
+end A289765
+
 /-! ## A289765.P8307938005075288678
 
 `xor(A077980(n)+A000225(n), A001045(n))`
@@ -4865,29 +4888,6 @@ namespace A289765
 /-- `A126646(n)-xor(A287470(n), A287745(n))` -/
 def P8890681287994032058.Spec : Prop :=
   ∀ n, P8890681287994032058.a n = A289765 n
-
-end A289765
-
-/-! ## A289765.P15760379447235119098
-
-`ogf((1-2x+4x^2-8x^4)/(1-3x+4x^2-6x^3-4x^4+24x^5-16x^6))`
--/
-
-namespace A289765.P15760379447235119098
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -2, 4, 0, -8] [1, -3, 4, -6, -4, 24, -16] n
-
-end
-
-end A289765.P15760379447235119098
-
-namespace A289765
-
-/-- `ogf((1-2x+4x^2-8x^4)/(1-3x+4x^2-6x^3-4x^4+24x^5-16x^6))` -/
-def P15760379447235119098.Spec : Prop :=
-  ∀ n, P15760379447235119098.a n = A289765 n
 
 end A289765
 

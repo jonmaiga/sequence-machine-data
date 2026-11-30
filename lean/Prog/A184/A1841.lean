@@ -7900,6 +7900,25 @@ def P1257841193042624709.Spec : Prop :=
 
 end A184189
 
+/-! ## A184189.P8778254792380230007
+
+`4*a(n-1)-2*a(n-2)-2*a(n-3)` with `a(0)=6, a(1)=19, a(2)=60`
+
+The canonical program, it is in `Seq.B000.C031`.
+-/
+
+namespace A184189
+
+/-- `4*a(n-1)-2*a(n-2)-2*a(n-3)` -/
+def P8778254792380230007.Spec : Prop :=
+  ∀ n, P8778254792380230007.a n = A184189 (n + 1)
+
+theorem P8778254792380230007.correct : P8778254792380230007.Spec := by
+  intro n
+  simp only [A184189, Nat.add_sub_cancel]
+
+end A184189
+
 /-! ## A184189.P2463842782066764490
 
 `A209546(1+n)-1`
@@ -7920,25 +7939,6 @@ namespace A184189
 /-- `A209546(1+n)-1` -/
 def P2463842782066764490.Spec : Prop :=
   ∀ n, P2463842782066764490.a n = A184189 (n + 1)
-
-end A184189
-
-/-! ## A184189.P8778254792380230007
-
-`4*a(n-1)-2*a(n-2)-2*a(n-3)` with `a(0)=6, a(1)=19, a(2)=60`
-
-The canonical program, it is in `Seq.B000.C031`.
--/
-
-namespace A184189
-
-/-- `4*a(n-1)-2*a(n-2)-2*a(n-3)` -/
-def P8778254792380230007.Spec : Prop :=
-  ∀ n, P8778254792380230007.a n = A184189 (n + 1)
-
-theorem P8778254792380230007.correct : P8778254792380230007.Spec := by
-  intro n
-  simp only [A184189, Nat.add_sub_cancel]
 
 end A184189
 

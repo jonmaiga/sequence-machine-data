@@ -1962,6 +1962,21 @@ end
 
 end A246541.P564556175389831475
 
+/-! ## A246541.P9567739868293755297
+
+`A005867(n+2)/2^(n+1)`
+-/
+
+namespace A246541.P9567739868293755297
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A005867 (n + 2) : ℚ) / (2 ^ (n + 1) : ℚ)
+
+end
+
+end A246541.P9567739868293755297
+
 /-! ## A246541.P6199481116722423397
 
 `∏[eq[1, ∑{e}[Δ[n²], #]]]`
@@ -2159,27 +2174,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A246541.P2834458536085136270
-
-/-! ## A246541.P16180492507979459151
-
-`∏[Δ[A005521(n)]]`
--/
-
-namespace A246541.P16180492507979459151
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005521 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f2 (n + 1) - f2 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∏ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A246541.P16180492507979459151
 
 /-!
 # A246542: a(n) = 2/n^2*( sum_{k=0..n-1} (2*k+1)*C(n-1,k)^2*C(n+k,k) ), where C(m,k) denotes the binomial coefficient m!/(k!*(m-k)!).

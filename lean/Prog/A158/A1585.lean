@@ -8977,7 +8977,7 @@ def P12974236575402059707.Spec : Prop :=
 
 theorem P12974236575402059707.correct : P12974236575402059707.Spec := by
   intro n
-  simp only [A158554, Nat.add_sub_cancel, A158554.P12974236575402059707.a, A158554.P844351326912008475.a, A210645, A210645.P3376686755715657526.a, SequenceMachineLib.memo_apply]
+  simp only [A158554, Nat.add_sub_cancel, A158554.P12974236575402059707.a, A158554.P844351326912008475.a, A210645, A210645.P11962332448011689548.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 

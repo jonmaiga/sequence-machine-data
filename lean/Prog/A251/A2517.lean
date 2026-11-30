@@ -8822,32 +8822,6 @@ The programs for A251743, the canonical program `A251743.P2904173335467476531` i
 The definition of A251743 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A251743.P10559958855239252199
-
-`∑[ogf((3-8x)/(1-6x+8x^2))]`
--/
-
-namespace A251743.P10559958855239252199
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, -8] [1, -6, 8] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A251743.P10559958855239252199
-
-namespace A251743
-
-/-- `∑[ogf((3-8x)/(1-6x+8x^2))]` -/
-def P10559958855239252199.Spec : Prop :=
-  ∀ n, P10559958855239252199.a n = A251743 (n + 1)
-
-end A251743
-
 /-! ## A251743.P4083808103849833737
 
 `ogf((3-8x)/(1-7x+14x^2-8x^3))`
@@ -8871,29 +8845,91 @@ def P4083808103849833737.Spec : Prop :=
 
 end A251743
 
-/-! ## A251743.P5864273172812407620
+/-! ## A251743.P2904173335467476531
 
-`∑[2*4^n+2^n]`
+`6*a(n-1)-7*a(n-2)-6*a(n-3)+8*a(n-4)` with `a(0)=3, a(1)=13, a(2)=49, a(3)=185`
+
+The canonical program, it is in `Seq.B000.C039`.
 -/
 
-namespace A251743.P5864273172812407620
+namespace A251743
+
+/-- `6*a(n-1)-7*a(n-2)-6*a(n-3)+8*a(n-4)` -/
+def P2904173335467476531.Spec : Prop :=
+  ∀ n, P2904173335467476531.a n = A251743 (n + 1)
+
+theorem P2904173335467476531.correct : P2904173335467476531.Spec := by
+  intro n
+  simp only [A251743, Nat.add_sub_cancel]
+
+end A251743
+
+/-! ## A251743.P17819530871755292031
+
+`(3*2^(n+1)+2^(1+2*(n+1))-5)/3`
+-/
+
+namespace A251743.P17819530871755292031
 noncomputable section
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2 * 4 ^ n + 2 ^ n
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((3 * 2 ^ (n + 1) + 2 ^ (1 + 2 * (n + 1)) : ℤ) - 5 : ℚ) / 3
 
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+end
+
+end A251743.P17819530871755292031
+
+namespace A251743
+
+/-- `(3*2^(n+1)+2^(1+2*(n+1))-5)/3` -/
+def P17819530871755292031.Spec : Prop :=
+  ∀ n, P17819530871755292031.a n = (A251743 (n + 1) : ℚ)
+
+theorem P17819530871755292031.correct : P17819530871755292031.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      simp [A251743, Nat.add_sub_cancel, A251743.P17819530871755292031.a, A251743.P2904173335467476531.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 4 =>
+      have h1 := ih (m + 3) (by omega)
+      have h2 := ih (m + 2) (by omega)
+      have h3 := ih (m + 1) (by omega)
+      have h4 := ih m (by omega)
+      simp only [A251743, Nat.add_sub_cancel, A251743.P17819530871755292031.a, A251743.P2904173335467476531.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
+      push_cast at h1 h2 h3 h4 ⊢
+      rw [← h1, ← h2, ← h3, ← h4]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+
+end A251743
+
+/-! ## A251743.P10559958855239252199
+
+`∑[ogf((3-8x)/(1-6x+8x^2))]`
+-/
+
+namespace A251743.P10559958855239252199
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, -8] [1, -6, 8] n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
   ∑ j ∈ Finset.range (n + 1), f1 j
 
 end
 
-end A251743.P5864273172812407620
+end A251743.P10559958855239252199
 
 namespace A251743
 
-/-- `∑[2*4^n+2^n]` -/
-def P5864273172812407620.Spec : Prop :=
-  ∀ n, (P5864273172812407620.a n : ℤ) = A251743 (n + 1)
+/-- `∑[ogf((3-8x)/(1-6x+8x^2))]` -/
+def P10559958855239252199.Spec : Prop :=
+  ∀ n, P10559958855239252199.a n = A251743 (n + 1)
 
 end A251743
 
@@ -8971,25 +9007,6 @@ namespace A251743
 /-- `floor(∑[a(n-1)+a(n-1)+4^n])` -/
 def P14916627669412057559.Spec : Prop :=
   ∀ n, (P14916627669412057559.a n : ℤ) = A251743 (n + 1)
-
-end A251743
-
-/-! ## A251743.P2904173335467476531
-
-`6*a(n-1)-7*a(n-2)-6*a(n-3)+8*a(n-4)` with `a(0)=3, a(1)=13, a(2)=49, a(3)=185`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A251743
-
-/-- `6*a(n-1)-7*a(n-2)-6*a(n-3)+8*a(n-4)` -/
-def P2904173335467476531.Spec : Prop :=
-  ∀ n, P2904173335467476531.a n = A251743 (n + 1)
-
-theorem P2904173335467476531.correct : P2904173335467476531.Spec := by
-  intro n
-  simp only [A251743, Nat.add_sub_cancel]
 
 end A251743
 

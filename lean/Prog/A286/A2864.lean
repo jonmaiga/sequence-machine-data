@@ -2140,6 +2140,48 @@ The programs for A286429, the canonical program `A286429.P8047348977227639998` i
 The definition of A286429 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A286429.P8047348977227639998
+
+`ogf((16x^4-21x^5+7x^6)/(1-3x+3x^2-x^3))`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A286429
+
+/-- `ogf((16x^4-21x^5+7x^6)/(1-3x+3x^2-x^3))` -/
+def P8047348977227639998.Spec : Prop :=
+  ∀ n, P8047348977227639998.a n = A286429 n
+
+theorem P8047348977227639998.correct : P8047348977227639998.Spec := by
+  intro n
+  simp only [A286429]
+
+end A286429
+
+/-! ## A286429.P12012707902235667482
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=0, a(4)=16, a(5)=27, a(6)=40`
+-/
+
+namespace A286429.P12012707902235667482
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0, 0, 16, 27, 40] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A286429.P12012707902235667482
+
+namespace A286429
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P12012707902235667482.Spec : Prop :=
+  ∀ n, P12012707902235667482.a n = A286429 n
+
+end A286429
+
 /-! ## A286429.P15533105824880415757
 
 `a(n-1)+Δ[n²]` with `a(0)=0, a(1)=0, a(2)=0, a(3)=0, a(4)=16`
@@ -2166,25 +2208,6 @@ def P15533105824880415757.Spec : Prop :=
 
 end A286429
 
-/-! ## A286429.P8047348977227639998
-
-`ogf((16x^4-21x^5+7x^6)/(1-3x+3x^2-x^3))`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A286429
-
-/-- `ogf((16x^4-21x^5+7x^6)/(1-3x+3x^2-x^3))` -/
-def P8047348977227639998.Spec : Prop :=
-  ∀ n, P8047348977227639998.a n = A286429 n
-
-theorem P8047348977227639998.correct : P8047348977227639998.Spec := by
-  intro n
-  simp only [A286429]
-
-end A286429
-
 /-! ## A286429.P15490399588694494519
 
 `(n-2)*(2%(n+1)+n+2)%(2*n+1)`
@@ -2205,29 +2228,6 @@ namespace A286429
 /-- `(n-2)*(2%(n+1)+n+2)%(2*n+1)` -/
 def P15490399588694494519.Spec : Prop :=
   ∀ n, P15490399588694494519.a n = A286429 n
-
-end A286429
-
-/-! ## A286429.P12012707902235667482
-
-`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=0, a(1)=0, a(2)=0, a(3)=0, a(4)=16, a(5)=27, a(6)=40`
--/
-
-namespace A286429.P12012707902235667482
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 0, 0, 16, 27, 40] fun n a =>
-  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
-
-end
-
-end A286429.P12012707902235667482
-
-namespace A286429
-
-/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
-def P12012707902235667482.Spec : Prop :=
-  ∀ n, P12012707902235667482.a n = A286429 n
 
 end A286429
 

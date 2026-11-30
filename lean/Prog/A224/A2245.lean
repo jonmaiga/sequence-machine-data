@@ -3794,6 +3794,52 @@ The programs for A224544, the canonical program `A224544.P4555445662633383526` i
 The definition of A224544 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 473 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A224544.P17957467495592019776
+
+`ogf((16-32x+4x^2+22x^3-11x^4)/(1-4x+5x^2-x^3-2x^4+x^5))`
+-/
+
+namespace A224544.P17957467495592019776
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [16, -32, 4, 22, -11] [1, -4, 5, -1, -2, 1] n
+
+end
+
+end A224544.P17957467495592019776
+
+namespace A224544
+
+/-- `ogf((16-32x+4x^2+22x^3-11x^4)/(1-4x+5x^2-x^3-2x^4+x^5))` -/
+def P17957467495592019776.Spec : Prop :=
+  ∀ n, P17957467495592019776.a n = A224544 (n + 1)
+
+end A224544
+
+/-! ## A224544.P1777936436319181483
+
+`4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` with `a(0)=16, a(1)=32, a(2)=52, a(3)=86, a(4)=137`
+-/
+
+namespace A224544.P1777936436319181483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [16, 32, 52, 86, 137] fun n a =>
+  4 * a (n - 1) - 5 * a (n - 2) + a (n - 3) + 2 * a (n - 4) - a (n - 5)
+
+end
+
+end A224544.P1777936436319181483
+
+namespace A224544
+
+/-- `4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` -/
+def P1777936436319181483.Spec : Prop :=
+  ∀ n, P1777936436319181483.a n = A224544 (n + 1)
+
+end A224544
+
 /-! ## A224544.P4555445662633383526
 
 `A055998(n)+A022124(n+2)`
@@ -3928,52 +3974,6 @@ def P14208238304972421533.Spec : Prop :=
 
 end A224544
 
-/-! ## A224544.P17957467495592019776
-
-`ogf((16-32x+4x^2+22x^3-11x^4)/(1-4x+5x^2-x^3-2x^4+x^5))`
--/
-
-namespace A224544.P17957467495592019776
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [16, -32, 4, 22, -11] [1, -4, 5, -1, -2, 1] n
-
-end
-
-end A224544.P17957467495592019776
-
-namespace A224544
-
-/-- `ogf((16-32x+4x^2+22x^3-11x^4)/(1-4x+5x^2-x^3-2x^4+x^5))` -/
-def P17957467495592019776.Spec : Prop :=
-  ∀ n, P17957467495592019776.a n = A224544 (n + 1)
-
-end A224544
-
-/-! ## A224544.P1777936436319181483
-
-`4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` with `a(0)=16, a(1)=32, a(2)=52, a(3)=86, a(4)=137`
--/
-
-namespace A224544.P1777936436319181483
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [16, 32, 52, 86, 137] fun n a =>
-  4 * a (n - 1) - 5 * a (n - 2) + a (n - 3) + 2 * a (n - 4) - a (n - 5)
-
-end
-
-end A224544.P1777936436319181483
-
-namespace A224544
-
-/-- `4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` -/
-def P1777936436319181483.Spec : Prop :=
-  ∀ n, P1777936436319181483.a n = A224544 (n + 1)
-
-end A224544
-
 /-!
 # A224545: Number of (n+1) X 4 0..1 matrices with each 2 X 2 subblock idempotent.
 
@@ -4002,6 +4002,25 @@ namespace A224545
 /-- `ogf((28-60x+10x^2+45x^3-25x^4+x^5)/(1-4x+5x^2-x^3-2x^4+x^5))` -/
 def P13882785861706099321.Spec : Prop :=
   ∀ n, P13882785861706099321.a n = A224545 (n + 1)
+
+end A224545
+
+/-! ## A224545.P672363756453584672
+
+`4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` with `a(0)=28, a(1)=52, a(2)=78, a(3)=125, a(4)=193, a(5)=302`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A224545
+
+/-- `4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` -/
+def P672363756453584672.Spec : Prop :=
+  ∀ n, P672363756453584672.a n = A224545 (n + 1)
+
+theorem P672363756453584672.correct : P672363756453584672.Spec := by
+  intro n
+  simp only [A224545, Nat.add_sub_cancel]
 
 end A224545
 
@@ -4094,25 +4113,6 @@ namespace A224545
 /-- `A224670(n+1)+A053669(A003627(n+1))` -/
 def P121101777036446088.Spec : Prop :=
   ∀ n, P121101777036446088.a n = A224545 (n + 1)
-
-end A224545
-
-/-! ## A224545.P672363756453584672
-
-`4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` with `a(0)=28, a(1)=52, a(2)=78, a(3)=125, a(4)=193, a(5)=302`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A224545
-
-/-- `4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` -/
-def P672363756453584672.Spec : Prop :=
-  ∀ n, P672363756453584672.a n = A224545 (n + 1)
-
-theorem P672363756453584672.correct : P672363756453584672.Spec := by
-  intro n
-  simp only [A224545, Nat.add_sub_cancel]
 
 end A224545
 

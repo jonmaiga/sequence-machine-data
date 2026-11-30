@@ -1354,6 +1354,48 @@ The programs for A096222, the canonical program `A096222.P1430047274433382838` i
 The definition of A096222 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 167 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A096222.P1338399314332655882
+
+`ogf((1-3x-9x^2+24x^3)/(1-6x+48x^3-64x^4))`
+-/
+
+namespace A096222.P1338399314332655882
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -3, -9, 24] [1, -6, 0, 48, -64] n
+
+end
+
+end A096222.P1338399314332655882
+
+namespace A096222
+
+/-- `ogf((1-3x-9x^2+24x^3)/(1-6x+48x^3-64x^4))` -/
+def P1338399314332655882.Spec : Prop :=
+  ∀ n, P1338399314332655882.a n = A096222 n
+
+end A096222
+
+/-! ## A096222.P1430047274433382838
+
+`6*a(n-1)-48*a(n-3)+64*a(n-4)` with `a(0)=1, a(1)=3, a(2)=9, a(3)=30`
+
+The canonical program, it is in `Seq.B000.C017`.
+-/
+
+namespace A096222
+
+/-- `6*a(n-1)-48*a(n-3)+64*a(n-4)` -/
+def P1430047274433382838.Spec : Prop :=
+  ∀ n, P1430047274433382838.a n = A096222 n
+
+theorem P1430047274433382838.correct : P1430047274433382838.Spec := by
+  intro n
+  simp only [A096222]
+
+end A096222
+
 /-! ## A096222.P15290540342108899950
 
 `2^(n-2)*A183978(n+1)`
@@ -1443,48 +1485,6 @@ namespace A096222
 /-- `A183978(n+1)/4*A011782(n+1)` -/
 def P3473389693992511659.Spec : Prop :=
   ∀ n, P3473389693992511659.a n = (A096222 n : ℚ)
-
-end A096222
-
-/-! ## A096222.P1338399314332655882
-
-`ogf((1-3x-9x^2+24x^3)/(1-6x+48x^3-64x^4))`
--/
-
-namespace A096222.P1338399314332655882
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -3, -9, 24] [1, -6, 0, 48, -64] n
-
-end
-
-end A096222.P1338399314332655882
-
-namespace A096222
-
-/-- `ogf((1-3x-9x^2+24x^3)/(1-6x+48x^3-64x^4))` -/
-def P1338399314332655882.Spec : Prop :=
-  ∀ n, P1338399314332655882.a n = A096222 n
-
-end A096222
-
-/-! ## A096222.P1430047274433382838
-
-`6*a(n-1)-48*a(n-3)+64*a(n-4)` with `a(0)=1, a(1)=3, a(2)=9, a(3)=30`
-
-The canonical program, it is in `Seq.B000.C017`.
--/
-
-namespace A096222
-
-/-- `6*a(n-1)-48*a(n-3)+64*a(n-4)` -/
-def P1430047274433382838.Spec : Prop :=
-  ∀ n, P1430047274433382838.a n = A096222 n
-
-theorem P1430047274433382838.correct : P1430047274433382838.Spec := by
-  intro n
-  simp only [A096222]
 
 end A096222
 

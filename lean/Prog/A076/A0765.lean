@@ -8601,6 +8601,21 @@ end A076551.P8613338845198612246
 The programs for A076552, there is no canonical definition to state claims against.
 -/
 
+/-! ## A076552.P14251550974167080534
+
+`1/3*(A000364(n+1)-2*(-1)^(n+1))`
+-/
+
+namespace A076552.P14251550974167080534
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 3 * (A000364 (n + 1) - 2 * (-1) ^ (n + 1) : ℚ)
+
+end
+
+end A076552.P14251550974167080534
+
 /-! ## A076552.P1854427257734683531
 
 `Δ[round(A173226(n)/3)]`
@@ -8669,21 +8684,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A076552.P5888212476709480956
-
-/-! ## A076552.P2607047070097688148
-
-`abs(A119880(2*(n+1)))/3`
--/
-
-namespace A076552.P2607047070097688148
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (|A119880 (2 * (n + 1))| : ℚ) / 3
-
-end
-
-end A076552.P2607047070097688148
 
 /-!
 # A076555: Greatest prime divisor of n-th prime + 2.

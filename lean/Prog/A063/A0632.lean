@@ -9092,6 +9092,29 @@ theorem P5256409622068863211.correct : P5256409622068863211.Spec := by
 
 end A063219
 
+/-! ## A063219.P7447507562407429034
+
+`ogf((4+9x+8x^2+6x^3-x^4)/(1-x-x^3+x^4))`
+-/
+
+namespace A063219.P7447507562407429034
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4, 9, 8, 6, -1] [1, -1, 0, -1, 1] n
+
+end
+
+end A063219.P7447507562407429034
+
+namespace A063219
+
+/-- `ogf((4+9x+8x^2+6x^3-x^4)/(1-x-x^3+x^4))` -/
+def P7447507562407429034.Spec : Prop :=
+  ∀ n, P7447507562407429034.a n = A063219 (n + 1)
+
+end A063219
+
 /-! ## A063219.P12618099922043006506
 
 `∑[floor(a(n-3))]` with `a(0)=4, a(1)=9, a(2)=8, a(3)=10, a(4)=8`
@@ -9117,29 +9140,6 @@ namespace A063219
 /-- `∑[floor(a(n-3))]` -/
 def P12618099922043006506.Spec : Prop :=
   ∀ n, (P12618099922043006506.a n : ℤ) = A063219 (n + 1)
-
-end A063219
-
-/-! ## A063219.P7447507562407429034
-
-`ogf((4+9x+8x^2+6x^3-x^4)/(1-x-x^3+x^4))`
--/
-
-namespace A063219.P7447507562407429034
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, 9, 8, 6, -1] [1, -1, 0, -1, 1] n
-
-end
-
-end A063219.P7447507562407429034
-
-namespace A063219
-
-/-- `ogf((4+9x+8x^2+6x^3-x^4)/(1-x-x^3+x^4))` -/
-def P7447507562407429034.Spec : Prop :=
-  ∀ n, P7447507562407429034.a n = A063219 (n + 1)
 
 end A063219
 
@@ -10054,6 +10054,29 @@ theorem P5540248125691508048.correct : P5540248125691508048.Spec := by
 
 end A063221
 
+/-! ## A063221.P5424842623064305331
+
+`6*(n+1)-3+A062157(n)`
+-/
+
+namespace A063221.P5424842623064305331
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (6 * (n + 1) : ℤ) - 3 + A062157 n
+
+end
+
+end A063221.P5424842623064305331
+
+namespace A063221
+
+/-- `6*(n+1)-3+A062157(n)` -/
+def P5424842623064305331.Spec : Prop :=
+  ∀ n, P5424842623064305331.a n = A063221 (n + 1)
+
+end A063221
+
 /-! ## A063221.P9182339216480190163
 
 `12+a(n-2)` with `a(0)=3, a(1)=10, a(2)=14`
@@ -10299,29 +10322,6 @@ namespace A063221
 /-- `or(2, A019426(2*n+1)+1)` -/
 def P5144570644136214253.Spec : Prop :=
   ∀ n, P5144570644136214253.a n = A063221 (n + 1)
-
-end A063221
-
-/-! ## A063221.P5424842623064305331
-
-`6*(n+1)-3+A062157(n)`
--/
-
-namespace A063221.P5424842623064305331
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (6 * (n + 1) : ℤ) - 3 + A062157 n
-
-end
-
-end A063221.P5424842623064305331
-
-namespace A063221
-
-/-- `6*(n+1)-3+A062157(n)` -/
-def P5424842623064305331.Spec : Prop :=
-  ∀ n, P5424842623064305331.a n = A063221 (n + 1)
 
 end A063221
 

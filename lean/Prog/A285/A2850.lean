@@ -6662,6 +6662,21 @@ end A285048.P9137331223769611703
 The programs for A285052, there is no canonical definition to state claims against.
 -/
 
+/-! ## A285052.P18246743880453508376
+
+`4^A001221(n+1)`
+-/
+
+namespace A285052.P18246743880453508376
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (4 : ℚ) ^ (A001221 (n + 1) : ℤ)
+
+end
+
+end A285052.P18246743880453508376
+
 /-! ## A285052.P1375519945704163528
 
 `∏{p}[n+1, ceil(atan(#))²]`
@@ -6823,24 +6838,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A285052.P10344431032629790696
-
-/-! ## A285052.P14871612182693977543
-
-`∏{p}[n+1, ceil(root(2, #))]²`
--/
-
-namespace A285052.P14871612182693977543
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (∏ p ∈ Nat.primeFactors (f1 n), ⌈(2 : ℝ) ^ (1 / (p : ℝ))⌉) ^ 2
-
-end
-
-end A285052.P14871612182693977543
 
 /-!
 # A285054: Numbers whose sum of digits are congruent (mod 10) to the string 1,2, ..., 9.

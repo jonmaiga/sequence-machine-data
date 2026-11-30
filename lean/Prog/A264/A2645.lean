@@ -1022,56 +1022,27 @@ end A264514
 /-!
 # A264515: Number of (n+1)X(3+1) arrays of permutations of 0..n*4+3 with each element having directed index change -1,0 0,2 -1,-2 or 1,0.
 
-The programs for A264515, the canonical program `A264515.P17865340579411582858` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264515 has offset 1).
+The programs for A264515, the canonical program `A264515.P6654015843554446290` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A264515 has offset 1).
 
 The definition of A264515 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 171 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A264515.P17865340579411582858
+/-! ## A264515.P6654015843554446290
 
-`A264507(1+n)²`
+`A264507(n+1)²`
 
 The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A264515
 
-/-- `A264507(1+n)²` -/
-def P17865340579411582858.Spec : Prop :=
-  ∀ n, P17865340579411582858.a n = A264515 (n + 1)
+/-- `A264507(n+1)²` -/
+def P6654015843554446290.Spec : Prop :=
+  ∀ n, P6654015843554446290.a n = A264515 (n + 1)
 
-theorem P17865340579411582858.correct : P17865340579411582858.Spec := by
+theorem P6654015843554446290.correct : P6654015843554446290.Spec := by
   intro n
   simp only [A264515, Nat.add_sub_cancel]
-
-end A264515
-
-/-! ## A264515.P7488794125955022389
-
-`A264507(n+1)^2`
--/
-
-namespace A264515.P7488794125955022389
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A264507 (n + 1) ^ 2
-
-end
-
-end A264515.P7488794125955022389
-
-namespace A264515
-
-/-- `A264507(n+1)^2` -/
-def P7488794125955022389.Spec : Prop :=
-  ∀ n, P7488794125955022389.a n = A264515 (n + 1)
-
-theorem P7488794125955022389.correct : P7488794125955022389.Spec := by
-  intro n
-  simp only [A264515, Nat.add_sub_cancel, A264515.P7488794125955022389.a, A264515.P17865340579411582858.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
 
 end A264515
 

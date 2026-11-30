@@ -1943,7 +1943,7 @@ end A207934.P18349745426696209802
 /-!
 # A207935: Number of n X 5 0..1 arrays avoiding 0 0 1 and 1 0 0 horizontally and 0 0 1 and 1 1 0 vertically.
 
-The programs for A207935, the canonical program `A207935.P4545169078113945491` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A207935 has offset 1).
+The programs for A207935, the canonical program `A207935.P14794432122259555190` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A207935 has offset 1).
 
 The definition of A207935 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1951,17 +1951,9 @@ The definition of A207935 is `conjectured`: the Lean definition is a formula tha
 /-! ## A207935.P14794432122259555190
 
 `ogf((14+112x-122x^2+18x^3+12x^4-2x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
+
+The canonical program, it is in `Seq.B000.C034`.
 -/
-
-namespace A207935.P14794432122259555190
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [14, 112, -122, 18, 12, -2] [1, -6, 15, -20, 15, -6, 1] n
-
-end
-
-end A207935.P14794432122259555190
 
 namespace A207935
 
@@ -1969,20 +1961,32 @@ namespace A207935
 def P14794432122259555190.Spec : Prop :=
   ∀ n, P14794432122259555190.a n = A207935 (n + 1)
 
+theorem P14794432122259555190.correct : P14794432122259555190.Spec := by
+  intro n
+  simp only [A207935, Nat.add_sub_cancel]
+
 end A207935
 
-/-! ## A207935.P4545169078113945491
+/-! ## A207935.P9240368097416732630
 
-`(30-(n+1)*149+10*(n+1)²+250*(n+1)^3+65*(n+1)^4+4*(n+1)^5)/15`
-
-The canonical program, it is in `Seq.B000.C034`.
+`(30-149*(n+1)+10*(n+1)²+250*(n+1)^3+65*(n+1)^4+4*(n+1)^5)/15`
 -/
+
+namespace A207935.P9240368097416732630
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (30 - (149 * (n + 1) : ℤ) + (10 * (n + 1) ^ 2 : ℤ) + (250 * (n + 1) ^ 3 : ℤ) + (65 * (n + 1) ^ 4 : ℤ) + (4 * (n + 1) ^ 5 : ℤ) : ℚ) / 15
+
+end
+
+end A207935.P9240368097416732630
 
 namespace A207935
 
-/-- `(30-(n+1)*149+10*(n+1)²+250*(n+1)^3+65*(n+1)^4+4*(n+1)^5)/15` -/
-def P4545169078113945491.Spec : Prop :=
-  ∀ n, P4545169078113945491.a n = (A207935 (n + 1) : ℚ)
+/-- `(30-149*(n+1)+10*(n+1)²+250*(n+1)^3+65*(n+1)^4+4*(n+1)^5)/15` -/
+def P9240368097416732630.Spec : Prop :=
+  ∀ n, P9240368097416732630.a n = (A207935 (n + 1) : ℚ)
 
 end A207935
 

@@ -6,36 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A283653: Numbers k such that 3^k + (-2)^k is prime. -/
-opaque A283653 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A283653.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A283654: Triangle T(n,m) read by rows: number of n X m binary matrices with no rows or columns in which all entries are the same (n >= 1, 1 <= m <= n). -/
-opaque A283654 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A283654.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A283657: Numbers m such that 2^m + 1 has at most 2 distinct prime factors. -/
-opaque A283657 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A283657.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A283658: Numbers d > 1 such that the class number of Q(sqrt(d)) is strictly greater than the class number of Q(sqrt(m)) for all m < d. -/
-opaque A283658 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A283658.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A283659: Class numbers of the fields Q(sqrt(A283658(n))). -/
-opaque A283659 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A283659.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A283661: Number of nX3 0..1 arrays with no element unequal to more than four of its king-move neighbors, with the exception of exactly two elements, and with new values introduced in order 0 sequentially upwards. -/
 opaque A283661 : ℕ → ℤ
 
@@ -60005,4 +59975,34 @@ opaque A299071 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A299071.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A299072: Sequence is an irregular triangle read by rows with zeros removed where T(n,k) is the number of compositions of n whose standard factorization into Lyndon words has k distinct factors. -/
+opaque A299072 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A299072.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A299073: Indices of records in A243145. -/
+opaque A299073 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A299073.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A299075: Number of n X n 0..1 arrays with every element equal to 0, 1, 2, 3, 4 or 7 king-move adjacent elements, with upper left element zero. -/
+opaque A299075 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A299075.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A299076: Number of nX3 0..1 arrays with every element equal to 0, 1, 2, 3, 4 or 7 king-move adjacent elements, with upper left element zero. -/
+opaque A299076 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A299076.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A299077: Number of nX4 0..1 arrays with every element equal to 0, 1, 2, 3, 4 or 7 king-move adjacent elements, with upper left element zero. -/
+opaque A299077 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A299077.provenance : SequenceMachineLib.Provenance := .undefined
 

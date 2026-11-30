@@ -3603,25 +3603,6 @@ The programs for A036837, the canonical program `A036837.P9821824445244769823` i
 The definition of A036837 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A036837.P9821824445244769823
-
-`∑[floor(C(n+6, 4)/5)]+1`
-
-The canonical program, it is in `Seq.B000.C008`.
--/
-
-namespace A036837
-
-/-- `∑[floor(C(n+6, 4)/5)]+1` -/
-def P9821824445244769823.Spec : Prop :=
-  ∀ n, P9821824445244769823.a n = A036837 (n + 7)
-
-theorem P9821824445244769823.correct : P9821824445244769823.Spec := by
-  intro n
-  simp only [A036837, Nat.add_sub_cancel]
-
-end A036837
-
 /-! ## A036837.P2051351938997740998
 
 `ogf((4-9x+10x^2-5x^3+2x^4-5x^5+10x^6-10x^7+5x^8-x^9)/(1-5x+10x^2-10x^3+5x^4-2x^5+5x^6-10x^7+10x^8-5x^9+x^10))`
@@ -3642,6 +3623,25 @@ namespace A036837
 /-- `ogf((4-9x+10x^2-5x^3+2x^4-5x^5+10x^6-10x^7+5x^8-x^9)/(1-5x+10x^2-10x^3+5x^4-2x^5+5x^6-10x^7+10x^8-5x^9+x^10))` -/
 def P2051351938997740998.Spec : Prop :=
   ∀ n, P2051351938997740998.a n = A036837 (n + 7)
+
+end A036837
+
+/-! ## A036837.P9821824445244769823
+
+`∑[floor(C(n+6, 4)/5)]+1`
+
+The canonical program, it is in `Seq.B000.C008`.
+-/
+
+namespace A036837
+
+/-- `∑[floor(C(n+6, 4)/5)]+1` -/
+def P9821824445244769823.Spec : Prop :=
+  ∀ n, P9821824445244769823.a n = A036837 (n + 7)
+
+theorem P9821824445244769823.correct : P9821824445244769823.Spec := by
+  intro n
+  simp only [A036837, Nat.add_sub_cancel]
 
 end A036837
 

@@ -4427,6 +4427,29 @@ The programs for A092841, the canonical program `A092841.P3749542624451235503` i
 The definition of A092841 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A092841.P4615852879652311888
+
+`ogf((1+4x+4x^2)/(1-7x+14x^2-8x^3))`
+-/
+
+namespace A092841.P4615852879652311888
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 4, 4] [1, -7, 14, -8] n
+
+end
+
+end A092841.P4615852879652311888
+
+namespace A092841
+
+/-- `ogf((1+4x+4x^2)/(1-7x+14x^2-8x^3))` -/
+def P4615852879652311888.Spec : Prop :=
+  ∀ n, P4615852879652311888.a n = A092841 n
+
+end A092841
+
 /-! ## A092841.P7695016087134836071
 
 `∑[ogf((1+4x+4x^2)/(1-6x+8x^2))]`
@@ -4450,29 +4473,6 @@ namespace A092841
 /-- `∑[ogf((1+4x+4x^2)/(1-6x+8x^2))]` -/
 def P7695016087134836071.Spec : Prop :=
   ∀ n, P7695016087134836071.a n = A092841 n
-
-end A092841
-
-/-! ## A092841.P4615852879652311888
-
-`ogf((1+4x+4x^2)/(1-7x+14x^2-8x^3))`
--/
-
-namespace A092841.P4615852879652311888
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 4, 4] [1, -7, 14, -8] n
-
-end
-
-end A092841.P4615852879652311888
-
-namespace A092841
-
-/-- `ogf((1+4x+4x^2)/(1-7x+14x^2-8x^3))` -/
-def P4615852879652311888.Spec : Prop :=
-  ∀ n, P4615852879652311888.a n = A092841 n
 
 end A092841
 

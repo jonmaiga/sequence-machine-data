@@ -7197,6 +7197,24 @@ end A336172.P5077906851632018217
 The programs for A336174, there is no canonical definition to state claims against.
 -/
 
+/-! ## A336174.P16334735013373998808
+
+`∑{#}[n, A001471(#)*C(n, #)]`
+-/
+
+namespace A336174.P16334735013373998808
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), A001471 k * (Nat.choose n k : ℤ)
+
+end
+
+end A336174.P16334735013373998808
+
 /-! ## A336174.P16855761660942348656
 
 `A336614(n)-2^n`
@@ -7211,24 +7229,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A336174.P16855761660942348656
-
-/-! ## A336174.P7889991137290857780
-
-`∑{#}[n, C(n, #)*A001471(#)]`
--/
-
-namespace A336174.P7889991137290857780
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (Nat.choose n k : ℤ) * A001471 k
-
-end
-
-end A336174.P7889991137290857780
 
 /-! ## A336174.P8365209850207136938
 

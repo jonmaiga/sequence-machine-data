@@ -1904,27 +1904,50 @@ end A166813
 /-!
 # A166814: Number of nX2 1..3 arrays containing at least one of each value, all equal values connected, rows considered as a single number in nondecreasing order, and columns considered as a single number in increasing order.
 
-The programs for A166814, the canonical program `A166814.P7208396063500186975` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166814 has offset 1).
+The programs for A166814, the canonical program `A166814.P9157903193985482843` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166814 has offset 1).
 
 The definition of A166814 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A166814.P7208396063500186975
+/-! ## A166814.P9157903193985482843
 
-`∑[∑[(4+n)*n]+n]`
+`ogf((6x-5x^2+x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
 The canonical program, it is in `Seq.B000.C029`.
 -/
 
 namespace A166814
 
-/-- `∑[∑[(4+n)*n]+n]` -/
-def P7208396063500186975.Spec : Prop :=
-  ∀ n, (P7208396063500186975.a n : ℤ) = A166814 (n + 1)
+/-- `ogf((6x-5x^2+x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
+def P9157903193985482843.Spec : Prop :=
+  ∀ n, P9157903193985482843.a n = A166814 (n + 1)
 
-theorem P7208396063500186975.correct : P7208396063500186975.Spec := by
+theorem P9157903193985482843.correct : P9157903193985482843.Spec := by
   intro n
   simp only [A166814, Nat.add_sub_cancel]
+
+end A166814
+
+/-! ## A166814.P931939920578011916
+
+`((n+1)^4+8*(n+1)^3+5*(n+1)²-14*(n+1))/12`
+-/
+
+namespace A166814.P931939920578011916
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((n + 1) ^ 4 + 8 * (n + 1) ^ 3 + 5 * (n + 1) ^ 2 : ℤ) - (14 * (n + 1) : ℤ) : ℚ) / 12
+
+end
+
+end A166814.P931939920578011916
+
+namespace A166814
+
+/-- `((n+1)^4+8*(n+1)^3+5*(n+1)²-14*(n+1))/12` -/
+def P931939920578011916.Spec : Prop :=
+  ∀ n, P931939920578011916.a n = (A166814 (n + 1) : ℚ)
 
 end A166814
 
@@ -1957,29 +1980,6 @@ namespace A166814
 /-- `∑[∑[∑[a(n-1)+2]]]` -/
 def P1273502065199892711.Spec : Prop :=
   ∀ n, (P1273502065199892711.a n : ℤ) = A166814 (n + 1)
-
-end A166814
-
-/-! ## A166814.P9157903193985482843
-
-`ogf((6x-5x^2+x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))`
--/
-
-namespace A166814.P9157903193985482843
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 6, -5, 1] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A166814.P9157903193985482843
-
-namespace A166814
-
-/-- `ogf((6x-5x^2+x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
-def P9157903193985482843.Spec : Prop :=
-  ∀ n, P9157903193985482843.a n = A166814 (n + 1)
 
 end A166814
 
@@ -3201,26 +3201,26 @@ theorem P10095072136041645754.correct : P10095072136041645754.Spec := by
 
 end A166826
 
-/-! ## A166826.P11433306024137175316
+/-! ## A166826.P9731773112287266787
 
-`((n+1)^6+18*(n+1)^5+100*(n+1)^4-731*(n+1)²+(n+1)*792-180)/180`
+`((n+1)^6+18*(n+1)^5+100*(n+1)^4-731*(n+1)²+792*(n+1)-180)/180`
 -/
 
-namespace A166826.P11433306024137175316
+namespace A166826.P9731773112287266787
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (((n + 1) ^ 6 + 18 * (n + 1) ^ 5 + 100 * (n + 1) ^ 4 : ℤ) - (731 * (n + 1) ^ 2 : ℤ) + ((n + 1) * 792 : ℤ) - 180 : ℚ) / 180
+  (((n + 1) ^ 6 + 18 * (n + 1) ^ 5 + 100 * (n + 1) ^ 4 : ℤ) - (731 * (n + 1) ^ 2 : ℤ) + (792 * (n + 1) : ℤ) - 180 : ℚ) / 180
 
 end
 
-end A166826.P11433306024137175316
+end A166826.P9731773112287266787
 
 namespace A166826
 
-/-- `((n+1)^6+18*(n+1)^5+100*(n+1)^4-731*(n+1)²+(n+1)*792-180)/180` -/
-def P11433306024137175316.Spec : Prop :=
-  ∀ n, P11433306024137175316.a n = (A166826 (n + 1) : ℚ)
+/-- `((n+1)^6+18*(n+1)^5+100*(n+1)^4-731*(n+1)²+792*(n+1)-180)/180` -/
+def P9731773112287266787.Spec : Prop :=
+  ∀ n, P9731773112287266787.a n = (A166826 (n + 1) : ℚ)
 
 end A166826
 
@@ -4639,26 +4639,26 @@ def P8720161998926311569.Spec : Prop :=
 
 end A166838
 
-/-! ## A166838.P14971661444456952835
+/-! ## A166838.P5348709413351191910
 
-`((n+1)^6+18*(n+1)^5+100*(n+1)^4-30*(n+1)^3-551*(n+1)²+(n+1)*462)/180`
+`((n+1)^6+18*(n+1)^5+100*(n+1)^4-30*(n+1)^3-551*(n+1)²+462*(n+1))/180`
 -/
 
-namespace A166838.P14971661444456952835
+namespace A166838.P5348709413351191910
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (((n + 1) ^ 6 + 18 * (n + 1) ^ 5 + 100 * (n + 1) ^ 4 : ℤ) - (30 * (n + 1) ^ 3 : ℤ) - (551 * (n + 1) ^ 2 : ℤ) + ((n + 1) * 462 : ℤ) : ℚ) / 180
+  (((n + 1) ^ 6 + 18 * (n + 1) ^ 5 + 100 * (n + 1) ^ 4 : ℤ) - (30 * (n + 1) ^ 3 : ℤ) - (551 * (n + 1) ^ 2 : ℤ) + (462 * (n + 1) : ℤ) : ℚ) / 180
 
 end
 
-end A166838.P14971661444456952835
+end A166838.P5348709413351191910
 
 namespace A166838
 
-/-- `((n+1)^6+18*(n+1)^5+100*(n+1)^4-30*(n+1)^3-551*(n+1)²+(n+1)*462)/180` -/
-def P14971661444456952835.Spec : Prop :=
-  ∀ n, P14971661444456952835.a n = (A166838 (n + 1) : ℚ)
+/-- `((n+1)^6+18*(n+1)^5+100*(n+1)^4-30*(n+1)^3-551*(n+1)²+462*(n+1))/180` -/
+def P5348709413351191910.Spec : Prop :=
+  ∀ n, P5348709413351191910.a n = (A166838 (n + 1) : ℚ)
 
 end A166838
 
@@ -5342,26 +5342,26 @@ def P7578013450273920164.Spec : Prop :=
 
 end A166842
 
-/-! ## A166842.P412875411337151345
+/-! ## A166842.P14030870994959767507
 
 `1/90*(n+1)*((n+1)^5+9*(n+1)^4+40*(n+1)^3+30*(n+1)²+4*(n+1)+6)`
 -/
 
-namespace A166842.P412875411337151345
+namespace A166842.P14030870994959767507
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (1 : ℚ) / 90 * ((n + 1) * ((n + 1) ^ 5 + 9 * (n + 1) ^ 4 + 40 * (n + 1) ^ 3 + 30 * (n + 1) ^ 2 + 4 * (n + 1) + 6) : ℚ)
+  (1 : ℚ) / 90 * (n + 1 : ℚ) * ((n + 1) ^ 5 + 9 * (n + 1) ^ 4 + 40 * (n + 1) ^ 3 + 30 * (n + 1) ^ 2 + 4 * (n + 1) + 6 : ℚ)
 
 end
 
-end A166842.P412875411337151345
+end A166842.P14030870994959767507
 
 namespace A166842
 
 /-- `1/90*(n+1)*((n+1)^5+9*(n+1)^4+40*(n+1)^3+30*(n+1)²+4*(n+1)+6)` -/
-def P412875411337151345.Spec : Prop :=
-  ∀ n, P412875411337151345.a n = (A166842 (n + 1) : ℚ)
+def P14030870994959767507.Spec : Prop :=
+  ∀ n, P14030870994959767507.a n = (A166842 (n + 1) : ℚ)
 
 end A166842
 

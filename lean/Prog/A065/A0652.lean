@@ -7118,6 +7118,29 @@ theorem P7216788646373031993.correct : P7216788646373031993.Spec := by
 
 end A065261
 
+/-! ## A065261.P3720173199780087575
+
+`ogf((1+x+x^2+2x^3+3x^4+x^5)/(1-2x^4+x^8))`
+-/
+
+namespace A065261.P3720173199780087575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, 1, 2, 3, 1] [1, 0, 0, 0, -2, 0, 0, 0, 1] n
+
+end
+
+end A065261.P3720173199780087575
+
+namespace A065261
+
+/-- `ogf((1+x+x^2+2x^3+3x^4+x^5)/(1-2x^4+x^8))` -/
+def P3720173199780087575.Spec : Prop :=
+  ∀ n, P3720173199780087575.a n = A065261 (n + 1)
+
+end A065261
+
 /-! ## A065261.P1683422497040220924
 
 `floor(∑[n]/(2*a(n-2)))` with `a(0)=1, a(1)=1, a(2)=1, a(3)=2`
@@ -7193,29 +7216,6 @@ namespace A065261
 /-- `floor(a(n-4)+n/a(n-2))` -/
 def P16419599886010467232.Spec : Prop :=
   ∀ n, P16419599886010467232.a n = A065261 (n + 1)
-
-end A065261
-
-/-! ## A065261.P3720173199780087575
-
-`ogf((1+x+x^2+2x^3+3x^4+x^5)/(1-2x^4+x^8))`
--/
-
-namespace A065261.P3720173199780087575
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 1, 2, 3, 1] [1, 0, 0, 0, -2, 0, 0, 0, 1] n
-
-end
-
-end A065261.P3720173199780087575
-
-namespace A065261
-
-/-- `ogf((1+x+x^2+2x^3+3x^4+x^5)/(1-2x^4+x^8))` -/
-def P3720173199780087575.Spec : Prop :=
-  ∀ n, P3720173199780087575.a n = A065261 (n + 1)
 
 end A065261
 

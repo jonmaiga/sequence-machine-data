@@ -3810,25 +3810,6 @@ The programs for A248533, the canonical program `A248533.P12172224158410862603` 
 The definition of A248533 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1307 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A248533.P12172224158410862603
-
-`6*A288732(n)+89`
-
-The canonical program, it is in `Seq.B001.C010`.
--/
-
-namespace A248533
-
-/-- `6*A288732(n)+89` -/
-def P12172224158410862603.Spec : Prop :=
-  ∀ n, P12172224158410862603.a n = A248533 (n + 1)
-
-theorem P12172224158410862603.correct : P12172224158410862603.Spec := by
-  intro n
-  simp only [A248533, Nat.add_sub_cancel]
-
-end A248533
-
 /-! ## A248533.P2649846967776270176
 
 `ogf((101+12x+12x^2+12x^3-190x^4)/(1-x-2x^4+2x^5))`
@@ -3872,6 +3853,25 @@ namespace A248533
 /-- `a(n-1)+2*a(n-4)-2*a(n-5)` -/
 def P4055653018804924912.Spec : Prop :=
   ∀ n, P4055653018804924912.a n = A248533 (n + 1)
+
+end A248533
+
+/-! ## A248533.P12172224158410862603
+
+`6*A288732(n)+89`
+
+The canonical program, it is in `Seq.B001.C010`.
+-/
+
+namespace A248533
+
+/-- `6*A288732(n)+89` -/
+def P12172224158410862603.Spec : Prop :=
+  ∀ n, P12172224158410862603.a n = A248533 (n + 1)
+
+theorem P12172224158410862603.correct : P12172224158410862603.Spec := by
+  intro n
+  simp only [A248533, Nat.add_sub_cancel]
 
 end A248533
 

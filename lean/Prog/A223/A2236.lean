@@ -2190,6 +2190,48 @@ The programs for A223659, the canonical program `A223659.P8780444890061114934` i
 The definition of A223659 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A223659.P8780444890061114934
+
+`ogf((1-3x+9x^2-13x^3+11x^4-5x^5+x^6)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
+
+The canonical program, it is in `Seq.B000.C036`.
+-/
+
+namespace A223659
+
+/-- `ogf((1-3x+9x^2-13x^3+11x^4-5x^5+x^6)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))` -/
+def P8780444890061114934.Spec : Prop :=
+  ∀ n, P8780444890061114934.a n = A223659 n
+
+theorem P8780444890061114934.correct : P8780444890061114934.Spec := by
+  intro n
+  simp only [A223659]
+
+end A223659
+
+/-! ## A223659.P9999103987867748504
+
+`1+n*(n+1)*(n^4+14*n^3+101*n²+304*n+660)/720`
+-/
+
+namespace A223659.P9999103987867748504
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  1 + (n * (n + 1) * (n ^ 4 + 14 * n ^ 3 + 101 * n ^ 2 + 304 * n + 660) : ℚ) / 720
+
+end
+
+end A223659.P9999103987867748504
+
+namespace A223659
+
+/-- `1+n*(n+1)*(n^4+14*n^3+101*n²+304*n+660)/720` -/
+def P9999103987867748504.Spec : Prop :=
+  ∀ n, P9999103987867748504.a n = (A223659 n : ℚ)
+
+end A223659
+
 /-! ## A223659.P6386086402658481436
 
 `(C(n+6, 6)+a(n-1))/2` with `a(0)=1`
@@ -2210,48 +2252,6 @@ namespace A223659
 /-- `(C(n+6, 6)+a(n-1))/2` -/
 def P6386086402658481436.Spec : Prop :=
   ∀ n, P6386086402658481436.a n = (A223659 n : ℚ)
-
-end A223659
-
-/-! ## A223659.P8780444890061114934
-
-`ogf((1-3x+9x^2-13x^3+11x^4-5x^5+x^6)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
-
-The canonical program, it is in `Seq.B000.C036`.
--/
-
-namespace A223659
-
-/-- `ogf((1-3x+9x^2-13x^3+11x^4-5x^5+x^6)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))` -/
-def P8780444890061114934.Spec : Prop :=
-  ∀ n, P8780444890061114934.a n = A223659 n
-
-theorem P8780444890061114934.correct : P8780444890061114934.Spec := by
-  intro n
-  simp only [A223659]
-
-end A223659
-
-/-! ## A223659.P5351616603865460080
-
-`1+n*(n+1)*(n^4+14*n^3+n²*101+n*304+660)/720`
--/
-
-namespace A223659.P5351616603865460080
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  1 + (n : ℚ) * ((n + 1 : ℚ) * ((n ^ 4 + 14 * n ^ 3 + n ^ 2 * 101 + n * 304 + 660 : ℚ) / 720))
-
-end
-
-end A223659.P5351616603865460080
-
-namespace A223659
-
-/-- `1+n*(n+1)*(n^4+14*n^3+n²*101+n*304+660)/720` -/
-def P5351616603865460080.Spec : Prop :=
-  ∀ n, P5351616603865460080.a n = (A223659 n : ℚ)
 
 end A223659
 

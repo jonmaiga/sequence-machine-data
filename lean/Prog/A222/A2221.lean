@@ -1759,6 +1759,35 @@ def P4906890861124410143.Spec : Prop :=
 
 end A222122
 
+/-! ## A222122.P15698391201184609588
+
+`a(n-1)+a(n-3)+a(n-5)` with `a(0)=2, a(1)=3, a(2)=4, a(3)=7, a(4)=11`
+-/
+
+namespace A222122.P15698391201184609588
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [2, 3, 4, 7, 11] fun n a =>
+  a (n - 1) + a (n - 3) + a (n - 5)
+
+end
+
+end A222122.P15698391201184609588
+
+namespace A222122
+
+/-- `a(n-1)+a(n-3)+a(n-5)` -/
+def P15698391201184609588.Spec : Prop :=
+  ∀ n, (P15698391201184609588.a n : ℤ) = A222122 (n + 1)
+
+theorem P15698391201184609588.correct : P15698391201184609588.Spec := by
+  intro n
+  simp only [A222122, Nat.add_sub_cancel, A222122.P15698391201184609588.a, A222122.P13446302275151819103.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A222122
+
 /-! ## A222122.P13446302275151819103
 
 `a(n-1)+a(n-3)+a(n-5)` with `a(0)=2, a(1)=3, a(2)=4, a(3)=7, a(4)=11`
@@ -3305,6 +3334,21 @@ end A222137.P8348634291884665436
 
 The programs for A222138, there is no canonical definition to state claims against.
 -/
+
+/-! ## A222138.P8945811636828110936
+
+`13*a(n-1)` with `a(0)=4`
+-/
+
+namespace A222138.P8945811636828110936
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [4] fun n a =>
+  13 * a (n - 1)
+
+end
+
+end A222138.P8945811636828110936
 
 /-! ## A222138.P15856114573275228445
 

@@ -5529,21 +5529,6 @@ The programs for A243883, the canonical program `A243883.P976211321530825635` is
 The definition of A243883 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A243883.P976211321530825635
-
-`lcm(8, (n+1)²+4)/8`
-
-The canonical program, it is in `Seq.B000.C038`.
--/
-
-namespace A243883
-
-/-- `lcm(8, (n+1)²+4)/8` -/
-def P976211321530825635.Spec : Prop :=
-  ∀ n, P976211321530825635.a n = (A243883 (n + 1) : ℚ)
-
-end A243883
-
 /-! ## A243883.P11037798688504718878
 
 `ogf((5+x+13x^2+5x^3+14x^4+2x^5+14x^6+2x^7+13x^8+x^9+5x^10+x^11)/(1-3x^4+3x^8-x^12))`
@@ -5564,6 +5549,21 @@ namespace A243883
 /-- `ogf((5+x+13x^2+5x^3+14x^4+2x^5+14x^6+2x^7+13x^8+x^9+5x^10+x^11)/(1-3x^4+3x^8-x^12))` -/
 def P11037798688504718878.Spec : Prop :=
   ∀ n, P11037798688504718878.a n = A243883 (n + 1)
+
+end A243883
+
+/-! ## A243883.P976211321530825635
+
+`lcm(8, (n+1)²+4)/8`
+
+The canonical program, it is in `Seq.B000.C038`.
+-/
+
+namespace A243883
+
+/-- `lcm(8, (n+1)²+4)/8` -/
+def P976211321530825635.Spec : Prop :=
+  ∀ n, P976211321530825635.a n = (A243883 (n + 1) : ℚ)
 
 end A243883
 

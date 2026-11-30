@@ -3093,27 +3093,73 @@ end A273538.P10052951124121586050
 /-!
 # A273539: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 779", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273539, the canonical program `A273539.P13129156186838922166` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273539 has offset 0).
+The programs for A273539, the canonical program `A273539.P17724240581916369663` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273539 has offset 0).
 
 The definition of A273539 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A273539.P13129156186838922166
+/-! ## A273539.P17724240581916369663
 
-`1+(∑[2^n]-1)²`
+`ogf((1-2x+16x^2)/(1-7x+14x^2-8x^3))`
 
 The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A273539
 
-/-- `1+(∑[2^n]-1)²` -/
-def P13129156186838922166.Spec : Prop :=
-  ∀ n, P13129156186838922166.a n = A273539 n
+/-- `ogf((1-2x+16x^2)/(1-7x+14x^2-8x^3))` -/
+def P17724240581916369663.Spec : Prop :=
+  ∀ n, P17724240581916369663.a n = A273539 n
 
-theorem P13129156186838922166.correct : P13129156186838922166.Spec := by
+theorem P17724240581916369663.correct : P17724240581916369663.Spec := by
   intro n
   simp only [A273539]
+
+end A273539
+
+/-! ## A273539.P15103695151619722771
+
+`5-2^(3+n)+4^(1+n)`
+-/
+
+namespace A273539.P15103695151619722771
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  5 - (2 ^ (3 + n) : ℤ) + (4 ^ (1 + n) : ℤ)
+
+end
+
+end A273539.P15103695151619722771
+
+namespace A273539
+
+/-- `5-2^(3+n)+4^(1+n)` -/
+def P15103695151619722771.Spec : Prop :=
+  ∀ n, P15103695151619722771.a n = A273539 n
+
+end A273539
+
+/-! ## A273539.P1931765297720794370
+
+`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=5, a(2)=37`
+-/
+
+namespace A273539.P1931765297720794370
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 37] fun n a =>
+  7 * a (n - 1) - 14 * a (n - 2) + 8 * a (n - 3)
+
+end
+
+end A273539.P1931765297720794370
+
+namespace A273539
+
+/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
+def P1931765297720794370.Spec : Prop :=
+  ∀ n, P1931765297720794370.a n = A273539 n
 
 end A273539
 
@@ -3169,29 +3215,6 @@ def P12266257167291034964.Spec : Prop :=
 
 end A273539
 
-/-! ## A273539.P17724240581916369663
-
-`ogf((1-2x+16x^2)/(1-7x+14x^2-8x^3))`
--/
-
-namespace A273539.P17724240581916369663
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -2, 16] [1, -7, 14, -8] n
-
-end
-
-end A273539.P17724240581916369663
-
-namespace A273539
-
-/-- `ogf((1-2x+16x^2)/(1-7x+14x^2-8x^3))` -/
-def P17724240581916369663.Spec : Prop :=
-  ∀ n, P17724240581916369663.a n = A273539 n
-
-end A273539
-
 /-! ## A273539.P16059472098120513298
 
 `∑[2*a(n-1)]²+1` with `a(0)=0, a(1)=2`
@@ -3215,29 +3238,6 @@ namespace A273539
 /-- `∑[2*a(n-1)]²+1` -/
 def P16059472098120513298.Spec : Prop :=
   ∀ n, (P16059472098120513298.a n : ℤ) = A273539 n
-
-end A273539
-
-/-! ## A273539.P11333460307955769358
-
-`2*(a(n-1)+4^n)-5` with `a(0)=1`
--/
-
-namespace A273539.P11333460307955769358
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  2 * (a (n - 1) + (4 ^ n : ℤ)) - 5
-
-end
-
-end A273539.P11333460307955769358
-
-namespace A273539
-
-/-- `2*(a(n-1)+4^n)-5` -/
-def P11333460307955769358.Spec : Prop :=
-  ∀ n, P11333460307955769358.a n = A273539 n
 
 end A273539
 
@@ -3368,29 +3368,6 @@ namespace A273539
 /-- `∑[xor(1, A000225(n)*A052940(n))]` -/
 def P2648406401193286405.Spec : Prop :=
   ∀ n, P2648406401193286405.a n = A273539 n
-
-end A273539
-
-/-! ## A273539.P1931765297720794370
-
-`7*a(n-1)-14*a(n-2)+8*a(n-3)` with `a(0)=1, a(1)=5, a(2)=37`
--/
-
-namespace A273539.P1931765297720794370
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 37] fun n a =>
-  7 * a (n - 1) - 14 * a (n - 2) + 8 * a (n - 3)
-
-end
-
-end A273539.P1931765297720794370
-
-namespace A273539
-
-/-- `7*a(n-1)-14*a(n-2)+8*a(n-3)` -/
-def P1931765297720794370.Spec : Prop :=
-  ∀ n, P1931765297720794370.a n = A273539 n
 
 end A273539
 

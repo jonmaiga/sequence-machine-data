@@ -25,7 +25,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
@@ -1236,6 +1236,21 @@ end A364510
 The programs for A364511, there is no canonical definition to state claims against.
 -/
 
+/-! ## A364511.P5639115518902589742
+
+`C(6*n, 3*n)*C(5*n, n)*C(2*n, n)/C(4*n, n)`
+-/
+
+namespace A364511.P5639115518902589742
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (6 * n) (3 * n) * Nat.choose (5 * n) n * Nat.choose (2 * n) n : ℚ) / (Nat.choose (4 * n) n : ℚ)
+
+end
+
+end A364511.P5639115518902589742
+
 /-! ## A364511.P11717431667225543612
 
 `C(6*n, 2*n)*C(2*n, n)/C(3*n, n)*A001449(n)`
@@ -1295,21 +1310,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A364511.P13409719142233866325
-
-/-! ## A364511.P5639115518902589742
-
-`C(6*n, 3*n)*C(5*n, n)*C(2*n, n)/C(4*n, n)`
--/
-
-namespace A364511.P5639115518902589742
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (Nat.choose (6 * n) (3 * n) * Nat.choose (5 * n) n * Nat.choose (2 * n) n : ℚ) / (Nat.choose (4 * n) n : ℚ)
-
-end
-
-end A364511.P5639115518902589742
 
 /-!
 # A364512: a(n) = (6*n)!^2/((5*n)! * (3*n)!^2 * n!).

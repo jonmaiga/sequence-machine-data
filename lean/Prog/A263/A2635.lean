@@ -3438,12 +3438,12 @@ The programs for A263551, the canonical program `A263551.P2640014884476669566` i
 The definition of A263551 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 166 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A263551.P3379801412479414085
+/-! ## A263551.P4021520783876303245
 
-`ogf((-4+6x+8x^2)/(-1+4x+2x^2-8x^3))`
+`ogf((4-6x-8x^2)/(1-4x-2x^2+8x^3))`
 -/
 
-namespace A263551.P3379801412479414085
+namespace A263551.P4021520783876303245
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -3451,32 +3451,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A263551.P3379801412479414085
+end A263551.P4021520783876303245
 
 namespace A263551
 
-/-- `ogf((-4+6x+8x^2)/(-1+4x+2x^2-8x^3))` -/
-def P3379801412479414085.Spec : Prop :=
-  ∀ n, P3379801412479414085.a n = A263551 (n + 1)
-
-end A263551
-
-/-! ## A263551.P2640014884476669566
-
-`2*(a(n-2)+4^n)` with `a(0)=4, a(1)=10`
-
-The canonical program, it is in `Seq.B000.C040`.
--/
-
-namespace A263551
-
-/-- `2*(a(n-2)+4^n)` -/
-def P2640014884476669566.Spec : Prop :=
-  ∀ n, (P2640014884476669566.a n : ℤ) = A263551 (n + 1)
-
-theorem P2640014884476669566.correct : P2640014884476669566.Spec := by
-  intro n
-  simp only [A263551, Nat.add_sub_cancel]
+/-- `ogf((4-6x-8x^2)/(1-4x-2x^2+8x^3))` -/
+def P4021520783876303245.Spec : Prop :=
+  ∀ n, P4021520783876303245.a n = A263551 (n + 1)
 
 end A263551
 
@@ -3503,29 +3484,6 @@ def P6316640017769056690.Spec : Prop :=
 
 end A263551
 
-/-! ## A263551.P2787488349239091206
-
-`2*or(a(n-2), A000302(n))` with `a(0)=4, a(1)=10`
--/
-
-namespace A263551.P2787488349239091206
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4, 10] fun n a =>
-  2 * Int.lor (a (n - 2)) (A000302 n)
-
-end
-
-end A263551.P2787488349239091206
-
-namespace A263551
-
-/-- `2*or(a(n-2), A000302(n))` -/
-def P2787488349239091206.Spec : Prop :=
-  ∀ n, P2787488349239091206.a n = A263551 (n + 1)
-
-end A263551
-
 /-! ## A263551.P5082634045246206756
 
 `(4^(n+2)+3*2^((n-2)/2)*(4+sqrt(2)+(-1)^(n+1)*(sqrt(2)-4)))/7`
@@ -3546,6 +3504,48 @@ namespace A263551
 /-- `(4^(n+2)+3*2^((n-2)/2)*(4+sqrt(2)+(-1)^(n+1)*(sqrt(2)-4)))/7` -/
 def P5082634045246206756.Spec : Prop :=
   ∀ n, P5082634045246206756.a n = (A263551 (n + 1) : ℝ)
+
+end A263551
+
+/-! ## A263551.P2640014884476669566
+
+`2*(a(n-2)+4^n)` with `a(0)=4, a(1)=10`
+
+The canonical program, it is in `Seq.B000.C040`.
+-/
+
+namespace A263551
+
+/-- `2*(a(n-2)+4^n)` -/
+def P2640014884476669566.Spec : Prop :=
+  ∀ n, (P2640014884476669566.a n : ℤ) = A263551 (n + 1)
+
+theorem P2640014884476669566.correct : P2640014884476669566.Spec := by
+  intro n
+  simp only [A263551, Nat.add_sub_cancel]
+
+end A263551
+
+/-! ## A263551.P2787488349239091206
+
+`2*or(a(n-2), A000302(n))` with `a(0)=4, a(1)=10`
+-/
+
+namespace A263551.P2787488349239091206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [4, 10] fun n a =>
+  2 * Int.lor (a (n - 2)) (A000302 n)
+
+end
+
+end A263551.P2787488349239091206
+
+namespace A263551
+
+/-- `2*or(a(n-2), A000302(n))` -/
+def P2787488349239091206.Spec : Prop :=
+  ∀ n, P2787488349239091206.a n = A263551 (n + 1)
 
 end A263551
 

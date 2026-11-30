@@ -2795,23 +2795,23 @@ end A202454.P11986769707165980385
 /-!
 # A202455: Number of (n+2) X 4 binary arrays with consecutive windows of three bits considered as a binary number nondecreasing in every row and column.
 
-The programs for A202455, the canonical program `A202455.P1344664283223936712` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202455 has offset 1).
+The programs for A202455, the canonical program `A202455.P6900419488968996005` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202455 has offset 1).
 
 The definition of A202455 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A202455.P1344664283223936712
+/-! ## A202455.P6900419488968996005
 
-`1/4*(n+1)^4+15/2*(n+1)^3+229/4*(n+1)²+(n+1)*237+427`
+`1/4*(n+1)^4+15/2*(n+1)^3+229/4*(n+1)²+237*(n+1)+427`
 
 The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A202455
 
-/-- `1/4*(n+1)^4+15/2*(n+1)^3+229/4*(n+1)²+(n+1)*237+427` -/
-def P1344664283223936712.Spec : Prop :=
-  ∀ n, P1344664283223936712.a n = (A202455 (n + 1) : ℚ)
+/-- `1/4*(n+1)^4+15/2*(n+1)^3+229/4*(n+1)²+237*(n+1)+427` -/
+def P6900419488968996005.Spec : Prop :=
+  ∀ n, P6900419488968996005.a n = (A202455 (n + 1) : ℚ)
 
 end A202455
 

@@ -30,7 +30,6 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B001.C014
-import Seq.B001.C015
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
@@ -1438,7 +1437,7 @@ end A397717
 /-!
 # A397718: Self-convolution of superfactorials (A000178).
 
-The programs for A397718, the canonical program `A397718.P14206182388537485238` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397718 has offset 0).
+The programs for A397718, the canonical program `A397718.P14206182388537485238` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397718 has offset 0).
 
 The definition of A397718 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1447,7 +1446,7 @@ The definition of A397718 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, A000178(#)*A000178(n-#)]`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A397718
@@ -1672,7 +1671,7 @@ end A397733
 /-!
 # A397736: a(n) is the number of Motzkin paths of length n in which level steps on even levels come in 2 colors.
 
-The programs for A397736, the canonical program `A397736.P9033363532700325613` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397736 has offset 0).
+The programs for A397736, the canonical program `A397736.P9033363532700325613` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397736 has offset 0).
 
 The definition of A397736 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 187 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1681,7 +1680,7 @@ The definition of A397736 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n, C(n, #)*A090344(#)]`
 
-The canonical program, it is in `Seq.B001.C015`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A397736
@@ -4240,27 +4239,12 @@ end A397789.P8265245912907408425
 The programs for A397790, there is no canonical definition to state claims against.
 -/
 
-/-! ## A397790.P10620357742057096868
+/-! ## A397790.P11883728269990970925
 
-`A397789(1+n)²`
+`A397789(n+1)²`
 -/
 
-namespace A397790.P10620357742057096868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A397789 (1 + n) ^ 2
-
-end
-
-end A397790.P10620357742057096868
-
-/-! ## A397790.P15884767720104758197
-
-`A397789(n+1)^2`
--/
-
-namespace A397790.P15884767720104758197
+namespace A397790.P11883728269990970925
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -4268,7 +4252,7 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A397790.P15884767720104758197
+end A397790.P11883728269990970925
 
 /-! ## A397790.P15831260253682023213
 
@@ -4284,21 +4268,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397790.P15831260253682023213
-
-/-! ## A397790.P9649087078526597855
-
-`A000290(A397789(n+1))`
--/
-
-namespace A397790.P9649087078526597855
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000290 (A397789 (n + 1)).toNat
-
-end
-
-end A397790.P9649087078526597855
 
 /-!
 # A397791: Numbers k with the property that for every two Dirichlet characters chi and chi' modulo k with ker(chi) = ker(chi'), we have chi = chi' or chi^(-1) = chi'.

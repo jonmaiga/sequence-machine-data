@@ -2347,20 +2347,20 @@ end A239544.P10807525329162904524
 The programs for A239546, there is no canonical definition to state claims against.
 -/
 
-/-! ## A239546.P7679327334781655471
+/-! ## A239546.P447100420756657014
 
-`A000668(1+n)+2`
+`A000668(n+1)+2`
 -/
 
-namespace A239546.P7679327334781655471
+namespace A239546.P447100420756657014
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000668 (1 + n) + 2
+  A000668 (n + 1) + 2
 
 end
 
-end A239546.P7679327334781655471
+end A239546.P447100420756657014
 
 /-! ## A239546.P1767291924572826438
 

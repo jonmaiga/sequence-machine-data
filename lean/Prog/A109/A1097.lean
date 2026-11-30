@@ -3959,6 +3959,21 @@ end A109745.P1848090685872680816
 The programs for A109746, there is no canonical definition to state claims against.
 -/
 
+/-! ## A109746.P7717870685877800573
+
+`A002322(n+2)+A051903(n+2)-1`
+-/
+
+namespace A109746.P7717870685877800573
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002322 (n + 2) + A051903 (n + 2) - 1
+
+end
+
+end A109746.P7717870685877800573
+
 /-! ## A109746.P6981840465015004281
 
 `A134198(2+n)-1`

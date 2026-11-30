@@ -7611,12 +7611,12 @@ end A179571
 /-!
 # A179572: Number of permutations of 1..n+5 with the number moved left exceeding the number moved right by n.
 
-The programs for A179572, the canonical program `A179572.P5525781082746236246` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179572 has offset 1).
+The programs for A179572, the canonical program `A179572.P7316194119763632333` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A179572 has offset 1).
 
 The definition of A179572 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 319 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A179572.P5525781082746236246
+/-! ## A179572.P7316194119763632333
 
 `(n+6)*2^(n+5)+(n+6)*((n+1)²-5*(n+1)-42)/6`
 
@@ -7626,8 +7626,8 @@ The canonical program, it is in `Seq.B000.C030`.
 namespace A179572
 
 /-- `(n+6)*2^(n+5)+(n+6)*((n+1)²-5*(n+1)-42)/6` -/
-def P5525781082746236246.Spec : Prop :=
-  ∀ n, P5525781082746236246.a n = (A179572 (n + 1) : ℚ)
+def P7316194119763632333.Spec : Prop :=
+  ∀ n, P7316194119763632333.a n = (A179572 (n + 1) : ℚ)
 
 end A179572
 
@@ -7989,26 +7989,26 @@ theorem P10794378963914206613.correct : P10794378963914206613.Spec := by
 
 end A179580
 
-/-! ## A179580.P6420792542076241752
+/-! ## A179580.P15257884718698550570
 
 `(n+5)*(n²-2*n-36)/6+(n+7)*2^(n+4)`
 -/
 
-namespace A179580.P6420792542076241752
+namespace A179580.P15257884718698550570
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (n + 5 : ℚ) * (((n ^ 2 : ℤ) - (2 * n : ℤ) - 36 : ℚ) / 6) + ((n + 7) * 2 ^ (n + 4) : ℚ)
+  ((n + 5 : ℤ) * ((n ^ 2 : ℤ) - (2 * n : ℤ) - 36) : ℚ) / 6 + ((n + 7) * 2 ^ (n + 4) : ℚ)
 
 end
 
-end A179580.P6420792542076241752
+end A179580.P15257884718698550570
 
 namespace A179580
 
 /-- `(n+5)*(n²-2*n-36)/6+(n+7)*2^(n+4)` -/
-def P6420792542076241752.Spec : Prop :=
-  ∀ n, P6420792542076241752.a n = (A179580 n : ℚ)
+def P15257884718698550570.Spec : Prop :=
+  ∀ n, P15257884718698550570.a n = (A179580 n : ℚ)
 
 end A179580
 

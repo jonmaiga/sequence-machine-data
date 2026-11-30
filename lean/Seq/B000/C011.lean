@@ -27502,28 +27502,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2430 terms. -/
 def A058185.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A058227.P11299073305986486307
+/-! ## A058227.P1969302100414395959
 
 `a(n-1)+4*(n+1)*(2^(n+1)-1)` with `a(0)=4`
 -/
 
-namespace A058227.P11299073305986486307
+namespace A058227.P1969302100414395959
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.rec [4] fun n a =>
-  a (n - 1) + 4 * ((n + 1 : ℤ) * ((2 ^ (n + 1) : ℤ) - 1))
+  a (n - 1) + (4 * (n + 1) : ℤ) * ((2 ^ (n + 1) : ℤ) - 1)
 
 end
 
-end A058227.P11299073305986486307
+end A058227.P1969302100414395959
 
 noncomputable section
 
 /-- A058227: Number of edges in all simple (loopless) paths, connecting any node with all the remaining ones in optimal graphs of degree 4.
 
-Offset 1, canonical program `A058227.P11299073305986486307`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 320 terms. -/
+Offset 1, canonical program `A058227.P1969302100414395959`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 320 terms. -/
 def A058227 (n : ℕ) : ℤ :=
-  A058227.P11299073305986486307.a (n - 1)
+  A058227.P1969302100414395959.a (n - 1)
 
 end
 

@@ -313,6 +313,29 @@ The programs for A274004, the canonical program `A274004.P4184462035818911447` i
 The definition of A274004 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3171 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A274004.P15888584982100767921
+
+`A274089(n+3)`
+-/
+
+namespace A274004.P15888584982100767921
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A274089 (n + 3)
+
+end
+
+end A274004.P15888584982100767921
+
+namespace A274004
+
+/-- `A274089(n+3)` -/
+def P15888584982100767921.Spec : Prop :=
+  ∀ n, P15888584982100767921.a n = A274004 (n + 1)
+
+end A274004
+
 /-! ## A274004.P11802644189113795461
 
 `round(comp[2*T(n-1,k)]/2)` with `a(0)=3, a(1)=1`
@@ -549,29 +572,6 @@ namespace A274004
 /-- `a(n-2)+floor(or(a(n-1), a(n-2))/a(n-2))` -/
 def P6350545675864616165.Spec : Prop :=
   ∀ n, P6350545675864616165.a n = A274004 (n + 1)
-
-end A274004
-
-/-! ## A274004.P15888584982100767921
-
-`A274089(n+3)`
--/
-
-namespace A274004.P15888584982100767921
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A274089 (n + 3)
-
-end
-
-end A274004.P15888584982100767921
-
-namespace A274004
-
-/-- `A274089(n+3)` -/
-def P15888584982100767921.Spec : Prop :=
-  ∀ n, P15888584982100767921.a n = A274004 (n + 1)
 
 end A274004
 

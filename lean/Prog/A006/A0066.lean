@@ -9807,6 +9807,55 @@ The programs for A006697, the canonical program `A006697.P12909453823667468915` 
 The definition of A006697 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A006697.P2645016543950763973
+
+`∑{#}[n, min(2^#, n-#+1)]`
+-/
+
+namespace A006697.P2645016543950763973
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), min (2 ^ k : ℤ) ((n : ℤ) - (k : ℤ) + 1)
+
+end
+
+end A006697.P2645016543950763973
+
+namespace A006697
+
+/-- `∑{#}[n, min(2^#, n-#+1)]` -/
+def P2645016543950763973.Spec : Prop :=
+  ∀ n, P2645016543950763973.a n = A006697 n
+
+end A006697
+
+/-! ## A006697.P615837204955966917
+
+`A094913(n)+1`
+-/
+
+namespace A006697.P615837204955966917
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094913 n + 1
+
+end
+
+end A006697.P615837204955966917
+
+namespace A006697
+
+/-- `A094913(n)+1` -/
+def P615837204955966917.Spec : Prop :=
+  ∀ n, P615837204955966917.a n = A006697 n
+
+end A006697
+
 /-! ## A006697.P14447120157796504032
 
 `∑[fp[log2(n+1)+n]]`
@@ -10110,32 +10159,6 @@ namespace A006697
 /-- `record[A000124(A053645(n+1))+n]` -/
 def P2083773208295869461.Spec : Prop :=
   ∀ n, P2083773208295869461.a n = A006697 n
-
-end A006697
-
-/-! ## A006697.P2645016543950763973
-
-`∑{#}[n, min(2^#, n-#+1)]`
--/
-
-namespace A006697.P2645016543950763973
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), min (2 ^ k : ℤ) ((n : ℤ) - (k : ℤ) + 1)
-
-end
-
-end A006697.P2645016543950763973
-
-namespace A006697
-
-/-- `∑{#}[n, min(2^#, n-#+1)]` -/
-def P2645016543950763973.Spec : Prop :=
-  ∀ n, P2645016543950763973.a n = A006697 n
 
 end A006697
 

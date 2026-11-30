@@ -9600,29 +9600,6 @@ theorem P15116355347665768313.correct : P15116355347665768313.Spec := by
 
 end A056847
 
-/-! ## A056847.P700496860242093391
-
-`n-A000194(n)`
--/
-
-namespace A056847.P700496860242093391
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - A000194 n
-
-end
-
-end A056847.P700496860242093391
-
-namespace A056847
-
-/-- `n-A000194(n)` -/
-def P700496860242093391.Spec : Prop :=
-  ∀ n, P700496860242093391.a n = A056847 n
-
-end A056847
-
 /-! ## A056847.P4973895038030979288
 
 `fp[sqrt(n)+n]-1`
@@ -10141,6 +10118,29 @@ namespace A056847
 /-- `(2*n+1)%(comp[(n+1)²]+1)` -/
 def P4054145799921707045.Spec : Prop :=
   ∀ n, (P4054145799921707045.a n : ℤ) = A056847 n
+
+end A056847
+
+/-! ## A056847.P700496860242093391
+
+`n-A000194(n)`
+-/
+
+namespace A056847.P700496860242093391
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - A000194 n
+
+end
+
+end A056847.P700496860242093391
+
+namespace A056847
+
+/-- `n-A000194(n)` -/
+def P700496860242093391.Spec : Prop :=
+  ∀ n, P700496860242093391.a n = A056847 n
 
 end A056847
 

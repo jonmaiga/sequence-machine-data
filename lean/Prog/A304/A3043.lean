@@ -2915,6 +2915,29 @@ The programs for A304349, the canonical program `A304349.P3568793641629744947` i
 The definition of A304349 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 264 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A304349.P10433023027320187830
+
+`2*a(n-1)-a(n-2)+8*a(n-3)-8*a(n-4)` with `a(0)=2, a(1)=5, a(2)=9, a(3)=21`
+-/
+
+namespace A304349.P10433023027320187830
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 5, 9, 21] fun n a =>
+  2 * a (n - 1) - a (n - 2) + 8 * a (n - 3) - 8 * a (n - 4)
+
+end
+
+end A304349.P10433023027320187830
+
+namespace A304349
+
+/-- `2*a(n-1)-a(n-2)+8*a(n-3)-8*a(n-4)` -/
+def P10433023027320187830.Spec : Prop :=
+  ∀ n, P10433023027320187830.a n = A304349 (n + 1)
+
+end A304349
+
 /-! ## A304349.P3568793641629744947
 
 `a(n-1)+8*a(n-3)-4` with `a(0)=2, a(1)=5, a(2)=9`
@@ -8719,6 +8742,12 @@ namespace A304387
 /-- `(A250653(n+1)-5)/2` -/
 def P3872725219467142696.Spec : Prop :=
   ∀ n, P3872725219467142696.a n = (A304387 n : ℚ)
+
+theorem P3872725219467142696.correct : P3872725219467142696.Spec := by
+  intro n
+  simp only [A304387, Nat.add_sub_cancel, A304387.P3872725219467142696.a, A304387.P6746975513748740161.a, A250653, A250653.P15395283541703789085.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A304387
 

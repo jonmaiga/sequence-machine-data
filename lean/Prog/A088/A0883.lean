@@ -3528,25 +3528,25 @@ end A088332.P10359675427209673272
 /-!
 # A088333: A version of Josephus problem: a(n) is the surviving integer under the following elimination process. Arrange 1,2,3,...,n in a circle, increasing clockwise. Starting with i=1, delete the integer 3 places clockwise from i. Repeat, counting 3 places from the next undeleted integer, until only one integer remains.
 
-The programs for A088333, the canonical program `A088333.P16429257888312640545` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A088333 has offset 1).
+The programs for A088333, the canonical program `A088333.P18292271710616315416` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A088333 has offset 1).
 
 The definition of A088333 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A088333.P16429257888312640545
+/-! ## A088333.P18292271710616315416
 
-`1+(a(n-1)+3)%(n+1)` with `a(0)=1`
+`(a(n-1)+3)%(n+1)+1` with `a(0)=1`
 
 The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A088333
 
-/-- `1+(a(n-1)+3)%(n+1)` -/
-def P16429257888312640545.Spec : Prop :=
-  ∀ n, (P16429257888312640545.a n : ℤ) = A088333 (n + 1)
+/-- `(a(n-1)+3)%(n+1)+1` -/
+def P18292271710616315416.Spec : Prop :=
+  ∀ n, (P18292271710616315416.a n : ℤ) = A088333 (n + 1)
 
-theorem P16429257888312640545.correct : P16429257888312640545.Spec := by
+theorem P18292271710616315416.correct : P18292271710616315416.Spec := by
   intro n
   simp only [A088333, Nat.add_sub_cancel]
 

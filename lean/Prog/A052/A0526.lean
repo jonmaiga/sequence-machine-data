@@ -8122,12 +8122,12 @@ end A052648.P15597575772076780602
 /-!
 # A052649: Expansion of e.g.f. (2+x-x^2)/(1-x)^2.
 
-The programs for A052649, the canonical program `A052649.P6613961499011631855` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A052649 has offset 0).
+The programs for A052649, the canonical program `A052649.P5845231323599826257` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A052649 has offset 0).
 
 The definition of A052649 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A052649.P6613961499011631855
+/-! ## A052649.P5845231323599826257
 
 `a(n-1)*n*(2*n+3)/(2*n+1)` with `a(0)=2, a(1)=5`
 
@@ -8137,8 +8137,8 @@ The canonical program, it is in `Seq.B000.C010`.
 namespace A052649
 
 /-- `a(n-1)*n*(2*n+3)/(2*n+1)` -/
-def P6613961499011631855.Spec : Prop :=
-  ∀ n, P6613961499011631855.a n = (A052649 n : ℚ)
+def P5845231323599826257.Spec : Prop :=
+  ∀ n, P5845231323599826257.a n = (A052649 n : ℚ)
 
 end A052649
 
@@ -9617,35 +9617,6 @@ def P1580207677496219470.Spec : Prop :=
 theorem P1580207677496219470.correct : P1580207677496219470.Spec := by
   intro n
   simp only [A052657]
-
-end A052657
-
-/-! ## A052657.P14922324913815544447
-
-`n!*A004526(n)`
--/
-
-namespace A052657.P14922324913815544447
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.factorial n : ℤ) * A004526 n
-
-end
-
-end A052657.P14922324913815544447
-
-namespace A052657
-
-/-- `n!*A004526(n)` -/
-def P14922324913815544447.Spec : Prop :=
-  ∀ n, P14922324913815544447.a n = A052657 n
-
-theorem P14922324913815544447.correct : P14922324913815544447.Spec := by
-  intro n
-  simp only [A052657, Nat.add_sub_cancel, A052657.P14922324913815544447.a, A052657.P1580207677496219470.a, A004526, A004526.P10084182425416171735.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A052657
 

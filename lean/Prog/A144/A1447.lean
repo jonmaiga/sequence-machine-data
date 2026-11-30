@@ -5313,25 +5313,25 @@ end A144748
 /-!
 # A144750: A098777 mod 9.
 
-The programs for A144750, the canonical program `A144750.P13160231951552913500` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144750 has offset 0).
+The programs for A144750, the canonical program `A144750.P17198172111221633090` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144750 has offset 0).
 
 The definition of A144750 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A144750.P13160231951552913500
+/-! ## A144750.P17198172111221633090
 
-`dr(2*a(n-3))` with `a(0)=1, a(1)=8, a(2)=7`
+`ogf((1+8x+6x^2-7x^3-8x^4-3x^5+4x^6+8x^7)/(1-x^2-x^3+x^5+x^6-x^8))`
 
 The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A144750
 
-/-- `dr(2*a(n-3))` -/
-def P13160231951552913500.Spec : Prop :=
-  ∀ n, (P13160231951552913500.a n : ℤ) = A144750 n
+/-- `ogf((1+8x+6x^2-7x^3-8x^4-3x^5+4x^6+8x^7)/(1-x^2-x^3+x^5+x^6-x^8))` -/
+def P17198172111221633090.Spec : Prop :=
+  ∀ n, P17198172111221633090.a n = A144750 n
 
-theorem P13160231951552913500.correct : P13160231951552913500.Spec := by
+theorem P17198172111221633090.correct : P17198172111221633090.Spec := by
   intro n
   simp only [A144750]
 

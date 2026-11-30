@@ -21,7 +21,6 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -2113,6 +2112,21 @@ end A091523
 The programs for A091524, there is no canonical definition to state claims against.
 -/
 
+/-! ## A091524.P157730154940990419
+
+`sqrt(A028982(n+1)/A006337(n+1))`
+-/
+
+namespace A091524.P157730154940990419
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt ((A028982 (n + 1) : ℚ) / (A006337 (n + 1) : ℚ) : ℝ)
+
+end
+
+end A091524.P157730154940990419
+
 /-! ## A091524.P18114302878969647898
 
 `A000188(∪[2*(n+1)², (n+1)²])`
@@ -2298,24 +2312,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091524.P16045117747558472229
-
-/-! ## A091524.P3920111762325193340
-
-`Δ[A144216(A054074(n+1))]`
--/
-
-namespace A091524.P3920111762325193340
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A144216 (A054074 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A091524.P3920111762325193340
 
 /-!
 # A091526: Coefficient of x^n in 1/((1+x)*(1-x)^(n-1)).

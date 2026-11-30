@@ -878,25 +878,6 @@ The programs for A206121, the canonical program `A206121.P2348071454579118727` i
 The definition of A206121 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 178 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A206121.P2348071454579118727
-
-`A206003(n+1)+A205991(n+1)`
-
-The canonical program, it is in `Seq.B001.C009`.
--/
-
-namespace A206121
-
-/-- `A206003(n+1)+A205991(n+1)` -/
-def P2348071454579118727.Spec : Prop :=
-  ∀ n, P2348071454579118727.a n = A206121 (n + 1)
-
-theorem P2348071454579118727.correct : P2348071454579118727.Spec := by
-  intro n
-  simp only [A206121, Nat.add_sub_cancel]
-
-end A206121
-
 /-! ## A206121.P14941048739242661624
 
 `ogf((50+70x-432x^2-970x^3-650x^4+62x^5-20x^6-64x^7-2x^8)/(1-2x-13x^2+9x^3+50x^4+43x^5-4x^6+4x^8))`
@@ -917,6 +898,25 @@ namespace A206121
 /-- `ogf((50+70x-432x^2-970x^3-650x^4+62x^5-20x^6-64x^7-2x^8)/(1-2x-13x^2+9x^3+50x^4+43x^5-4x^6+4x^8))` -/
 def P14941048739242661624.Spec : Prop :=
   ∀ n, P14941048739242661624.a n = A206121 (n + 1)
+
+end A206121
+
+/-! ## A206121.P2348071454579118727
+
+`A206003(n+1)+A205991(n+1)`
+
+The canonical program, it is in `Seq.B001.C009`.
+-/
+
+namespace A206121
+
+/-- `A206003(n+1)+A205991(n+1)` -/
+def P2348071454579118727.Spec : Prop :=
+  ∀ n, P2348071454579118727.a n = A206121 (n + 1)
+
+theorem P2348071454579118727.correct : P2348071454579118727.Spec := by
+  intro n
+  simp only [A206121, Nat.add_sub_cancel]
 
 end A206121
 
@@ -3240,6 +3240,29 @@ theorem P14056433237565420887.correct : P14056433237565420887.Spec := by
 
 end A206170
 
+/-! ## A206170.P10309681484644097874
+
+`(9+3*2^(n+1)+2^(1+n+1)*3^(n+1)+2*9^(n+1))/3`
+-/
+
+namespace A206170.P10309681484644097874
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (9 + 3 * 2 ^ (n + 1) + 2 ^ (1 + (n + 1)) * 3 ^ (n + 1) + 2 * 9 ^ (n + 1) : ℚ) / 3
+
+end
+
+end A206170.P10309681484644097874
+
+namespace A206170
+
+/-- `(9+3*2^(n+1)+2^(1+n+1)*3^(n+1)+2*9^(n+1))/3` -/
+def P10309681484644097874.Spec : Prop :=
+  ∀ n, P10309681484644097874.a n = (A206170 (n + 1) : ℚ)
+
+end A206170
+
 /-! ## A206170.P14205169437562579324
 
 `A206383(∑[n]+1)`
@@ -3315,32 +3338,6 @@ namespace A206170
 /-- `record[root(A206383(n+1), A213999(n))]` -/
 def P14157276354817887791.Spec : Prop :=
   ∀ n, P14157276354817887791.a n = (A206170 (n + 1) : ℝ)
-
-end A206170
-
-/-! ## A206170.P15633427272631783672
-
-`record[gcd(A168068(n), A206383(n+1))]`
--/
-
-namespace A206170.P15633427272631783672
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A168068 n) (A206383 (n + 1))
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A206170.P15633427272631783672
-
-namespace A206170
-
-/-- `record[gcd(A168068(n), A206383(n+1))]` -/
-def P15633427272631783672.Spec : Prop :=
-  ∀ n, (P15633427272631783672.a n : ℤ) = A206170 (n + 1)
 
 end A206170
 

@@ -6377,6 +6377,21 @@ end A104737.P9783193920438447812
 The programs for A104738, there is no canonical definition to state claims against.
 -/
 
+/-! ## A104738.P5328949528452635193
+
+`A002491(n+2)/2`
+-/
+
+namespace A104738.P5328949528452635193
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A002491 (n + 2) : ℚ) / 2
+
+end
+
+end A104738.P5328949528452635193
+
 /-! ## A104738.P9423442212846831066
 
 `∑[A204539(2+n)]`
@@ -6394,21 +6409,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104738.P9423442212846831066
-
-/-! ## A104738.P16014861471436345809
-
-`A002491(2+n)/2`
--/
-
-namespace A104738.P16014861471436345809
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A002491 (2 + n) : ℚ) / 2
-
-end
-
-end A104738.P16014861471436345809
 
 /-! ## A104738.P9982793128450297574
 

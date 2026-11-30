@@ -44,7 +44,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B001.C000
@@ -5068,6 +5067,29 @@ The programs for A288933, the canonical program `A288933.P13009192398568579657` 
 The definition of A288933 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A288933.P10502856919774701992
+
+`3*(n+1)-1-A000120(n)`
+-/
+
+namespace A288933.P10502856919774701992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (3 * (n + 1) : ℤ) - 1 - A000120 n
+
+end
+
+end A288933.P10502856919774701992
+
+namespace A288933
+
+/-- `3*(n+1)-1-A000120(n)` -/
+def P10502856919774701992.Spec : Prop :=
+  ∀ n, P10502856919774701992.a n = A288933 (n + 1)
+
+end A288933
+
 /-! ## A288933.P13009192398568579657
 
 `∑[2+∑{e}[and(n, -n), #]]`
@@ -5491,32 +5513,6 @@ namespace A288933
 /-- `∑[A089080(n+1)]+1` -/
 def P2734414093926296147.Spec : Prop :=
   ∀ n, P2734414093926296147.a n = A288933 (n + 1)
-
-end A288933
-
-/-! ## A288933.P5484500744131695663
-
-`∑[val(A008574(n), 2)]+2`
--/
-
-namespace A288933.P5484500744131695663
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.valuation (A008574 n).toNat 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 2
-
-end
-
-end A288933.P5484500744131695663
-
-namespace A288933
-
-/-- `∑[val(A008574(n), 2)]+2` -/
-def P5484500744131695663.Spec : Prop :=
-  ∀ n, (P5484500744131695663.a n : ℤ) = A288933 (n + 1)
 
 end A288933
 

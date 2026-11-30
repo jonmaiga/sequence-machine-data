@@ -1252,20 +1252,20 @@ end A378309
 The programs for A378311, there is no canonical definition to state claims against.
 -/
 
-/-! ## A378311.P3627349319585572326
+/-! ## A378311.P1792634874991457986
 
-`A378312(3+n)+1`
+`A378312(n+3)+1`
 -/
 
-namespace A378311.P3627349319585572326
+namespace A378311.P1792634874991457986
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A378312 (3 + n) + 1
+  A378312 (n + 3) + 1
 
 end
 
-end A378311.P3627349319585572326
+end A378311.P1792634874991457986
 
 /-!
 # A378312: Number of cyclic edge cuts in the n-Moebius ladder graph.
@@ -1273,35 +1273,20 @@ end A378311.P3627349319585572326
 The programs for A378312, there is no canonical definition to state claims against.
 -/
 
-/-! ## A378312.P1522781159531480771
+/-! ## A378312.P12033067395125937605
 
-`A378311(3+n)-1`
+`A378311(n+3)-1`
 -/
 
-namespace A378312.P1522781159531480771
+namespace A378312.P12033067395125937605
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A378311 (3 + n) - 1
+  A378311 (n + 3) - 1
 
 end
 
-end A378312.P1522781159531480771
-
-/-! ## A378312.P12078173932015210498
-
-`xor(1, A378311(n+3))`
--/
-
-namespace A378312.P12078173932015210498
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.xor 1 (A378311 (n + 3))
-
-end
-
-end A378312.P12078173932015210498
+end A378312.P12033067395125937605
 
 /-! ## A378312.P12579508681088444414
 

@@ -5623,6 +5623,21 @@ end A057029
 The programs for A057030, there is no canonical definition to state claims against.
 -/
 
+/-! ## A057030.P11711731140697609729
+
+`A007062(n+2)-1`
+-/
+
+namespace A057030.P11711731140697609729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007062 (n + 2) - 1
+
+end
+
+end A057030.P11711731140697609729
+
 /-! ## A057030.P11657272560852837432
 
 `A057031(n)+a(n-1)` with `a(0)=1`
@@ -5688,21 +5703,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A057030.P15944435316225442340
-
-/-! ## A057030.P11711731140697609729
-
-`A007062(n+2)-1`
--/
-
-namespace A057030.P11711731140697609729
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007062 (n + 2) - 1
-
-end
-
-end A057030.P11711731140697609729
 
 /-! ## A057030.P2708774590805330128
 
@@ -5917,20 +5917,20 @@ end A057031.P5360887666935692152
 The programs for A057032, there is no canonical definition to state claims against.
 -/
 
-/-! ## A057032.P15715436370663894583
+/-! ## A057032.P11199186859377430568
 
-`A057064(2+n)-1`
+`A057064(n+2)-1`
 -/
 
-namespace A057032.P15715436370663894583
+namespace A057032.P11199186859377430568
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A057064 (2 + n) - 1
+  A057064 (n + 2) - 1
 
 end
 
-end A057032.P15715436370663894583
+end A057032.P11199186859377430568
 
 /-! ## A057032.P16663145794591885024
 
@@ -16168,6 +16168,32 @@ def P1373130498019574457.Spec : Prop :=
 
 end A057083
 
+/-! ## A057083.P12545525398409585951
+
+`∑{#}[floor(n/3), (-1)^#*C(n+2, 3*#+2)]`
+-/
+
+namespace A057083.P12545525398409585951
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(n : ℚ) / 3⌋
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1).toNat, (-1) ^ k * (Nat.choose (n + 2) (3 * k + 2) : ℤ)
+
+end
+
+end A057083.P12545525398409585951
+
+namespace A057083
+
+/-- `∑{#}[floor(n/3), (-1)^#*C(n+2, 3*#+2)]` -/
+def P12545525398409585951.Spec : Prop :=
+  ∀ n, P12545525398409585951.a n = A057083 n
+
+end A057083
+
 /-! ## A057083.P13933326755086143168
 
 `3*(a(n-1)-a(n-2))` with `a(0)=1, a(1)=3`
@@ -16560,29 +16586,6 @@ namespace A057083
 /-- `A057681(n+2)-A057681(n+3)` -/
 def P15768877056071866108.Spec : Prop :=
   ∀ n, P15768877056071866108.a n = A057083 n
-
-end A057083
-
-/-! ## A057083.P5060327529485965516
-
-`A134581(n+1)+A134581(n+1)-A010892(n)`
--/
-
-namespace A057083.P5060327529485965516
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A134581 (n + 1) + (A134581 (n + 1) - A010892 n)
-
-end
-
-end A057083.P5060327529485965516
-
-namespace A057083
-
-/-- `A134581(n+1)+A134581(n+1)-A010892(n)` -/
-def P5060327529485965516.Spec : Prop :=
-  ∀ n, P5060327529485965516.a n = A057083 n
 
 end A057083
 

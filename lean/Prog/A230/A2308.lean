@@ -995,12 +995,12 @@ The programs for A230813, the canonical program `A230813.P9922749768918240411` i
 The definition of A230813 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 234 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A230813.P4418094599547853672
+/-! ## A230813.P16927262529822859841
 
-`ogf((-2x^2+4x^3)/(-1+2x+x^2+4x^3-4x^4))`
+`ogf((2x^2-4x^3)/(1-2x-x^2-4x^3+4x^4))`
 -/
 
-namespace A230813.P4418094599547853672
+namespace A230813.P16927262529822859841
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -1008,13 +1008,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A230813.P4418094599547853672
+end A230813.P16927262529822859841
 
 namespace A230813
 
-/-- `ogf((-2x^2+4x^3)/(-1+2x+x^2+4x^3-4x^4))` -/
-def P4418094599547853672.Spec : Prop :=
-  ∀ n, P4418094599547853672.a n = A230813 (n + 1)
+/-- `ogf((2x^2-4x^3)/(1-2x-x^2-4x^3+4x^4))` -/
+def P16927262529822859841.Spec : Prop :=
+  ∀ n, P16927262529822859841.a n = A230813 (n + 1)
+
+end A230813
+
+/-! ## A230813.P14289640289499184585
+
+`2*a(n-1)+a(n-2)+4*a(n-3)-4*a(n-4)` with `a(0)=0, a(1)=0, a(2)=2, a(3)=0`
+-/
+
+namespace A230813.P14289640289499184585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0, 2, 0] fun n a =>
+  2 * a (n - 1) + a (n - 2) + 4 * a (n - 3) - 4 * a (n - 4)
+
+end
+
+end A230813.P14289640289499184585
+
+namespace A230813
+
+/-- `2*a(n-1)+a(n-2)+4*a(n-3)-4*a(n-4)` -/
+def P14289640289499184585.Spec : Prop :=
+  ∀ n, P14289640289499184585.a n = A230813 (n + 1)
+
+theorem P14289640289499184585.correct : P14289640289499184585.Spec := by
+  intro n
+  simp only [A230813, Nat.add_sub_cancel, A230813.P14289640289499184585.a, A230813.P9922749768918240411.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
 
 end A230813
 

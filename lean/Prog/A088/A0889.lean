@@ -1263,6 +1263,21 @@ end A088912.P15620784379136225145
 The programs for A088913, there is no canonical definition to state claims against.
 -/
 
+/-! ## A088913.P6624697030066056431
+
+`A000032(6*(n+1))-A000032(2*(n+1))`
+-/
+
+namespace A088913.P6624697030066056431
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000032 (6 * (n + 1)) - A000032 (2 * (n + 1))
+
+end
+
+end A088913.P6624697030066056431
+
 /-! ## A088913.P9122293385517419971
 
 `3*A273622(2*(n+1))`
@@ -1325,21 +1340,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A088913.P6760576879818683972
-
-/-! ## A088913.P7977647523751268024
-
-`A215580(3*n+2)-A215580(n)`
--/
-
-namespace A088913.P7977647523751268024
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A215580 (3 * n + 2) - A215580 n
-
-end
-
-end A088913.P7977647523751268024
 
 /-!
 # A088914: a(n) = (Fibonacci(2n+1) + Fibonacci(2n+2)*phi)/kappa(phi/Fibonacci(4n+2)) where kappa(x) is the sum of successive remainders by computing the Euclidean algorithm for (1,x).

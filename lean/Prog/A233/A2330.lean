@@ -1609,6 +1609,29 @@ theorem P9075068120088020693.correct : P9075068120088020693.Spec := by
 
 end A233020
 
+/-! ## A233020.P8640000528556069673
+
+`sqrt(3/11)*(((5+sqrt(33))/2)^(n+1)-((5-sqrt(33))/2)^(n+1))`
+-/
+
+namespace A233020.P8640000528556069673
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt ((3 : ℚ) / 11 : ℝ) * (((5 + Real.sqrt (33 : ℝ)) / 2) ^ (n + 1) - ((5 - Real.sqrt (33 : ℝ)) / 2) ^ (n + 1))
+
+end
+
+end A233020.P8640000528556069673
+
+namespace A233020
+
+/-- `sqrt(3/11)*(((5+sqrt(33))/2)^(n+1)-((5-sqrt(33))/2)^(n+1))` -/
+def P8640000528556069673.Spec : Prop :=
+  ∀ n, P8640000528556069673.a n = (A233020 (n + 1) : ℝ)
+
+end A233020
+
 /-! ## A233020.P15311570741004985289
 
 `A100638(4*n+3)`
@@ -1681,29 +1704,6 @@ namespace A233020
 /-- `A124610(n)+2*A124610(n+1)` -/
 def P5968054992258703398.Spec : Prop :=
   ∀ n, P5968054992258703398.a n = A233020 (n + 1)
-
-end A233020
-
-/-! ## A233020.P8640000528556069673
-
-`sqrt(3/11)*(((5+sqrt(33))/2)^(n+1)-((5-sqrt(33))/2)^(n+1))`
--/
-
-namespace A233020.P8640000528556069673
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt ((3 : ℚ) / 11 : ℝ) * (((5 + Real.sqrt (33 : ℝ)) / 2) ^ (n + 1) - ((5 - Real.sqrt (33 : ℝ)) / 2) ^ (n + 1))
-
-end
-
-end A233020.P8640000528556069673
-
-namespace A233020
-
-/-- `sqrt(3/11)*(((5+sqrt(33))/2)^(n+1)-((5-sqrt(33))/2)^(n+1))` -/
-def P8640000528556069673.Spec : Prop :=
-  ∀ n, P8640000528556069673.a n = (A233020 (n + 1) : ℝ)
 
 end A233020
 
@@ -5182,6 +5182,36 @@ end
 
 end A233077.P6097030900261523231
 
+/-! ## A233077.P4515507840771854474
+
+`22*a(n-1)-21*a(n-2)` with `a(0)=5, a(1)=95`
+-/
+
+namespace A233077.P4515507840771854474
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [5, 95] fun n a =>
+  22 * a (n - 1) - 21 * a (n - 2)
+
+end
+
+end A233077.P4515507840771854474
+
+/-! ## A233077.P18135373634926358139
+
+`(7+3^(1+n+1)*7^(n+1))/14`
+-/
+
+namespace A233077.P18135373634926358139
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (7 + 3 ^ (1 + (n + 1)) * 7 ^ (n + 1) : ℚ) / 14
+
+end
+
+end A233077.P18135373634926358139
+
 /-! ## A233077.P13136529586234146392
 
 `21*a(n-1)-10` with `a(0)=5`
@@ -5229,21 +5259,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A233077.P4201970570672447923
-
-/-! ## A233077.P2407329678971992385
-
-`(1+9*21^n)/2`
--/
-
-namespace A233077.P2407329678971992385
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (1 + 9 * 21 ^ n : ℚ) / 2
-
-end
-
-end A233077.P2407329678971992385
 
 /-! ## A233077.P12750212297948710425
 
@@ -5310,6 +5325,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A233078.P17036802793107026698
+
+/-! ## A233078.P12107802227406984296
+
+`50*a(n-1)-49*a(n-2)` with `a(0)=14, a(1)=662`
+-/
+
+namespace A233078.P12107802227406984296
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [14, 662] fun n a =>
+  50 * a (n - 1) - 49 * a (n - 2)
+
+end
+
+end A233078.P12107802227406984296
+
+/-! ## A233078.P9198865036935740225
+
+`(49+27*49^(n+1))/98`
+-/
+
+namespace A233078.P9198865036935740225
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (49 + 27 * 49 ^ (n + 1) : ℚ) / 98
+
+end
+
+end A233078.P9198865036935740225
 
 /-! ## A233078.P15456213623484284070
 
@@ -5415,36 +5460,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A233078.P8238100048768932180
-
-/-! ## A233078.P15950009928888244415
-
-`A034494(2*n+1)+2*A196661(2*n+1)`
--/
-
-namespace A233078.P15950009928888244415
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A034494 (2 * n + 1) + 2 * A196661 (2 * n + 1)
-
-end
-
-end A233078.P15950009928888244415
-
-/-! ## A233078.P17728428787619769755
-
-`7*A000420(n)²+A270471(2*n+1)+A199421(2*n)`
--/
-
-namespace A233078.P17728428787619769755
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  7 * A000420 n ^ 2 + (A270471 (2 * n + 1) + A199421 (2 * n))
-
-end
-
-end A233078.P17728428787619769755
 
 /-!
 # A233079: Number of n X 5 0..3 arrays with no element x(i,j) adjacent to value 3-x(i,j) horizontally or antidiagonally, top left element zero, and 1 appearing before 2 in row major order.
@@ -5591,6 +5606,29 @@ namespace A233083
 /-- `ogf((3-10x+4x^2)/(1-8x+7x^2))` -/
 def P4808357646289799230.Spec : Prop :=
   ∀ n, P4808357646289799230.a n = A233083 (n + 1)
+
+end A233083
+
+/-! ## A233083.P3305516879921438591
+
+`8*a(n-1)-7*a(n-2)` with `a(0)=3, a(1)=14, a(2)=95`
+-/
+
+namespace A233083.P3305516879921438591
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [3, 14, 95] fun n a =>
+  8 * a (n - 1) - 7 * a (n - 2)
+
+end
+
+end A233083.P3305516879921438591
+
+namespace A233083
+
+/-- `8*a(n-1)-7*a(n-2)` -/
+def P3305516879921438591.Spec : Prop :=
+  ∀ n, P3305516879921438591.a n = A233083 (n + 1)
 
 end A233083
 

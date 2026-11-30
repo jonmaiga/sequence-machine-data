@@ -6,36 +6,6 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
-/-- A268638: Number of n X 7 0..2 arrays with some element plus some horizontally or vertically adjacent neighbor totaling two exactly once. -/
-opaque A268638 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A268638.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A268639: T(n,k)=Number of nXk 0..2 arrays with some element plus some horizontally or vertically adjacent neighbor totalling two exactly once. -/
-opaque A268639 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A268639.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A268640: Primes of the form 2^i * 3^j - 1 for positive i, j. -/
-opaque A268640 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A268640.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A268641: Squarefree numbers k such that k^2 + 1 and k^2 - 1 are also squarefree. -/
-opaque A268641 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A268641.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A268642: Seelmann's sequence: a(1) = 1; thereafter a(n + 1) = ceiling(a(n)/2) unless this is already in the sequence, in which case a(n + 1) = 3*a(n). -/
-opaque A268642 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A268642.provenance : SequenceMachineLib.Provenance := .undefined
-
 /-- A268647: G.f.: C(x,y)^2 - S(x,y)^2 = Sum_{n>=0} x^(2*n)*y/[Sum_{k=0..2*n+1} T(n,k)*y^k], where C(x,y) = Sum_{n>=0} x^(2*n) / Product_{k=1..2*n} (k + y) and S(x,y) = Sum_{n>=0} x^(2*n+1) / Product_{k=1..2*n+1} (k + y). -/
 opaque A268647 : ℕ → ℤ
 
@@ -60005,4 +59975,34 @@ opaque A283649 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A283649.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A283653: Numbers k such that 3^k + (-2)^k is prime. -/
+opaque A283653 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A283653.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A283654: Triangle T(n,m) read by rows: number of n X m binary matrices with no rows or columns in which all entries are the same (n >= 1, 1 <= m <= n). -/
+opaque A283654 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A283654.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A283657: Numbers m such that 2^m + 1 has at most 2 distinct prime factors. -/
+opaque A283657 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A283657.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A283658: Numbers d > 1 such that the class number of Q(sqrt(d)) is strictly greater than the class number of Q(sqrt(m)) for all m < d. -/
+opaque A283658 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A283658.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A283659: Class numbers of the fields Q(sqrt(A283658(n))). -/
+opaque A283659 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A283659.provenance : SequenceMachineLib.Provenance := .undefined
 

@@ -7379,29 +7379,6 @@ The programs for A010785, the canonical program `A010785.P4793903555269489861` i
 The definition of A010785 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
-/-! ## A010785.P14424956826761190911
-
-`(n-9*floor((n-1)/9))*(10^floor((n+8)/9)-1)/9`
--/
-
-namespace A010785.P14424956826761190911
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n : ℤ) - 9 * ⌊((n : ℤ) - 1 : ℚ) / 9⌋ : ℚ) * (((10 : ℚ) ^ (⌊(n + 8 : ℚ) / 9⌋ : ℤ) - 1) / 9)
-
-end
-
-end A010785.P14424956826761190911
-
-namespace A010785
-
-/-- `(n-9*floor((n-1)/9))*(10^floor((n+8)/9)-1)/9` -/
-def P14424956826761190911.Spec : Prop :=
-  ∀ n, P14424956826761190911.a n = (A010785 n : ℚ)
-
-end A010785
-
 /-! ## A010785.P4793903555269489861
 
 `ogf((x+2x^2+3x^3+4x^4+5x^5+6x^6+7x^7+8x^8+9x^9)/(1-11x^9+10x^18))`
@@ -7418,6 +7395,29 @@ def P4793903555269489861.Spec : Prop :=
 theorem P4793903555269489861.correct : P4793903555269489861.Spec := by
   intro n
   simp only [A010785]
+
+end A010785
+
+/-! ## A010785.P6052333875447302729
+
+`(n-9*floor((n-1)/9))*(10^floor((n+8)/9)-1)/9`
+-/
+
+namespace A010785.P6052333875447302729
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n : ℤ) - 9 * ⌊((n : ℤ) - 1 : ℚ) / 9⌋ : ℚ) * ((10 : ℚ) ^ (⌊(n + 8 : ℚ) / 9⌋ : ℤ) - 1) / 9
+
+end
+
+end A010785.P6052333875447302729
+
+namespace A010785
+
+/-- `(n-9*floor((n-1)/9))*(10^floor((n+8)/9)-1)/9` -/
+def P6052333875447302729.Spec : Prop :=
+  ∀ n, P6052333875447302729.a n = (A010785 n : ℚ)
 
 end A010785
 

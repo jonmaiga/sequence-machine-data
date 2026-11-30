@@ -1504,50 +1504,27 @@ end A262325.P4224410441558658150
 /-!
 # A262326: Number of (n+1) X (2+1) 0..1 arrays with each row and column divisible by 3, read as a binary number with top and left being the most significant bits.
 
-The programs for A262326, the canonical program `A262326.P17438949859116060225` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A262326 has offset 1).
+The programs for A262326, the canonical program `A262326.P13052807060945646469` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A262326 has offset 1).
 
 The definition of A262326 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 210 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A262326.P17438949859116060225
+/-! ## A262326.P13052807060945646469
 
-`ogf((-3+4x+9x^2)/(-1+3x+3x^2-9x^3))`
+`ogf((3-4x-9x^2)/(1-3x-3x^2+9x^3))`
 
 The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A262326
 
-/-- `ogf((-3+4x+9x^2)/(-1+3x+3x^2-9x^3))` -/
-def P17438949859116060225.Spec : Prop :=
-  ∀ n, P17438949859116060225.a n = A262326 (n + 1)
+/-- `ogf((3-4x-9x^2)/(1-3x-3x^2+9x^3))` -/
+def P13052807060945646469.Spec : Prop :=
+  ∀ n, P13052807060945646469.a n = A262326 (n + 1)
 
-theorem P17438949859116060225.correct : P17438949859116060225.Spec := by
+theorem P13052807060945646469.correct : P13052807060945646469.Spec := by
   intro n
   simp only [A262326, Nat.add_sub_cancel]
-
-end A262326
-
-/-! ## A262326.P15717134937817171325
-
-`2*3^floor(n/2)+3^n`
--/
-
-namespace A262326.P15717134937817171325
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  2 * (3 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ) + (3 ^ n : ℚ)
-
-end
-
-end A262326.P15717134937817171325
-
-namespace A262326
-
-/-- `2*3^floor(n/2)+3^n` -/
-def P15717134937817171325.Spec : Prop :=
-  ∀ n, P15717134937817171325.a n = (A262326 (n + 1) : ℚ)
 
 end A262326
 
@@ -1571,6 +1548,29 @@ namespace A262326
 /-- `3*a(n-1)+3*a(n-2)-9*a(n-3)` -/
 def P6721321125208910147.Spec : Prop :=
   ∀ n, P6721321125208910147.a n = A262326 (n + 1)
+
+end A262326
+
+/-! ## A262326.P15717134937817171325
+
+`2*3^floor(n/2)+3^n`
+-/
+
+namespace A262326.P15717134937817171325
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  2 * (3 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ) + (3 ^ n : ℚ)
+
+end
+
+end A262326.P15717134937817171325
+
+namespace A262326
+
+/-- `2*3^floor(n/2)+3^n` -/
+def P15717134937817171325.Spec : Prop :=
+  ∀ n, P15717134937817171325.a n = (A262326 (n + 1) : ℚ)
 
 end A262326
 
@@ -1881,6 +1881,29 @@ def P1848713029545811083.Spec : Prop :=
 
 end A262333
 
+/-! ## A262333.P2368480634559544691
+
+`3*a(n-1)-2*a(n-2)-a(n-3)+3*a(n-4)-2*a(n-5)` with `a(0)=2, a(1)=4, a(2)=8, a(3)=15, a(4)=29`
+-/
+
+namespace A262333.P2368480634559544691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4, 8, 15, 29] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2) - a (n - 3) + 3 * a (n - 4) - 2 * a (n - 5)
+
+end
+
+end A262333.P2368480634559544691
+
+namespace A262333
+
+/-- `3*a(n-1)-2*a(n-2)-a(n-3)+3*a(n-4)-2*a(n-5)` -/
+def P2368480634559544691.Spec : Prop :=
+  ∀ n, P2368480634559544691.a n = A262333 (n + 1)
+
+end A262333
+
 /-! ## A262333.P16324266126069401609
 
 `∑[2^n-a(n-3)]+1` with `a(0)=1, a(1)=2, a(2)=4`
@@ -2173,29 +2196,6 @@ namespace A262333
 /-- `A000051(n)+A131666(n)+A000975(n)` -/
 def P3699006956044902050.Spec : Prop :=
   ∀ n, P3699006956044902050.a n = A262333 (n + 1)
-
-end A262333
-
-/-! ## A262333.P2368480634559544691
-
-`3*a(n-1)-2*a(n-2)-a(n-3)+3*a(n-4)-2*a(n-5)` with `a(0)=2, a(1)=4, a(2)=8, a(3)=15, a(4)=29`
--/
-
-namespace A262333.P2368480634559544691
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 4, 8, 15, 29] fun n a =>
-  3 * a (n - 1) - 2 * a (n - 2) - a (n - 3) + 3 * a (n - 4) - 2 * a (n - 5)
-
-end
-
-end A262333.P2368480634559544691
-
-namespace A262333
-
-/-- `3*a(n-1)-2*a(n-2)-a(n-3)+3*a(n-4)-2*a(n-5)` -/
-def P2368480634559544691.Spec : Prop :=
-  ∀ n, P2368480634559544691.a n = A262333 (n + 1)
 
 end A262333
 

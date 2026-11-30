@@ -5929,6 +5929,21 @@ end A306363.P17318315361471746878
 The programs for A306366, there is no canonical definition to state claims against.
 -/
 
+/-! ## A306366.P5574964037148981898
+
+`A000002(ceil(2*(n+1)/3))`
+-/
+
+namespace A306366.P5574964037148981898
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000002 ⌈(2 * (n + 1) : ℚ) / 3⌉.toNat
+
+end
+
+end A306366.P5574964037148981898
+
 /-! ## A306366.P16756822596761309953
 
 `A000002(∑[char[∑[n%3]]])`

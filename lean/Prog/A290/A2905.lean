@@ -2234,6 +2234,29 @@ The programs for A290527, the canonical program `A290527.P16475586415095143845` 
 The definition of A290527 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A290527.P11000415116483738961
+
+`ogf((1-2x^2+5x^3-7x^4+6x^6-4x^7)/(1-2x-3x^2+6x^3+2x^4-4x^5))`
+-/
+
+namespace A290527.P11000415116483738961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, -2, 5, -7, 0, 6, -4] [1, -2, -3, 6, 2, -4] n
+
+end
+
+end A290527.P11000415116483738961
+
+namespace A290527
+
+/-- `ogf((1-2x^2+5x^3-7x^4+6x^6-4x^7)/(1-2x-3x^2+6x^3+2x^4-4x^5))` -/
+def P11000415116483738961.Spec : Prop :=
+  ∀ n, P11000415116483738961.a n = A290527 n
+
+end A290527
+
 /-! ## A290527.P4160501393518756567
 
 `xor(A008437(A130249(n)), A290414(n))`
@@ -2345,29 +2368,6 @@ def P17576080316382611146.Spec : Prop :=
 
 end A290527
 
-/-! ## A290527.P11000415116483738961
-
-`ogf((1-2x^2+5x^3-7x^4+6x^6-4x^7)/(1-2x-3x^2+6x^3+2x^4-4x^5))`
--/
-
-namespace A290527.P11000415116483738961
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, -2, 5, -7, 0, 6, -4] [1, -2, -3, 6, 2, -4] n
-
-end
-
-end A290527.P11000415116483738961
-
-namespace A290527
-
-/-- `ogf((1-2x^2+5x^3-7x^4+6x^6-4x^7)/(1-2x-3x^2+6x^3+2x^4-4x^5))` -/
-def P11000415116483738961.Spec : Prop :=
-  ∀ n, P11000415116483738961.a n = A290527 n
-
-end A290527
-
 /-! ## A290527.P3154896346245048331
 
 `xor(A290414(n), A320003(A030664(n)))`
@@ -2421,6 +2421,48 @@ The programs for A290528, the canonical program `A290528.P15602665828005936727` 
 
 The definition of A290528 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 331 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A290528.P13324350946607149481
+
+`ogf((1-2x^2+10x^3-28x^4+48x^6-32x^7)/(1-x-6x^2+6x^3+8x^4-8x^5))`
+-/
+
+namespace A290528.P13324350946607149481
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 0, -2, 10, -28, 0, 48, -32] [1, -1, -6, 6, 8, -8] n
+
+end
+
+end A290528.P13324350946607149481
+
+namespace A290528
+
+/-- `ogf((1-2x^2+10x^3-28x^4+48x^6-32x^7)/(1-x-6x^2+6x^3+8x^4-8x^5))` -/
+def P13324350946607149481.Spec : Prop :=
+  ∀ n, P13324350946607149481.a n = A290528 n
+
+end A290528
+
+/-! ## A290528.P15602665828005936727
+
+`a(n-1)+6*a(n-2)-6*a(n-3)-8*a(n-4)+8*a(n-5)` with `a(0)=1, a(1)=1, a(2)=5, a(3)=15, a(4)=3, a(5)=63, a(6)=7, a(7)=255`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A290528
+
+/-- `a(n-1)+6*a(n-2)-6*a(n-3)-8*a(n-4)+8*a(n-5)` -/
+def P15602665828005936727.Spec : Prop :=
+  ∀ n, P15602665828005936727.a n = A290528 n
+
+theorem P15602665828005936727.correct : P15602665828005936727.Spec := by
+  intro n
+  simp only [A290528]
+
+end A290528
 
 /-! ## A290528.P12099526851115947934
 
@@ -2511,48 +2553,6 @@ namespace A290528
 /-- `xor(A290527(n)%A288827(n), A288827(n))` -/
 def P4257411553860324194.Spec : Prop :=
   ∀ n, P4257411553860324194.a n = A290528 n
-
-end A290528
-
-/-! ## A290528.P13324350946607149481
-
-`ogf((1-2x^2+10x^3-28x^4+48x^6-32x^7)/(1-x-6x^2+6x^3+8x^4-8x^5))`
--/
-
-namespace A290528.P13324350946607149481
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 0, -2, 10, -28, 0, 48, -32] [1, -1, -6, 6, 8, -8] n
-
-end
-
-end A290528.P13324350946607149481
-
-namespace A290528
-
-/-- `ogf((1-2x^2+10x^3-28x^4+48x^6-32x^7)/(1-x-6x^2+6x^3+8x^4-8x^5))` -/
-def P13324350946607149481.Spec : Prop :=
-  ∀ n, P13324350946607149481.a n = A290528 n
-
-end A290528
-
-/-! ## A290528.P15602665828005936727
-
-`a(n-1)+6*a(n-2)-6*a(n-3)-8*a(n-4)+8*a(n-5)` with `a(0)=1, a(1)=1, a(2)=5, a(3)=15, a(4)=3, a(5)=63, a(6)=7, a(7)=255`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A290528
-
-/-- `a(n-1)+6*a(n-2)-6*a(n-3)-8*a(n-4)+8*a(n-5)` -/
-def P15602665828005936727.Spec : Prop :=
-  ∀ n, P15602665828005936727.a n = A290528 n
-
-theorem P15602665828005936727.correct : P15602665828005936727.Spec := by
-  intro n
-  simp only [A290528]
 
 end A290528
 

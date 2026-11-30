@@ -35,7 +35,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C006
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
@@ -490,6 +489,35 @@ The programs for A318010, the canonical program `A318010.P11700517544221402171` 
 The definition of A318010 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 184 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A318010.P14930569986113003281
+
+`4*a(n-1)-2*a(n-2)+a(n-3)-a(n-4)` with `a(0)=2, a(1)=8, a(2)=28, a(3)=97`
+-/
+
+namespace A318010.P14930569986113003281
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 8, 28, 97] fun n a =>
+  4 * a (n - 1) - 2 * a (n - 2) + a (n - 3) - a (n - 4)
+
+end
+
+end A318010.P14930569986113003281
+
+namespace A318010
+
+/-- `4*a(n-1)-2*a(n-2)+a(n-3)-a(n-4)` -/
+def P14930569986113003281.Spec : Prop :=
+  ∀ n, P14930569986113003281.a n = A318010 (n + 1)
+
+theorem P14930569986113003281.correct : P14930569986113003281.Spec := by
+  intro n
+  simp only [A318010, Nat.add_sub_cancel, A318010.P14930569986113003281.a, A318010.P11700517544221402171.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A318010
+
 /-! ## A318010.P4059924652652868121
 
 `ogf((2-x^3)/(1-4x+2x^2-x^3+x^4))`
@@ -699,29 +727,6 @@ namespace A318010
 /-- `sqrt(A189336(2*n+1))` -/
 def P1021945844625591780.Spec : Prop :=
   ∀ n, P1021945844625591780.a n = (A318010 (n + 1) : ℝ)
-
-end A318010
-
-/-! ## A318010.P18176058214736165365
-
-`A189337(2*n+1)/A189336(2*n+1)`
--/
-
-namespace A318010.P18176058214736165365
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A189337 (2 * n + 1) : ℚ) / (A189336 (2 * n + 1) : ℚ)
-
-end
-
-end A318010.P18176058214736165365
-
-namespace A318010
-
-/-- `A189337(2*n+1)/A189336(2*n+1)` -/
-def P18176058214736165365.Spec : Prop :=
-  ∀ n, P18176058214736165365.a n = (A318010 (n + 1) : ℚ)
 
 end A318010
 
@@ -3830,6 +3835,25 @@ The programs for A318062, the canonical program `A318062.P5353415626621374821` i
 The definition of A318062 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 176 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A318062.P5353415626621374821
+
+`3*a(n-1)+3*a(n-2)-a(n-3)-a(n-4)` with `a(0)=1, a(1)=5, a(2)=18, a(3)=67`
+
+The canonical program, it is in `Seq.B000.C046`.
+-/
+
+namespace A318062
+
+/-- `3*a(n-1)+3*a(n-2)-a(n-3)-a(n-4)` -/
+def P5353415626621374821.Spec : Prop :=
+  ∀ n, P5353415626621374821.a n = A318062 (n + 1)
+
+theorem P5353415626621374821.correct : P5353415626621374821.Spec := by
+  intro n
+  simp only [A318062, Nat.add_sub_cancel]
+
+end A318062
+
 /-! ## A318062.P17337927740775466153
 
 `ogf((1+2x-x^3)/(1-3x-3x^2+x^3+x^4))`
@@ -3850,25 +3874,6 @@ namespace A318062
 /-- `ogf((1+2x-x^3)/(1-3x-3x^2+x^3+x^4))` -/
 def P17337927740775466153.Spec : Prop :=
   ∀ n, P17337927740775466153.a n = A318062 (n + 1)
-
-end A318062
-
-/-! ## A318062.P5353415626621374821
-
-`3*a(n-1)+3*a(n-2)-a(n-3)-a(n-4)` with `a(0)=1, a(1)=5, a(2)=18, a(3)=67`
-
-The canonical program, it is in `Seq.B000.C046`.
--/
-
-namespace A318062
-
-/-- `3*a(n-1)+3*a(n-2)-a(n-3)-a(n-4)` -/
-def P5353415626621374821.Spec : Prop :=
-  ∀ n, P5353415626621374821.a n = A318062 (n + 1)
-
-theorem P5353415626621374821.correct : P5353415626621374821.Spec := by
-  intro n
-  simp only [A318062, Nat.add_sub_cancel]
 
 end A318062
 

@@ -7030,6 +7030,29 @@ The programs for A232771, the canonical program `A232771.P4634035850760829667` i
 The definition of A232771 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 263 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A232771.P1567779603099895633
+
+`ogf((x+3x^2+6x^3+3x^4+x^5)/(1-14x^3+x^6))`
+-/
+
+namespace A232771.P1567779603099895633
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, 3, 6, 3, 1] [1, 0, 0, -14, 0, 0, 1] n
+
+end
+
+end A232771.P1567779603099895633
+
+namespace A232771
+
+/-- `ogf((x+3x^2+6x^3+3x^4+x^5)/(1-14x^3+x^6))` -/
+def P1567779603099895633.Spec : Prop :=
+  ∀ n, P1567779603099895633.a n = A232771 (n + 1)
+
+end A232771
+
 /-! ## A232771.P12211372468324118425
 
 `ceil(A232765(1+n)/sqrt(3))`
@@ -7115,29 +7138,6 @@ namespace A232771
 /-- `floor(A019428(2*n)+A232765(n+1)/sqrt(3))` -/
 def P9064373496342391614.Spec : Prop :=
   ∀ n, P9064373496342391614.a n = A232771 (n + 1)
-
-end A232771
-
-/-! ## A232771.P1567779603099895633
-
-`ogf((x+3x^2+6x^3+3x^4+x^5)/(1-14x^3+x^6))`
--/
-
-namespace A232771.P1567779603099895633
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 3, 6, 3, 1] [1, 0, 0, -14, 0, 0, 1] n
-
-end
-
-end A232771.P1567779603099895633
-
-namespace A232771
-
-/-- `ogf((x+3x^2+6x^3+3x^4+x^5)/(1-14x^3+x^6))` -/
-def P1567779603099895633.Spec : Prop :=
-  ∀ n, P1567779603099895633.a n = A232771 (n + 1)
 
 end A232771
 

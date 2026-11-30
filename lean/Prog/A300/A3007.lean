@@ -7774,6 +7774,25 @@ The programs for A300799, the canonical program `A300799.P6552887061292659128` i
 The definition of A300799 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 115 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A300799.P6552887061292659128
+
+`7*a(n-1)+3*a(n-2)-5*a(n-3)` with `a(0)=4, a(1)=32, a(2)=228`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A300799
+
+/-- `7*a(n-1)+3*a(n-2)-5*a(n-3)` -/
+def P6552887061292659128.Spec : Prop :=
+  ∀ n, P6552887061292659128.a n = A300799 (n + 1)
+
+theorem P6552887061292659128.correct : P6552887061292659128.Spec := by
+  intro n
+  simp only [A300799, Nat.add_sub_cancel]
+
+end A300799
+
 /-! ## A300799.P11234340186667189123
 
 `ogf((4+4x-8x^2)/(1-7x-3x^2+5x^3))`
@@ -7794,25 +7813,6 @@ namespace A300799
 /-- `ogf((4+4x-8x^2)/(1-7x-3x^2+5x^3))` -/
 def P11234340186667189123.Spec : Prop :=
   ∀ n, P11234340186667189123.a n = A300799 (n + 1)
-
-end A300799
-
-/-! ## A300799.P6552887061292659128
-
-`7*a(n-1)+3*a(n-2)-5*a(n-3)` with `a(0)=4, a(1)=32, a(2)=228`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A300799
-
-/-- `7*a(n-1)+3*a(n-2)-5*a(n-3)` -/
-def P6552887061292659128.Spec : Prop :=
-  ∀ n, P6552887061292659128.a n = A300799 (n + 1)
-
-theorem P6552887061292659128.correct : P6552887061292659128.Spec := by
-  intro n
-  simp only [A300799, Nat.add_sub_cancel]
 
 end A300799
 

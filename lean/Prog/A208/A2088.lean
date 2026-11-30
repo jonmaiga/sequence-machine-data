@@ -1750,32 +1750,6 @@ The programs for A208842, the canonical program `A208842.P15916203501777869877` 
 The definition of A208842 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 158 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A208842.P15613798083285274539
-
-`Δ[ogf(14/(1-2x-12x^2+11x^3))]`
--/
-
-namespace A208842.P15613798083285274539
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [14] [1, -2, -12, 11] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A208842.P15613798083285274539
-
-namespace A208842
-
-/-- `Δ[ogf(14/(1-2x-12x^2+11x^3))]` -/
-def P15613798083285274539.Spec : Prop :=
-  ∀ n, P15613798083285274539.a n = A208842 (n + 1)
-
-end A208842
-
 /-! ## A208842.P18164739959678177966
 
 `ogf((14+168x-154x^2)/(1-2x-12x^2+11x^3))`
@@ -1815,6 +1789,32 @@ def P15916203501777869877.Spec : Prop :=
 theorem P15916203501777869877.correct : P15916203501777869877.Spec := by
   intro n
   simp only [A208842, Nat.add_sub_cancel]
+
+end A208842
+
+/-! ## A208842.P15613798083285274539
+
+`Δ[ogf(14/(1-2x-12x^2+11x^3))]`
+-/
+
+namespace A208842.P15613798083285274539
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [14] [1, -2, -12, 11] n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A208842.P15613798083285274539
+
+namespace A208842
+
+/-- `Δ[ogf(14/(1-2x-12x^2+11x^3))]` -/
+def P15613798083285274539.Spec : Prop :=
+  ∀ n, P15613798083285274539.a n = A208842 (n + 1)
 
 end A208842
 

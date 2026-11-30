@@ -3360,6 +3360,21 @@ end A125641
 The programs for A125644, there is no canonical definition to state claims against.
 -/
 
+/-! ## A125644.P8019135946651282086
+
+`A347205(A035327(n))`
+-/
+
+namespace A125644.P8019135946651282086
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347205 (A035327 n).toNat
+
+end
+
+end A125644.P8019135946651282086
+
 /-! ## A125644.P4181630521066108995
 
 `A347205(A030101(n))`

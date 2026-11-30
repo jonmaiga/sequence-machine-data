@@ -3689,25 +3689,6 @@ The programs for A307872, the canonical program `A307872.P5878665325971227593` i
 The definition of A307872 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A307872.P5878665325971227593
-
-`round((1+n)²/12)+a(n-3)` with `a(0)=0, a(1)=0, a(2)=1`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A307872
-
-/-- `round((1+n)²/12)+a(n-3)` -/
-def P5878665325971227593.Spec : Prop :=
-  ∀ n, P5878665325971227593.a n = A307872 (n + 1)
-
-theorem P5878665325971227593.correct : P5878665325971227593.Spec := by
-  intro n
-  simp only [A307872, Nat.add_sub_cancel]
-
-end A307872
-
 /-! ## A307872.P8650829196276591245
 
 `ogf(x^2/(1-x-x^2-x^3+2x^4+2x^5-x^6-x^7-x^8+x^9))`
@@ -3728,6 +3709,25 @@ namespace A307872
 /-- `ogf(x^2/(1-x-x^2-x^3+2x^4+2x^5-x^6-x^7-x^8+x^9))` -/
 def P8650829196276591245.Spec : Prop :=
   ∀ n, P8650829196276591245.a n = A307872 (n + 1)
+
+end A307872
+
+/-! ## A307872.P5878665325971227593
+
+`round((1+n)²/12)+a(n-3)` with `a(0)=0, a(1)=0, a(2)=1`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A307872
+
+/-- `round((1+n)²/12)+a(n-3)` -/
+def P5878665325971227593.Spec : Prop :=
+  ∀ n, P5878665325971227593.a n = A307872 (n + 1)
+
+theorem P5878665325971227593.correct : P5878665325971227593.Spec := by
+  intro n
+  simp only [A307872, Nat.add_sub_cancel]
 
 end A307872
 

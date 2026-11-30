@@ -6250,6 +6250,52 @@ The programs for A107750, the canonical program `A107750.P3404113909438654768` i
 The definition of A107750 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A107750.P9161511570654913207
+
+`ogf((x+x^2+x^3+x^6)/(1-x-x^3+x^4))`
+-/
+
+namespace A107750.P9161511570654913207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, 1, 1, 0, 0, 1] [1, -1, 0, -1, 1] n
+
+end
+
+end A107750.P9161511570654913207
+
+namespace A107750
+
+/-- `ogf((x+x^2+x^3+x^6)/(1-x-x^3+x^4))` -/
+def P9161511570654913207.Spec : Prop :=
+  ∀ n, P9161511570654913207.a n = A107750 n
+
+end A107750
+
+/-! ## A107750.P6067115965675125391
+
+`a(n-1)+a(n-3)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3, a(4)=4, a(5)=5, a(6)=7`
+-/
+
+namespace A107750.P6067115965675125391
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1, 2, 3, 4, 5, 7] fun n a =>
+  a (n - 1) + a (n - 3) - a (n - 4)
+
+end
+
+end A107750.P6067115965675125391
+
+namespace A107750
+
+/-- `a(n-1)+a(n-3)-a(n-4)` -/
+def P6067115965675125391.Spec : Prop :=
+  ∀ n, P6067115965675125391.a n = A107750 n
+
+end A107750
+
 /-! ## A107750.P7297352914065848298
 
 `comp[4*n+6]`
@@ -6733,64 +6779,6 @@ namespace A107750
 /-- `record[n/(n-1)^val(n+2, 4)]` -/
 def P14624154504559897374.Spec : Prop :=
   ∀ n, P14624154504559897374.a n = (A107750 n : ℚ)
-
-end A107750
-
-/-! ## A107750.P16751918182701099594
-
-`lt[n, (n+2)²/or(3, n+2)]`
--/
-
-namespace A107750.P16751918182701099594
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f2 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ((n + 2) ^ 2 : ℚ) / (Nat.lor 3 (n + 2) : ℚ)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℚ) < f2 j) n
-
-end
-
-end A107750.P16751918182701099594
-
-namespace A107750
-
-/-- `lt[n, (n+2)²/or(3, n+2)]` -/
-def P16751918182701099594.Spec : Prop :=
-  ∀ n, (P16751918182701099594.a n : ℤ) = A107750 n
-
-end A107750
-
-/-! ## A107750.P7966712713187449940
-
-`lt[n^gcd(4, n+2), (n+3)²]`
--/
-
-namespace A107750.P7966712713187449940
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ Nat.gcd 4 (n + 2)
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 3) ^ 2
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
-
-end
-
-end A107750.P7966712713187449940
-
-namespace A107750
-
-/-- `lt[n^gcd(4, n+2), (n+3)²]` -/
-def P7966712713187449940.Spec : Prop :=
-  ∀ n, (P7966712713187449940.a n : ℤ) = A107750 n
 
 end A107750
 

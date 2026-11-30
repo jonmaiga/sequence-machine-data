@@ -794,39 +794,6 @@ The programs for A211911, the canonical program `A211911.P14031019345413723703` 
 The definition of A211911 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A211911.P3723917721320378539
-
-`∑[n*(∑[n-char[2]]+n)]-n²`
--/
-
-namespace A211911.P3723917721320378539
-noncomputable section
-
-def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  2
-
-open Classical in
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - ((if ∃ j, f3 j = n then 1 else 0 : ℕ) : ℤ)
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * (∑ j ∈ Finset.range (n + 1), f2 j + (n : ℤ))
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j - (n ^ 2 : ℤ)
-
-end
-
-end A211911.P3723917721320378539
-
-namespace A211911
-
-/-- `∑[n*(∑[n-char[2]]+n)]-n²` -/
-def P3723917721320378539.Spec : Prop :=
-  ∀ n, P3723917721320378539.a n = A211911 (n + 1)
-
-end A211911
-
 /-! ## A211911.P14926894319251927366
 
 `ogf((x+x^2+5x^3-5x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
@@ -870,6 +837,39 @@ namespace A211911
 /-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
 def P251783084109101698.Spec : Prop :=
   ∀ n, P251783084109101698.a n = A211911 (n + 1)
+
+end A211911
+
+/-! ## A211911.P3723917721320378539
+
+`∑[n*(∑[n-char[2]]+n)]-n²`
+-/
+
+namespace A211911.P3723917721320378539
+noncomputable section
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2
+
+open Classical in
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - ((if ∃ j, f3 j = n then 1 else 0 : ℕ) : ℤ)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) * (∑ j ∈ Finset.range (n + 1), f2 j + (n : ℤ))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j - (n ^ 2 : ℤ)
+
+end
+
+end A211911.P3723917721320378539
+
+namespace A211911
+
+/-- `∑[n*(∑[n-char[2]]+n)]-n²` -/
+def P3723917721320378539.Spec : Prop :=
+  ∀ n, P3723917721320378539.a n = A211911 (n + 1)
 
 end A211911
 
@@ -2145,6 +2145,25 @@ The programs for A211924, the canonical program `A211924.P7672077735362145772` i
 The definition of A211924 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A211924.P7672077735362145772
+
+`ogf((2x-x^2+6x^3-5x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C035`.
+-/
+
+namespace A211924
+
+/-- `ogf((2x-x^2+6x^3-5x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
+def P7672077735362145772.Spec : Prop :=
+  ∀ n, P7672077735362145772.a n = A211924 (n + 1)
+
+theorem P7672077735362145772.correct : P7672077735362145772.Spec := by
+  intro n
+  simp only [A211924, Nat.add_sub_cancel]
+
+end A211924
+
 /-! ## A211924.P1123109832330065597
 
 `∑[char[1]+3*(∑[∑[n]]-n)]+n`
@@ -2178,25 +2197,6 @@ namespace A211924
 /-- `∑[char[1]+3*(∑[∑[n]]-n)]+n` -/
 def P1123109832330065597.Spec : Prop :=
   ∀ n, P1123109832330065597.a n = A211924 (n + 1)
-
-end A211924
-
-/-! ## A211924.P7672077735362145772
-
-`ogf((2x-x^2+6x^3-5x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
-
-The canonical program, it is in `Seq.B000.C035`.
--/
-
-namespace A211924
-
-/-- `ogf((2x-x^2+6x^3-5x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
-def P7672077735362145772.Spec : Prop :=
-  ∀ n, P7672077735362145772.a n = A211924 (n + 1)
-
-theorem P7672077735362145772.correct : P7672077735362145772.Spec := by
-  intro n
-  simp only [A211924, Nat.add_sub_cancel]
 
 end A211924
 
@@ -3716,6 +3716,48 @@ The programs for A211958, the canonical program `A211958.P12866887164875434199` 
 The definition of A211958 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A211958.P12866887164875434199
+
+`ogf((3x-3x^2+7x^3-5x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C035`.
+-/
+
+namespace A211958
+
+/-- `ogf((3x-3x^2+7x^3-5x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
+def P12866887164875434199.Spec : Prop :=
+  ∀ n, P12866887164875434199.a n = A211958 (n + 1)
+
+theorem P12866887164875434199.correct : P12866887164875434199.Spec := by
+  intro n
+  simp only [A211958, Nat.add_sub_cancel]
+
+end A211958
+
+/-! ## A211958.P1044576744518679985
+
+`5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=0, a(1)=3, a(2)=12, a(3)=37, a(4)=90, a(5)=186`
+-/
+
+namespace A211958.P1044576744518679985
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 3, 12, 37, 90, 186] fun n a =>
+  5 * a (n - 1) - 10 * a (n - 2) + 10 * a (n - 3) - 5 * a (n - 4) + a (n - 5)
+
+end
+
+end A211958.P1044576744518679985
+
+namespace A211958
+
+/-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
+def P1044576744518679985.Spec : Prop :=
+  ∀ n, P1044576744518679985.a n = A211958 (n + 1)
+
+end A211958
+
 /-! ## A211958.P10603731344866522940
 
 `∑[n*(∑[n-char[2]]+n)]+n`
@@ -3749,25 +3791,6 @@ def P10603731344866522940.Spec : Prop :=
 
 end A211958
 
-/-! ## A211958.P12866887164875434199
-
-`ogf((3x-3x^2+7x^3-5x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
-
-The canonical program, it is in `Seq.B000.C035`.
--/
-
-namespace A211958
-
-/-- `ogf((3x-3x^2+7x^3-5x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))` -/
-def P12866887164875434199.Spec : Prop :=
-  ∀ n, P12866887164875434199.a n = A211958 (n + 1)
-
-theorem P12866887164875434199.correct : P12866887164875434199.Spec := by
-  intro n
-  simp only [A211958, Nat.add_sub_cancel]
-
-end A211958
-
 /-! ## A211958.P8251383671159987930
 
 `abs(∑[n*(∑[n+1]-2)]-(C(2, n+2)-1)+n)`
@@ -3794,29 +3817,6 @@ namespace A211958
 /-- `abs(∑[n*(∑[n+1]-2)]-(C(2, n+2)-1)+n)` -/
 def P8251383671159987930.Spec : Prop :=
   ∀ n, P8251383671159987930.a n = A211958 (n + 1)
-
-end A211958
-
-/-! ## A211958.P1044576744518679985
-
-`5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=0, a(1)=3, a(2)=12, a(3)=37, a(4)=90, a(5)=186`
--/
-
-namespace A211958.P1044576744518679985
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 3, 12, 37, 90, 186] fun n a =>
-  5 * a (n - 1) - 10 * a (n - 2) + 10 * a (n - 3) - 5 * a (n - 4) + a (n - 5)
-
-end
-
-end A211958.P1044576744518679985
-
-namespace A211958
-
-/-- `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` -/
-def P1044576744518679985.Spec : Prop :=
-  ∀ n, P1044576744518679985.a n = A211958 (n + 1)
 
 end A211958
 

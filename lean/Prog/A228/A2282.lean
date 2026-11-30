@@ -1743,27 +1743,96 @@ end A228217.P17561723483990631402
 /-!
 # A228219: Number of second differences of arrays of length 4 of numbers in 0..n.
 
-The programs for A228219, the canonical program `A228219.P1967605719202670755` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228219 has offset 1).
+The programs for A228219, the canonical program `A228219.P5076530209646465971` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228219 has offset 1).
 
 The definition of A228219 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A228219.P1967605719202670755
+/-! ## A228219.P5076530209646465971
 
-`∑[20*n+14]+1`
+`ogf((15+4x+x^2)/(1-3x+3x^2-x^3))`
 
 The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A228219
 
-/-- `∑[20*n+14]+1` -/
-def P1967605719202670755.Spec : Prop :=
-  ∀ n, (P1967605719202670755.a n : ℤ) = A228219 (n + 1)
+/-- `ogf((15+4x+x^2)/(1-3x+3x^2-x^3))` -/
+def P5076530209646465971.Spec : Prop :=
+  ∀ n, P5076530209646465971.a n = A228219 (n + 1)
 
-theorem P1967605719202670755.correct : P1967605719202670755.Spec := by
+theorem P5076530209646465971.correct : P5076530209646465971.Spec := by
   intro n
   simp only [A228219, Nat.add_sub_cancel]
+
+end A228219
+
+/-! ## A228219.P12203498888941449556
+
+`10*(n+1)²+4*(n+1)+1`
+-/
+
+namespace A228219.P12203498888941449556
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  10 * (n + 1) ^ 2 + 4 * (n + 1) + 1
+
+end
+
+end A228219.P12203498888941449556
+
+namespace A228219
+
+/-- `10*(n+1)²+4*(n+1)+1` -/
+def P12203498888941449556.Spec : Prop :=
+  ∀ n, (P12203498888941449556.a n : ℤ) = A228219 (n + 1)
+
+end A228219
+
+/-! ## A228219.P17670133201846904163
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=15, a(1)=49, a(2)=103`
+-/
+
+namespace A228219.P17670133201846904163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [15, 49, 103] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A228219.P17670133201846904163
+
+namespace A228219
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P17670133201846904163.Spec : Prop :=
+  ∀ n, P17670133201846904163.a n = A228219 (n + 1)
+
+end A228219
+
+/-! ## A228219.P10276049842387478607
+
+`A272039(n+1)`
+-/
+
+namespace A228219.P10276049842387478607
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272039 (n + 1)
+
+end
+
+end A228219.P10276049842387478607
+
+namespace A228219
+
+/-- `A272039(n+1)` -/
+def P10276049842387478607.Spec : Prop :=
+  ∀ n, P10276049842387478607.a n = A228219 (n + 1)
 
 end A228219
 
@@ -1790,29 +1859,6 @@ namespace A228219
 /-- `∑[a(n-1)+20]` -/
 def P5956651719070955513.Spec : Prop :=
   ∀ n, (P5956651719070955513.a n : ℤ) = A228219 (n + 1)
-
-end A228219
-
-/-! ## A228219.P5076530209646465971
-
-`ogf((15+4x+x^2)/(1-3x+3x^2-x^3))`
--/
-
-namespace A228219.P5076530209646465971
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [15, 4, 1] [1, -3, 3, -1] n
-
-end
-
-end A228219.P5076530209646465971
-
-namespace A228219
-
-/-- `ogf((15+4x+x^2)/(1-3x+3x^2-x^3))` -/
-def P5076530209646465971.Spec : Prop :=
-  ∀ n, P5076530209646465971.a n = A228219 (n + 1)
 
 end A228219
 
@@ -1862,29 +1908,6 @@ def P16703045042288086903.Spec : Prop :=
 
 end A228219
 
-/-! ## A228219.P17670133201846904163
-
-`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=15, a(1)=49, a(2)=103`
--/
-
-namespace A228219.P17670133201846904163
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [15, 49, 103] fun n a =>
-  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
-
-end
-
-end A228219.P17670133201846904163
-
-namespace A228219
-
-/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
-def P17670133201846904163.Spec : Prop :=
-  ∀ n, P17670133201846904163.a n = A228219 (n + 1)
-
-end A228219
-
 /-! ## A228219.P17912818293525082599
 
 `A269585(n+1)%A061222(n)`
@@ -1905,29 +1928,6 @@ namespace A228219
 /-- `A269585(n+1)%A061222(n)` -/
 def P17912818293525082599.Spec : Prop :=
   ∀ n, P17912818293525082599.a n = A228219 (n + 1)
-
-end A228219
-
-/-! ## A228219.P10276049842387478607
-
-`A272039(n+1)`
--/
-
-namespace A228219.P10276049842387478607
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A272039 (n + 1)
-
-end
-
-end A228219.P10276049842387478607
-
-namespace A228219
-
-/-- `A272039(n+1)` -/
-def P10276049842387478607.Spec : Prop :=
-  ∀ n, P10276049842387478607.a n = A228219 (n + 1)
 
 end A228219
 
@@ -2562,25 +2562,25 @@ end A228221
 /-!
 # A228222: Number of second differences of arrays of length 7 of numbers in 0..n.
 
-The programs for A228222, the canonical program `A228222.P6848758530881977346` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228222 has offset 1).
+The programs for A228222, the canonical program `A228222.P130504514020120019` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A228222 has offset 1).
 
 The definition of A228222 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A228222.P6848758530881977346
+/-! ## A228222.P130504514020120019
 
-`56*(n+1)^5+14*(n+1)^4-108*(n+1)^3+289*(n+1)²-(n+1)*125+1`
+`56*(n+1)^5+14*(n+1)^4-108*(n+1)^3+289*(n+1)²-125*(n+1)+1`
 
 The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A228222
 
-/-- `56*(n+1)^5+14*(n+1)^4-108*(n+1)^3+289*(n+1)²-(n+1)*125+1` -/
-def P6848758530881977346.Spec : Prop :=
-  ∀ n, P6848758530881977346.a n = A228222 (n + 1)
+/-- `56*(n+1)^5+14*(n+1)^4-108*(n+1)^3+289*(n+1)²-125*(n+1)+1` -/
+def P130504514020120019.Spec : Prop :=
+  ∀ n, P130504514020120019.a n = A228222 (n + 1)
 
-theorem P6848758530881977346.correct : P6848758530881977346.Spec := by
+theorem P130504514020120019.correct : P130504514020120019.Spec := by
   intro n
   simp only [A228222, Nat.add_sub_cancel]
 

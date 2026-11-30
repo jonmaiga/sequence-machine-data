@@ -543,6 +543,29 @@ The programs for A106505, the canonical program `A106505.P1753662187388154397` i
 The definition of A106505 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A106505.P15849911723015078244
+
+`ogf((5+2x+2x^2+2x^3+2x^4-3x^5-x^6-x^7)/(1-x-x^5+x^6))`
+-/
+
+namespace A106505.P15849911723015078244
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [5, 2, 2, 2, 2, -3, -1, -1] [1, -1, 0, 0, 0, -1, 1] n
+
+end
+
+end A106505.P15849911723015078244
+
+namespace A106505
+
+/-- `ogf((5+2x+2x^2+2x^3+2x^4-3x^5-x^6-x^7)/(1-x-x^5+x^6))` -/
+def P15849911723015078244.Spec : Prop :=
+  ∀ n, P15849911723015078244.a n = A106505 (n + 1)
+
+end A106505
+
 /-! ## A106505.P8532892764920107073
 
 `∪[2*n+5, 8*(n+2)]`
@@ -645,29 +668,6 @@ namespace A106505
 /-- `lt[4, (and(n, -n)+n)%(lcm(2, n+2)/2)]` -/
 def P3789022724966964151.Spec : Prop :=
   ∀ n, (P3789022724966964151.a n : ℤ) = A106505 (n + 1)
-
-end A106505
-
-/-! ## A106505.P15849911723015078244
-
-`ogf((5+2x+2x^2+2x^3+2x^4-3x^5-x^6-x^7)/(1-x-x^5+x^6))`
--/
-
-namespace A106505.P15849911723015078244
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [5, 2, 2, 2, 2, -3, -1, -1] [1, -1, 0, 0, 0, -1, 1] n
-
-end
-
-end A106505.P15849911723015078244
-
-namespace A106505
-
-/-- `ogf((5+2x+2x^2+2x^3+2x^4-3x^5-x^6-x^7)/(1-x-x^5+x^6))` -/
-def P15849911723015078244.Spec : Prop :=
-  ∀ n, P15849911723015078244.a n = A106505 (n + 1)
 
 end A106505
 

@@ -4516,6 +4516,29 @@ The programs for A072834, the canonical program `A072834.P14975963663244008124` 
 The definition of A072834 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1001 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A072834.P14677440504629913662
+
+`ogf((7x+5x^2+3x^3+x^4)/(1-x-x^4+x^5))`
+-/
+
+namespace A072834.P14677440504629913662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 7, 5, 3, 1] [1, -1, 0, 0, -1, 1] n
+
+end
+
+end A072834.P14677440504629913662
+
+namespace A072834
+
+/-- `ogf((7x+5x^2+3x^3+x^4)/(1-x-x^4+x^5))` -/
+def P14677440504629913662.Spec : Prop :=
+  ∀ n, P14677440504629913662.a n = A072834 n
+
+end A072834
+
 /-! ## A072834.P14975963663244008124
 
 `∑[(6*n)%8]+n`
@@ -4808,29 +4831,6 @@ namespace A072834
 /-- `record[xor(2*n+1, ((n+1)%4)²)]` -/
 def P5875853959024353952.Spec : Prop :=
   ∀ n, (P5875853959024353952.a n : ℤ) = A072834 n
-
-end A072834
-
-/-! ## A072834.P14677440504629913662
-
-`ogf((7x+5x^2+3x^3+x^4)/(1-x-x^4+x^5))`
--/
-
-namespace A072834.P14677440504629913662
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 7, 5, 3, 1] [1, -1, 0, 0, -1, 1] n
-
-end
-
-end A072834.P14677440504629913662
-
-namespace A072834
-
-/-- `ogf((7x+5x^2+3x^3+x^4)/(1-x-x^4+x^5))` -/
-def P14677440504629913662.Spec : Prop :=
-  ∀ n, P14677440504629913662.a n = A072834 n
 
 end A072834
 
@@ -8675,21 +8675,6 @@ end A072866.P2962272108065337754
 The programs for A072868, there is no canonical definition to state claims against.
 -/
 
-/-! ## A072868.P8845506420995048536
-
-`sqrt(A330824(n+1))`
--/
-
-namespace A072868.P8845506420995048536
-noncomputable section
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  Real.sqrt (A330824 (n + 1) : ℝ)
-
-end
-
-end A072868.P8845506420995048536
-
 /-! ## A072868.P18344864456475129771
 
 `1+A000668(n+1)`
@@ -8704,6 +8689,21 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A072868.P18344864456475129771
+
+/-! ## A072868.P8845506420995048536
+
+`sqrt(A330824(n+1))`
+-/
+
+namespace A072868.P8845506420995048536
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (A330824 (n + 1) : ℝ)
+
+end
+
+end A072868.P8845506420995048536
 
 /-! ## A072868.P5014027067301094394
 

@@ -2449,6 +2449,52 @@ The programs for A308828, the canonical program `A308828.P10471701249719507011` 
 The definition of A308828 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 500 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A308828.P1284189213659976301
+
+`A000010(n+1)*A003557((n+1)/gcd(n+1, 2))`
+-/
+
+namespace A308828.P1284189213659976301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000010 (n + 1) * A003557 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (Nat.gcd (n + 1) 2 : ℚ))).toNat
+
+end
+
+end A308828.P1284189213659976301
+
+namespace A308828
+
+/-- `A000010(n+1)*A003557((n+1)/gcd(n+1, 2))` -/
+def P1284189213659976301.Spec : Prop :=
+  ∀ n, P1284189213659976301.a n = A308828 (n + 1)
+
+end A308828
+
+/-! ## A308828.P7904246890922801694
+
+`A135616(n+1)/(n+1)`
+-/
+
+namespace A308828.P7904246890922801694
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A135616 (n + 1) : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A308828.P7904246890922801694
+
+namespace A308828
+
+/-- `A135616(n+1)/(n+1)` -/
+def P7904246890922801694.Spec : Prop :=
+  ∀ n, P7904246890922801694.a n = (A308828 (n + 1) : ℚ)
+
+end A308828
+
 /-! ## A308828.P10471701249719507011
 
 `(n+1)*∏{p}[n+1, #-1/#]/∏{p}[n+1, #+1]*A026741((n+1)/∏{p}[n+1, #])`

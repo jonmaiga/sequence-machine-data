@@ -5249,25 +5249,25 @@ end A019441.P17684596074004287095
 /-!
 # A019442: Numbers m such that a Hadamard matrix of order m exists.
 
-The programs for A019442, the canonical program `A019442.P12147317439732704482` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A019442 has offset 1).
+The programs for A019442, the canonical program `A019442.P8978494311592915716` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A019442 has offset 1).
 
 The definition of A019442 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1375 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A019442.P12147317439732704482
+/-! ## A019442.P8978494311592915716
 
-`4+a(n-1)` with `a(0)=1, a(1)=2, a(2)=4`
+`ogf((1+x^2+2x^3)/(1-2x+x^2))`
 
 The canonical program, it is in `Seq.B000.C004`.
 -/
 
 namespace A019442
 
-/-- `4+a(n-1)` -/
-def P12147317439732704482.Spec : Prop :=
-  ∀ n, (P12147317439732704482.a n : ℤ) = A019442 (n + 1)
+/-- `ogf((1+x^2+2x^3)/(1-2x+x^2))` -/
+def P8978494311592915716.Spec : Prop :=
+  ∀ n, P8978494311592915716.a n = A019442 (n + 1)
 
-theorem P12147317439732704482.correct : P12147317439732704482.Spec := by
+theorem P8978494311592915716.correct : P8978494311592915716.Spec := by
   intro n
   simp only [A019442, Nat.add_sub_cancel]
 

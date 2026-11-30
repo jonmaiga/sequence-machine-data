@@ -137,6 +137,29 @@ theorem P16987508513754279043.correct : P16987508513754279043.Spec := by
 
 end A060602
 
+/-! ## A060602.P5081353719062787546
+
+`ogf((8-24x+22x^2-8x^3)/(1-6x+13x^2-12x^3+4x^4))`
+-/
+
+namespace A060602.P5081353719062787546
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [8, -24, 22, -8] [1, -6, 13, -12, 4] n
+
+end
+
+end A060602.P5081353719062787546
+
+namespace A060602
+
+/-- `ogf((8-24x+22x^2-8x^3)/(1-6x+13x^2-12x^3+4x^4))` -/
+def P5081353719062787546.Spec : Prop :=
+  ∀ n, P5081353719062787546.a n = A060602 n
+
+end A060602
+
 /-! ## A060602.P6750626666933297611
 
 `∑[xor(2, 2^n+2*a(n-1))]` with `a(0)=8`
@@ -258,29 +281,6 @@ namespace A060602
 /-- `A027993(n+1)+2^(n+1)` -/
 def P13594313197285404834.Spec : Prop :=
   ∀ n, P13594313197285404834.a n = A060602 n
-
-end A060602
-
-/-! ## A060602.P5081353719062787546
-
-`ogf((8-24x+22x^2-8x^3)/(1-6x+13x^2-12x^3+4x^4))`
--/
-
-namespace A060602.P5081353719062787546
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [8, -24, 22, -8] [1, -6, 13, -12, 4] n
-
-end
-
-end A060602.P5081353719062787546
-
-namespace A060602
-
-/-- `ogf((8-24x+22x^2-8x^3)/(1-6x+13x^2-12x^3+4x^4))` -/
-def P5081353719062787546.Spec : Prop :=
-  ∀ n, P5081353719062787546.a n = A060602 n
 
 end A060602
 
@@ -2558,6 +2558,29 @@ def P6240892516925639117.Spec : Prop :=
 
 end A060621
 
+/-! ## A060621.P15297741357703152634
+
+`ogf((12-36x+28x^2)/(1-6x+12x^2-8x^3))`
+-/
+
+namespace A060621.P15297741357703152634
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [12, -36, 28] [1, -6, 12, -8] n
+
+end
+
+end A060621.P15297741357703152634
+
+namespace A060621
+
+/-- `ogf((12-36x+28x^2)/(1-6x+12x^2-8x^3))` -/
+def P15297741357703152634.Spec : Prop :=
+  ∀ n, P15297741357703152634.a n = A060621 n
+
+end A060621
+
 /-! ## A060621.P12892983303768079276
 
 `4*Δ[A084851(n)]`
@@ -2791,29 +2814,6 @@ namespace A060621
 /-- `A084851(n+2)-A034008(n+2)` -/
 def P16871958959227570054.Spec : Prop :=
   ∀ n, P16871958959227570054.a n = A060621 n
-
-end A060621
-
-/-! ## A060621.P15297741357703152634
-
-`ogf((12-36x+28x^2)/(1-6x+12x^2-8x^3))`
--/
-
-namespace A060621.P15297741357703152634
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [12, -36, 28] [1, -6, 12, -8] n
-
-end
-
-end A060621.P15297741357703152634
-
-namespace A060621
-
-/-- `ogf((12-36x+28x^2)/(1-6x+12x^2-8x^3))` -/
-def P15297741357703152634.Spec : Prop :=
-  ∀ n, P15297741357703152634.a n = A060621 n
 
 end A060621
 

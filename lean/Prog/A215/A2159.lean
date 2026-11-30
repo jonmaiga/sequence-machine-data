@@ -6924,20 +6924,20 @@ end A215973.P17363567889638391885
 The programs for A215974, there is no canonical definition to state claims against.
 -/
 
-/-! ## A215974.P15389599275004720981
+/-! ## A215974.P17605795788950137263
 
-`A215972(1+n)-1`
+`A215972(n+1)-1`
 -/
 
-namespace A215974.P15389599275004720981
+namespace A215974.P17605795788950137263
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A215972 (1 + n) - 1
+  A215972 (n + 1) - 1
 
 end
 
-end A215974.P15389599275004720981
+end A215974.P17605795788950137263
 
 /-! ## A215974.P6492506379454567456
 

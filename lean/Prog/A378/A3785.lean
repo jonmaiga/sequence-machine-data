@@ -6086,6 +6086,29 @@ The programs for A378550, the canonical program `A378550.P4167956203035324663` i
 The definition of A378550 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A378550.P5066767267680968242
+
+`A209229(n+1)+A294936(n+1)`
+-/
+
+namespace A378550.P5066767267680968242
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209229 (n + 1) + A294936 (n + 1)
+
+end
+
+end A378550.P5066767267680968242
+
+namespace A378550
+
+/-- `A209229(n+1)+A294936(n+1)` -/
+def P5066767267680968242.Spec : Prop :=
+  ∀ n, P5066767267680968242.a n = A378550 (n + 1)
+
+end A378550
+
 /-! ## A378550.P4167956203035324663
 
 `1-round(n/∑{d}[n+1, #])`
@@ -6372,29 +6395,6 @@ namespace A378550
 /-- `gcd(A060862(n+1), A085491(n))` -/
 def P12133565409440697792.Spec : Prop :=
   ∀ n, (P12133565409440697792.a n : ℤ) = A378550 (n + 1)
-
-end A378550
-
-/-! ## A378550.P5066767267680968242
-
-`A209229(n+1)+A294936(n+1)`
--/
-
-namespace A378550.P5066767267680968242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209229 (n + 1) + A294936 (n + 1)
-
-end
-
-end A378550.P5066767267680968242
-
-namespace A378550
-
-/-- `A209229(n+1)+A294936(n+1)` -/
-def P5066767267680968242.Spec : Prop :=
-  ∀ n, P5066767267680968242.a n = A378550 (n + 1)
 
 end A378550
 

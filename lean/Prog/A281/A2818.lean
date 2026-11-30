@@ -2144,6 +2144,25 @@ The programs for A281831, the canonical program `A281831.P11588993459314845537` 
 The definition of A281831 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 169 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A281831.P11588993459314845537
+
+`3*a(n-1)+3*a(n-2)+2*a(n-3)` with `a(0)=2, a(1)=8, a(2)=31`
+
+The canonical program, it is in `Seq.B000.C043`.
+-/
+
+namespace A281831
+
+/-- `3*a(n-1)+3*a(n-2)+2*a(n-3)` -/
+def P11588993459314845537.Spec : Prop :=
+  ∀ n, (P11588993459314845537.a n : ℤ) = A281831 (n + 1)
+
+theorem P11588993459314845537.correct : P11588993459314845537.Spec := by
+  intro n
+  simp only [A281831, Nat.add_sub_cancel]
+
+end A281831
+
 /-! ## A281831.P4217143225925306922
 
 `ogf((2+2x+x^2)/(1-3x-3x^2-2x^3))`
@@ -2164,25 +2183,6 @@ namespace A281831
 /-- `ogf((2+2x+x^2)/(1-3x-3x^2-2x^3))` -/
 def P4217143225925306922.Spec : Prop :=
   ∀ n, P4217143225925306922.a n = A281831 (n + 1)
-
-end A281831
-
-/-! ## A281831.P11588993459314845537
-
-`3*a(n-1)+3*a(n-2)+2*a(n-3)` with `a(0)=2, a(1)=8, a(2)=31`
-
-The canonical program, it is in `Seq.B000.C043`.
--/
-
-namespace A281831
-
-/-- `3*a(n-1)+3*a(n-2)+2*a(n-3)` -/
-def P11588993459314845537.Spec : Prop :=
-  ∀ n, (P11588993459314845537.a n : ℤ) = A281831 (n + 1)
-
-theorem P11588993459314845537.correct : P11588993459314845537.Spec := by
-  intro n
-  simp only [A281831, Nat.add_sub_cancel]
 
 end A281831
 

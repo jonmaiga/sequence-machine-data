@@ -5800,6 +5800,21 @@ end A343972.P12076811290156062178
 The programs for A343974, there is no canonical definition to state claims against.
 -/
 
+/-! ## A343974.P15802674326429533916
+
+`6*A046953(n+1)+2`
+-/
+
+namespace A343974.P15802674326429533916
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  6 * A046953 (n + 1) + 2
+
+end
+
+end A343974.P15802674326429533916
+
 /-! ## A343974.P13077691387935327989
 
 `A064635(1+n)-2`
@@ -5829,21 +5844,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A343974.P10241448280090880054
-
-/-! ## A343974.P7842726690939448318
-
-`6*A046953(1+n)+2`
--/
-
-namespace A343974.P7842726690939448318
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * A046953 (1 + n) + 2
-
-end
-
-end A343974.P7842726690939448318
 
 /-! ## A343974.P13638310225012240602
 

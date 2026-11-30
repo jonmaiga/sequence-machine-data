@@ -38,6 +38,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C050
 import Seq.B000.C052
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
@@ -4701,6 +4702,29 @@ The programs for A156351, the canonical program `A156351.P4769682517750907321` i
 
 The definition of A156351 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A156351.P5039308531438537151
+
+`gcd(a(a(n-1)-1), 2)+a(n-2)` with `a(0)=1, a(1)=1`
+-/
+
+namespace A156351.P5039308531438537151
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 1] fun n a =>
+  Nat.gcd (a (a (n - 1) - 1)) 2 + a (n - 2)
+
+end
+
+end A156351.P5039308531438537151
+
+namespace A156351
+
+/-- `gcd(a(a(n-1)-1), 2)+a(n-2)` -/
+def P5039308531438537151.Spec : Prop :=
+  ∀ n, (P5039308531438537151.a n : ℤ) = A156351 (n + 1)
+
+end A156351
 
 /-! ## A156351.P4769682517750907321
 

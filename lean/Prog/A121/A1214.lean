@@ -5419,6 +5419,52 @@ def P5220781032039105532.Spec : Prop :=
 
 end A121453
 
+/-! ## A121453.P3057145761018043525
+
+`ogf((9+6x+3x^2+12x^3)/(1-2x+2x^2-2x^3+x^4))`
+-/
+
+namespace A121453.P3057145761018043525
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [9, 6, 3, 12] [1, -2, 2, -2, 1] n
+
+end
+
+end A121453.P3057145761018043525
+
+namespace A121453
+
+/-- `ogf((9+6x+3x^2+12x^3)/(1-2x+2x^2-2x^3+x^4))` -/
+def P3057145761018043525.Spec : Prop :=
+  ∀ n, P3057145761018043525.a n = A121453 (n + 1)
+
+end A121453
+
+/-! ## A121453.P16139347809906380124
+
+`2*a(n-1)-2*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=9, a(1)=24, a(2)=33, a(3)=48`
+-/
+
+namespace A121453.P16139347809906380124
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [9, 24, 33, 48] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 2) + 2 * a (n - 3) - a (n - 4)
+
+end
+
+end A121453.P16139347809906380124
+
+namespace A121453
+
+/-- `2*a(n-1)-2*a(n-2)+2*a(n-3)-a(n-4)` -/
+def P16139347809906380124.Spec : Prop :=
+  ∀ n, P16139347809906380124.a n = A121453 (n + 1)
+
+end A121453
+
 /-! ## A121453.P9741239386133580189
 
 `3*(or(2, 5*n)+1)`
@@ -5511,52 +5557,6 @@ namespace A121453
 /-- `∑{#}[1, 3*or(2, 5*n)^#]` -/
 def P3396279075320663776.Spec : Prop :=
   ∀ n, (P3396279075320663776.a n : ℤ) = A121453 (n + 1)
-
-end A121453
-
-/-! ## A121453.P3057145761018043525
-
-`ogf((9+6x+3x^2+12x^3)/(1-2x+2x^2-2x^3+x^4))`
--/
-
-namespace A121453.P3057145761018043525
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [9, 6, 3, 12] [1, -2, 2, -2, 1] n
-
-end
-
-end A121453.P3057145761018043525
-
-namespace A121453
-
-/-- `ogf((9+6x+3x^2+12x^3)/(1-2x+2x^2-2x^3+x^4))` -/
-def P3057145761018043525.Spec : Prop :=
-  ∀ n, P3057145761018043525.a n = A121453 (n + 1)
-
-end A121453
-
-/-! ## A121453.P16139347809906380124
-
-`2*a(n-1)-2*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=9, a(1)=24, a(2)=33, a(3)=48`
--/
-
-namespace A121453.P16139347809906380124
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [9, 24, 33, 48] fun n a =>
-  2 * a (n - 1) - 2 * a (n - 2) + 2 * a (n - 3) - a (n - 4)
-
-end
-
-end A121453.P16139347809906380124
-
-namespace A121453
-
-/-- `2*a(n-1)-2*a(n-2)+2*a(n-3)-a(n-4)` -/
-def P16139347809906380124.Spec : Prop :=
-  ∀ n, P16139347809906380124.a n = A121453 (n + 1)
 
 end A121453
 

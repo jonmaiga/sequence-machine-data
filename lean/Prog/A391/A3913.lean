@@ -27,6 +27,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C038
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
@@ -6079,20 +6080,20 @@ end A391345.P3301260979327513059
 The programs for A391346, there is no canonical definition to state claims against.
 -/
 
-/-! ## A391346.P1860275276474379315
+/-! ## A391346.P596828018885557199
 
-`A391566(1+n)/5`
+`A391566(n+1)/5`
 -/
 
-namespace A391346.P1860275276474379315
+namespace A391346.P596828018885557199
 noncomputable section
 
 def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A391566 (1 + n) : ℚ) / 5
+  (A391566 (n + 1) : ℚ) / 5
 
 end
 
-end A391346.P1860275276474379315
+end A391346.P596828018885557199
 
 /-! ## A391346.P4730125122288962896
 

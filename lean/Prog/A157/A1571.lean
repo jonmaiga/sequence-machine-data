@@ -2199,6 +2199,29 @@ def P1601382808116694342.Spec : Prop :=
 
 end A157129
 
+/-! ## A157129.P14245885768772038590
+
+`gcd(A284796(ceil((n+1)/2)), 2)`
+-/
+
+namespace A157129.P14245885768772038590
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A284796 ⌈(n + 1 : ℚ) / 2⌉.toNat) 2
+
+end
+
+end A157129.P14245885768772038590
+
+namespace A157129
+
+/-- `gcd(A284796(ceil((n+1)/2)), 2)` -/
+def P14245885768772038590.Spec : Prop :=
+  ∀ n, (P14245885768772038590.a n : ℤ) = A157129 (n + 1)
+
+end A157129
+
 /-! ## A157129.P15646468975544919567
 
 `log2(A071928(1+n))`
@@ -2348,29 +2371,6 @@ namespace A157129
 /-- `A284775(∑[char[2*n]])+1` -/
 def P16359992258206754837.Spec : Prop :=
   ∀ n, P16359992258206754837.a n = A157129 (n + 1)
-
-end A157129
-
-/-! ## A157129.P14245885768772038590
-
-`gcd(A284796(ceil((n+1)/2)), 2)`
--/
-
-namespace A157129.P14245885768772038590
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Int.gcd (A284796 ⌈(n + 1 : ℚ) / 2⌉.toNat) 2
-
-end
-
-end A157129.P14245885768772038590
-
-namespace A157129
-
-/-- `gcd(A284796(ceil((n+1)/2)), 2)` -/
-def P14245885768772038590.Spec : Prop :=
-  ∀ n, (P14245885768772038590.a n : ℤ) = A157129 (n + 1)
 
 end A157129
 

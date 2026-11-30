@@ -6002,6 +6002,35 @@ def P3893307158727358865.Spec : Prop :=
 
 end A279378
 
+/-! ## A279378.P10946048461748029819
+
+`2*a(n-1)+a(n-2)+2*a(n-3)+3*a(n-4)+a(n-5)` with `a(0)=1, a(1)=3, a(2)=8, a(3)=22, a(4)=61`
+-/
+
+namespace A279378.P10946048461748029819
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1, 3, 8, 22, 61] fun n a =>
+  2 * a (n - 1) + a (n - 2) + 2 * a (n - 3) + 3 * a (n - 4) + a (n - 5)
+
+end
+
+end A279378.P10946048461748029819
+
+namespace A279378
+
+/-- `2*a(n-1)+a(n-2)+2*a(n-3)+3*a(n-4)+a(n-5)` -/
+def P10946048461748029819.Spec : Prop :=
+  ∀ n, (P10946048461748029819.a n : ℤ) = A279378 (n + 1)
+
+theorem P10946048461748029819.correct : P10946048461748029819.Spec := by
+  intro n
+  simp only [A279378, Nat.add_sub_cancel, A279378.P10946048461748029819.a, A279378.P2761334199534657203.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A279378
+
 /-! ## A279378.P2761334199534657203
 
 `2*a(n-1)+a(n-2)+2*a(n-3)+3*a(n-4)+a(n-5)` with `a(0)=1, a(1)=3, a(2)=8, a(3)=22, a(4)=61`
@@ -6070,32 +6099,6 @@ namespace A279378
 /-- `record[root(A279384(n+1), A193554(n))]` -/
 def P10259909197877932997.Spec : Prop :=
   ∀ n, P10259909197877932997.a n = (A279378 (n + 1) : ℝ)
-
-end A279378
-
-/-! ## A279378.P6972959794806406732
-
-`record[root(A279384(n+1), A307847(n))]`
--/
-
-namespace A279378.P6972959794806406732
-noncomputable section
-
-def f1 : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  (A279384 (n + 1) : ℝ) ^ (1 / (A307847 n : ℝ))
-
-def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A279378.P6972959794806406732
-
-namespace A279378
-
-/-- `record[root(A279384(n+1), A307847(n))]` -/
-def P6972959794806406732.Spec : Prop :=
-  ∀ n, P6972959794806406732.a n = (A279378 (n + 1) : ℝ)
 
 end A279378
 

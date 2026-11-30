@@ -164,6 +164,29 @@ The programs for A328202, the canonical program `A328202.P13552378545789882120` 
 The definition of A328202 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9997 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A328202.P2582546538212790473
+
+`A014963(n+4)*A014963(n+3)`
+-/
+
+namespace A328202.P2582546538212790473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (n + 4) * A014963 (n + 3)
+
+end
+
+end A328202.P2582546538212790473
+
+namespace A328202
+
+/-- `A014963(n+4)*A014963(n+3)` -/
+def P2582546538212790473.Spec : Prop :=
+  ∀ n, P2582546538212790473.a n = A328202 (n + 4)
+
+end A328202
+
 /-! ## A328202.P5825355106342893562
 
 `∏{d}[-a(n-1), A014963(n+2+#)]` with `a(0)=2`
@@ -229,29 +252,6 @@ namespace A328202
 /-- `A265574(n+2)*A265574(n+3)` -/
 def P15406341361819384259.Spec : Prop :=
   ∀ n, P15406341361819384259.a n = A328202 (n + 4)
-
-end A328202
-
-/-! ## A328202.P10995089210859581035
-
-`A014963(n+3)*A014963(n+4)`
--/
-
-namespace A328202.P10995089210859581035
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014963 (n + 3) * A014963 (n + 4)
-
-end
-
-end A328202.P10995089210859581035
-
-namespace A328202
-
-/-- `A014963(n+3)*A014963(n+4)` -/
-def P10995089210859581035.Spec : Prop :=
-  ∀ n, P10995089210859581035.a n = A328202 (n + 4)
 
 end A328202
 

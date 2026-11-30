@@ -1223,6 +1223,29 @@ def P9038751031468231465.Spec : Prop :=
 
 end A140320
 
+/-! ## A140320.P15808658088602464844
+
+`ogf((1-4x+7x^2)/(1-7x+15x^2-9x^3))`
+-/
+
+namespace A140320.P15808658088602464844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, -4, 7] [1, -7, 15, -9] n
+
+end
+
+end A140320.P15808658088602464844
+
+namespace A140320
+
+/-- `ogf((1-4x+7x^2)/(1-7x+15x^2-9x^3))` -/
+def P15808658088602464844.Spec : Prop :=
+  ∀ n, P15808658088602464844.a n = A140320 n
+
+end A140320
+
 /-! ## A140320.P17583345132450677205
 
 `∑[ogf((1-4x+7x^2)/(1-6x+9x^2))]`
@@ -1350,29 +1373,6 @@ namespace A140320
 /-- `∑{#}[n, C(n, #)*A134401(#)]` -/
 def P3162426613759120950.Spec : Prop :=
   ∀ n, P3162426613759120950.a n = A140320 n
-
-end A140320
-
-/-! ## A140320.P15808658088602464844
-
-`ogf((1-4x+7x^2)/(1-7x+15x^2-9x^3))`
--/
-
-namespace A140320.P15808658088602464844
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -4, 7] [1, -7, 15, -9] n
-
-end
-
-end A140320.P15808658088602464844
-
-namespace A140320
-
-/-- `ogf((1-4x+7x^2)/(1-7x+15x^2-9x^3))` -/
-def P15808658088602464844.Spec : Prop :=
-  ∀ n, P15808658088602464844.a n = A140320 n
 
 end A140320
 

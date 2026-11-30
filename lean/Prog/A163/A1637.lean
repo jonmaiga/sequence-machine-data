@@ -131,6 +131,48 @@ The programs for A163704, the canonical program `A163704.P4962424552819096168` i
 The definition of A163704 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 475 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A163704.P4962424552819096168
+
+`ogf((1+2x-2x^2-x^3+x^4)/(1-3x+2x^2+x^3-x^4))`
+
+The canonical program, it is in `Seq.B000.C028`.
+-/
+
+namespace A163704
+
+/-- `ogf((1+2x-2x^2-x^3+x^4)/(1-3x+2x^2+x^3-x^4))` -/
+def P4962424552819096168.Spec : Prop :=
+  ∀ n, P4962424552819096168.a n = A163704 (n + 1)
+
+theorem P4962424552819096168.correct : P4962424552819096168.Spec := by
+  intro n
+  simp only [A163704, Nat.add_sub_cancel]
+
+end A163704
+
+/-! ## A163704.P6722808143753095381
+
+`3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` with `a(0)=1, a(1)=5, a(2)=11, a(3)=21, a(4)=38`
+-/
+
+namespace A163704.P6722808143753095381
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 11, 21, 38] fun n a =>
+  3 * a (n - 1) - 2 * a (n - 2) - a (n - 3) + a (n - 4)
+
+end
+
+end A163704.P6722808143753095381
+
+namespace A163704
+
+/-- `3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` -/
+def P6722808143753095381.Spec : Prop :=
+  ∀ n, P6722808143753095381.a n = A163704 (n + 1)
+
+end A163704
+
 /-! ## A163704.P17053529567538749187
 
 `∑[round(∑[ϕ^n])]+n`
@@ -157,25 +199,6 @@ namespace A163704
 /-- `∑[round(∑[ϕ^n])]+n` -/
 def P17053529567538749187.Spec : Prop :=
   ∀ n, P17053529567538749187.a n = A163704 (n + 1)
-
-end A163704
-
-/-! ## A163704.P4962424552819096168
-
-`ogf((1+2x-2x^2-x^3+x^4)/(1-3x+2x^2+x^3-x^4))`
-
-The canonical program, it is in `Seq.B000.C028`.
--/
-
-namespace A163704
-
-/-- `ogf((1+2x-2x^2-x^3+x^4)/(1-3x+2x^2+x^3-x^4))` -/
-def P4962424552819096168.Spec : Prop :=
-  ∀ n, P4962424552819096168.a n = A163704 (n + 1)
-
-theorem P4962424552819096168.correct : P4962424552819096168.Spec := by
-  intro n
-  simp only [A163704, Nat.add_sub_cancel]
 
 end A163704
 
@@ -353,29 +376,6 @@ namespace A163704
 /-- `∑[A000204(n+1)+A169985(n)-1]` -/
 def P10281569772867745108.Spec : Prop :=
   ∀ n, P10281569772867745108.a n = A163704 (n + 1)
-
-end A163704
-
-/-! ## A163704.P6722808143753095381
-
-`3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` with `a(0)=1, a(1)=5, a(2)=11, a(3)=21, a(4)=38`
--/
-
-namespace A163704.P6722808143753095381
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 11, 21, 38] fun n a =>
-  3 * a (n - 1) - 2 * a (n - 2) - a (n - 3) + a (n - 4)
-
-end
-
-end A163704.P6722808143753095381
-
-namespace A163704
-
-/-- `3*a(n-1)-2*a(n-2)-a(n-3)+a(n-4)` -/
-def P6722808143753095381.Spec : Prop :=
-  ∀ n, P6722808143753095381.a n = A163704 (n + 1)
 
 end A163704
 
@@ -557,25 +557,6 @@ The programs for A163705, the canonical program `A163705.P13410987839192767827` 
 The definition of A163705 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 306 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A163705.P13410987839192767827
-
-`∑[A163696(n+1)-A163695(n+1)]`
-
-The canonical program, it is in `Seq.B001.C007`.
--/
-
-namespace A163705
-
-/-- `∑[A163696(n+1)-A163695(n+1)]` -/
-def P13410987839192767827.Spec : Prop :=
-  ∀ n, P13410987839192767827.a n = A163705 (n + 1)
-
-theorem P13410987839192767827.correct : P13410987839192767827.Spec := by
-  intro n
-  simp only [A163705, Nat.add_sub_cancel]
-
-end A163705
-
 /-! ## A163705.P12210937613347597996
 
 `ogf((1+x-x^2-8x^3+6x^4+3x^5-2x^6-4x^7-4x^8+2x^9+2x^10)/(1-6x+13x^2-11x^3-x^4+9x^5-7x^6+x^7+2x^8-x^9))`
@@ -596,6 +577,25 @@ namespace A163705
 /-- `ogf((1+x-x^2-8x^3+6x^4+3x^5-2x^6-4x^7-4x^8+2x^9+2x^10)/(1-6x+13x^2-11x^3-x^4+9x^5-7x^6+x^7+2x^8-x^9))` -/
 def P12210937613347597996.Spec : Prop :=
   ∀ n, P12210937613347597996.a n = A163705 (n + 1)
+
+end A163705
+
+/-! ## A163705.P13410987839192767827
+
+`∑[A163696(n+1)-A163695(n+1)]`
+
+The canonical program, it is in `Seq.B001.C007`.
+-/
+
+namespace A163705
+
+/-- `∑[A163696(n+1)-A163695(n+1)]` -/
+def P13410987839192767827.Spec : Prop :=
+  ∀ n, P13410987839192767827.a n = A163705 (n + 1)
+
+theorem P13410987839192767827.correct : P13410987839192767827.Spec := by
+  intro n
+  simp only [A163705, Nat.add_sub_cancel]
 
 end A163705
 
@@ -1017,6 +1017,25 @@ def P8365774711303433005.Spec : Prop :=
 
 end A163714
 
+/-! ## A163714.P13039324954168406667
+
+`a(n-1)+a(n-2)` with `a(0)=3, a(1)=7, a(2)=10, a(3)=16`
+
+The canonical program, it is in `Seq.B000.C028`.
+-/
+
+namespace A163714
+
+/-- `a(n-1)+a(n-2)` -/
+def P13039324954168406667.Spec : Prop :=
+  ∀ n, (P13039324954168406667.a n : ℤ) = A163714 (n + 1)
+
+theorem P13039324954168406667.correct : P13039324954168406667.Spec := by
+  intro n
+  simp only [A163714, Nat.add_sub_cancel]
+
+end A163714
+
 /-! ## A163714.P11253122884366216629
 
 `round(ϕ*a(n-1))` with `a(0)=3, a(1)=7, a(2)=10`
@@ -1037,25 +1056,6 @@ namespace A163714
 /-- `round(ϕ*a(n-1))` -/
 def P11253122884366216629.Spec : Prop :=
   ∀ n, P11253122884366216629.a n = A163714 (n + 1)
-
-end A163714
-
-/-! ## A163714.P13039324954168406667
-
-`a(n-1)+a(n-2)` with `a(0)=3, a(1)=7, a(2)=10, a(3)=16`
-
-The canonical program, it is in `Seq.B000.C028`.
--/
-
-namespace A163714
-
-/-- `a(n-1)+a(n-2)` -/
-def P13039324954168406667.Spec : Prop :=
-  ∀ n, (P13039324954168406667.a n : ℤ) = A163714 (n + 1)
-
-theorem P13039324954168406667.correct : P13039324954168406667.Spec := by
-  intro n
-  simp only [A163714, Nat.add_sub_cancel]
 
 end A163714
 
@@ -1690,6 +1690,75 @@ The programs for A163723, the canonical program `A163723.P4446476700745110818` i
 The definition of A163723 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 472 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A163723.P9063296591079383669
+
+`A006355(n+8)-(n+1)²-7*(n+1)-17`
+-/
+
+namespace A163723.P9063296591079383669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006355 (n + 8) - ((n + 1) ^ 2 : ℤ) - (7 * (n + 1) : ℤ) - 17
+
+end
+
+end A163723.P9063296591079383669
+
+namespace A163723
+
+/-- `A006355(n+8)-(n+1)²-7*(n+1)-17` -/
+def P9063296591079383669.Spec : Prop :=
+  ∀ n, P9063296591079383669.a n = A163723 (n + 1)
+
+end A163723
+
+/-! ## A163723.P5073570365210542720
+
+`ogf((1+3x-2x^2-x^3+x^4)/(1-4x+5x^2-x^3-2x^4+x^5))`
+-/
+
+namespace A163723.P5073570365210542720
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 3, -2, -1, 1] [1, -4, 5, -1, -2, 1] n
+
+end
+
+end A163723.P5073570365210542720
+
+namespace A163723
+
+/-- `ogf((1+3x-2x^2-x^3+x^4)/(1-4x+5x^2-x^3-2x^4+x^5))` -/
+def P5073570365210542720.Spec : Prop :=
+  ∀ n, P5073570365210542720.a n = A163723 (n + 1)
+
+end A163723
+
+/-! ## A163723.P5583318571070549806
+
+`4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` with `a(0)=1, a(1)=7, a(2)=21, a(3)=49, a(4)=101`
+-/
+
+namespace A163723.P5583318571070549806
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 7, 21, 49, 101] fun n a =>
+  4 * a (n - 1) - 5 * a (n - 2) + a (n - 3) + 2 * a (n - 4) - a (n - 5)
+
+end
+
+end A163723.P5583318571070549806
+
+namespace A163723
+
+/-- `4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` -/
+def P5583318571070549806.Spec : Prop :=
+  ∀ n, P5583318571070549806.a n = A163723 (n + 1)
+
+end A163723
+
 /-! ## A163723.P1720767424301921390
 
 `2*∑[∑[ogf(1/(1-2x+x^3))]]-1`
@@ -2146,81 +2215,6 @@ def P13050088920538968409.Spec : Prop :=
 
 end A163723
 
-/-! ## A163723.P9063296591079383669
-
-`A006355(n+8)-(n+1)²-7*(n+1)-17`
--/
-
-namespace A163723.P9063296591079383669
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006355 (n + 8) - ((n + 1) ^ 2 : ℤ) - (7 * (n + 1) : ℤ) - 17
-
-end
-
-end A163723.P9063296591079383669
-
-namespace A163723
-
-/-- `A006355(n+8)-(n+1)²-7*(n+1)-17` -/
-def P9063296591079383669.Spec : Prop :=
-  ∀ n, P9063296591079383669.a n = A163723 (n + 1)
-
-end A163723
-
-/-! ## A163723.P12205373253120482453
-
-`A001891(n)+A053808(n)+n`
--/
-
-namespace A163723.P12205373253120482453
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001891 n + (A053808 n + (n : ℤ))
-
-end
-
-end A163723.P12205373253120482453
-
-namespace A163723
-
-/-- `A001891(n)+A053808(n)+n` -/
-def P12205373253120482453.Spec : Prop :=
-  ∀ n, P12205373253120482453.a n = A163723 (n + 1)
-
-end A163723
-
-/-! ## A163723.P7043575238789455327
-
-`A000096(n)+∑[∑[A154691(n)]]`
--/
-
-namespace A163723.P7043575238789455327
-noncomputable section
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154691 n
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000096 n + ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A163723.P7043575238789455327
-
-namespace A163723
-
-/-- `A000096(n)+∑[∑[A154691(n)]]` -/
-def P7043575238789455327.Spec : Prop :=
-  ∀ n, P7043575238789455327.a n = A163723 (n + 1)
-
-end A163723
-
 /-!
 # A163724: Number of n X 3 binary arrays with all 1s connected, a path of 1s from left column to right column, and no 1 having more than two 1s adjacent.
 
@@ -2411,12 +2405,12 @@ The programs for A163733, the canonical program `A163733.P10566443872996321996` 
 The definition of A163733 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 480 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A163733.P2461033330991746097
+/-! ## A163733.P13735512068231273811
 
-`ogf((-1+x^3)/(-1+x+x^2))`
+`ogf((1-x^3)/(1-x-x^2))`
 -/
 
-namespace A163733.P2461033330991746097
+namespace A163733.P13735512068231273811
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -2424,13 +2418,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A163733.P2461033330991746097
+end A163733.P13735512068231273811
 
 namespace A163733
 
-/-- `ogf((-1+x^3)/(-1+x+x^2))` -/
-def P2461033330991746097.Spec : Prop :=
-  ∀ n, P2461033330991746097.a n = A163733 (n + 1)
+/-- `ogf((1-x^3)/(1-x-x^2))` -/
+def P13735512068231273811.Spec : Prop :=
+  ∀ n, P13735512068231273811.a n = A163733 (n + 1)
 
 end A163733
 
@@ -7487,6 +7481,32 @@ The programs for A163774, the canonical program `A163774.P14560123547039572726` 
 The definition of A163774 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 168 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A163774.P15101052041936608454
+
+`∑{#}[n, (-1)^(n-#)*C(n+1, #)*C(2*#, #)]`
+-/
+
+namespace A163774.P15101052041936608454
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose (n + 1) k : ℚ) * (Nat.choose (2 * k) k : ℚ)
+
+end
+
+end A163774.P15101052041936608454
+
+namespace A163774
+
+/-- `∑{#}[n, (-1)^(n-#)*C(n+1, #)*C(2*#, #)]` -/
+def P15101052041936608454.Spec : Prop :=
+  ∀ n, P15101052041936608454.a n = (A163774 n : ℚ)
+
+end A163774
+
 /-! ## A163774.P12995416180763211670
 
 `Δ[A006134(n)-A097893(n)]`
@@ -7935,32 +7955,6 @@ namespace A163774
 /-- `record[A115255(n+1)]-A002426(n+1)` -/
 def P16779370959992089916.Spec : Prop :=
   ∀ n, P16779370959992089916.a n = A163774 n
-
-end A163774
-
-/-! ## A163774.P15101052041936608454
-
-`∑{#}[n, (-1)^(n-#)*C(n+1, #)*C(2*#, #)]`
--/
-
-namespace A163774.P15101052041936608454
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose (n + 1) k : ℚ) * (Nat.choose (2 * k) k : ℚ)
-
-end
-
-end A163774.P15101052041936608454
-
-namespace A163774
-
-/-- `∑{#}[n, (-1)^(n-#)*C(n+1, #)*C(2*#, #)]` -/
-def P15101052041936608454.Spec : Prop :=
-  ∀ n, P15101052041936608454.a n = (A163774 n : ℚ)
 
 end A163774
 

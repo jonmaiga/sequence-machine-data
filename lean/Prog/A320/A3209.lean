@@ -1136,6 +1136,29 @@ The programs for A320907, the canonical program `A320907.P10533644604984341138` 
 The definition of A320907 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 237 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A320907.P9054933817622050433
+
+`ogf((x-2x^2+x^3)/(1-9x+31x^2-50x^3+36x^4-8x^5))`
+-/
+
+namespace A320907.P9054933817622050433
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, -2, 1] [1, -9, 31, -50, 36, -8] n
+
+end
+
+end A320907.P9054933817622050433
+
+namespace A320907
+
+/-- `ogf((x-2x^2+x^3)/(1-9x+31x^2-50x^3+36x^4-8x^5))` -/
+def P9054933817622050433.Spec : Prop :=
+  ∀ n, P9054933817622050433.a n = A320907 n
+
+end A320907
+
 /-! ## A320907.P10533644604984341138
 
 `∑[A318947(3+n)]`
@@ -1239,29 +1262,6 @@ namespace A320907
 /-- `∑[record[A318947(A008624(n))]]` -/
 def P1394095501866080478.Spec : Prop :=
   ∀ n, P1394095501866080478.a n = A320907 n
-
-end A320907
-
-/-! ## A320907.P9054933817622050433
-
-`ogf((x-2x^2+x^3)/(1-9x+31x^2-50x^3+36x^4-8x^5))`
--/
-
-namespace A320907.P9054933817622050433
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, -2, 1] [1, -9, 31, -50, 36, -8] n
-
-end
-
-end A320907.P9054933817622050433
-
-namespace A320907
-
-/-- `ogf((x-2x^2+x^3)/(1-9x+31x^2-50x^3+36x^4-8x^5))` -/
-def P9054933817622050433.Spec : Prop :=
-  ∀ n, P9054933817622050433.a n = A320907 n
 
 end A320907
 

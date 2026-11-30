@@ -5636,6 +5636,29 @@ The programs for A120069, the canonical program `A120069.P8315904374125380396` i
 The definition of A120069 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 168 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A120069.P12851222925394275747
+
+`2^(A283208(n+1)-2)`
+-/
+
+namespace A120069.P12851222925394275747
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (A283208 (n + 1) - 2 : ℤ)
+
+end
+
+end A120069.P12851222925394275747
+
+namespace A120069
+
+/-- `2^(A283208(n+1)-2)` -/
+def P12851222925394275747.Spec : Prop :=
+  ∀ n, P12851222925394275747.a n = (A120069 (n + 1) : ℚ)
+
+end A120069
+
 /-! ## A120069.P15438732270706112164
 
 `2^(∑[val(n+2, 2)]+n-1)`
@@ -5828,29 +5851,6 @@ namespace A120069
 /-- `a(n-1)+lcm(xor(n+1, n+2), a(n-1))` -/
 def P18345797879518296346.Spec : Prop :=
   ∀ n, (P18345797879518296346.a n : ℤ) = A120069 (n + 1)
-
-end A120069
-
-/-! ## A120069.P12851222925394275747
-
-`2^(A283208(n+1)-2)`
--/
-
-namespace A120069.P12851222925394275747
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (2 : ℚ) ^ (A283208 (n + 1) - 2 : ℤ)
-
-end
-
-end A120069.P12851222925394275747
-
-namespace A120069
-
-/-- `2^(A283208(n+1)-2)` -/
-def P12851222925394275747.Spec : Prop :=
-  ∀ n, P12851222925394275747.a n = (A120069 (n + 1) : ℚ)
 
 end A120069
 

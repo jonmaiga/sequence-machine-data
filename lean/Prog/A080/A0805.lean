@@ -1580,6 +1580,29 @@ def P6137115790535217302.Spec : Prop :=
 
 end A080513
 
+/-! ## A080513.P17341009985820073791
+
+`A110654(n+2)`
+-/
+
+namespace A080513.P17341009985820073791
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A110654 (n + 2)
+
+end
+
+end A080513.P17341009985820073791
+
+namespace A080513
+
+/-- `A110654(n+2)` -/
+def P17341009985820073791.Spec : Prop :=
+  ∀ n, P17341009985820073791.a n = A080513 n
+
+end A080513
+
 /-! ## A080513.P1431925364187015581
 
 `A004526(n+3)`
@@ -1900,29 +1923,6 @@ namespace A080513
 /-- `round(sinh(log(n+3)))` -/
 def P17420019594383130167.Spec : Prop :=
   ∀ n, P17420019594383130167.a n = A080513 n
-
-end A080513
-
-/-! ## A080513.P10977391538777876310
-
-`1+a(n-2)` with `a(0)=1, a(1)=2`
--/
-
-namespace A080513.P10977391538777876310
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1, 2] fun n a =>
-  1 + a (n - 2)
-
-end
-
-end A080513.P10977391538777876310
-
-namespace A080513
-
-/-- `1+a(n-2)` -/
-def P10977391538777876310.Spec : Prop :=
-  ∀ n, (P10977391538777876310.a n : ℤ) = A080513 n
 
 end A080513
 

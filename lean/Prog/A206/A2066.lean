@@ -7871,12 +7871,12 @@ The programs for A206687, the canonical program `A206687.P16453401065483792388` 
 The definition of A206687 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 197 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A206687.P4397446790921656168
+/-! ## A206687.P7747991804141634192
 
-`ogf((-1-2x+x^2+2x^3)/(-1+2x+4x^2))`
+`ogf((1+2x-x^2-2x^3)/(1-2x-4x^2))`
 -/
 
-namespace A206687.P4397446790921656168
+namespace A206687.P7747991804141634192
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
@@ -7884,13 +7884,13 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A206687.P4397446790921656168
+end A206687.P7747991804141634192
 
 namespace A206687
 
-/-- `ogf((-1-2x+x^2+2x^3)/(-1+2x+4x^2))` -/
-def P4397446790921656168.Spec : Prop :=
-  ∀ n, P4397446790921656168.a n = A206687 (n + 1)
+/-- `ogf((1+2x-x^2-2x^3)/(1-2x-4x^2))` -/
+def P7747991804141634192.Spec : Prop :=
+  ∀ n, P7747991804141634192.a n = A206687 (n + 1)
 
 end A206687
 

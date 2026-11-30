@@ -6900,6 +6900,48 @@ The programs for A314840, the canonical program `A314840.P11580699341813323691` 
 The definition of A314840 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2470 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A314840.P38511862672595595
+
+`ogf((1+4x+4x^2+5x^3+4x^4+4x^5+x^6)/(1-x-x^5+x^6))`
+-/
+
+namespace A314840.P38511862672595595
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 4, 4, 5, 4, 4, 1] [1, -1, 0, 0, 0, -1, 1] n
+
+end
+
+end A314840.P38511862672595595
+
+namespace A314840
+
+/-- `ogf((1+4x+4x^2+5x^3+4x^4+4x^5+x^6)/(1-x-x^5+x^6))` -/
+def P38511862672595595.Spec : Prop :=
+  ∀ n, P38511862672595595.a n = A314840 n
+
+end A314840
+
+/-! ## A314840.P11580699341813323691
+
+`a(n-1)+a(n-5)-a(n-6)` with `a(0)=1, a(1)=5, a(2)=9, a(3)=14, a(4)=18, a(5)=23, a(6)=28`
+
+The canonical program, it is in `Seq.B000.C046`.
+-/
+
+namespace A314840
+
+/-- `a(n-1)+a(n-5)-a(n-6)` -/
+def P11580699341813323691.Spec : Prop :=
+  ∀ n, P11580699341813323691.a n = A314840 n
+
+theorem P11580699341813323691.correct : P11580699341813323691.Spec := by
+  intro n
+  simp only [A314840]
+
+end A314840
+
 /-! ## A314840.P16926713141321259102
 
 `floor(round(8*n/5)+3/acot(n))`
@@ -6994,48 +7036,6 @@ namespace A314840
 /-- `round(C(2, n+2)+n*(3/5+5))-n` -/
 def P1387934732981694843.Spec : Prop :=
   ∀ n, P1387934732981694843.a n = A314840 n
-
-end A314840
-
-/-! ## A314840.P38511862672595595
-
-`ogf((1+4x+4x^2+5x^3+4x^4+4x^5+x^6)/(1-x-x^5+x^6))`
--/
-
-namespace A314840.P38511862672595595
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 4, 4, 5, 4, 4, 1] [1, -1, 0, 0, 0, -1, 1] n
-
-end
-
-end A314840.P38511862672595595
-
-namespace A314840
-
-/-- `ogf((1+4x+4x^2+5x^3+4x^4+4x^5+x^6)/(1-x-x^5+x^6))` -/
-def P38511862672595595.Spec : Prop :=
-  ∀ n, P38511862672595595.a n = A314840 n
-
-end A314840
-
-/-! ## A314840.P11580699341813323691
-
-`a(n-1)+a(n-5)-a(n-6)` with `a(0)=1, a(1)=5, a(2)=9, a(3)=14, a(4)=18, a(5)=23, a(6)=28`
-
-The canonical program, it is in `Seq.B000.C046`.
--/
-
-namespace A314840
-
-/-- `a(n-1)+a(n-5)-a(n-6)` -/
-def P11580699341813323691.Spec : Prop :=
-  ∀ n, P11580699341813323691.a n = A314840 n
-
-theorem P11580699341813323691.correct : P11580699341813323691.Spec := by
-  intro n
-  simp only [A314840]
 
 end A314840
 
@@ -13739,7 +13739,7 @@ end A314892.P10830849864802409802
 /-!
 # A314893: Coordination sequence Gal.6.259.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314893, the canonical program `A314893.P688468552923915457` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314893 has offset 0).
+The programs for A314893, the canonical program `A314893.P688468552923915457` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314893 has offset 0).
 
 The definition of A314893 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2441 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13794,7 +13794,7 @@ end A314893
 
 `abs(A008592(n)-(A312896(n)+n))`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A314893
@@ -14215,7 +14215,7 @@ end A314893
 /-!
 # A314894: Coordination sequence Gal.6.194.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314894, the canonical program `A314894.P7570080516091398476` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314894 has offset 0).
+The programs for A314894, the canonical program `A314894.P7570080516091398476` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314894 has offset 0).
 
 The definition of A314894 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2316 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14224,7 +14224,7 @@ The definition of A314894 is `conjectured`: the Lean definition is a formula tha
 
 `abs(A008592(n)-A314117(n))`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A314894

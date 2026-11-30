@@ -1196,29 +1196,6 @@ def P1435761334640204345.Spec : Prop :=
 
 end A071408
 
-/-! ## A071408.P7310463840883162585
-
-`A032765(n+1)-1`
--/
-
-namespace A071408.P7310463840883162585
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A032765 (n + 1) - 1
-
-end
-
-end A071408.P7310463840883162585
-
-namespace A071408
-
-/-- `A032765(n+1)-1` -/
-def P7310463840883162585.Spec : Prop :=
-  ∀ n, P7310463840883162585.a n = A071408 (n + 1)
-
-end A071408
-
 /-! ## A071408.P7383335330165353102
 
 `record[floor(n/3*(n-4))]`
@@ -1663,6 +1640,29 @@ namespace A071408
 /-- `A194275(n)+n-∑[n]` -/
 def P6512538403356134120.Spec : Prop :=
   ∀ n, P6512538403356134120.a n = A071408 (n + 1)
+
+end A071408
+
+/-! ## A071408.P7310463840883162585
+
+`A032765(n+1)-1`
+-/
+
+namespace A071408.P7310463840883162585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032765 (n + 1) - 1
+
+end
+
+end A071408.P7310463840883162585
+
+namespace A071408
+
+/-- `A032765(n+1)-1` -/
+def P7310463840883162585.Spec : Prop :=
+  ∀ n, P7310463840883162585.a n = A071408 (n + 1)
 
 end A071408
 

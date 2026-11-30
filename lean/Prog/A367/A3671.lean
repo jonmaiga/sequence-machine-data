@@ -1465,6 +1465,21 @@ end
 
 end A367118.P3313133388050426787
 
+/-! ## A367118.P17495721166946260609
+
+`1/4*(9*n^4+12*n^3+15*n²+12*n+4)`
+-/
+
+namespace A367118.P17495721166946260609
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 4 * (9 * n ^ 4 + 12 * n ^ 3 + 15 * n ^ 2 + 12 * n + 4 : ℚ)
+
+end
+
+end A367118.P17495721166946260609
+
 /-! ## A367118.P17420089041419974385
 
 `∑[∑[(3*n)²+1]]+C(3*n², 2)/3`
@@ -1485,24 +1500,6 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A367118.P17420089041419974385
-
-/-! ## A367118.P11174585523444137570
-
-`(∑[n]+n²)²+n*(3*n²+7*n+6)/2+1`
--/
-
-namespace A367118.P11174585523444137570
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (((∑ j ∈ Finset.range (n + 1), f1 j + n ^ 2) ^ 2 : ℕ) : ℚ) + ((n : ℚ) * ((3 * n ^ 2 + 7 * n + 6 : ℚ) / 2) + 1)
-
-end
-
-end A367118.P11174585523444137570
 
 /-! ## A367118.P1140539724987718452
 

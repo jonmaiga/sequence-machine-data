@@ -9593,12 +9593,12 @@ end A065345
 /-!
 # A065346: a(n) = binomial(2*n, n) mod ((n+1)*(n+2)*(n+3)*(n+4)).
 
-The programs for A065346, the canonical program `A065346.P5932875672985638029` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065346 has offset 1).
+The programs for A065346, the canonical program `A065346.P9223649733958723808` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A065346 has offset 1).
 
-The definition of A065346 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A065346 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*(n+1), n+1)%((n+2)*(n+3)*(n+4)*(n+5))` (program `A065346.P9223649733958723808`, by `A065346.P9223649733958723808.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A065346.P5932875672985638029
+/-! ## A065346.P9223649733958723808
 
 `C(2*(n+1), n+1)%((n+2)*(n+3)*(n+4)*(n+5))`
 
@@ -9608,10 +9608,10 @@ The canonical program, it is in `Seq.B000.C012`.
 namespace A065346
 
 /-- `C(2*(n+1), n+1)%((n+2)*(n+3)*(n+4)*(n+5))` -/
-def P5932875672985638029.Spec : Prop :=
-  ∀ n, (P5932875672985638029.a n : ℤ) = A065346 (n + 1)
+def P9223649733958723808.Spec : Prop :=
+  ∀ n, (P9223649733958723808.a n : ℤ) = A065346 (n + 1)
 
-theorem P5932875672985638029.correct : P5932875672985638029.Spec := by
+theorem P9223649733958723808.correct : P9223649733958723808.Spec := by
   intro n
   simp only [A065346, Nat.add_sub_cancel]
 

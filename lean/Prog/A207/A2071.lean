@@ -12,24 +12,19 @@ import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -42,7 +37,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B002.C000
 import Seq.B002.C003
@@ -354,32 +348,6 @@ The programs for A207106, the canonical program `A207106.P3919217549556758509` i
 The definition of A207106 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A207106.P12757398480966050776
-
-`∑[(2*n+5)²-19]`
--/
-
-namespace A207106.P12757398480966050776
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((2 * n + 5) ^ 2 : ℤ) - 19
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A207106.P12757398480966050776
-
-namespace A207106
-
-/-- `∑[(2*n+5)²-19]` -/
-def P12757398480966050776.Spec : Prop :=
-  ∀ n, P12757398480966050776.a n = A207106 (n + 1)
-
-end A207106
-
 /-! ## A207106.P11964443596787230783
 
 `ogf((6+12x-10x^2)/(1-4x+6x^2-4x^3+x^4))`
@@ -400,6 +368,68 @@ namespace A207106
 /-- `ogf((6+12x-10x^2)/(1-4x+6x^2-4x^3+x^4))` -/
 def P11964443596787230783.Spec : Prop :=
   ∀ n, P11964443596787230783.a n = A207106 (n + 1)
+
+end A207106
+
+/-! ## A207106.P8430548723737949405
+
+`4/3*(n+1)^3+8*(n+1)²-10/3*(n+1)`
+-/
+
+namespace A207106.P8430548723737949405
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (4 : ℚ) / 3 * ((n + 1) ^ 3 : ℚ) + (8 * (n + 1) ^ 2 : ℚ) - (10 : ℚ) / 3 * (n + 1 : ℚ)
+
+end
+
+end A207106.P8430548723737949405
+
+namespace A207106
+
+/-- `4/3*(n+1)^3+8*(n+1)²-10/3*(n+1)` -/
+def P8430548723737949405.Spec : Prop :=
+  ∀ n, P8430548723737949405.a n = (A207106 (n + 1) : ℚ)
+
+theorem P8430548723737949405.correct : P8430548723737949405.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      simp [A207106, Nat.add_sub_cancel, A207106.P8430548723737949405.a, A207106.P3919217549556758509.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 4 =>
+      have h1 := ih (m + 3) (by omega)
+      have h2 := ih (m + 2) (by omega)
+      have h3 := ih (m + 1) (by omega)
+      have h4 := ih m (by omega)
+      simp only [A207106, Nat.add_sub_cancel, A207106.P8430548723737949405.a, A207106.P3919217549556758509.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
+      push_cast at h1 h2 h3 h4 ⊢
+      rw [← h1, ← h2, ← h3, ← h4]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+
+end A207106
+
+/-! ## A207106.P3919217549556758509
+
+`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=6, a(1)=36, a(2)=98, a(3)=200`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A207106
+
+/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
+def P3919217549556758509.Spec : Prop :=
+  ∀ n, P3919217549556758509.a n = A207106 (n + 1)
+
+theorem P3919217549556758509.correct : P3919217549556758509.Spec := by
+  intro n
+  simp only [A207106, Nat.add_sub_cancel]
 
 end A207106
 
@@ -455,25 +485,6 @@ def P12825785211271195588.Spec : Prop :=
 
 end A207106
 
-/-! ## A207106.P3919217549556758509
-
-`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=6, a(1)=36, a(2)=98, a(3)=200`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A207106
-
-/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
-def P3919217549556758509.Spec : Prop :=
-  ∀ n, P3919217549556758509.a n = A207106 (n + 1)
-
-theorem P3919217549556758509.correct : P3919217549556758509.Spec := by
-  intro n
-  simp only [A207106, Nat.add_sub_cancel]
-
-end A207106
-
 /-! ## A207106.P2999963690523285551
 
 `2*∑[A152813(n)]`
@@ -497,29 +508,6 @@ namespace A207106
 /-- `2*∑[A152813(n)]` -/
 def P2999963690523285551.Spec : Prop :=
   ∀ n, P2999963690523285551.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P15145190244521598378
-
-`8*A008778(n)-2*(n+1)`
--/
-
-namespace A207106.P15145190244521598378
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  8 * A008778 n - (2 * (n + 1) : ℤ)
-
-end
-
-end A207106.P15145190244521598378
-
-namespace A207106
-
-/-- `8*A008778(n)-2*(n+1)` -/
-def P15145190244521598378.Spec : Prop :=
-  ∀ n, P15145190244521598378.a n = A207106 (n + 1)
 
 end A207106
 
@@ -549,78 +537,6 @@ def P14277337984349063408.Spec : Prop :=
 
 end A207106
 
-/-! ## A207106.P4687058022871238600
-
-`A273316(n)+A181890(n)`
--/
-
-namespace A207106.P4687058022871238600
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273316 n + A181890 n
-
-end
-
-end A207106.P4687058022871238600
-
-namespace A207106
-
-/-- `A273316(n)+A181890(n)` -/
-def P4687058022871238600.Spec : Prop :=
-  ∀ n, P4687058022871238600.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P13168083717884549833
-
-`A087348(n+1)+A001845(n)`
--/
-
-namespace A207106.P13168083717884549833
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A087348 (n + 1) + A001845 n
-
-end
-
-end A207106.P13168083717884549833
-
-namespace A207106
-
-/-- `A087348(n+1)+A001845(n)` -/
-def P13168083717884549833.Spec : Prop :=
-  ∀ n, P13168083717884549833.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P868617282404555470
-
-`∑[(n+2)*A004767(n)]+9*A000217(n)`
--/
-
-namespace A207106.P868617282404555470
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n + 2 : ℤ) * A004767 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 9 * A000217 n
-
-end
-
-end A207106.P868617282404555470
-
-namespace A207106
-
-/-- `∑[(n+2)*A004767(n)]+9*A000217(n)` -/
-def P868617282404555470.Spec : Prop :=
-  ∀ n, P868617282404555470.a n = A207106 (n + 1)
-
-end A207106
-
 /-! ## A207106.P2786780514266186162
 
 `2*∑[A046092(n+2)-9]`
@@ -644,196 +560,6 @@ namespace A207106
 /-- `2*∑[A046092(n+2)-9]` -/
 def P2786780514266186162.Spec : Prop :=
   ∀ n, P2786780514266186162.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P12437427383799694514
-
-`A002492(n+1)+∑[12*n+2]`
--/
-
-namespace A207106.P12437427383799694514
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  12 * n + 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002492 (n + 1) + ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ)
-
-end
-
-end A207106.P12437427383799694514
-
-namespace A207106
-
-/-- `A002492(n+1)+∑[12*n+2]` -/
-def P12437427383799694514.Spec : Prop :=
-  ∀ n, P12437427383799694514.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P5950024140352234892
-
-`A152743(n+1)+A135036(n+1)`
--/
-
-namespace A207106.P5950024140352234892
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A152743 (n + 1) + A135036 (n + 1)
-
-end
-
-end A207106.P5950024140352234892
-
-namespace A207106
-
-/-- `A152743(n+1)+A135036(n+1)` -/
-def P5950024140352234892.Spec : Prop :=
-  ∀ n, P5950024140352234892.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P3891021391936683276
-
-`A273480(n+1)+A054567(n+1)`
--/
-
-namespace A207106.P3891021391936683276
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A273480 (n + 1) + A054567 (n + 1)
-
-end
-
-end A207106.P3891021391936683276
-
-namespace A207106
-
-/-- `A273480(n+1)+A054567(n+1)` -/
-def P3891021391936683276.Spec : Prop :=
-  ∀ n, P3891021391936683276.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P6895287211447184081
-
-`A139267(n+1)+A166464(n+1)-1`
--/
-
-namespace A207106.P6895287211447184081
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A139267 (n + 1) + (A166464 (n + 1) - 1)
-
-end
-
-end A207106.P6895287211447184081
-
-namespace A207106
-
-/-- `A139267(n+1)+A166464(n+1)-1` -/
-def P6895287211447184081.Spec : Prop :=
-  ∀ n, P6895287211447184081.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P17276651376417170786
-
-`A014105(n+1)+A139272(n+1)+A002492(n)`
--/
-
-namespace A207106.P17276651376417170786
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014105 (n + 1) + (A139272 (n + 1) + A002492 n)
-
-end
-
-end A207106.P17276651376417170786
-
-namespace A207106
-
-/-- `A014105(n+1)+A139272(n+1)+A002492(n)` -/
-def P17276651376417170786.Spec : Prop :=
-  ∀ n, P17276651376417170786.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P3060522752903793911
-
-`A139273(n+1)+A002492(n+1)-A014105(n+1)`
--/
-
-namespace A207106.P3060522752903793911
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A139273 (n + 1) + (A002492 (n + 1) - A014105 (n + 1))
-
-end
-
-end A207106.P3060522752903793911
-
-namespace A207106
-
-/-- `A139273(n+1)+A002492(n+1)-A014105(n+1)` -/
-def P3060522752903793911.Spec : Prop :=
-  ∀ n, P3060522752903793911.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P9091429588244124017
-
-`A101853(Δ[n²])-n`
--/
-
-namespace A207106.P9091429588244124017
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A101853 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat - (n : ℤ)
-
-end
-
-end A207106.P9091429588244124017
-
-namespace A207106
-
-/-- `A101853(Δ[n²])-n` -/
-def P9091429588244124017.Spec : Prop :=
-  ∀ n, P9091429588244124017.a n = A207106 (n + 1)
-
-end A207106
-
-/-! ## A207106.P10690047584243383363
-
-`A096941(2*n)+1+n`
--/
-
-namespace A207106.P10690047584243383363
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A096941 (2 * n) + 1 + (n : ℤ)
-
-end
-
-end A207106.P10690047584243383363
-
-namespace A207106
-
-/-- `A096941(2*n)+1+n` -/
-def P10690047584243383363.Spec : Prop :=
-  ∀ n, P10690047584243383363.a n = A207106 (n + 1)
 
 end A207106
 
@@ -3106,32 +2832,88 @@ The programs for A207165, the canonical program `A207165.P13083579432290033482` 
 The definition of A207165 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A207165.P3525562510436067326
+/-! ## A207165.P3001851762619366351
 
-`9*(Δ[∑[n]²]+n)`
+`ogf((9+45x-9x^2+9x^3)/(1-4x+6x^2-4x^3+x^4))`
 -/
 
-namespace A207165.P3525562510436067326
+namespace A207165.P3001851762619366351
 noncomputable section
 
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f2 j) ^ 2
-
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  9 * ((f1 (n + 1) : ℤ) - (f1 n : ℤ) + (n : ℤ))
+  SequenceMachineLib.ogf [9, 45, -9, 9] [1, -4, 6, -4, 1] n
 
 end
 
-end A207165.P3525562510436067326
+end A207165.P3001851762619366351
 
 namespace A207165
 
-/-- `9*(Δ[∑[n]²]+n)` -/
-def P3525562510436067326.Spec : Prop :=
-  ∀ n, P3525562510436067326.a n = A207165 (n + 1)
+/-- `ogf((9+45x-9x^2+9x^3)/(1-4x+6x^2-4x^3+x^4))` -/
+def P3001851762619366351.Spec : Prop :=
+  ∀ n, P3001851762619366351.a n = A207165 (n + 1)
+
+end A207165
+
+/-! ## A207165.P2584039449262997924
+
+`9*(n+1)^3+9*(n+1)-9`
+-/
+
+namespace A207165.P2584039449262997924
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (9 * (n + 1) ^ 3 + 9 * (n + 1) : ℤ) - 9
+
+end
+
+end A207165.P2584039449262997924
+
+namespace A207165
+
+/-- `9*(n+1)^3+9*(n+1)-9` -/
+def P2584039449262997924.Spec : Prop :=
+  ∀ n, P2584039449262997924.a n = A207165 (n + 1)
+
+theorem P2584039449262997924.correct : P2584039449262997924.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      simp [A207165, Nat.add_sub_cancel, A207165.P2584039449262997924.a, A207165.P13083579432290033482.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 4 =>
+      have h1 := ih (m + 3) (by omega)
+      have h2 := ih (m + 2) (by omega)
+      have h3 := ih (m + 1) (by omega)
+      have h4 := ih m (by omega)
+      simp only [A207165, Nat.add_sub_cancel, A207165.P2584039449262997924.a, A207165.P13083579432290033482.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
+      push_cast at h1 h2 h3 h4 ⊢
+      rw [← h1, ← h2, ← h3, ← h4]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+
+end A207165
+
+/-! ## A207165.P13083579432290033482
+
+`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=9, a(1)=81, a(2)=261, a(3)=603`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A207165
+
+/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
+def P13083579432290033482.Spec : Prop :=
+  ∀ n, P13083579432290033482.a n = A207165 (n + 1)
+
+theorem P13083579432290033482.correct : P13083579432290033482.Spec := by
+  intro n
+  simp only [A207165, Nat.add_sub_cancel]
 
 end A207165
 
@@ -3155,29 +2937,6 @@ namespace A207165
 /-- `((n+1)^3+n)/tan(acot(9))` -/
 def P13156493549408419787.Spec : Prop :=
   ∀ n, P13156493549408419787.a n = (A207165 (n + 1) : ℝ)
-
-end A207165
-
-/-! ## A207165.P3001851762619366351
-
-`ogf((9+45x-9x^2+9x^3)/(1-4x+6x^2-4x^3+x^4))`
--/
-
-namespace A207165.P3001851762619366351
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [9, 45, -9, 9] [1, -4, 6, -4, 1] n
-
-end
-
-end A207165.P3001851762619366351
-
-namespace A207165
-
-/-- `ogf((9+45x-9x^2+9x^3)/(1-4x+6x^2-4x^3+x^4))` -/
-def P3001851762619366351.Spec : Prop :=
-  ∀ n, P3001851762619366351.a n = A207165 (n + 1)
 
 end A207165
 
@@ -3250,251 +3009,10 @@ def P15330736275917747592.Spec : Prop :=
 
 end A207165
 
-/-! ## A207165.P13083579432290033482
-
-`4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=9, a(1)=81, a(2)=261, a(3)=603`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A207165
-
-/-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
-def P13083579432290033482.Spec : Prop :=
-  ∀ n, P13083579432290033482.a n = A207165 (n + 1)
-
-theorem P13083579432290033482.correct : P13083579432290033482.Spec := by
-  intro n
-  simp only [A207165, Nat.add_sub_cancel]
-
-end A207165
-
-/-! ## A207165.P18271161645981806240
-
-`9*A034262(n+1)-9`
--/
-
-namespace A207165.P18271161645981806240
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  9 * A034262 (n + 1) - 9
-
-end
-
-end A207165.P18271161645981806240
-
-namespace A207165
-
-/-- `9*A034262(n+1)-9` -/
-def P18271161645981806240.Spec : Prop :=
-  ∀ n, P18271161645981806240.a n = A207165 (n + 1)
-
-theorem P18271161645981806240.correct : P18271161645981806240.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 | 2 | 3 =>
-      simp [A207165, Nat.add_sub_cancel, A207165.P18271161645981806240.a, A207165.P13083579432290033482.a, A034262, A034262.P1986901683698587680.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-      try ((try field_simp); ring_nf)
-    | m + 4 =>
-      have h1 := ih (m + 3) (by omega)
-      have h2 := ih (m + 2) (by omega)
-      have h3 := ih (m + 1) (by omega)
-      have h4 := ih m (by omega)
-      simp only [A207165, Nat.add_sub_cancel, A207165.P18271161645981806240.a, A207165.P13083579432290033482.a, A034262, A034262.P1986901683698587680.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
-      push_cast at h1 h2 h3 h4 ⊢
-      rw [← h1, ← h2, ← h3, ← h4]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
-
-end A207165
-
-/-! ## A207165.P2315511799453939115
-
-`2*9*A006003(n+1)-9`
--/
-
-namespace A207165.P2315511799453939115
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * (9 * A006003 (n + 1)) - 9
-
-end
-
-end A207165.P2315511799453939115
-
-namespace A207165
-
-/-- `2*9*A006003(n+1)-9` -/
-def P2315511799453939115.Spec : Prop :=
-  ∀ n, P2315511799453939115.a n = A207165 (n + 1)
-
-end A207165
-
-/-! ## A207165.P8975054822813328759
-
-`A244728(n+1)+A008591(n)`
--/
-
-namespace A207165.P8975054822813328759
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A244728 (n + 1) + A008591 n
-
-end
-
-end A207165.P8975054822813328759
-
-namespace A207165
-
-/-- `A244728(n+1)+A008591(n)` -/
-def P8975054822813328759.Spec : Prop :=
-  ∀ n, P8975054822813328759.a n = A207165 (n + 1)
-
-theorem P8975054822813328759.correct : P8975054822813328759.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 | 2 | 3 =>
-      simp [A207165, Nat.add_sub_cancel, A207165.P8975054822813328759.a, A207165.P13083579432290033482.a, A008591, A008591.P8937864482545511630.a, A244728, A244728.P12967673147782739013.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-      try ((try field_simp); ring_nf)
-    | m + 4 =>
-      have h1 := ih (m + 3) (by omega)
-      have h2 := ih (m + 2) (by omega)
-      have h3 := ih (m + 1) (by omega)
-      have h4 := ih m (by omega)
-      simp only [A207165, Nat.add_sub_cancel, A207165.P8975054822813328759.a, A207165.P13083579432290033482.a, A008591, A008591.P8937864482545511630.a, A244728, A244728.P12967673147782739013.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
-      push_cast at h1 h2 h3 h4 ⊢
-      rw [← h1, ← h2, ← h3, ← h4]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
-
-end A207165
-
-/-! ## A207165.P7242317944945883664
-
-`A008591(n)+(n+1)²*A008591(n+1)`
--/
-
-namespace A207165.P7242317944945883664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A008591 n + ((n + 1) ^ 2 : ℤ) * A008591 (n + 1)
-
-end
-
-end A207165.P7242317944945883664
-
-namespace A207165
-
-/-- `A008591(n)+(n+1)²*A008591(n+1)` -/
-def P7242317944945883664.Spec : Prop :=
-  ∀ n, P7242317944945883664.a n = A207165 (n + 1)
-
-theorem P7242317944945883664.correct : P7242317944945883664.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 | 2 | 3 =>
-      simp [A207165, Nat.add_sub_cancel, A207165.P7242317944945883664.a, A207165.P13083579432290033482.a, A008591, A008591.P8937864482545511630.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-      try ((try field_simp); ring_nf)
-    | m + 4 =>
-      have h1 := ih (m + 3) (by omega)
-      have h2 := ih (m + 2) (by omega)
-      have h3 := ih (m + 1) (by omega)
-      have h4 := ih m (by omega)
-      simp only [A207165, Nat.add_sub_cancel, A207165.P7242317944945883664.a, A207165.P13083579432290033482.a, A008591, A008591.P8937864482545511630.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
-      push_cast at h1 h2 h3 h4 ⊢
-      rw [← h1, ← h2, ← h3, ← h4]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
-
-end A207165
-
-/-! ## A207165.P4197142416290032944
-
-`9*n+A008585(n+1)*A033428(n+1)`
--/
-
-namespace A207165.P4197142416290032944
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (9 * n : ℤ) + A008585 (n + 1) * A033428 (n + 1)
-
-end
-
-end A207165.P4197142416290032944
-
-namespace A207165
-
-/-- `9*n+A008585(n+1)*A033428(n+1)` -/
-def P4197142416290032944.Spec : Prop :=
-  ∀ n, P4197142416290032944.a n = A207165 (n + 1)
-
-theorem P4197142416290032944.correct : P4197142416290032944.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 | 2 | 3 =>
-      simp [A207165, Nat.add_sub_cancel, A207165.P4197142416290032944.a, A207165.P13083579432290033482.a, A008585, A008585.P13732812384316341435.a, A033428, A033428.P10473664201403486648.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-      try ((try field_simp); ring_nf)
-    | m + 4 =>
-      have h1 := ih (m + 3) (by omega)
-      have h2 := ih (m + 2) (by omega)
-      have h3 := ih (m + 1) (by omega)
-      have h4 := ih m (by omega)
-      simp only [A207165, Nat.add_sub_cancel, A207165.P4197142416290032944.a, A207165.P13083579432290033482.a, A008585, A008585.P13732812384316341435.a, A033428, A033428.P10473664201403486648.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega, show m + 3 < m + 4 by omega, show m + 2 < m + 4 by omega, show m + 1 < m + 4 by omega, show m < m + 4 by omega, ↓reduceIte]
-      push_cast at h1 h2 h3 h4 ⊢
-      rw [← h1, ← h2, ← h3, ← h4]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
-
-end A207165
-
-/-! ## A207165.P10002377940777316351
-
-`A168419(2*n+1)+(n+1)²*A168419(2*(n+1))`
--/
-
-namespace A207165.P10002377940777316351
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A168419 (2 * n + 1) + ((n + 1) ^ 2 : ℤ) * A168419 (2 * (n + 1))
-
-end
-
-end A207165.P10002377940777316351
-
-namespace A207165
-
-/-- `A168419(2*n+1)+(n+1)²*A168419(2*(n+1))` -/
-def P10002377940777316351.Spec : Prop :=
-  ∀ n, P10002377940777316351.a n = A207165 (n + 1)
-
-end A207165
-
 /-!
 # A207166: Number of n X 5 0..1 arrays avoiding 0 0 0 and 1 0 1 horizontally and 0 0 1 and 1 0 1 vertically.
 
-The programs for A207166, the canonical program `A207166.P12479538159444471706` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A207166 has offset 1).
+The programs for A207166, the canonical program `A207166.P3474687207536709266` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A207166 has offset 1).
 
 The definition of A207166 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3502,17 +3020,9 @@ The definition of A207166 is `conjectured`: the Lean definition is a formula tha
 /-! ## A207166.P3474687207536709266
 
 `ogf((13+104x-91x^2+52x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C034`.
 -/
-
-namespace A207166.P3474687207536709266
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [13, 104, -91, 52] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A207166.P3474687207536709266
 
 namespace A207166
 
@@ -3520,24 +3030,32 @@ namespace A207166
 def P3474687207536709266.Spec : Prop :=
   ∀ n, P3474687207536709266.a n = A207166 (n + 1)
 
+theorem P3474687207536709266.correct : P3474687207536709266.Spec := by
+  intro n
+  simp only [A207166, Nat.add_sub_cancel]
+
 end A207166
 
-/-! ## A207166.P12479538159444471706
+/-! ## A207166.P11822868969645669488
 
-`13*(∑[n+1]²+(n+1)*2*n)`
-
-The canonical program, it is in `Seq.B000.C034`.
+`13/4*(n+1)^4+13/2*(n+1)^3+117/4*(n+1)²-26*(n+1)`
 -/
+
+namespace A207166.P11822868969645669488
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (13 : ℚ) / 4 * ((n + 1) ^ 4 : ℚ) + (13 : ℚ) / 2 * ((n + 1) ^ 3 : ℚ) + (117 : ℚ) / 4 * ((n + 1) ^ 2 : ℚ) - (26 * (n + 1) : ℚ)
+
+end
+
+end A207166.P11822868969645669488
 
 namespace A207166
 
-/-- `13*(∑[n+1]²+(n+1)*2*n)` -/
-def P12479538159444471706.Spec : Prop :=
-  ∀ n, (P12479538159444471706.a n : ℤ) = A207166 (n + 1)
-
-theorem P12479538159444471706.correct : P12479538159444471706.Spec := by
-  intro n
-  simp only [A207166, Nat.add_sub_cancel]
+/-- `13/4*(n+1)^4+13/2*(n+1)^3+117/4*(n+1)²-26*(n+1)` -/
+def P11822868969645669488.Spec : Prop :=
+  ∀ n, P11822868969645669488.a n = (A207166 (n + 1) : ℚ)
 
 end A207166
 
@@ -3817,6 +3335,29 @@ theorem P11924759969179906070.correct : P11924759969179906070.Spec := by
 
 end A207170
 
+/-! ## A207170.P6521229310725427396
+
+`a(n-1)+a(n-2)+3*a(n-3)+a(n-4)-a(n-5)-a(n-6)` with `a(0)=4, a(1)=16, a(2)=36, a(3)=81, a(4)=169, a(5)=361, a(6)=784`
+-/
+
+namespace A207170.P6521229310725427396
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [4, 16, 36, 81, 169, 361, 784] fun n a =>
+  a (n - 1) + a (n - 2) + 3 * a (n - 3) + a (n - 4) - a (n - 5) - a (n - 6)
+
+end
+
+end A207170.P6521229310725427396
+
+namespace A207170
+
+/-- `a(n-1)+a(n-2)+3*a(n-3)+a(n-4)-a(n-5)-a(n-6)` -/
+def P6521229310725427396.Spec : Prop :=
+  ∀ n, P6521229310725427396.a n = A207170 (n + 1)
+
+end A207170
+
 /-! ## A207170.P18342951190791344645
 
 `∑[a(n-1)+a(n-3)]²` with `a(0)=2, a(1)=2, a(2)=2, a(3)=3, a(4)=4`
@@ -3840,29 +3381,6 @@ namespace A207170
 /-- `∑[a(n-1)+a(n-3)]²` -/
 def P18342951190791344645.Spec : Prop :=
   ∀ n, (P18342951190791344645.a n : ℤ) = A207170 (n + 1)
-
-end A207170
-
-/-! ## A207170.P6521229310725427396
-
-`a(n-1)+a(n-2)+3*a(n-3)+a(n-4)-a(n-5)-a(n-6)` with `a(0)=4, a(1)=16, a(2)=36, a(3)=81, a(4)=169, a(5)=361, a(6)=784`
--/
-
-namespace A207170.P6521229310725427396
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4, 16, 36, 81, 169, 361, 784] fun n a =>
-  a (n - 1) + a (n - 2) + 3 * a (n - 3) + a (n - 4) - a (n - 5) - a (n - 6)
-
-end
-
-end A207170.P6521229310725427396
-
-namespace A207170
-
-/-- `a(n-1)+a(n-2)+3*a(n-3)+a(n-4)-a(n-5)-a(n-6)` -/
-def P6521229310725427396.Spec : Prop :=
-  ∀ n, P6521229310725427396.a n = A207170 (n + 1)
 
 end A207170
 

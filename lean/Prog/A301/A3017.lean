@@ -12333,6 +12333,25 @@ The programs for A301779, the canonical program `A301779.P13719700875791773203` 
 The definition of A301779 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 114 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301779.P13719700875791773203
+
+`7*a(n-1)+4*a(n-2)` with `a(0)=4, a(1)=32`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A301779
+
+/-- `7*a(n-1)+4*a(n-2)` -/
+def P13719700875791773203.Spec : Prop :=
+  ∀ n, (P13719700875791773203.a n : ℤ) = A301779 (n + 1)
+
+theorem P13719700875791773203.correct : P13719700875791773203.Spec := by
+  intro n
+  simp only [A301779, Nat.add_sub_cancel]
+
+end A301779
+
 /-! ## A301779.P11825251624334811011
 
 `ogf((4+4x)/(1-7x-4x^2))`
@@ -12353,25 +12372,6 @@ namespace A301779
 /-- `ogf((4+4x)/(1-7x-4x^2))` -/
 def P11825251624334811011.Spec : Prop :=
   ∀ n, P11825251624334811011.a n = A301779 (n + 1)
-
-end A301779
-
-/-! ## A301779.P13719700875791773203
-
-`7*a(n-1)+4*a(n-2)` with `a(0)=4, a(1)=32`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A301779
-
-/-- `7*a(n-1)+4*a(n-2)` -/
-def P13719700875791773203.Spec : Prop :=
-  ∀ n, (P13719700875791773203.a n : ℤ) = A301779 (n + 1)
-
-theorem P13719700875791773203.correct : P13719700875791773203.Spec := by
-  intro n
-  simp only [A301779, Nat.add_sub_cancel]
 
 end A301779
 
@@ -12593,6 +12593,29 @@ The programs for A301786, the canonical program `A301786.P1098213523434076427` i
 The definition of A301786 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 355 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301786.P13037046093041468679
+
+`a(n-1)+2*a(n-2)-a(n-4)` with `a(0)=5, a(1)=9, a(2)=17, a(3)=32`
+-/
+
+namespace A301786.P13037046093041468679
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [5, 9, 17, 32] fun n a =>
+  a (n - 1) + 2 * a (n - 2) - a (n - 4)
+
+end
+
+end A301786.P13037046093041468679
+
+namespace A301786
+
+/-- `a(n-1)+2*a(n-2)-a(n-4)` -/
+def P13037046093041468679.Spec : Prop :=
+  ∀ n, P13037046093041468679.a n = A301786 (n + 1)
+
+end A301786
+
 /-! ## A301786.P13478638199210726741
 
 `ogf((5+4x-2x^2-3x^3)/(1-x-2x^2+x^4))`
@@ -12632,29 +12655,6 @@ def P1098213523434076427.Spec : Prop :=
 theorem P1098213523434076427.correct : P1098213523434076427.Spec := by
   intro n
   simp only [A301786, Nat.add_sub_cancel]
-
-end A301786
-
-/-! ## A301786.P13037046093041468679
-
-`a(n-1)+2*a(n-2)-a(n-4)` with `a(0)=5, a(1)=9, a(2)=17, a(3)=32`
--/
-
-namespace A301786.P13037046093041468679
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [5, 9, 17, 32] fun n a =>
-  a (n - 1) + 2 * a (n - 2) - a (n - 4)
-
-end
-
-end A301786.P13037046093041468679
-
-namespace A301786
-
-/-- `a(n-1)+2*a(n-2)-a(n-4)` -/
-def P13037046093041468679.Spec : Prop :=
-  ∀ n, P13037046093041468679.a n = A301786 (n + 1)
 
 end A301786
 
@@ -13554,6 +13554,29 @@ The programs for A301791, the canonical program `A301791.P16682499368302918526` 
 The definition of A301791 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 478 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301791.P15380979543598211398
+
+`2*a(n-1)-a(n-3)` with `a(0)=2, a(1)=5, a(2)=6, a(3)=9, a(4)=14`
+-/
+
+namespace A301791.P15380979543598211398
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 5, 6, 9, 14] fun n a =>
+  2 * a (n - 1) - a (n - 3)
+
+end
+
+end A301791.P15380979543598211398
+
+namespace A301791
+
+/-- `2*a(n-1)-a(n-3)` -/
+def P15380979543598211398.Spec : Prop :=
+  ∀ n, P15380979543598211398.a n = A301791 (n + 1)
+
+end A301791
+
 /-! ## A301791.P18406423158909889020
 
 `floor(ϕ*a(n-1))` with `a(0)=2, a(1)=5, a(2)=6`
@@ -13872,29 +13895,6 @@ def P7788562388305985974.Spec : Prop :=
 
 end A301791
 
-/-! ## A301791.P15380979543598211398
-
-`2*a(n-1)-a(n-3)` with `a(0)=2, a(1)=5, a(2)=6, a(3)=9, a(4)=14`
--/
-
-namespace A301791.P15380979543598211398
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [2, 5, 6, 9, 14] fun n a =>
-  2 * a (n - 1) - a (n - 3)
-
-end
-
-end A301791.P15380979543598211398
-
-namespace A301791
-
-/-- `2*a(n-1)-a(n-3)` -/
-def P15380979543598211398.Spec : Prop :=
-  ∀ n, P15380979543598211398.a n = A301791 (n + 1)
-
-end A301791
-
 /-! ## A301791.P13343414012179675077
 
 `A163695(n+1)-A000071(n+1)`
@@ -14001,6 +14001,25 @@ The programs for A301792, the canonical program `A301792.P13730800482216419997` 
 The definition of A301792 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 476 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301792.P13730800482216419997
+
+`2*a(n-1)-a(n-3)` with `a(0)=4, a(1)=13, a(2)=12, a(3)=17, a(4)=25`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A301792
+
+/-- `2*a(n-1)-a(n-3)` -/
+def P13730800482216419997.Spec : Prop :=
+  ∀ n, P13730800482216419997.a n = A301792 (n + 1)
+
+theorem P13730800482216419997.correct : P13730800482216419997.Spec := by
+  intro n
+  simp only [A301792, Nat.add_sub_cancel]
+
+end A301792
+
 /-! ## A301792.P13802458694712914313
 
 `A034856(A020639(A105321(n)))+A020701(n)`
@@ -14021,25 +14040,6 @@ namespace A301792
 /-- `A034856(A020639(A105321(n)))+A020701(n)` -/
 def P13802458694712914313.Spec : Prop :=
   ∀ n, P13802458694712914313.a n = A301792 (n + 1)
-
-end A301792
-
-/-! ## A301792.P13730800482216419997
-
-`2*a(n-1)-a(n-3)` with `a(0)=4, a(1)=13, a(2)=12, a(3)=17, a(4)=25`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A301792
-
-/-- `2*a(n-1)-a(n-3)` -/
-def P13730800482216419997.Spec : Prop :=
-  ∀ n, P13730800482216419997.a n = A301792 (n + 1)
-
-theorem P13730800482216419997.correct : P13730800482216419997.Spec := by
-  intro n
-  simp only [A301792, Nat.add_sub_cancel]
 
 end A301792
 

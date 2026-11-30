@@ -1594,6 +1594,29 @@ def P16572191484986861734.Spec : Prop :=
 
 end A010905
 
+/-! ## A010905.P10242759626514893671
+
+`((1+sqrt(3))^(2*n+4)-(1-sqrt(3))^(2*n+4))/(2^(n+3)*sqrt(3))`
+-/
+
+namespace A010905.P10242759626514893671
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  ((1 + Real.sqrt (3 : ℝ)) ^ (2 * n + 4) - (1 - Real.sqrt (3 : ℝ)) ^ (2 * n + 4)) / ((2 ^ (n + 3) : ℝ) * Real.sqrt (3 : ℝ))
+
+end
+
+end A010905.P10242759626514893671
+
+namespace A010905
+
+/-- `((1+sqrt(3))^(2*n+4)-(1-sqrt(3))^(2*n+4))/(2^(n+3)*sqrt(3))` -/
+def P10242759626514893671.Spec : Prop :=
+  ∀ n, P10242759626514893671.a n = (A010905 n : ℝ)
+
+end A010905
+
 /-! ## A010905.P7204198212420784062
 
 `ogf((4-x)/(1-4x+x^2))`
@@ -1922,29 +1945,6 @@ namespace A010905
 /-- `A002530(2*(n+2))` -/
 def P12532562845907162369.Spec : Prop :=
   ∀ n, P12532562845907162369.a n = A010905 n
-
-end A010905
-
-/-! ## A010905.P18042120017142920828
-
-`A052530(n+2)/2`
--/
-
-namespace A010905.P18042120017142920828
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A052530 (n + 2) : ℚ) / 2
-
-end
-
-end A010905.P18042120017142920828
-
-namespace A010905
-
-/-- `A052530(n+2)/2` -/
-def P18042120017142920828.Spec : Prop :=
-  ∀ n, P18042120017142920828.a n = (A010905 n : ℚ)
 
 end A010905
 
@@ -3000,6 +3000,29 @@ theorem P14569757969759871819.correct : P14569757969759871819.Spec := by
 
 end A010911
 
+/-! ## A010911.P175890183699344426
+
+`ogf((3+2x+x^2)/(1-3x-2x^2-x^3))`
+-/
+
+namespace A010911.P175890183699344426
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, 2, 1] [1, -3, -2, -1] n
+
+end
+
+end A010911.P175890183699344426
+
+namespace A010911
+
+/-- `ogf((3+2x+x^2)/(1-3x-2x^2-x^3))` -/
+def P175890183699344426.Spec : Prop :=
+  ∀ n, P175890183699344426.a n = A010911 n
+
+end A010911
+
 /-! ## A010911.P10199222907336561247
 
 `Δ[ogf(1/(1-4x+x^2+x^3+x^4))]`
@@ -3023,29 +3046,6 @@ namespace A010911
 /-- `Δ[ogf(1/(1-4x+x^2+x^3+x^4))]` -/
 def P10199222907336561247.Spec : Prop :=
   ∀ n, P10199222907336561247.a n = A010911 n
-
-end A010911
-
-/-! ## A010911.P175890183699344426
-
-`ogf((3+2x+x^2)/(1-3x-2x^2-x^3))`
--/
-
-namespace A010911.P175890183699344426
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, 2, 1] [1, -3, -2, -1] n
-
-end
-
-end A010911.P175890183699344426
-
-namespace A010911
-
-/-- `ogf((3+2x+x^2)/(1-3x-2x^2-x^3))` -/
-def P175890183699344426.Spec : Prop :=
-  ∀ n, P175890183699344426.a n = A010911 n
 
 end A010911
 
@@ -3174,6 +3174,29 @@ theorem P8694227196274045684.correct : P8694227196274045684.Spec := by
 
 end A010912
 
+/-! ## A010912.P11806445723884306225
+
+`ogf((3-2x+x^2)/(1-3x+2x^2-x^3))`
+-/
+
+namespace A010912.P11806445723884306225
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [3, -2, 1] [1, -3, 2, -1] n
+
+end
+
+end A010912.P11806445723884306225
+
+namespace A010912
+
+/-- `ogf((3-2x+x^2)/(1-3x+2x^2-x^3))` -/
+def P11806445723884306225.Spec : Prop :=
+  ∀ n, P11806445723884306225.a n = A010912 n
+
+end A010912
+
 /-! ## A010912.P13918986606559487180
 
 `Δ[ogf(1/(1-4x+5x^2-3x^3+x^4))]`
@@ -3197,29 +3220,6 @@ namespace A010912
 /-- `Δ[ogf(1/(1-4x+5x^2-3x^3+x^4))]` -/
 def P13918986606559487180.Spec : Prop :=
   ∀ n, P13918986606559487180.a n = A010912 n
-
-end A010912
-
-/-! ## A010912.P11806445723884306225
-
-`ogf((3-2x+x^2)/(1-3x+2x^2-x^3))`
--/
-
-namespace A010912.P11806445723884306225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, -2, 1] [1, -3, 2, -1] n
-
-end
-
-end A010912.P11806445723884306225
-
-namespace A010912
-
-/-- `ogf((3-2x+x^2)/(1-3x+2x^2-x^3))` -/
-def P11806445723884306225.Spec : Prop :=
-  ∀ n, P11806445723884306225.a n = A010912 n
 
 end A010912
 

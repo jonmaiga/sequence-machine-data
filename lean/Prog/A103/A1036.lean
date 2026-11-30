@@ -3325,6 +3325,29 @@ theorem P3723465905982573151.correct : P3723465905982573151.Spec := by
 
 end A103627
 
+/-! ## A103627.P7590531568326225993
+
+`ogf((x+x^3-x^4+x^5)/(1-2x^3+x^6))`
+-/
+
+namespace A103627.P7590531568326225993
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, 0, 1, -1, 1] [1, 0, 0, -2, 0, 0, 1] n
+
+end
+
+end A103627.P7590531568326225993
+
+namespace A103627
+
+/-- `ogf((x+x^3-x^4+x^5)/(1-2x^3+x^6))` -/
+def P7590531568326225993.Spec : Prop :=
+  ∀ n, P7590531568326225993.a n = A103627 n
+
+end A103627
+
 /-! ## A103627.P12124329229644342346
 
 `gcd(∑[n]%3, floor(n/3))`
@@ -3423,29 +3446,6 @@ namespace A103627
 /-- `C(floor(n/3), Δ[round(2*n/3)])` -/
 def P4352321037022867350.Spec : Prop :=
   ∀ n, (P4352321037022867350.a n : ℤ) = A103627 n
-
-end A103627
-
-/-! ## A103627.P7590531568326225993
-
-`ogf((x+x^3-x^4+x^5)/(1-2x^3+x^6))`
--/
-
-namespace A103627.P7590531568326225993
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 0, 1, -1, 1] [1, 0, 0, -2, 0, 0, 1] n
-
-end
-
-end A103627.P7590531568326225993
-
-namespace A103627
-
-/-- `ogf((x+x^3-x^4+x^5)/(1-2x^3+x^6))` -/
-def P7590531568326225993.Spec : Prop :=
-  ∀ n, P7590531568326225993.a n = A103627 n
 
 end A103627
 

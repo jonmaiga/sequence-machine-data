@@ -34,7 +34,6 @@ import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -7229,6 +7228,48 @@ The programs for A281387, the canonical program `A281387.P11369996941416597562` 
 The definition of A281387 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 475 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A281387.P16075612448798210724
+
+`ogf((4+11x-x^2-4x^3)/(1-3x^2+x^4))`
+-/
+
+namespace A281387.P16075612448798210724
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [4, 11, -1, -4] [1, 0, -3, 0, 1] n
+
+end
+
+end A281387.P16075612448798210724
+
+namespace A281387
+
+/-- `ogf((4+11x-x^2-4x^3)/(1-3x^2+x^4))` -/
+def P16075612448798210724.Spec : Prop :=
+  ∀ n, P16075612448798210724.a n = A281387 (n + 1)
+
+end A281387
+
+/-! ## A281387.P11369996941416597562
+
+`3*a(n-2)-a(n-4)` with `a(0)=4, a(1)=11, a(2)=11, a(3)=29`
+
+The canonical program, it is in `Seq.B000.C042`.
+-/
+
+namespace A281387
+
+/-- `3*a(n-2)-a(n-4)` -/
+def P11369996941416597562.Spec : Prop :=
+  ∀ n, P11369996941416597562.a n = A281387 (n + 1)
+
+theorem P11369996941416597562.correct : P11369996941416597562.Spec := by
+  intro n
+  simp only [A281387, Nat.add_sub_cancel]
+
+end A281387
+
 /-! ## A281387.P5981588416782443129
 
 `round(ϕ^or(1, n+3))`
@@ -7298,29 +7339,6 @@ def P11471277767077981495.Spec : Prop :=
 
 end A281387
 
-/-! ## A281387.P16075612448798210724
-
-`ogf((4+11x-x^2-4x^3)/(1-3x^2+x^4))`
--/
-
-namespace A281387.P16075612448798210724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, 11, -1, -4] [1, 0, -3, 0, 1] n
-
-end
-
-end A281387.P16075612448798210724
-
-namespace A281387
-
-/-- `ogf((4+11x-x^2-4x^3)/(1-3x^2+x^4))` -/
-def P16075612448798210724.Spec : Prop :=
-  ∀ n, P16075612448798210724.a n = A281387 (n + 1)
-
-end A281387
-
 /-! ## A281387.P3413010707094333201
 
 `round(ϕ^(gcd(n-1, 2*n)+n+2))`
@@ -7341,25 +7359,6 @@ namespace A281387
 /-- `round(ϕ^(gcd(n-1, 2*n)+n+2))` -/
 def P3413010707094333201.Spec : Prop :=
   ∀ n, P3413010707094333201.a n = A281387 (n + 1)
-
-end A281387
-
-/-! ## A281387.P11369996941416597562
-
-`3*a(n-2)-a(n-4)` with `a(0)=4, a(1)=11, a(2)=11, a(3)=29`
-
-The canonical program, it is in `Seq.B000.C042`.
--/
-
-namespace A281387
-
-/-- `3*a(n-2)-a(n-4)` -/
-def P11369996941416597562.Spec : Prop :=
-  ∀ n, P11369996941416597562.a n = A281387 (n + 1)
-
-theorem P11369996941416597562.correct : P11369996941416597562.Spec := by
-  intro n
-  simp only [A281387, Nat.add_sub_cancel]
 
 end A281387
 

@@ -1562,29 +1562,6 @@ The programs for A315405, the canonical program `A315405.P17073694852782194782` 
 The definition of A315405 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2242 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A315405.P11439574924960974400
-
-`round(cos((1-n)%6))+5*n`
--/
-
-namespace A315405.P11439574924960974400
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.cos (Int.tmod (1 - (n : ℤ)) 6 : ℝ)) + (5 * n : ℤ)
-
-end
-
-end A315405.P11439574924960974400
-
-namespace A315405
-
-/-- `round(cos((1-n)%6))+5*n` -/
-def P11439574924960974400.Spec : Prop :=
-  ∀ n, P11439574924960974400.a n = A315405 n
-
-end A315405
-
 /-! ## A315405.P11772972016709562116
 
 `ogf((1+3x-3x^2+3x^3+x^4)/(1-3x+4x^2-3x^3+x^4))`
@@ -1605,6 +1582,48 @@ namespace A315405
 /-- `ogf((1+3x-3x^2+3x^3+x^4)/(1-3x+4x^2-3x^3+x^4))` -/
 def P11772972016709562116.Spec : Prop :=
   ∀ n, P11772972016709562116.a n = A315405 n
+
+end A315405
+
+/-! ## A315405.P17073694852782194782
+
+`3*a(n-1)-4*a(n-2)+3*a(n-3)-a(n-4)` with `a(0)=1, a(1)=6, a(2)=11, a(3)=15, a(4)=19`
+
+The canonical program, it is in `Seq.B000.C046`.
+-/
+
+namespace A315405
+
+/-- `3*a(n-1)-4*a(n-2)+3*a(n-3)-a(n-4)` -/
+def P17073694852782194782.Spec : Prop :=
+  ∀ n, P17073694852782194782.a n = A315405 n
+
+theorem P17073694852782194782.correct : P17073694852782194782.Spec := by
+  intro n
+  simp only [A315405]
+
+end A315405
+
+/-! ## A315405.P11439574924960974400
+
+`round(cos((1-n)%6))+5*n`
+-/
+
+namespace A315405.P11439574924960974400
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.roundAway (Real.cos (Int.tmod (1 - (n : ℤ)) 6 : ℝ)) + (5 * n : ℤ)
+
+end
+
+end A315405.P11439574924960974400
+
+namespace A315405
+
+/-- `round(cos((1-n)%6))+5*n` -/
+def P11439574924960974400.Spec : Prop :=
+  ∀ n, P11439574924960974400.a n = A315405 n
 
 end A315405
 
@@ -1657,25 +1676,6 @@ namespace A315405
 /-- `∑[5-(a(n-2)-a(n-1))]` -/
 def P2581560679206423162.Spec : Prop :=
   ∀ n, P2581560679206423162.a n = A315405 n
-
-end A315405
-
-/-! ## A315405.P17073694852782194782
-
-`3*a(n-1)-4*a(n-2)+3*a(n-3)-a(n-4)` with `a(0)=1, a(1)=6, a(2)=11, a(3)=15, a(4)=19`
-
-The canonical program, it is in `Seq.B000.C046`.
--/
-
-namespace A315405
-
-/-- `3*a(n-1)-4*a(n-2)+3*a(n-3)-a(n-4)` -/
-def P17073694852782194782.Spec : Prop :=
-  ∀ n, P17073694852782194782.a n = A315405 n
-
-theorem P17073694852782194782.correct : P17073694852782194782.Spec := by
-  intro n
-  simp only [A315405]
 
 end A315405
 

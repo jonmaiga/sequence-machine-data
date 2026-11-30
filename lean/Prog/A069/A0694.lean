@@ -1005,6 +1005,29 @@ def P3153427674443216276.Spec : Prop :=
 
 end A069429
 
+/-! ## A069429.P2611376216349263759
+
+`3*A084326(n+1)-2*A084326(n)`
+-/
+
+namespace A069429.P2611376216349263759
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * A084326 (n + 1) - 2 * A084326 n
+
+end
+
+end A069429.P2611376216349263759
+
+namespace A069429
+
+/-- `3*A084326(n+1)-2*A084326(n)` -/
+def P2611376216349263759.Spec : Prop :=
+  ∀ n, P2611376216349263759.a n = A069429 (n + 1)
+
+end A069429
+
 /-! ## A069429.P16505284455355015762
 
 `ceil((sqrt(5)+3)*a(n-1))` with `a(0)=3`
@@ -1391,32 +1414,6 @@ namespace A069429
 /-- `∑{#}[n+1, C(n+1, #)*A110679(#)]` -/
 def P18279763456275126079.Spec : Prop :=
   ∀ n, P18279763456275126079.a n = A069429 (n + 1)
-
-end A069429
-
-/-! ## A069429.P11211652583498506241
-
-`Δ[A018903(n)]-A018903(n)`
--/
-
-namespace A069429.P11211652583498506241
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A018903 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n - A018903 n
-
-end
-
-end A069429.P11211652583498506241
-
-namespace A069429
-
-/-- `Δ[A018903(n)]-A018903(n)` -/
-def P11211652583498506241.Spec : Prop :=
-  ∀ n, P11211652583498506241.a n = A069429 (n + 1)
 
 end A069429
 

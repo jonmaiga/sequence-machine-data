@@ -717,29 +717,6 @@ The programs for A227012, the canonical program `A227012.P1693384835396072612` i
 The definition of A227012 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A227012.P12525840343365104703
-
-`round(sqrt(((1/2+n)^3)²+1))`
--/
-
-namespace A227012.P12525840343365104703
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.roundAway (Real.sqrt ((((1 : ℚ) / 2 + (n : ℚ)) ^ 3) ^ 2 + 1 : ℝ))
-
-end
-
-end A227012.P12525840343365104703
-
-namespace A227012
-
-/-- `round(sqrt(((1/2+n)^3)²+1))` -/
-def P12525840343365104703.Spec : Prop :=
-  ∀ n, P12525840343365104703.a n = A227012 (n + 1)
-
-end A227012
-
 /-! ## A227012.P16135402959383232713
 
 `ogf((1+x+7x^2+6x^3+5x^4+5x^5-2x^7+x^8)/(1-3x+3x^2-x^3-x^4+3x^5-3x^6+x^7))`
@@ -760,6 +737,29 @@ namespace A227012
 /-- `ogf((1+x+7x^2+6x^3+5x^4+5x^5-2x^7+x^8)/(1-3x+3x^2-x^3-x^4+3x^5-3x^6+x^7))` -/
 def P16135402959383232713.Spec : Prop :=
   ∀ n, P16135402959383232713.a n = A227012 (n + 1)
+
+end A227012
+
+/-! ## A227012.P12525840343365104703
+
+`round(sqrt(((1/2+n)^3)²+1))`
+-/
+
+namespace A227012.P12525840343365104703
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.roundAway (Real.sqrt ((((1 : ℚ) / 2 + (n : ℚ)) ^ 3) ^ 2 + 1 : ℝ))
+
+end
+
+end A227012.P12525840343365104703
+
+namespace A227012
+
+/-- `round(sqrt(((1/2+n)^3)²+1))` -/
+def P12525840343365104703.Spec : Prop :=
+  ∀ n, P12525840343365104703.a n = A227012 (n + 1)
 
 end A227012
 
@@ -1278,6 +1278,52 @@ The programs for A227017, the canonical program `A227017.P14055111589304135226` 
 The definition of A227017 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A227017.P3760298582386217644
+
+`ogf((1+x+2x^2+3x^3-x^4)/(1-2x+2x^3-x^4))`
+-/
+
+namespace A227017.P3760298582386217644
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, 2, 3, -1] [1, -2, 0, 2, -1] n
+
+end
+
+end A227017.P3760298582386217644
+
+namespace A227017
+
+/-- `ogf((1+x+2x^2+3x^3-x^4)/(1-2x+2x^3-x^4))` -/
+def P3760298582386217644.Spec : Prop :=
+  ∀ n, P3760298582386217644.a n = A227017 (n + 1)
+
+end A227017
+
+/-! ## A227017.P17148878973768316664
+
+`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=1, a(1)=3, a(2)=8, a(3)=17, a(4)=28`
+-/
+
+namespace A227017.P17148878973768316664
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 8, 17, 28] fun n a =>
+  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
+
+end
+
+end A227017.P17148878973768316664
+
+namespace A227017
+
+/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
+def P17148878973768316664.Spec : Prop :=
+  ∀ n, P17148878973768316664.a n = A227017 (n + 1)
+
+end A227017
+
 /-! ## A227017.P17432427167275317039
 
 `floor(cosh(log((n+1)²)))+n²`
@@ -1372,29 +1418,6 @@ namespace A227017
 /-- `floor(abs(∑[6*n-1])/2)+1` -/
 def P13735494610181130685.Spec : Prop :=
   ∀ n, P13735494610181130685.a n = A227017 (n + 1)
-
-end A227017
-
-/-! ## A227017.P3760298582386217644
-
-`ogf((1+x+2x^2+3x^3-x^4)/(1-2x+2x^3-x^4))`
--/
-
-namespace A227017.P3760298582386217644
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, 2, 3, -1] [1, -2, 0, 2, -1] n
-
-end
-
-end A227017.P3760298582386217644
-
-namespace A227017
-
-/-- `ogf((1+x+2x^2+3x^3-x^4)/(1-2x+2x^3-x^4))` -/
-def P3760298582386217644.Spec : Prop :=
-  ∀ n, P3760298582386217644.a n = A227017 (n + 1)
 
 end A227017
 
@@ -1510,29 +1533,6 @@ namespace A227017
 /-- `abs(1-(or(1, a(n-1)+n+n)+n))` -/
 def P4470685678138176397.Spec : Prop :=
   ∀ n, P4470685678138176397.a n = A227017 (n + 1)
-
-end A227017
-
-/-! ## A227017.P17148878973768316664
-
-`2*a(n-1)-2*a(n-3)+a(n-4)` with `a(0)=1, a(1)=3, a(2)=8, a(3)=17, a(4)=28`
--/
-
-namespace A227017.P17148878973768316664
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 8, 17, 28] fun n a =>
-  2 * a (n - 1) - 2 * a (n - 3) + a (n - 4)
-
-end
-
-end A227017.P17148878973768316664
-
-namespace A227017
-
-/-- `2*a(n-1)-2*a(n-3)+a(n-4)` -/
-def P17148878973768316664.Spec : Prop :=
-  ∀ n, P17148878973768316664.a n = A227017 (n + 1)
 
 end A227017
 
@@ -7855,25 +7855,6 @@ The programs for A227085, the canonical program `A227085.P8983170784377497735` i
 The definition of A227085 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A227085.P8983170784377497735
-
-`∑[∑[∑[1+∑[n]]+2]]+1`
-
-The canonical program, it is in `Seq.B000.C037`.
--/
-
-namespace A227085
-
-/-- `∑[∑[∑[1+∑[n]]+2]]+1` -/
-def P8983170784377497735.Spec : Prop :=
-  ∀ n, (P8983170784377497735.a n : ℤ) = A227085 (n + 1)
-
-theorem P8983170784377497735.correct : P8983170784377497735.Spec := by
-  intro n
-  simp only [A227085, Nat.add_sub_cancel]
-
-end A227085
-
 /-! ## A227085.P6989397814416518052
 
 `ogf((4-12x+17x^2-12x^3+5x^4-x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
@@ -7894,6 +7875,25 @@ namespace A227085
 /-- `ogf((4-12x+17x^2-12x^3+5x^4-x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))` -/
 def P6989397814416518052.Spec : Prop :=
   ∀ n, P6989397814416518052.a n = A227085 (n + 1)
+
+end A227085
+
+/-! ## A227085.P8983170784377497735
+
+`∑[∑[∑[1+∑[n]]+2]]+1`
+
+The canonical program, it is in `Seq.B000.C037`.
+-/
+
+namespace A227085
+
+/-- `∑[∑[∑[1+∑[n]]+2]]+1` -/
+def P8983170784377497735.Spec : Prop :=
+  ∀ n, (P8983170784377497735.a n : ℤ) = A227085 (n + 1)
+
+theorem P8983170784377497735.correct : P8983170784377497735.Spec := by
+  intro n
+  simp only [A227085, Nat.add_sub_cancel]
 
 end A227085
 

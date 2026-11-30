@@ -10320,6 +10320,29 @@ The programs for A134449, the canonical program `A134449.P1567331003036363513` i
 The definition of A134449 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A134449.P14380995491673680773
+
+`ogf((2x+3x^2+16x^3-2x^4+6x^5-x^6)/(1-x-4x^2+4x^3+6x^4-6x^5-4x^6+4x^7+x^8-x^9))`
+-/
+
+namespace A134449.P14380995491673680773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 2, 3, 16, -2, 6, -1] [1, -1, -4, 4, 6, -6, -4, 4, 1, -1] n
+
+end
+
+end A134449.P14380995491673680773
+
+namespace A134449
+
+/-- `ogf((2x+3x^2+16x^3-2x^4+6x^5-x^6)/(1-x-4x^2+4x^3+6x^4-6x^5-4x^6+4x^7+x^8-x^9))` -/
+def P14380995491673680773.Spec : Prop :=
+  ∀ n, P14380995491673680773.a n = A134449 (n + 1)
+
+end A134449
+
 /-! ## A134449.P6746483813220206362
 
 `∑[(n%2*n+1)*∑[n]]`
@@ -10452,29 +10475,6 @@ namespace A134449
 /-- `∑[(n+1)*gcd(a(n-1)+n, ∑[n])]` -/
 def P11479199588776706522.Spec : Prop :=
   ∀ n, (P11479199588776706522.a n : ℤ) = A134449 (n + 1)
-
-end A134449
-
-/-! ## A134449.P14380995491673680773
-
-`ogf((2x+3x^2+16x^3-2x^4+6x^5-x^6)/(1-x-4x^2+4x^3+6x^4-6x^5-4x^6+4x^7+x^8-x^9))`
--/
-
-namespace A134449.P14380995491673680773
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 2, 3, 16, -2, 6, -1] [1, -1, -4, 4, 6, -6, -4, 4, 1, -1] n
-
-end
-
-end A134449.P14380995491673680773
-
-namespace A134449
-
-/-- `ogf((2x+3x^2+16x^3-2x^4+6x^5-x^6)/(1-x-4x^2+4x^3+6x^4-6x^5-4x^6+4x^7+x^8-x^9))` -/
-def P14380995491673680773.Spec : Prop :=
-  ∀ n, P14380995491673680773.a n = A134449 (n + 1)
 
 end A134449
 

@@ -4375,29 +4375,6 @@ The programs for A316553, the canonical program `A316553.P5817434773325312047` i
 The definition of A316553 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1023 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A316553.P10647943495886679383
-
-`gcd(8, n+1)*A034444(n+1)-1`
--/
-
-namespace A316553.P10647943495886679383
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (Nat.gcd 8 (n + 1) : ℤ) * A034444 (n + 1) - 1
-
-end
-
-end A316553.P10647943495886679383
-
-namespace A316553
-
-/-- `gcd(8, n+1)*A034444(n+1)-1` -/
-def P10647943495886679383.Spec : Prop :=
-  ∀ n, P10647943495886679383.a n = A316553 (n + 1)
-
-end A316553
-
 /-! ## A316553.P12310344972541836077
 
 `2^(A001221(n+1)+min(3, val(n+1, 2)))-1`
@@ -4418,6 +4395,29 @@ namespace A316553
 /-- `2^(A001221(n+1)+min(3, val(n+1, 2)))-1` -/
 def P12310344972541836077.Spec : Prop :=
   ∀ n, P12310344972541836077.a n = (A316553 (n + 1) : ℚ)
+
+end A316553
+
+/-! ## A316553.P10647943495886679383
+
+`gcd(8, n+1)*A034444(n+1)-1`
+-/
+
+namespace A316553.P10647943495886679383
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.gcd 8 (n + 1) : ℤ) * A034444 (n + 1) - 1
+
+end
+
+end A316553.P10647943495886679383
+
+namespace A316553
+
+/-- `gcd(8, n+1)*A034444(n+1)-1` -/
+def P10647943495886679383.Spec : Prop :=
+  ∀ n, P10647943495886679383.a n = A316553 (n + 1)
 
 end A316553
 

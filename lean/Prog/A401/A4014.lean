@@ -4340,24 +4340,6 @@ end A401493.P8571506144303214178
 The programs for A401496, there is no canonical definition to state claims against.
 -/
 
-/-! ## A401496.P13990246452554065000
-
-`∑[ogf((1+x-6x^2)/(1-8x^2))]`
--/
-
-namespace A401496.P13990246452554065000
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 1, -6] [1, 0, -8] n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A401496.P13990246452554065000
-
 /-! ## A401496.P3513548279293875568
 
 `ogf((1+x-6x^2)/(1-x-8x^2+8x^3))`
@@ -4387,6 +4369,24 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
 end
 
 end A401496.P17681627566745843402
+
+/-! ## A401496.P13990246452554065000
+
+`∑[ogf((1+x-6x^2)/(1-8x^2))]`
+-/
+
+namespace A401496.P13990246452554065000
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 1, -6] [1, 0, -8] n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A401496.P13990246452554065000
 
 /-! ## A401496.P13898889029267517114
 

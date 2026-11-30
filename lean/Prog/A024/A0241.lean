@@ -7967,6 +7967,29 @@ theorem P176446262918756482.correct : P176446262918756482.Spec := by
 
 end A024172
 
+/-! ## A024172.P6608956205566829808
+
+`ogf((x^2+x^4+x^8+x^10-x^11)/(1-2x+x^2-x^9+2x^10-x^11))`
+-/
+
+namespace A024172.P6608956205566829808
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, -1] [1, -2, 1, 0, 0, 0, 0, 0, 0, -1, 2, -1] n
+
+end
+
+end A024172.P6608956205566829808
+
+namespace A024172
+
+/-- `ogf((x^2+x^4+x^8+x^10-x^11)/(1-2x+x^2-x^9+2x^10-x^11))` -/
+def P6608956205566829808.Spec : Prop :=
+  ∀ n, P6608956205566829808.a n = A024172 (n + 2)
+
+end A024172
+
 /-! ## A024172.P10657557060264301839
 
 `floor(∑[(a(n-1)+n+1)/4])` with `a(0)=0`
@@ -7990,29 +8013,6 @@ namespace A024172
 /-- `floor(∑[(a(n-1)+n+1)/4])` -/
 def P10657557060264301839.Spec : Prop :=
   ∀ n, P10657557060264301839.a n = A024172 (n + 2)
-
-end A024172
-
-/-! ## A024172.P6608956205566829808
-
-`ogf((x^2+x^4+x^8+x^10-x^11)/(1-2x+x^2-x^9+2x^10-x^11))`
--/
-
-namespace A024172.P6608956205566829808
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, -1] [1, -2, 1, 0, 0, 0, 0, 0, 0, -1, 2, -1] n
-
-end
-
-end A024172.P6608956205566829808
-
-namespace A024172
-
-/-- `ogf((x^2+x^4+x^8+x^10-x^11)/(1-2x+x^2-x^9+2x^10-x^11))` -/
-def P6608956205566829808.Spec : Prop :=
-  ∀ n, P6608956205566829808.a n = A024172 (n + 2)
 
 end A024172
 
@@ -8133,6 +8133,29 @@ def P17652174362532825888.Spec : Prop :=
 theorem P17652174362532825888.correct : P17652174362532825888.Spec := by
   intro n
   simp only [A024174, Nat.add_sub_cancel]
+
+end A024174
+
+/-! ## A024174.P10613002531455736018
+
+`ogf((x^2-x^3+x^4-x^5+2x^6-2x^7+2x^8-x^9)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))`
+-/
+
+namespace A024174.P10613002531455736018
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 1, -1, 1, -1, 2, -2, 2, -1] [1, -3, 4, -4, 4, -4, 4, -4, 3, -1] n
+
+end
+
+end A024174.P10613002531455736018
+
+namespace A024174
+
+/-- `ogf((x^2-x^3+x^4-x^5+2x^6-2x^7+2x^8-x^9)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))` -/
+def P10613002531455736018.Spec : Prop :=
+  ∀ n, P10613002531455736018.a n = A024174 (n + 3)
 
 end A024174
 
@@ -8260,29 +8283,6 @@ namespace A024174
 /-- `floor(record[n-1+a(n-1)]/4)` -/
 def P10261518920409634442.Spec : Prop :=
   ∀ n, P10261518920409634442.a n = A024174 (n + 3)
-
-end A024174
-
-/-! ## A024174.P10613002531455736018
-
-`ogf((x^2-x^3+x^4-x^5+2x^6-2x^7+2x^8-x^9)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))`
--/
-
-namespace A024174.P10613002531455736018
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 1, -1, 1, -1, 2, -2, 2, -1] [1, -3, 4, -4, 4, -4, 4, -4, 3, -1] n
-
-end
-
-end A024174.P10613002531455736018
-
-namespace A024174
-
-/-- `ogf((x^2-x^3+x^4-x^5+2x^6-2x^7+2x^8-x^9)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))` -/
-def P10613002531455736018.Spec : Prop :=
-  ∀ n, P10613002531455736018.a n = A024174 (n + 3)
 
 end A024174
 
@@ -9622,6 +9622,29 @@ theorem P3058088487350193850.correct : P3058088487350193850.Spec := by
 
 end A024180
 
+/-! ## A024180.P2974633001170474841
+
+`ogf((2x-x^2+x^3+x^5+x^8-2x^10+x^11)/(1-2x+x^2-x^9+2x^10-x^11))`
+-/
+
+namespace A024180.P2974633001170474841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 2, -1, 1, 0, 1, 0, 0, 1, 0, -2, 1] [1, -2, 1, 0, 0, 0, 0, 0, 0, -1, 2, -1] n
+
+end
+
+end A024180.P2974633001170474841
+
+namespace A024180
+
+/-- `ogf((2x-x^2+x^3+x^5+x^8-2x^10+x^11)/(1-2x+x^2-x^9+2x^10-x^11))` -/
+def P2974633001170474841.Spec : Prop :=
+  ∀ n, P2974633001170474841.a n = A024180 (n + 1)
+
+end A024180
+
 /-! ## A024180.P7967866516367216307
 
 `n-floor(∑[(a(n-1)-n)/4])` with `a(0)=0`
@@ -9645,29 +9668,6 @@ namespace A024180
 /-- `n-floor(∑[(a(n-1)-n)/4])` -/
 def P7967866516367216307.Spec : Prop :=
   ∀ n, P7967866516367216307.a n = A024180 (n + 1)
-
-end A024180
-
-/-! ## A024180.P2974633001170474841
-
-`ogf((2x-x^2+x^3+x^5+x^8-2x^10+x^11)/(1-2x+x^2-x^9+2x^10-x^11))`
--/
-
-namespace A024180.P2974633001170474841
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 2, -1, 1, 0, 1, 0, 0, 1, 0, -2, 1] [1, -2, 1, 0, 0, 0, 0, 0, 0, -1, 2, -1] n
-
-end
-
-end A024180.P2974633001170474841
-
-namespace A024180
-
-/-- `ogf((2x-x^2+x^3+x^5+x^8-2x^10+x^11)/(1-2x+x^2-x^9+2x^10-x^11))` -/
-def P2974633001170474841.Spec : Prop :=
-  ∀ n, P2974633001170474841.a n = A024180 (n + 1)
 
 end A024180
 
@@ -9824,6 +9824,29 @@ def P11867921776913825500.Spec : Prop :=
 theorem P11867921776913825500.correct : P11867921776913825500.Spec := by
   intro n
   simp only [A024182, Nat.add_sub_cancel]
+
+end A024182
+
+/-! ## A024182.P7915671416251803274
+
+`ogf((x-x^3+2x^4-2x^5+2x^6-x^7)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))`
+-/
+
+namespace A024182.P7915671416251803274
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 1, 0, -1, 2, -2, 2, -1] [1, -3, 4, -4, 4, -4, 4, -4, 3, -1] n
+
+end
+
+end A024182.P7915671416251803274
+
+namespace A024182
+
+/-- `ogf((x-x^3+2x^4-2x^5+2x^6-x^7)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))` -/
+def P7915671416251803274.Spec : Prop :=
+  ∀ n, P7915671416251803274.a n = A024182 (n + 1)
 
 end A024182
 
@@ -10020,29 +10043,6 @@ namespace A024182
 /-- `round((C(n+2, 2)+2*n)/4)` -/
 def P17373025542670061127.Spec : Prop :=
   ∀ n, P17373025542670061127.a n = A024182 (n + 1)
-
-end A024182
-
-/-! ## A024182.P7915671416251803274
-
-`ogf((x-x^3+2x^4-2x^5+2x^6-x^7)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))`
--/
-
-namespace A024182.P7915671416251803274
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 0, -1, 2, -2, 2, -1] [1, -3, 4, -4, 4, -4, 4, -4, 3, -1] n
-
-end
-
-end A024182.P7915671416251803274
-
-namespace A024182
-
-/-- `ogf((x-x^3+2x^4-2x^5+2x^6-x^7)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))` -/
-def P7915671416251803274.Spec : Prop :=
-  ∀ n, P7915671416251803274.a n = A024182 (n + 1)
 
 end A024182
 
@@ -12327,25 +12327,6 @@ The programs for A024195, the canonical program `A024195.P11848161262201570892` 
 The definition of A024195 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A024195.P11848161262201570892
-
-`round(sqrt(∑[n/4+1]²-n))`
-
-The canonical program, it is in `Seq.B000.C005`.
--/
-
-namespace A024195
-
-/-- `round(sqrt(∑[n/4+1]²-n))` -/
-def P11848161262201570892.Spec : Prop :=
-  ∀ n, P11848161262201570892.a n = A024195 (n + 1)
-
-theorem P11848161262201570892.correct : P11848161262201570892.Spec := by
-  intro n
-  simp only [A024195, Nat.add_sub_cancel]
-
-end A024195
-
 /-! ## A024195.P12798415212311901481
 
 `ogf((1-x+x^2+x^6-x^7+x^10-3x^11+4x^12-3x^13+x^14)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))`
@@ -12366,6 +12347,25 @@ namespace A024195
 /-- `ogf((1-x+x^2+x^6-x^7+x^10-3x^11+4x^12-3x^13+x^14)/(1-3x+4x^2-4x^3+4x^4-4x^5+4x^6-4x^7+3x^8-x^9))` -/
 def P12798415212311901481.Spec : Prop :=
   ∀ n, P12798415212311901481.a n = A024195 (n + 1)
+
+end A024195
+
+/-! ## A024195.P11848161262201570892
+
+`round(sqrt(∑[n/4+1]²-n))`
+
+The canonical program, it is in `Seq.B000.C005`.
+-/
+
+namespace A024195
+
+/-- `round(sqrt(∑[n/4+1]²-n))` -/
+def P11848161262201570892.Spec : Prop :=
+  ∀ n, P11848161262201570892.a n = A024195 (n + 1)
+
+theorem P11848161262201570892.correct : P11848161262201570892.Spec := by
+  intro n
+  simp only [A024195, Nat.add_sub_cancel]
 
 end A024195
 

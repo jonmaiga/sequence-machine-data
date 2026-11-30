@@ -42,6 +42,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -3649,6 +3650,29 @@ The programs for A113828, the canonical program `A113828.P708080319697099683` is
 The definition of A113828 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 221 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A113828.P15431795417707566910
+
+`ogf((1+8x+16x^2+32x^3)/(1-x-64x^4+64x^5))`
+-/
+
+namespace A113828.P15431795417707566910
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 8, 16, 32] [1, -1, 0, 0, -64, 64] n
+
+end
+
+end A113828.P15431795417707566910
+
+namespace A113828
+
+/-- `ogf((1+8x+16x^2+32x^3)/(1-x-64x^4+64x^5))` -/
+def P15431795417707566910.Spec : Prop :=
+  ∀ n, P15431795417707566910.a n = A113828 (n + 1)
+
+end A113828
+
 /-! ## A113828.P2339811178271983388
 
 `∑[2^comp[xor(1, 3*n)]]`
@@ -3721,29 +3745,6 @@ def P708080319697099683.Spec : Prop :=
 theorem P708080319697099683.correct : P708080319697099683.Spec := by
   intro n
   simp only [A113828, Nat.add_sub_cancel]
-
-end A113828
-
-/-! ## A113828.P15431795417707566910
-
-`ogf((1+8x+16x^2+32x^3)/(1-x-64x^4+64x^5))`
--/
-
-namespace A113828.P15431795417707566910
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 8, 16, 32] [1, -1, 0, 0, -64, 64] n
-
-end
-
-end A113828.P15431795417707566910
-
-namespace A113828
-
-/-- `ogf((1+8x+16x^2+32x^3)/(1-x-64x^4+64x^5))` -/
-def P15431795417707566910.Spec : Prop :=
-  ∀ n, P15431795417707566910.a n = A113828 (n + 1)
 
 end A113828
 
@@ -3996,6 +3997,29 @@ def P14549211177971540180.Spec : Prop :=
 
 end A113835
 
+/-! ## A113835.P18284848807642378388
+
+`ogf((1+4x)/(1-x-8x^2+8x^3))`
+-/
+
+namespace A113835.P18284848807642378388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 4] [1, -1, -8, 8] n
+
+end
+
+end A113835.P18284848807642378388
+
+namespace A113835
+
+/-- `ogf((1+4x)/(1-x-8x^2+8x^3))` -/
+def P18284848807642378388.Spec : Prop :=
+  ∀ n, P18284848807642378388.a n = A113835 (n + 1)
+
+end A113835
+
 /-! ## A113835.P16673979723582734219
 
 `record[5+8*T(n-1,k-1)]` with `a(0)=1`
@@ -4071,29 +4095,6 @@ namespace A113835
 /-- `∑[ogf((1+4x)/(1-8x^2))]` -/
 def P3389405648474821318.Spec : Prop :=
   ∀ n, P3389405648474821318.a n = A113835 (n + 1)
-
-end A113835
-
-/-! ## A113835.P18284848807642378388
-
-`ogf((1+4x)/(1-x-8x^2+8x^3))`
--/
-
-namespace A113835.P18284848807642378388
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 4] [1, -1, -8, 8] n
-
-end
-
-end A113835.P18284848807642378388
-
-namespace A113835
-
-/-- `ogf((1+4x)/(1-x-8x^2+8x^3))` -/
-def P18284848807642378388.Spec : Prop :=
-  ∀ n, P18284848807642378388.a n = A113835 (n + 1)
 
 end A113835
 
@@ -4412,6 +4413,29 @@ The programs for A113836, the canonical program `A113836.P8703258073001775591` i
 The definition of A113836 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 222 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A113836.P1746439563533436792
+
+`ogf((1+2x)/(1-x-8x^2+8x^3))`
+-/
+
+namespace A113836.P1746439563533436792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [1, 2] [1, -1, -8, 8] n
+
+end
+
+end A113836.P1746439563533436792
+
+namespace A113836
+
+/-- `ogf((1+2x)/(1-x-8x^2+8x^3))` -/
+def P1746439563533436792.Spec : Prop :=
+  ∀ n, P1746439563533436792.a n = A113836 (n + 1)
+
+end A113836
+
 /-! ## A113836.P8703258073001775591
 
 `∑[∏[(2^n)%6]]`
@@ -4480,29 +4504,6 @@ namespace A113836
 /-- `∑[ogf((1+2x)/(1-8x^2))]` -/
 def P10383243044402054766.Spec : Prop :=
   ∀ n, P10383243044402054766.a n = A113836 (n + 1)
-
-end A113836
-
-/-! ## A113836.P1746439563533436792
-
-`ogf((1+2x)/(1-x-8x^2+8x^3))`
--/
-
-namespace A113836.P1746439563533436792
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 2] [1, -1, -8, 8] n
-
-end
-
-end A113836.P1746439563533436792
-
-namespace A113836
-
-/-- `ogf((1+2x)/(1-x-8x^2+8x^3))` -/
-def P1746439563533436792.Spec : Prop :=
-  ∀ n, P1746439563533436792.a n = A113836 (n + 1)
 
 end A113836
 

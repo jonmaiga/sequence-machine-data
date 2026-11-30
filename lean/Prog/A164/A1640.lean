@@ -805,6 +805,52 @@ The programs for A164004, the canonical program `A164004.P14712625775824097309` 
 The definition of A164004 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A164004.P3416179169428313128
+
+`ogf((5x-5x^2+3x^3-x^4)/(1-3x+3x^2-x^3))`
+-/
+
+namespace A164004.P3416179169428313128
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 5, -5, 3, -1] [1, -3, 3, -1] n
+
+end
+
+end A164004.P3416179169428313128
+
+namespace A164004
+
+/-- `ogf((5x-5x^2+3x^3-x^4)/(1-3x+3x^2-x^3))` -/
+def P3416179169428313128.Spec : Prop :=
+  ∀ n, P3416179169428313128.a n = A164004 n
+
+end A164004
+
+/-! ## A164004.P4296425826435854213
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=0, a(1)=5, a(2)=10, a(3)=18, a(4)=28`
+-/
+
+namespace A164004.P4296425826435854213
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [0, 5, 10, 18, 28] fun n a =>
+  3 * a (n - 1) - 3 * a (n - 2) + a (n - 3)
+
+end
+
+end A164004.P4296425826435854213
+
+namespace A164004
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P4296425826435854213.Spec : Prop :=
+  ∀ n, P4296425826435854213.a n = A164004 n
+
+end A164004
+
 /-! ## A164004.P9351585430404389080
 
 `char[1]+(3+n)*n`
@@ -1145,29 +1191,6 @@ def P17177083178335258113.Spec : Prop :=
 
 end A164004
 
-/-! ## A164004.P3416179169428313128
-
-`ogf((5x-5x^2+3x^3-x^4)/(1-3x+3x^2-x^3))`
--/
-
-namespace A164004.P3416179169428313128
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 5, -5, 3, -1] [1, -3, 3, -1] n
-
-end
-
-end A164004.P3416179169428313128
-
-namespace A164004
-
-/-- `ogf((5x-5x^2+3x^3-x^4)/(1-3x+3x^2-x^3))` -/
-def P3416179169428313128.Spec : Prop :=
-  ∀ n, P3416179169428313128.a n = A164004 n
-
-end A164004
-
 /-! ## A164004.P2411133949225978474
 
 `record[2*n+a(n-1)]` with `a(0)=0, a(1)=5, a(2)=4`
@@ -1263,29 +1286,6 @@ def P10593288500602851541.Spec : Prop :=
 
 end A164004
 
-/-! ## A164004.P6965845524399468737
-
-`a(n-1)+2*(n+1)` with `a(0)=0, a(1)=5, a(2)=10`
--/
-
-namespace A164004.P6965845524399468737
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 5, 10] fun n a =>
-  a (n - 1) + 2 * (n + 1)
-
-end
-
-end A164004.P6965845524399468737
-
-namespace A164004
-
-/-- `a(n-1)+2*(n+1)` -/
-def P6965845524399468737.Spec : Prop :=
-  ∀ n, (P6965845524399468737.a n : ℤ) = A164004 n
-
-end A164004
-
 /-!
 # A164005: Zero together with row 5 of the array in A163280.
 
@@ -1333,6 +1333,29 @@ def P8330147509045571845.Spec : Prop :=
 theorem P8330147509045571845.correct : P8330147509045571845.Spec := by
   intro n
   simp only [A164005]
+
+end A164005
+
+/-! ## A164005.P11779312516929767868
+
+`A100451(n+2)`
+-/
+
+namespace A164005.P11779312516929767868
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100451 (n + 2)
+
+end
+
+end A164005.P11779312516929767868
+
+namespace A164005
+
+/-- `A100451(n+2)` -/
+def P11779312516929767868.Spec : Prop :=
+  ∀ n, P11779312516929767868.a n = A164005 n
 
 end A164005
 
@@ -1471,29 +1494,6 @@ namespace A164005
 /-- `floor(A028872(n+2)-A028872(n+2)/A272870(n))` -/
 def P17196474758919713431.Spec : Prop :=
   ∀ n, P17196474758919713431.a n = A164005 n
-
-end A164005
-
-/-! ## A164005.P11779312516929767868
-
-`A100451(n+2)`
--/
-
-namespace A164005.P11779312516929767868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100451 (n + 2)
-
-end
-
-end A164005.P11779312516929767868
-
-namespace A164005
-
-/-- `A100451(n+2)` -/
-def P11779312516929767868.Spec : Prop :=
-  ∀ n, P11779312516929767868.a n = A164005 n
 
 end A164005
 

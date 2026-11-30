@@ -1290,6 +1290,25 @@ The programs for A239907, the canonical program `A239907.P2924034239393918742` i
 The definition of A239907 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8192 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A239907.P2924034239393918742
+
+`n-A329320(n)`
+
+The canonical program, it is in `Seq.B001.C010`.
+-/
+
+namespace A239907
+
+/-- `n-A329320(n)` -/
+def P2924034239393918742.Spec : Prop :=
+  ∀ n, P2924034239393918742.a n = A239907 n
+
+theorem P2924034239393918742.correct : P2924034239393918742.Spec := by
+  intro n
+  simp only [A239907]
+
+end A239907
+
 /-! ## A239907.P17230041423808234725
 
 `n-A000120(A072650(n))`
@@ -1310,25 +1329,6 @@ namespace A239907
 /-- `n-A000120(A072650(n))` -/
 def P17230041423808234725.Spec : Prop :=
   ∀ n, P17230041423808234725.a n = A239907 n
-
-end A239907
-
-/-! ## A239907.P2924034239393918742
-
-`n-A329320(n)`
-
-The canonical program, it is in `Seq.B001.C010`.
--/
-
-namespace A239907
-
-/-- `n-A329320(n)` -/
-def P2924034239393918742.Spec : Prop :=
-  ∀ n, P2924034239393918742.a n = A239907 n
-
-theorem P2924034239393918742.correct : P2924034239393918742.Spec := by
-  intro n
-  simp only [A239907]
 
 end A239907
 

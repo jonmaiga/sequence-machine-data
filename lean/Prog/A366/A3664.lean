@@ -1343,20 +1343,20 @@ end
 
 end A366417.P7819110008142993241
 
-/-! ## A366417.P8388652162226914421
+/-! ## A366417.P2804119145875382639
 
-`A366450(A005117(2*n+1-n))`
+`A366450(A005117(n+1))`
 -/
 
-namespace A366417.P8388652162226914421
+namespace A366417.P2804119145875382639
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A366450 (A005117 (2 * n + 1 - n)).toNat
+  A366450 (A005117 (n + 1)).toNat
 
 end
 
-end A366417.P8388652162226914421
+end A366417.P2804119145875382639
 
 /-!
 # A366418: Number of distinct integers of the form (x^n + y^n) mod n.

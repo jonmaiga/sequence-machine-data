@@ -248,6 +248,35 @@ The programs for A301902, the canonical program `A301902.P2630632904584556270` i
 The definition of A301902 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 221 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301902.P262735363445467157
+
+`3*a(n-1)+a(n-2)-4*a(n-3)` with `a(0)=1, a(1)=2, a(2)=3`
+-/
+
+namespace A301902.P262735363445467157
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 3] fun n a =>
+  3 * a (n - 1) + a (n - 2) - 4 * a (n - 3)
+
+end
+
+end A301902.P262735363445467157
+
+namespace A301902
+
+/-- `3*a(n-1)+a(n-2)-4*a(n-3)` -/
+def P262735363445467157.Spec : Prop :=
+  ∀ n, P262735363445467157.a n = A301902 (n + 1)
+
+theorem P262735363445467157.correct : P262735363445467157.Spec := by
+  intro n
+  simp only [A301902, Nat.add_sub_cancel, A301902.P262735363445467157.a, A301902.P2630632904584556270.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A301902
+
 /-! ## A301902.P4825193079711301905
 
 `ogf((-1+x+4x^2)/(-1+3x+x^2-4x^3))`
@@ -342,32 +371,6 @@ namespace A301902
 /-- `record[A301906(∑[ceil(C(or(1, n), n)/2)])]` -/
 def P17017570956045169676.Spec : Prop :=
   ∀ n, P17017570956045169676.a n = A301902 (n + 1)
-
-end A301902
-
-/-! ## A301902.P12460208129090071322
-
-`record[A301906(A101881(n))]`
--/
-
-namespace A301902.P12460208129090071322
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301906 (A101881 n).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
-
-end
-
-end A301902.P12460208129090071322
-
-namespace A301902
-
-/-- `record[A301906(A101881(n))]` -/
-def P12460208129090071322.Spec : Prop :=
-  ∀ n, P12460208129090071322.a n = A301902 (n + 1)
 
 end A301902
 
@@ -2879,6 +2882,35 @@ The programs for A301946, the canonical program `A301946.P9719519349441181191` i
 The definition of A301946 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 163 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301946.P2579568210515684373
+
+`4*a(n-1)+a(n-2)-2*a(n-3)` with `a(0)=1, a(1)=5, a(2)=20`
+-/
+
+namespace A301946.P2579568210515684373
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 5, 20] fun n a =>
+  4 * a (n - 1) + a (n - 2) - 2 * a (n - 3)
+
+end
+
+end A301946.P2579568210515684373
+
+namespace A301946
+
+/-- `4*a(n-1)+a(n-2)-2*a(n-3)` -/
+def P2579568210515684373.Spec : Prop :=
+  ∀ n, P2579568210515684373.a n = A301946 (n + 1)
+
+theorem P2579568210515684373.correct : P2579568210515684373.Spec := by
+  intro n
+  simp only [A301946, Nat.add_sub_cancel, A301946.P2579568210515684373.a, A301946.P9719519349441181191.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
+end A301946
+
 /-! ## A301946.P4602703200523790801
 
 `ogf((1+x-x^2)/(1-4x-x^2+2x^3))`
@@ -2967,32 +2999,6 @@ namespace A301946
 /-- `(A052990(n+1)-A052990(n))/2` -/
 def P13634147687345112256.Spec : Prop :=
   ∀ n, P13634147687345112256.a n = (A301946 (n + 1) : ℚ)
-
-end A301946
-
-/-! ## A301946.P16773468785377405535
-
-`A301951(∑[n+3]+1)`
--/
-
-namespace A301946.P16773468785377405535
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 3
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A301951 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
-
-end
-
-end A301946.P16773468785377405535
-
-namespace A301946
-
-/-- `A301951(∑[n+3]+1)` -/
-def P16773468785377405535.Spec : Prop :=
-  ∀ n, P16773468785377405535.a n = A301946 (n + 1)
 
 end A301946
 
@@ -3448,6 +3454,25 @@ The programs for A301959, the canonical program `A301959.P16115008301510623783` 
 The definition of A301959 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 250 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301959.P16115008301510623783
+
+`a(n-1)+3*a(n-2)+2*a(n-3)` with `a(0)=3, a(1)=6, a(2)=16`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A301959
+
+/-- `a(n-1)+3*a(n-2)+2*a(n-3)` -/
+def P16115008301510623783.Spec : Prop :=
+  ∀ n, (P16115008301510623783.a n : ℤ) = A301959 (n + 1)
+
+theorem P16115008301510623783.correct : P16115008301510623783.Spec := by
+  intro n
+  simp only [A301959, Nat.add_sub_cancel]
+
+end A301959
+
 /-! ## A301959.P5470441309605220506
 
 `ogf((3+3x+x^2)/(1-x-3x^2-2x^3))`
@@ -3468,25 +3493,6 @@ namespace A301959
 /-- `ogf((3+3x+x^2)/(1-x-3x^2-2x^3))` -/
 def P5470441309605220506.Spec : Prop :=
   ∀ n, P5470441309605220506.a n = A301959 (n + 1)
-
-end A301959
-
-/-! ## A301959.P16115008301510623783
-
-`a(n-1)+3*a(n-2)+2*a(n-3)` with `a(0)=3, a(1)=6, a(2)=16`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A301959
-
-/-- `a(n-1)+3*a(n-2)+2*a(n-3)` -/
-def P16115008301510623783.Spec : Prop :=
-  ∀ n, (P16115008301510623783.a n : ℤ) = A301959 (n + 1)
-
-theorem P16115008301510623783.correct : P16115008301510623783.Spec := by
-  intro n
-  simp only [A301959, Nat.add_sub_cancel]
 
 end A301959
 
@@ -3523,6 +3529,25 @@ The programs for A301960, the canonical program `A301960.P13188218837683885289` 
 
 The definition of A301960 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 238 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A301960.P13188218837683885289
+
+`2*a(n-1)+2*a(n-2)-a(n-3)` with `a(0)=5, a(1)=9, a(2)=25, a(3)=64`
+
+The canonical program, it is in `Seq.B000.C045`.
+-/
+
+namespace A301960
+
+/-- `2*a(n-1)+2*a(n-2)-a(n-3)` -/
+def P13188218837683885289.Spec : Prop :=
+  ∀ n, P13188218837683885289.a n = A301960 (n + 1)
+
+theorem P13188218837683885289.correct : P13188218837683885289.Spec := by
+  intro n
+  simp only [A301960, Nat.add_sub_cancel]
+
+end A301960
 
 /-! ## A301960.P13141911646886513720
 
@@ -3570,25 +3595,6 @@ namespace A301960
 /-- `record[2*(a(n-1)+a(n-2))-a(n-3)]` -/
 def P10878320859476389658.Spec : Prop :=
   ∀ n, P10878320859476389658.a n = A301960 (n + 1)
-
-end A301960
-
-/-! ## A301960.P13188218837683885289
-
-`2*a(n-1)+2*a(n-2)-a(n-3)` with `a(0)=5, a(1)=9, a(2)=25, a(3)=64`
-
-The canonical program, it is in `Seq.B000.C045`.
--/
-
-namespace A301960
-
-/-- `2*a(n-1)+2*a(n-2)-a(n-3)` -/
-def P13188218837683885289.Spec : Prop :=
-  ∀ n, P13188218837683885289.a n = A301960 (n + 1)
-
-theorem P13188218837683885289.correct : P13188218837683885289.Spec := by
-  intro n
-  simp only [A301960, Nat.add_sub_cancel]
 
 end A301960
 
@@ -6069,6 +6075,29 @@ The programs for A301994, the canonical program `A301994.P10515248188282553436` 
 The definition of A301994 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 199 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A301994.P2832456805951536906
+
+`5*a(n-1)-7*a(n-2)+4*a(n-3)` with `a(0)=1, a(1)=2, a(2)=5`
+-/
+
+namespace A301994.P2832456805951536906
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 5] fun n a =>
+  5 * a (n - 1) - 7 * a (n - 2) + 4 * a (n - 3)
+
+end
+
+end A301994.P2832456805951536906
+
+namespace A301994
+
+/-- `5*a(n-1)-7*a(n-2)+4*a(n-3)` -/
+def P2832456805951536906.Spec : Prop :=
+  ∀ n, P2832456805951536906.a n = A301994 (n + 1)
+
+end A301994
+
 /-! ## A301994.P10515248188282553436
 
 `ogf((1-3x+2x^2)/(1-5x+7x^2-4x^3))`
@@ -6264,29 +6293,6 @@ def P714294598858778674.Spec : Prop :=
 
 end A301994
 
-/-! ## A301994.P2832456805951536906
-
-`5*a(n-1)-7*a(n-2)+4*a(n-3)` with `a(0)=1, a(1)=2, a(2)=5`
--/
-
-namespace A301994.P2832456805951536906
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 5] fun n a =>
-  5 * a (n - 1) - 7 * a (n - 2) + 4 * a (n - 3)
-
-end
-
-end A301994.P2832456805951536906
-
-namespace A301994
-
-/-- `5*a(n-1)-7*a(n-2)+4*a(n-3)` -/
-def P2832456805951536906.Spec : Prop :=
-  ∀ n, P2832456805951536906.a n = A301994 (n + 1)
-
-end A301994
-
 /-! ## A301994.P3401025341947995627
 
 `A001169(n+2)-A049221(n+3)`
@@ -6386,6 +6392,29 @@ The programs for A301995, the canonical program `A301995.P8176655692757837835` i
 
 The definition of A301995 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 238 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
+
+/-! ## A301995.P16120671649400767490
+
+`4*a(n-1)-4*a(n-2)+a(n-3)` with `a(0)=2, a(1)=8, a(2)=26`
+-/
+
+namespace A301995.P16120671649400767490
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [2, 8, 26] fun n a =>
+  4 * a (n - 1) - 4 * a (n - 2) + a (n - 3)
+
+end
+
+end A301995.P16120671649400767490
+
+namespace A301995
+
+/-- `4*a(n-1)-4*a(n-2)+a(n-3)` -/
+def P16120671649400767490.Spec : Prop :=
+  ∀ n, P16120671649400767490.a n = A301995 (n + 1)
+
+end A301995
 
 /-! ## A301995.P9319729177968999959
 
@@ -6847,32 +6876,6 @@ namespace A301995
 /-- `6*A000045(Δ[n²])-4` -/
 def P18010690454412465768.Spec : Prop :=
   ∀ n, P18010690454412465768.a n = A301995 (n + 1)
-
-end A301995
-
-/-! ## A301995.P456178826077053555
-
-`∑[6*A000045(2*n)]+2`
--/
-
-namespace A301995.P456178826077053555
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * A000045 (2 * n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + 2
-
-end
-
-end A301995.P456178826077053555
-
-namespace A301995
-
-/-- `∑[6*A000045(2*n)]+2` -/
-def P456178826077053555.Spec : Prop :=
-  ∀ n, P456178826077053555.a n = A301995 (n + 1)
 
 end A301995
 

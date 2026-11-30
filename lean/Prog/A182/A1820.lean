@@ -6825,6 +6825,29 @@ theorem P5807454605697257138.correct : P5807454605697257138.Spec := by
 
 end A182079
 
+/-! ## A182079.P18381280478352048403
+
+`ogf((x^3+x^5+x^6+x^7)/(1-x-x^2+x^3-x^6+x^7+x^8-x^9))`
+-/
+
+namespace A182079.P18381280478352048403
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [0, 0, 0, 1, 0, 1, 1, 1] [1, -1, -1, 1, 0, 0, -1, 1, 1, -1] n
+
+end
+
+end A182079.P18381280478352048403
+
+namespace A182079
+
+/-- `ogf((x^3+x^5+x^6+x^7)/(1-x-x^2+x^3-x^6+x^7+x^8-x^9))` -/
+def P18381280478352048403.Spec : Prop :=
+  ∀ n, P18381280478352048403.a n = A182079 n
+
+end A182079
+
 /-! ## A182079.P10183268251348291819
 
 `floor(n*(n-gcd(2, n))/6)`
@@ -6871,29 +6894,6 @@ namespace A182079
 /-- `∑[floor(n/(gcd(5, n%2)+1))]` -/
 def P15138153880877434826.Spec : Prop :=
   ∀ n, P15138153880877434826.a n = A182079 n
-
-end A182079
-
-/-! ## A182079.P18381280478352048403
-
-`ogf((x^3+x^5+x^6+x^7)/(1-x-x^2+x^3-x^6+x^7+x^8-x^9))`
--/
-
-namespace A182079.P18381280478352048403
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 1, 0, 1, 1, 1] [1, -1, -1, 1, 0, 0, -1, 1, 1, -1] n
-
-end
-
-end A182079.P18381280478352048403
-
-namespace A182079
-
-/-- `ogf((x^3+x^5+x^6+x^7)/(1-x-x^2+x^3-x^6+x^7+x^8-x^9))` -/
-def P18381280478352048403.Spec : Prop :=
-  ∀ n, P18381280478352048403.a n = A182079 n
 
 end A182079
 

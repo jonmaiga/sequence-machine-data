@@ -1165,6 +1165,52 @@ The programs for A251122, the canonical program `A251122.P1468921088716064169` i
 The definition of A251122 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 472 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A251122.P11689746369429399380
+
+`ogf((21-44x+14x^2+20x^3-12x^4)/(1-4x+5x^2-x^3-2x^4+x^5))`
+-/
+
+namespace A251122.P11689746369429399380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.ogf [21, -44, 14, 20, -12] [1, -4, 5, -1, -2, 1] n
+
+end
+
+end A251122.P11689746369429399380
+
+namespace A251122
+
+/-- `ogf((21-44x+14x^2+20x^3-12x^4)/(1-4x+5x^2-x^3-2x^4+x^5))` -/
+def P11689746369429399380.Spec : Prop :=
+  ∀ n, P11689746369429399380.a n = A251122 (n + 1)
+
+end A251122
+
+/-! ## A251122.P290310084548491925
+
+`4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` with `a(0)=21, a(1)=40, a(2)=69, a(3)=117, a(4)=193`
+-/
+
+namespace A251122.P290310084548491925
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [21, 40, 69, 117, 193] fun n a =>
+  4 * a (n - 1) - 5 * a (n - 2) + a (n - 3) + 2 * a (n - 4) - a (n - 5)
+
+end
+
+end A251122.P290310084548491925
+
+namespace A251122
+
+/-- `4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` -/
+def P290310084548491925.Spec : Prop :=
+  ∀ n, P290310084548491925.a n = A251122 (n + 1)
+
+end A251122
+
 /-! ## A251122.P1468921088716064169
 
 `∑[n]+3*A111314(n+3)`
@@ -1276,52 +1322,6 @@ namespace A251122
 /-- `3*A111314(n+3)+A133263(n+1)-(n+3)` -/
 def P2168532744105586175.Spec : Prop :=
   ∀ n, P2168532744105586175.a n = A251122 (n + 1)
-
-end A251122
-
-/-! ## A251122.P11689746369429399380
-
-`ogf((21-44x+14x^2+20x^3-12x^4)/(1-4x+5x^2-x^3-2x^4+x^5))`
--/
-
-namespace A251122.P11689746369429399380
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [21, -44, 14, 20, -12] [1, -4, 5, -1, -2, 1] n
-
-end
-
-end A251122.P11689746369429399380
-
-namespace A251122
-
-/-- `ogf((21-44x+14x^2+20x^3-12x^4)/(1-4x+5x^2-x^3-2x^4+x^5))` -/
-def P11689746369429399380.Spec : Prop :=
-  ∀ n, P11689746369429399380.a n = A251122 (n + 1)
-
-end A251122
-
-/-! ## A251122.P290310084548491925
-
-`4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` with `a(0)=21, a(1)=40, a(2)=69, a(3)=117, a(4)=193`
--/
-
-namespace A251122.P290310084548491925
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [21, 40, 69, 117, 193] fun n a =>
-  4 * a (n - 1) - 5 * a (n - 2) + a (n - 3) + 2 * a (n - 4) - a (n - 5)
-
-end
-
-end A251122.P290310084548491925
-
-namespace A251122
-
-/-- `4*a(n-1)-5*a(n-2)+a(n-3)+2*a(n-4)-a(n-5)` -/
-def P290310084548491925.Spec : Prop :=
-  ∀ n, P290310084548491925.a n = A251122 (n + 1)
 
 end A251122
 

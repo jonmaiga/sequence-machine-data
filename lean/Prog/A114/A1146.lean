@@ -4475,25 +4475,25 @@ end A114644.P13783045182438484156
 /-!
 # A114646: Let M(n) be the n X n matrix m(i,j)=min(i,j) for 1<=i,j<=n then a(n) is the trace of M(n)^(-4).
 
-The programs for A114646, the canonical program `A114646.P8188597421172090499` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A114646 has offset 1).
+The programs for A114646, the canonical program `A114646.P16346989802634682708` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A114646 has offset 1).
 
 The definition of A114646 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A114646.P8188597421172090499
+/-! ## A114646.P16346989802634682708
 
-`a(n-1)+70` with `a(0)=1, a(1)=47`
+`2*a(n-1)-a(n-2)` with `a(0)=1, a(1)=47, a(2)=117`
 
 The canonical program, it is in `Seq.B000.C020`.
 -/
 
 namespace A114646
 
-/-- `a(n-1)+70` -/
-def P8188597421172090499.Spec : Prop :=
-  ∀ n, (P8188597421172090499.a n : ℤ) = A114646 (n + 1)
+/-- `2*a(n-1)-a(n-2)` -/
+def P16346989802634682708.Spec : Prop :=
+  ∀ n, P16346989802634682708.a n = A114646 (n + 1)
 
-theorem P8188597421172090499.correct : P8188597421172090499.Spec := by
+theorem P16346989802634682708.correct : P16346989802634682708.Spec := by
   intro n
   simp only [A114646, Nat.add_sub_cancel]
 
@@ -7930,25 +7930,25 @@ end A114697
 /-!
 # A114698: Let M(n) be the n X n matrix m(i,j)=min(i,j) for 1<=i,j<=n then a(n) is the trace of M(n)^(-3).
 
-The programs for A114698, the canonical program `A114698.P14662672217882295365` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A114698 has offset 1).
+The programs for A114698, the canonical program `A114698.P8723783333114730600` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A114698 has offset 1).
 
 The definition of A114698 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
-/-! ## A114698.P14662672217882295365
+/-! ## A114698.P8723783333114730600
 
-`floor(abs(20*n-ϕ))`
+`2*a(n-1)-a(n-2)` with `a(0)=1, a(1)=18, a(2)=38`
 
 The canonical program, it is in `Seq.B000.C020`.
 -/
 
 namespace A114698
 
-/-- `floor(abs(20*n-ϕ))` -/
-def P14662672217882295365.Spec : Prop :=
-  ∀ n, P14662672217882295365.a n = A114698 (n + 1)
+/-- `2*a(n-1)-a(n-2)` -/
+def P8723783333114730600.Spec : Prop :=
+  ∀ n, P8723783333114730600.a n = A114698 (n + 1)
 
-theorem P14662672217882295365.correct : P14662672217882295365.Spec := by
+theorem P8723783333114730600.correct : P8723783333114730600.Spec := by
   intro n
   simp only [A114698, Nat.add_sub_cancel]
 

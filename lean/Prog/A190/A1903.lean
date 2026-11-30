@@ -1924,14 +1924,14 @@ end A190321
 /-!
 # A190322: a(1) = 1, a(2) = 9, a(3) = 17; for n>3, a(n) = a(n-3) + 2.
 
-The programs for A190322, the canonical program `A190322.P16385312235646560525` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190322 has offset 1).
+The programs for A190322, the canonical program `A190322.P7184646243679616406` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190322 has offset 1).
 
-The definition of A190322 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-3)+2` (program `A190322.P16385312235646560525`, by `A190322.P16385312235646560525.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A190322 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-3)+2` (program `A190322.P7184646243679616406`, by `A190322.P7184646243679616406.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
-/-! ## A190322.P16385312235646560525
+/-! ## A190322.P7184646243679616406
 
-`a(n-3)+2` with `a(0)=1, a(1)=9, a(2)=17`
+`a(n-3)+2` with `a(0)=1, a(1)=9, a(2)=17, a(3)=3`
 
 The canonical program, it is in `Seq.B000.C032`.
 -/
@@ -1939,10 +1939,10 @@ The canonical program, it is in `Seq.B000.C032`.
 namespace A190322
 
 /-- `a(n-3)+2` -/
-def P16385312235646560525.Spec : Prop :=
-  ∀ n, (P16385312235646560525.a n : ℤ) = A190322 (n + 1)
+def P7184646243679616406.Spec : Prop :=
+  ∀ n, (P7184646243679616406.a n : ℤ) = A190322 (n + 1)
 
-theorem P16385312235646560525.correct : P16385312235646560525.Spec := by
+theorem P7184646243679616406.correct : P7184646243679616406.Spec := by
   intro n
   simp only [A190322, Nat.add_sub_cancel]
 

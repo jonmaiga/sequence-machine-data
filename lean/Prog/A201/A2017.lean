@@ -3143,6 +3143,25 @@ def P2522422933925837276.Spec : Prop :=
 
 end A201722
 
+/-! ## A201722.P8755741246545386823
+
+`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=4, a(1)=10, a(2)=20, a(3)=35, a(4)=56`
+
+The canonical program, it is in `Seq.B000.C034`.
+-/
+
+namespace A201722
+
+/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
+def P8755741246545386823.Spec : Prop :=
+  ∀ n, P8755741246545386823.a n = A201722 (n + 1)
+
+theorem P8755741246545386823.correct : P8755741246545386823.Spec := by
+  intro n
+  simp only [A201722, Nat.add_sub_cancel]
+
+end A201722
+
 /-! ## A201722.P15572440446936602254
 
 `floor(3*(sqrt(2)+n*sqrt(n²+3)))`
@@ -3163,25 +3182,6 @@ namespace A201722
 /-- `floor(3*(sqrt(2)+n*sqrt(n²+3)))` -/
 def P15572440446936602254.Spec : Prop :=
   ∀ n, P15572440446936602254.a n = A201722 (n + 1)
-
-end A201722
-
-/-! ## A201722.P8755741246545386823
-
-`3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=4, a(1)=10, a(2)=20, a(3)=35, a(4)=56`
-
-The canonical program, it is in `Seq.B000.C034`.
--/
-
-namespace A201722
-
-/-- `3*a(n-1)-3*a(n-2)+a(n-3)` -/
-def P8755741246545386823.Spec : Prop :=
-  ∀ n, P8755741246545386823.a n = A201722 (n + 1)
-
-theorem P8755741246545386823.correct : P8755741246545386823.Spec := by
-  intro n
-  simp only [A201722, Nat.add_sub_cancel]
 
 end A201722
 

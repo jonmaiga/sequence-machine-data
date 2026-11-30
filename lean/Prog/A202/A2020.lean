@@ -4549,6 +4549,21 @@ end A202062.P1805407975124007311
 The programs for A202063, there is no canonical definition to state claims against.
 -/
 
+/-! ## A202063.P15533587997705234594
+
+`A000720(A188815(n+1))`
+-/
+
+namespace A202063.P15533587997705234594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000720 (A188815 (n + 1)).toNat
+
+end
+
+end A202063.P15533587997705234594
+
 /-! ## A202063.P17609753060913991249
 
 `A187026(1+n)%A216876(n)`
@@ -4578,21 +4593,6 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A202063.P10860244939200751328
-
-/-! ## A202063.P15174641021279457979
-
-`A000720(A188815(1+n))`
--/
-
-namespace A202063.P15174641021279457979
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (A188815 (1 + n)).toNat
-
-end
-
-end A202063.P15174641021279457979
 
 /-! ## A202063.P9546333522479679282
 
@@ -4671,21 +4671,6 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A202063.P8959287221800362000
-
-/-! ## A202063.P3387793629190292572
-
-`A284114(A188815(n+1))`
--/
-
-namespace A202063.P3387793629190292572
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A284114 (A188815 (n + 1)).toNat
-
-end
-
-end A202063.P3387793629190292572
 
 /-!
 # A202064: Triangle T(n,k), read by rows, given by (2, -1/2, 1/2, 0, 0, 0, 0, 0, 0, 0, ...) DELTA (0, 1/2, -1/2, 0, 0, 0, 0, 0, 0, 0, ...) where DELTA is the operator defined in A084938.

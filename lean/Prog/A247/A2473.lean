@@ -1715,6 +1715,29 @@ def P10848985597005456182.Spec : Prop :=
 
 end A247322
 
+/-! ## A247322.P4566889979211443742
+
+`3*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=9`
+-/
+
+namespace A247322.P4566889979211443742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 5, 9] fun n a =>
+  3 * a (n - 2) + 2 * a (n - 3) - a (n - 4)
+
+end
+
+end A247322.P4566889979211443742
+
+namespace A247322
+
+/-- `3*a(n-2)+2*a(n-3)-a(n-4)` -/
+def P4566889979211443742.Spec : Prop :=
+  ∀ n, P4566889979211443742.a n = A247322 n
+
+end A247322
+
 /-! ## A247322.P359463048981580862
 
 `A247325(1+n)+A247325(n)`
@@ -1784,29 +1807,6 @@ def P15097816493593441431.Spec : Prop :=
 
 end A247322
 
-/-! ## A247322.P4566889979211443742
-
-`3*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=1, a(1)=2, a(2)=5, a(3)=9`
--/
-
-namespace A247322.P4566889979211443742
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 5, 9] fun n a =>
-  3 * a (n - 2) + 2 * a (n - 3) - a (n - 4)
-
-end
-
-end A247322.P4566889979211443742
-
-namespace A247322
-
-/-- `3*a(n-2)+2*a(n-3)-a(n-4)` -/
-def P4566889979211443742.Spec : Prop :=
-  ∀ n, P4566889979211443742.a n = A247322 n
-
-end A247322
-
 /-! ## A247322.P6891471376041404234
 
 `A247353(n)-A247354(n)`
@@ -1861,6 +1861,25 @@ The programs for A247323, the canonical program `A247323.P1959809033628123209` i
 The definition of A247323 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 351 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A247323.P1959809033628123209
+
+`3*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=1, a(1)=0, a(2)=1, a(3)=1`
+
+The canonical program, it is in `Seq.B000.C039`.
+-/
+
+namespace A247323
+
+/-- `3*a(n-2)+2*a(n-3)-a(n-4)` -/
+def P1959809033628123209.Spec : Prop :=
+  ∀ n, P1959809033628123209.a n = A247323 n
+
+theorem P1959809033628123209.correct : P1959809033628123209.Spec := by
+  intro n
+  simp only [A247323]
+
+end A247323
+
 /-! ## A247323.P2336865796786367530
 
 `ogf((-1+2x^2+x^3)/(-1+3x^2+2x^3-x^4))`
@@ -1881,25 +1900,6 @@ namespace A247323
 /-- `ogf((-1+2x^2+x^3)/(-1+3x^2+2x^3-x^4))` -/
 def P2336865796786367530.Spec : Prop :=
   ∀ n, P2336865796786367530.a n = A247323 n
-
-end A247323
-
-/-! ## A247323.P1959809033628123209
-
-`3*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=1, a(1)=0, a(2)=1, a(3)=1`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A247323
-
-/-- `3*a(n-2)+2*a(n-3)-a(n-4)` -/
-def P1959809033628123209.Spec : Prop :=
-  ∀ n, P1959809033628123209.a n = A247323 n
-
-theorem P1959809033628123209.correct : P1959809033628123209.Spec := by
-  intro n
-  simp only [A247323]
 
 end A247323
 
@@ -2287,6 +2287,25 @@ The programs for A247326, the canonical program `A247326.P3283791322204976538` i
 The definition of A247326 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 349 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A247326.P3283791322204976538
+
+`3*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=0, a(1)=0, a(2)=2, a(3)=2`
+
+The canonical program, it is in `Seq.B000.C039`.
+-/
+
+namespace A247326
+
+/-- `3*a(n-2)+2*a(n-3)-a(n-4)` -/
+def P3283791322204976538.Spec : Prop :=
+  ∀ n, P3283791322204976538.a n = A247326 n
+
+theorem P3283791322204976538.correct : P3283791322204976538.Spec := by
+  intro n
+  simp only [A247326]
+
+end A247326
+
 /-! ## A247326.P5507932105189099857
 
 `ogf((2x^2+2x^3)/(1-3x^2-2x^3+x^4))`
@@ -2307,25 +2326,6 @@ namespace A247326
 /-- `ogf((2x^2+2x^3)/(1-3x^2-2x^3+x^4))` -/
 def P5507932105189099857.Spec : Prop :=
   ∀ n, P5507932105189099857.a n = A247326 n
-
-end A247326
-
-/-! ## A247326.P3283791322204976538
-
-`3*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=0, a(1)=0, a(2)=2, a(3)=2`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A247326
-
-/-- `3*a(n-2)+2*a(n-3)-a(n-4)` -/
-def P3283791322204976538.Spec : Prop :=
-  ∀ n, P3283791322204976538.a n = A247326 n
-
-theorem P3283791322204976538.correct : P3283791322204976538.Spec := by
-  intro n
-  simp only [A247326]
 
 end A247326
 
@@ -5055,6 +5055,25 @@ The programs for A247355, the canonical program `A247355.P3536291591416333867` i
 The definition of A247355 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 349 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
+/-! ## A247355.P3536291591416333867
+
+`3*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3`
+
+The canonical program, it is in `Seq.B000.C039`.
+-/
+
+namespace A247355
+
+/-- `3*a(n-2)+2*a(n-3)-a(n-4)` -/
+def P3536291591416333867.Spec : Prop :=
+  ∀ n, P3536291591416333867.a n = A247355 n
+
+theorem P3536291591416333867.correct : P3536291591416333867.Spec := by
+  intro n
+  simp only [A247355]
+
+end A247355
+
 /-! ## A247355.P9434666035483497475
 
 `ogf((x+2x^2)/(1-3x^2-2x^3+x^4))`
@@ -5075,25 +5094,6 @@ namespace A247355
 /-- `ogf((x+2x^2)/(1-3x^2-2x^3+x^4))` -/
 def P9434666035483497475.Spec : Prop :=
   ∀ n, P9434666035483497475.a n = A247355 n
-
-end A247355
-
-/-! ## A247355.P3536291591416333867
-
-`3*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=0, a(1)=1, a(2)=2, a(3)=3`
-
-The canonical program, it is in `Seq.B000.C039`.
--/
-
-namespace A247355
-
-/-- `3*a(n-2)+2*a(n-3)-a(n-4)` -/
-def P3536291591416333867.Spec : Prop :=
-  ∀ n, P3536291591416333867.a n = A247355 n
-
-theorem P3536291591416333867.correct : P3536291591416333867.Spec := by
-  intro n
-  simp only [A247355]
 
 end A247355
 

@@ -1734,6 +1734,29 @@ theorem P17847171103477517914.correct : P17847171103477517914.Spec := by
 
 end A282123
 
+/-! ## A282123.P5300850959341648238
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=3, a(2)=6, a(3)=15`
+-/
+
+namespace A282123.P5300850959341648238
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 6, 15] fun n a =>
+  5 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A282123.P5300850959341648238
+
+namespace A282123
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P5300850959341648238.Spec : Prop :=
+  ∀ n, P5300850959341648238.a n = A282123 n
+
+end A282123
+
 /-! ## A282123.P7916279688204022492
 
 `4*a(n-2)+n%2+2` with `a(0)=1, a(1)=3`
@@ -1800,29 +1823,6 @@ namespace A282123
 /-- `4*a(n-2)+2-floor(tan(3)^n)` -/
 def P13649984649553635690.Spec : Prop :=
   ∀ n, P13649984649553635690.a n = A282123 n
-
-end A282123
-
-/-! ## A282123.P5620133338356784734
-
-`3-(a(n-1)%2-4*a(n-2))` with `a(0)=1, a(1)=3`
--/
-
-namespace A282123.P5620133338356784734
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3] fun n a =>
-  3 - (Int.tmod (a (n - 1)) 2 - 4 * a (n - 2))
-
-end
-
-end A282123.P5620133338356784734
-
-namespace A282123
-
-/-- `3-(a(n-1)%2-4*a(n-2))` -/
-def P5620133338356784734.Spec : Prop :=
-  ∀ n, P5620133338356784734.a n = A282123 n
 
 end A282123
 
@@ -2211,6 +2211,29 @@ def P10214142828902053638.Spec : Prop :=
 theorem P10214142828902053638.correct : P10214142828902053638.Spec := by
   intro n
   simp only [A282124]
+
+end A282124
+
+/-! ## A282124.P17681400268527098839
+
+`5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=3, a(2)=3, a(3)=15`
+-/
+
+namespace A282124.P17681400268527098839
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 3, 3, 15] fun n a =>
+  5 * a (n - 2) - 4 * a (n - 4)
+
+end
+
+end A282124.P17681400268527098839
+
+namespace A282124
+
+/-- `5*a(n-2)-4*a(n-4)` -/
+def P17681400268527098839.Spec : Prop :=
+  ∀ n, P17681400268527098839.a n = A282124 n
 
 end A282124
 
@@ -2631,29 +2654,6 @@ namespace A282124
 /-- `A152046(n+2)-A167193(n+1)` -/
 def P12878415954951804146.Spec : Prop :=
   ∀ n, P12878415954951804146.a n = A282124 n
-
-end A282124
-
-/-! ## A282124.P5430697160826348301
-
-`A167167(n+2)-A167193(n+1)`
--/
-
-namespace A282124.P5430697160826348301
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A167167 (n + 2) - A167193 (n + 1)
-
-end
-
-end A282124.P5430697160826348301
-
-namespace A282124
-
-/-- `A167167(n+2)-A167193(n+1)` -/
-def P5430697160826348301.Spec : Prop :=
-  ∀ n, P5430697160826348301.a n = A282124 n
 
 end A282124
 
