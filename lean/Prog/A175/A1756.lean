@@ -108,6 +108,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -13249,6 +13250,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A175683.P3066899177973660948
+
+/-!
+# A175684: a(0)=11, then a(n) is the smallest prime p not already used such that (first two digits of p) = (last two digits of a(n-1)).
+
+The programs for A175684, there is no canonical definition to state claims against.
+-/
+
+/-! ## A175684.P5518737988148222916
+
+`A381130(A292125(n+1))`
+-/
+
+namespace A175684.P5518737988148222916
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381130 (A292125 (n + 1)).toNat
+
+end
+
+end A175684.P5518737988148222916
+
+/-! ## A175684.P17015240146978928754
+
+`A381130(n+1)%A074978(n+5)`
+-/
+
+namespace A175684.P17015240146978928754
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A381130 (n + 1)) (A074978 (n + 5))
+
+end
+
+end A175684.P17015240146978928754
 
 /-!
 # A175685: Array a(n,m) = Sum_{j=floor((n-1)/2)-m..floor(n-1)/2} binomial(n-j-1,j) read by antidiagonals.

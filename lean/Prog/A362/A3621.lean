@@ -76,7 +76,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -1659,6 +1658,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A362141.P13780895970845601513
+
+/-!
+# A362142: Triangle read by rows: T(n,k) is the maximum number of ways in which a set of integer-sided squares can tile an n X k rectangle, 0 <= k <= n.
+
+The programs for A362142, there is no canonical definition to state claims against.
+-/
+
+/-! ## A362142.P5627599430404025370
+
+`A281687(A294761(n))%A371165(3*(n+1))`
+-/
+
+namespace A362142.P5627599430404025370
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A281687 (A294761 n).toNat) (A371165 (3 * (n + 1)))
+
+end
+
+end A362142.P5627599430404025370
 
 /-!
 # A362143: Maximum number of ways in which a set of integer-sided squares can tile an n X n square.
@@ -3940,6 +3960,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A362188.P18051342369095337358
+
+/-!
+# A362191: Lexicographically earliest sequence of distinct nonnegative integers having the same concatenation of digits as the sequence 2^a(n).
+
+The programs for A362191, there is no canonical definition to state claims against.
+-/
+
+/-! ## A362191.P3454201205597937853
+
+`A362202(A043318(n+1))`
+-/
+
+namespace A362191.P3454201205597937853
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362202 (A043318 (n + 1)).toNat
+
+end
+
+end A362191.P3454201205597937853
+
+/-! ## A362191.P7961486977909057407
+
+`A090107(A362202(n+1))`
+-/
+
+namespace A362191.P7961486977909057407
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090107 (A362202 (n + 1)).toNat
+
+end
+
+end A362191.P7961486977909057407
 
 /-!
 # A362192: A variant of payphone permutations: given a circular booth with n payphones, one of which is already occupied, a(n) is the number ways for n-1 people to choose the payphones in order, where each person chooses an unoccupied payphone such that the closest occupied payphone is as distant as possible.

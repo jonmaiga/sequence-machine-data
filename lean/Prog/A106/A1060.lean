@@ -106,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -741,6 +742,87 @@ def P18326158017967778399.Spec : Prop :=
   ∀ n, P18326158017967778399.a n = A106002 (n + 1)
 
 end A106002
+
+/-!
+# A106004: First monotonically increasing sequence such that erasing the first and last digit of each term and concatenating what is left results in the concatenation of all terms of the sequence.
+
+The programs for A106004, there is no canonical definition to state claims against.
+-/
+
+/-! ## A106004.P182843955831629471
+
+`A106003(xor(10, A005351(n)))`
+-/
+
+namespace A106004.P182843955831629471
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106003 (Int.xor 10 (A005351 n)).toNat
+
+end
+
+end A106004.P182843955831629471
+
+/-! ## A106004.P14794963449078241768
+
+`abs(A001489(A106003(n+10)))`
+-/
+
+namespace A106004.P14794963449078241768
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |A001489 (A106003 (n + 10)).toNat|
+
+end
+
+end A106004.P14794963449078241768
+
+/-! ## A106004.P10912262391913581797
+
+`A001281(2*A106003(n+10))`
+-/
+
+namespace A106004.P10912262391913581797
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001281 (2 * A106003 (n + 10)).toNat
+
+end
+
+end A106004.P10912262391913581797
+
+/-! ## A106004.P15816790864014301455
+
+`A002264(3*A106003(n+10))`
+-/
+
+namespace A106004.P15816790864014301455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002264 (3 * A106003 (n + 10)).toNat
+
+end
+
+end A106004.P15816790864014301455
+
+/-! ## A106004.P16007294325083691973
+
+`A004442(xor(1, A106003(n+10)))`
+-/
+
+namespace A106004.P16007294325083691973
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004442 (Int.xor 1 (A106003 (n + 10))).toNat
+
+end
+
+end A106004.P16007294325083691973
 
 /-!
 # A106005: Fibonacci sequence (mod 15).

@@ -28,6 +28,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -614,6 +615,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318912.P17935713620448494368
+
+/-!
+# A318913: Expansion of e.g.f. Product_{k>=1} 1/(1 - x^prime(k))^(1/prime(k)).
+
+The programs for A318913, there is no canonical definition to state claims against.
+-/
+
+/-! ## A318913.P4046061854686094724
+
+`A333921(A327940(n))`
+-/
+
+namespace A318913.P4046061854686094724
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333921 (A327940 n).toNat
+
+end
+
+end A318913.P4046061854686094724
+
+/-! ## A318913.P8944968392396298790
+
+`A188134(4*A327940(n))`
+-/
+
+namespace A318913.P8944968392396298790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A188134 (4 * A327940 n).toNat
+
+end
+
+end A318913.P8944968392396298790
+
+/-! ## A318913.P10512070417373589167
+
+`A327940(n)+A010051(A002293(n))`
+-/
+
+namespace A318913.P10512070417373589167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327940 n + A010051 (A002293 n).toNat
+
+end
+
+end A318913.P10512070417373589167
+
+/-! ## A318913.P1986630096221881178
+
+`A327940(n)+A122840(A005388(n))`
+-/
+
+namespace A318913.P1986630096221881178
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327940 n + A122840 (A005388 n).toNat
+
+end
+
+end A318913.P1986630096221881178
 
 /-!
 # A318915: Number of joining pairs of integer partitions of n.
@@ -2375,6 +2442,120 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A318932.P15675351356520363902
+
+/-!
+# A318933: For the n-th number k = A318932(n) such that the Diophantine equation y^2 - k = x^3 has a solution, a(n) gives the number of solutions.
+
+The programs for A318933, there is no canonical definition to state claims against.
+-/
+
+/-! ## A318933.P14127776004604702360
+
+`A001222(3^A134108(A318932(n+1)))`
+-/
+
+namespace A318933.P14127776004604702360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A134108 (A318932 (n + 1)).toNat : ℤ))).toNat
+
+end
+
+end A318933.P14127776004604702360
+
+/-! ## A318933.P17179192880986611798
+
+`∑{d}[3^A134108(A318932(1+n)), A001221(#)]`
+-/
+
+namespace A318933.P17179192880986611798
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (3 : ℚ) ^ (A134108 (A318932 (1 + n)).toNat : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (SequenceMachineLib.roundAway (f1 n)).natAbs, A001221 d
+
+end
+
+end A318933.P17179192880986611798
+
+/-! ## A318933.P11674686649158372808
+
+`A134108(A318932(1+n))%A155933(A151707(n))`
+-/
+
+namespace A318933.P11674686649158372808
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A134108 (A318932 (1 + n)).toNat) (A155933 (A151707 n).toNat)
+
+end
+
+end A318933.P11674686649158372808
+
+/-! ## A318933.P5148078685866186862
+
+`A134108(A318932(n+1)^A178334(n))`
+-/
+
+namespace A318933.P5148078685866186862
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134108 (SequenceMachineLib.roundAway ((A318932 (n + 1) : ℚ) ^ (A178334 n : ℤ))).toNat
+
+end
+
+end A318933.P5148078685866186862
+
+/-! ## A318933.P6423391558257810203
+
+`A175087(A175085(n+1))+A134108(A318932(n+1))`
+-/
+
+namespace A318933.P6423391558257810203
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175087 (A175085 (n + 1)).toNat + A134108 (A318932 (n + 1)).toNat
+
+end
+
+end A318933.P6423391558257810203
+
+/-! ## A318933.P14219208790140146222
+
+`A134108(A318932(n+1))+A000038(A267446(n))`
+-/
+
+namespace A318933.P14219208790140146222
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134108 (A318932 (n + 1)).toNat + A000038 (A267446 n).toNat
+
+end
+
+end A318933.P14219208790140146222
+
+/-! ## A318933.P11467418508358368768
+
+`A001065(A014442(n+1))*A134108(A318932(n+1))`
+-/
+
+namespace A318933.P11467418508358368768
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001065 (A014442 (n + 1)).toNat * A134108 (A318932 (n + 1)).toNat
+
+end
+
+end A318933.P11467418508358368768
 
 /-!
 # A318934: Numbers whose binary expansion begins with exactly two 1's.

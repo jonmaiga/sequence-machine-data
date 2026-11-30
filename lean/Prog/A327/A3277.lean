@@ -1819,6 +1819,72 @@ end
 end A327708.P16067805978932929917
 
 /-!
+# A327710: Number of compositions of n into distinct parts such that the difference between any two parts is at least two.
+
+The programs for A327710, there is no canonical definition to state claims against.
+-/
+
+/-! ## A327710.P8096609610601953603
+
+`A339101(A187829(n+1)+2)`
+-/
+
+namespace A327710.P8096609610601953603
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339101 (A187829 (n + 1) + 2).toNat
+
+end
+
+end A327710.P8096609610601953603
+
+/-! ## A327710.P15953385632244761066
+
+`A339101(n+3)%A333218(3*n+5)`
+-/
+
+namespace A327710.P15953385632244761066
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A339101 (n + 3)) (A333218 (3 * n + 5))
+
+end
+
+end A327710.P15953385632244761066
+
+/-! ## A327710.P17452570679308854761
+
+`A339101(n+3)^A243712(A048625(n))`
+-/
+
+namespace A327710.P17452570679308854761
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A339101 (n + 3) : ℚ) ^ (A243712 (A048625 n).toNat : ℤ)
+
+end
+
+end A327710.P17452570679308854761
+
+/-! ## A327710.P10804067512638640153
+
+`A339101(n+3)%A010063(A056606(n))`
+-/
+
+namespace A327710.P10804067512638640153
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A339101 (n + 3)) (A010063 (A056606 n).toNat)
+
+end
+
+end A327710.P10804067512638640153
+
+/-!
 # A327711: Sum of multinomials M(n-k; p_1-1, ..., p_k-1), where p = (p_1, ..., p_k) ranges over all partitions of n (k is a partition length).
 
 The programs for A327711, there is no canonical definition to state claims against.

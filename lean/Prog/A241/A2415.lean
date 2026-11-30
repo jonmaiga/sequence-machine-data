@@ -71,6 +71,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -6586,6 +6587,87 @@ def P2375793617947402193.Spec : Prop :=
   ∀ n, (P2375793617947402193.a n : ℤ) = A241557 (n + 1)
 
 end A241557
+
+/-!
+# A241558: Smallest part of the symmetric representation of sigma(n).
+
+The programs for A241558, there is no canonical definition to state claims against.
+-/
+
+/-! ## A241558.P17308590139791561267
+
+`A295422(A318809(2*n+1)+n)`
+-/
+
+namespace A241558.P17308590139791561267
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295422 (A318809 (2 * n + 1) + (n : ℤ)).toNat
+
+end
+
+end A241558.P17308590139791561267
+
+/-! ## A241558.P3618690939582137289
+
+`A295422(n+1)%A334268(n+4)`
+-/
+
+namespace A241558.P3618690939582137289
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A295422 (n + 1)) (A334268 (n + 4))
+
+end
+
+end A241558.P3618690939582137289
+
+/-! ## A241558.P5760876689439082214
+
+`and(A295422(n+1), A387415(n+1))`
+-/
+
+namespace A241558.P5760876689439082214
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A295422 (n + 1)) (A387415 (n + 1))
+
+end
+
+end A241558.P5760876689439082214
+
+/-! ## A241558.P17728780028279796569
+
+`and(A295422(n+1), A387418(n+1))`
+-/
+
+namespace A241558.P17728780028279796569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A295422 (n + 1)) (A387418 (n + 1))
+
+end
+
+end A241558.P17728780028279796569
+
+/-! ## A241558.P14104646210833629453
+
+`A295422(n+1)+A000007(A286542(n))`
+-/
+
+namespace A241558.P14104646210833629453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295422 (n + 1) + A000007 (A286542 n).toNat
+
+end
+
+end A241558.P14104646210833629453
 
 /-!
 # A241559: Largest part of the symmetric representation of sigma(n).

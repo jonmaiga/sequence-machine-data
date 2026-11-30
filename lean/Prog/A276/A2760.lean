@@ -31,6 +31,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
@@ -105,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2782,6 +2784,42 @@ def P13028568389903638636.Spec : Prop :=
   ∀ n, P13028568389903638636.a n = (A276019 n : ℚ)
 
 end A276019
+
+/-!
+# A276022: n^2 * a(n) = 3*(5*n^2 - 5*n + 2) * a(n-1) - 16*(5*n^2 - 10*n + 6) * a(n-2) + 36*(5*n^2 - 15*n + 12) * a(n-3) - 144*(n-2)^2 * a(n-4), with a(0)=1, a(1)=6, a(2)=30, a(3)=144.
+
+The programs for A276022, there is no canonical definition to state claims against.
+-/
+
+/-! ## A276022.P7731018972969851429
+
+`A028310((n+1)*A202834(n))`
+-/
+
+namespace A276022.P7731018972969851429
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 ((n + 1 : ℤ) * A202834 n).toNat
+
+end
+
+end A276022.P7731018972969851429
+
+/-! ## A276022.P5038949585933416345
+
+`A023443((n+1)*A202834(n)+1)`
+-/
+
+namespace A276022.P5038949585933416345
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 ((n + 1 : ℤ) * A202834 n + 1).toNat
+
+end
+
+end A276022.P5038949585933416345
 
 /-!
 # A276024: Number of positive subset sums of integer partitions of n.

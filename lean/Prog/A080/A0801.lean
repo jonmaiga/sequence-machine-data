@@ -3949,6 +3949,27 @@ def P2126571215121049850.Spec : Prop :=
 end A080116
 
 /-!
+# A080117: Binary encoding of quadratic residue set formed for n-th prime, coerced to "complementarily symmetric binary sequence" with A080261 if the prime is of the form 4k+1.
+
+The programs for A080117, there is no canonical definition to state claims against.
+-/
+
+/-! ## A080117.P17020688456396598377
+
+`A000027(A080118(n+1))`
+-/
+
+namespace A080117.P17020688456396598377
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A080118 (n + 1)).toNat
+
+end
+
+end A080117.P17020688456396598377
+
+/-!
 # A080118: Intersection of A080117 and A014486.
 
 The programs for A080118, there is no canonical definition to state claims against.

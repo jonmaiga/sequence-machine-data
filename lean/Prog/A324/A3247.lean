@@ -62,6 +62,7 @@ import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
+import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
@@ -673,6 +674,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A324705.P563588018621416235
+
+/-!
+# A324706: The sum of the tri-unitary divisors of n.
+
+The programs for A324706, there is no canonical definition to state claims against.
+-/
+
+/-! ## A324706.P9547685122323988576
+
+`A118759(and(A049417(n+1), A331110(n+1)))`
+-/
+
+namespace A324706.P9547685122323988576
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (Int.land (A049417 (n + 1)) (A331110 (n + 1))).toNat
+
+end
+
+end A324706.P9547685122323988576
+
+/-! ## A324706.P13486821035469655124
+
+`A216455(and(A049417(n+1), A331110(n+1)))`
+-/
+
+namespace A324706.P13486821035469655124
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216455 (Int.land (A049417 (n + 1)) (A331110 (n + 1))).toNat
+
+end
+
+end A324706.P13486821035469655124
+
+/-! ## A324706.P3450582980501701141
+
+`A000196(and(A049417(n+1), A331110(n+1))²)`
+-/
+
+namespace A324706.P3450582980501701141
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (Int.land (A049417 (n + 1)) (A331110 (n + 1)) ^ 2).toNat
+
+end
+
+end A324706.P3450582980501701141
+
+/-! ## A324706.P3000774139403048544
+
+`A120423(and(A049417(n+1), A331110(n+1))²)`
+-/
+
+namespace A324706.P3000774139403048544
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120423 (Int.land (A049417 (n + 1)) (A331110 (n + 1)) ^ 2).toNat
+
+end
+
+end A324706.P3000774139403048544
+
+/-! ## A324706.P16159164915553236682
+
+`A000267(and(A049417(n+1), A331110(n+1))²)/2`
+-/
+
+namespace A324706.P16159164915553236682
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000267 (Int.land (A049417 (n + 1)) (A331110 (n + 1)) ^ 2).toNat : ℚ) / 2
+
+end
+
+end A324706.P16159164915553236682
 
 /-!
 # A324708: Lesser of tri-unitary amicable numbers pair: numbers (m, n) such that tsigma(m) = tsigma(n) = m + n, where tsigma(n) is the sum of the tri-unitary divisors of n (A324706).

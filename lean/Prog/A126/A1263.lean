@@ -5180,6 +5180,42 @@ end
 end A126340.P15911537242204135432
 
 /-!
+# A126341: Numerators of the limit of coefficients of q in { [x^n] W(x,q) } when read backward from [q^(n*(n-1)/2)] to [q^(n*(n-1)/2 - (n-1))], where W satisfies: W(x,q) = exp( q*x*W(q*x,q) ).
+
+The programs for A126341, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126341.P13202716813317506824
+
+`A090395(A126343(n+1))%A126343(3*n+5)`
+-/
+
+namespace A126341.P13202716813317506824
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A090395 (A126343 (n + 1)).toNat) (A126343 (3 * n + 5))
+
+end
+
+end A126341.P13202716813317506824
+
+/-! ## A126341.P4357800682459060360
+
+`A090395(A126343(n+1)%A090382(n+3))`
+-/
+
+namespace A126341.P4357800682459060360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090395 (Int.tmod (A126343 (n + 1)) (A090382 (n + 3))).toNat
+
+end
+
+end A126341.P4357800682459060360
+
+/-!
 # A126344: Column 1 of triangle A126343.
 
 The programs for A126344, there is no canonical definition to state claims against.

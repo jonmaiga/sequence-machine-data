@@ -5648,6 +5648,87 @@ end
 end A376681.P151944042269046496
 
 /-!
+# A376682: Array read by antidiagonals downward where A(n,k) is the n-th term of the k-th differences of the noncomposite numbers (A008578).
+
+The programs for A376682, there is no canonical definition to state claims against.
+-/
+
+/-! ## A376682.P1714652571165712848
+
+`A350004(n)%A002764(n)`
+-/
+
+namespace A376682.P1714652571165712848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A350004 n) (A002764 n)
+
+end
+
+end A376682.P1714652571165712848
+
+/-! ## A376682.P5350140768328628670
+
+`A350004(n)+A000007(A003520(n))`
+-/
+
+namespace A376682.P5350140768328628670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350004 n + A000007 (A003520 n).toNat
+
+end
+
+end A376682.P5350140768328628670
+
+/-! ## A376682.P388714587045085284
+
+`A350004(n)+A000007(A050112(n+1))`
+-/
+
+namespace A376682.P388714587045085284
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350004 n + A000007 (A050112 (n + 1)).toNat
+
+end
+
+end A376682.P388714587045085284
+
+/-! ## A376682.P1181433537754425286
+
+`A350004(n)+A000038(A056798(n+1))`
+-/
+
+namespace A376682.P1181433537754425286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350004 n + A000038 (A056798 (n + 1)).toNat
+
+end
+
+end A376682.P1181433537754425286
+
+/-! ## A376682.P2120941225151141996
+
+`A350004(n)+A000035(A118921(n+1))`
+-/
+
+namespace A376682.P2120941225151141996
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350004 n + A000035 (A118921 (n + 1)).toNat
+
+end
+
+end A376682.P2120941225151141996
+
+/-!
 # A376683: Antidiagonal-sums of the array A376682(n,k) = n-th term of the k-th differences of the noncomposite numbers (A008578).
 
 The programs for A376683, there is no canonical definition to state claims against.

@@ -68,6 +68,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -99,6 +100,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -6676,6 +6678,27 @@ end
 end A130554.P3882000543921182052
 
 /-!
+# A130555: Numbers that are sums of sixth powers of two distinct primes.
+
+The programs for A130555, there is no canonical definition to state claims against.
+-/
+
+/-! ## A130555.P10627256767135827760
+
+`A329515(A000217(n))*A351194(A339116(n+2))`
+-/
+
+namespace A130555.P10627256767135827760
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329515 (A000217 n).toNat * A351194 (A339116 (n + 2)).toNat
+
+end
+
+end A130555.P10627256767135827760
+
+/-!
 # A130556: A model of the atomic nucleus (Shell model of nucleus). A triangle.
 
 The programs for A130556, there is no canonical definition to state claims against.
@@ -10874,6 +10897,42 @@ def P14271629635944072003.Spec : Prop :=
   ∀ n, P14271629635944072003.a n = A130587 n
 
 end A130587
+
+/-!
+# A130588: Integers which are not the sum of a 3-almost prime and a prime.
+
+The programs for A130588, there is no canonical definition to state claims against.
+-/
+
+/-! ## A130588.P15601423920191531393
+
+`A064653(A076084(n+2))`
+-/
+
+namespace A130588.P15601423920191531393
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064653 (A076084 (n + 2)).toNat
+
+end
+
+end A130588.P15601423920191531393
+
+/-! ## A130588.P17156444503588246795
+
+`A351870(A064653(n+2))`
+-/
+
+namespace A130588.P17156444503588246795
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351870 (A064653 (n + 2)).toNat
+
+end
+
+end A130588.P17156444503588246795
 
 /-!
 # A130589: a(n) = F(F(n)-1), where F(n) = A000045(n) (the Fibonacci numbers).

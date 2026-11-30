@@ -44,6 +44,7 @@ import Seq.B005.C001
 import Seq.B005.C003
 import Seq.B010.C000
 import Seq.Opaque.C000
+import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
@@ -59,6 +60,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C021
+import SequenceMachineLib.Triangle
 
 /-!
 # A207700: Number of n X 5 0..1 arrays avoiding 0 0 0 and 0 1 0 horizontally and 0 0 1 and 1 1 0 vertically.
@@ -1610,6 +1612,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207716.P4204908203530587320
+
+/-!
+# A207717: T(n,k)=Number of nXk 0..1 arrays avoiding 0 0 0 and 0 0 1 horizontally and 0 0 1 and 1 0 0 vertically.
+
+The programs for A207717, there is no canonical definition to state claims against.
+-/
+
+/-! ## A207717.P6660535823261390220
+
+`A208369(n+1)%A034316(n)`
+-/
+
+namespace A207717.P6660535823261390220
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A208369 (n + 1)) (A034316 n)
+
+end
+
+end A207717.P6660535823261390220
+
+/-! ## A207717.P4219744935719831978
+
+`A208369(ceil(sqrt(A157615(n+1))))`
+-/
+
+namespace A207717.P4219744935719831978
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A208369 ⌈Real.sqrt (A157615 (n + 1) : ℝ)⌉.toNat
+
+end
+
+end A207717.P4219744935719831978
+
+/-! ## A207717.P17530765654799573383
+
+`A208369(n+1)+A132748((8*n)²+1)`
+-/
+
+namespace A207717.P17530765654799573383
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A208369 (n + 1) + A132748 ((8 * n) ^ 2 + 1)
+
+end
+
+end A207717.P17530765654799573383
+
+/-! ## A207717.P6835418034892950575
+
+`col(A208369(n+1)+A185253(2*n+1))`
+-/
+
+namespace A207717.P6835418034892950575
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triCol (A208369 (n + 1) + A185253 (2 * n + 1)).toNat
+
+end
+
+end A207717.P6835418034892950575
 
 /-!
 # A207718: Number of 3 X n 0..1 arrays avoiding 0 0 0 and 0 0 1 horizontally and 0 0 1 and 1 0 0 vertically.

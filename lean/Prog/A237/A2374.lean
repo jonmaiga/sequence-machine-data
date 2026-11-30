@@ -48,6 +48,7 @@ import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
@@ -90,6 +91,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -3207,6 +3209,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A237432.P2439309616959150655
+
+/-!
+# A237433: Canonical index of prime signature of n.
+
+The programs for A237433, there is no canonical definition to state claims against.
+-/
+
+/-! ## A237433.P2803128534746979085
+
+`A236515(A083260(n+1))+A000038(A130714(n+1))`
+-/
+
+namespace A237433.P2803128534746979085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236515 (A083260 (n + 1)).toNat + A000038 (A130714 (n + 1)).toNat
+
+end
+
+end A237433.P2803128534746979085
+
+/-! ## A237433.P18335129342780586893
+
+`A236515(A083260(1+n))%A239624(n)`
+-/
+
+namespace A237433.P18335129342780586893
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A236515 (A083260 (1 + n)).toNat) (A239624 n)
+
+end
+
+end A237433.P18335129342780586893
+
+/-! ## A237433.P2086920293107632340
+
+`A236515(A083260(n+1))^A139818(A333175(2*n+1))`
+-/
+
+namespace A237433.P2086920293107632340
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A236515 (A083260 (n + 1)).toNat : ℚ) ^ (A139818 (A333175 (2 * n + 1)).toNat : ℤ)
+
+end
+
+end A237433.P2086920293107632340
+
+/-! ## A237433.P11942224160110864787
+
+`A236515(A083260(n+1))+A000038(A325233(n+1))`
+-/
+
+namespace A237433.P11942224160110864787
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236515 (A083260 (n + 1)).toNat + A000038 (A325233 (n + 1)).toNat
+
+end
+
+end A237433.P11942224160110864787
+
+/-! ## A237433.P13333668318050052829
+
+`A033999(A084922(n+4))*A236515(A083260(n+1))`
+-/
+
+namespace A237433.P13333668318050052829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033999 (A084922 (n + 4)).toNat * A236515 (A083260 (n + 1)).toNat
+
+end
+
+end A237433.P13333668318050052829
 
 /-!
 # A237435: Analog of A237434 for 16-tuples.

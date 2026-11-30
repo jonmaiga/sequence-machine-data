@@ -59,13 +59,13 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
-import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -1559,6 +1559,162 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A323829.P18246401411788493584
+
+/-!
+# A323832: Start with n and repeatedly double it and apply the "repeatedly delete any run of identical digits" operation described in A323830; a(n) is the number of steps needed to reach one of 0, 1, or 5, or -1 if none of these three numbers is ever reached.
+
+The programs for A323832, there is no canonical definition to state claims against.
+-/
+
+/-! ## A323832.P17617080191543500929
+
+`A306384(n)%A302024(A299287(n))`
+-/
+
+namespace A323832.P17617080191543500929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A306384 n) (A302024 (A299287 n).toNat)
+
+end
+
+end A323832.P17617080191543500929
+
+/-! ## A323832.P13675586197851968554
+
+`A306384(n)+A007949(A306390(n+3))`
+-/
+
+namespace A323832.P13675586197851968554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306384 n + A007949 (A306390 (n + 3)).toNat
+
+end
+
+end A323832.P13675586197851968554
+
+/-! ## A323832.P5329882837552644403
+
+`A306384(n)/A285572(A306390(n+3)²)`
+-/
+
+namespace A323832.P5329882837552644403
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A306384 n : ℚ) / (A285572 (A306390 (n + 3) ^ 2).toNat : ℚ)
+
+end
+
+end A323832.P5329882837552644403
+
+/-! ## A323832.P11655167826246824478
+
+`A306384(n)-A333146(A306390(n+3)+1)`
+-/
+
+namespace A323832.P11655167826246824478
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306384 n - A333146 (A306390 (n + 3) + 1).toNat
+
+end
+
+end A323832.P11655167826246824478
+
+/-! ## A323832.P5887326362750598147
+
+`A306384(n)+A000035(A364710(n+1))`
+-/
+
+namespace A323832.P5887326362750598147
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306384 n + A000035 (A364710 (n + 1)).toNat
+
+end
+
+end A323832.P5887326362750598147
+
+/-! ## A323832.P14923714357859410620
+
+`A306384(n)+A000007(A106595(n+3))`
+-/
+
+namespace A323832.P14923714357859410620
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306384 n + A000007 (A106595 (n + 3)).toNat
+
+end
+
+end A323832.P14923714357859410620
+
+/-! ## A323832.P16126195997563378283
+
+`A306363(A306390(n+6))*A306384(n)`
+-/
+
+namespace A323832.P16126195997563378283
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306363 (A306390 (n + 6)).toNat * A306384 n
+
+end
+
+end A323832.P16126195997563378283
+
+/-! ## A323832.P13917572819698820589
+
+`A306384(n)+A008966(A175200(3*n+5))`
+-/
+
+namespace A323832.P13917572819698820589
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306384 n + A008966 (A175200 (3 * n + 5)).toNat
+
+end
+
+end A323832.P13917572819698820589
+
+/-! ## A323832.P3684009295279368558
+
+`A306384(n)/A306408(A306390(n+7))`
+-/
+
+namespace A323832.P3684009295279368558
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A306384 n : ℚ) / (A306408 (A306390 (n + 7)).toNat : ℚ)
+
+end
+
+end A323832.P3684009295279368558
+
+/-! ## A323832.P10689747169751170114
+
+`A057427(A214248(3*(n+1)))*A306384(n)`
+-/
+
+namespace A323832.P10689747169751170114
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A214248 (3 * (n + 1))).toNat * A306384 n
+
+end
+
+end A323832.P10689747169751170114
 
 /-!
 # A323833: A Seidel matrix A(n,k) read by antidiagonals upwards.

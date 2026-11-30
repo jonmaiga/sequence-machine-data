@@ -4303,6 +4303,48 @@ end
 end A078281.P808924861145810315
 
 /-!
+# A078282: a(1) = 1, a(n) is the smallest multiple of n which begins with a(n-1) and is greater than a(n-1).
+
+The programs for A078282, there is no canonical definition to state claims against.
+-/
+
+/-! ## A078282.P7817301712585718875
+
+`A214437(n+1)^gcd(11, n)`
+-/
+
+namespace A078282.P7817301712585718875
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A214437 (n + 1) ^ Nat.gcd 11 n
+
+end
+
+end A078282.P7817301712585718875
+
+/-! ## A078282.P15837259459192580030
+
+`A214437(∏{p}[n+1, #]^∏{e}[n+1, #])`
+-/
+
+namespace A078282.P15837259459192580030
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A214437 ((∏ p ∈ Nat.primeFactors (f1 n), p) ^ (∏ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p))
+
+end
+
+end A078282.P15837259459192580030
+
+/-!
 # A078283: a(1) = 1, a(n) is the smallest multiple of n which is obtained by inserting/prefixing or suffixing at least one digit in a(n-1).
 
 The programs for A078283, there is no canonical definition to state claims against.
@@ -4650,6 +4692,48 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A078290.P14051684033030191498
+
+/-!
+# A078292: Least nontrivial multiple of the n-th prime beginning with 8.
+
+The programs for A078292, there is no canonical definition to state claims against.
+-/
+
+/-! ## A078292.P15129994863650659335
+
+`A082798(p?[A229300(n+1)])`
+-/
+
+namespace A078292.P15129994863650659335
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A229300 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082798 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat
+
+end
+
+end A078292.P15129994863650659335
+
+/-! ## A078292.P2558229169140925499
+
+`A082798(Δ[A007504(n)])%A352225(n+1)`
+-/
+
+namespace A078292.P2558229169140925499
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007504 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A082798 (f1 (n + 1) - f1 n).toNat) (A352225 (n + 1))
+
+end
+
+end A078292.P2558229169140925499
 
 /-!
 # A078293: Least nontrivial multiple of the n-th prime beginning with 9.

@@ -2468,6 +2468,30 @@ end
 end A223662.P10554345908447464815
 
 /-!
+# A223663: T(n,k) = Number of n X k 0..3 arrays with row sums unimodal and column sums inverted unimodal.
+
+The programs for A223663, there is no canonical definition to state claims against.
+-/
+
+/-! ## A223663.P2435717100146870212
+
+`A224113(A084192(∑[n]))`
+-/
+
+namespace A223663.P2435717100146870212
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224113 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A223663.P2435717100146870212
+
+/-!
 # A223664: Number of n X n 0..1 arrays with rows, diagonals and antidiagonals unimodal.
 
 The programs for A223664, there is no canonical definition to state claims against.
@@ -2640,6 +2664,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A223668.P15163874616317093800
+
+/-!
+# A223669: T(n,k)=Number of nXk 0..1 arrays with rows, diagonals and antidiagonals unimodal.
+
+The programs for A223669, there is no canonical definition to state claims against.
+-/
+
+/-! ## A223669.P6089233303057867787
+
+`A223680(A084192(∑[n]))`
+-/
+
+namespace A223669.P6089233303057867787
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A223680 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A223669.P6089233303057867787
+
+/-! ## A223669.P8982840542799760554
+
+`A130446(A223680(n+1))`
+-/
+
+namespace A223669.P8982840542799760554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130446 (A223680 (n + 1)).toNat
+
+end
+
+end A223669.P8982840542799760554
 
 /-!
 # A223670: Number of 3 X n 0..1 arrays with rows, diagonals and antidiagonals unimodal.

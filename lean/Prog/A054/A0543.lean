@@ -10931,6 +10931,75 @@ end
 end A054345.P15365682697818893376
 
 /-!
+# A054346: Number of inequivalent sublattices of index n in square lattice, where two sublattices are considered equivalent if one can be rotated or reflected to give the other.
+
+The programs for A054346, there is no canonical definition to state claims against.
+-/
+
+/-! ## A054346.P2644521896040975368
+
+`A145393(A028310(n))%p?[A025149(n)]`
+-/
+
+namespace A054346.P2644521896040975368
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025149 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A145393 (A028310 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A054346.P2644521896040975368
+
+/-! ## A054346.P16198348878364010078
+
+`A145393(A065033(2*n))%A088262(2*n+3)`
+-/
+
+namespace A054346.P16198348878364010078
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A145393 (A065033 (2 * n)).toNat) (A088262 (2 * n + 3))
+
+end
+
+end A054346.P16198348878364010078
+
+/-! ## A054346.P4678724610773346616
+
+`A145393(A028310(n))+A010052(A123134(n+1))`
+-/
+
+namespace A054346.P4678724610773346616
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145393 (A028310 n).toNat + A010052 (A123134 (n + 1)).toNat
+
+end
+
+end A054346.P4678724610773346616
+
+/-! ## A054346.P16001323104424449916
+
+`A145393(A111332(n)+n)`
+-/
+
+namespace A054346.P16001323104424449916
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145393 (A111332 n + (n : ℤ)).toNat
+
+end
+
+end A054346.P16001323104424449916
+
+/-!
 # A054347: Partial sums of A000201.
 
 The programs for A054347, the canonical program `A054347.P4966294788488570671` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054347 has offset 0).

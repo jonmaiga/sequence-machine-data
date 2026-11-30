@@ -89,6 +89,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -8914,6 +8915,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090458.P8869834975794765100
+
+/-!
+# A090460: Number of essentially different permutations of the numbers 1 to n such that the sum of adjacent numbers is a square.
+
+The programs for A090460, there is no canonical definition to state claims against.
+-/
+
+/-! ## A090460.P8939580114902807200
+
+`A071983(lt[A222210(n+3), 12])`
+-/
+
+namespace A090460.P8939580114902807200
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222210 (n + 3)
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  12
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071983 (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 15)
+
+end
+
+end A090460.P8939580114902807200
+
+/-! ## A090460.P16028489061740519621
+
+`A000265(2^n)*A071983(n)`
+-/
+
+namespace A090460.P16028489061740519621
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (2 ^ n) * A071983 (n + 15)
+
+end
+
+end A090460.P16028489061740519621
+
+/-! ## A090460.P445764682809752762
+
+`A071983(n)%A246544(n+1)`
+-/
+
+namespace A090460.P445764682809752762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A071983 (n + 15)) (A246544 (n + 1))
+
+end
+
+end A090460.P445764682809752762
+
+/-! ## A090460.P4367281577552425110
+
+`A071983(n)+A000038(A005246(n))`
+-/
+
+namespace A090460.P4367281577552425110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071983 (n + 15) + A000038 (A005246 n).toNat
+
+end
+
+end A090460.P4367281577552425110
+
+/-! ## A090460.P12623164634865431880
+
+`A071983(n)+A000038(A005898(n))`
+-/
+
+namespace A090460.P12623164634865431880
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071983 (n + 15) + A000038 (A005898 n).toNat
+
+end
+
+end A090460.P12623164634865431880
 
 /-!
 # A090461: Numbers k for which there exists a permutation of the numbers 1 to k such that the sum of adjacent numbers is a square.

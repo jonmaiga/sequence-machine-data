@@ -23,6 +23,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
@@ -105,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4592,6 +4594,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A312137.P9452882770572518118
+
+/-!
+# A312138: Coordination sequence Gal.6.169.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A312138, there is no canonical definition to state claims against.
+-/
+
+/-! ## A312138.P17058219766686109481
+
+`record[A312139(A162350(n))]`
+-/
+
+namespace A312138.P17058219766686109481
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312139 (A162350 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A312138.P17058219766686109481
+
+/-! ## A312138.P771786505556249426
+
+`A312139(n)%A084959(n+3)`
+-/
+
+namespace A312138.P771786505556249426
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A312139 n) (A084959 (n + 3))
+
+end
+
+end A312138.P771786505556249426
+
+/-! ## A312138.P10489780559377940532
+
+`A312139(n)+A056979(record[abs(2-2^n)])`
+-/
+
+namespace A312138.P10489780559377940532
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |2 - (2 ^ n : ℤ)|
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312139 n + A056979 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+
+end
+
+end A312138.P10489780559377940532
+
+/-! ## A312138.P7655563971421452942
+
+`A312139(n)+A000007(A037444(n))`
+-/
+
+namespace A312138.P7655563971421452942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312139 n + A000007 (A037444 n).toNat
+
+end
+
+end A312138.P7655563971421452942
+
+/-! ## A312138.P6853608097510633705
+
+`A312139(n)+A107846(A014378(n))`
+-/
+
+namespace A312138.P6853608097510633705
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312139 n + A107846 (A014378 n).toNat
+
+end
+
+end A312138.P6853608097510633705
 
 /-!
 # A312140: Coordination sequence Gal.4.41.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
@@ -10958,6 +11047,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A312186.P1627313227796248124
+
+/-!
+# A312187: Coordination sequence Gal.6.378.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A312187, there is no canonical definition to state claims against.
+-/
+
+/-! ## A312187.P13481781219544759744
+
+`A312188(A140765(∑[n]))`
+-/
+
+namespace A312187.P13481781219544759744
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312188 (A140765 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A312187.P13481781219544759744
+
+/-! ## A312187.P9401869564080034517
+
+`A312188(n)%A128337(n+1)`
+-/
+
+namespace A312187.P9401869564080034517
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A312188 n) (A128337 (n + 1))
+
+end
+
+end A312187.P9401869564080034517
+
+/-! ## A312187.P18001557375459078447
+
+`A029519(A207539(n))*A312188(n)`
+-/
+
+namespace A312187.P18001557375459078447
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029519 (A207539 n).toNat * A312188 n
+
+end
+
+end A312187.P18001557375459078447
 
 /-!
 # A312189: Coordination sequence Gal.6.417.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

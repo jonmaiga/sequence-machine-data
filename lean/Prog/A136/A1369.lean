@@ -9,6 +9,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C025
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C034
@@ -2346,6 +2347,72 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A136918.P17299776631979817900
+
+/-!
+# A136919: Numbers k such that k and k^2 use only the digits 0, 2, 5, 8 and 9.
+
+The programs for A136919, there is no canonical definition to state claims against.
+-/
+
+/-! ## A136919.P2653010548842074287
+
+`A136920(A032551(n+1)+1)`
+-/
+
+namespace A136919.P2653010548842074287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A136920 (A032551 (n + 1) + 1).toNat
+
+end
+
+end A136919.P2653010548842074287
+
+/-! ## A136919.P2929206363088543144
+
+`A001281(2*A136920(n+1))`
+-/
+
+namespace A136919.P2929206363088543144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001281 (2 * A136920 (n + 1)).toNat
+
+end
+
+end A136919.P2929206363088543144
+
+/-! ## A136919.P13626561746985991427
+
+`A004526(2*A136920(n+1))`
+-/
+
+namespace A136919.P13626561746985991427
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (2 * A136920 (n + 1)).toNat
+
+end
+
+end A136919.P13626561746985991427
+
+/-! ## A136919.P2951158748309962607
+
+`A142150(2*A136920(n+1))`
+-/
+
+namespace A136919.P2951158748309962607
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A142150 (2 * A136920 (n + 1)).toNat
+
+end
+
+end A136919.P2951158748309962607
 
 /-!
 # A136920: Numbers k such that k and k^2 use only the digits 0, 2, 5 and 9.

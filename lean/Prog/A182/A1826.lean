@@ -6779,6 +6779,67 @@ end
 end A182678.P16860994316748186159
 
 /-!
+# A182681: a(n) is the smallest n-digit number with exactly 11 divisors, a(n) = 0 if no such number exists.
+
+The programs for A182681, there is no canonical definition to state claims against.
+-/
+
+/-! ## A182681.P425741723363826992
+
+`A182682((n+1)^∑[char[p?[5*n-2]-1]])`
+-/
+
+namespace A182681.P425741723363826992
+noncomputable section
+
+def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (5 * n : ℤ) - 2
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f3 (SequenceMachineLib.nth (fun j => (f3 j).toNat.Prime) n) - 1
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f2 j = (n : ℤ) then 1 else 0
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182682 ((n + 1) ^ (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A182681.P425741723363826992
+
+/-! ## A182681.P8738112817045095314
+
+`A057427(A041585(n))*A182682(n+1)`
+-/
+
+namespace A182681.P8738112817045095314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A041585 n).toNat * A182682 (n + 1)
+
+end
+
+end A182681.P8738112817045095314
+
+/-! ## A182681.P11714884647788796826
+
+`A243055(A023310(n+1))+A182682(n+1)`
+-/
+
+namespace A182681.P11714884647788796826
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243055 (A023310 (n + 1)).toNat + A182682 (n + 1)
+
+end
+
+end A182681.P11714884647788796826
+
+/-!
 # A182684: a(n) = the largest n-digit number with exactly 12 divisors, a(n) = 0 if no such number exists.
 
 The programs for A182684, there is no canonical definition to state claims against.

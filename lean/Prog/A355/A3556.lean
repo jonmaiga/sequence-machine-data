@@ -69,6 +69,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -101,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1421,6 +1423,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A355633.P42964882068725847
+
+/-!
+# A355634: Irregular triangle T(n, k), n > 0, k = 1..A093640(n), read by rows; the n-th row contains in ascending order the divisors of n whose binary expansions appear as substrings in the binary expansion of n.
+
+The programs for A355634, there is no canonical definition to state claims against.
+-/
+
+/-! ## A355634.P3465080587690012417
+
+`gcd(A328449(n), A343651(n+1))`
+-/
+
+namespace A355634.P3465080587690012417
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A328449 n) (A343651 (n + 1))
+
+end
+
+end A355634.P3465080587690012417
+
+/-! ## A355634.P8790518663521769690
+
+`A343651(n+1)%A216468(n+1)`
+-/
+
+namespace A355634.P8790518663521769690
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A343651 (n + 1)) (A216468 (n + 1))
+
+end
+
+end A355634.P8790518663521769690
+
+/-! ## A355634.P2376099658955487243
+
+`A343651(n+1)%A052167(A328673(n))`
+-/
+
+namespace A355634.P2376099658955487243
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A343651 (n + 1)) (A052167 (A328673 n).toNat)
+
+end
+
+end A355634.P2376099658955487243
+
+/-! ## A355634.P7541584218138476353
+
+`A343651(n+1)+A010054(A136192(n+5))`
+-/
+
+namespace A355634.P7541584218138476353
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343651 (n + 1) + A010054 (A136192 (n + 5)).toNat
+
+end
+
+end A355634.P7541584218138476353
+
+/-! ## A355634.P8963263990723320651
+
+`A343651(n+1)+A121373(A241916(2*(n+2)))`
+-/
+
+namespace A355634.P8963263990723320651
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343651 (n + 1) + A121373 (A241916 (2 * (n + 2))).toNat
+
+end
+
+end A355634.P8963263990723320651
 
 /-!
 # A355635: Triangle read by rows. Row n gives the coefficients of Product_{k=0..n-1} (x - binomial(n-1,k)) expanded in decreasing powers of x, with row 0 = {1}.
@@ -2791,6 +2874,42 @@ end
 end A355657.P4311194131693389273
 
 /-!
+# A355658: Smallest prime base q such that q^(p-1) == 1 (mod p^2), where p = prime(n).
+
+The programs for A355658, there is no canonical definition to state claims against.
+-/
+
+/-! ## A355658.P702085749696138665
+
+`A125636(n+1)+C(n, 64)²`
+-/
+
+namespace A355658.P702085749696138665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125636 (n + 1) + (Nat.choose n 64 ^ 2 : ℤ)
+
+end
+
+end A355658.P702085749696138665
+
+/-! ## A355658.P9026902903650813629
+
+`A125636(A055643(n+1))`
+-/
+
+namespace A355658.P9026902903650813629
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125636 (A055643 (n + 1)).toNat
+
+end
+
+end A355658.P9026902903650813629
+
+/-!
 # A355659: Martingale win/loss triangle, read by rows: T(n,k) = total number of dollars won (or lost) using the martingale method on all possible n trials that have exactly k losses and n-k wins, for 0 <= k <= n.
 
 The programs for A355659, the canonical program `A355659.P2001489510755992456` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355659 has offset 0).
@@ -3944,6 +4063,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A355676.P638201193587516302
+
+/-!
+# A355678: For any nonnegative number n with factorial base expansion Sum_{k > 0} d_k * k!, a(n) = Sum_{k > 0} d_k * k! * (-1)^(Sum_{i < k} sign(d_i)).
+
+The programs for A355678, there is no canonical definition to state claims against.
+-/
+
+/-! ## A355678.P12831408953388070402
+
+`A355679(n)%A324956(2*n+5)`
+-/
+
+namespace A355678.P12831408953388070402
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A355679 n) (A324956 (2 * n + 5))
+
+end
+
+end A355678.P12831408953388070402
+
+/-! ## A355678.P581257185243892192
+
+`A194702(3*n+4)!*A355679(n)`
+-/
+
+namespace A355678.P581257185243892192
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A194702 (3 * n + 4)).toNat : ℤ) * A355679 n
+
+end
+
+end A355678.P581257185243892192
+
+/-! ## A355678.P6169158940612142616
+
+`A355679(n)%A139250(A000097(n))`
+-/
+
+namespace A355678.P6169158940612142616
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A355679 n) (A139250 (A000097 n).toNat)
+
+end
+
+end A355678.P6169158940612142616
+
+/-! ## A355678.P7860383385148331940
+
+`A355679(n)+A010815(A032834(n+1))`
+-/
+
+namespace A355678.P7860383385148331940
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355679 n + A010815 (A032834 (n + 1)).toNat
+
+end
+
+end A355678.P7860383385148331940
+
+/-! ## A355678.P9200621998924704635
+
+`A355679(n)+A000035(A121034(n+1))`
+-/
+
+namespace A355678.P9200621998924704635
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355679 n + A000035 (A121034 (n + 1)).toNat
+
+end
+
+end A355678.P9200621998924704635
 
 /-!
 # A355681: The "coarser" of 2 representations of the Cantor middle thirds set viewed from a quarter point that lies at a(0) (the third 1 in the data).
@@ -5501,7 +5701,7 @@ end A355688
 /-!
 # A355689: Dirichlet inverse of A166486, characteristic function of numbers that are not multiples of 4.
 
-The programs for A355689, the canonical program `A355689.P15683903993202269668` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355689 has offset 1).
+The programs for A355689, the canonical program `A355689.P15683903993202269668` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355689 has offset 1).
 
 The definition of A355689 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5510,7 +5710,7 @@ The definition of A355689 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A359156(n+1)-A359158(n+1)`
 
-The canonical program, it is in `Seq.B005.C002`.
+The canonical program, it is in `Seq.B005.C003`.
 -/
 
 namespace A355689

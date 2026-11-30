@@ -5258,6 +5258,87 @@ def P13459941508856535943.Spec : Prop :=
 end A362952
 
 /-!
+# A362957: a(n) is the least prime p such that the number of distinct prime factors of p^n + 1 sets a new record.
+
+The programs for A362957, there is no canonical definition to state claims against.
+-/
+
+/-! ## A362957.P5906815373643161351
+
+`A379768(A074739(n+2)-2)`
+-/
+
+namespace A362957.P5906815373643161351
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379768 (A074739 (n + 2) - 2).toNat
+
+end
+
+end A362957.P5906815373643161351
+
+/-! ## A362957.P17580629978312988124
+
+`A379768(n+1)%A358979(n+1)²`
+-/
+
+namespace A362957.P17580629978312988124
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A379768 (n + 1)) (A358979 (n + 1) ^ 2)
+
+end
+
+end A362957.P17580629978312988124
+
+/-! ## A362957.P15446913099467660206
+
+`A379768(n+1)%A001597(A067331(n))`
+-/
+
+namespace A362957.P15446913099467660206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A379768 (n + 1)) (A001597 (A067331 n).toNat)
+
+end
+
+end A362957.P15446913099467660206
+
+/-! ## A362957.P1934408598979408105
+
+`A379768(n+1)+A010054(A111299(n+1))`
+-/
+
+namespace A362957.P1934408598979408105
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379768 (n + 1) + A010054 (A111299 (n + 1)).toNat
+
+end
+
+end A362957.P1934408598979408105
+
+/-! ## A362957.P18095156563408498222
+
+`A379768(n+1)+A064911(A280005(n+1))`
+-/
+
+namespace A362957.P18095156563408498222
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379768 (n + 1) + A064911 (A280005 (n + 1)).toNat
+
+end
+
+end A362957.P18095156563408498222
+
+/-!
 # A362958: a(n) is the number of primes in a Collatz orbit started at A078373(n).
 
 The programs for A362958, there is no canonical definition to state claims against.
@@ -6902,7 +6983,7 @@ end A362982.P8462054917238613666
 /-!
 # A362983: Number of prime factors of n (with multiplicity) that are greater than the least.
 
-The programs for A362983, the canonical program `A362983.P985398595454489324` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362983 has offset 1).
+The programs for A362983, the canonical program `A362983.P985398595454489324` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362983 has offset 1).
 
 The definition of A362983 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A067029, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -6934,7 +7015,7 @@ end A362983
 
 `A001222(n+1)-A067029(n+1)`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A362983

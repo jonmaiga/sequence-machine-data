@@ -52,6 +52,7 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B005.C000
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -65,7 +66,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
@@ -10777,6 +10777,117 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A016383.P14156859154539845075
+
+/-!
+# A016384: 329th cyclotomic polynomial.
+
+The programs for A016384, there is no canonical definition to state claims against.
+-/
+
+/-! ## A016384.P6367617216161823778
+
+`A016407(n+14)+A000038(A037027(n))`
+-/
+
+namespace A016384.P6367617216161823778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016407 (n + 14) + A000038 (A037027 n).toNat
+
+end
+
+end A016384.P6367617216161823778
+
+/-! ## A016384.P12432343805188452564
+
+`A016407(n+14)+A000007(A037027(n)+1)`
+-/
+
+namespace A016384.P12432343805188452564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016407 (n + 14) + A000007 (A037027 n + 1).toNat
+
+end
+
+end A016384.P12432343805188452564
+
+/-! ## A016384.P12725807449341670309
+
+`A016407(n+14)*A083235(A037027(n)+1)`
+-/
+
+namespace A016384.P12725807449341670309
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016407 (n + 14) * A083235 (A037027 n + 1).toNat
+
+end
+
+end A016384.P12725807449341670309
+
+/-! ## A016384.P3377407546546929767
+
+`A016407(n+14)^A035789(A037027(n)+1)`
+-/
+
+namespace A016384.P3377407546546929767
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016407 (n + 14) : ℚ) ^ (A035789 (A037027 n + 1).toNat : ℤ)
+
+end
+
+end A016384.P3377407546546929767
+
+/-! ## A016384.P17141527388714616095
+
+`A016407(n+14)^A005408(A331132(n+1))`
+-/
+
+namespace A016384.P17141527388714616095
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016407 (n + 14) : ℚ) ^ (A005408 (A331132 (n + 1)).toNat : ℤ)
+
+end
+
+end A016384.P17141527388714616095
+
+/-! ## A016384.P10150342066370754717
+
+`A016332(A028898(n))^A000290(A275681(3*n+2))`
+-/
+
+namespace A016384.P10150342066370754717
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016332 (A028898 n).toNat : ℚ) ^ (A000290 (A275681 (3 * n + 2)).toNat : ℤ)
+
+end
+
+end A016384.P10150342066370754717
+
+/-! ## A016384.P15377454821539817025
+
+`A016407(n+14)^A020639(A032917(n+1))`
+-/
+
+namespace A016384.P15377454821539817025
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016407 (n + 14) : ℚ) ^ (A020639 (A032917 (n + 1)).toNat : ℤ)
+
+end
+
+end A016384.P15377454821539817025
 
 /-!
 # A016385: 330th cyclotomic polynomial.

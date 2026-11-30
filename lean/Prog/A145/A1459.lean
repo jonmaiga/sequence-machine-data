@@ -104,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -612,6 +613,160 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A145903.P735138494178518865
+
+/-!
+# A145904: Square array read by antidiagonals: Hilbert transform of the Narayana numbers A001263.
+
+The programs for A145904, there is no canonical definition to state claims against.
+-/
+
+/-! ## A145904.P4791499629419623471
+
+`A273350(n+2)%(n+2)²`
+-/
+
+namespace A145904.P4791499629419623471
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A273350 (n + 2)) ((n + 2) ^ 2 : ℤ)
+
+end
+
+end A145904.P4791499629419623471
+
+/-! ## A145904.P5880029368970537650
+
+`A273350(n+2)+char[A273321(n+1)]`
+-/
+
+namespace A145904.P5880029368970537650
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273321 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273350 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A145904.P5880029368970537650
+
+/-! ## A145904.P15474971575632742914
+
+`A273350(n+2)+char[A271990(n+2)]`
+-/
+
+namespace A145904.P15474971575632742914
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A271990 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273350 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A145904.P15474971575632742914
+
+/-! ## A145904.P16125569240731525137
+
+`A273350(n+2)+char[A273366(n+2)]`
+-/
+
+namespace A145904.P16125569240731525137
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273366 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273350 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A145904.P16125569240731525137
+
+/-! ## A145904.P14962625646281581481
+
+`A273350(n+2)+char[A323757(n+2)]`
+-/
+
+namespace A145904.P14962625646281581481
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323757 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273350 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A145904.P14962625646281581481
+
+/-! ## A145904.P14444602102460122240
+
+`A273350(n+2)+char[A136773(n+4)]`
+-/
+
+namespace A145904.P14444602102460122240
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A136773 (n + 4)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273350 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A145904.P14444602102460122240
+
+/-! ## A145904.P10250664396518222982
+
+`A273350(n+2)+char[A188464(n+4)]`
+-/
+
+namespace A145904.P10250664396518222982
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A188464 (n + 4)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273350 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A145904.P10250664396518222982
+
+/-! ## A145904.P9534540935273394081
+
+`A273350(n+2)+char[A141047(3*(n+1))]`
+-/
+
+namespace A145904.P9534540935273394081
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141047 (3 * (n + 1))
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273350 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A145904.P9534540935273394081
 
 /-!
 # A145905: Square array read by antidiagonals: Hilbert transform of triangle A060187.
@@ -4414,6 +4569,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A145921.P2268407738181467610
+
+/-!
+# A145922: Weight distribution of [71,36,13] binary quadratic-residue (or QR) code.
+
+The programs for A145922, there is no canonical definition to state claims against.
+-/
+
+/-! ## A145922.P3697300517457220345
+
+`A145981(A236851(n))`
+-/
+
+namespace A145922.P3697300517457220345
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145981 (A236851 n).toNat
+
+end
+
+end A145922.P3697300517457220345
 
 /-!
 # A145923: Second bisection of A061041: a(n) = A061041(2n+1) = (2*n+1)*(2*n+9).

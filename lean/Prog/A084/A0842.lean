@@ -8668,6 +8668,12 @@ namespace A084264
 def P9515407681703674344.Spec : Prop :=
   ∀ n, P9515407681703674344.a n = A084264 n
 
+theorem P9515407681703674344.correct : P9515407681703674344.Spec := by
+  intro n
+  simp only [A084264, Nat.add_sub_cancel, A084264.P9515407681703674344.a, A084264.P4266875326527675862.a, A001787, A001787.P15038746391147746720.a, A084266, A084266.P5090138000761302846.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A084264
 
 /-! ## A084264.P18040862836774422257
@@ -11011,6 +11017,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A084286.P269080459869377162
+
+/-!
+# A084287: Self-similar table, read by antidiagonals, where the k-th row is the product of the k-th prime with the antidiagonals of the first k rows of the table.
+
+The programs for A084287, there is no canonical definition to state claims against.
+-/
+
+/-! ## A084287.P16381722418281455398
+
+`A026098(A187829(n+1)+round(sqrt(2*(n+1)))²-(2*n+1))`
+-/
+
+namespace A084287.P16381722418281455398
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026098 (A187829 (n + 1) + (SequenceMachineLib.roundAway (Real.sqrt (2 * (n + 1) : ℝ)) ^ 2 - (2 * n + 1 : ℤ))).toNat
+
+end
+
+end A084287.P16381722418281455398
+
+/-! ## A084287.P9758805738508219607
+
+`A026098(A038722(n+1))%A194434(3*(n+1))`
+-/
+
+namespace A084287.P9758805738508219607
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A026098 (A038722 (n + 1)).toNat) (A194434 (3 * (n + 1)))
+
+end
+
+end A084287.P9758805738508219607
 
 /-!
 # A084288: Antidiagonal sums of table A084287, in which the k-th row is the product of the k-th prime with the antidiagonals of the first k rows of the table.

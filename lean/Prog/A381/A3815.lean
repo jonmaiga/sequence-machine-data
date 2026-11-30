@@ -4191,6 +4191,87 @@ end
 end A381572.P5292787629223943235
 
 /-!
+# A381573: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where column k is the expansion of B(x)^k, where B(x) is the g.f. of A381574.
+
+The programs for A381573, there is no canonical definition to state claims against.
+-/
+
+/-! ## A381573.P3174154928905621884
+
+`A089854(A339350(n))`
+-/
+
+namespace A381573.P3174154928905621884
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089854 (A339350 n).toNat
+
+end
+
+end A381573.P3174154928905621884
+
+/-! ## A381573.P8656584890598541826
+
+`A339350(n)%A265789(n+1)`
+-/
+
+namespace A381573.P8656584890598541826
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A339350 n) (A265789 (n + 1))
+
+end
+
+end A381573.P8656584890598541826
+
+/-! ## A381573.P13885749139846422818
+
+`A339350(n)+A185237(A055648(n))`
+-/
+
+namespace A381573.P13885749139846422818
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339350 n + A185237 (A055648 n).toNat
+
+end
+
+end A381573.P13885749139846422818
+
+/-! ## A381573.P4311515360752180927
+
+`A339350(n)+A323239(A061992(n))`
+-/
+
+namespace A381573.P4311515360752180927
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339350 n + A323239 (A061992 n).toNat
+
+end
+
+end A381573.P4311515360752180927
+
+/-! ## A381573.P44663259201517298
+
+`A339350(n)+A323239(A214201(n))`
+-/
+
+namespace A381573.P44663259201517298
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339350 n + A323239 (A214201 n).toNat
+
+end
+
+end A381573.P44663259201517298
+
+/-!
 # A381574: G.f. A(x) satisfies A(x) = 1/(1 - x*A(x*A(x)))^3.
 
 The programs for A381574, there is no canonical definition to state claims against.

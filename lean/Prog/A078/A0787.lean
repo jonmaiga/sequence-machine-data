@@ -16104,6 +16104,27 @@ end
 end A078792.P7434866449349045028
 
 /-!
+# A078793: Number of unlabeled 4-trees on n vertices.
+
+The programs for A078793, there is no canonical definition to state claims against.
+-/
+
+/-! ## A078793.P12803340649886409014
+
+`A201702(A024664(n)+2)`
+-/
+
+namespace A078793.P12803340649886409014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A201702 (A024664 n + 2).toNat
+
+end
+
+end A078793.P12803340649886409014
+
+/-!
 # A078794: a(n) = (-1)^(n+1) * Sum_{k=0..n} 16^k * B(2k) * C(2n+1,2k) where B(k) is the k-th Bernoulli number.
 
 The programs for A078794, there is no canonical definition to state claims against.

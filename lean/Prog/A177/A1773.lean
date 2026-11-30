@@ -16,6 +16,7 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -67,6 +68,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -77,6 +79,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -3466,6 +3469,27 @@ end
 end A177363.P10042111053641058942
 
 /-!
+# A177364: a(n) contains the nonzero frequencies f(d) of digits d=0 .. 9 in all terms up to a(n-1) in concatenated form sorted with respect to d: f(0)//0//f(1)//1//...//f(9)//9. Initial term a(1)=5.
+
+The programs for A177364, there is no canonical definition to state claims against.
+-/
+
+/-! ## A177364.P13721806848881396463
+
+`C(A177366(n+1)-2, A177363(n+1))`
+-/
+
+namespace A177364.P13721806848881396463
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A177366 (n + 1) - 2).toNat (A177363 (n + 1)).toNat
+
+end
+
+end A177364.P13721806848881396463
+
+/-!
 # A177365: a(n) contains the nonzero frequencies f(d) of digits d=0 .. 9 in all terms up to a(n-1) in concatenated form sorted with respect to d: f(0)//0//f(1)//1//...//f(9)//9. Initial term a(1)=6.
 
 The programs for A177365, there is no canonical definition to state claims against.
@@ -3500,6 +3524,112 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177365.P6430639838206735126
+
+/-!
+# A177366: a(n) contains the nonzero frequencies f(d) of digits d=0 .. 9 in all terms up to a(n-1) in concatenated form sorted with respect to d: f(0)//0//f(1)//1//...//f(9)//9. Initial term a(1)=7.
+
+The programs for A177366, there is no canonical definition to state claims against.
+-/
+
+/-! ## A177366.P12343000129275824760
+
+`(A177368(n+1)-2)^A144261(n+4)`
+-/
+
+namespace A177366.P12343000129275824760
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A177368 (n + 1) - 2 : ℚ) ^ (A144261 (n + 4) : ℤ)
+
+end
+
+end A177366.P12343000129275824760
+
+/-! ## A177366.P13183658351817301814
+
+`A177368(n+1)+A134824(4^n+1)-1`
+-/
+
+namespace A177366.P13183658351817301814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177368 (n + 1) + A134824 (4 ^ n + 1) - 1
+
+end
+
+end A177366.P13183658351817301814
+
+/-! ## A177366.P2055250053104472446
+
+`A177368(n+1)-A089120(2*4^n-1)`
+-/
+
+namespace A177366.P2055250053104472446
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177368 (n + 1) - A089120 (2 * 4 ^ n - 1)
+
+end
+
+end A177366.P2055250053104472446
+
+/-!
+# A177367: a(n) contains the nonzero frequencies f(d) of digits d=0 .. 9 in all terms up to a(n-1) in concatenated form sorted with respect to d: f(0)//0//f(1)//1//...//f(9)//9. Initial term a(1)=8.
+
+The programs for A177367, there is no canonical definition to state claims against.
+-/
+
+/-! ## A177367.P15518526125912280339
+
+`A177368(n+1)+A134824(4^n+1)`
+-/
+
+namespace A177367.P15518526125912280339
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177368 (n + 1) + A134824 (4 ^ n + 1)
+
+end
+
+end A177367.P15518526125912280339
+
+/-! ## A177367.P14594699007678855978
+
+`(A177368(n+1)-1)^A144261(n+4)`
+-/
+
+namespace A177367.P14594699007678855978
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A177368 (n + 1) - 1 : ℚ) ^ (A144261 (n + 4) : ℤ)
+
+end
+
+end A177367.P14594699007678855978
+
+/-! ## A177367.P12749274916145489275
+
+`A177368(n+1)-A136441(comp[3*n]²)`
+-/
+
+namespace A177367.P12749274916145489275
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 * n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177368 (n + 1) - A136441 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n ^ 2)
+
+end
+
+end A177367.P12749274916145489275
 
 /-!
 # A177368: Count the digits of the previous terms and describe nonzero counts, digits in ascending order, concatenating the count and the digit. Initial term is 9.

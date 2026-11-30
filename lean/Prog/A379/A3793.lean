@@ -1,4 +1,5 @@
 import SequenceMachineLib.Basic
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -6,6 +7,7 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C011
 import Seq.B000.C012
@@ -94,6 +96,10 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+
 /-!
 # A379300: Number of prime indices of n that are composite.
 
@@ -122,6 +128,12 @@ namespace A379300
 /-- `A001222(n+1)-A379311(n+1)` -/
 def P13678646584841804484.Spec : Prop :=
   ∀ n, P13678646584841804484.a n = A379300 (n + 1)
+
+theorem P13678646584841804484.correct : P13678646584841804484.Spec := by
+  intro n
+  simp only [A379300, Nat.add_sub_cancel, A379300.P13678646584841804484.a, A379300.P4239644402952488053.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A087436, A087436.P13287701826401831056.a, A360329, A360329.P2369050767270655281.a, A379311, A379311.P6504775159606680234.a, A007814, A007814.P13537437864234730737.a, A360325, A360325.P5141515659105753962.a, A001511, A001511.P17146462531039486101.a, A003602, A003602.P7612175048291952394.a, A003963, A003963.P6853423646423809573.a, A321874, A321874.P10543883581708390478.a, A006519, A006519.P10435570611646570274.a, A064988, A064988.P936164228496250104.f1, A064988.P936164228496250104.a, A110963, A110963.P3344771894533151408.a, A156552, A156552.P8999755264744801691.a, A243499, A243499.P13821279400790425584.a, A304203, A304203.P18269401981959007266.f1, A304203.P18269401981959007266.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A379300
 
@@ -171,6 +183,12 @@ namespace A379300
 /-- `∑{e}[n+1, #]-A379311(n+1)` -/
 def P15052262154945930527.Spec : Prop :=
   ∀ n, P15052262154945930527.a n = A379300 (n + 1)
+
+theorem P15052262154945930527.correct : P15052262154945930527.Spec := by
+  intro n
+  simp only [A379300, Nat.add_sub_cancel, A379300.P15052262154945930527.f1, A379300.P15052262154945930527.a, A379300.P4239644402952488053.a, A087436, A087436.P13287701826401831056.a, A360329, A360329.P2369050767270655281.a, A379311, A379311.P6504775159606680234.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A007814, A007814.P13537437864234730737.a, A360325, A360325.P5141515659105753962.a, A001511, A001511.P17146462531039486101.a, A003602, A003602.P7612175048291952394.a, A003963, A003963.P6853423646423809573.a, A321874, A321874.P10543883581708390478.a, A006519, A006519.P10435570611646570274.a, A064988, A064988.P936164228496250104.f1, A064988.P936164228496250104.a, A110963, A110963.P3344771894533151408.a, A156552, A156552.P8999755264744801691.a, A243499, A243499.P13821279400790425584.a, A304203, A304203.P18269401981959007266.f1, A304203.P18269401981959007266.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A379300
 
@@ -308,6 +326,12 @@ namespace A379300
 /-- `A007814(n+1)+A087436(n+1)-A379311(n+1)` -/
 def P17483987835253693832.Spec : Prop :=
   ∀ n, P17483987835253693832.a n = A379300 (n + 1)
+
+theorem P17483987835253693832.correct : P17483987835253693832.Spec := by
+  intro n
+  simp only [A379300, Nat.add_sub_cancel, A379300.P17483987835253693832.a, A379300.P4239644402952488053.a, A007814, A007814.P13537437864234730737.a, A087436, A087436.P13287701826401831056.a, A360329, A360329.P2369050767270655281.a, A379311, A379311.P6504775159606680234.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A001511, A001511.P17146462531039486101.a, A360325, A360325.P5141515659105753962.a, A003602, A003602.P7612175048291952394.a, A003963, A003963.P6853423646423809573.a, A006519, A006519.P10435570611646570274.a, A321874, A321874.P10543883581708390478.a, A064988, A064988.P936164228496250104.f1, A064988.P936164228496250104.a, A110963, A110963.P3344771894533151408.a, A156552, A156552.P8999755264744801691.a, A171977, A171977.P14092944863121073856.a, A243499, A243499.P13821279400790425584.a, A304203, A304203.P18269401981959007266.f1, A304203.P18269401981959007266.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A379300
 
@@ -2284,6 +2308,162 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379323.P7852523788272737761
+
+/-!
+# A379325: Largest primitive practical number p that divides the n-th practical number - A005153(n) such that the radical of the quotient A005153(n)/p is a divisor of p.
+
+The programs for A379325, there is no canonical definition to state claims against.
+-/
+
+/-! ## A379325.P4754892805499870310
+
+`A341866(A007918(n))*A378202(n+1)`
+-/
+
+namespace A379325.P4754892805499870310
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341866 (A007918 n).toNat * A378202 (n + 1)
+
+end
+
+end A379325.P4754892805499870310
+
+/-! ## A379325.P1271607222742113596
+
+`A057427(A132602(n+1))*A378202(n+1)`
+-/
+
+namespace A379325.P1271607222742113596
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A132602 (n + 1)).toNat * A378202 (n + 1)
+
+end
+
+end A379325.P1271607222742113596
+
+/-! ## A379325.P11602501330364634289
+
+`A057427(A243288(n+1))*A378202(n+1)`
+-/
+
+namespace A379325.P11602501330364634289
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A243288 (n + 1)).toNat * A378202 (n + 1)
+
+end
+
+end A379325.P11602501330364634289
+
+/-! ## A379325.P2029670687346005544
+
+`A378202(n+1)%A005117(A025398(n+1))`
+-/
+
+namespace A379325.P2029670687346005544
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A378202 (n + 1)) (A005117 (A025398 (n + 1)).toNat)
+
+end
+
+end A379325.P2029670687346005544
+
+/-! ## A379325.P15936517577804093273
+
+`A327832(A282689(2*(n+2)))*A378202(n+1)`
+-/
+
+namespace A379325.P15936517577804093273
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327832 (A282689 (2 * (n + 2))).toNat * A378202 (n + 1)
+
+end
+
+end A379325.P15936517577804093273
+
+/-! ## A379325.P6935634978826178575
+
+`A300385(A175791(3*n+2))*A378202(n+1)`
+-/
+
+namespace A379325.P6935634978826178575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300385 (A175791 (3 * n + 2)).toNat * A378202 (n + 1)
+
+end
+
+end A379325.P6935634978826178575
+
+/-! ## A379325.P578980600999397288
+
+`A378202(n+1)%A033274(A019565(n))`
+-/
+
+namespace A379325.P578980600999397288
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A378202 (n + 1)) (A033274 (A019565 n).toNat)
+
+end
+
+end A379325.P578980600999397288
+
+/-! ## A379325.P635127220016738748
+
+`gcd(A006512(n+1), A324751(n))*A378202(n+1)`
+-/
+
+namespace A379325.P635127220016738748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Int.gcd (A006512 (n + 1)) (A324751 n) : ℤ) * A378202 (n + 1)
+
+end
+
+end A379325.P635127220016738748
+
+/-! ## A379325.P14939555344127300478
+
+`A005171((A378202(n+1)+1)²)*A378202(n+1)`
+-/
+
+namespace A379325.P14939555344127300478
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005171 ((A378202 (n + 1) + 1) ^ 2).toNat * A378202 (n + 1)
+
+end
+
+end A379325.P14939555344127300478
+
+/-! ## A379325.P4256609903603514433
+
+`lcm(A033999(A262495(n)), A378202(n+1))`
+-/
+
+namespace A379325.P4256609903603514433
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A033999 (A262495 n).toNat) (A378202 (n + 1))
+
+end
+
+end A379325.P4256609903603514433
 
 /-!
 # A379327: G.f. A(x) satisfies A(x) = sqrt( (1 + 2*x*A(x)^2) * (1 + 2*x*A(x)) ).

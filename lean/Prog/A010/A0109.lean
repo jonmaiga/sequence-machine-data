@@ -57,12 +57,12 @@ import Seq.B003.C004
 import Seq.Opaque.C000
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
+import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C015
 import Seq.Opaque.C017
-import Seq.Opaque.C022
+import Seq.Opaque.C023
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

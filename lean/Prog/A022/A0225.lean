@@ -57,6 +57,7 @@ import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
+import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C001
@@ -13475,6 +13476,27 @@ end
 end A022583.P11129441375249423217
 
 /-!
+# A022584: Expansion of Product_{m>=1} (1+x^m)^19.
+
+The programs for A022584, there is no canonical definition to state claims against.
+-/
+
+/-! ## A022584.P8729226695354687635
+
+`A286335(C(n+20, 2)+n)`
+-/
+
+namespace A022584.P8729226695354687635
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286335 (Nat.choose (n + 20) 2 + n)
+
+end
+
+end A022584.P8729226695354687635
+
+/-!
 # A022585: Expansion of Product_{m>=1} (1+x^m)^20.
 
 The programs for A022585, there is no canonical definition to state claims against.
@@ -13518,6 +13540,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A022585.P3415376163056844701
+
+/-!
+# A022586: Expansion of Product_{m>=1} (1+x^m)^21.
+
+The programs for A022586, there is no canonical definition to state claims against.
+-/
+
+/-! ## A022586.P14248327079564089859
+
+`A175068(A321952(n+7))`
+-/
+
+namespace A022586.P14248327079564089859
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175068 (A321952 (n + 7)).toNat
+
+end
+
+end A022586.P14248327079564089859
 
 /-!
 # A022587: Expansion of Product_{m>=1} (1 + x^m)^22.
@@ -13620,6 +13663,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A022590.P12087584373839277273
+
+/-!
+# A022591: Expansion of Product_{m>=1} (1+q^m)^27.
+
+The programs for A022591, there is no canonical definition to state claims against.
+-/
+
+/-! ## A022591.P2193777470674127729
+
+`A330740(A321954(n+9))`
+-/
+
+namespace A022591.P2193777470674127729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330740 (A321954 (n + 9)).toNat
+
+end
+
+end A022591.P2193777470674127729
 
 /-!
 # A022592: Expansion of Product_{m>=1} (1+q^m)^28.

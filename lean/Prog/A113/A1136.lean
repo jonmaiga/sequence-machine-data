@@ -58,6 +58,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -694,6 +695,42 @@ def P14620197021247957538.Spec : Prop :=
   ∀ n, (P14620197021247957538.a n : ℤ) = A113601 (n + 1)
 
 end A113601
+
+/-!
+# A113602: Palindromes obtained as the absolute difference of corresponding digits of n and its digit reversal.
+
+The programs for A113602, there is no canonical definition to state claims against.
+-/
+
+/-! ## A113602.P3293237437371892095
+
+`A261424(A321536(n^A054899(n)))`
+-/
+
+namespace A113602.P3293237437371892095
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261424 (A321536 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A054899 n : ℤ))).toNat).toNat
+
+end
+
+end A113602.P3293237437371892095
+
+/-! ## A113602.P14651291960721544921
+
+`A261424(A338754(n))%A245520(n+1)`
+-/
+
+namespace A113602.P14651291960721544921
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A261424 (A338754 n).toNat) (A245520 (n + 1))
+
+end
+
+end A113602.P14651291960721544921
 
 /-!
 # A113603: Numbers obtained as the sum mod 10 of corresponding digits of n and its digit reversal.

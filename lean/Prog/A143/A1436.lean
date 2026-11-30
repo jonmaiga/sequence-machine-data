@@ -70,6 +70,7 @@ import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C002
+import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -81,7 +82,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -95,6 +95,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5113,6 +5114,72 @@ def P16481809237507083792.Spec : Prop :=
   ∀ n, P16481809237507083792.a n = A143648 n
 
 end A143648
+
+/-!
+# A143649: Greater of pairs of numbers k <= m such that uphi(k) = uphi(m) = 3*(k*m)^(1/2)/4, where uphi = A047994.
+
+The programs for A143649, there is no canonical definition to state claims against.
+-/
+
+/-! ## A143649.P11912647419908013365
+
+`A143650(C(A073491(n+1), n))`
+-/
+
+namespace A143649.P11912647419908013365
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143650 (Nat.choose (A073491 (n + 1)).toNat n)
+
+end
+
+end A143649.P11912647419908013365
+
+/-! ## A143649.P16296913314485641466
+
+`A143650(n+1)%A143650(2*n+3)`
+-/
+
+namespace A143649.P16296913314485641466
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A143650 (n + 1)) (A143650 (2 * n + 3))
+
+end
+
+end A143649.P16296913314485641466
+
+/-! ## A143649.P16150226866030963579
+
+`A143650(n+1)+A000038(A114296(n))`
+-/
+
+namespace A143649.P16150226866030963579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143650 (n + 1) + A000038 (A114296 n).toNat
+
+end
+
+end A143649.P16150226866030963579
+
+/-! ## A143649.P8788906639646575536
+
+`A049559(A217665(n))*A143650(n+1)`
+-/
+
+namespace A143649.P8788906639646575536
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049559 (A217665 n).toNat * A143650 (n + 1)
+
+end
+
+end A143649.P8788906639646575536
 
 /-!
 # A143652: (0, 1, 2, 3, 2^2, 5, 2*3, 7, 2^3, 3^2, 2*5, 11, 2^2*3, 13, ...) becomes (0^(1+2), 3^(2+2), 5^(2+3), 7^(2+3), 3^(2+2), 5^(11+2), 2^(3+13), ...).

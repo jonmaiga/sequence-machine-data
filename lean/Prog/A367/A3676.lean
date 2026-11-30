@@ -807,6 +807,162 @@ end
 end A367613.P15324022634352420626
 
 /-!
+# A367614: a(n) is the unique k such that n is the comma-successor of k, or -1 if k does not exist.
+
+The programs for A367614, there is no canonical definition to state claims against.
+-/
+
+/-! ## A367614.P748186383643037352
+
+`A367616(n+1)%A230694(n+1)`
+-/
+
+namespace A367614.P748186383643037352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A367616 (n + 1)) (A230694 (n + 1))
+
+end
+
+end A367614.P748186383643037352
+
+/-! ## A367614.P14612472086635563367
+
+`A367616(n+1)*A367622(A299277(n))`
+-/
+
+namespace A367614.P14612472086635563367
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367616 (n + 1) * A367622 (A299277 n).toNat
+
+end
+
+end A367614.P14612472086635563367
+
+/-! ## A367614.P16486674226218786090
+
+`A367616(1+n)/A367622(A299277(n))`
+-/
+
+namespace A367614.P16486674226218786090
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A367616 (1 + n) : ℚ) / (A367622 (A299277 n).toNat : ℚ)
+
+end
+
+end A367614.P16486674226218786090
+
+/-! ## A367614.P12419870361278719445
+
+`A367616(n+1)%A106605(A102541(n))`
+-/
+
+namespace A367614.P12419870361278719445
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A367616 (n + 1)) (A106605 (A102541 n).toNat)
+
+end
+
+end A367614.P12419870361278719445
+
+/-! ## A367614.P3218729057631871328
+
+`A367616(n+1)+A000007(A001263(n+1))`
+-/
+
+namespace A367614.P3218729057631871328
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367616 (n + 1) + A000007 (A001263 (n + 1)).toNat
+
+end
+
+end A367614.P3218729057631871328
+
+/-! ## A367614.P4712873980555188597
+
+`A367616(n+1)+A000007(A367584(n+1))`
+-/
+
+namespace A367614.P4712873980555188597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367616 (n + 1) + A000007 (A367584 (n + 1)).toNat
+
+end
+
+end A367614.P4712873980555188597
+
+/-! ## A367614.P2801536056517116458
+
+`A367616(n+1)+A000038(A007635(n+2))`
+-/
+
+namespace A367614.P2801536056517116458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367616 (n + 1) + A000038 (A007635 (n + 2)).toNat
+
+end
+
+end A367614.P2801536056517116458
+
+/-! ## A367614.P12444692963726697213
+
+`A367616(n+1)*A367622(A324763(n+2))`
+-/
+
+namespace A367614.P12444692963726697213
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367616 (n + 1) * A367622 (A324763 (n + 2)).toNat
+
+end
+
+end A367614.P12444692963726697213
+
+/-! ## A367614.P5467212340034881088
+
+`or(A000122(A196157(n+1)), A367616(n+1))`
+-/
+
+namespace A367614.P5467212340034881088
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A000122 (A196157 (n + 1)).toNat) (A367616 (n + 1))
+
+end
+
+end A367614.P5467212340034881088
+
+/-! ## A367614.P18330220382066307788
+
+`A367616(n+1)+A010815(A137871(2*n+1))`
+-/
+
+namespace A367614.P18330220382066307788
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367616 (n + 1) + A010815 (A137871 (2 * n + 1)).toNat
+
+end
+
+end A367614.P18330220382066307788
+
+/-!
 # A367615: Numbers that have a comma-successor.
 
 The programs for A367615, the canonical program `A367615.P17739915292752621124` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A367615 has offset 1).
@@ -1120,6 +1276,162 @@ def P7724546982790960124.Spec : Prop :=
   ∀ n, (P7724546982790960124.a n : ℤ) = A367615 (n + 1)
 
 end A367615
+
+/-!
+# A367617: a(n) is the most remote positive ancestor of n in the comma-child graph.
+
+The programs for A367617, there is no canonical definition to state claims against.
+-/
+
+/-! ## A367617.P14420303277609626506
+
+`A367366(n+1)%A230694(n+1)`
+-/
+
+namespace A367617.P14420303277609626506
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A367366 (n + 1)) (A230694 (n + 1))
+
+end
+
+end A367617.P14420303277609626506
+
+/-! ## A367617.P10681017865198320314
+
+`A367366(n+1)%A106605(A102541(n))`
+-/
+
+namespace A367617.P10681017865198320314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A367366 (n + 1)) (A106605 (A102541 n).toNat)
+
+end
+
+end A367617.P10681017865198320314
+
+/-! ## A367617.P15117517530663469227
+
+`A367366(n+1)+A000007(A063108(n+1))`
+-/
+
+namespace A367617.P15117517530663469227
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367366 (n + 1) + A000007 (A063108 (n + 1)).toNat
+
+end
+
+end A367617.P15117517530663469227
+
+/-! ## A367617.P12881696679471526371
+
+`A367366(n+1)+A079260(A001263(n+1))`
+-/
+
+namespace A367617.P12881696679471526371
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367366 (n + 1) + A079260 (A001263 (n + 1)).toNat
+
+end
+
+end A367617.P12881696679471526371
+
+/-! ## A367617.P11283193496967943329
+
+`A005131(A165334(n+1))*A367366(n+1)`
+-/
+
+namespace A367617.P11283193496967943329
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005131 (A165334 (n + 1)).toNat * A367366 (n + 1)
+
+end
+
+end A367617.P11283193496967943329
+
+/-! ## A367617.P3820732386737248845
+
+`A367366(n+1)^A367622(A102541(3*n))`
+-/
+
+namespace A367617.P3820732386737248845
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A367366 (n + 1) : ℚ) ^ (A367622 (A102541 (3 * n)).toNat : ℤ)
+
+end
+
+end A367617.P3820732386737248845
+
+/-! ## A367617.P1775988935446664288
+
+`A327401(A051377(n+1)+1)%2*A367366(n+1)`
+-/
+
+namespace A367617.P1775988935446664288
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A327401 (A051377 (n + 1) + 1).toNat) 2 * A367366 (n + 1)
+
+end
+
+end A367617.P1775988935446664288
+
+/-! ## A367617.P16833819170560860669
+
+`A367366(n+1)+A000007(A136259(n+1))`
+-/
+
+namespace A367617.P16833819170560860669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367366 (n + 1) + A000007 (A136259 (n + 1)).toNat
+
+end
+
+end A367617.P16833819170560860669
+
+/-! ## A367617.P12027019275425721497
+
+`A367366(n+1)+A281302(A141558(n+1))`
+-/
+
+namespace A367617.P12027019275425721497
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367366 (n + 1) + A281302 (A141558 (n + 1)).toNat
+
+end
+
+end A367617.P12027019275425721497
+
+/-! ## A367617.P2242222654563274762
+
+`A367366(n+1)+A128407(A340045(n+1))`
+-/
+
+namespace A367617.P2242222654563274762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367366 (n + 1) + A128407 (A340045 (n + 1)).toNat
+
+end
+
+end A367617.P2242222654563274762
 
 /-!
 # A367620: The unique infinite sequence of positive numbers in which each term is a comma-child of the previous term.

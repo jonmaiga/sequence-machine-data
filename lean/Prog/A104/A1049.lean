@@ -4,6 +4,7 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
+import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C008
 import Seq.B000.C009
@@ -13,6 +14,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -25,6 +27,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C043
@@ -2387,6 +2390,156 @@ end
 end A104937.P14494815360953715321
 
 /-!
+# A104938: Primes from merging of 4 successive digits in decimal expansion of the Euler-Mascheroni constant A001620.
+
+The programs for A104938, there is no canonical definition to state claims against.
+-/
+
+/-! ## A104938.P17889724610864581808
+
+`A198778(A077168(n+2))`
+-/
+
+namespace A104938.P17889724610864581808
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198778 (A077168 (n + 2)).toNat
+
+end
+
+end A104938.P17889724610864581808
+
+/-! ## A104938.P12444414011662855752
+
+`A198778(n+3)%A251480(n+1)`
+-/
+
+namespace A104938.P12444414011662855752
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A198778 (n + 3)) (A251480 (n + 1))
+
+end
+
+end A104938.P12444414011662855752
+
+/-! ## A104938.P9231029881465108822
+
+`A260445(A070933(n))+A198778(n+3)`
+-/
+
+namespace A104938.P9231029881465108822
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260445 (A070933 n).toNat + A198778 (n + 3)
+
+end
+
+end A104938.P9231029881465108822
+
+/-! ## A104938.P16630066081335573395
+
+`A198778(n+3)+A184983(A184983(n))`
+-/
+
+namespace A104938.P16630066081335573395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198778 (n + 3) + A184983 (A184983 n).toNat
+
+end
+
+end A104938.P16630066081335573395
+
+/-!
+# A104939: Primes from merging of 5 successive digits in decimal expansion of the Euler-Mascheroni Constant.
+
+The programs for A104939, there is no canonical definition to state claims against.
+-/
+
+/-! ## A104939.P2197598171447224245
+
+`A198779(A270428(n+1)%A179387(n+1))`
+-/
+
+namespace A104939.P2197598171447224245
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198779 (Int.tmod (A270428 (n + 1)) (A179387 (n + 1))).toNat
+
+end
+
+end A104939.P2197598171447224245
+
+/-! ## A104939.P16121680912505943807
+
+`A198779(A270428(n+1))%A198780(A000041(n))`
+-/
+
+namespace A104939.P16121680912505943807
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A198779 (A270428 (n + 1)).toNat) (A198780 (A000041 n).toNat)
+
+end
+
+end A104939.P16121680912505943807
+
+/-! ## A104939.P7631509298854170917
+
+`A061704(A352830(3*(n+1)))*A198779(A270428(n+1))`
+-/
+
+namespace A104939.P7631509298854170917
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061704 (A352830 (3 * (n + 1))).toNat * A198779 (A270428 (n + 1)).toNat
+
+end
+
+end A104939.P7631509298854170917
+
+/-! ## A104939.P16019784238855622590
+
+`A198779(∑[A061704(A100157(n+1))])`
+-/
+
+namespace A104939.P16019784238855622590
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061704 (A100157 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198779 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A104939.P16019784238855622590
+
+/-! ## A104939.P4231549020133413072
+
+`A061704(A214825(n))*A198779(A270428(n+1))`
+-/
+
+namespace A104939.P4231549020133413072
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061704 (A214825 n).toNat * A198779 (A270428 (n + 1)).toNat
+
+end
+
+end A104939.P4231549020133413072
+
+/-!
 # A104940: Primes from merging of 6 successive digits in decimal expansion of the Euler-Mascheroni Constant.
 
 The programs for A104940, there is no canonical definition to state claims against.
@@ -2802,6 +2955,84 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104947.P17194643551716140755
+
+/-!
+# A104948: Primes from merging of 5 successive digits in decimal expansion of the Champernowne Constant.
+
+The programs for A104948, there is no canonical definition to state claims against.
+-/
+
+/-! ## A104948.P14432488714487061631
+
+`p?[A193493(n+1)]%A084482(n+1)`
+-/
+
+namespace A104948.P14432488714487061631
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193493 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A084482 (n + 1))
+
+end
+
+end A104948.P14432488714487061631
+
+/-! ## A104948.P14410017570820126440
+
+`p?[A193493(n+1)]%A046455(A020710(n))`
+-/
+
+namespace A104948.P14410017570820126440
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193493 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A046455 (A020710 n).toNat)
+
+end
+
+end A104948.P14410017570820126440
+
+/-! ## A104948.P16751928328407331884
+
+`p?[A193493(n+1)]*A072491(A000043(n+1))`
+-/
+
+namespace A104948.P16751928328407331884
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193493 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) * A072491 (A000043 (n + 1)).toNat
+
+end
+
+end A104948.P16751928328407331884
+
+/-! ## A104948.P8722020974169164885
+
+`A008683(A189990(n+1))+p?[A193493(n+1)]`
+-/
+
+namespace A104948.P8722020974169164885
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193493 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008683 (A189990 (n + 1)).toNat + f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A104948.P8722020974169164885
 
 /-!
 # A104967: Matrix inverse of triangle A104219, read by rows, where A104219(n,k) equals the number of Schroeder paths of length 2n having k peaks at height 1.

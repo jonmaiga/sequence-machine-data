@@ -4407,6 +4407,87 @@ def P15396043784747045281.Spec : Prop :=
 end A129647
 
 /-!
+# A129649: Largest order of a permutation of n elements with exactly 4 cycles. Also the largest LCM of a 4-partition of n.
+
+The programs for A129649, there is no canonical definition to state claims against.
+-/
+
+/-! ## A129649.P3759260857897863255
+
+`A129650(A000005(2^n)+1)`
+-/
+
+namespace A129649.P3759260857897863255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129650 (A000005 (2 ^ n) + 1).toNat
+
+end
+
+end A129649.P3759260857897863255
+
+/-! ## A129649.P18284097569622493
+
+`A129650(n+2)%A102982(n+1)`
+-/
+
+namespace A129649.P18284097569622493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A129650 (n + 2)) (A102982 (n + 1))
+
+end
+
+end A129649.P18284097569622493
+
+/-! ## A129649.P12392580868786678986
+
+`A151933(A093101(n))+A129650(n+2)`
+-/
+
+namespace A129649.P12392580868786678986
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151933 (A093101 n).toNat + A129650 (n + 2)
+
+end
+
+end A129649.P12392580868786678986
+
+/-! ## A129649.P9036352744276522963
+
+`A129650(n+2)%A223637(A000041(n))`
+-/
+
+namespace A129649.P9036352744276522963
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A129650 (n + 2)) (A223637 (A000041 n).toNat)
+
+end
+
+end A129649.P9036352744276522963
+
+/-! ## A129649.P597641297161598104
+
+`A129650(n+2)+A000007(A000793(2*(n+1)))`
+-/
+
+namespace A129649.P597641297161598104
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129650 (n + 2) + A000007 (A000793 (2 * (n + 1))).toNat
+
+end
+
+end A129649.P597641297161598104
+
+/-!
 # A129650: Largest order of a permutation of n elements with exactly 5 cycles. Also the largest LCM of a 5-partition of n.
 
 The programs for A129650, there is no canonical definition to state claims against.

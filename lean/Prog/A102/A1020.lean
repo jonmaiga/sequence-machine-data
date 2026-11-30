@@ -52,6 +52,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B002.C000
+import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
@@ -5663,6 +5664,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102045.P10438801457277130975
+
+/-!
+# A102046: Smallest positive integer greater than a(n - 1) consistent with the condition that n is a member of the sequence if and only if a(n) is congruent to (n!)!.
+
+The programs for A102046, there is no canonical definition to state claims against.
+-/
+
+/-! ## A102046.P8182996810164814175
+
+`A000027(A002262(n)+A057944(n)!)`
+-/
+
+namespace A102046.P8182996810164814175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A002262 n + (Nat.factorial (A057944 n).toNat : ℤ)).toNat
+
+end
+
+end A102046.P8182996810164814175
+
+/-! ## A102046.P9106965646255611280
+
+`A002262(n)+A057944(A002998(n))!`
+-/
+
+namespace A102046.P9106965646255611280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002262 n + (Nat.factorial (A057944 (A002998 n).toNat).toNat : ℤ)
+
+end
+
+end A102046.P9106965646255611280
+
+/-! ## A102046.P8914024267264747019
+
+`A028310(A002262(n)+A057944(n)!)`
+-/
+
+namespace A102046.P8914024267264747019
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A002262 n + (Nat.factorial (A057944 n).toNat : ℤ)).toNat
+
+end
+
+end A102046.P8914024267264747019
+
+/-! ## A102046.P8363016653601017102
+
+`A048671(A057944(n)!)+A002262(n)`
+-/
+
+namespace A102046.P8363016653601017102
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048671 (Nat.factorial (A057944 n).toNat) + A002262 n
+
+end
+
+end A102046.P8363016653601017102
 
 /-!
 # A102047: Decimal expansion of -1/4 + log(2)/2.

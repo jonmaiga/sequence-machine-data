@@ -1428,6 +1428,90 @@ end
 end A230613.P13001490961084707716
 
 /-!
+# A230614: T(n,k)=Number of nXk 0..2 arrays x(i,j) with each element horizontally or antidiagonally next to at least one element with value (x(i,j)+1) mod 3, and upper left element zero.
+
+The programs for A230614, there is no canonical definition to state claims against.
+-/
+
+/-! ## A230614.P6771666696225824334
+
+`A230730(n+1)%A089696(n)`
+-/
+
+namespace A230614.P6771666696225824334
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A230730 (n + 1)) (A089696 n)
+
+end
+
+end A230614.P6771666696225824334
+
+/-! ## A230614.P9708173713247427954
+
+`A230730(n+1)^exp(A117980(n))`
+-/
+
+namespace A230614.P9708173713247427954
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A230730 (n + 1) : ℝ) ^ (Real.exp (A117980 n : ℝ))
+
+end
+
+end A230614.P9708173713247427954
+
+/-! ## A230614.P9005661833314566257
+
+`A230730(n+1)^A007920(n)!`
+-/
+
+namespace A230614.P9005661833314566257
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230730 (n + 1) ^ Nat.factorial (A007920 n).toNat
+
+end
+
+end A230614.P9005661833314566257
+
+/-! ## A230614.P15078970486307195139
+
+`A230730(n+1)^A081130(n)!`
+-/
+
+namespace A230614.P15078970486307195139
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230730 (n + 1) ^ Nat.factorial (A081130 n).toNat
+
+end
+
+end A230614.P15078970486307195139
+
+/-! ## A230614.P8644501550025122486
+
+`A230730(n+1)^Δ[A007091(n)]`
+-/
+
+namespace A230614.P8644501550025122486
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007091 n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A230730 (n + 1) : ℚ) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A230614.P8644501550025122486
+
+/-!
 # A230615: Number of 3Xn 0..2 arrays x(i,j) with each element horizontally or antidiagonally next to at least one element with value (x(i,j)+1) mod 3, and upper left element zero.
 
 The programs for A230615, there is no canonical definition to state claims against.
@@ -1874,6 +1958,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230626.P2468338044097677080
+
+/-!
+# A230627: Prime reached in A230626, or -1 if no prime is reached.
+
+The programs for A230627, there is no canonical definition to state claims against.
+-/
+
+/-! ## A230627.P9480425922703609001
+
+`A048986(A230625(n+2)%A007658(2*n+3))`
+-/
+
+namespace A230627.P9480425922703609001
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048986 (Int.tmod (A230625 (n + 2)) (A007658 (2 * n + 3))).toNat
+
+end
+
+end A230627.P9480425922703609001
+
+/-! ## A230627.P8730208479824486522
+
+`A290329(A230625(A230625(A230625(n+2))))`
+-/
+
+namespace A230627.P8730208479824486522
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290329 (A230625 (A230625 (A230625 (n + 2)).toNat).toNat).toNat
+
+end
+
+end A230627.P8730208479824486522
 
 /-!
 # A230628: Maximum number of colors needed to color a planar map of several empires, each empire consisting of n countries.

@@ -184,6 +184,45 @@ end
 end A013407.P424629307427515256
 
 /-!
+# A013408: arcsin(arcsin(x)-arctan(x))=3/3!*x^3-15/5!*x^5+945/7!*x^7-21735/9!*x^9...
+
+The programs for A013408, there is no canonical definition to state claims against.
+-/
+
+/-! ## A013408.P2020275221529848916
+
+`A013407(Δ[A004880(n+2)²])`
+-/
+
+namespace A013408.P2020275221529848916
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004880 (n + 2) ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A013407 (f1 (n + 1) - f1 n).toNat
+
+end
+
+end A013408.P2020275221529848916
+
+/-! ## A013408.P15623050946717472707
+
+`A013407(2*n+3)+A006925(A013416(n))`
+-/
+
+namespace A013408.P15623050946717472707
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A013407 (2 * n + 3) + A006925 (A013416 n).toNat
+
+end
+
+end A013408.P15623050946717472707
+
+/-!
 # A013409: tan(arcsin(x)-arctan(x))=3/3!*x^3-15/5!*x^5+945/7!*x^7-14175/9!*x^9...
 
 The programs for A013409, there is no canonical definition to state claims against.

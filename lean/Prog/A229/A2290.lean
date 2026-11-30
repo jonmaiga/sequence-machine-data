@@ -3006,6 +3006,42 @@ end
 end A229027.P15100370837209016456
 
 /-!
+# A229030: Smallest of the first six consecutive primes that comprise three sets of primes with difference 2*n.
+
+The programs for A229030, there is no canonical definition to state claims against.
+-/
+
+/-! ## A229030.P16905738271097886419
+
+`A000027(A229033(n+1))`
+-/
+
+namespace A229030.P16905738271097886419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A229033 (n + 1)).toNat
+
+end
+
+end A229030.P16905738271097886419
+
+/-! ## A229030.P257946144376619720
+
+`A229033(A251075(n)+n)`
+-/
+
+namespace A229030.P257946144376619720
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A229033 (A251075 n + (n : ℤ)).toNat
+
+end
+
+end A229030.P257946144376619720
+
+/-!
 # A229031: Number of 5-colorings of the strong product of the complete graph K2 and the cycle graph Cn.
 
 The programs for A229031, the canonical program `A229031.P605770163753108953` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A229031 has offset 2).

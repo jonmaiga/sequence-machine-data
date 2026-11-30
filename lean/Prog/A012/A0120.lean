@@ -1692,6 +1692,27 @@ end
 end A012060.P17938179080882478320
 
 /-!
+# A012061: sec(sin(arctanh(x)))=1+1/2!*x^2+9/4!*x^4+201/6!*x^6+7921/8!*x^8...
+
+The programs for A012061, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012061.P3108662813670886921
+
+`A000027(A012168(n))`
+-/
+
+namespace A012061.P3108662813670886921
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A012168 n).toNat
+
+end
+
+end A012061.P3108662813670886921
+
+/-!
 # A012062: sech(sin(arctanh(x)))=1-1/2!*x^2+1/4!*x^4-1/6!*x^6+449/8!*x^8...
 
 The programs for A012062, there is no canonical definition to state claims against.

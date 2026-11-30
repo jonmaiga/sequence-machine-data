@@ -1757,6 +1757,162 @@ theorem P9676771986362256871.correct : P9676771986362256871.Spec := by
 end A356623
 
 /-!
+# A356624: After n iterations of the "Square Multiscale" substitution, the largest tiles have side length 3^t / 5^f; a(n) = t (A356625 gives corresponding f's).
+
+The programs for A356624, there is no canonical definition to state claims against.
+-/
+
+/-! ## A356624.P188551001009405811
+
+`A023133(1+n)-A151878(n)!`
+-/
+
+namespace A356624.P188551001009405811
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023133 (1 + n) - (Nat.factorial (A151878 n).toNat : ℤ)
+
+end
+
+end A356624.P188551001009405811
+
+/-! ## A356624.P16497966924381459365
+
+`A023133(n+1)^(A151878(n)^n+1)-1`
+-/
+
+namespace A356624.P16497966924381459365
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A023133 (n + 1) : ℚ) ^ (A151878 n ^ n + 1 : ℤ) - 1
+
+end
+
+end A356624.P16497966924381459365
+
+/-! ## A356624.P17090525954695615784
+
+`A023133(n+1)-A000055(A151878(n))`
+-/
+
+namespace A356624.P17090525954695615784
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023133 (n + 1) - A000055 (A151878 n).toNat
+
+end
+
+end A356624.P17090525954695615784
+
+/-! ## A356624.P9764948724897480540
+
+`A023133(1+n)-A133622(A130330(n))`
+-/
+
+namespace A356624.P9764948724897480540
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023133 (1 + n) - A133622 (A130330 n).toNat
+
+end
+
+end A356624.P9764948724897480540
+
+/-! ## A356624.P5611149146448767411
+
+`A023133(1+n)-A000041(A151878(n)²)`
+-/
+
+namespace A356624.P5611149146448767411
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023133 (1 + n) - A000041 (A151878 n ^ 2).toNat
+
+end
+
+end A356624.P5611149146448767411
+
+/-! ## A356624.P10684368684399650707
+
+`A023133(n+1)-A000108(A151878(n)²)`
+-/
+
+namespace A356624.P10684368684399650707
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023133 (n + 1) - A000108 (A151878 n ^ 2).toNat
+
+end
+
+end A356624.P10684368684399650707
+
+/-! ## A356624.P13142862117348547196
+
+`A023133(n+1)-A000142(A151878(n)²)`
+-/
+
+namespace A356624.P13142862117348547196
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023133 (n + 1) - A000142 (A151878 n ^ 2).toNat
+
+end
+
+end A356624.P13142862117348547196
+
+/-! ## A356624.P4515944337084099727
+
+`A023133(n+1)-A000219(A151878(n)²)`
+-/
+
+namespace A356624.P4515944337084099727
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023133 (n + 1) - A000219 (A151878 n ^ 2).toNat
+
+end
+
+end A356624.P4515944337084099727
+
+/-! ## A356624.P17122693540350194224
+
+`A023133(n+1)-A000262(A151878(n)²)`
+-/
+
+namespace A356624.P17122693540350194224
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023133 (n + 1) - A000262 (A151878 n ^ 2).toNat
+
+end
+
+end A356624.P17122693540350194224
+
+/-! ## A356624.P5776215605306985342
+
+`A023133(n+1)-A000700(A151878(n)²)`
+-/
+
+namespace A356624.P5776215605306985342
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023133 (n + 1) - A000700 (A151878 n ^ 2).toNat
+
+end
+
+end A356624.P5776215605306985342
+
+/-!
 # A356625: After n iterations of the "Square Multiscale" substitution, the largest tiles have side length 3^t / 5^f; a(n) = f (A356624 gives corresponding t's).
 
 The programs for A356625, there is no canonical definition to state claims against.
@@ -4485,6 +4641,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A356659.P15425781994982502296
+
+/-!
+# A356660: Numbers k that can be written as the sum of 10 divisors of k (not necessarily distinct).
+
+The programs for A356660, there is no canonical definition to state claims against.
+-/
+
+/-! ## A356660.P1374081306440993050
+
+`A000005(A210511(n+1))*A080681(n+5)`
+-/
+
+namespace A356660.P1374081306440993050
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A210511 (n + 1)).toNat * A080681 (n + 5)
+
+end
+
+end A356660.P1374081306440993050
+
+/-! ## A356660.P2973238657488168075
+
+`A080681(n+5)*A304465(A177210(2*(n+1)))`
+-/
+
+namespace A356660.P2973238657488168075
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080681 (n + 5) * A304465 (A177210 (2 * (n + 1))).toNat
+
+end
+
+end A356660.P2973238657488168075
+
+/-! ## A356660.P10457265221758090286
+
+`A000005(A138185(n))*A080681(n+5)`
+-/
+
+namespace A356660.P10457265221758090286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A138185 n).toNat * A080681 (n + 5)
+
+end
+
+end A356660.P10457265221758090286
+
+/-! ## A356660.P1406986445611509252
+
+`A000122(A001248(n+1))*A080681(n+5)`
+-/
+
+namespace A356660.P1406986445611509252
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000122 (A001248 (n + 1)).toNat * A080681 (n + 5)
+
+end
+
+end A356660.P1406986445611509252
+
+/-! ## A356660.P17576206985533785600
+
+`A034693(A124401(n+1))*A080681(n+5)`
+-/
+
+namespace A356660.P17576206985533785600
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034693 (A124401 (n + 1)).toNat * A080681 (n + 5)
+
+end
+
+end A356660.P17576206985533785600
 
 /-!
 # A356661: a(n) = n! * Sum_{d|n} 1/d^(n/d - 1).

@@ -102,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -177,6 +178,12 @@ namespace A346700
 /-- `A346699(n+1)-A344616(n+1)` -/
 def P3931347100155277776.Spec : Prop :=
   ∀ n, P3931347100155277776.a n = A346700 (n + 1)
+
+theorem P3931347100155277776.correct : P3931347100155277776.Spec := by
+  intro n
+  simp only [A346700, Nat.add_sub_cancel, A346700.P3931347100155277776.a, A346700.P4096194174196843212.a, A056239, A056239.P13287054745083951466.a, A329888, A329888.P12547766146889502553.a, A344616, A344616.P9154132711565358048.a, A346699, A346699.P1782263105001668285.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A108951, A108951.P1294613322156543690.a, A122111, A122111.P18124015185857335041.a, A257991, A257991.P9003885035180655311.f1, A257991.P9003885035180655311.a, A319626, A319626.P18353085358541407591.a, A329602, A329602.P10208597524849077270.a, A000188, A000188.P18128357374562736993.f1, A000188.P18128357374562736993.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A014963, A014963.P5975177236000282614.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A105560, A105560.P10934841406439867276.a, A008578, A008578.P3639467937083264764.a, A166140, A166140.P17649384582351937107.f1, A166140.P17649384582351937107.a, A166142, A166142.P2815951119682625865.f1, A166142.P2815951119682625865.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A346700
 
@@ -6502,6 +6509,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A346790.P5214719919960389978
+
+/-!
+# A346791: E.g.f.: 1 / (1 + x + Sum_{k>=2} prime(k-1) * x^k / k!).
+
+The programs for A346791, there is no canonical definition to state claims against.
+-/
+
+/-! ## A346791.P608117174383578817
+
+`A302199(A346700(4^n))`
+-/
+
+namespace A346791.P608117174383578817
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302199 (A346700 (4 ^ n)).toNat
+
+end
+
+end A346791.P608117174383578817
+
+/-! ## A346791.P9569661127059980345
+
+`A302199(n)^A251077(n+1)`
+-/
+
+namespace A346791.P9569661127059980345
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A302199 n : ℚ) ^ (A251077 (n + 1) : ℤ)
+
+end
+
+end A346791.P9569661127059980345
+
+/-! ## A346791.P13510520689354598532
+
+`A302199(n)%A007903(n+1)`
+-/
+
+namespace A346791.P13510520689354598532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A302199 n) (A007903 (n + 1))
+
+end
+
+end A346791.P13510520689354598532
 
 /-!
 # A346794: Primes p such that the largest Dyck path of the symmetric representation of sigma(p) does not touch the largest Dyck path of the symmetric representation of sigma(p+1).

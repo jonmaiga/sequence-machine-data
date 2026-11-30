@@ -58,6 +58,7 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -467,6 +468,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286206.P6155147251414875418
+
+/-!
+# A286207: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 179", based on the 5-celled von Neumann neighborhood.
+
+The programs for A286207, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286207.P15787194699127581240
+
+`A057889(A286502(n))`
+-/
+
+namespace A286207.P15787194699127581240
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057889 (A286502 n).toNat
+
+end
+
+end A286207.P15787194699127581240
+
+/-! ## A286207.P2239978382779831389
+
+`A286502(A089840(∑[n]))`
+-/
+
+namespace A286207.P2239978382779831389
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286502 (A089840 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A286207.P2239978382779831389
 
 /-!
 # A286209: Number of n X 1 0..1 arrays with the number of 1's king-move adjacent to some 0 two less than the number of 0's adjacent to some 1.

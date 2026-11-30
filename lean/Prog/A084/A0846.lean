@@ -68,6 +68,7 @@ import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B007.C001
@@ -95,6 +96,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -7912,6 +7914,147 @@ def P3759846800652864736.Spec : Prop :=
   ∀ n, (P3759846800652864736.a n : ℤ) = A084648 (n + 1)
 
 end A084648
+
+/-!
+# A084649: Hypotenuses for which there exist exactly 5 distinct Pythagorean triangles.
+
+The programs for A084649, there is no canonical definition to state claims against.
+-/
+
+/-! ## A084649.P1628329167247593346
+
+`A097219(n+1)/A361338(A361344(n+1))`
+-/
+
+namespace A084649.P1628329167247593346
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097219 (n + 1) : ℚ) / (A361338 (A361344 (n + 1)).toNat : ℚ)
+
+end
+
+end A084649.P1628329167247593346
+
+/-! ## A084649.P11941704187873152107
+
+`A097219(1+n)/A010676(A246685(n))`
+-/
+
+namespace A084649.P11941704187873152107
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097219 (1 + n) : ℚ) / (A010676 (A246685 n).toNat : ℚ)
+
+end
+
+end A084649.P11941704187873152107
+
+/-! ## A084649.P12672659466751736190
+
+`A097219(n+1)/A010676(A165826(n+1))`
+-/
+
+namespace A084649.P12672659466751736190
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097219 (n + 1) : ℚ) / (A010676 (A165826 (n + 1)).toNat : ℚ)
+
+end
+
+end A084649.P12672659466751736190
+
+/-! ## A084649.P12255218840247840218
+
+`A097219(n+1)/A291358(A039936(n+1))`
+-/
+
+namespace A084649.P12255218840247840218
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097219 (n + 1) : ℚ) / (A291358 (A039936 (n + 1)).toNat : ℚ)
+
+end
+
+end A084649.P12255218840247840218
+
+/-! ## A084649.P897647402650860557
+
+`A097219(n+1)/A010710(A007635(n+1))`
+-/
+
+namespace A084649.P897647402650860557
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097219 (n + 1) : ℚ) / (A010710 (A007635 (n + 1)).toNat : ℚ)
+
+end
+
+end A084649.P897647402650860557
+
+/-! ## A084649.P3362138022234676950
+
+`A097219(n+1)/A010676(A224773(n+1))`
+-/
+
+namespace A084649.P3362138022234676950
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097219 (n + 1) : ℚ) / (A010676 (A224773 (n + 1)).toNat : ℚ)
+
+end
+
+end A084649.P3362138022234676950
+
+/-! ## A084649.P2770847591583961651
+
+`A290499(n+1)/A216125(A224773(n+1))`
+-/
+
+namespace A084649.P2770847591583961651
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290499 (n + 1) : ℚ) / (A216125 (A224773 (n + 1)).toNat : ℚ)
+
+end
+
+end A084649.P2770847591583961651
+
+/-! ## A084649.P2673340406352872543
+
+`A097219(n+1)/A165826(A107812(n+1))`
+-/
+
+namespace A084649.P2673340406352872543
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097219 (n + 1) : ℚ) / (A165826 (A107812 (n + 1)).toNat : ℚ)
+
+end
+
+end A084649.P2673340406352872543
+
+/-! ## A084649.P8559740730798646655
+
+`A097219(n+1)/A010710(A000328(n))`
+-/
+
+namespace A084649.P8559740730798646655
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097219 (n + 1) : ℚ) / (A010710 (A000328 n).toNat : ℚ)
+
+end
+
+end A084649.P8559740730798646655
 
 /-!
 # A084652: Engel expansion for tan(1).

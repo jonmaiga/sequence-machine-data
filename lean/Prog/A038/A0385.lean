@@ -9353,6 +9353,135 @@ end
 end A038538.P8535850274798413899
 
 /-!
+# A038540: a(n) = number of modules with n elements over the ring of integers in the real quadratic field of discriminant 40.
+
+The programs for A038540, there is no canonical definition to state claims against.
+-/
+
+/-! ## A038540.P9958045090850896182
+
+`A352555(A003961(n+1))%A342779(n+1)`
+-/
+
+namespace A038540.P9958045090850896182
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A352555 (A003961 (n + 1)).toNat) (A342779 (n + 1))
+
+end
+
+end A038540.P9958045090850896182
+
+/-! ## A038540.P15139771814685386254
+
+`A158388(A323347(n))*A352555(A003961(n+1))`
+-/
+
+namespace A038540.P15139771814685386254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A323347 n).toNat * A352555 (A003961 (n + 1)).toNat
+
+end
+
+end A038540.P15139771814685386254
+
+/-! ## A038540.P4602263433004614953
+
+`A158388(A325164(n+1))*A352555(A003961(n+1))`
+-/
+
+namespace A038540.P4602263433004614953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A325164 (n + 1)).toNat * A352555 (A003961 (n + 1)).toNat
+
+end
+
+end A038540.P4602263433004614953
+
+/-! ## A038540.P13159634916857409746
+
+`A158388(A325325(n+1))*A352555(A003961(n+1))`
+-/
+
+namespace A038540.P13159634916857409746
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A325325 (n + 1)).toNat * A352555 (A003961 (n + 1)).toNat
+
+end
+
+end A038540.P13159634916857409746
+
+/-! ## A038540.P3845044125992503516
+
+`A271699(A262079(n+1))!*A352555(A003961(n+1))`
+-/
+
+namespace A038540.P3845044125992503516
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A271699 (A262079 (n + 1)).toNat).toNat : ℤ) * A352555 (A003961 (n + 1)).toNat
+
+end
+
+end A038540.P3845044125992503516
+
+/-! ## A038540.P4324914337142059998
+
+`A352555(A003961(n+1))+A000122(A070852(3*n+4))`
+-/
+
+namespace A038540.P4324914337142059998
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352555 (A003961 (n + 1)).toNat + A000122 (A070852 (3 * n + 4)).toNat
+
+end
+
+end A038540.P4324914337142059998
+
+/-! ## A038540.P12377424036074684936
+
+`A352555(A003961(n+1)^A262079(n+1))`
+-/
+
+namespace A038540.P12377424036074684936
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352555 (SequenceMachineLib.roundAway ((A003961 (n + 1) : ℚ) ^ (A262079 (n + 1) : ℤ))).toNat
+
+end
+
+end A038540.P12377424036074684936
+
+/-! ## A038540.P6000392276265547817
+
+`A057427(Δ[n^3])*A352555(A003961(n+1))`
+-/
+
+namespace A038540.P6000392276265547817
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat * A352555 (A003961 (n + 1)).toNat
+
+end
+
+end A038540.P6000392276265547817
+
+/-!
 # A038542: Primes p such that Ramanujan function tau(p) is divisible by 11.
 
 The programs for A038542, there is no canonical definition to state claims against.

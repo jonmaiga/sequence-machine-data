@@ -736,6 +736,162 @@ def P1803402636439400452.Spec : Prop :=
 end A178404
 
 /-!
+# A178405: Numbers such that the rounded up arithmetic mean of their digits differs from their digital root.
+
+The programs for A178405, there is no canonical definition to state claims against.
+-/
+
+/-! ## A178405.P14947077917343264837
+
+`or(11, A221169(n))+n`
+-/
+
+namespace A178405.P14947077917343264837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor 11 (A221169 n) + (n : ℤ)
+
+end
+
+end A178405.P14947077917343264837
+
+/-! ## A178405.P5303046644716958076
+
+`or(11, A225654(n))+n`
+-/
+
+namespace A178405.P5303046644716958076
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor 11 (A225654 n) + (n : ℤ)
+
+end
+
+end A178405.P5303046644716958076
+
+/-! ## A178405.P4422279891900873717
+
+`or(11, A309766(n))+n`
+-/
+
+namespace A178405.P4422279891900873717
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor 11 (A309766 n) + (n : ℤ)
+
+end
+
+end A178405.P4422279891900873717
+
+/-! ## A178405.P16149503360717539093
+
+`or(11, A309768(n))+n`
+-/
+
+namespace A178405.P16149503360717539093
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor 11 (A309768 n) + (n : ℤ)
+
+end
+
+end A178405.P16149503360717539093
+
+/-! ## A178405.P789198561531505012
+
+`A000194((n+12)²)-1`
+-/
+
+namespace A178405.P789198561531505012
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 ((n + 12) ^ 2) - 1
+
+end
+
+end A178405.P789198561531505012
+
+/-! ## A178405.P2473906882844224831
+
+`C(A340691(n+1), 26)+n+11`
+-/
+
+namespace A178405.P2473906882844224831
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A340691 (n + 1)).toNat 26 + (n + 11)
+
+end
+
+end A178405.P2473906882844224831
+
+/-! ## A178405.P3808326524963251792
+
+`A048206(A002049(n+1))+10`
+-/
+
+namespace A178405.P3808326524963251792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048206 (A002049 (n + 1)).toNat + 10
+
+end
+
+end A178405.P3808326524963251792
+
+/-! ## A178405.P6278852763551792039
+
+`A115408(A115409(n+4))+7`
+-/
+
+namespace A178405.P6278852763551792039
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115408 (A115409 (n + 4)).toNat + 7
+
+end
+
+end A178405.P6278852763551792039
+
+/-! ## A178405.P1831118156291062117
+
+`A038371(A007528(n+1))+n`
+-/
+
+namespace A178405.P1831118156291062117
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038371 (A007528 (n + 1)).toNat + (n : ℤ)
+
+end
+
+end A178405.P1831118156291062117
+
+/-! ## A178405.P16127700688203618412
+
+`A060386(A282326(n+1))+n`
+-/
+
+namespace A178405.P16127700688203618412
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060386 (A282326 (n + 1)).toNat + (n : ℤ)
+
+end
+
+end A178405.P16127700688203618412
+
+/-!
 # A178407: a(n+1) = a(n)*1000 + 101^n with a(0) = 0.
 
 The programs for A178407, the canonical program `A178407.P2230071448361375185` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A178407 has offset 0).

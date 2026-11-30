@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -8431,6 +8432,72 @@ def P16632915275721868189.Spec : Prop :=
 end A118392
 
 /-!
+# A118393: Eigenvector of triangle A059344. E.g.f.: exp( Sum_{n>=0} x^(2^n) ).
+
+The programs for A118393, there is no canonical definition to state claims against.
+-/
+
+/-! ## A118393.P12233507195388782946
+
+`A017666(A190444(n))`
+-/
+
+namespace A118393.P12233507195388782946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017666 (A190444 n).toNat
+
+end
+
+end A118393.P12233507195388782946
+
+/-! ## A118393.P13543018224740782310
+
+`A014682(2*A190444(n))`
+-/
+
+namespace A118393.P13543018224740782310
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014682 (2 * A190444 n).toNat
+
+end
+
+end A118393.P13543018224740782310
+
+/-! ## A118393.P3064220516665255698
+
+`A023446(A190444(n)+4)`
+-/
+
+namespace A118393.P3064220516665255698
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023446 (A190444 n + 4).toNat
+
+end
+
+end A118393.P3064220516665255698
+
+/-! ## A118393.P2891575100194232572
+
+`A190444(A001222(5^n))`
+-/
+
+namespace A118393.P2891575100194232572
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A190444 (A001222 (5 ^ n)).toNat
+
+end
+
+end A118393.P2891575100194232572
+
+/-!
 # A118394: Triangle T(n,k) = n!/(k!*(n-3*k)!), for n >= 3*k >= 0, read by rows.
 
 The programs for A118394, there is no canonical definition to state claims against.
@@ -8656,6 +8723,72 @@ def P17689308297444617747.Spec : Prop :=
   ∀ n, P17689308297444617747.a n = A118395 n
 
 end A118395
+
+/-!
+# A118396: Eigenvector of triangle A118394; E.g.f.: exp( Sum_{n>=0} x^(3^n) ).
+
+The programs for A118396, there is no canonical definition to state claims against.
+-/
+
+/-! ## A118396.P558166936328219889
+
+`A000027(A193375(n)-A053625(n))`
+-/
+
+namespace A118396.P558166936328219889
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A193375 n - A053625 n).toNat
+
+end
+
+end A118396.P558166936328219889
+
+/-! ## A118396.P6365041823457553963
+
+`A193375(A082216(n))-A053625(n)`
+-/
+
+namespace A118396.P6365041823457553963
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193375 (A082216 n).toNat - A053625 n
+
+end
+
+end A118396.P6365041823457553963
+
+/-! ## A118396.P477853852735479439
+
+`A193375(A087051(n))-A053625(n)`
+-/
+
+namespace A118396.P477853852735479439
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193375 (A087051 n).toNat - A053625 n
+
+end
+
+end A118396.P477853852735479439
+
+/-! ## A118396.P1203648260583476795
+
+`A193375(A145461(n+1))-A053625(n)`
+-/
+
+namespace A118396.P1203648260583476795
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193375 (A145461 (n + 1)).toNat - A053625 n
+
+end
+
+end A118396.P1203648260583476795
 
 /-!
 # A118397: Eigenvector of triangle A105070, where A105070(n,k) = 2^k*C(n+1,2*k+1) for 0<=k<=[n/2], n>=0.

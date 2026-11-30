@@ -10,6 +10,7 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C019
@@ -57,6 +58,7 @@ import Seq.B006.C001
 import Seq.B007.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C005
 import Seq.Opaque.C006
@@ -3994,6 +3996,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221272.P10567930727124801453
+
+/-!
+# A221273: T(n,k) is the number of n X k arrays of occupancy after each element moves to some king-move neighbor, with every occupancy equal to zero or two.
+
+The programs for A221273, there is no canonical definition to state claims against.
+-/
+
+/-! ## A221273.P4065092249210569306
+
+`A063656(A221308(n+1))^A040515(∑[n])`
+-/
+
+namespace A221273.P4065092249210569306
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A063656 (A221308 (n + 1)).toNat : ℚ) ^ (A040515 (∑ j ∈ Finset.range (n + 1), f1 j) : ℤ)
+
+end
+
+end A221273.P4065092249210569306
+
+/-! ## A221273.P545035485885107893
+
+`A063656(A221308(n+1)%A147928(n+1))`
+-/
+
+namespace A221273.P545035485885107893
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063656 (Int.tmod (A221308 (n + 1)) (A147928 (n + 1))).toNat
+
+end
+
+end A221273.P545035485885107893
+
+/-! ## A221273.P14379711809768939391
+
+`A063656(A221308(n+1))%A134382(2*(n+1))`
+-/
+
+namespace A221273.P14379711809768939391
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A063656 (A221308 (n + 1)).toNat) (A134382 (2 * (n + 1)))
+
+end
+
+end A221273.P14379711809768939391
+
+/-! ## A221273.P13619361637631184023
+
+`A001221(A030078(n+1))*A063656(A221308(n+1))`
+-/
+
+namespace A221273.P13619361637631184023
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A030078 (n + 1)).toNat * A063656 (A221308 (n + 1)).toNat
+
+end
+
+end A221273.P13619361637631184023
 
 /-!
 # A221274: Number of n X 4 arrays of occupancy after each element moves to some horizontal, diagonal or antidiagonal neighbor, with every occupancy equal to zero or two.

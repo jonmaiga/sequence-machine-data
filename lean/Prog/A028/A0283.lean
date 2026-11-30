@@ -13875,6 +13875,87 @@ end
 end A028388.P17983611309184721621
 
 /-!
+# A028389: The 5x + 1 sequence beginning at 7.
+
+The programs for A028389, there is no canonical definition to state claims against.
+-/
+
+/-! ## A028389.P13869750323512672025
+
+`A008836(A023201(n+1))+A259193(n+4)+1`
+-/
+
+namespace A028389.P13869750323512672025
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008836 (A023201 (n + 1)).toNat + (A259193 (n + 4) + 1)
+
+end
+
+end A028389.P13869750323512672025
+
+/-! ## A028389.P4563877582810307879
+
+`A259193(log2(A011782(n+5)))`
+-/
+
+namespace A028389.P4563877582810307879
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A259193 (SequenceMachineLib.roundAway (Real.logb 2 (A011782 (n + 5) : ℝ))).toNat
+
+end
+
+end A028389.P4563877582810307879
+
+/-! ## A028389.P8502681281064859728
+
+`and(A008836(A000057(n+1)), A259193(n+4))`
+-/
+
+namespace A028389.P8502681281064859728
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A008836 (A000057 (n + 1)).toNat) (A259193 (n + 4))
+
+end
+
+end A028389.P8502681281064859728
+
+/-! ## A028389.P13158158383805730799
+
+`A008836((n+1)²)*A259193(n+4)`
+-/
+
+namespace A028389.P13158158383805730799
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008836 ((n + 1) ^ 2) * A259193 (n + 4)
+
+end
+
+end A028389.P13158158383805730799
+
+/-! ## A028389.P3338654987268606302
+
+`A000035(A259182(n+1))*A259193(n+4)`
+-/
+
+namespace A028389.P3338654987268606302
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A259182 (n + 1)).toNat * A259193 (n + 4)
+
+end
+
+end A028389.P3338654987268606302
+
+/-!
 # A028390: Nearest integer to 3n/4 unless that is an integer, when 3n/2.
 
 The programs for A028390, the canonical program `A028390.P8657069997873060656` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028390 has offset 0).

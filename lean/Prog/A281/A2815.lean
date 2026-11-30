@@ -58,6 +58,7 @@ import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
+import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C002
@@ -70,6 +71,7 @@ import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -2049,6 +2051,334 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A281529.P16068985777048070943
+
+/-!
+# A281530: Triangle read by rows: T(n,k) = number of terms for the shortest Egyptian fraction representation of k/n, 1 <= k < n.
+
+The programs for A281530, there is no canonical definition to state claims against.
+-/
+
+/-! ## A281530.P15797654147997144316
+
+`A050205(n+2)%5`
+-/
+
+namespace A281530.P15797654147997144316
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A050205 (n + 2)) 5
+
+end
+
+end A281530.P15797654147997144316
+
+/-! ## A281530.P17998754575451257398
+
+`gcd(A006352(n), A050205(n+2))`
+-/
+
+namespace A281530.P17998754575451257398
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A006352 n) (A050205 (n + 2))
+
+end
+
+end A281530.P17998754575451257398
+
+/-! ## A281530.P14891486618113048506
+
+`C(A050205(n+2), A178334(n))`
+-/
+
+namespace A281530.P14891486618113048506
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A050205 (n + 2)).toNat (A178334 n).toNat
+
+end
+
+end A281530.P14891486618113048506
+
+/-! ## A281530.P7123225124716073021
+
+`A050205(n+2)+char[A080529(n)]`
+-/
+
+namespace A281530.P7123225124716073021
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080529 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P7123225124716073021
+
+/-! ## A281530.P12353475813880189394
+
+`A050205(n+2)+char[A105943(n)]`
+-/
+
+namespace A281530.P12353475813880189394
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105943 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P12353475813880189394
+
+/-! ## A281530.P9029876190650476816
+
+`or(char[A029840(n)], A050205(n+2))`
+-/
+
+namespace A281530.P9029876190650476816
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029840 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A050205 (n + 2))
+
+end
+
+end A281530.P9029876190650476816
+
+/-! ## A281530.P1453428643447894636
+
+`or(char[A048556(n)], A050205(n+2))`
+-/
+
+namespace A281530.P1453428643447894636
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048556 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A050205 (n + 2))
+
+end
+
+end A281530.P1453428643447894636
+
+/-! ## A281530.P7973403384716050632
+
+`or(char[A350312(n)], A050205(n+2))`
+-/
+
+namespace A281530.P7973403384716050632
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350312 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A050205 (n + 2))
+
+end
+
+end A281530.P7973403384716050632
+
+/-! ## A281530.P10926181288988796895
+
+`and(A050205(n+2), A140632(n+1))`
+-/
+
+namespace A281530.P10926181288988796895
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A050205 (n + 2)) (A140632 (n + 1))
+
+end
+
+end A281530.P10926181288988796895
+
+/-! ## A281530.P4950376726463897253
+
+`A050205(n+2)+char[A050209(n+1)]`
+-/
+
+namespace A281530.P4950376726463897253
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050209 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P4950376726463897253
+
+/-! ## A281530.P13266358409718202571
+
+`A050205(n+2)+char[A050215(n+1)]`
+-/
+
+namespace A281530.P13266358409718202571
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050215 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P13266358409718202571
+
+/-! ## A281530.P7363012925309417912
+
+`A050205(n+2)+char[A050238(n+1)]`
+-/
+
+namespace A281530.P7363012925309417912
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050238 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P7363012925309417912
+
+/-! ## A281530.P14499298728662253800
+
+`A050205(n+2)+char[A050241(n+1)]`
+-/
+
+namespace A281530.P14499298728662253800
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050241 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P14499298728662253800
+
+/-! ## A281530.P8625155519955703268
+
+`A050205(n+2)+char[A050245(n+1)]`
+-/
+
+namespace A281530.P8625155519955703268
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050245 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P8625155519955703268
+
+/-! ## A281530.P5000347508534085408
+
+`A050205(n+2)+char[A050212(n+6)]`
+-/
+
+namespace A281530.P5000347508534085408
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050212 (n + 6)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P5000347508534085408
+
+/-! ## A281530.P16331209292561104174
+
+`A050205(n+2)+char[A210362(2*n+3)]`
+-/
+
+namespace A281530.P16331209292561104174
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210362 (2 * n + 3)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P16331209292561104174
+
+/-! ## A281530.P5816822784820071837
+
+`A050205(n+2)+char[A210360(2*n+5)]`
+-/
+
+namespace A281530.P5816822784820071837
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210360 (2 * n + 5)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050205 (n + 2) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A281530.P5816822784820071837
+
+/-! ## A281530.P4722533871160076780
+
+`and(A050205(n+2), A274381(A100678(n+1)))`
+-/
+
+namespace A281530.P4722533871160076780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A050205 (n + 2)) (A274381 (A100678 (n + 1)).toNat)
+
+end
+
+end A281530.P4722533871160076780
 
 /-!
 # A281532: a(n) = least numerator X such that the proper fraction X/A281529(n) needs n or more terms to be written as a signed sum of distinct unit fractions.

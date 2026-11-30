@@ -10261,6 +10261,42 @@ end
 end A211292.P2338291434821813033
 
 /-!
+# A211293: a(n) = number of n-lettered words in the alphabet {1, 2, 3} with as many occurrences of the substring (consecutive subword) [1, 1, 2] as of [2, 1, 3].
+
+The programs for A211293, there is no canonical definition to state claims against.
+-/
+
+/-! ## A211293.P4807276981440539119
+
+`A060653(A211300(n))`
+-/
+
+namespace A211293.P4807276981440539119
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060653 (A211300 n).toNat
+
+end
+
+end A211293.P4807276981440539119
+
+/-! ## A211293.P951087711904492884
+
+`A211300(A004879(n+1))`
+-/
+
+namespace A211293.P951087711904492884
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A211300 (A004879 (n + 1)).toNat
+
+end
+
+end A211293.P951087711904492884
+
+/-!
 # A211294: a(n) = number of n-lettered words in the alphabet {1, 2, 3} with as many occurrences of the substring (consecutive subword) [1, 1, 2] as of [2, 2, 1].
 
 The programs for A211294, there is no canonical definition to state claims against.

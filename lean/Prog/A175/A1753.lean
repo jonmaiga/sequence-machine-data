@@ -107,6 +107,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -4466,6 +4467,132 @@ def P3941245335786122002.Spec : Prop :=
   ∀ n, P3941245335786122002.a n = A175332 (n + 1)
 
 end A175332
+
+/-!
+# A175333: a(n) is the smallest prime such that (binary a(n)) OR (binary prime(n)) is one less than a power of 2.
+
+The programs for A175333, there is no canonical definition to state claims against.
+-/
+
+/-! ## A175333.P1126447448498273113
+
+`∑{p}[A295609(A145382(n+1))², #]`
+-/
+
+namespace A175333.P1126447448498273113
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295609 (A145382 (n + 1)).toNat ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A175333.P1126447448498273113
+
+/-! ## A175333.P4628798441250812782
+
+`∏{p}[A295609(A145382(n+1))², A006530(#)]`
+-/
+
+namespace A175333.P4628798441250812782
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295609 (A145382 (n + 1)).toNat ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A006530 p
+
+end
+
+end A175333.P4628798441250812782
+
+/-! ## A175333.P1482386118618440792
+
+`∏{p}[A295609(A145382(n+1))², A014963(#)]`
+-/
+
+namespace A175333.P1482386118618440792
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295609 (A145382 (n + 1)).toNat ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A014963 p
+
+end
+
+end A175333.P1482386118618440792
+
+/-! ## A175333.P14204531046683174912
+
+`∏{p}[A295609(A145382(n+1))², A020639(#)]`
+-/
+
+namespace A175333.P14204531046683174912
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295609 (A145382 (n + 1)).toNat ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A020639 p
+
+end
+
+end A175333.P14204531046683174912
+
+/-! ## A175333.P17950537815806593534
+
+`A295609(A145382(n+1))%A360558(n+1)`
+-/
+
+namespace A175333.P17950537815806593534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A295609 (A145382 (n + 1)).toNat) (A360558 (n + 1))
+
+end
+
+end A175333.P17950537815806593534
+
+/-! ## A175333.P7239195930720312260
+
+`∏{p}[A295609(A145382(n+1))²-A289187(2*(n+1))%(n+1), #]`
+-/
+
+namespace A175333.P7239195930720312260
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295609 (A145382 (n + 1)).toNat ^ 2 - Int.tmod (A289187 (2 * (n + 1))) (n + 1 : ℤ)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A175333.P7239195930720312260
+
+/-! ## A175333.P7212956668215463745
+
+`A008966(A098419(n+1))*A295609(A145382(n+1))`
+-/
+
+namespace A175333.P7212956668215463745
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008966 (A098419 (n + 1)).toNat * A295609 (A145382 (n + 1)).toNat
+
+end
+
+end A175333.P7212956668215463745
 
 /-!
 # A175335: a(1)=1. For n>1, a(n) equals the smallest number > a(n-1) of the form a(k) U j U a(k) U j, where U represents concatenation (written in decimal) of the binary representation of the arguments, where 1 <= k < n, and j = {0} or {1}.

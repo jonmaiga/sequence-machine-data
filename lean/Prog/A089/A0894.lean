@@ -4875,6 +4875,49 @@ def P16112547690929919106.Spec : Prop :=
 end A089443
 
 /-!
+# A089445: Smallest 7-tuple of consecutive primes such that a(n)+a(n+1)+a(n+2)+a(n+3)+a(n+4), n=1...3, are again consecutive primes.
+
+The programs for A089445, there is no canonical definition to state claims against.
+-/
+
+/-! ## A089445.P8117115713184300359
+
+`A089446(n+1)+char[7]`
+-/
+
+namespace A089445.P8117115713184300359
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089446 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A089445.P8117115713184300359
+
+/-! ## A089445.P17179667243952827854
+
+`A089446(∑[A034851(n)])`
+-/
+
+namespace A089445.P17179667243952827854
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034851 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089446 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A089445.P17179667243952827854
+
+/-!
 # A089447: Symmetric square table of coefficients, read by antidiagonals, where T(n,k) is the coefficient of x^n*y^k in f(x,y) that satisfies: f(x,y) = g(x,y) + xy*f(x,y)^4 and where g(x,y) satisfies: 1 + (x+y-1)*g(x,y) + xy*g(x,y)^2 = 0.
 
 The programs for A089447, there is no canonical definition to state claims against.

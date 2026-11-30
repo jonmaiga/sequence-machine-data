@@ -9133,6 +9133,87 @@ def P17094406251827675189.Spec : Prop :=
 end A094290
 
 /-!
+# A094291: a(n) = maximal value of C(i, j) * C(n-j, n-i) for 0 <= j <= i <= n.
+
+The programs for A094291, there is no canonical definition to state claims against.
+-/
+
+/-! ## A094291.P17976964446001578055
+
+`A171003(A090106(n+1))`
+-/
+
+namespace A094291.P17976964446001578055
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171003 (A090106 (n + 1)).toNat
+
+end
+
+end A094291.P17976964446001578055
+
+/-! ## A094291.P363584028935610823
+
+`A171003(n+1)+A000007(A138137(n+3))`
+-/
+
+namespace A094291.P363584028935610823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171003 (n + 1) + A000007 (A138137 (n + 3)).toNat
+
+end
+
+end A094291.P363584028935610823
+
+/-! ## A094291.P5342201669753837038
+
+`A171003(n+1)+A067742(A260128(n+3))`
+-/
+
+namespace A094291.P5342201669753837038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171003 (n + 1) + A067742 (A260128 (n + 3)).toNat
+
+end
+
+end A094291.P5342201669753837038
+
+/-! ## A094291.P10119748074019484787
+
+`A010051(A146348(3*n+5))*A171003(n+1)`
+-/
+
+namespace A094291.P10119748074019484787
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A146348 (3 * n + 5)).toNat * A171003 (n + 1)
+
+end
+
+end A094291.P10119748074019484787
+
+/-! ## A094291.P18210539949352256523
+
+`A171003(n+1)+C(n, A056877(3*n+4))`
+-/
+
+namespace A094291.P18210539949352256523
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171003 (n + 1) + (Nat.choose n (A056877 (3 * n + 4)).toNat : ℤ)
+
+end
+
+end A094291.P18210539949352256523
+
+/-!
 # A094292: Number of (s(0), s(1), ..., s(n)) such that 0 < s(i) < 5 and |s(i) - s(i-1)| <= 1 for i = 1,2,...,n, s(0) = 2, s(n) = 4.
 
 The programs for A094292, the canonical program `A094292.P13575932326503500226` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A094292 has offset 0).

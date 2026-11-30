@@ -78,9 +78,9 @@ import Seq.Opaque.C006
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -7352,6 +7352,60 @@ end
 end A288231.P18285530644335659136
 
 /-!
+# A288232: Coefficients in the expansion of 1/([r]-[2*r]*x+[3*r]*x^2-...); []=floor, r=3*e/5.
+
+The programs for A288232, there is no canonical definition to state claims against.
+-/
+
+/-! ## A288232.P13735757188677961017
+
+`A289261(n*A209438(∑[n]))`
+-/
+
+namespace A288232.P13735757188677961017
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289261 ((n : ℤ) * A209438 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A288232.P13735757188677961017
+
+/-! ## A288232.P4056937524203409307
+
+`and(A289261(n), A383046(n+3))`
+-/
+
+namespace A288232.P4056937524203409307
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A289261 n) (A383046 (n + 3))
+
+end
+
+end A288232.P4056937524203409307
+
+/-! ## A288232.P7535330243297423515
+
+`A289261(n)^(A067156(n+9)+1)`
+-/
+
+namespace A288232.P7535330243297423515
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A289261 n : ℚ) ^ (A067156 (n + 9) + 1 : ℤ)
+
+end
+
+end A288232.P7535330243297423515
+
+/-!
 # A288233: Coefficients in the expansion of 1/([r]-[2*r]*x+[3*r]*x^2-...); [ ]=floor, r=sqrt(8/3).
 
 The programs for A288233, there is no canonical definition to state claims against.
@@ -8708,6 +8762,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288261.P12715889168918224363
+
+/-!
+# A288265: Triangle read by rows: T(n,k) is the number of labeled connected planar graphs on n vertices and k edges.
+
+The programs for A288265, there is no canonical definition to state claims against.
+-/
+
+/-! ## A288265.P13008162355623061411
+
+`A123527(A324109(n+1))%A166945(2*n+3)`
+-/
+
+namespace A288265.P13008162355623061411
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A123527 (A324109 (n + 1)).toNat) (A166945 (2 * n + 3))
+
+end
+
+end A288265.P13008162355623061411
 
 /-!
 # A288268: Expansion of e.g.f.: exp(Sum_{k>=1} (k-1)*x^k/k).

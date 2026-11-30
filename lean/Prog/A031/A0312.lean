@@ -53,6 +53,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B002.C000
+import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
@@ -10338,6 +10339,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031297.P2758794045250191394
+
+/-!
+# A031298: Triangle T(n,k): write n in base 10, reverse order of digits.
+
+The programs for A031298, there is no canonical definition to state claims against.
+-/
+
+/-! ## A031298.P17027640635318557971
+
+`A007376(A118764(n)%record[A306018(n)])`
+-/
+
+namespace A031298.P17027640635318557971
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306018 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007376 (Int.tmod (A118764 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))).toNat
+
+end
+
+end A031298.P17027640635318557971
+
+/-! ## A031298.P2438316873913779994
+
+`A070176(A072284(n+1)²)+A007376(A118764(n))`
+-/
+
+namespace A031298.P2438316873913779994
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070176 (A072284 (n + 1) ^ 2).toNat + A007376 (A118764 n).toNat
+
+end
+
+end A031298.P2438316873913779994
+
+/-! ## A031298.P10650106874203369224
+
+`A007376(A118764(n)%A075929(n))`
+-/
+
+namespace A031298.P10650106874203369224
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007376 (Int.tmod (A118764 n) (A075929 n)).toNat
+
+end
+
+end A031298.P10650106874203369224
+
+/-! ## A031298.P3136637626534284438
+
+`A007376(A118764(n))*A104121(A072284(n+1))`
+-/
+
+namespace A031298.P3136637626534284438
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007376 (A118764 n).toNat * A104121 (A072284 (n + 1)).toNat
+
+end
+
+end A031298.P3136637626534284438
+
+/-! ## A031298.P17520462543972628594
+
+`A007376(A353090(3*n+4)-1)`
+-/
+
+namespace A031298.P17520462543972628594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007376 (A353090 (3 * n + 4) - 1).toNat
+
+end
+
+end A031298.P17520462543972628594
 
 /-!
 # A031299: Position of n-th 0 in A031298.

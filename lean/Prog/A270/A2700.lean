@@ -70,7 +70,6 @@ import Seq.B007.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
-import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -4686,6 +4685,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A270026.P1221249858353830750
+
+/-!
+# A270028: a(n) is the smallest b >= 3 for which the base-b representation of n contains at least one 1 (or 0 if no such base exists).
+
+The programs for A270028, there is no canonical definition to state claims against.
+-/
+
+/-! ## A270028.P10336256007142514079
+
+`A216194(A007494(n+1)%A270041(2*n+7))`
+-/
+
+namespace A270028.P10336256007142514079
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216194 (Int.tmod (A007494 (n + 1)) (A270041 (2 * n + 7))).toNat
+
+end
+
+end A270028.P10336256007142514079
+
+/-! ## A270028.P7345605788498504149
+
+`A216194(A007494(n+1))%(n-A320922(n+2))`
+-/
+
+namespace A270028.P7345605788498504149
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A216194 (A007494 (n + 1)).toNat) ((n : ℤ) - A320922 (n + 2))
+
+end
+
+end A270028.P7345605788498504149
+
+/-! ## A270028.P11456643238185653092
+
+`A216194(A007494(n+1))+A087024(n+1)%2`
+-/
+
+namespace A270028.P11456643238185653092
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216194 (A007494 (n + 1)).toNat + Int.tmod (A087024 (n + 1)) 2
+
+end
+
+end A270028.P11456643238185653092
+
+/-! ## A270028.P3600316903227246378
+
+`A216194(A007494(n+1))+A000035(A002943(n))`
+-/
+
+namespace A270028.P3600316903227246378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216194 (A007494 (n + 1)).toNat + A000035 (A002943 n).toNat
+
+end
+
+end A270028.P3600316903227246378
+
+/-! ## A270028.P13891690885611870613
+
+`A216194(A007494(n+1))+n*A335462(2*n+3)`
+-/
+
+namespace A270028.P13891690885611870613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216194 (A007494 (n + 1)).toNat + (n : ℤ) * A335462 (2 * n + 3)
+
+end
+
+end A270028.P13891690885611870613
 
 /-!
 # A270036: a(n) is the smallest b for which the base-b representation of n contains a digit greater than 9.

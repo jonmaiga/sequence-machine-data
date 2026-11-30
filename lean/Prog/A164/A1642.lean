@@ -272,6 +272,57 @@ end
 end A164201.P18034499767880124653
 
 /-!
+# A164202: Number of binary strings of length n with equal numbers of 00001 and 01110 substrings.
+
+The programs for A164202, there is no canonical definition to state claims against.
+-/
+
+/-! ## A164202.P1744368152971474095
+
+`A154470(A164227(n))`
+-/
+
+namespace A164202.P1744368152971474095
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A164227 n).toNat
+
+end
+
+end A164202.P1744368152971474095
+
+/-! ## A164202.P4544575556895346945
+
+`A164227(A004895(n+1))`
+-/
+
+namespace A164202.P4544575556895346945
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A164227 (A004895 (n + 1)).toNat
+
+end
+
+end A164202.P4544575556895346945
+
+/-! ## A164202.P14507106244093972211
+
+`A002266(5*A164227(n))`
+-/
+
+namespace A164202.P14507106244093972211
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002266 (5 * A164227 n).toNat
+
+end
+
+end A164202.P14507106244093972211
+
+/-!
 # A164203: Number of binary strings of length n with equal numbers of 00001 and 10000 substrings.
 
 The programs for A164203, the canonical program `A164203.P7559432068931389091` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A164203 has offset 0).
@@ -1568,6 +1619,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A164223.P187982731412134585
+
+/-!
+# A164224: Number of binary strings of length n with equal numbers of 00010 and 11000 substrings.
+
+The programs for A164224, there is no canonical definition to state claims against.
+-/
+
+/-! ## A164224.P10891833746039447268
+
+`A164231(A046469(n))`
+-/
+
+namespace A164224.P10891833746039447268
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A164231 (A046469 n).toNat
+
+end
+
+end A164224.P10891833746039447268
+
+/-! ## A164224.P10485303336083471377
+
+`A164231(n)%A267500(n+2)²`
+-/
+
+namespace A164224.P10485303336083471377
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A164231 n) (A267500 (n + 2) ^ 2)
+
+end
+
+end A164224.P10485303336083471377
 
 /-!
 # A164225: Number of binary strings of length n with equal numbers of 00010 and 11001 substrings.

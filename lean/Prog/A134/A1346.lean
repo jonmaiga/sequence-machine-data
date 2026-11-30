@@ -92,6 +92,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -450,6 +451,34 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A134606.P7895010350008261804
+
+/-!
+# A134608: Composite numbers such that the cube root of the sum of cubes of their prime factors is an integer.
+
+The programs for A134608, there is no canonical definition to state claims against.
+-/
+
+/-! ## A134608.P9148546085982157022
+
+`∪[A134609(n+1), A134610(n+1)]%A134610(n+1)`
+-/
+
+namespace A134608.P9148546085982157022
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134609 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134610 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A134610 (n + 1))
+
+end
+
+end A134608.P9148546085982157022
 
 /-!
 # A134609: Numbers such that the cube root of the sum of cubes of their prime factors is a nonprime integer.
@@ -4641,6 +4670,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A134661.P2489889433311450746
+
+/-!
+# A134664: Number of 3-stack sortable permutations on n letters.
+
+The programs for A134664, there is no canonical definition to state claims against.
+-/
+
+/-! ## A134664.P7139631061402209474
+
+`A028310(A375913(n+1))`
+-/
+
+namespace A134664.P7139631061402209474
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A375913 (n + 1)).toNat
+
+end
+
+end A134664.P7139631061402209474
+
+/-! ## A134664.P12224477986328135231
+
+`A026741(2*A375913(n+1))`
+-/
+
+namespace A134664.P12224477986328135231
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 (2 * A375913 (n + 1)).toNat
+
+end
+
+end A134664.P12224477986328135231
+
+/-! ## A134664.P8016180797016388974
+
+`A078898(2*A375913(n+1))`
+-/
+
+namespace A134664.P8016180797016388974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078898 (2 * A375913 (n + 1)).toNat
+
+end
+
+end A134664.P8016180797016388974
 
 /-!
 # A134665: Exponent of highest power of 2 dividing the n-th multiply perfect number A007691.

@@ -21,6 +21,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -34,6 +35,7 @@ import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -45,6 +47,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -2581,6 +2584,315 @@ def P4985093995366705512.Spec : Prop :=
   ∀ n, P4985093995366705512.a n = A344024 (n + 1)
 
 end A344024
+
+/-!
+# A344025: Lexicographically earliest infinite sequence such that a(i) = a(j) => A003415(i) = A003415(j) and A003557(i) = A003557(j), for all i, j >= 1.
+
+The programs for A344025, there is no canonical definition to state claims against.
+-/
+
+/-! ## A344025.P835093356002445783
+
+`A379240(n+1)%Δ[A210000(n+2)]`
+-/
+
+namespace A344025.P835093356002445783
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210000 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A379240 (n + 1)) (f1 (n + 1) - f1 n)
+
+end
+
+end A344025.P835093356002445783
+
+/-! ## A344025.P3566107655826816172
+
+`A379240(n+1)+A000007(A000217(n+2))`
+-/
+
+namespace A344025.P3566107655826816172
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379240 (n + 1) + A000007 (A000217 (n + 2)).toNat
+
+end
+
+end A344025.P3566107655826816172
+
+/-! ## A344025.P7423235662071986213
+
+`A369046(n+1)+A072233(A008805(2*n+3))`
+-/
+
+namespace A344025.P7423235662071986213
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A072233 (A008805 (2 * n + 3)).toNat
+
+end
+
+end A344025.P7423235662071986213
+
+/-! ## A344025.P4308641902093995344
+
+`A068346(A107008(n+5))+A369046(n+1)%A047628(2*n+2)`
+-/
+
+namespace A344025.P4308641902093995344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A068346 (A107008 (n + 5)).toNat + Int.tmod (A369046 (n + 1)) (A047628 (2 * n + 2))
+
+end
+
+end A344025.P4308641902093995344
+
+/-! ## A344025.P6007965523670045425
+
+`A369046(n+1)+A008683(A174292(n+1))`
+-/
+
+namespace A344025.P6007965523670045425
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A008683 (A174292 (n + 1)).toNat
+
+end
+
+end A344025.P6007965523670045425
+
+/-! ## A344025.P17749211834050529010
+
+`A369046(n+1)+A336469(A003401(n+1))`
+-/
+
+namespace A344025.P17749211834050529010
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A336469 (A003401 (n + 1)).toNat
+
+end
+
+end A344025.P17749211834050529010
+
+/-! ## A344025.P3983067058140203490
+
+`A369046(n+1)+A010054(A374004(n+1))`
+-/
+
+namespace A344025.P3983067058140203490
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A010054 (A374004 (n + 1)).toNat
+
+end
+
+end A344025.P3983067058140203490
+
+/-! ## A344025.P7814599193381392168
+
+`A369046(n+1)/A344757(A092192(3*n+2))`
+-/
+
+namespace A344025.P7814599193381392168
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A369046 (n + 1) : ℚ) / (A344757 (A092192 (3 * n + 2)).toNat : ℚ)
+
+end
+
+end A344025.P7814599193381392168
+
+/-! ## A344025.P9576255993702553003
+
+`A369046(n+1)+A368997(A070184(n+1))`
+-/
+
+namespace A344025.P9576255993702553003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A368997 (A070184 (n + 1)).toNat
+
+end
+
+end A344025.P9576255993702553003
+
+/-! ## A344025.P17511855585450948675
+
+`A001055(A046117(3*n+2))*A369046(n+1)`
+-/
+
+namespace A344025.P17511855585450948675
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001055 (A046117 (3 * n + 2)).toNat * A369046 (n + 1)
+
+end
+
+end A344025.P17511855585450948675
+
+/-! ## A344025.P3636000606866793399
+
+`A369046(n+1)+A105348(A007641(n+1))`
+-/
+
+namespace A344025.P3636000606866793399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A105348 (A007641 (n + 1)).toNat
+
+end
+
+end A344025.P3636000606866793399
+
+/-! ## A344025.P10635395996054060083
+
+`A369046(n+1)+A162209(A159007(2*n+3))`
+-/
+
+namespace A344025.P10635395996054060083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A162209 (A159007 (2 * n + 3)).toNat
+
+end
+
+end A344025.P10635395996054060083
+
+/-! ## A344025.P16511145888543014263
+
+`A052409(A002049(2*(n+2)))*A369046(n+1)`
+-/
+
+namespace A344025.P16511145888543014263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052409 (A002049 (2 * (n + 2))).toNat * A369046 (n + 1)
+
+end
+
+end A344025.P16511145888543014263
+
+/-! ## A344025.P13399631269071580825
+
+`A052409(A002049(2*(n+2)))*A379240(n+1)`
+-/
+
+namespace A344025.P13399631269071580825
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052409 (A002049 (2 * (n + 2))).toNat * A379240 (n + 1)
+
+end
+
+end A344025.P13399631269071580825
+
+/-! ## A344025.P1569894139701171559
+
+`A369046(n+1)+A266578(A023203(2*n+5))`
+-/
+
+namespace A344025.P1569894139701171559
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A266578 (A023203 (2 * n + 5)).toNat
+
+end
+
+end A344025.P1569894139701171559
+
+/-! ## A344025.P3313540612117153232
+
+`A369046(n+1)%A351803(A319193(n))`
+-/
+
+namespace A344025.P3313540612117153232
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A369046 (n + 1)) (A351803 (A319193 n).toNat)
+
+end
+
+end A344025.P3313540612117153232
+
+/-! ## A344025.P349108297522299265
+
+`A369045(A095649(n+1))*A369046(n+1)`
+-/
+
+namespace A344025.P349108297522299265
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369045 (A095649 (n + 1)).toNat * A369046 (n + 1)
+
+end
+
+end A344025.P349108297522299265
+
+/-! ## A344025.P1361944189682312809
+
+`A369046(n+1)+A369036(A057660(3*(n+1)))`
+-/
+
+namespace A344025.P1361944189682312809
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A369036 (A057660 (3 * (n + 1))).toNat
+
+end
+
+end A344025.P1361944189682312809
+
+/-! ## A344025.P3405641054581559401
+
+`and(A008683(A228625(n+1)), A369046(n+1))`
+-/
+
+namespace A344025.P3405641054581559401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A008683 (A228625 (n + 1)).toNat) (A369046 (n + 1))
+
+end
+
+end A344025.P3405641054581559401
+
+/-! ## A344025.P6708392641584317396
+
+`A007424(A304356(3*n+5))*A369046(n+1)`
+-/
+
+namespace A344025.P6708392641584317396
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007424 (A304356 (3 * n + 5)).toNat * A369046 (n + 1)
+
+end
+
+end A344025.P6708392641584317396
 
 /-!
 # A344026: Arithmetic derivative applied to the Doudna sequence: a(n) = A003415(A005940(1+n)).
@@ -6487,6 +6799,27 @@ end
 end A344086.P1038799041003407728
 
 /-!
+# A344087: Flattened tetrangle of strict integer partitions sorted first by sum, then colexicographically.
+
+The programs for A344087, there is no canonical definition to state claims against.
+-/
+
+/-! ## A344087.P1971191619358224142
+
+`A141197(A061554(3*n))*A141197(A045576(n+1))`
+-/
+
+namespace A344087.P1971191619358224142
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141197 (A061554 (3 * n)).toNat * A141197 (A045576 (n + 1)).toNat
+
+end
+
+end A344087.P1971191619358224142
+
+/-!
 # A344088: Flattened tetrangle of reversed strict integer partitions sorted first by sum, then colexicographically.
 
 The programs for A344088, there is no canonical definition to state claims against.
@@ -6672,6 +7005,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A344090.P14100590045959527121
+
+/-!
+# A344091: Flattened tetrangle of all finite multisets of positive integers sorted first by sum, then by length, then colexicographically.
+
+The programs for A344091, there is no canonical definition to state claims against.
+-/
+
+/-! ## A344091.P9681357029536524248
+
+`A334302(n+1)%7`
+-/
+
+namespace A344091.P9681357029536524248
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A334302 (n + 1)) 7
+
+end
+
+end A344091.P9681357029536524248
+
+/-! ## A344091.P5117498146535067798
+
+`A334302(round(sqrt(∑{d}[n+1, #]+n²)))`
+-/
+
+namespace A344091.P5117498146535067798
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334302 (SequenceMachineLib.roundAway (Real.sqrt ((∑ d ∈ Nat.divisors (f1 n), d + n ^ 2 : ℕ) : ℝ))).toNat
+
+end
+
+end A344091.P5117498146535067798
+
+/-! ## A344091.P13615520597652587059
+
+`A002330(A334302(n+1))`
+-/
+
+namespace A344091.P13615520597652587059
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002330 (A334302 (n + 1)).toNat
+
+end
+
+end A344091.P13615520597652587059
+
+/-! ## A344091.P1798604767461856578
+
+`A004709(A334302(1+n))`
+-/
+
+namespace A344091.P1798604767461856578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004709 (A334302 (1 + n)).toNat
+
+end
+
+end A344091.P1798604767461856578
+
+/-! ## A344091.P18416908101889501141
+
+`A354257(A334302(n+1)²)`
+-/
+
+namespace A344091.P18416908101889501141
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354257 (A334302 (n + 1) ^ 2).toNat
+
+end
+
+end A344091.P18416908101889501141
 
 /-!
 # A344094: a(n) = [x^n] Product_{k>=1} (1 + n^(k+1)*x^k).

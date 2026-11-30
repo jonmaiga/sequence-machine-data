@@ -69,6 +69,7 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -8794,6 +8795,90 @@ def P8728090883522067551.Spec : Prop :=
   ∀ n, P8728090883522067551.a n = A174160 (n + 1)
 
 end A174160
+
+/-!
+# A174161: a(1) = 2. Let k >= 1 be the minimal integer such that 2*k*a(n-1) - 1 has at least one prime divisor which is not already in the sequence. Then a(n) is the smallest such divisor.
+
+The programs for A174161, there is no canonical definition to state claims against.
+-/
+
+/-! ## A174161.P14803868014161385527
+
+`A019555(A398414(n+1)²)`
+-/
+
+namespace A174161.P14803868014161385527
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019555 (A398414 (n + 1) ^ 2).toNat
+
+end
+
+end A174161.P14803868014161385527
+
+/-! ## A174161.P2610765408805846438
+
+`A398414(A122202(∑[n+1]))`
+-/
+
+namespace A174161.P2610765408805846438
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398414 (A122202 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A174161.P2610765408805846438
+
+/-! ## A174161.P10038651038172032254
+
+`A392108(A398414(n+1)^2)`
+-/
+
+namespace A174161.P10038651038172032254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392108 (A398414 (n + 1) ^ 2).toNat
+
+end
+
+end A174161.P10038651038172032254
+
+/-! ## A174161.P6703228435669493477
+
+`A398414(n+1)%A258933(n+1)`
+-/
+
+namespace A174161.P6703228435669493477
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A398414 (n + 1)) (A258933 (n + 1))
+
+end
+
+end A174161.P6703228435669493477
+
+/-! ## A174161.P15999083719540208860
+
+`A398414(n+1)+A083929(A027299(n))`
+-/
+
+namespace A174161.P15999083719540208860
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398414 (n + 1) + A083929 (A027299 n).toNat
+
+end
+
+end A174161.P15999083719540208860
 
 /-!
 # A174163: a(n) = (A173919(k)*A173919(k+1))/2.

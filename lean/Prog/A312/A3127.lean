@@ -105,6 +105,75 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A312700: Coordination sequence Gal.6.592.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A312700, there is no canonical definition to state claims against.
+-/
+
+/-! ## A312700.P15062215715480439026
+
+`A312701(A123262(∑[n])+n)`
+-/
+
+namespace A312700.P15062215715480439026
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312701 (A123262 (∑ j ∈ Finset.range (n + 1), f1 j) + (n : ℤ)).toNat
+
+end
+
+end A312700.P15062215715480439026
+
+/-! ## A312700.P311818497787874420
+
+`A351870(A312701(n)+1)-1`
+-/
+
+namespace A312700.P311818497787874420
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351870 (A312701 n + 1).toNat - 1
+
+end
+
+end A312700.P311818497787874420
+
+/-! ## A312700.P8332371201199283162
+
+`A312701(n)%A137390(n+1)`
+-/
+
+namespace A312700.P8332371201199283162
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A312701 n) (A137390 (n + 1))
+
+end
+
+end A312700.P8332371201199283162
+
+/-! ## A312700.P11184213038345688794
+
+`A312701(n)+A185254(A185254(n))`
+-/
+
+namespace A312700.P11184213038345688794
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312701 n + A185254 (A185254 n).toNat
+
+end
+
+end A312700.P11184213038345688794
+
+/-!
 # A312702: Coordination sequence Gal.6.508.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
 The programs for A312702, there is no canonical definition to state claims against.

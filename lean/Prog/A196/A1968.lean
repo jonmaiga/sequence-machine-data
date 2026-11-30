@@ -53,6 +53,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B009.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -64,7 +65,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -1742,6 +1742,94 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196843.P8455240399279898787
+
+/-!
+# A196844: Table of the elementary symmetric functions a_k(1,2,3,4,6,...,n+1) (5 missing).
+
+The programs for A196844, there is no canonical definition to state claims against.
+-/
+
+/-! ## A196844.P6852264706987135954
+
+`(A094638(n+1)+char[16])%Δ[A055161(n)]`
+-/
+
+namespace A196844.P6852264706987135954
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  16
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055161 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A094638 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)) (f2 (n + 1) - f2 n)
+
+end
+
+end A196844.P6852264706987135954
+
+/-! ## A196844.P3528441862537428080
+
+`A094638(n+1)+A010051(A022177(n))`
+-/
+
+namespace A196844.P3528441862537428080
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094638 (n + 1) + A010051 (A022177 n).toNat
+
+end
+
+end A196844.P3528441862537428080
+
+/-! ## A196844.P8471311010139860832
+
+`A094638(n+1)+A044941(A000079(n))`
+-/
+
+namespace A196844.P8471311010139860832
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094638 (n + 1) + A044941 (A000079 n).toNat
+
+end
+
+end A196844.P8471311010139860832
+
+/-! ## A196844.P4594820881255229460
+
+`A094638(n+1)+A025466(A022171(n))`
+-/
+
+namespace A196844.P4594820881255229460
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094638 (n + 1) + A025466 (A022171 n).toNat
+
+end
+
+end A196844.P4594820881255229460
+
+/-! ## A196844.P5635735186839662790
+
+`A094638(n+1)+A025465(A036426(n))`
+-/
+
+namespace A196844.P5635735186839662790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094638 (n + 1) + A025465 (A036426 n).toNat
+
+end
+
+end A196844.P5635735186839662790
 
 /-!
 # A196845: Table of elementary symmetric function a_k(3,4,...,n+2) (no 1 and 2).

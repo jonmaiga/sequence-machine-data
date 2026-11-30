@@ -30,6 +30,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C042
@@ -152,7 +153,7 @@ end A284000.P11275434686803370759
 /-!
 # A284001: a(n) = A005361(A283477(n)).
 
-The programs for A284001, the canonical program `A284001.P14180403267853995010` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284001 has offset 0).
+The programs for A284001, the canonical program `A284001.P14180403267853995010` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284001 has offset 0).
 
 The definition of A284001 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -161,7 +162,7 @@ The definition of A284001 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A003963(A057335(n))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A284001
@@ -6202,6 +6203,93 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A284046.P8832050887158090473
+
+/-!
+# A284048: a(n) is the smallest positive integer not already in the sequence such that a(n) + a(n-1) is a proper prime power (A246547), with a(1) = 1.
+
+The programs for A284048, there is no canonical definition to state claims against.
+-/
+
+/-! ## A284048.P17624072429611212824
+
+`A127397(∑[∑[A091536(n)]])`
+-/
+
+namespace A284048.P17624072429611212824
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091536 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127397 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A284048.P17624072429611212824
+
+/-! ## A284048.P5074134325434044360
+
+`A127397(1+n)%A355060(n+1)`
+-/
+
+namespace A284048.P5074134325434044360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A127397 (1 + n)) (A355060 (n + 1))
+
+end
+
+end A284048.P5074134325434044360
+
+/-! ## A284048.P5524967360116062277
+
+`A127397(n+1)%A027763(n+5)`
+-/
+
+namespace A284048.P5524967360116062277
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A127397 (n + 1)) (A027763 (n + 5))
+
+end
+
+end A284048.P5524967360116062277
+
+/-! ## A284048.P8869004030450919174
+
+`A127397(n+1)%A001358(A001405(n))`
+-/
+
+namespace A284048.P8869004030450919174
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A127397 (n + 1)) (A001358 (A001405 n).toNat)
+
+end
+
+end A284048.P8869004030450919174
+
+/-! ## A284048.P3863063574865844051
+
+`A127397(n+1)+A000035(A217873(n+3))`
+-/
+
+namespace A284048.P3863063574865844051
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127397 (n + 1) + A000035 (A217873 (n + 3)).toNat
+
+end
+
+end A284048.P3863063574865844051
 
 /-!
 # A284050: a(n) = floor(A240751(n) / n), where A240751(n) = the smallest k such that in the prime power factorization of k! there exists at least one exponent n.

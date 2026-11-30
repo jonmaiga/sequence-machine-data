@@ -2442,6 +2442,45 @@ end
 end A147731.P12239614802199111450
 
 /-!
+# A147732: Number of permutations of 0..n-1 with all sums of 2 through 3 adjacent terms squared respectively unique.
+
+The programs for A147732, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147732.P47018016574507457
+
+`A147734(lcm(n+1, ∏{e}[n+1, #]))`
+-/
+
+namespace A147732.P47018016574507457
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147734 (Nat.lcm (n + 1) (∏ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p))
+
+end
+
+end A147732.P47018016574507457
+
+/-! ## A147732.P3964020592954801334
+
+`A028310(A147733(n+1))`
+-/
+
+namespace A147732.P3964020592954801334
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A147733 (n + 1)).toNat
+
+end
+
+end A147732.P3964020592954801334
+
+/-!
 # A147733: Number of permutations of 0..n-1 with all sums of 2 through 4 adjacent terms squared respectively unique.
 
 The programs for A147733, there is no canonical definition to state claims against.
@@ -2497,6 +2536,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147736.P4223572903624265266
+
+/-!
+# A147737: Number of permutations of 1..n with all sums of 2 through 3 adjacent terms squared respectively unique.
+
+The programs for A147737, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147737.P17949598780646892526
+
+`A147738(lcm(n+1, ∏{e}[n+1, #]))`
+-/
+
+namespace A147737.P17949598780646892526
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147738 (Nat.lcm (n + 1) (∏ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p))
+
+end
+
+end A147737.P17949598780646892526
+
+/-! ## A147737.P305342699230224280
+
+`A028310(A147738(n+1))`
+-/
+
+namespace A147737.P305342699230224280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A147738 (n + 1)).toNat
+
+end
+
+end A147737.P305342699230224280
+
+/-! ## A147737.P6642558092314563821
+
+`A060125(A147740(n+1))`
+-/
+
+namespace A147737.P6642558092314563821
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060125 (A147740 (n + 1)).toNat
+
+end
+
+end A147737.P6642558092314563821
 
 /-!
 # A147738: Number of permutations of 1..n with all sums of 2 through 4 adjacent terms squared respectively unique.
@@ -2665,6 +2758,48 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147743.P11058186265453279603
+
+/-!
+# A147744: Number of permutations of 2..n+1 with all sums of 2 through 5 adjacent terms squared respectively unique.
+
+The programs for A147744, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147744.P17153390923271371402
+
+`A147745(∏{p}[n+1, #]^∏{e}[n+1, #])`
+-/
+
+namespace A147744.P17153390923271371402
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147745 ((∏ p ∈ Nat.primeFactors (f1 n), p) ^ (∏ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p))
+
+end
+
+end A147744.P17153390923271371402
+
+/-! ## A147744.P7131678254741354666
+
+`A147745(n+1)+A006580(A147770(n))`
+-/
+
+namespace A147744.P7131678254741354666
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147745 (n + 1) + A006580 (A147770 n).toNat
+
+end
+
+end A147744.P7131678254741354666
 
 /-!
 # A147746: Riordan array (1, x*(1-2*x)/(1-3*x+x^2)).

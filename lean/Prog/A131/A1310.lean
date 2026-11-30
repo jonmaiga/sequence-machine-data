@@ -89,7 +89,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -2093,6 +2092,56 @@ def P15147954712050452817.Spec : Prop :=
   ∀ n, (P15147954712050452817.a n : ℤ) = A131021 (n + 1)
 
 end A131021
+
+/-!
+# A131022: Triangular array T read by rows: T(j,1) = 1 for ((j-1) mod 6) < 3, else 0; T(j,k) = T(j-1,k-1) + T(j,k-1) for 2 <= k <= j.
+
+The programs for A131022, there is no canonical definition to state claims against.
+-/
+
+/-! ## A131022.P17042228811788523393
+
+`A131074(comp[∑[n]]%A180323(n+2))`
+-/
+
+namespace A131022.P17042228811788523393
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131074 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A180323 (n + 2))).toNat
+
+end
+
+end A131022.P17042228811788523393
+
+/-! ## A131022.P7469128654177493017
+
+`A131074(comp[∑[n]])%A213249(n+2)`
+-/
+
+namespace A131022.P7469128654177493017
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A131074 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A213249 (n + 2))
+
+end
+
+end A131022.P7469128654177493017
 
 /-!
 # A131023: First subdiagonal of triangular array T: T(j,1) = 1 for ((j-1) mod 6) < 3, else 0; T(j,k) = T(j-1,k-1) + T(j-1,k) for 2 <= k <= j.

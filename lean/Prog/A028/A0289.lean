@@ -3343,6 +3343,153 @@ end
 end A028926.P8505800965433941904
 
 /-!
+# A028927: Numbers represented by quadratic form with Gram matrix [ 3, 1; 1, 5 ].
+
+The programs for A028927, there is no canonical definition to state claims against.
+-/
+
+/-! ## A028927.P9486785874260614613
+
+`lt[A028928(A028951(2*n+5)), A028928(n)]`
+-/
+
+namespace A028927.P9486785874260614613
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028928 (A028951 (2 * n + 5)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028928 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A028927.P9486785874260614613
+
+/-! ## A028927.P11086222149057737361
+
+`lt[A028928(A008458(n)-n), A028928(n)]`
+-/
+
+namespace A028927.P11086222149057737361
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028928 (A008458 n - (n : ℤ)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028928 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A028927.P11086222149057737361
+
+/-! ## A028927.P9774388893955835094
+
+`lt[A028928(A008458(n)), A028928(n)]`
+-/
+
+namespace A028927.P9774388893955835094
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028928 (A008458 n).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028928 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A028927.P9774388893955835094
+
+/-! ## A028927.P4847877627570651790
+
+`lt[A092573(A278234(n)), A028928(n)]`
+-/
+
+namespace A028927.P4847877627570651790
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092573 (A278234 n).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028928 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A028927.P4847877627570651790
+
+/-! ## A028927.P9281978302109836083
+
+`lt[1, A028923(2*A028928(n))]`
+-/
+
+namespace A028927.P9281978302109836083
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028923 (2 * A028928 n).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n
+
+end
+
+end A028927.P9281978302109836083
+
+/-! ## A028927.P12310891404429606780
+
+`record[n*A069010(A028928(n))]%A246336(A131816(n))`
+-/
+
+namespace A028927.P12310891404429606780
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) * A069010 (A028928 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A246336 (A131816 n).toNat)
+
+end
+
+end A028927.P12310891404429606780
+
+/-! ## A028927.P3682714572339511455
+
+`A087960(n²)²*record[n*A069010(A028928(n))]`
+-/
+
+namespace A028927.P3682714572339511455
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) * A069010 (A028928 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087960 (n ^ 2) ^ 2 * f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A028927.P3682714572339511455
+
+/-!
 # A028928: Theta series of quadratic form (or lattice) with Gram matrix [ 3, 1; 1, 5 ].
 
 The programs for A028928, there is no canonical definition to state claims against.

@@ -107,6 +107,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5540,6 +5541,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294465.P17025198735188738754
+
+/-!
+# A294466: Binomial transform of A053529.
+
+The programs for A294466, there is no canonical definition to state claims against.
+-/
+
+/-! ## A294466.P461020527733326349
+
+`A287899(A001096(n))+n`
+-/
+
+namespace A294466.P461020527733326349
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A287899 (A001096 n).toNat + (n : ℤ)
+
+end
+
+end A294466.P461020527733326349
+
+/-! ## A294466.P16875161124365040821
+
+`A004151(A287899(n)+n)`
+-/
+
+namespace A294466.P16875161124365040821
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A287899 n + (n : ℤ)).toNat
+
+end
+
+end A294466.P16875161124365040821
 
 /-!
 # A294467: Binomial transform of A088311.

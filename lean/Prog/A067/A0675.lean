@@ -90,7 +90,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -7408,6 +7407,87 @@ def P6219250909826945068.Spec : Prop :=
   ∀ n, P6219250909826945068.a n = A067574 (n + 1)
 
 end A067574
+
+/-!
+# A067575: Numbers k that divide phi(k)*bigomega(k).
+
+The programs for A067575, there is no canonical definition to state claims against.
+-/
+
+/-! ## A067575.P5684010883141238892
+
+`A106617(16*A193022(n+1))`
+-/
+
+namespace A067575.P5684010883141238892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106617 (16 * A193022 (n + 1)).toNat
+
+end
+
+end A067575.P5684010883141238892
+
+/-! ## A067575.P1573110757220726062
+
+`A193022(n+1)^exp(A015161(n))`
+-/
+
+namespace A067575.P1573110757220726062
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A193022 (n + 1) : ℝ) ^ (Real.exp (A015161 n : ℝ))
+
+end
+
+end A067575.P1573110757220726062
+
+/-! ## A067575.P11447554148924215805
+
+`A193022(n+1)%A068234(n+1)`
+-/
+
+namespace A067575.P11447554148924215805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A193022 (n + 1)) (A068234 (n + 1))
+
+end
+
+end A067575.P11447554148924215805
+
+/-! ## A067575.P6752436778016847406
+
+`A193022(n+1)+A011765(A324576(n+1))`
+-/
+
+namespace A067575.P6752436778016847406
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193022 (n + 1) + A011765 (A324576 (n + 1)).toNat
+
+end
+
+end A067575.P6752436778016847406
+
+/-! ## A067575.P18416367190448895638
+
+`A074465(A006094(3*n+5))*A193022(n+1)`
+-/
+
+namespace A067575.P18416367190448895638
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074465 (A006094 (3 * n + 5)).toNat * A193022 (n + 1)
+
+end
+
+end A067575.P18416367190448895638
 
 /-!
 # A067576: Array T(i,j) read by downward antidiagonals, where T(i,j) is the j-th term whose binary expansion has i 1's.

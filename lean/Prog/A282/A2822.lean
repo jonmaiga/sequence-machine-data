@@ -241,6 +241,84 @@ end
 end A282204.P912507719775676523
 
 /-!
+# A282209: Expansion of Product_{k>=1} 1/(1 - k^2*x^(k^2)).
+
+The programs for A282209, there is no canonical definition to state claims against.
+-/
+
+/-! ## A282209.P4238920279144418424
+
+`A138554(∑[A265831(n)]²)`
+-/
+
+namespace A282209.P4238920279144418424
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A265831 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138554 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2).toNat
+
+end
+
+end A282209.P4238920279144418424
+
+/-! ## A282209.P10777680190523062013
+
+`A003056(C(∑[A265831(n)]+1, 2))`
+-/
+
+namespace A282209.P10777680190523062013
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A265831 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003056 (Nat.choose (∑ j ∈ Finset.range (n + 1), f1 j + 1).toNat 2)
+
+end
+
+end A282209.P10777680190523062013
+
+/-! ## A282209.P5017691377364142008
+
+`∑[A265831(n)%A050284(n+1)]`
+-/
+
+namespace A282209.P5017691377364142008
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A265831 n) (A050284 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A282209.P5017691377364142008
+
+/-! ## A282209.P6973788428953556577
+
+`∑[A265831(n)]%A265790(n+1)`
+-/
+
+namespace A282209.P6973788428953556577
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A265831 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A265790 (n + 1))
+
+end
+
+end A282209.P6973788428953556577
+
+/-!
 # A282210: Coefficients in q-expansion of E_2^4, where E_2 is the Eisenstein series shown in A006352.
 
 The programs for A282210, there is no canonical definition to state claims against.

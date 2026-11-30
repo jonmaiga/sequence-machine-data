@@ -9613,6 +9613,57 @@ end
 end A304390.P17158503477457472571
 
 /-!
+# A304391: Numbers that are the number of permutations of a set of balls of at least three distinct colors.
+
+The programs for A304391, there is no canonical definition to state claims against.
+-/
+
+/-! ## A304391.P2398535210569279871
+
+`A045619(A087051(n)+3)`
+-/
+
+namespace A304391.P2398535210569279871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045619 (A087051 n + 3).toNat
+
+end
+
+end A304391.P2398535210569279871
+
+/-! ## A304391.P10059371642028339282
+
+`A004738(A045619(n+3)²)`
+-/
+
+namespace A304391.P10059371642028339282
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004738 (A045619 (n + 3) ^ 2).toNat
+
+end
+
+end A304391.P10059371642028339282
+
+/-! ## A304391.P9073475345989768121
+
+`A033676(A045619(n+3)^2)`
+-/
+
+namespace A304391.P9073475345989768121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033676 (A045619 (n + 3) ^ 2).toNat
+
+end
+
+end A304391.P9073475345989768121
+
+/-!
 # A304394: O.g.f. A(x) satisfies: [x^n] exp(n^4 * x) * (1 - x*A(x)) = 0 for n > 0.
 
 The programs for A304394, there is no canonical definition to state claims against.

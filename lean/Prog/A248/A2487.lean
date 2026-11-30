@@ -2785,6 +2785,57 @@ theorem P8937618563469358249.correct : P8937618563469358249.Spec := by
 end A248744
 
 /-!
+# A248745: Primes becoming a composite number if any digit is deleted (zeros allowed).
+
+The programs for A248745, there is no canonical definition to state claims against.
+-/
+
+/-! ## A248745.P2517655766732729008
+
+`A034303(n^gcd(7, n)+5)`
+-/
+
+namespace A248745.P2517655766732729008
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034303 (n ^ Nat.gcd 7 n + 5)
+
+end
+
+end A248745.P2517655766732729008
+
+/-! ## A248745.P6542866845630642280
+
+`A034303(n+5)^A034332(n)!`
+-/
+
+namespace A248745.P6542866845630642280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034303 (n + 5) ^ Nat.factorial (A034332 n).toNat
+
+end
+
+end A248745.P6542866845630642280
+
+/-! ## A248745.P13692462221245654397
+
+`A034303(n+5)%A171399(2*n+3)`
+-/
+
+namespace A248745.P13692462221245654397
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A034303 (n + 5)) (A171399 (2 * n + 3))
+
+end
+
+end A248745.P13692462221245654397
+
+/-!
 # A248746: a(n) is the index k of the greatest prime divisor A002313(k) of n^2 + 1.
 
 The programs for A248746, there is no canonical definition to state claims against.

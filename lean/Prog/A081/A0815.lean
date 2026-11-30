@@ -97,6 +97,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
@@ -104,6 +105,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -4033,6 +4035,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A081546.P7113880564566433483
+
+/-!
+# A081547: Smallest composite number which is 1 more than the product of n (not necessarily distinct) prime numbers.
+
+The programs for A081547, there is no canonical definition to state claims against.
+-/
+
+/-! ## A081547.P11586452766259003451
+
+`A115060(A128686(n+1)+1)`
+-/
+
+namespace A081547.P11586452766259003451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115060 (A128686 (n + 1) + 1).toNat
+
+end
+
+end A081547.P11586452766259003451
+
+/-! ## A081547.P10330618327785119645
+
+`A128686(A004891(n+2))+1`
+-/
+
+namespace A081547.P10330618327785119645
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128686 (A004891 (n + 2)).toNat + 1
+
+end
+
+end A081547.P10330618327785119645
+
+/-! ## A081547.P7244268901846615699
+
+`A026834(6*A128686(n+1))`
+-/
+
+namespace A081547.P7244268901846615699
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026834 (6 * A128686 (n + 1)).toNat
+
+end
+
+end A081547.P7244268901846615699
 
 /-!
 # A081551: Triangle, read by rows, in which the n-th row contains n smallest n-digit numbers.

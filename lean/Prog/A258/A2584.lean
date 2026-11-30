@@ -84,7 +84,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -6457,6 +6456,27 @@ def P16491413636192705814.Spec : Prop :=
   ∀ n, (P16491413636192705814.a n : ℤ) = A258469 (n + 1)
 
 end A258469
+
+/-!
+# A258470: Number of partitions of n of order 10.
+
+The programs for A258470, there is no canonical definition to state claims against.
+-/
+
+/-! ## A258470.P18041391965423085675
+
+`A344420(A108754(n+1)^A175782(n))`
+-/
+
+namespace A258470.P18041391965423085675
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344420 (SequenceMachineLib.roundAway ((A108754 (n + 1) : ℚ) ^ (A175782 n : ℤ))).toNat
+
+end
+
+end A258470.P18041391965423085675
 
 /-!
 # A258471: Number of partitions of 2n into two sorts of parts having exactly n parts of the second sort.

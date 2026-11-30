@@ -10,6 +10,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C016
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C024
 import Seq.B000.C033
@@ -69,6 +70,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8461,6 +8463,78 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A386076.P8868648160936332284
+
+/-!
+# A386078: Primes having only {0, 5, 6, 9} as digits.
+
+The programs for A386078, there is no canonical definition to state claims against.
+-/
+
+/-! ## A386078.P13349883107582296142
+
+`A109613(∪[A385769(n+1), A385797(n+1)])`
+-/
+
+namespace A386078.P13349883107582296142
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385769 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385797 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109613 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A386078.P13349883107582296142
+
+/-! ## A386078.P15172672020824731842
+
+`A181894(∪[A385769(n+1), A385797(n+1)])`
+-/
+
+namespace A386078.P15172672020824731842
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385769 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385797 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181894 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A386078.P15172672020824731842
+
+/-! ## A386078.P13162163098420470912
+
+`A222224(∪[A385769(n+1), A385797(n+1)])`
+-/
+
+namespace A386078.P13162163098420470912
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385769 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385797 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222224 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A386078.P13162163098420470912
 
 /-!
 # A386080: Primes having only {0, 5, 7, 9} as digits.

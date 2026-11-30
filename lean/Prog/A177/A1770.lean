@@ -99,6 +99,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1503,6 +1504,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177020.P13232099784207583674
+
+/-!
+# A177021: Numbers which are the area of exactly three Pythagorean triangles.
+
+The programs for A177021, there is no canonical definition to state claims against.
+-/
+
+/-! ## A177021.P9724784977743875425
+
+`A222154(n+1)/gcd(4, A226858(n+4))`
+-/
+
+namespace A177021.P9724784977743875425
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A222154 (n + 1) : ℚ) / (Int.gcd 4 (A226858 (n + 4)) : ℚ)
+
+end
+
+end A177021.P9724784977743875425
+
+/-! ## A177021.P9573711052842065038
+
+`A222154(n+1)/A174571(A051642(n))`
+-/
+
+namespace A177021.P9573711052842065038
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A222154 (n + 1) : ℚ) / (A174571 (A051642 n).toNat : ℚ)
+
+end
+
+end A177021.P9573711052842065038
+
+/-! ## A177021.P5918385820159772072
+
+`A222154(n+1)/A033479(A158306(n+1))`
+-/
+
+namespace A177021.P5918385820159772072
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A222154 (n + 1) : ℚ) / (A033479 (A158306 (n + 1)).toNat : ℚ)
+
+end
+
+end A177021.P5918385820159772072
+
+/-! ## A177021.P12447521233148819674
+
+`A222154(n+1)/A174571(A146360(n+1))`
+-/
+
+namespace A177021.P12447521233148819674
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A222154 (n + 1) : ℚ) / (A174571 (A146360 (n + 1)).toNat : ℚ)
+
+end
+
+end A177021.P12447521233148819674
+
+/-! ## A177021.P3196812133676678123
+
+`A222154(n+1)/A174571(A255207(n+1))`
+-/
+
+namespace A177021.P3196812133676678123
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A222154 (n + 1) : ℚ) / (A174571 (A255207 (n + 1)).toNat : ℚ)
+
+end
+
+end A177021.P3196812133676678123
 
 /-!
 # A177022: Decimal expansion of 49/36.

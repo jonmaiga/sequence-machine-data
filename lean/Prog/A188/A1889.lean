@@ -84,7 +84,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -94,6 +93,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -4260,6 +4260,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A188965.P8970486355508924372
+
+/-!
+# A188966: T(n,k)=Number of nXk array permutations with each element moved and moved by a city block distance of no more than three.
+
+The programs for A188966, there is no canonical definition to state claims against.
+-/
+
+/-! ## A188966.P5621310871949740285
+
+`A000166(A003991(n+1)*A251078(n))`
+-/
+
+namespace A188966.P5621310871949740285
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000166 (A003991 (n + 1) * A251078 n).toNat
+
+end
+
+end A188966.P5621310871949740285
+
+/-! ## A188966.P1752570029793980721
+
+`A259783(A003991(n+1))%A349739(n)`
+-/
+
+namespace A188966.P1752570029793980721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A259783 (A003991 (n + 1)).toNat) (A349739 n)
+
+end
+
+end A188966.P1752570029793980721
+
+/-! ## A188966.P11897892117729837344
+
+`A000166(A003991(n+1))%A391000(n+1)`
+-/
+
+namespace A188966.P11897892117729837344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000166 (A003991 (n + 1)).toNat) (A391000 (n + 1))
+
+end
+
+end A188966.P11897892117729837344
 
 /-!
 # A188967: Zero-one sequence based on (3n-2): a(A016777(k))=a(k); a(A007494(k))=1-a(k); a(1)=0.

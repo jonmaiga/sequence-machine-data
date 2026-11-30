@@ -5712,6 +5712,102 @@ def P11996442075994970163.Spec : Prop :=
 end A015943
 
 /-!
+# A015944: Inverse of 1935th cyclotomic polynomial.
+
+The programs for A015944, there is no canonical definition to state claims against.
+-/
+
+/-! ## A015944.P7312667859855880838
+
+`A016124(n)^A131581(A271365(n+1))`
+-/
+
+namespace A015944.P7312667859855880838
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016124 n : ℚ) ^ (A131581 (A271365 (n + 1)).toNat : ℤ)
+
+end
+
+end A015944.P7312667859855880838
+
+/-! ## A015944.P5988139373515986573
+
+`A016124(n)^A000466(A025586(3*n+2))`
+-/
+
+namespace A015944.P5988139373515986573
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016124 n : ℚ) ^ (A000466 (A025586 (3 * n + 2)).toNat : ℤ)
+
+end
+
+end A015944.P5988139373515986573
+
+/-! ## A015944.P1855148398260827049
+
+`A016124(n)^A267742(n+1)`
+-/
+
+namespace A015944.P1855148398260827049
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016124 n : ℚ) ^ (A267742 (n + 1) : ℤ)
+
+end
+
+end A015944.P1855148398260827049
+
+/-! ## A015944.P15168295108791105035
+
+`A015082(A000700(n))*A016124(n)`
+-/
+
+namespace A015944.P15168295108791105035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015082 (A000700 n).toNat * A016124 n
+
+end
+
+end A015944.P15168295108791105035
+
+/-! ## A015944.P12356418232656564228
+
+`A016124(n)^A000040(A033015(3*n+2))`
+-/
+
+namespace A015944.P12356418232656564228
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016124 n : ℚ) ^ (A000040 (A033015 (3 * n + 2)).toNat : ℤ)
+
+end
+
+end A015944.P12356418232656564228
+
+/-! ## A015944.P6387513442457445527
+
+`A015082(C(4, A067035(n+1)))*A016124(n)`
+-/
+
+namespace A015944.P6387513442457445527
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015082 (Nat.choose 4 (A067035 (n + 1)).toNat) * A016124 n
+
+end
+
+end A015944.P6387513442457445527
+
+/-!
 # A015945: Positive integers n such that n | (2^n + n/2 + 1).
 
 The programs for A015945, there is no canonical definition to state claims against.

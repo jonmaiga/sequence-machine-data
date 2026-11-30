@@ -1580,6 +1580,93 @@ end
 end A026419.P5384799677689352064
 
 /-!
+# A026420: a(n) = least positive integer > a(n-1) and not a(i)*a(j) for 1<=i<j<=n, with initial terms 2,4.
+
+The programs for A026420, there is no canonical definition to state claims against.
+-/
+
+/-! ## A026420.P897019317149199219
+
+`A026479(n+2)%p?[∑[round(sqrt(2*n))!]-1]`
+-/
+
+namespace A026420.P897019317149199219
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (SequenceMachineLib.roundAway (Real.sqrt (2 * n : ℝ))).toNat
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A026479 (n + 2)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A026420.P897019317149199219
+
+/-! ## A026420.P16661477560804418825
+
+`A378537(A198301(n))+A026479(n+2)`
+-/
+
+namespace A026420.P16661477560804418825
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A378537 (A198301 n).toNat + A026479 (n + 2)
+
+end
+
+end A026420.P16661477560804418825
+
+/-! ## A026420.P4125057013996860499
+
+`A026479(n+2)%A001262(A001497(n))`
+-/
+
+namespace A026420.P4125057013996860499
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A026479 (n + 2)) (A001262 (A001497 n).toNat)
+
+end
+
+end A026420.P4125057013996860499
+
+/-! ## A026420.P2674627551608814169
+
+`or(A000038(A000045(n)), A026479(n+2))`
+-/
+
+namespace A026420.P2674627551608814169
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A000038 (A000045 n).toNat) (A026479 (n + 2))
+
+end
+
+end A026420.P2674627551608814169
+
+/-! ## A026420.P14515915381999197532
+
+`A026479(A242474(n+2))`
+-/
+
+namespace A026420.P14515915381999197532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026479 (A242474 (n + 2)).toNat
+
+end
+
+end A026420.P14515915381999197532
+
+/-!
 # A026421: a(n) = least positive integer > a(n-1) and not a(i)*a(j) for 1<=i<j<=n, with initial terms 3,4.
 
 The programs for A026421, there is no canonical definition to state claims against.
@@ -3191,6 +3278,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A026425.P11336717764108447119
+
+/-!
+# A026426: a(n) = least positive integer > a(n-1) and not a(i)*a(j) for 1<=i<=j<=n, n >= 2.
+
+The programs for A026426, there is no canonical definition to state claims against.
+-/
+
+/-! ## A026426.P10511694412601085671
+
+`A057427(A001523(n))+A026506(n+1)`
+-/
+
+namespace A026426.P10511694412601085671
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A001523 n).toNat + A026506 (n + 1)
+
+end
+
+end A026426.P10511694412601085671
+
+/-! ## A026426.P2629384372822735911
+
+`A026506(n+1)+A026492(A133464(n))`
+-/
+
+namespace A026426.P2629384372822735911
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026506 (n + 1) + A026492 (A133464 n).toNat
+
+end
+
+end A026426.P2629384372822735911
+
+/-! ## A026426.P5908116909122273414
+
+`A026506(n+1)+A001065(A002385(n+1))`
+-/
+
+namespace A026426.P5908116909122273414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026506 (n + 1) + A001065 (A002385 (n + 1)).toNat
+
+end
+
+end A026426.P5908116909122273414
+
+/-! ## A026426.P5761834343661579954
+
+`A026506(n+1)+A026492(A002182(n+1))`
+-/
+
+namespace A026426.P5761834343661579954
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026506 (n + 1) + A026492 (A002182 (n + 1)).toNat
+
+end
+
+end A026426.P5761834343661579954
+
+/-! ## A026426.P12137485338348444380
+
+`A026506(n+1)+A001065(A084755(n+1))`
+-/
+
+namespace A026426.P12137485338348444380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026506 (n + 1) + A001065 (A084755 (n + 1)).toNat
+
+end
+
+end A026426.P12137485338348444380
 
 /-!
 # A026427: a(n) = least positive integer > a(n-1) and not equal to a(i)*a(j) for 1<=i<=j<=n.

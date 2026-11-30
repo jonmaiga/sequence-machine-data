@@ -28,6 +28,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
@@ -1191,6 +1192,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302223.P3502449901435810668
+
+/-!
+# A302224: T(n,k)=Number of nXk 0..1 arrays with every element equal to 1, 2 or 3 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.
+
+The programs for A302224, there is no canonical definition to state claims against.
+-/
+
+/-! ## A302224.P98891090089203834
+
+`A302670(C(A348553(n), n))`
+-/
+
+namespace A302224.P98891090089203834
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302670 (Nat.choose (A348553 n).toNat n)
+
+end
+
+end A302224.P98891090089203834
+
+/-! ## A302224.P14469215970465172455
+
+`A302670(n+1)%A096636(n)`
+-/
+
+namespace A302224.P14469215970465172455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A302670 (n + 1)) (A096636 n)
+
+end
+
+end A302224.P14469215970465172455
+
+/-! ## A302224.P9035961234299318709
+
+`A035263(Δ[n²²])*A302670(n+1)`
+-/
+
+namespace A302224.P9035961234299318709
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n ^ 2) ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035263 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat * A302670 (n + 1)
+
+end
+
+end A302224.P9035961234299318709
+
+/-! ## A302224.P7157595871993068649
+
+`A302670(n+1)+A196724(2*n+1)%2`
+-/
+
+namespace A302224.P7157595871993068649
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302670 (n + 1) + Int.tmod (A196724 (2 * n + 1)) 2
+
+end
+
+end A302224.P7157595871993068649
 
 /-!
 # A302225: Number of 2Xn 0..1 arrays with every element equal to 1, 2 or 3 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.
@@ -2755,6 +2825,48 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A302247.P5684907850768442063
+
+/-!
+# A302248: Irregular triangle read by rows in which the odd-indexed terms of the n-th row together with the even-indexed terms of the same row but listed in reverse order give the n-th row of triangle A299778.
+
+The programs for A302248, there is no canonical definition to state claims against.
+-/
+
+/-! ## A302248.P6063743476774423252
+
+`A299778(lt[A300584(3*n)*n, lcm(39, n)])`
+-/
+
+namespace A302248.P6063743476774423252
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300584 (3 * n) * (n : ℤ)
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.lcm 39 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299778 (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n)
+
+end
+
+end A302248.P6063743476774423252
+
+/-! ## A302248.P13876230501980646132
+
+`A299778(A246074(n+1))%A361346(3*n+4)`
+-/
+
+namespace A302248.P13876230501980646132
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A299778 (A246074 (n + 1)).toNat) (A361346 (3 * n + 4))
+
+end
+
+end A302248.P13876230501980646132
 
 /-!
 # A302249: a(n) is the number of divisors of A279254(n) in Gaussian integers.

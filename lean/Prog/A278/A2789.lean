@@ -16,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
@@ -1614,6 +1615,153 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278916.P11301328912359922214
+
+/-!
+# A278917: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 115", based on the 5-celled von Neumann neighborhood.
+
+The programs for A278917, there is no canonical definition to state claims against.
+-/
+
+/-! ## A278917.P4572073591419473856
+
+`A279023(n)%A129152(n)`
+-/
+
+namespace A278917.P4572073591419473856
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A279023 n) (A129152 n)
+
+end
+
+end A278917.P4572073591419473856
+
+/-! ## A278917.P9443709015319691735
+
+`A279023(n)^exp(A061858(n))`
+-/
+
+namespace A278917.P9443709015319691735
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A279023 n : ℝ) ^ (Real.exp (A061858 n : ℝ))
+
+end
+
+end A278917.P9443709015319691735
+
+/-! ## A278917.P6185641571087224829
+
+`A279023(A097479(n+3)+n)`
+-/
+
+namespace A278917.P6185641571087224829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279023 (A097479 (n + 3) + (n : ℤ)).toNat
+
+end
+
+end A278917.P6185641571087224829
+
+/-! ## A278917.P5805307190774695646
+
+`A279023(n)+A102683(A154537(n))`
+-/
+
+namespace A278917.P5805307190774695646
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279023 n + A102683 (A154537 n).toNat
+
+end
+
+end A278917.P5805307190774695646
+
+/-!
+# A278918: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 115", based on the 5-celled von Neumann neighborhood.
+
+The programs for A278918, there is no canonical definition to state claims against.
+-/
+
+/-! ## A278918.P5930560778262630639
+
+`A279025(n)%A129152(n)`
+-/
+
+namespace A278918.P5930560778262630639
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A279025 n) (A129152 n)
+
+end
+
+end A278918.P5930560778262630639
+
+/-! ## A278918.P1233438575877635168
+
+`A279025(n)^exp(A061858(n))`
+-/
+
+namespace A278918.P1233438575877635168
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A279025 n : ℝ) ^ (Real.exp (A061858 n : ℝ))
+
+end
+
+end A278918.P1233438575877635168
+
+/-! ## A278918.P16101565491796045735
+
+`A279025(n)+A000007(A112032(n))`
+-/
+
+namespace A278918.P16101565491796045735
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279025 n + A000007 (A112032 n).toNat
+
+end
+
+end A278918.P16101565491796045735
+
+/-! ## A278918.P17524725080684362971
+
+`A279025(n)+A055667(A153796(n))`
+-/
+
+namespace A278918.P17524725080684362971
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279025 n + A055667 (A153796 n).toNat
+
+end
+
+end A278918.P17524725080684362971
+
+/-! ## A278918.P3868263562512483260
+
+`A279025(n)+A185284(A266499(n))`
+-/
+
+namespace A278918.P3868263562512483260
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279025 n + A185284 (A266499 n).toNat
+
+end
+
+end A278918.P3868263562512483260
 
 /-!
 # A278919: Numbers k such that phi(k-2) divides sigma(k-1)+1.

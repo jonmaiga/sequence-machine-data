@@ -6184,6 +6184,87 @@ end
 end A113551.P15200541042984383608
 
 /-!
+# A113552: Beginning with 1, least divisor of the previous term not included earlier, otherwise the least multiple of the previous term having at least one prime divisor coprime to it and not included earlier.
+
+The programs for A113552, there is no canonical definition to state claims against.
+-/
+
+/-! ## A113552.P6711381961252811384
+
+`gcd(A073771(n+1), A304752(n+1))`
+-/
+
+namespace A113552.P6711381961252811384
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A073771 (n + 1)) (A304752 (n + 1))
+
+end
+
+end A113552.P6711381961252811384
+
+/-! ## A113552.P14667127730318484973
+
+`A304752(n+1)+A024362(A211971(n))`
+-/
+
+namespace A113552.P14667127730318484973
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304752 (n + 1) + A024362 (A211971 n).toNat
+
+end
+
+end A113552.P14667127730318484973
+
+/-! ## A113552.P15054977401858163662
+
+`A157928(A005427(n+1))*A304752(n+1)`
+-/
+
+namespace A113552.P15054977401858163662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157928 (A005427 (n + 1)).toNat * A304752 (n + 1)
+
+end
+
+end A113552.P15054977401858163662
+
+/-! ## A113552.P5628890152061782841
+
+`A304752(n+1)/A074206(A260197(n+2))`
+-/
+
+namespace A113552.P5628890152061782841
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A304752 (n + 1) : ℚ) / (A074206 (A260197 (n + 2)).toNat : ℚ)
+
+end
+
+end A113552.P5628890152061782841
+
+/-! ## A113552.P4506678795627263665
+
+`A304752(n+1)%A185798(A191022(n+1))`
+-/
+
+namespace A113552.P4506678795627263665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A304752 (n + 1)) (A185798 (A191022 (n + 1)).toNat)
+
+end
+
+end A113552.P4506678795627263665
+
+/-!
 # A113553: Numbers k such that A113552(k) is odd.
 
 The programs for A113553, the canonical program `A113553.P315012750750507759` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A113553 has offset 1).

@@ -52,6 +52,7 @@ import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B003.C006
+import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C004
@@ -82,6 +83,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -2951,6 +2953,48 @@ end
 end A390670.P11784321950865959258
 
 /-!
+# A390672: Nonzero Dyck natural numbers encoded as binary integers.
+
+The programs for A390672, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390672.P14575420168963261811
+
+`A063171(A133097(n+3))%A202780(2*n+3)`
+-/
+
+namespace A390672.P14575420168963261811
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A063171 (A133097 (n + 3)).toNat) (A202780 (2 * n + 3))
+
+end
+
+end A390672.P14575420168963261811
+
+/-! ## A390672.P10770011742877316416
+
+`A063171(eq[A006968(3*(n+1)), A395087(n+1)])`
+-/
+
+namespace A390672.P10770011742877316416
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006968 (3 * (n + 1))
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A395087 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063171 (SequenceMachineLib.nth (fun j => f1 j = f2 j) n)
+
+end
+
+end A390672.P10770011742877316416
+
+/-!
 # A390673: Numbers k such that the k-th composition in standard order has all distinct first sums.
 
 The programs for A390673, there is no canonical definition to state claims against.
@@ -4596,4 +4640,73 @@ def P11709090734238936734.Spec : Prop :=
   ∀ n, P11709090734238936734.a n = A390696 n
 
 end A390696
+
+/-!
+# A390697: Primes k for which the concatenation, in ascending order, of all prime digit permutations, yields a prime.
+
+The programs for A390697, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390697.P3780648979878256989
+
+`A065070(A391021(n+1))`
+-/
+
+namespace A390697.P3780648979878256989
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065070 (A391021 (n + 1)).toNat
+
+end
+
+end A390697.P3780648979878256989
+
+/-! ## A390697.P2605104931440694454
+
+`A391021(A076084(n+1))`
+-/
+
+namespace A390697.P2605104931440694454
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391021 (A076084 (n + 1)).toNat
+
+end
+
+end A390697.P2605104931440694454
+
+/-! ## A390697.P13246049115745494888
+
+`A391021(n+1)/A000265(A011782(n))`
+-/
+
+namespace A390697.P13246049115745494888
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A391021 (n + 1) : ℚ) / (A000265 (A011782 n).toNat : ℚ)
+
+end
+
+end A390697.P13246049115745494888
+
+/-! ## A390697.P14911162267609822646
+
+`A391021(n+1)%A068654(∑[A045850(n)])`
+-/
+
+namespace A390697.P14911162267609822646
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045850 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A391021 (n + 1)) (A068654 (∑ j ∈ Finset.range (n + 1), f1 j).toNat)
+
+end
+
+end A390697.P14911162267609822646
 

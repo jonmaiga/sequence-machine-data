@@ -47,6 +47,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
@@ -105,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1825,7 +1827,7 @@ end A363024.P6969134257653372235
 /-!
 # A363025: Sum of divisors of 5*n-2 of form 5*k+2.
 
-The programs for A363025, the canonical program `A363025.P16048530436688451139` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363025 has offset 1).
+The programs for A363025, the canonical program `A363025.P16048530436688451139` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363025 has offset 1).
 
 The definition of A363025 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1834,7 +1836,7 @@ The definition of A363025 is `conditional`: the Lean definition is an OEIS formu
 
 `A284280(5*(n+1)-2)`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A363025
@@ -1898,7 +1900,7 @@ end A363025
 /-!
 # A363026: Sum of divisors of 5*n-3 of form 5*k+2.
 
-The programs for A363026, the canonical program `A363026.P15677157071995467369` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363026 has offset 1).
+The programs for A363026, the canonical program `A363026.P15677157071995467369` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363026 has offset 1).
 
 The definition of A363026 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1907,7 +1909,7 @@ The definition of A363026 is `conditional`: the Lean definition is an OEIS formu
 
 `A284280(5*(n+1)-3)`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A363026
@@ -1948,7 +1950,7 @@ end A363026
 /-!
 # A363027: Sum of divisors of 5*n-4 of form 5*k+2.
 
-The programs for A363027, the canonical program `A363027.P4064144166879926127` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363027 has offset 1).
+The programs for A363027, the canonical program `A363027.P4064144166879926127` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363027 has offset 1).
 
 The definition of A363027 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1957,7 +1959,7 @@ The definition of A363027 is `conditional`: the Lean definition is an OEIS formu
 
 `A284280(5*n+1)`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A363027
@@ -3416,6 +3418,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A363042.P10710826927392482759
+
+/-!
+# A363043: Triangle read by rows: T(n,k) is the number of unlabeled graphs with n nodes and packing chromatic number k, 1 <= k <= n.
+
+The programs for A363043, there is no canonical definition to state claims against.
+-/
+
+/-! ## A363043.P5398892280159555832
+
+`A000062(A160449(n))%A333218(3*n+4)`
+-/
+
+namespace A363043.P5398892280159555832
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000062 (A160449 n).toNat) (A333218 (3 * n + 4))
+
+end
+
+end A363043.P5398892280159555832
+
+/-! ## A363043.P7347972411491193835
+
+`gcd(A178106(2*(n+1)), A252462(A133713(n+2)))`
+-/
+
+namespace A363043.P7347972411491193835
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A178106 (2 * (n + 1))) (A252462 (A133713 (n + 2)).toNat)
+
+end
+
+end A363043.P7347972411491193835
 
 /-!
 # A363044: Triangle read by rows: T(n,k) is the number of unlabeled connected graphs with n nodes and packing chromatic number k, 1 <= k <= n.

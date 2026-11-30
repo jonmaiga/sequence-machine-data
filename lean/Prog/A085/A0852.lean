@@ -9398,6 +9398,12 @@ namespace A085273
 def P12877618379495413047.Spec : Prop :=
   ∀ n, P12877618379495413047.a n = A085273 (n + 1)
 
+theorem P12877618379495413047.correct : P12877618379495413047.Spec := by
+  intro n
+  simp only [A085273, Nat.add_sub_cancel, A085273.P12877618379495413047.a, A085273.P13640611895502787184.f1, A085273.P13640611895502787184.a, A052369, A052369.P7787911746371594632.a, A053767, A053767.P11805917997260904903.a, A079772, A079772.P14877712380787135765.a, A085428, A085428.P4744533111564587144.a, A002808, A002808.P568819275912777150.f1, A002808.P568819275912777150.f2, A002808.P568819275912777150.a, A006530, A006530.P7497384957521200611.a, A051349, A051349.P2414547720400107792.a, A056608, A056608.P12256704911818935102.a, A000005, A000005.P16091521709108585461.a, A018252, A018252.P12209368398324920531.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A141468, A141468.P3389662916050695948.f1, A141468.P3389662916050695948.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A085273
 
 /-! ## A085273.P13640611895502787184
@@ -10124,6 +10130,12 @@ namespace A085275
 /-- `A111426(n+1)+A079772(n+1)` -/
 def P8672568733512023797.Spec : Prop :=
   ∀ n, P8672568733512023797.a n = A085275 (n + 1)
+
+theorem P8672568733512023797.correct : P8672568733512023797.Spec := by
+  intro n
+  simp only [A085275, Nat.add_sub_cancel, A085275.P8672568733512023797.a, A085275.P13689628955370853305.a, A002808, A002808.P568819275912777150.f1, A002808.P568819275912777150.f2, A002808.P568819275912777150.a, A052369, A052369.P7787911746371594632.a, A079772, A079772.P14877712380787135765.a, A111426, A111426.P6718353235866287776.a, A000005, A000005.P16091521709108585461.a, A006530, A006530.P7497384957521200611.a, A046665, A046665.P1080562192971006030.a, A056608, A056608.P12256704911818935102.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A085275
 
@@ -14396,6 +14408,57 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A085294.P2456140009909112081
+
+/-!
+# A085295: E.g.f. satisfies exp(x*Sum_{n>=0} ceiling(a(n)/n!)*x^n) = Sum_{n>=0} a(n)*x^n/n!.
+
+The programs for A085295, there is no canonical definition to state claims against.
+-/
+
+/-! ## A085295.P12197239382648923978
+
+`A059286(A059284(n))+A059280(n)`
+-/
+
+namespace A085295.P12197239382648923978
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059286 (A059284 n).toNat + A059280 n
+
+end
+
+end A085295.P12197239382648923978
+
+/-! ## A085295.P10927498010084345872
+
+`or(A000035(A059272(n)), A059280(n))`
+-/
+
+namespace A085295.P10927498010084345872
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A000035 (A059272 n).toNat) (A059280 n)
+
+end
+
+end A085295.P10927498010084345872
+
+/-! ## A085295.P1813288838042680508
+
+`or(A001222(A167137(n)), A059280(n))`
+-/
+
+namespace A085295.P1813288838042680508
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A001222 (A167137 n).toNat) (A059280 n)
+
+end
+
+end A085295.P1813288838042680508
 
 /-!
 # A085296: Runs of zeros in Catalan sequence modulo 3: consecutive occurrences of binomial(2*k,k)/(k+1) == 0 (mod 3).

@@ -4073,6 +4073,78 @@ end
 end A221554.P10579799315226634709
 
 /-!
+# A221559: Consecutive values produced by the C++ ranlux24_base random number generator with the default seed (19780503).
+
+The programs for A221559, there is no canonical definition to state claims against.
+-/
+
+/-! ## A221559.P11316536171875223512
+
+`A221561(∑[∑[A151620(n)]])`
+-/
+
+namespace A221559.P11316536171875223512
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151620 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221561 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A221559.P11316536171875223512
+
+/-! ## A221559.P7349913601609249128
+
+`A221561(n+1)%A219784(n+1)`
+-/
+
+namespace A221559.P7349913601609249128
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A221561 (n + 1)) (A219784 (n + 1))
+
+end
+
+end A221559.P7349913601609249128
+
+/-! ## A221559.P11193033779582190450
+
+`A221561(n+1)^A316480(n+1)!`
+-/
+
+namespace A221559.P11193033779582190450
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221561 (n + 1) ^ Nat.factorial (A316480 (n + 1)).toNat
+
+end
+
+end A221559.P11193033779582190450
+
+/-! ## A221559.P9912401798341889453
+
+`A221561(n+1)+A078826(A151620(n))`
+-/
+
+namespace A221559.P9912401798341889453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221561 (n + 1) + A078826 (A151620 n).toNat
+
+end
+
+end A221559.P9912401798341889453
+
+/-!
 # A221560: Consecutive values produced by the C++ ranlux48_base random number generator with the default seed (19780503).
 
 The programs for A221560, there is no canonical definition to state claims against.

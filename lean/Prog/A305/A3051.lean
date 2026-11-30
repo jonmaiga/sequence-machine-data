@@ -7443,6 +7443,72 @@ end
 end A305174.P10200262281982799250
 
 /-!
+# A305175: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A305175, there is no canonical definition to state claims against.
+-/
+
+/-! ## A305175.P17830148021581502517
+
+`A316763(A010894(n)!+n)`
+-/
+
+namespace A305175.P17830148021581502517
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316763 (Nat.factorial (A010894 (n + 21)).toNat + n)
+
+end
+
+end A305175.P17830148021581502517
+
+/-! ## A305175.P18003300223568918825
+
+`A004443(xor(2, A316763(n+1)))`
+-/
+
+namespace A305175.P18003300223568918825
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004443 (Int.xor 2 (A316763 (n + 1))).toNat
+
+end
+
+end A305175.P18003300223568918825
+
+/-! ## A305175.P5545501766692313773
+
+`A316763(n+1)%A007825(n)`
+-/
+
+namespace A305175.P5545501766692313773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316763 (n + 1)) (A007825 n)
+
+end
+
+end A305175.P5545501766692313773
+
+/-! ## A305175.P1668028138288687264
+
+`A316763(n+1)^(C(A010894(n), 2)+1)`
+-/
+
+namespace A305175.P1668028138288687264
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316763 (n + 1) ^ (Nat.choose (A010894 (n + 21)).toNat 2 + 1)
+
+end
+
+end A305175.P1668028138288687264
+
+/-!
 # A305176: Number of n X n 0..1 arrays with every element unequal to 1, 2, 5, 6 or 7 king-move adjacent elements, with upper left element zero.
 
 The programs for A305176, there is no canonical definition to state claims against.

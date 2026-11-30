@@ -1351,6 +1351,87 @@ def P8603416176389891189.Spec : Prop :=
 end A226217
 
 /-!
+# A226218: Ending primes for n-th composite number in the iterated procedure of composite added to sum of prime factors.
+
+The programs for A226218, there is no canonical definition to state claims against.
+-/
+
+/-! ## A226218.P3498171725112443923
+
+`A016837(A002808(n+1)%A090417(n+1))`
+-/
+
+namespace A226218.P3498171725112443923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016837 (Int.tmod (A002808 (n + 1)) (A090417 (n + 1))).toNat
+
+end
+
+end A226218.P3498171725112443923
+
+/-! ## A226218.P8600213636959215175
+
+`A282795(A002808(n+1))%A115401(n+1)²`
+-/
+
+namespace A226218.P8600213636959215175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A282795 (A002808 (n + 1)).toNat) (A115401 (n + 1) ^ 2)
+
+end
+
+end A226218.P8600213636959215175
+
+/-! ## A226218.P7759649167108739707
+
+`A339579(A158493(n+1))+A016837(A002808(n+1))`
+-/
+
+namespace A226218.P7759649167108739707
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339579 (A158493 (n + 1)).toNat + A016837 (A002808 (n + 1)).toNat
+
+end
+
+end A226218.P7759649167108739707
+
+/-! ## A226218.P15372804044717519493
+
+`A016837(A002808(n+1))-A054977(A342745(n+2)+11)+1`
+-/
+
+namespace A226218.P15372804044717519493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016837 (A002808 (n + 1)).toNat - A054977 (A342745 (n + 2) + 11).toNat + 1
+
+end
+
+end A226218.P15372804044717519493
+
+/-! ## A226218.P2686943677740360890
+
+`A282795(A002808(n+1))%A001583(A001584(n))`
+-/
+
+namespace A226218.P2686943677740360890
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A282795 (A002808 (n + 1)).toNat) (A001583 (A001584 n).toNat)
+
+end
+
+end A226218.P2686943677740360890
+
+/-!
 # A226221: Numbers n such that 2^n mod n is not a power of 2.
 
 The programs for A226221, the canonical program `A226221.P17988870141516060680` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226221 has offset 1).

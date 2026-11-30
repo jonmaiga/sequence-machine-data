@@ -72,6 +72,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -2788,6 +2789,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298581.P14702357086685214506
+
+/-!
+# A298582: T(n,k)=Number of nXk 0..1 arrays with every element equal to 1, 2, 4, 5 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A298582, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298582.P10488529919729387904
+
+`A056926(A299574(n+1)²)`
+-/
+
+namespace A298582.P10488529919729387904
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A299574 (n + 1) ^ 2).toNat
+
+end
+
+end A298582.P10488529919729387904
+
+/-! ## A298582.P12710238697318422023
+
+`A262689(A299574(n+1)²)`
+-/
+
+namespace A298582.P12710238697318422023
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262689 (A299574 (n + 1) ^ 2).toNat
+
+end
+
+end A298582.P12710238697318422023
+
+/-! ## A298582.P4140963255965168407
+
+`A299574(n+1)%A205536(n)`
+-/
+
+namespace A298582.P4140963255965168407
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A299574 (n + 1)) (A205536 n)
+
+end
+
+end A298582.P4140963255965168407
+
+/-! ## A298582.P9865503850046986103
+
+`or(A185284(n)%2, A299574(n+1))`
+-/
+
+namespace A298582.P9865503850046986103
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (Int.tmod (A185284 n) 2) (A299574 (n + 1))
+
+end
+
+end A298582.P9865503850046986103
 
 /-!
 # A298583: Number of n X n 0..1 arrays with every element equal to 0, 3, 4, 5 or 7 king-move adjacent elements, with upper left element zero.

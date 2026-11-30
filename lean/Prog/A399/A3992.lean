@@ -1272,6 +1272,42 @@ end
 end A399235.P10059010675643771692
 
 /-!
+# A399236: Squares visited by knight moves on a diagonally numbered Q1 board and always taking the available unvisited square with the shortest distance to the origin, while in the case of a tie the square with smaller row index is preferred. Starting square is labeled 1.
+
+The programs for A399236, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399236.P12959316950542378037
+
+`A400771(A043318(n+1))`
+-/
+
+namespace A399236.P12959316950542378037
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400771 (A043318 (n + 1)).toNat
+
+end
+
+end A399236.P12959316950542378037
+
+/-! ## A399236.P1572072973817813506
+
+`A090106(A400771(n+1))`
+-/
+
+namespace A399236.P1572072973817813506
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090106 (A400771 (n + 1)).toNat
+
+end
+
+end A399236.P1572072973817813506
+
+/-!
 # A399238: a(n) = Sum_{k=0..n} binomial(n, k) * T(k), where T(n) = A000081(n) for n >= 1, T(0) = 1.
 
 The programs for A399238, there is no canonical definition to state claims against.

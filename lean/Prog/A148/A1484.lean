@@ -2,6 +2,7 @@ import SequenceMachineLib
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -2489,6 +2490,94 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A148447.P3299040663556046147
+
+/-!
+# A148449: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 1), (-1, 0, 0), (-1, 1, 1), (0, 1, 1), (1, 0, -1)}.
+
+The programs for A148449, there is no canonical definition to state claims against.
+-/
+
+/-! ## A148449.P8213771584883363174
+
+`A148450(n^∑[char[10*n]])`
+-/
+
+namespace A148449.P8213771584883363174
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  10 * n
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f2 j = n then 1 else 0
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A148450 (n ^ (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A148449.P8213771584883363174
+
+/-! ## A148449.P11535093117448148744
+
+`A004178(A148450(n))`
+-/
+
+namespace A148449.P11535093117448148744
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004178 (A148450 n).toNat
+
+end
+
+end A148449.P11535093117448148744
+
+/-! ## A148449.P10720531344860440742
+
+`A023443(A148450(n)+1)`
+-/
+
+namespace A148449.P10720531344860440742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A148450 n + 1).toNat
+
+end
+
+end A148449.P10720531344860440742
+
+/-! ## A148449.P1814809903916949843
+
+`A289207(A148450(n)+2)`
+-/
+
+namespace A148449.P1814809903916949843
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A148450 n + 2).toNat
+
+end
+
+end A148449.P1814809903916949843
+
+/-! ## A148449.P5836294361168618280
+
+`A023446(A148450(n)+4)`
+-/
+
+namespace A148449.P5836294361168618280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023446 (A148450 n + 4).toNat
+
+end
+
+end A148449.P5836294361168618280
 
 /-!
 # A148451: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, 1), (1, 1, -1)}.

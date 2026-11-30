@@ -211,6 +211,42 @@ end
 end A203207.P17201359368300197131
 
 /-!
+# A203208: Number of n X n X n 0..6 triangular arrays with each element x equal to the number its neighbors equal to 6,5,2,0,1,1,2 for x=0,1,2,3,4,5,6.
+
+The programs for A203208, there is no canonical definition to state claims against.
+-/
+
+/-! ## A203208.P11039457832069914660
+
+`A000027(A203217(n+1))`
+-/
+
+namespace A203208.P11039457832069914660
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A203217 (n + 1)).toNat
+
+end
+
+end A203208.P11039457832069914660
+
+/-! ## A203208.P15172730431461412263
+
+`A203217(A007092(n)+1)`
+-/
+
+namespace A203208.P15172730431461412263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A203217 (A007092 n + 1).toNat
+
+end
+
+end A203208.P15172730431461412263
+
+/-!
 # A203210: Number of nXnXn 0..6 triangular arrays with each element x equal to the number its neighbors equal to 2,4,1,1,1,0,0 for x=0,1,2,3,4,5,6.
 
 The programs for A203210, there is no canonical definition to state claims against.

@@ -73,7 +73,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -4212,6 +4211,57 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A397279.P9173373376305572956
+
+/-!
+# A397280: Expansion of e.g.f. (1/x) * Series_Reversion( x + 1 - exp(x^3) ).
+
+The programs for A397280, there is no canonical definition to state claims against.
+-/
+
+/-! ## A397280.P16226459749534642299
+
+`A397282(A099146(n+1))`
+-/
+
+namespace A397280.P16226459749534642299
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A397282 (A099146 (n + 1)).toNat
+
+end
+
+end A397280.P16226459749534642299
+
+/-! ## A397280.P13660169120843862003
+
+`A397282(n)+A000007(A000142(n))`
+-/
+
+namespace A397280.P13660169120843862003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A397282 n + A000007 (A000142 n).toNat
+
+end
+
+end A397280.P13660169120843862003
+
+/-! ## A397280.P16523572152757849364
+
+`A397282(n)+A083927(A113994(n))`
+-/
+
+namespace A397280.P16523572152757849364
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A397282 n + A083927 (A113994 n).toNat
+
+end
+
+end A397280.P16523572152757849364
 
 /-!
 # A397281: Expansion of e.g.f. (1/x) * Series_Reversion( x + 1 - exp(x^4) ).

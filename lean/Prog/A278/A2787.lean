@@ -80,6 +80,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -6650,6 +6651,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278787.P16283255362740318450
+
+/-!
+# A278788: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 78", based on the 5-celled von Neumann neighborhood.
+
+The programs for A278788, there is no canonical definition to state claims against.
+-/
+
+/-! ## A278788.P4389716094616728972
+
+`∏{e}[5^n, A279828(#)]`
+-/
+
+namespace A278788.P4389716094616728972
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  5 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n), A279828 (Nat.factorization (f1 n) p)
+
+end
+
+end A278788.P4389716094616728972
+
+/-! ## A278788.P13290742941850877630
+
+`A279828(A004892(n+1))`
+-/
+
+namespace A278788.P13290742941850877630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279828 (A004892 (n + 1)).toNat
+
+end
+
+end A278788.P13290742941850877630
+
+/-! ## A278788.P17760002161918138887
+
+`A060575((12*n+3)²)*A279828(n)`
+-/
+
+namespace A278788.P17760002161918138887
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060575 ((12 * n + 3) ^ 2) * A279828 n
+
+end
+
+end A278788.P17760002161918138887
 
 /-!
 # A278789: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 78", based on the 5-celled von Neumann neighborhood.

@@ -76,6 +76,7 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
+import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -2144,6 +2145,31 @@ end
 end A330229.P915567084020790884
 
 /-!
+# A330230: Least MM-number of a multiset of multisets with n distinct representatives obtainable by permuting the vertices.
+
+The programs for A330230, there is no canonical definition to state claims against.
+-/
+
+/-! ## A330230.P668574010940752512
+
+`A330233(comp[8*n])`
+-/
+
+namespace A330230.P668574010940752512
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  8 * n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330233 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)
+
+end
+
+end A330230.P668574010940752512
+
+/-!
 # A330234: Number of achiral factorizations of n into factors > 1.
 
 The programs for A330234, there is no canonical definition to state claims against.
@@ -2289,6 +2315,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A330235.P8051384012565917264
+
+/-!
+# A330236: MM-numbers of fully chiral multisets of multisets.
+
+The programs for A330236, there is no canonical definition to state claims against.
+-/
+
+/-! ## A330236.P4363662795127818961
+
+`A302593(n+1)%A378082(2*n+1)`
+-/
+
+namespace A330236.P4363662795127818961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A302593 (n + 1)) (A378082 (2 * n + 1))
+
+end
+
+end A330236.P4363662795127818961
+
+/-! ## A330236.P17128959001239775122
+
+`A302593(A368392(2*n+1)%2+n)`
+-/
+
+namespace A330236.P17128959001239775122
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302593 (Int.tmod (A368392 (2 * n + 1)) 2 + (n : ℤ)).toNat
+
+end
+
+end A330236.P17128959001239775122
+
+/-! ## A330236.P18402097354154122670
+
+`A302593(n+1)+A082784(A052552(n))`
+-/
+
+namespace A330236.P18402097354154122670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302593 (n + 1) + A082784 (A052552 n).toNat
+
+end
+
+end A330236.P18402097354154122670
+
+/-! ## A330236.P8608425818737370079
+
+`A302593(n+1)+A212619(A018819(n))`
+-/
+
+namespace A330236.P8608425818737370079
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302593 (n + 1) + A212619 (A018819 n).toNat
+
+end
+
+end A330236.P8608425818737370079
 
 /-!
 # A330237: Square array T(n,k): concatenate the absolute differences of the digits of n and k (the smaller one padded with leading zeros); read by antidiagonals; n, k >= 1.

@@ -77,6 +77,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C001
+import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -4879,6 +4880,57 @@ def P4454028343023037366.Spec : Prop :=
   ∀ n, (P4454028343023037366.a n : ℤ) = A130734 (n + 1)
 
 end A130734
+
+/-!
+# A130738: Greedy odd Egyptian fraction representation of 1 (without repeats).
+
+The programs for A130738, there is no canonical definition to state claims against.
+-/
+
+/-! ## A130738.P10172766938840001801
+
+`A026741(A239036(n+1))`
+-/
+
+namespace A130738.P10172766938840001801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 (A239036 (n + 1)).toNat
+
+end
+
+end A130738.P10172766938840001801
+
+/-! ## A130738.P1514028172452033685
+
+`A109613(A239036(n+1)-1)`
+-/
+
+namespace A130738.P1514028172452033685
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109613 (A239036 (n + 1) - 1).toNat
+
+end
+
+end A130738.P1514028172452033685
+
+/-! ## A130738.P14237702566310316727
+
+`A246277(2*A239036(n+1))`
+-/
+
+namespace A130738.P14237702566310316727
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246277 (2 * A239036 (n + 1)).toNat
+
+end
+
+end A130738.P14237702566310316727
 
 /-!
 # A130739: Sum of primes < 2^n.

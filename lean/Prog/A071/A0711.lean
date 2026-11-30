@@ -3021,6 +3021,42 @@ end
 end A071133.P11308409997234946431
 
 /-!
+# A071136: Number of reduced positive-definite ternary forms of determinant -n.
+
+The programs for A071136, there is no canonical definition to state claims against.
+-/
+
+/-! ## A071136.P8558738798528825137
+
+`A058266(A252463(n+1)%A127959(n+1))`
+-/
+
+namespace A071136.P8558738798528825137
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058266 (Int.tmod (A252463 (n + 1)) (A127959 (n + 1))).toNat
+
+end
+
+end A071136.P8558738798528825137
+
+/-! ## A071136.P13297150249163245894
+
+`A058266(A252463(n+1))%A138082(n+1)`
+-/
+
+namespace A071136.P13297150249163245894
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A058266 (A252463 (n + 1)).toNat) (A138082 (n + 1))
+
+end
+
+end A071136.P13297150249163245894
+
+/-!
 # A071137: Number of times 2n+p is prime, with p=1 or prime p < n.
 
 The programs for A071137, there is no canonical definition to state claims against.
@@ -7434,6 +7470,12 @@ namespace A071166
 def P8423878820897126020.Spec : Prop :=
   ∀ n, P8423878820897126020.a n = A071166 (n + 2)
 
+theorem P8423878820897126020.correct : P8423878820897126020.Spec := by
+  intro n
+  simp only [A071166, Nat.add_sub_cancel, A071166.P8423878820897126020.a, A071166.P5224187019395811307.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A006530, A006530.P7497384957521200611.a, A071190, A071190.P6657897633682184868.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A071166
 
 /-! ## A071166.P12501932511889197744
@@ -9508,6 +9550,12 @@ namespace A071178
 def P13607741785795541203.Spec : Prop :=
   ∀ n, P13607741785795541203.a n = A071178 (n + 1)
 
+theorem P13607741785795541203.correct : P13607741785795541203.Spec := by
+  intro n
+  simp only [A071178, Nat.add_sub_cancel, A071178.P13607741785795541203.a, A071178.P17375525505785378954.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A006530, A006530.P7497384957521200611.a, A325226, A325226.P4472600260495826987.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A071178
 
 /-! ## A071178.P4412320107619760663
@@ -10587,7 +10635,7 @@ end A071186
 /-!
 # A071187: Smallest prime factor of number of divisors of n; a(1) = 1.
 
-The programs for A071187, the canonical program `A071187.P1324201850369731429` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071187 has offset 1).
+The programs for A071187, the canonical program `A071187.P1324201850369731429` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071187 has offset 1).
 
 The definition of A071187 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10622,7 +10670,7 @@ end A071187
 
 `A063918(∏{e}[n+1, #+1]²)`
 
-The canonical program, it is in `Seq.B004.C000`.
+The canonical program, it is in `Seq.B004.C001`.
 -/
 
 namespace A071187
@@ -10801,7 +10849,7 @@ end A071187
 /-!
 # A071188: Largest prime factor of number of divisors of n; a(1)=1.
 
-The programs for A071188, the canonical program `A071188.P8515757286936621774` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071188 has offset 1).
+The programs for A071188, the canonical program `A071188.P8515757286936621774` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071188 has offset 1).
 
 The definition of A071188 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10810,7 +10858,7 @@ The definition of A071188 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A006530(A000005(n+1))`
 
-The canonical program, it is in `Seq.B004.C000`.
+The canonical program, it is in `Seq.B004.C001`.
 -/
 
 namespace A071188

@@ -48,6 +48,7 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C005
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -75,7 +76,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -4896,6 +4896,30 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 5] fun n a =>
 end
 
 end A236955.P12712457399912621241
+
+/-!
+# A236956: E.g.f. satisfies: A'(x) = A(x)^7 * A(-x)^3 with A(0) = 1.
+
+The programs for A236956, there is no canonical definition to state claims against.
+-/
+
+/-! ## A236956.P1832152492879978266
+
+`row(∑{#}[A385473(n), #])`
+-/
+
+namespace A236956.P1832152492879978266
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385473 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A236956.P1832152492879978266
 
 /-!
 # A236957: E.g.f. satisfies: A'(x) = A(x)^7 * A(-x)^4 with A(0) = 1.

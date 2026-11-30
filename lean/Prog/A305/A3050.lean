@@ -1234,6 +1234,42 @@ end
 end A305021.P7855887654268295101
 
 /-!
+# A305022: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 2, 3, 4, 5 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A305022, there is no canonical definition to state claims against.
+-/
+
+/-! ## A305022.P13569214012732259907
+
+`A316686(A010894(n)!+n)`
+-/
+
+namespace A305022.P13569214012732259907
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316686 (Nat.factorial (A010894 (n + 21)).toNat + n)
+
+end
+
+end A305022.P13569214012732259907
+
+/-! ## A305022.P9644922870074380518
+
+`A316686(n+1)%A007825(n)`
+-/
+
+namespace A305022.P9644922870074380518
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316686 (n + 1)) (A007825 n)
+
+end
+
+end A305022.P9644922870074380518
+
+/-!
 # A305023: Number of triples (p,q,r) of partitions such that p is a partition of n and r <= q <= p (by diagram containment).
 
 The programs for A305023, there is no canonical definition to state claims against.
@@ -2532,6 +2568,165 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A305046.P249219514366656422
+
+/-!
+# A305047: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 0, 2, 3, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A305047, there is no canonical definition to state claims against.
+-/
+
+/-! ## A305047.P8269389618308463623
+
+`A316733(1+n)%∑[A219802(n+1)]`
+-/
+
+namespace A305047.P8269389618308463623
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A219802 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316733 (1 + n)) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A305047.P8269389618308463623
+
+/-! ## A305047.P4425514139108169683
+
+`or(C(A316695(n+1), n), A316733(n+1))`
+-/
+
+namespace A305047.P4425514139108169683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (Nat.choose (A316695 (n + 1)).toNat n : ℤ) (A316733 (n + 1))
+
+end
+
+end A305047.P4425514139108169683
+
+/-! ## A305047.P12992069331646231639
+
+`A316733(1+n)+A000007(A051715(n))`
+-/
+
+namespace A305047.P12992069331646231639
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316733 (1 + n) + A000007 (A051715 n).toNat
+
+end
+
+end A305047.P12992069331646231639
+
+/-! ## A305047.P16114283148603941361
+
+`A316733(n+1)+A000007(A219924(n))`
+-/
+
+namespace A305047.P16114283148603941361
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316733 (n + 1) + A000007 (A219924 n).toNat
+
+end
+
+end A305047.P16114283148603941361
+
+/-! ## A305047.P4962465157491858
+
+`A316733(n+1)+A000007(A329316(n))`
+-/
+
+namespace A305047.P4962465157491858
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316733 (n + 1) + A000007 (A329316 n).toNat
+
+end
+
+end A305047.P4962465157491858
+
+/-! ## A305047.P17007886530271814109
+
+`A316733(n+1)%A254242(A013598(n))`
+-/
+
+namespace A305047.P17007886530271814109
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316733 (n + 1)) (A254242 (A013598 n).toNat)
+
+end
+
+end A305047.P17007886530271814109
+
+/-! ## A305047.P17691517432459039330
+
+`A316733(n+1)+A007814(A125636(n+1))`
+-/
+
+namespace A305047.P17691517432459039330
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316733 (n + 1) + A007814 (A125636 (n + 1)).toNat
+
+end
+
+end A305047.P17691517432459039330
+
+/-! ## A305047.P12140827053626103514
+
+`A316733(n+1)+A025469(A316695(n+1))`
+-/
+
+namespace A305047.P12140827053626103514
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316733 (n + 1) + A025469 (A316695 (n + 1)).toNat
+
+end
+
+end A305047.P12140827053626103514
+
+/-! ## A305047.P9453739182932822395
+
+`A316733(n+1)+A025469(A316767(n+1))`
+-/
+
+namespace A305047.P9453739182932822395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316733 (n + 1) + A025469 (A316767 (n + 1)).toNat
+
+end
+
+end A305047.P9453739182932822395
+
+/-! ## A305047.P5516271105831967414
+
+`A001222(A306537(n+1))*A316733(n+1)`
+-/
+
+namespace A305047.P5516271105831967414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A306537 (n + 1)).toNat * A316733 (n + 1)
+
+end
+
+end A305047.P5516271105831967414
 
 /-!
 # A305049: Expansion of 1/(1 - Sum_{k>=1} tau_k(k)*x^k), where tau_k(k) = number of ordered k-factorizations of k (A163767).

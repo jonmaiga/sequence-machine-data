@@ -5774,6 +5774,27 @@ end
 end A349946.P1510433137226805153
 
 /-!
+# A349947: Triangular array: row n gives the positions of n+1 in A349946.
+
+The programs for A349947, there is no canonical definition to state claims against.
+-/
+
+/-! ## A349947.P16963576605589969476
+
+`A163253(A194910(n+1))%A067698(2*n+5)`
+-/
+
+namespace A349947.P16963576605589969476
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A163253 (A194910 (n + 1)).toNat) (A067698 (2 * n + 5))
+
+end
+
+end A349947.P16963576605589969476
+
+/-!
 # A349948: Tetrahedral-sided isosceles Heron triangle pairs.
 
 The programs for A349948, the canonical program `A349948.P2471177492343242296` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A349948 has offset 1).
@@ -8566,6 +8587,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349983.P2951480011409276179
+
+/-!
+# A349991: For any n >= 0, consider a sandpile model on the infinite hexagonal lattice starting with n grains at the origin, the other sites being empty; a(n) gives the number of nonempty sites after stabilization of this sandpile model.
+
+The programs for A349991, there is no canonical definition to state claims against.
+-/
+
+/-! ## A349991.P4106863711995314168
+
+`A283431(A351784(n)²)`
+-/
+
+namespace A349991.P4106863711995314168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283431 (A351784 n ^ 2).toNat
+
+end
+
+end A349991.P4106863711995314168
+
+/-! ## A349991.P1062645837084892124
+
+`A007496(A351784(n)+1)`
+-/
+
+namespace A349991.P1062645837084892124
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007496 (A351784 n + 1).toNat
+
+end
+
+end A349991.P1062645837084892124
+
+/-! ## A349991.P1678288958097801799
+
+`A001222(2^A351784(n))`
+-/
+
+namespace A349991.P1678288958097801799
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A351784 n : ℤ))).toNat
+
+end
+
+end A349991.P1678288958097801799
+
+/-! ## A349991.P6610870775850087113
+
+`A007814(2^A351784(n))`
+-/
+
+namespace A349991.P6610870775850087113
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007814 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A351784 n : ℤ))).toNat
+
+end
+
+end A349991.P6610870775850087113
+
+/-! ## A349991.P4723620965570708755
+
+`A051903(2^A351784(n))`
+-/
+
+namespace A349991.P4723620965570708755
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051903 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A351784 n : ℤ))).toNat
+
+end
+
+end A349991.P4723620965570708755
 
 /-!
 # A349993: a(n) is the number of squares k^2 with n^2 <= k^2 <= n^3.

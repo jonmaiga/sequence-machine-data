@@ -22,6 +22,7 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -1011,6 +1012,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A306822.P6712369354575381365
+
+/-!
+# A306824: Integer k such that digsum(k) = digsum (k/p(1)) = digsum (k/p(2)) = ... for all prime factors p(i) of k, where digsum(k) = A007953(k) is the digital sum of k.
+
+The programs for A306824, there is no canonical definition to state claims against.
+-/
+
+/-! ## A306824.P4390681633943601413
+
+`A008486(A259727(n+1)^A160941(n+1))`
+-/
+
+namespace A306824.P4390681633943601413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008486 (SequenceMachineLib.roundAway ((A259727 (n + 1) : ℚ) ^ (A160941 (n + 1) : ℤ))).toNat
+
+end
+
+end A306824.P4390681633943601413
+
+/-! ## A306824.P8174775855006592532
+
+`A008486(A259727(n+1))%A096508(n+5)`
+-/
+
+namespace A306824.P8174775855006592532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A008486 (A259727 (n + 1)).toNat) (A096508 (n + 5))
+
+end
+
+end A306824.P8174775855006592532
 
 /-!
 # A306825: Primitive part of A001353(n).

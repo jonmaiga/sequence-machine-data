@@ -16,6 +16,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -73,6 +74,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -89,19 +91,58 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A329000: a(n) is the least positive number which yields a multiple of n when its binary digit string, S(n), is read in any numeric base; a(n) is displayed in base 10.
+
+The programs for A329000, there is no canonical definition to state claims against.
+-/
+
+/-! ## A329000.P14143959472280820206
+
+`A329339(record[A048379(n)])`
+-/
+
+namespace A329000.P14143959472280820206
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048379 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329339 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+
+end
+
+end A329000.P14143959472280820206
+
+/-! ## A329000.P16385900928957155049
+
+`A329339(n+1)^A001221(4^n)`
+-/
+
+namespace A329000.P16385900928957155049
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A329339 (n + 1) : ℚ) ^ (A001221 (4 ^ n) : ℤ)
+
+end
+
+end A329000.P16385900928957155049
 
 /-!
 # A329003: Numbers k such that the coefficient of x^k in the expansion of Product_{j>=2} (1 - x^Fibonacci(j)) is zero.
@@ -5000,6 +5041,87 @@ def P6095623333692749821.Spec : Prop :=
   ∀ n, (P6095623333692749821.a n : ℤ) = A329047 (n + 1)
 
 end A329047
+
+/-!
+# A329048: Lexicographically earliest infinite sequence such that a(i) = a(j) => A329038(i) = A329038(j) for all i, j.
+
+The programs for A329048, there is no canonical definition to state claims against.
+-/
+
+/-! ## A329048.P4692272684312753151
+
+`A276951(n)+A008833(A101692(n))`
+-/
+
+namespace A329048.P4692272684312753151
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276951 n + A008833 (A101692 n).toNat
+
+end
+
+end A329048.P4692272684312753151
+
+/-! ## A329048.P5784120312521075188
+
+`A276951(n)+A257679(A101624(n))`
+-/
+
+namespace A329048.P5784120312521075188
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276951 n + A257679 (A101624 n).toNat
+
+end
+
+end A329048.P5784120312521075188
+
+/-! ## A329048.P6533730867996142819
+
+`A276951(n)-A033999(A081275(n))`
+-/
+
+namespace A329048.P6533730867996142819
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276951 n - A033999 (A081275 n).toNat
+
+end
+
+end A329048.P6533730867996142819
+
+/-! ## A329048.P12387275437208197168
+
+`A276951(n)+A000035(A000978(n+1))`
+-/
+
+namespace A329048.P12387275437208197168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276951 n + A000035 (A000978 (n + 1)).toNat
+
+end
+
+end A329048.P12387275437208197168
+
+/-! ## A329048.P12799960222057005489
+
+`A276951(n)+A057427(A108284(n+1))`
+-/
+
+namespace A329048.P12799960222057005489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276951 n + A057427 (A108284 (n + 1)).toNat
+
+end
+
+end A329048.P12799960222057005489
 
 /-!
 # A329049: Transpose of square array A329050.

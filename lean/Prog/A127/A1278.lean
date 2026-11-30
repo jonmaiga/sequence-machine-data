@@ -86,7 +86,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -2408,6 +2407,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A127823.P12934761370623455881
+
+/-!
+# A127824: Triangle in which row n is a sorted list of all numbers having total stopping time n in the Collatz (or 3x+1) iteration.
+
+The programs for A127824, there is no canonical definition to state claims against.
+-/
+
+/-! ## A127824.P8422478306649504462
+
+`A088975(n)%∑[A270929(n+3)]`
+-/
+
+namespace A127824.P8422478306649504462
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A270929 (n + 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A088975 n) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A127824.P8422478306649504462
+
+/-! ## A127824.P8450435540700095503
+
+`A088975(C(A321620(n), n+2)+n)`
+-/
+
+namespace A127824.P8450435540700095503
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088975 (Nat.choose (A321620 n).toNat (n + 2) + n)
+
+end
+
+end A127824.P8450435540700095503
+
+/-! ## A127824.P16189919313207947932
+
+`A088975(n)+A000007(A008639(n))`
+-/
+
+namespace A127824.P16189919313207947932
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088975 n + A000007 (A008639 n).toNat
+
+end
+
+end A127824.P16189919313207947932
+
+/-! ## A127824.P12960876992349851190
+
+`A088975(n)+A000007(A008778(n))`
+-/
+
+namespace A127824.P12960876992349851190
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088975 n + A000007 (A008778 n).toNat
+
+end
+
+end A127824.P12960876992349851190
+
+/-! ## A127824.P18113683873934052224
+
+`A088975(n)+A000007(A035959(n))`
+-/
+
+namespace A127824.P18113683873934052224
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088975 n + A000007 (A035959 n).toNat
+
+end
+
+end A127824.P18113683873934052224
 
 /-!
 # A127829: Number triangle mod(C(floor(k/2),n-k),2).
@@ -11163,6 +11246,64 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A127887.P8853459920165127057
+
+/-!
+# A127889: Smallest n-digit right-truncatable prime.
+
+The programs for A127889, there is no canonical definition to state claims against.
+-/
+
+/-! ## A127889.P10979530487763511994
+
+`A088603(∏{digits}[n, #]+1)`
+-/
+
+namespace A127889.P10979530487763511994
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088603 (((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).prod + 1)
+
+end
+
+end A127889.P10979530487763511994
+
+/-! ## A127889.P5292085693155841189
+
+`A088603(n+1)+char[9]`
+-/
+
+namespace A127889.P5292085693155841189
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  9
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088603 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A127889.P5292085693155841189
+
+/-! ## A127889.P349543820918895458
+
+`(A026816(n)+1)*A088603(n+1)`
+-/
+
+namespace A127889.P349543820918895458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A026816 n + 1) * A088603 (n + 1)
+
+end
+
+end A127889.P349543820918895458
 
 /-!
 # A127890: Largest n-digit right-truncatable prime.

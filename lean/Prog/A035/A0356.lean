@@ -39,6 +39,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
@@ -47,12 +48,14 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
@@ -2872,6 +2875,75 @@ def P2422040088088098519.Spec : Prop :=
 end A035608
 
 /-!
+# A035609: Coordination sequence for lattice D*_20 (with edges defined by l_1 norm = 1).
+
+The programs for A035609, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035609.P11926904084051130736
+
+`A035715(n^A139337(n))`
+-/
+
+namespace A035609.P11926904084051130736
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035715 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A139337 n : ℤ))).toNat
+
+end
+
+end A035609.P11926904084051130736
+
+/-! ## A035609.P2912946126812372924
+
+`record[A035715(col(A108377(n)))]`
+-/
+
+namespace A035609.P2912946126812372924
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035715 (SequenceMachineLib.triCol (A108377 n).toNat)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A035609.P2912946126812372924
+
+/-! ## A035609.P6022881635218336757
+
+`A035715(n)^exp(A056965(n))`
+-/
+
+namespace A035609.P6022881635218336757
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A035715 n : ℝ) ^ (Real.exp (A056965 n : ℝ))
+
+end
+
+end A035609.P6022881635218336757
+
+/-! ## A035609.P6974893708696905519
+
+`A035715(n)^exp(A309660(n))`
+-/
+
+namespace A035609.P6974893708696905519
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A035715 n : ℝ) ^ (Real.exp (A309660 n : ℝ))
+
+end
+
+end A035609.P6974893708696905519
+
+/-!
 # A035610: G.f.: 3/(1 + 2*sqrt(1-12*x)).
 
 The programs for A035610, the canonical program `A035610.P14607550852246093511` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A035610 has offset 0).
@@ -3112,6 +3184,87 @@ def P7497218402764193016.Spec : Prop :=
   ∀ n, P7497218402764193016.a n = A035610 n
 
 end A035610
+
+/-!
+# A035611: Coordination sequence for lattice D*_22 (with edges defined by l_1 norm = 1).
+
+The programs for A035611, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035611.P14006450411173495680
+
+`A035717(n)^gcd(11, n)`
+-/
+
+namespace A035611.P14006450411173495680
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035717 n ^ Nat.gcd 11 n
+
+end
+
+end A035611.P14006450411173495680
+
+/-! ## A035611.P17141859949721149977
+
+`A035717(A062399(n))`
+-/
+
+namespace A035611.P17141859949721149977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035717 (A062399 n).toNat
+
+end
+
+end A035611.P17141859949721149977
+
+/-! ## A035611.P18301235833408459361
+
+`A035717(n)^A055961(n)!`
+-/
+
+namespace A035611.P18301235833408459361
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035717 n ^ Nat.factorial (A055961 n).toNat
+
+end
+
+end A035611.P18301235833408459361
+
+/-! ## A035611.P366501878148207689
+
+`A035717(n)+val(A253057(n+1), 3)`
+-/
+
+namespace A035611.P366501878148207689
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035717 n + (SequenceMachineLib.valuation (A253057 (n + 1)).toNat 3 : ℤ)
+
+end
+
+end A035611.P366501878148207689
+
+/-! ## A035611.P4927478051131428789
+
+`A035717(n)+A000007(A001519(n))`
+-/
+
+namespace A035611.P4927478051131428789
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035717 n + A000007 (A001519 n).toNat
+
+end
+
+end A035611.P4927478051131428789
 
 /-!
 # A035612: Horizontal para-Fibonacci sequence: says which column of Wythoff array (starting column count at 1) contains n.
@@ -4898,6 +5051,117 @@ end
 end A035636.P17559521538971695566
 
 /-!
+# A035637: Number of partitions of n into parts 6k and 6k+1 with at least one part of each type.
+
+The programs for A035637, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035637.P17600973492928168038
+
+`A035672(A047422(n+1))%A064062(n)²`
+-/
+
+namespace A035637.P17600973492928168038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A035672 (A047422 (n + 1)).toNat) (A064062 n ^ 2)
+
+end
+
+end A035637.P17600973492928168038
+
+/-! ## A035637.P2069890992789166527
+
+`A035672(A047422(n+1))+A000122(A025400(n+1))`
+-/
+
+namespace A035637.P2069890992789166527
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035672 (A047422 (n + 1)).toNat + A000122 (A025400 (n + 1)).toNat
+
+end
+
+end A035637.P2069890992789166527
+
+/-! ## A035637.P17841949597343921519
+
+`A001221(A118751(n+1))*A035672(A047422(n+1))`
+-/
+
+namespace A035637.P17841949597343921519
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A118751 (n + 1)).toNat * A035672 (A047422 (n + 1)).toNat
+
+end
+
+end A035637.P17841949597343921519
+
+/-! ## A035637.P2367875415778837863
+
+`A001222(A166575(n+1))*A035672(A047422(n+1))`
+-/
+
+namespace A035637.P2367875415778837863
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A166575 (n + 1)).toNat * A035672 (A047422 (n + 1)).toNat
+
+end
+
+end A035637.P2367875415778837863
+
+/-! ## A035637.P6276988621842747794
+
+`A001222(A191377(n+1))*A035672(A047422(n+1))`
+-/
+
+namespace A035637.P6276988621842747794
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A191377 (n + 1)).toNat * A035672 (A047422 (n + 1)).toNat
+
+end
+
+end A035637.P6276988621842747794
+
+/-! ## A035637.P10747656934436344834
+
+`A045763(A166579(n+1))+A035672(A047422(n+1))`
+-/
+
+namespace A035637.P10747656934436344834
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045763 (A166579 (n + 1)).toNat + A035672 (A047422 (n + 1)).toNat
+
+end
+
+end A035637.P10747656934436344834
+
+/-! ## A035637.P3167448662458077457
+
+`A035672(A047422(n+1))+A157426(n+1)%-1`
+-/
+
+namespace A035637.P3167448662458077457
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035672 (A047422 (n + 1)).toNat + Int.tmod (A157426 (n + 1)) (-1)
+
+end
+
+end A035637.P3167448662458077457
+
+/-!
 # A035638: Number of partitions of n into parts 6k and 6k+2 with at least one part of each type.
 
 The programs for A035638, there is no canonical definition to state claims against.
@@ -5112,6 +5376,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035641.P14129973462203112943
+
+/-!
+# A035645: Number of partitions of n into parts 6k+1 and 6k+5 with at least one part of each type.
+
+The programs for A035645, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035645.P5724697923598209761
+
+`A035661(A248910(n+1)%A300121(2*n+3))`
+-/
+
+namespace A035645.P5724697923598209761
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035661 (Int.tmod (A248910 (n + 1)) (A300121 (2 * n + 3))).toNat
+
+end
+
+end A035645.P5724697923598209761
+
+/-! ## A035645.P11852995972282585720
+
+`A001222(A000043(n+1))*A035661(A184522(n+1))`
+-/
+
+namespace A035645.P11852995972282585720
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A000043 (n + 1)).toNat * A035661 (A184522 (n + 1)).toNat
+
+end
+
+end A035645.P11852995972282585720
+
+/-! ## A035645.P15129159267193043219
+
+`A035661(A248910(n+1))%A317546(n+1)`
+-/
+
+namespace A035645.P15129159267193043219
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A035661 (A248910 (n + 1)).toNat) (A317546 (n + 1))
+
+end
+
+end A035645.P15129159267193043219
 
 /-!
 # A035647: Number of partitions of n into parts 6k+2 and 6k+4 with at least one part of each type.
@@ -5352,6 +5667,117 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035650.P17377921784285653904
+
+/-!
+# A035651: Number of partitions of n into parts 7k and 7k+1 with at least one part of each type.
+
+The programs for A035651, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035651.P16919397945522730823
+
+`A035672(A059561(n+1))%A357315(1+n)`
+-/
+
+namespace A035651.P16919397945522730823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A035672 (A059561 (n + 1)).toNat) (A357315 (1 + n))
+
+end
+
+end A035651.P16919397945522730823
+
+/-! ## A035651.P14660566792083967665
+
+`A035672(A059561(n+1))+A000007(A003113(n))`
+-/
+
+namespace A035651.P14660566792083967665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035672 (A059561 (n + 1)).toNat + A000007 (A003113 n).toNat
+
+end
+
+end A035651.P14660566792083967665
+
+/-! ## A035651.P12741597337745490643
+
+`A035672(A059561(n+1))+A000038(A175965(n+1))`
+-/
+
+namespace A035651.P12741597337745490643
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035672 (A059561 (n + 1)).toNat + A000038 (A175965 (n + 1)).toNat
+
+end
+
+end A035651.P12741597337745490643
+
+/-! ## A035651.P4125464628550738244
+
+`A154269(A102770(n+2))+A035672(A059561(n+1))`
+-/
+
+namespace A035651.P4125464628550738244
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154269 (A102770 (n + 2)).toNat + A035672 (A059561 (n + 1)).toNat
+
+end
+
+end A035651.P4125464628550738244
+
+/-! ## A035651.P4177440028142849610
+
+`A000034(A157019(n+1))*A035672(A059561(n+1))`
+-/
+
+namespace A035651.P4177440028142849610
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A157019 (n + 1)).toNat * A035672 (A059561 (n + 1)).toNat
+
+end
+
+end A035651.P4177440028142849610
+
+/-! ## A035651.P15190205056704704384
+
+`A035672(A059561(n+1))+A025439(A330026(n+2)-1)`
+-/
+
+namespace A035651.P15190205056704704384
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035672 (A059561 (n + 1)).toNat + A025439 (A330026 (n + 2) - 1).toNat
+
+end
+
+end A035651.P15190205056704704384
+
+/-! ## A035651.P9238427440831058760
+
+`A035672(A059561(n+1))*A105700(A033204(n+1))`
+-/
+
+namespace A035651.P9238427440831058760
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035672 (A059561 (n + 1)).toNat * A105700 (A033204 (n + 1)).toNat
+
+end
+
+end A035651.P9238427440831058760
 
 /-!
 # A035652: Number of partitions of n into parts 7k and 7k+2 with at least one part of each type.
@@ -5751,6 +6177,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035657.P15202686077253609486
+
+/-!
+# A035660: Number of partitions of n into parts 7k+1 and 7k+5 with at least one part of each type.
+
+The programs for A035660, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035660.P1827899896341965804
+
+`A035683(A248910(n+1))%A317546(n+1)`
+-/
+
+namespace A035660.P1827899896341965804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A035683 (A248910 (n + 1)).toNat) (A317546 (n + 1))
+
+end
+
+end A035660.P1827899896341965804
 
 /-!
 # A035661: Number of partitions of n into parts 7k+1 and 7k+6 with at least one part of each type.
@@ -6201,6 +6648,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035670.P13046891528863557608
+
+/-!
+# A035671: Number of partitions of n into parts 7k+5 and 7k+6 with at least one part of each type.
+
+The programs for A035671, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035671.P746413756088794375
+
+`A035699(A047253(n+1)%A090887(n+1))`
+-/
+
+namespace A035671.P746413756088794375
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035699 (Int.tmod (A047253 (n + 1)) (A090887 (n + 1))).toNat
+
+end
+
+end A035671.P746413756088794375
+
+/-! ## A035671.P884281655762098535
+
+`A035699(A047253(n+1))+A000038(A000041(n+2))`
+-/
+
+namespace A035671.P884281655762098535
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035699 (A047253 (n + 1)).toNat + A000038 (A000041 (n + 2)).toNat
+
+end
+
+end A035671.P884281655762098535
+
+/-! ## A035671.P15904654373094884131
+
+`A000108(A034563(n+1)!)*A035699(A047253(n+1))`
+-/
+
+namespace A035671.P15904654373094884131
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000108 (Nat.factorial (A034563 (n + 1)).toNat) * A035699 (A047253 (n + 1)).toNat
+
+end
+
+end A035671.P15904654373094884131
+
+/-! ## A035671.P12495953830374595948
+
+`A035699(A248910(n+1))*A054977(A228337(n))`
+-/
+
+namespace A035671.P12495953830374595948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035699 (A248910 (n + 1)).toNat * A054977 (A228337 n).toNat
+
+end
+
+end A035671.P12495953830374595948
+
+/-! ## A035671.P15804580245698773503
+
+`A035699(A184522(n+1))*A054977(A039904(n+3))`
+-/
+
+namespace A035671.P15804580245698773503
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035699 (A184522 (n + 1)).toNat * A054977 (A039904 (n + 3)).toNat
+
+end
+
+end A035671.P15804580245698773503
 
 /-!
 # A035672: Number of partitions of n into parts 8k and 8k+1 with at least one part of each type.
@@ -7047,6 +7575,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035689.P9529263372572725761
+
+/-!
+# A035690: Number of partitions of n into parts 8k+3 and 8k+4 with at least one part of each type.
+
+The programs for A035690, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035690.P11172476521732412914
+
+`A003141(A110657(n)%A118929(n))`
+-/
+
+namespace A035690.P11172476521732412914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003141 (Int.tmod (A110657 n) (A118929 n)).toNat
+
+end
+
+end A035690.P11172476521732412914
+
+/-! ## A035690.P12772105577125394199
+
+`A340760(A028242(n)%A118929(n))`
+-/
+
+namespace A035690.P12772105577125394199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340760 (Int.tmod (A028242 n) (A118929 n)).toNat
+
+end
+
+end A035690.P12772105577125394199
+
+/-! ## A035690.P12997480356443422881
+
+`A003141(A110657(n))%A019435(n+1)`
+-/
+
+namespace A035690.P12997480356443422881
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A003141 (A110657 n).toNat) (A019435 (n + 1))
+
+end
+
+end A035690.P12997480356443422881
+
+/-! ## A035690.P18071232725401310813
+
+`A340760(A028242(n))^A014963(A008003(n))`
+-/
+
+namespace A035690.P18071232725401310813
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A340760 (A028242 n).toNat : ℚ) ^ (A014963 (A008003 n).toNat : ℤ)
+
+end
+
+end A035690.P18071232725401310813
+
+/-! ## A035690.P8319028823354665291
+
+`A340760(A028242(n))+A185284(A340760(n))`
+-/
+
+namespace A035690.P8319028823354665291
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340760 (A028242 n).toNat + A185284 (A340760 n).toNat
+
+end
+
+end A035690.P8319028823354665291
 
 /-!
 # A035691: Number of partitions of n into parts 8k+3 and 8k+5 with at least one part of each type.

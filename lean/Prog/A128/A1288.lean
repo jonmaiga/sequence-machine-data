@@ -100,6 +100,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5985,6 +5986,138 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A128849.P15495086172842466255
+
+/-!
+# A128850: Numerators of the continued fraction convergents of the decimal concatenation of the prime-indexed primes.
+
+The programs for A128850, there is no canonical definition to state claims against.
+-/
+
+/-! ## A128850.P1251187909573295940
+
+`A128844(A055647(n))`
+-/
+
+namespace A128850.P1251187909573295940
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128844 (A055647 n).toNat
+
+end
+
+end A128850.P1251187909573295940
+
+/-! ## A128850.P15290661141288464131
+
+`A128844(n)%A128885(n)`
+-/
+
+namespace A128850.P15290661141288464131
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A128844 n) (A128885 n)
+
+end
+
+end A128850.P15290661141288464131
+
+/-! ## A128850.P2689071992482819000
+
+`A128844(n)-A025427(A000079(n))`
+-/
+
+namespace A128850.P2689071992482819000
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128844 n - A025427 (A000079 n).toNat
+
+end
+
+end A128850.P2689071992482819000
+
+/-! ## A128850.P10819155756483019939
+
+`A128844(n)*A263111(A124007(n))`
+-/
+
+namespace A128850.P10819155756483019939
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128844 n * A263111 (A124007 n).toNat
+
+end
+
+end A128850.P10819155756483019939
+
+/-!
+# A128851: Denominators of the continued fraction convergents of the decimal concatenation of the prime-indexed primes.
+
+The programs for A128851, there is no canonical definition to state claims against.
+-/
+
+/-! ## A128851.P4565913035415369174
+
+`A128845(A055647(n))`
+-/
+
+namespace A128851.P4565913035415369174
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128845 (A055647 n).toNat
+
+end
+
+end A128851.P4565913035415369174
+
+/-! ## A128851.P1413440639070648787
+
+`A130472(2*A128845(n))`
+-/
+
+namespace A128851.P1413440639070648787
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130472 (2 * A128845 n).toNat
+
+end
+
+end A128851.P1413440639070648787
+
+/-! ## A128851.P1051897170620408837
+
+`A174221(2*A128845(n))`
+-/
+
+namespace A128851.P1051897170620408837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174221 (2 * A128845 n).toNat
+
+end
+
+end A128851.P1051897170620408837
+
+/-! ## A128851.P1536223203208491562
+
+`A128845(n)+A024326(A007827(n))`
+-/
+
+namespace A128851.P1536223203208491562
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128845 n + A024326 (A007827 n).toNat
+
+end
+
+end A128851.P1536223203208491562
 
 /-!
 # A128852: Anti-elite primes: a prime number p is called anti-elite if only a finite number of Fermat numbers 2^(2^n)+1 are quadratic non-residues mod p.

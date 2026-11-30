@@ -75,7 +75,7 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B007.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -108,6 +108,45 @@ import SequenceMachineLib.Triangle
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A288100: Number of solutions to x^5 + y^5 = z^5 mod n.
+
+The programs for A288100, there is no canonical definition to state claims against.
+-/
+
+/-! ## A288100.P4843024915675688686
+
+`A288102(A062399(n+1))`
+-/
+
+namespace A288100.P4843024915675688686
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288102 (A062399 (n + 1)).toNat
+
+end
+
+end A288100.P4843024915675688686
+
+/-! ## A288100.P8811790450068154208
+
+`A288102(n+1)%Δ[A246446(n+3)]`
+-/
+
+namespace A288100.P8811790450068154208
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246446 (n + 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A288102 (n + 1)) (f1 (n + 1) - f1 n)
+
+end
+
+end A288100.P8811790450068154208
 
 /-!
 # A288105: Number of solutions to x^10 + y^10 = z^10 mod n.

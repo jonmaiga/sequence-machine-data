@@ -4097,6 +4097,27 @@ end
 end A350462.P17171955399559196723
 
 /-!
+# A350463: Table read by rows, T(n, k) = Y(2*n, k, Z(2*n - k)) where Y are the partial Bell polynomials and Z(m) is the list [A126869(j), j=-1..2*m].
+
+The programs for A350463, there is no canonical definition to state claims against.
+-/
+
+/-! ## A350463.P15252283804289940367
+
+`A123719(A259691(n)*A269939(n))`
+-/
+
+namespace A350463.P15252283804289940367
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A123719 (A259691 n * A269939 n).toNat
+
+end
+
+end A350463.P15252283804289940367
+
+/-!
 # A350464: Table read by rows. Interpolating the swinging factorial (A056040) and the double factorial (A001147).
 
 The programs for A350464, there is no canonical definition to state claims against.

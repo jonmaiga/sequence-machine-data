@@ -5640,6 +5640,72 @@ end
 end A118569.P14434251835061538455
 
 /-!
+# A118570: Very lucky numbers : apply the sieve to obtain the lucky numbers (A000959) on the lucky numbers themselves.
+
+The programs for A118570, there is no canonical definition to state claims against.
+-/
+
+/-! ## A118570.P1678985369503787948
+
+`A212663(A004647(n))!*A000959(A007951(n+1))`
+-/
+
+namespace A118570.P1678985369503787948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A212663 (A004647 n).toNat).toNat : ℤ) * A000959 (A007951 (n + 1)).toNat
+
+end
+
+end A118570.P1678985369503787948
+
+/-! ## A118570.P12795959915776247307
+
+`A000959(A007951(n+1))^A321804(n)²`
+-/
+
+namespace A118570.P12795959915776247307
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000959 (A007951 (n + 1)).toNat : ℚ) ^ (A321804 n ^ 2 : ℤ)
+
+end
+
+end A118570.P12795959915776247307
+
+/-! ## A118570.P15708006324926088572
+
+`A000959(A007951(n+1)%A179107(n+3))`
+-/
+
+namespace A118570.P15708006324926088572
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000959 (Int.tmod (A007951 (n + 1)) (A179107 (n + 3))).toNat
+
+end
+
+end A118570.P15708006324926088572
+
+/-! ## A118570.P3664842032580064112
+
+`A000959(A007951(n+1))%A000040(A138900(n+1))`
+-/
+
+namespace A118570.P3664842032580064112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000959 (A007951 (n + 1)).toNat) (A000040 (A138900 (n + 1)).toNat)
+
+end
+
+end A118570.P3664842032580064112
+
+/-!
 # A118571: Sophie Germain primes whose sum of digits is a prime.
 
 The programs for A118571, the canonical program `A118571.P13619142025454804279` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A118571 has offset 1).

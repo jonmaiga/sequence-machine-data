@@ -47,6 +47,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -13486,6 +13487,189 @@ def P17171287478058865093.Spec : Prop :=
   ∀ n, P17171287478058865093.a n = A293679 n
 
 end A293679
+
+/-!
+# A293680: Let P be the sequence of distinct lattice points defined by the following rules: P(1) = (0,0), P(2) = (1,0), and for any i < j < k, P(k) does not lie on the vector (P(i), P(j)), and for any n > 2, P(n) is the closest lattice point to P(n-1) such that the angle of the vectors (P(n-2), P(n-1)) and (P(n-1), P(n)), say t, satisfies 0 < t < Pi, and in case of a tie, minimize the angle t; a(n) = X-coordinate of P(n).
+
+The programs for A293680, there is no canonical definition to state claims against.
+-/
+
+/-! ## A293680.P1265899184469199268
+
+`A293772(1+n)%A104393(n)`
+-/
+
+namespace A293680.P1265899184469199268
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A293772 (1 + n)) (A104393 n)
+
+end
+
+end A293680.P1265899184469199268
+
+/-! ## A293680.P9812434212605267138
+
+`A293772(gcd(n+1, A090939(n+1)))`
+-/
+
+namespace A293680.P9812434212605267138
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A293772 (Int.gcd (n + 1 : ℤ) (A090939 (n + 1)))
+
+end
+
+end A293680.P9812434212605267138
+
+/-! ## A293680.P5970972624012922793
+
+`A093148((2*n)²)*A293772(n+1)`
+-/
+
+namespace A293680.P5970972624012922793
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093148 ((2 * n) ^ 2) * A293772 (n + 1)
+
+end
+
+end A293680.P5970972624012922793
+
+/-! ## A293680.P14115333086833847290
+
+`and(A057428((2*n)²), A293772(n+1))`
+-/
+
+namespace A293680.P14115333086833847290
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A057428 ((2 * n) ^ 2)) (A293772 (n + 1))
+
+end
+
+end A293680.P14115333086833847290
+
+/-! ## A293680.P5171909461169175537
+
+`A000035((2*n+1)²)*A293772(n+1)`
+-/
+
+namespace A293680.P5171909461169175537
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 ((2 * n + 1) ^ 2) * A293772 (n + 1)
+
+end
+
+end A293680.P5171909461169175537
+
+/-!
+# A293681: Let P be the sequence of distinct lattice points defined by the following rules: P(1) = (0,0), P(2) = (1,0), and for any i < j < k, P(k) does not lie on the vector (P(i), P(j)), and for any n > 2, P(n) is the closest lattice point to P(n-1) such that the angle of the vectors (P(n-2), P(n-1)) and (P(n-1), P(n)), say t, satisfies 0 < t < Pi, and in case of a tie, minimize the angle t; a(n) = Y-coordinate of P(n).
+
+The programs for A293681, there is no canonical definition to state claims against.
+-/
+
+/-! ## A293681.P6126043387088839051
+
+`A293773(n+1)%A104393(n)`
+-/
+
+namespace A293681.P6126043387088839051
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A293773 (n + 1)) (A104393 n)
+
+end
+
+end A293681.P6126043387088839051
+
+/-! ## A293681.P16369981885890688640
+
+`A293773(1+n)/A156072(∑[n])`
+-/
+
+namespace A293681.P16369981885890688640
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A293773 (1 + n) : ℚ) / (A156072 (∑ j ∈ Finset.range (n + 1), f1 j) : ℚ)
+
+end
+
+end A293681.P16369981885890688640
+
+/-! ## A293681.P17011521392473301077
+
+`A293773(n+1)^A156072(∑[n])`
+-/
+
+namespace A293681.P17011521392473301077
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A293773 (n + 1) : ℚ) ^ (A156072 (∑ j ∈ Finset.range (n + 1), f1 j) : ℤ)
+
+end
+
+end A293681.P17011521392473301077
+
+/-! ## A293681.P9642351044857803208
+
+`A293773(gcd(n+1, A090939(n+1)))`
+-/
+
+namespace A293681.P9642351044857803208
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A293773 (Int.gcd (n + 1 : ℤ) (A090939 (n + 1)))
+
+end
+
+end A293681.P9642351044857803208
+
+/-! ## A293681.P13589888868712551623
+
+`or(and(1, A293752(n+1)), A293773(n+1))`
+-/
+
+namespace A293681.P13589888868712551623
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (Int.land 1 (A293752 (n + 1))) (A293773 (n + 1))
+
+end
+
+end A293681.P13589888868712551623
+
+/-! ## A293681.P5349093564468456934
+
+`A293773(n+1)+A151909(A026082(n+1))`
+-/
+
+namespace A293681.P5349093564468456934
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A293773 (n + 1) + A151909 (A026082 (n + 1)).toNat
+
+end
+
+end A293681.P5349093564468456934
 
 /-!
 # A293684: Numbers k such that (19*10^k + 413)/9 is prime.

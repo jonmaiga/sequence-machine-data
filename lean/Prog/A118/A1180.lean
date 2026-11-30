@@ -9529,6 +9529,85 @@ end
 end A118084.P1386234946408912695
 
 /-!
+# A118085: Alternative version of A114572 with a(0) = 1 instead of 2.
+
+The programs for A118085, there is no canonical definition to state claims against.
+-/
+
+/-! ## A118085.P1439021778268251149
+
+`A058712(n)+char[8]`
+-/
+
+namespace A118085.P1439021778268251149
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  8
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058712 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A118085.P1439021778268251149
+
+/-! ## A118085.P8687613075297842400
+
+`or(floor(n/4), A058712(∑{digits}[n, #]))`
+-/
+
+namespace A118085.P8687613075297842400
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ⌊(n : ℚ) / 4⌋ (A058712 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum)
+
+end
+
+end A118085.P8687613075297842400
+
+/-! ## A118085.P4154476425547114687
+
+`or(floor(n/4), A058712(∏{digits}[n, #]))`
+-/
+
+namespace A118085.P4154476425547114687
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ⌊(n : ℚ) / 4⌋ (A058712 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).prod)
+
+end
+
+end A118085.P4154476425547114687
+
+/-! ## A118085.P2136248299616217623
+
+`A058712(n-∑{digits}[n, and(8, #)/8])`
+-/
+
+namespace A118085.P2136248299616217623
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058712 (SequenceMachineLib.roundAway ((n : ℚ) - ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => (Nat.land 8 x : ℚ) / 8).sum)).toNat
+
+end
+
+end A118085.P2136248299616217623
+
+/-!
 # A118086: Number of ways 3/2 is a product of n superparticular ratios, without regard to order. A superparticular ratio is a ratio of the form m/(m-1).
 
 The programs for A118086, there is no canonical definition to state claims against.

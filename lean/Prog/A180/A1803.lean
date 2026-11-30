@@ -94,6 +94,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -3944,6 +3945,87 @@ def P13412398769268954508.Spec : Prop :=
   ∀ n, P13412398769268954508.a n = A180343 n
 
 end A180343
+
+/-!
+# A180344: Four-digit semiprimes that are concatenation and product of two 2-digit primes.
+
+The programs for A180344, there is no canonical definition to state claims against.
+-/
+
+/-! ## A180344.P7614603112320027836
+
+`A243749(n+3)^A327366(A098743(n))`
+-/
+
+namespace A180344.P7614603112320027836
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A243749 (n + 3) : ℚ) ^ (A327366 (A098743 n).toNat : ℤ)
+
+end
+
+end A180344.P7614603112320027836
+
+/-! ## A180344.P11690963892059884689
+
+`A243749(n+3)^A243753(A243745(n))`
+-/
+
+namespace A180344.P11690963892059884689
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A243749 (n + 3) : ℚ) ^ (A243753 (A243745 (n + 10)).toNat : ℤ)
+
+end
+
+end A180344.P11690963892059884689
+
+/-! ## A180344.P1953457423082418793
+
+`A243749(n+3)%A153406(A000991(n))`
+-/
+
+namespace A180344.P1953457423082418793
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A243749 (n + 3)) (A153406 (A000991 n).toNat)
+
+end
+
+end A180344.P1953457423082418793
+
+/-! ## A180344.P12642616526681413179
+
+`A089608(A195278(n+1))*A243749(n+3)`
+-/
+
+namespace A180344.P12642616526681413179
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089608 (A195278 (n + 1)).toNat * A243749 (n + 3)
+
+end
+
+end A180344.P12642616526681413179
+
+/-! ## A180344.P11266301204869271826
+
+`A243749(n+3)*A277790(A072982(n+1))`
+-/
+
+namespace A180344.P11266301204869271826
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243749 (n + 3) * A277790 (A072982 (n + 1)).toNat
+
+end
+
+end A180344.P11266301204869271826
 
 /-!
 # A180346: Primes that divide every circular permutation of the digits of at least one number of the form 123...(k-1)(k) (see A007908), where k is 3 digits long (that is, for some k in the range 99 < k < 1000).

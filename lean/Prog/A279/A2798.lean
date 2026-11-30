@@ -83,6 +83,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -93,6 +94,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -1038,6 +1040,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A279817.P10668689607240914393
+
+/-!
+# A279818: a(n+1) = sum of digits of a(n), plus sum of same digits arising in all prior terms; a(1)=1.
+
+The programs for A279818, there is no canonical definition to state claims against.
+-/
+
+/-! ## A279818.P13287329452053387794
+
+`A304327(A020743(n))*A378360(n+2)`
+-/
+
+namespace A279818.P13287329452053387794
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304327 (A020743 n).toNat * A378360 (n + 2)
+
+end
+
+end A279818.P13287329452053387794
+
+/-! ## A279818.P13169321891570195952
+
+`A304327(A271827(n))*A378360(n+2)`
+-/
+
+namespace A279818.P13169321891570195952
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304327 (A271827 n).toNat * A378360 (n + 2)
+
+end
+
+end A279818.P13169321891570195952
+
+/-! ## A279818.P2460263729758773639
+
+`gcd(A330973(A212870(2*(n+2))), A378360(n+2))`
+-/
+
+namespace A279818.P2460263729758773639
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A330973 (A212870 (2 * (n + 2))).toNat) (A378360 (n + 2))
+
+end
+
+end A279818.P2460263729758773639
+
+/-! ## A279818.P9995016202155435840
+
+`A378360(n+2)+A000007(A054230(n))`
+-/
+
+namespace A279818.P9995016202155435840
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A378360 (n + 2) + A000007 (A054230 n).toNat
+
+end
+
+end A279818.P9995016202155435840
+
+/-! ## A279818.P3058998965162719199
+
+`A378360(A187829(n+1)+1)`
+-/
+
+namespace A279818.P3058998965162719199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A378360 (A187829 (n + 1) + 1).toNat
+
+end
+
+end A279818.P3058998965162719199
 
 /-!
 # A279819: Coefficients in asymptotic expansion of sequence A110143.

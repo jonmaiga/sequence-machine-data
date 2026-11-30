@@ -21,6 +21,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
@@ -94,6 +95,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -1227,6 +1229,30 @@ end
 end A294527.P1341607706694367446
 
 /-!
+# A294528: a(n) is the smallest prime that begins a run of exactly n consecutive numbers having 2, 4, ..., 2*n divisors.
+
+The programs for A294528, there is no canonical definition to state claims against.
+-/
+
+/-! ## A294528.P13407670218929809131
+
+`record[A363335(n+1)]`
+-/
+
+namespace A294528.P13407670218929809131
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363335 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A294528.P13407670218929809131
+
+/-!
 # A294529: Binomial transform of A001156.
 
 The programs for A294529, there is no canonical definition to state claims against.
@@ -1702,6 +1728,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A294536.P795626828782398998
+
+/-!
+# A294537: Solution of the complementary equation a(n) = a(n-1) + a(n-2) + b(n-2) + n, where a(0) = 1, a(1) = 2, b(0) = 3.
+
+The programs for A294537, there is no canonical definition to state claims against.
+-/
+
+/-! ## A294537.P12958656993072497102
+
+`A127445(A376997(n+1))+A294543(n)+A065220(n)`
+-/
+
+namespace A294537.P12958656993072497102
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127445 (A376997 (n + 1)).toNat + (A294543 n + A065220 n)
+
+end
+
+end A294537.P12958656993072497102
+
+/-! ## A294537.P579149513106301195
+
+`(A294543(n)+A065220(n))%A153058(A000330(n+1))`
+-/
+
+namespace A294537.P579149513106301195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A294543 n + A065220 n) (A153058 (A000330 (n + 1)).toNat)
+
+end
+
+end A294537.P579149513106301195
+
+/-! ## A294537.P12177876130783323724
+
+`(A294543(n)+A065220(n))*A014963(A142087(n+1)+1)`
+-/
+
+namespace A294537.P12177876130783323724
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A294543 n + A065220 n) * A014963 (A142087 (n + 1) + 1).toNat
+
+end
+
+end A294537.P12177876130783323724
+
+/-! ## A294537.P12837152836567109155
+
+`A294543(n)+A065220(n)-C(n, A340930(n+1))`
+-/
+
+namespace A294537.P12837152836567109155
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294543 n + A065220 n - (Nat.choose n (A340930 (n + 1)).toNat : ℤ)
+
+end
+
+end A294537.P12837152836567109155
+
+/-! ## A294537.P5179919355486137202
+
+`A294543(n)+A065220(n)%A316983(n)`
+-/
+
+namespace A294537.P5179919355486137202
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294543 n + Int.tmod (A065220 n) (A316983 n)
+
+end
+
+end A294537.P5179919355486137202
 
 /-!
 # A294538: Solution of the complementary equation a(n) = a(n-1) + a(n-2) + b(n-2) + 2n, where a(0) = 1, a(1) = 2, b(0) = 3.

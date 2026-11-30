@@ -3289,6 +3289,102 @@ end
 end A329446.P13559873807562747421
 
 /-!
+# A329447: Start with a(0)=0; thereafter, look left and identify the least frequent digit d so far (in case of a tie, choose the smallest d): after then a(n) = 10c + d, where c > 0 is the number of times d has appeared so far.
+
+The programs for A329447, there is no canonical definition to state claims against.
+-/
+
+/-! ## A329447.P6453274411695204183
+
+`A000196(A329818(n)²)`
+-/
+
+namespace A329447.P6453274411695204183
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A329818 n ^ 2).toNat
+
+end
+
+end A329447.P6453274411695204183
+
+/-! ## A329447.P4064800490639459778
+
+`A037213(A329818(n)²)`
+-/
+
+namespace A329447.P4064800490639459778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037213 (A329818 n ^ 2).toNat
+
+end
+
+end A329447.P4064800490639459778
+
+/-! ## A329447.P17949382179967190391
+
+`A038690(A329818(n)²)`
+-/
+
+namespace A329447.P17949382179967190391
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038690 (A329818 n ^ 2).toNat
+
+end
+
+end A329447.P17949382179967190391
+
+/-! ## A329447.P14369508712402331599
+
+`A261904(A329818(n)²)`
+-/
+
+namespace A329447.P14369508712402331599
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261904 (A329818 n ^ 2).toNat
+
+end
+
+end A329447.P14369508712402331599
+
+/-! ## A329447.P7704815606207164398
+
+`A331958(A329818(n)²)`
+-/
+
+namespace A329447.P7704815606207164398
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331958 (A329818 n ^ 2).toNat
+
+end
+
+end A329447.P7704815606207164398
+
+/-! ## A329447.P3221795255361610367
+
+`A010052(A329818(n)²)*A329818(n)`
+-/
+
+namespace A329447.P3221795255361610367
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010052 (A329818 n ^ 2).toNat * A329818 n
+
+end
+
+end A329447.P3221795255361610367
+
+/-!
 # A329448: Numbers n which appear twice in the sequence starting with n and subsequent terms given by 10c + d where c is the number of times (> 0) the least frequent digit d has appeared so far, smallest d in case of tie.
 
 The programs for A329448, there is no canonical definition to state claims against.

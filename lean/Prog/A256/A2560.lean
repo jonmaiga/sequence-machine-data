@@ -5518,6 +5518,87 @@ end
 end A256074.P12549032234027764635
 
 /-!
+# A256075: Non-palindromic balanced numbers (in base 10).
+
+The programs for A256075, there is no canonical definition to state claims against.
+-/
+
+/-! ## A256075.P16466618472108027585
+
+`A007095(A256089(n+1))*A059807(A330491(n+1))`
+-/
+
+namespace A256075.P16466618472108027585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007095 (A256089 (n + 1)).toNat * A059807 (A330491 (n + 1)).toNat
+
+end
+
+end A256075.P16466618472108027585
+
+/-! ## A256075.P3338534522658886460
+
+`A007095(A256089(n+1))%A256080(A243103(n+1))`
+-/
+
+namespace A256075.P3338534522658886460
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A007095 (A256089 (n + 1)).toNat) (A256080 (A243103 (n + 1)).toNat)
+
+end
+
+end A256075.P3338534522658886460
+
+/-! ## A256075.P15794869565041250175
+
+`A000035(A256081(2*n+1))*A007095(A256089(n+1))`
+-/
+
+namespace A256075.P15794869565041250175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A256081 (2 * n + 1)).toNat * A007095 (A256089 (n + 1)).toNat
+
+end
+
+end A256075.P15794869565041250175
+
+/-! ## A256075.P3816495182142204386
+
+`A000035(A330491(2*n+3))*A007095(A256089(n+1))`
+-/
+
+namespace A256075.P3816495182142204386
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A330491 (2 * n + 3)).toNat * A007095 (A256089 (n + 1)).toNat
+
+end
+
+end A256075.P3816495182142204386
+
+/-! ## A256075.P2589906045979116711
+
+`A007095(A256089(n+1)^A055642(n))`
+-/
+
+namespace A256075.P2589906045979116711
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007095 (SequenceMachineLib.roundAway ((A256089 (n + 1) : ℚ) ^ (A055642 n : ℤ))).toNat
+
+end
+
+end A256075.P2589906045979116711
+
+/-!
 # A256076: Non-palindromic balanced primes.
 
 The programs for A256076, there is no canonical definition to state claims against.

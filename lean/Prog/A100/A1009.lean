@@ -89,7 +89,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -2891,6 +2890,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A100928.P508122924606217421
+
+/-!
+# A100929: Sophie Germain primes multiplied by a safe primes.
+
+The programs for A100929, there is no canonical definition to state claims against.
+-/
+
+/-! ## A100929.P15563438929475243844
+
+`A359371(A067026(n+2))%A227286(2*(n+1))`
+-/
+
+namespace A100929.P15563438929475243844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A359371 (A067026 (n + 2)).toNat) (A227286 (2 * (n + 1)))
+
+end
+
+end A100929.P15563438929475243844
 
 /-!
 # A100930: Semiprimes of the form (2*p+1)*(p-1)/2, p prime.
@@ -6240,6 +6260,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A100982.P8744492874863347360
+
+/-!
+# A100986: Smallest k such that concatenation of r*k and 1 is a prime for all r = 1 to n but not prime for r = n+1, or smallest k such that 10*r*k+1 is a prime for all r = 1 to n but not prime for r = n+1.
+
+The programs for A100986, there is no canonical definition to state claims against.
+-/
+
+/-! ## A100986.P6065623327060462687
+
+`A089323(A100793(n))`
+-/
+
+namespace A100986.P6065623327060462687
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089323 (A100793 n).toNat
+
+end
+
+end A100986.P6065623327060462687
+
+/-! ## A100986.P851395049304675300
+
+`A026741(A089323(n+1))`
+-/
+
+namespace A100986.P851395049304675300
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 (A089323 (n + 1)).toNat
+
+end
+
+end A100986.P851395049304675300
 
 /-!
 # A100989: Number of partitions of n into parts free of odd hexagonal numbers and the only number with multiplicity in the unrestricted partitions is the number 2 with multiplicity of the form 3k+l, where k is a positive integer and l=0,1.

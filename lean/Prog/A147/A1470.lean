@@ -2312,6 +2312,42 @@ end
 end A147059.P483484597854309541
 
 /-!
+# A147061: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 01010-11111 pattern in any orientation.
+
+The programs for A147061, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147061.P571313693786421489
+
+`A147225(C(round(8*n/7), n))`
+-/
+
+namespace A147061.P571313693786421489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147225 (Nat.choose (SequenceMachineLib.roundAway (8 * ((n : ℚ) / 7))).toNat n)
+
+end
+
+end A147061.P571313693786421489
+
+/-! ## A147061.P15322799421838899369
+
+`A147225(n+1)^a(n-1)` with `a(0)=1`
+-/
+
+namespace A147061.P15322799421838899369
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.rec [1] fun n a =>
+  (A147225 (n + 1) : ℝ) ^ (a (n - 1))
+
+end
+
+end A147061.P15322799421838899369
+
+/-!
 # A147062: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 01010-11111 pattern in any orientation.
 
 The programs for A147062, there is no canonical definition to state claims against.
@@ -2412,6 +2448,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147063.P18367486835123697580
+
+/-!
+# A147064: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 01010-11111 pattern in any orientation.
+
+The programs for A147064, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147064.P13311554677145504370
+
+`A147365(A076084(n+1))`
+-/
+
+namespace A147064.P13311554677145504370
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147365 (A076084 (n + 1)).toNat
+
+end
+
+end A147064.P13311554677145504370
+
+/-! ## A147064.P10713372815272953824
+
+`A115060(A147365(n+1))`
+-/
+
+namespace A147064.P10713372815272953824
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115060 (A147365 (n + 1)).toNat
+
+end
+
+end A147064.P10713372815272953824
 
 /-!
 # A147067: Number of n X n binary arrays with all ones connected only in a 10000-11111-00001 pattern in any orientation.

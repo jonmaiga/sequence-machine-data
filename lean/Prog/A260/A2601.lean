@@ -6513,6 +6513,72 @@ end
 end A260161.P1682239961848319609
 
 /-!
+# A260162: Expansion of phi(-x) / psi(-x^3) in powers of x where psi(), phi() are Ramanujan theta functions.
+
+The programs for A260162, there is no canonical definition to state claims against.
+-/
+
+/-! ## A260162.P1580878221807808372
+
+`A260942((n+1)^A327401(n+1))`
+-/
+
+namespace A260162.P1580878221807808372
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260942 (SequenceMachineLib.roundAway ((n + 1 : ℚ) ^ (A327401 (n + 1) : ℤ))).toNat
+
+end
+
+end A260162.P1580878221807808372
+
+/-! ## A260162.P12930940542049141534
+
+`A260942(n+1)%A046525(n+1)`
+-/
+
+namespace A260162.P12930940542049141534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A260942 (n + 1)) (A046525 (n + 1))
+
+end
+
+end A260162.P12930940542049141534
+
+/-! ## A260162.P12728410240154901883
+
+`A260942(n+1)%A061412(A028815(n))`
+-/
+
+namespace A260162.P12728410240154901883
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A260942 (n + 1)) (A061412 (A028815 n).toNat)
+
+end
+
+end A260162.P12728410240154901883
+
+/-! ## A260162.P12124722792806337897
+
+`A010060(A181985(n+1))*A260942(n+1)`
+-/
+
+namespace A260162.P12124722792806337897
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010060 (A181985 (n + 1)).toNat * A260942 (n + 1)
+
+end
+
+end A260162.P12124722792806337897
+
+/-!
 # A260163: Expansion of f(x^2)^2 / f(-x) in powers of x where f() is a Ramanujan theta function.
 
 The programs for A260163, there is no canonical definition to state claims against.

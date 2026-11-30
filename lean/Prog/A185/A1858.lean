@@ -337,6 +337,36 @@ end
 end A185804.P291986472796227929
 
 /-!
+# A185807: T(n,k)=Number of (n+1)X(k+1) 0..3 arrays with every 2X2 subblock trace equal to some horizontal or vertical neighbor 2X2 subblock trace.
+
+The programs for A185807, there is no canonical definition to state claims against.
+-/
+
+/-! ## A185807.P12094082709016184058
+
+`A186923(lcm(n+1, lt[n, ∏{p}[n+1, #²]]+1))`
+-/
+
+namespace A185807.P12094082709016184058
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f3 n), p ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A186923 (Nat.lcm (n + 1) (SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1))
+
+end
+
+end A185807.P12094082709016184058
+
+/-!
 # A185808: Least prime p such that the continued fraction expansion of its square root contains the first n natural numbers, but does not contain n+1.
 
 The programs for A185808, there is no canonical definition to state claims against.
@@ -1849,6 +1879,72 @@ end
 end A185834.P3127316814111107398
 
 /-!
+# A185835: T(n,k)=Half the number of nXk binary arrays with every element equal to exactly one or two of its horizontal and vertical neighbors.
+
+The programs for A185835, there is no canonical definition to state claims against.
+-/
+
+/-! ## A185835.P812533267932059415
+
+`A056926(A301669(n+1)²)`
+-/
+
+namespace A185835.P812533267932059415
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A301669 (n + 1) ^ 2).toNat
+
+end
+
+end A185835.P812533267932059415
+
+/-! ## A185835.P15948090973094088159
+
+`A262689(A301669(n+1)²)`
+-/
+
+namespace A185835.P15948090973094088159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262689 (A301669 (n + 1) ^ 2).toNat
+
+end
+
+end A185835.P15948090973094088159
+
+/-! ## A185835.P6476066820615282965
+
+`A301669(n+1)%A079940(n+1)`
+-/
+
+namespace A185835.P6476066820615282965
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A301669 (n + 1)) (A079940 (n + 1))
+
+end
+
+end A185835.P6476066820615282965
+
+/-! ## A185835.P2555060913810857303
+
+`A301669(n+1)+A145649(A086535(n+1))`
+-/
+
+namespace A185835.P2555060913810857303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A301669 (n + 1) + A145649 (A086535 (n + 1)).toNat
+
+end
+
+end A185835.P2555060913810857303
+
+/-!
 # A185836: Number of (n+1)X(n+1) 0..2 arrays with every 2X2 subblock trace equal to some horizontal or vertical neighbor 2X2 subblock trace.
 
 The programs for A185836, there is no canonical definition to state claims against.
@@ -2144,6 +2240,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185842.P5548046493593247607
+
+/-!
+# A185845: T(n,k)=Number of (n+1)X(k+1) 0..2 arrays with every 2X2 subblock trace equal to some horizontal or vertical neighbor 2X2 subblock trace.
+
+The programs for A185845, there is no canonical definition to state claims against.
+-/
+
+/-! ## A185845.P16033457403347201876
+
+`A187140(or(n+1, C(n, 6)^n))`
+-/
+
+namespace A185845.P16033457403347201876
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187140 (Nat.lor (n + 1) (Nat.choose n 6 ^ n))
+
+end
+
+end A185845.P16033457403347201876
+
+/-! ## A185845.P3566352521254696560
+
+`A004181(A187140(n+1))`
+-/
+
+namespace A185845.P3566352521254696560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004181 (A187140 (n + 1)).toNat
+
+end
+
+end A185845.P3566352521254696560
 
 /-!
 # A185846: Primes in A002049.

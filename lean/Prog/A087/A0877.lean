@@ -109,7 +109,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -213,6 +212,66 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A087701.P15333220102964067093
+
+/-!
+# A087703: Primes whose digits can be partitioned (into at least two parts) into palindromes containing a palindromic part with at least two digits.
+
+The programs for A087703, there is no canonical definition to state claims against.
+-/
+
+/-! ## A087703.P12271104300019141932
+
+`A002034(p?[A263172(n+1)]*A070548(n+1))`
+-/
+
+namespace A087703.P12271104300019141932
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263172 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002034 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) * A070548 (n + 1)).toNat
+
+end
+
+end A087703.P12271104300019141932
+
+/-! ## A087703.P8177105837826836205
+
+`A139171(p?[A263172(n+1)]*A070548(n+1))`
+-/
+
+namespace A087703.P8177105837826836205
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263172 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139171 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) * A070548 (n + 1)).toNat
+
+end
+
+end A087703.P8177105837826836205
+
+/-! ## A087703.P7907788071263024287
+
+`p?[A263172(n+1)]*A115364(A266268(n+1))`
+-/
+
+namespace A087703.P7907788071263024287
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263172 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) * A115364 (A266268 (n + 1)).toNat
+
+end
+
+end A087703.P7907788071263024287
 
 /-!
 # A087705: First integer > n reached under iteration of map x -> (5/3)*floor(x) when started at n, or -1 if no such integer is ever reached.

@@ -41,6 +41,7 @@ import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C003
+import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B002.C008
@@ -398,6 +399,48 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399107.P6712550382379347572
+
+/-!
+# A399108: Irregular triangle read by rows: T(n,k) is the number of labeled K_4-free graphs on n nodes with exactly k edges, 0 <= k <= floor(n^2/3).
+
+The programs for A399108, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399108.P13246709582960534493
+
+`A288266(A324109(n+1))%A166945(2*(n+2))`
+-/
+
+namespace A399108.P13246709582960534493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A288266 (A324109 (n + 1)).toNat) (A166945 (2 * (n + 2)))
+
+end
+
+end A399108.P13246709582960534493
+
+/-! ## A399108.P3254021659723284317
+
+`A288266(lt[A270411(n+6), A369240(n+5)])`
+-/
+
+namespace A399108.P3254021659723284317
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A270411 (n + 6)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369240 (n + 5)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288266 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
+
+end
+
+end A399108.P3254021659723284317
 
 /-!
 # A399110: Number of endofunctions on [2n] with exactly n isolated fixed points.
@@ -3475,6 +3518,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A399151.P14268215323327372902
+
+/-!
+# A399152: a(n) is the minimum number of residues mod M = 2n+1 left uncovered when, for every divisor d > 1 of M, exactly one residue class mod d is removed.
+
+The programs for A399152, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399152.P13361295050260080971
+
+`A318441(2*n+3)*A318449(A372591(3*n+1))`
+-/
+
+namespace A399152.P13361295050260080971
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318441 (2 * n + 3) * A318449 (A372591 (3 * n + 1)).toNat
+
+end
+
+end A399152.P13361295050260080971
+
+/-! ## A399152.P7983988541627519790
+
+`A304118(A000040(n+4))*A318441(2*n+3)`
+-/
+
+namespace A399152.P7983988541627519790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304118 (A000040 (n + 4)).toNat * A318441 (2 * n + 3)
+
+end
+
+end A399152.P7983988541627519790
+
+/-! ## A399152.P2854135967579880860
+
+`A318441(2*n+3)+A156660(A161337(3*n))`
+-/
+
+namespace A399152.P2854135967579880860
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318441 (2 * n + 3) + A156660 (A161337 (3 * n)).toNat
+
+end
+
+end A399152.P2854135967579880860
+
+/-! ## A399152.P6031783403883776106
+
+`A106614(A318441(2*n+3))%A080298(2*(n+1))`
+-/
+
+namespace A399152.P6031783403883776106
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A106614 (A318441 (2 * n + 3)).toNat) (A080298 (2 * (n + 1)))
+
+end
+
+end A399152.P6031783403883776106
+
+/-! ## A399152.P5081802284810358501
+
+`A063775(A048407(2*n+1))*A318441(2*n+3)`
+-/
+
+namespace A399152.P5081802284810358501
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063775 (A048407 (2 * n + 1)).toNat * A318441 (2 * n + 3)
+
+end
+
+end A399152.P5081802284810358501
 
 /-!
 # A399155: a(n) = f(n) - g(n), where f(n) is the number of steps to reach 0 by repeatedly subtracting the smallest prime factor of the current value, and g(n) is the number of steps to reach 0 by repeatedly subtracting the largest prime factor.

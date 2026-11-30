@@ -4333,6 +4333,49 @@ end
 end A227245.P4350191117708571703
 
 /-!
+# A227250: Number of binary labeled trees with two-colored vertices that have n leaves and avoid the easiest to avoid 6-pattern set.
+
+The programs for A227250, there is no canonical definition to state claims against.
+-/
+
+/-! ## A227250.P10139499768598251906
+
+`A258969(∑{digits}[n, #])`
+-/
+
+namespace A227250.P10139499768598251906
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258969 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A227250.P10139499768598251906
+
+/-! ## A227250.P15031295040686491039
+
+`A258969(n)+char[7]`
+-/
+
+namespace A227250.P15031295040686491039
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258969 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A227250.P15031295040686491039
+
+/-!
 # A227251: Number of n X n binary arrays indicating whether each 2X2 subblock of a larger binary array has lexicographically nondecreasing rows and columns, for some larger (n+1)X(n+1) binary array with rows and columns of the latter in lexicographically nondecreasing order.
 
 The programs for A227251, there is no canonical definition to state claims against.

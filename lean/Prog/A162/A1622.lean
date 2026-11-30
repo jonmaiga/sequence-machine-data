@@ -107,6 +107,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2360,6 +2361,90 @@ end
 end A162241.P14035353519775431634
 
 /-!
+# A162242: Years in which January first falls on a Friday (since 2001).
+
+The programs for A162242, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162242.P5898468819730003274
+
+`A162244(n+1)+A123932(A268448(n+1))`
+-/
+
+namespace A162242.P5898468819730003274
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162244 (n + 1) + A123932 (A268448 (n + 1)).toNat
+
+end
+
+end A162242.P5898468819730003274
+
+/-! ## A162242.P698748654025795353
+
+`A162244(n+1)+A123932(A226340(2*(n+2)))`
+-/
+
+namespace A162242.P698748654025795353
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162244 (n + 1) + A123932 (A226340 (2 * (n + 2))).toNat
+
+end
+
+end A162242.P698748654025795353
+
+/-! ## A162242.P16139795688653589093
+
+`record[A162244(A319848(n+1))+4]`
+-/
+
+namespace A162242.P16139795688653589093
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162244 (A319848 (n + 1)).toNat + 4
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A162242.P16139795688653589093
+
+/-! ## A162242.P12416448290022252518
+
+`A162244(n+1)+A062011(A162252(n+1))`
+-/
+
+namespace A162242.P12416448290022252518
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162244 (n + 1) + A062011 (A162252 (n + 1)).toNat
+
+end
+
+end A162242.P12416448290022252518
+
+/-! ## A162242.P8674365262820960626
+
+`A162244(n+1)+A123932(A226340(n+1)²)`
+-/
+
+namespace A162242.P8674365262820960626
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162244 (n + 1) + A123932 (A226340 (n + 1) ^ 2).toNat
+
+end
+
+end A162242.P8674365262820960626
+
+/-!
 # A162243: Years in which January first falls on a Saturday (since 2001).
 
 The programs for A162243, there is no canonical definition to state claims against.
@@ -2409,6 +2494,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162243.P8457379884152321601
+
+/-!
+# A162244: Years in which January first falls on a Sunday (since 2001).
+
+The programs for A162244, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162244.P5518372736740955100
+
+`A162242(n+1)-A123932(A268448(n+1))`
+-/
+
+namespace A162244.P5518372736740955100
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162242 (n + 1) - A123932 (A268448 (n + 1)).toNat
+
+end
+
+end A162244.P5518372736740955100
+
+/-! ## A162244.P9981801004534610849
+
+`A162242(n+1)-A123932(A226340(2*(n+2)))`
+-/
+
+namespace A162244.P9981801004534610849
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162242 (n + 1) - A123932 (A226340 (2 * (n + 2))).toNat
+
+end
+
+end A162244.P9981801004534610849
+
+/-! ## A162244.P14095965706059667166
+
+`A162242(n+1)-A010685(A032020(n))`
+-/
+
+namespace A162244.P14095965706059667166
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162242 (n + 1) - A010685 (A032020 n).toNat
+
+end
+
+end A162244.P14095965706059667166
+
+/-! ## A162244.P3501050641515172671
+
+`A162242(n+1)-A062011(A162252(n+1))`
+-/
+
+namespace A162244.P3501050641515172671
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162242 (n + 1) - A062011 (A162252 (n + 1)).toNat
+
+end
+
+end A162244.P3501050641515172671
+
+/-! ## A162244.P5812286325320431239
+
+`A162242(n+1)-A123932(A226340(n+1)²)`
+-/
+
+namespace A162244.P5812286325320431239
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162242 (n + 1) - A123932 (A226340 (n + 1) ^ 2).toNat
+
+end
+
+end A162244.P5812286325320431239
 
 /-!
 # A162245: Triangle T(n,m) = 6*m*n + 3*m + 3*n + 1 read by rows.
@@ -3023,6 +3189,87 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A162246.P13077791388041738265
+
+/-!
+# A162247: Irregular triangle in which row n lists all factorizations of n, sorted by the number of factors in each factorization.
+
+The programs for A162247, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162247.P3224386026007768275
+
+`A056472(n+1)%A293697(n)`
+-/
+
+namespace A162247.P3224386026007768275
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A056472 (n + 1)) (A293697 n)
+
+end
+
+end A162247.P3224386026007768275
+
+/-! ## A162247.P10563017795825220326
+
+`A056472(n+1)+A000007(A134154(n))`
+-/
+
+namespace A162247.P10563017795825220326
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056472 (n + 1) + A000007 (A134154 n).toNat
+
+end
+
+end A162247.P10563017795825220326
+
+/-! ## A162247.P13204928069388793774
+
+`A014578(A152192(n))*A056472(n+1)`
+-/
+
+namespace A162247.P13204928069388793774
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014578 (A152192 n).toNat * A056472 (n + 1)
+
+end
+
+end A162247.P13204928069388793774
+
+/-! ## A162247.P243864547007099421
+
+`A056472(n+1)+A000007(A003594(n+1))`
+-/
+
+namespace A162247.P243864547007099421
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056472 (n + 1) + A000007 (A003594 (n + 1)).toNat
+
+end
+
+end A162247.P243864547007099421
+
+/-! ## A162247.P6609613676366169368
+
+`A056472(n+1)*A328308(A000043(n+1))`
+-/
+
+namespace A162247.P6609613676366169368
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056472 (n + 1) * A328308 (A000043 (n + 1)).toNat
+
+end
+
+end A162247.P6609613676366169368
 
 /-!
 # A162248: Number of reduced words of length n in the Weyl group D_10.

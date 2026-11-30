@@ -105,7 +105,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -10104,6 +10104,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A059871.P13204073771356733891
+
+/-!
+# A059873: The lexicographically earliest sequence of binary encodings of solutions satisfying the equation given in A059871.
+
+The programs for A059873, there is no canonical definition to state claims against.
+-/
+
+/-! ## A059873.P13859249841681723420
+
+`A059872(A178715(n+1)%A201648(n+1))`
+-/
+
+namespace A059873.P13859249841681723420
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059872 (Int.tmod (A178715 (n + 1)) (A201648 (n + 1))).toNat
+
+end
+
+end A059873.P13859249841681723420
+
+/-! ## A059873.P14751785310398773138
+
+`A059872(A178715(n+1))%A053908(3*n+2)`
+-/
+
+namespace A059873.P14751785310398773138
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A059872 (A178715 (n + 1)).toNat) (A053908 (3 * n + 2))
+
+end
+
+end A059873.P14751785310398773138
 
 /-!
 # A059875: The lexicographically last sequence of binary encodings of solutions satisfying the equation given in A059871.

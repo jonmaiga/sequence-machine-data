@@ -97,6 +97,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -6248,6 +6249,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046042.P16206957533401167864
+
+/-!
+# A046043: Autobiographical numbers (or curious numbers): list of numbers m = x_0 x_1 x_2 ... x_{b-1} (written in base b) such that x_i is the number of "digits" in m that are equal to i, for all i=0,...,b-1.
+
+The programs for A046043, there is no canonical definition to state claims against.
+-/
+
+/-! ## A046043.P1870663180044382144
+
+`lcm(2, A358538(n+1))`
+-/
+
+namespace A046043.P1870663180044382144
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm 2 (A358538 (n + 1))
+
+end
+
+end A046043.P1870663180044382144
+
+/-! ## A046043.P4503364268345379646
+
+`lcm(5, A358711(n+1))`
+-/
+
+namespace A046043.P4503364268345379646
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm 5 (A358711 (n + 1))
+
+end
+
+end A046043.P4503364268345379646
+
+/-! ## A046043.P3108912421556056603
+
+`lcm(10, A359049(n+1))`
+-/
+
+namespace A046043.P3108912421556056603
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm 10 (A359049 (n + 1))
+
+end
+
+end A046043.P3108912421556056603
 
 /-!
 # A046044: Sum of 13 but no fewer nonzero fourth powers.

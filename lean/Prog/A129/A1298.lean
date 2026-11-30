@@ -8006,6 +8006,84 @@ end
 end A129858.P8545601546495820377
 
 /-!
+# A129860: Number of unrooted bifurcating tree shapes with n leaves.
+
+The programs for A129860, there is no canonical definition to state claims against.
+-/
+
+/-! ## A129860.P17904545138101360420
+
+`A000672(char[36]+n)`
+-/
+
+namespace A129860.P17904545138101360420
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  36
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000672 ((if ∃ j, f1 j = n then 1 else 0) + n)
+
+end
+
+end A129860.P17904545138101360420
+
+/-! ## A129860.P6065096138486921060
+
+`A000672(n)-char[36]`
+-/
+
+namespace A129860.P6065096138486921060
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  36
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000672 n - ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A129860.P6065096138486921060
+
+/-! ## A129860.P7991751560843977837
+
+`A052120(2*(n+1))+char[42]`
+-/
+
+namespace A129860.P7991751560843977837
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  42
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052120 (2 * (n + 1)) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A129860.P7991751560843977837
+
+/-! ## A129860.P742301169088207502
+
+`A052120(A119432(n+1))`
+-/
+
+namespace A129860.P742301169088207502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052120 (A119432 (n + 1)).toNat
+
+end
+
+end A129860.P742301169088207502
+
+/-!
 # A129861: Smallest square s such that A024352(n) + s is square.
 
 The programs for A129861, there is no canonical definition to state claims against.

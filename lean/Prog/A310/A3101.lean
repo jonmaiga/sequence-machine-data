@@ -1417,6 +1417,66 @@ theorem P208562863088668657.correct : P208562863088668657.Spec := by
 end A310143
 
 /-!
+# A310144: Coordination sequence Gal.5.41.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A310144, there is no canonical definition to state claims against.
+-/
+
+/-! ## A310144.P4548249890887840596
+
+`∏{e}[A000244(n), A310145(#)]`
+-/
+
+namespace A310144.P4548249890887840596
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000244 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A310145 (Nat.factorization (f1 n).natAbs p)
+
+end
+
+end A310144.P4548249890887840596
+
+/-! ## A310144.P8767224118311443857
+
+`A310145(n*Δ[A077168(n)])`
+-/
+
+namespace A310144.P8767224118311443857
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077168 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A310145 ((n : ℤ) * (f1 (n + 1) - f1 n)).toNat
+
+end
+
+end A310144.P8767224118311443857
+
+/-! ## A310144.P14663376871182999986
+
+`A310145(n)^Δ[A077168(n)]`
+-/
+
+namespace A310144.P14663376871182999986
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077168 n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A310145 n : ℚ) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A310144.P14663376871182999986
+
+/-!
 # A310146: Coordination sequence Gal.5.39.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
 The programs for A310146, there is no canonical definition to state claims against.
@@ -2405,6 +2465,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A310165.P7612844173118504961
+
+/-!
+# A310166: Coordination sequence Gal.6.10.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A310166, there is no canonical definition to state claims against.
+-/
+
+/-! ## A310166.P7741021029018746235
+
+`A310167(n^(1-(∑{digits}[n, #]-n)))`
+-/
+
+namespace A310166.P7741021029018746235
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A310167 (SequenceMachineLib.roundAway ((n : ℚ) ^ (1 - (((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) - (n : ℤ)) : ℤ))).toNat
+
+end
+
+end A310166.P7741021029018746235
+
+/-! ## A310166.P3573234607076232801
+
+`A310167(n)%A246120(n)`
+-/
+
+namespace A310166.P3573234607076232801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A310167 n) (A246120 n)
+
+end
+
+end A310166.P3573234607076232801
 
 /-!
 # A310167: Coordination sequence Gal.6.38.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.

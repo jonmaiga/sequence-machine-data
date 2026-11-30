@@ -6373,6 +6373,90 @@ def P16636505036903527481.Spec : Prop :=
 end A233280
 
 /-!
+# A233281: Numbers n such that the least Fibonacci number F_k which is a multiple of n has a prime index, i.e., k is in A000040.
+
+The programs for A233281, there is no canonical definition to state claims against.
+-/
+
+/-! ## A233281.P14309167439386376167
+
+`A092395(n+1)%Δ[A215612(3*n+4)]`
+-/
+
+namespace A233281.P14309167439386376167
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215612 (3 * n + 4)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A092395 (n + 1)) (f1 (n + 1) - f1 n)
+
+end
+
+end A233281.P14309167439386376167
+
+/-! ## A233281.P11259076249769872644
+
+`A092395(1+n)+A000007(A161549(n))`
+-/
+
+namespace A233281.P11259076249769872644
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092395 (1 + n) + A000007 (A161549 n).toNat
+
+end
+
+end A233281.P11259076249769872644
+
+/-! ## A233281.P9537785112254777595
+
+`A092395(n+1)+A000007(A046063(n+1))`
+-/
+
+namespace A233281.P9537785112254777595
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092395 (n + 1) + A000007 (A046063 (n + 1)).toNat
+
+end
+
+end A233281.P9537785112254777595
+
+/-! ## A233281.P16655412019155946886
+
+`A092395(n+1)+A000007(A062672(n+1))`
+-/
+
+namespace A233281.P16655412019155946886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092395 (n + 1) + A000007 (A062672 (n + 1)).toNat
+
+end
+
+end A233281.P16655412019155946886
+
+/-! ## A233281.P67085335029586723
+
+`A154272(A154260(n+4))+A092395(n+1)`
+-/
+
+namespace A233281.P67085335029586723
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154272 (A154260 (n + 4)).toNat + A092395 (n + 1)
+
+end
+
+end A233281.P67085335029586723
+
+/-!
 # A233282: Positions of records in partial LCM-products (A233287) of Fibonacci entry points (A001177).
 
 The programs for A233282, there is no canonical definition to state claims against.

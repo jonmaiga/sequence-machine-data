@@ -1714,6 +1714,42 @@ end
 end A082637.P14572119885027527015
 
 /-!
+# A082638: A077388 sorted and duplicates removed.
+
+The programs for A082638, there is no canonical definition to state claims against.
+-/
+
+/-! ## A082638.P12367941321256171029
+
+`A077388(A317044(n+1)%A061955(3*n+2))`
+-/
+
+namespace A082638.P12367941321256171029
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077388 (Int.tmod (A317044 (n + 1)) (A061955 (3 * n + 2))).toNat
+
+end
+
+end A082638.P12367941321256171029
+
+/-! ## A082638.P8087012221942439770
+
+`A077388(A317044(n+1))%A029542(3*n+4)`
+-/
+
+namespace A082638.P8087012221942439770
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A077388 (A317044 (n + 1)).toNat) (A029542 (3 * n + 4))
+
+end
+
+end A082638.P8087012221942439770
+
+/-!
 # A082639: Numbers k such that 2*k*(k+2) is a square.
 
 The programs for A082639, the canonical program `A082639.P935877402528510727` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A082639 has offset 1).

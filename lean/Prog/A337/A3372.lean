@@ -117,6 +117,90 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A337200: Lexicographically earliest infinite sequence such that a(i) = a(j) => A278222(A337194(i)) = A278222(A337194(j)), for all i, j >= 1.
+
+The programs for A337200, there is no canonical definition to state claims against.
+-/
+
+/-! ## A337200.P6696574656073752975
+
+`A325184(2^A337201(n+1))`
+-/
+
+namespace A337200.P6696574656073752975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325184 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A337201 (n + 1) : ℤ))).toNat
+
+end
+
+end A337200.P6696574656073752975
+
+/-! ## A337200.P12580692834677646400
+
+`A334948(4^A337201(n+1))`
+-/
+
+namespace A337200.P12580692834677646400
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334948 (SequenceMachineLib.roundAway ((4 : ℚ) ^ (A337201 (n + 1) : ℤ))).toNat
+
+end
+
+end A337200.P12580692834677646400
+
+/-! ## A337200.P8733397046426242316
+
+`gcd(A116571(n), A337201(n+1))`
+-/
+
+namespace A337200.P8733397046426242316
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A116571 n) (A337201 (n + 1))
+
+end
+
+end A337200.P8733397046426242316
+
+/-! ## A337200.P366768574319791447
+
+`A337201(n+1)%∏[A016969(n)]`
+-/
+
+namespace A337200.P366768574319791447
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016969 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A337201 (n + 1)) (∏ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A337200.P366768574319791447
+
+/-! ## A337200.P14394482059163040912
+
+`and(A029724(n+1), A337201(n+1))`
+-/
+
+namespace A337200.P14394482059163040912
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A029724 (n + 1)) (A337201 (n + 1))
+
+end
+
+end A337200.P14394482059163040912
+
+/-!
 # A337203: Sum of the divisors of the primorial inflation of n.
 
 The programs for A337203, the canonical program `A337203.P7577995632533790091` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A337203 has offset 1).
@@ -1593,6 +1677,87 @@ end
 end A337228.P12225109388579360816
 
 /-!
+# A337230: Numbers that are a divisor of the product of the digits of its divisors.
+
+The programs for A337230, there is no canonical definition to state claims against.
+-/
+
+/-! ## A337230.P3693822496154472946
+
+`A342950(A348553(n))%A095170(n+11)`
+-/
+
+namespace A337230.P3693822496154472946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A342950 (A348553 n).toNat) (A095170 (n + 11))
+
+end
+
+end A337230.P3693822496154472946
+
+/-! ## A337230.P7054640546286663854
+
+`A342950(A348553(n))+A000007(A099927(n))`
+-/
+
+namespace A337230.P7054640546286663854
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342950 (A348553 n).toNat + A000007 (A099927 n).toNat
+
+end
+
+end A337230.P7054640546286663854
+
+/-! ## A337230.P8186450703223307657
+
+`A342950(A348553(n))%A007899(A007899(n))`
+-/
+
+namespace A337230.P8186450703223307657
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A342950 (A348553 n).toNat) (A007899 (A007899 n).toNat)
+
+end
+
+end A337230.P8186450703223307657
+
+/-! ## A337230.P5316501795676544908
+
+`A342950(A348553(n))+A000038(A005421(n+1))`
+-/
+
+namespace A337230.P5316501795676544908
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342950 (A348553 n).toNat + A000038 (A005421 (n + 1)).toNat
+
+end
+
+end A337230.P5316501795676544908
+
+/-! ## A337230.P7001026364232657315
+
+`A342950(A348553(n))+A010051(A087678(n+1)²)`
+-/
+
+namespace A337230.P7001026364232657315
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342950 (A348553 n).toNat + A010051 (A087678 (n + 1) ^ 2).toNat
+
+end
+
+end A337230.P7001026364232657315
+
+/-!
 # A337231: Odd composite integers m such that F(m)^2 == 1 (mod m), where F(m) is the m-th Fibonacci number.
 
 The programs for A337231, there is no canonical definition to state claims against.
@@ -2993,6 +3158,87 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A337241.P16785710002675383953
+
+/-!
+# A337242: a(n) is the greatest number m not yet in the sequence such that the binary expansions of m and of n have the same run lengths (up to order but with multiplicity).
+
+The programs for A337242, there is no canonical definition to state claims against.
+-/
+
+/-! ## A337242.P6224829920212697341
+
+`A185284(A216219(n))+A166404(n)`
+-/
+
+namespace A337242.P6224829920212697341
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185284 (A216219 n).toNat + A166404 n
+
+end
+
+end A337242.P6224829920212697341
+
+/-! ## A337242.P17191307071360748625
+
+`A166404(n)%A166404(A297569(n))`
+-/
+
+namespace A337242.P17191307071360748625
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A166404 n) (A166404 (A297569 n).toNat)
+
+end
+
+end A337242.P17191307071360748625
+
+/-! ## A337242.P14538874486548269621
+
+`A166404(n)+A000035(A005897(n+2))`
+-/
+
+namespace A337242.P14538874486548269621
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166404 n + A000035 (A005897 (n + 2)).toNat
+
+end
+
+end A337242.P14538874486548269621
+
+/-! ## A337242.P4085896112028296882
+
+`A166404(n)*A368183(A367917(n+1))`
+-/
+
+namespace A337242.P4085896112028296882
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166404 n * A368183 (A367917 (n + 1)).toNat
+
+end
+
+end A337242.P4085896112028296882
+
+/-! ## A337242.P4410840496505978912
+
+`A166404(n)+A000007(A222371(n+1)+1)`
+-/
+
+namespace A337242.P4410840496505978912
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166404 n + A000007 (A222371 (n + 1) + 1).toNat
+
+end
+
+end A337242.P4410840496505978912
 
 /-!
 # A337243: Compositions, sorted by increasing sum, increasing length, and increasing colexicographical order.

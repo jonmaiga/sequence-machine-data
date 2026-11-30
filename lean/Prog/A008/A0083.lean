@@ -8579,6 +8579,27 @@ end
 end A008349.P16440553671108757151
 
 /-!
+# A008350: Number of orbits of norm 2n vectors in E_8 lattice.
+
+The programs for A008350, there is no canonical definition to state claims against.
+-/
+
+/-! ## A008350.P16109043464837905130
+
+`A057164(A019556(A097479(n)+n))`
+-/
+
+namespace A008350.P16109043464837905130
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057164 (A019556 (A097479 n + (n : ℤ)).toNat).toNat
+
+end
+
+end A008350.P16109043464837905130
+
+/-!
 # A008351: a(n) is the concatenation of a(n-1) and a(n-2) with a(1)=1, a(2)=2.
 
 The programs for A008351, there is no canonical definition to state claims against.

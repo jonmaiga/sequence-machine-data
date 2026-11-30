@@ -4466,6 +4466,34 @@ end
 end A337043.P3480226151715547725
 
 /-!
+# A337044: Numbers k such that both k and sigma(k)=A000203(k) are powerful, i.e., are terms of A001694.
+
+The programs for A337044, there is no canonical definition to state claims against.
+-/
+
+/-! ## A337044.P3272717089670963818
+
+`A057521(∪[A128607(n+1), A337045(n+1)])`
+-/
+
+namespace A337044.P3272717089670963818
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128607 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A337045 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057521 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A337044.P3272717089670963818
+
+/-!
 # A337048: Triangle T(n,k) read by rows: the number of fountains of n coins composed of k inseparable fountains of coins placed side-by-side.
 
 The programs for A337048, there is no canonical definition to state claims against.

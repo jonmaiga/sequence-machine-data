@@ -86,6 +86,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -3184,6 +3185,87 @@ def P14889223127514425308.Spec : Prop :=
   ∀ n, P14889223127514425308.a n = A302942 n
 
 end A302942
+
+/-!
+# A302943: Lexicographically earliest sequence of distinct terms such that the successive quantities of digits between two successive 4s are given by the succession of the sequence's digits itself.
+
+The programs for A302943, there is no canonical definition to state claims against.
+-/
+
+/-! ## A302943.P17401588216237511622
+
+`A273469(n+1)%A074004(n+5)`
+-/
+
+namespace A302943.P17401588216237511622
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A273469 (n + 1)) (A074004 (n + 5))
+
+end
+
+end A302943.P17401588216237511622
+
+/-! ## A302943.P16996099018644794260
+
+`A278939(n+1)%A220524(3*n+1)`
+-/
+
+namespace A302943.P16996099018644794260
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A278939 (n + 1)) (A220524 (3 * n + 1))
+
+end
+
+end A302943.P16996099018644794260
+
+/-! ## A302943.P4618550087124248317
+
+`A273469(n+1)%A273467(A004769(n))`
+-/
+
+namespace A302943.P4618550087124248317
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A273469 (n + 1)) (A273467 (A004769 n).toNat)
+
+end
+
+end A302943.P4618550087124248317
+
+/-! ## A302943.P13683511279385363636
+
+`A278939(n+1)%A273469(A004769(n))`
+-/
+
+namespace A302943.P13683511279385363636
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A278939 (n + 1)) (A273469 (A004769 n).toNat)
+
+end
+
+end A302943.P13683511279385363636
+
+/-! ## A302943.P6669961364991513090
+
+`A273469(n+1)+A014856(A007318(n)!)`
+-/
+
+namespace A302943.P6669961364991513090
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273469 (n + 1) + A014856 (Nat.factorial (A007318 n).toNat)
+
+end
+
+end A302943.P6669961364991513090
 
 /-!
 # A302944: a(n) = 4*((2*n-1)*a(n-1) + (-1)^n*(n-2)!), with a(1) = 8, n > 1.

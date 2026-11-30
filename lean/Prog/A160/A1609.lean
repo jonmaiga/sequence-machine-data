@@ -9329,6 +9329,30 @@ end
 end A160976.P9276151724944043862
 
 /-!
+# A160977: Number of partitions of n where every part appears at least 7 times.
+
+The programs for A160977, there is no canonical definition to state claims against.
+-/
+
+/-! ## A160977.P8774979272201468517
+
+`Δ[A033106(n+5)]%A103735(n)`
+-/
+
+namespace A160977.P8774979272201468517
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033106 (n + 5)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (n + 1) - f1 n) (A103735 n)
+
+end
+
+end A160977.P8774979272201468517
+
+/-!
 # A160978: Number of partitions of n where every part appears at least 8 times.
 
 The programs for A160978, there is no canonical definition to state claims against.

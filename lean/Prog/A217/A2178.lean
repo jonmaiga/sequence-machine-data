@@ -620,6 +620,49 @@ end
 end A217816.P4405413078259302569
 
 /-!
+# A217823: Number of permutations of length 3n with descent set {3, 6, ...} that avoid a certain pattern of length 4 or 5 (see Lewis, 2012, Appendix, for precise definition).
+
+The programs for A217823, there is no canonical definition to state claims against.
+-/
+
+/-! ## A217823.P12614419249492495821
+
+`A361190(∑{digits}[n, #])`
+-/
+
+namespace A217823.P12614419249492495821
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361190 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A217823.P12614419249492495821
+
+/-! ## A217823.P3731980033411081400
+
+`A361190(n)+char[7]`
+-/
+
+namespace A217823.P3731980033411081400
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361190 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A217823.P3731980033411081400
+
+/-!
 # A217831: Euclid's triangle read by rows. T(n, k) = 1 if k is prime to n, otherwise 0.
 
 The programs for A217831, the canonical program `A217831.P18025916988730361594` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217831 has offset 0).

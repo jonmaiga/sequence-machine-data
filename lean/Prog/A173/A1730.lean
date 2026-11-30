@@ -104,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -12231,6 +12232,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A173084.P17278661112849184186
+
+/-!
+# A173085: Numbers k such that k, k^2 - 5, and k^2 + 5 are semiprime.
+
+The programs for A173085, there is no canonical definition to state claims against.
+-/
+
+/-! ## A173085.P336817470548089130
+
+`A004277(A075238(2*n+5))%A078520(A075238(n+1))`
+-/
+
+namespace A173085.P336817470548089130
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A004277 (A075238 (2 * n + 5)).toNat) (A078520 (A075238 (n + 1)).toNat)
+
+end
+
+end A173085.P336817470548089130
 
 /-!
 # A173086: Numbers k such that k, k^2 - 6, and k^2 + 6 are semiprime.

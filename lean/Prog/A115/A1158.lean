@@ -87,6 +87,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -4424,6 +4425,105 @@ def P14883213876063138083.Spec : Prop :=
   ∀ n, P14883213876063138083.a n = A115836 (n + 1)
 
 end A115836
+
+/-!
+# A115837: Self-describing sequence. The n-th integer of the sequence indicates how many integers of the sequence are strictly < 3n.
+
+The programs for A115837, there is no canonical definition to state claims against.
+-/
+
+/-! ## A115837.P17014334790703244323
+
+`A080710(n)%(n+61)`
+-/
+
+namespace A115837.P17014334790703244323
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A080710 n) (n + 61 : ℤ)
+
+end
+
+end A115837.P17014334790703244323
+
+/-! ## A115837.P15514978479589018963
+
+`(A080725(n+1)-1)%(n+64)`
+-/
+
+namespace A115837.P15514978479589018963
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A080725 (n + 1) - 1) (n + 64 : ℤ)
+
+end
+
+end A115837.P15514978479589018963
+
+/-! ## A115837.P5321301621183519883
+
+`A080710(n-9*floor(n/10)+n-∑{digits}[n, #])`
+-/
+
+namespace A115837.P5321301621183519883
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080710 ((n : ℤ) - 9 * ⌊(n : ℚ) / 10⌋ + ((n : ℤ) - ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ))).toNat
+
+end
+
+end A115837.P5321301621183519883
+
+/-! ## A115837.P16133091371934513627
+
+`A296888(A080710(n))`
+-/
+
+namespace A115837.P16133091371934513627
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A296888 (A080710 n).toNat
+
+end
+
+end A115837.P16133091371934513627
+
+/-! ## A115837.P10156185802778707053
+
+`A080710(n)^A178334(n)`
+-/
+
+namespace A115837.P10156185802778707053
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A080710 n : ℚ) ^ (A178334 n : ℤ)
+
+end
+
+end A115837.P10156185802778707053
+
+/-! ## A115837.P12095012724061920204
+
+`or(A080710(n), A264668(n))`
+-/
+
+namespace A115837.P12095012724061920204
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A080710 n) (A264668 n)
+
+end
+
+end A115837.P12095012724061920204
 
 /-!
 # A115841: Self-describing sequence. The n-th integer of the sequence indicates how many integers of the sequence are strictly < 7n.

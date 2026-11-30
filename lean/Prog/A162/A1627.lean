@@ -93,7 +93,9 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -2183,6 +2185,30 @@ def P5666459923459051492.Spec : Prop :=
   ∀ n, P5666459923459051492.a n = (A162725 n : ℚ)
 
 end A162725
+
+/-!
+# A162726: G.f. is the polynomial (Product_{k=1..27} (1 - x^(3*k)))/(1-x)^27.
+
+The programs for A162726, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162726.P8712244669345442339
+
+`∑[A001222(A079021(n+1))*A162718(n)]`
+-/
+
+namespace A162726.P8712244669345442339
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A079021 (n + 1)).toNat * A162718 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162726.P8712244669345442339
 
 /-!
 # A162727: G.f. is the polynomial (Product_{k=1..28} (1 - x^(3*k)))/(1-x)^28.
@@ -11331,7 +11357,7 @@ end A162785
 /-!
 # A162786: a(n) = A162526(n)/6.
 
-The programs for A162786, the canonical program `A162786.P15387700522578825517` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162786 has offset 1).
+The programs for A162786, the canonical program `A162786.P3053637740842247818` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162786 has offset 1).
 
 The definition of A162786 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A162526, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -11340,14 +11366,30 @@ The definition of A162786 is `conditional`: the Lean definition is an OEIS formu
 
 `A162526(n+1)/6`
 
-The canonical program, it is in `Seq.B003.C002`.
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
+
+namespace A162786.P15387700522578825517
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A162526 (n + 1) : ℚ) / 6
+
+end
+
+end A162786.P15387700522578825517
 
 namespace A162786
 
 /-- `A162526(n+1)/6` -/
 def P15387700522578825517.Spec : Prop :=
   ∀ n, P15387700522578825517.a n = (A162786 (n + 1) : ℚ)
+
+theorem P15387700522578825517.correct : P15387700522578825517.Spec := by
+  intro n
+  simp only [A162786, Nat.add_sub_cancel, A162786.P15387700522578825517.a, A162786.P3053637740842247818.f1, A162786.P3053637740842247818.f2, A162786.P3053637740842247818.a, A006530, A006530.P7497384957521200611.a, A162526, A162526.P65744712905578184.f1, A162526.P65744712905578184.f2, A162526.P65744712905578184.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A162786
 
@@ -11403,29 +11445,19 @@ end A162786
 /-! ## A162786.P3053637740842247818
 
 `lt[n-1, A006530(n+6)]+6`
+
+The canonical program, it is in `Seq.B002.C004`.
 -/
-
-namespace A162786.P3053637740842247818
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - 1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A006530 (n + 6)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 6
-
-end
-
-end A162786.P3053637740842247818
 
 namespace A162786
 
 /-- `lt[n-1, A006530(n+6)]+6` -/
 def P3053637740842247818.Spec : Prop :=
   ∀ n, (P3053637740842247818.a n : ℤ) = A162786 (n + 1)
+
+theorem P3053637740842247818.correct : P3053637740842247818.Spec := by
+  intro n
+  simp only [A162786, Nat.add_sub_cancel]
 
 end A162786
 

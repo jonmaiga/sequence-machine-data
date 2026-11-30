@@ -755,6 +755,27 @@ end
 end A287203.P9736936280975969242
 
 /-!
+# A287204: Number of independent vertex sets and vertex covers in the n-triangular honeycomb acute knight graph.
+
+The programs for A287204, there is no canonical definition to state claims against.
+-/
+
+/-! ## A287204.P9333883033673430438
+
+`A005843(A391918(n+1))/2`
+-/
+
+namespace A287204.P9333883033673430438
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A005843 (A391918 (n + 1)).toNat : ℚ) / 2
+
+end
+
+end A287204.P9333883033673430438
+
+/-!
 # A287207: Numbers k such that k![6] + 2 is prime, where k![6] = A085158(k) = sextuple factorial.
 
 The programs for A287207, there is no canonical definition to state claims against.
@@ -897,6 +918,95 @@ theorem P8429490988732924028.correct : P8429490988732924028.Spec := by
   simp only [A287209, Nat.add_sub_cancel]
 
 end A287209
+
+/-!
+# A287211: The number of plane rooted complete ternary trees with 2n+1 unlabeled leaves (hence n internal nodes including the root where n starts at 0) satisfying these two conditions: (1) if one of the three children of any internal node is the greatest in deglex order then that child is not the leftmost child; (2) if one of the three children of any internal node is the smallest in deglex order then that child is not the rightmost child. Deglex order refers to degree-lexicographical order defined inductively on the number of leaves (see details under Comments).
+
+The programs for A287211, there is no canonical definition to state claims against.
+-/
+
+/-! ## A287211.P2784061914814525157
+
+`A357538(n)+char[14]`
+-/
+
+namespace A287211.P2784061914814525157
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  14
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357538 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A287211.P2784061914814525157
+
+/-! ## A287211.P13898437739542492913
+
+`A357538(comp[(n+4)²+n])`
+-/
+
+namespace A287211.P13898437739542492913
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n + 4) ^ 2 + n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357538 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)
+
+end
+
+end A287211.P13898437739542492913
+
+/-! ## A287211.P1739879600844574813
+
+`A362425(n)+A357538(n)`
+-/
+
+namespace A287211.P1739879600844574813
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362425 n + A357538 n
+
+end
+
+end A287211.P1739879600844574813
+
+/-! ## A287211.P7071968271854323892
+
+`A363517(n)+A357538(n)`
+-/
+
+namespace A287211.P7071968271854323892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363517 n + A357538 n
+
+end
+
+end A287211.P7071968271854323892
+
+/-! ## A287211.P818947078839601095
+
+`A370653(n)+A357538(n)`
+-/
+
+namespace A287211.P818947078839601095
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A370653 n + A357538 n
+
+end
+
+end A287211.P818947078839601095
 
 /-!
 # A287212: Ulam numbers k such that k/3 is also an Ulam number.

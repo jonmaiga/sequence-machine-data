@@ -1643,6 +1643,87 @@ end
 end A007212.P14356110907951678480
 
 /-!
+# A007213: Oscillates under partition transform.
+
+The programs for A007213, there is no canonical definition to state claims against.
+-/
+
+/-! ## A007213.P5186506219586229704
+
+`A278529(2*A027596(n+1))`
+-/
+
+namespace A007213.P5186506219586229704
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278529 (2 * A027596 (n + 1)).toNat
+
+end
+
+end A007213.P5186506219586229704
+
+/-! ## A007213.P12961156037371087518
+
+`A278537(2*A027596(n+1))`
+-/
+
+namespace A007213.P12961156037371087518
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278537 (2 * A027596 (n + 1)).toNat
+
+end
+
+end A007213.P12961156037371087518
+
+/-! ## A007213.P9691518480276359727
+
+`A027596(n+1)+A010052(A027575(n))`
+-/
+
+namespace A007213.P9691518480276359727
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A027596 (n + 1) + A010052 (A027575 n).toNat
+
+end
+
+end A007213.P9691518480276359727
+
+/-! ## A007213.P1736913667906083640
+
+`A027596(n+1)+A000007(A174116(n))`
+-/
+
+namespace A007213.P1736913667906083640
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A027596 (n + 1) + A000007 (A174116 n).toNat
+
+end
+
+end A007213.P1736913667906083640
+
+/-! ## A007213.P8944703084612581585
+
+`A027596(n+1)+A000007(A174124(n))`
+-/
+
+namespace A007213.P8944703084612581585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A027596 (n + 1) + A000007 (A174124 n).toNat
+
+end
+
+end A007213.P8944703084612581585
+
+/-!
 # A007214: Low temperature antiferromagnetic susceptibility for honeycomb lattice.
 
 The programs for A007214, there is no canonical definition to state claims against.
@@ -6213,6 +6294,61 @@ def P7021066032364414055.Spec : Prop :=
   ∀ n, P7021066032364414055.a n = A007291 (n + 2)
 
 end A007291
+
+/-!
+# A007293: Dimension of space of weight systems of chord diagrams.
+
+The programs for A007293, there is no canonical definition to state claims against.
+-/
+
+/-! ## A007293.P10365257670294999372
+
+`A014596(n)+char[14]`
+-/
+
+namespace A007293.P10365257670294999372
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  14
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014596 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A007293.P10365257670294999372
+
+/-! ## A007293.P17898085115527632504
+
+`A014596(A247755(n+1))`
+-/
+
+namespace A007293.P17898085115527632504
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014596 (A247755 (n + 1)).toNat
+
+end
+
+end A007293.P17898085115527632504
+
+/-! ## A007293.P10007623950710272919
+
+`A258071(A014596(n)+1)`
+-/
+
+namespace A007293.P10007623950710272919
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258071 (A014596 n + 1).toNat
+
+end
+
+end A007293.P10007623950710272919
 
 /-!
 # A007294: Number of partitions of n into nonzero triangular numbers.

@@ -61,6 +61,7 @@ import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
+import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
@@ -2367,6 +2368,57 @@ end
 end A351934.P11641206634357819831
 
 /-!
+# A351935: Expansion of e.g.f. exp(x / (1 - x^4/24)).
+
+The programs for A351935, there is no canonical definition to state claims against.
+-/
+
+/-! ## A351935.P17349464480643058226
+
+`A000026(A356608(n))`
+-/
+
+namespace A351935.P17349464480643058226
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000026 (A356608 n).toNat
+
+end
+
+end A351935.P17349464480643058226
+
+/-! ## A351935.P6791172346092186856
+
+`A356608(A002998(n))`
+-/
+
+namespace A351935.P6791172346092186856
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356608 (A002998 n).toNat
+
+end
+
+end A351935.P6791172346092186856
+
+/-! ## A351935.P780273928169306269
+
+`A023443(A356608(n)+1)`
+-/
+
+namespace A351935.P780273928169306269
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A356608 n + 1).toNat
+
+end
+
+end A351935.P780273928169306269
+
+/-!
 # A351936: Expansion of e.g.f. exp(x / (1 - x^5/5!)).
 
 The programs for A351936, there is no canonical definition to state claims against.
@@ -2527,6 +2579,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A351938.P13192974272135675713
+
+/-!
+# A351939: Irregular triangle read by rows: the n-th row contains the values 0..2^n-1 sorted first by Hamming weight and then by position in reflected Gray code.
+
+The programs for A351939, there is no canonical definition to state claims against.
+-/
+
+/-! ## A351939.P7084897692889739182
+
+`A115352(A276441(n+1))%A118756(n+1)`
+-/
+
+namespace A351939.P7084897692889739182
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A115352 (A276441 (n + 1)).toNat) (A118756 (n + 1))
+
+end
+
+end A351939.P7084897692889739182
 
 /-!
 # A351940: a(n) is the number of partitions of the set {1,2,...,n} into lists having a prime number of elements.

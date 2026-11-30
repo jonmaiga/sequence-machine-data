@@ -51,6 +51,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C004
 import Seq.B003.C005
+import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
@@ -3389,6 +3390,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093769.P12517465261495655478
+
+/-!
+# A093770: Non-perfect powers k for which q = A051903(k)/A051904(k) is an integer, A051904(k) > 1.
+
+The programs for A093770, there is no canonical definition to state claims against.
+-/
+
+/-! ## A093770.P7875670510735683277
+
+`A394482(A062399(n+1))`
+-/
+
+namespace A093770.P7875670510735683277
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394482 (A062399 (n + 1)).toNat
+
+end
+
+end A093770.P7875670510735683277
+
+/-! ## A093770.P8164521302773125490
+
+`C(A394482(n+1), A011000(floor(n/10)))`
+-/
+
+namespace A093770.P8164521302773125490
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A394482 (n + 1)).toNat (A011000 (⌊(n : ℚ) / 10⌋.toNat + 47)).toNat
+
+end
+
+end A093770.P8164521302773125490
+
+/-! ## A093770.P1429627590902645206
+
+`lcm(A318360(A186769(n)), A394482(n+1))`
+-/
+
+namespace A093770.P1429627590902645206
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A318360 (A186769 n).toNat) (A394482 (n + 1))
+
+end
+
+end A093770.P1429627590902645206
+
+/-! ## A093770.P2029390037157421778
+
+`A394482(n+1)+A007814(A038547(n+1))`
+-/
+
+namespace A093770.P2029390037157421778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394482 (n + 1) + A007814 (A038547 (n + 1)).toNat
+
+end
+
+end A093770.P2029390037157421778
 
 /-!
 # A093771: Perfect powers for which the exponent is a prime number: solutions to {A052409(x) is prime}.

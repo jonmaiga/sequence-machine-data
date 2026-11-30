@@ -2213,6 +2213,46 @@ end
 end A218954.P12901756760756152989
 
 /-!
+# A218955: Total number of maximal solvable subgroups of the symmetric group, counting conjugates as distinct.
+
+The programs for A218955, there is no canonical definition to state claims against.
+-/
+
+/-! ## A218955.P2286387600978147525
+
+`A218960(comp[or(8, n)])`
+-/
+
+namespace A218955.P2286387600978147525
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.lor 8 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A218960 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)
+
+end
+
+end A218955.P2286387600978147525
+
+/-! ## A218955.P13948783204586385784
+
+`A218960(n)%A218999(n+2)`
+-/
+
+namespace A218955.P13948783204586385784
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A218960 n) (A218999 (n + 2))
+
+end
+
+end A218955.P13948783204586385784
+
+/-!
 # A218956: Total number of maximal supersolvable subgroups of the symmetric group, counting conjugates as distinct.
 
 The programs for A218956, there is no canonical definition to state claims against.

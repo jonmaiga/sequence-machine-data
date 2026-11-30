@@ -80,6 +80,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
+import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -568,6 +569,141 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A141809.P12434642912389112257
+
+/-!
+# A141810: Irregular table: Row n (of A001221(n) terms, for n>=2) consists of the largest powers that divides n of each distinct prime that divides n. Terms are arranged by the sizes of the prime-powers. Row 1 = (1).
+
+The programs for A141810, there is no canonical definition to state claims against.
+-/
+
+/-! ## A141810.P16209395350452326082
+
+`A394674(A118759(n)+1)`
+-/
+
+namespace A141810.P16209395350452326082
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394674 (A118759 n + 1).toNat
+
+end
+
+end A141810.P16209395350452326082
+
+/-! ## A141810.P17710323796478355214
+
+`filter[A394674(n+1), A168046(#)]`
+-/
+
+namespace A141810.P17710323796478355214
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394674 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A168046 (f1 j).toNat = 1) n)
+
+end
+
+end A141810.P17710323796478355214
+
+/-! ## A141810.P7684885985516153316
+
+`filter[A394674(n+1), A209929(#)]`
+-/
+
+namespace A141810.P7684885985516153316
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394674 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A209929 (f1 j).toNat = 1) n)
+
+end
+
+end A141810.P7684885985516153316
+
+/-! ## A141810.P7806972430414260273
+
+`filter[A394674(n+1), A322674(#)]`
+-/
+
+namespace A141810.P7806972430414260273
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394674 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A322674 (f1 j).toNat = 1) n)
+
+end
+
+end A141810.P7806972430414260273
+
+/-! ## A141810.P53883594730377308
+
+`gcd(A143770(n+1), A394674(n+1))`
+-/
+
+namespace A141810.P53883594730377308
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A143770 (n + 1)) (A394674 (n + 1))
+
+end
+
+end A141810.P53883594730377308
+
+/-! ## A141810.P7181083298257124188
+
+`and(A127229(n+5), A394674(n+1))`
+-/
+
+namespace A141810.P7181083298257124188
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A127229 (n + 5)) (A394674 (n + 1))
+
+end
+
+end A141810.P7181083298257124188
+
+/-! ## A141810.P16007842215990575908
+
+`max(A287957(n+1), A394674(n+1))`
+-/
+
+namespace A141810.P16007842215990575908
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  max (A287957 (n + 1)) (A394674 (n + 1))
+
+end
+
+end A141810.P16007842215990575908
+
+/-! ## A141810.P3787804914829510340
+
+`A394674(n+1)%A002189(n)`
+-/
+
+namespace A141810.P3787804914829510340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394674 (n + 1)) (A002189 n)
+
+end
+
+end A141810.P3787804914829510340
 
 /-!
 # A141811: Partial Catalan numbers: triangle read by rows n = 1, 2, 3, ... and columns k = 0, 1, ..., n-1.

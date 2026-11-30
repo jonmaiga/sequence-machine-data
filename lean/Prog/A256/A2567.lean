@@ -505,7 +505,7 @@ end A256701
 /-!
 # A256702: Nonpositive part of the minimal alternating binary representation of n (defined at A256696).
 
-The programs for A256702, the canonical program `A256702.P15548276402261340930` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256702 has offset 1).
+The programs for A256702, the canonical program `A256702.P15548276402261340930` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256702 has offset 1).
 
 The definition of A256702 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -514,7 +514,7 @@ The definition of A256702 is `conjectured`: the Lean definition is a formula tha
 
 `A256701(1+n)-(n+1)`
 
-The canonical program, it is in `Seq.B004.C002`.
+The canonical program, it is in `Seq.B004.C003`.
 -/
 
 namespace A256702
@@ -2628,6 +2628,42 @@ end
 end A256734.P15913821684541229361
 
 /-!
+# A256735: T(n,k)=Number of (n+2)X(k+2) 0..1 arrays with no 3x3 subblock diagonal sum zero and no antidiagonal sum three.
+
+The programs for A256735, there is no canonical definition to state claims against.
+-/
+
+/-! ## A256735.P8886201121423754996
+
+`A028310(A254854(n+1))*A223569(n+1)`
+-/
+
+namespace A256735.P8886201121423754996
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A254854 (n + 1)).toNat * A223569 (n + 1)
+
+end
+
+end A256735.P8886201121423754996
+
+/-! ## A256735.P8619140215112040180
+
+`(A223569(n+1)*A254854(n+1))^A213217(n)`
+-/
+
+namespace A256735.P8619140215112040180
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A223569 (n + 1) * A254854 (n + 1) : ℚ) ^ (A213217 n : ℤ)
+
+end
+
+end A256735.P8619140215112040180
+
+/-!
 # A256736: Number of composites lying between successive pairs of primes, beginning with pair (3,5). Bisection of A046933.
 
 The programs for A256736, the canonical program `A256736.P10823075426796552149` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256736 has offset 1).
@@ -3080,7 +3116,7 @@ end A256736
 /-!
 # A256737: Number of composites lying between successive pairs of primes, beginning with pair (2,3). Bisection of A046933.
 
-The programs for A256737, the canonical program `A256737.P13208491588822294872` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256737 has offset 1).
+The programs for A256737, the canonical program `A256737.P13208491588822294872` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256737 has offset 1).
 
 The definition of A256737 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3089,7 +3125,7 @@ The definition of A256737 is `conjectured`: the Lean definition is a formula tha
 
 `A078584(1+n)-1`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A256737
@@ -4015,6 +4051,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A256749.P17089639968515311026
+
+/-!
+# A256750: Start with n, and repeatedly apply the arithmetic derivative A003415. |a(n)| = the number of iterations to reach 0 (then a(n) is taken nonnegative) or a number having a factor of the form p^p with prime p, in which case a(n) = -|a(n)|.
+
+The programs for A256750, there is no canonical definition to state claims against.
+-/
+
+/-! ## A256750.P7757024832813997099
+
+`A361869(n)%A122853(n+1)`
+-/
+
+namespace A256750.P7757024832813997099
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A361869 n) (A122853 (n + 1))
+
+end
+
+end A256750.P7757024832813997099
+
+/-! ## A256750.P16295140373301014575
+
+`A361869(n)+A000038(A027306(n))`
+-/
+
+namespace A256750.P16295140373301014575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361869 n + A000038 (A027306 n).toNat
+
+end
+
+end A256750.P16295140373301014575
+
+/-! ## A256750.P5477912335394023303
+
+`A361869(n)+A079261(A011782(n))`
+-/
+
+namespace A256750.P5477912335394023303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361869 n + A079261 (A011782 n).toNat
+
+end
+
+end A256750.P5477912335394023303
+
+/-! ## A256750.P10023008854231463236
+
+`A361869(n)+A147843(A006011(n))`
+-/
+
+namespace A256750.P10023008854231463236
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361869 n + A147843 (A006011 n).toNat
+
+end
+
+end A256750.P10023008854231463236
+
+/-! ## A256750.P17504259396165296473
+
+`A361869(n)+A000038(A192065(n))`
+-/
+
+namespace A256750.P17504259396165296473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361869 n + A000038 (A192065 n).toNat
+
+end
+
+end A256750.P17504259396165296473
 
 /-!
 # A256752: Number of ways to place non-intersecting diagonals in a convex (n+2)-gon so as to create no hexagons.
@@ -5197,6 +5314,78 @@ end
 end A256757.P7174891720769472931
 
 /-!
+# A256758: Position of first appearance of n in A256757.
+
+The programs for A256758, there is no canonical definition to state claims against.
+-/
+
+/-! ## A256758.P5707220544003592550
+
+`∪[A049117(n), A007948(A227946(n))]`
+-/
+
+namespace A256758.P5707220544003592550
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049117 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007948 (A227946 n).toNat
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A256758.P5707220544003592550
+
+/-! ## A256758.P5965533213951241620
+
+`A038387(∪[A049117(n), A227946(n)])`
+-/
+
+namespace A256758.P5965533213951241620
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049117 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A227946 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038387 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A256758.P5965533213951241620
+
+/-! ## A256758.P16728088046583689421
+
+`A333645(∪[A049117(n), A227946(n)])`
+-/
+
+namespace A256758.P16728088046583689421
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049117 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A227946 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333645 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A256758.P16728088046583689421
+
+/-!
 # A256759: Nonpositive part of the minimal alternating triangular-number representation of n (defined at A255974).
 
 The programs for A256759, there is no canonical definition to state claims against.
@@ -5436,7 +5625,7 @@ end A256763.P5111800791072086182
 /-!
 # A256764: Number of (n+2)X(1+2) 0..1 arrays with no 3x3 subblock diagonal sum less than the antidiagonal sum.
 
-The programs for A256764, the canonical program `A256764.P16508789042629990084` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256764 has offset 1).
+The programs for A256764, the canonical program `A256764.P16508789042629990084` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256764 has offset 1).
 
 The definition of A256764 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 162 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5445,7 +5634,7 @@ The definition of A256764 is `conjectured`: the Lean definition is a formula tha
 
 `2^(n+3)*A204032(n+2)`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A256764

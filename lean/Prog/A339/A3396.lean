@@ -8361,6 +8361,87 @@ end
 end A339692.P7225549283710508857
 
 /-!
+# A339694: Triangle read by rows: A(n, k) = Sum_{i=0..n-1} x(i, k)*2^i, where x(i, k) = A014682^(i)(k) (mod 2) using the i-th iteration of A014682.
+
+The programs for A339694, there is no canonical definition to state claims against.
+-/
+
+/-! ## A339694.P3560095231147869216
+
+`A035327(A284459(n+1)%A000043(3*n+1))`
+-/
+
+namespace A339694.P3560095231147869216
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035327 (Int.tmod (A284459 (n + 1)) (A000043 (3 * n + 1))).toNat
+
+end
+
+end A339694.P3560095231147869216
+
+/-! ## A339694.P7737805577148798005
+
+`A014963(A158117(n))*A035327(A284459(n+1))`
+-/
+
+namespace A339694.P7737805577148798005
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A158117 n).toNat * A035327 (A284459 (n + 1)).toNat
+
+end
+
+end A339694.P7737805577148798005
+
+/-! ## A339694.P3515806542800280968
+
+`A035327(A284459(n+1))^A146832(A007318(n))`
+-/
+
+namespace A339694.P3515806542800280968
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A035327 (A284459 (n + 1)).toNat : ℚ) ^ (A146832 (A007318 n).toNat : ℤ)
+
+end
+
+end A339694.P3515806542800280968
+
+/-! ## A339694.P12842621524209776321
+
+`A035327(A284459(n+1))%A000203(A007283(n))`
+-/
+
+namespace A339694.P12842621524209776321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A035327 (A284459 (n + 1)).toNat) (A000203 (A007283 n).toNat)
+
+end
+
+end A339694.P12842621524209776321
+
+/-! ## A339694.P17027168604618461687
+
+`floor(A321905(n+2)/2)%A077079(n+1)`
+-/
+
+namespace A339694.P17027168604618461687
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod ⌊(A321905 (n + 2) : ℚ) / 2⌋ (A077079 (n + 1))
+
+end
+
+end A339694.P17027168604618461687
+
+/-!
 # A339695: Let G be the undirected graph with nodes {g_k, k >= 0} such that for any k >= 0, g_k is connected to g_{k+1} and g_{A006068(k)} is connected to g_{A006068(k+1)}; a(n) is the distance between g_0 and g_n.
 
 The programs for A339695, there is no canonical definition to state claims against.

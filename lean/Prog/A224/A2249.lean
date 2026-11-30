@@ -4309,6 +4309,87 @@ end
 end A224941.P17050636248835878589
 
 /-!
+# A224942: Non-leap years beginning and ending on Thursday.
+
+The programs for A224942, there is no canonical definition to state claims against.
+-/
+
+/-! ## A224942.P1797190601807363366
+
+`A224944(n+1)+A113311(A054985(n+1))`
+-/
+
+namespace A224942.P1797190601807363366
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224944 (n + 1) + A113311 (A054985 (n + 1)).toNat
+
+end
+
+end A224942.P1797190601807363366
+
+/-! ## A224942.P17732844388044028539
+
+`A338484(A008574(n+2))+A224944(n+1)`
+-/
+
+namespace A224942.P17732844388044028539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338484 (A008574 (n + 2)).toNat + A224944 (n + 1)
+
+end
+
+end A224942.P17732844388044028539
+
+/-! ## A224942.P9654038153606296184
+
+`A224944(n+1)+A010702(A059762(n+1))`
+-/
+
+namespace A224942.P9654038153606296184
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224944 (n + 1) + A010702 (A059762 (n + 1)).toNat
+
+end
+
+end A224942.P9654038153606296184
+
+/-! ## A224942.P8801947252504864028
+
+`A224944(n+1)+A113311(A025017(n+1))`
+-/
+
+namespace A224942.P8801947252504864028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224944 (n + 1) + A113311 (A025017 (n + 1)).toNat
+
+end
+
+end A224942.P8801947252504864028
+
+/-! ## A224942.P9661456952662685071
+
+`A224944(n+1)+A010702(A142757(n+1))`
+-/
+
+namespace A224942.P9661456952662685071
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224944 (n + 1) + A010702 (A142757 (n + 1)).toNat
+
+end
+
+end A224942.P9661456952662685071
+
+/-!
 # A224943: Non-leap years beginning and ending on Friday.
 
 The programs for A224943, there is no canonical definition to state claims against.
@@ -4388,6 +4469,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A224943.P1917883216049627043
+
+/-!
+# A224944: Non-leap years beginning and ending on Saturday.
+
+The programs for A224944, there is no canonical definition to state claims against.
+-/
+
+/-! ## A224944.P17739282344098897066
+
+`A224942(n+1)-A040000(A142175(n))²`
+-/
+
+namespace A224944.P17739282344098897066
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224942 (n + 1) - A040000 (A142175 n).toNat ^ 2
+
+end
+
+end A224944.P17739282344098897066
+
+/-! ## A224944.P6509279669906162089
+
+`A224942(n+1)-A010702(A059762(n+1))`
+-/
+
+namespace A224944.P6509279669906162089
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224942 (n + 1) - A010702 (A059762 (n + 1)).toNat
+
+end
+
+end A224944.P6509279669906162089
+
+/-! ## A224944.P18195073431603894055
+
+`A224942(n+1)-A113311(A025017(n+1))`
+-/
+
+namespace A224944.P18195073431603894055
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224942 (n + 1) - A113311 (A025017 (n + 1)).toNat
+
+end
+
+end A224944.P18195073431603894055
+
+/-! ## A224944.P15585133360602716475
+
+`A224942(n+1)-A010702(A142757(n+1))`
+-/
+
+namespace A224944.P15585133360602716475
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224942 (n + 1) - A010702 (A142757 (n + 1)).toNat
+
+end
+
+end A224944.P15585133360602716475
+
+/-! ## A224944.P4294634396753915455
+
+`A224942(n+1)-A131296(A121038(n+1))`
+-/
+
+namespace A224944.P4294634396753915455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224942 (n + 1) - A131296 (A121038 (n + 1)).toNat
+
+end
+
+end A224944.P4294634396753915455
 
 /-!
 # A224945: Leap years having 53 Sundays and Mondays.
@@ -7170,6 +7332,64 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A224987.P14212323577018346040
+
+/-!
+# A224988: Even RMS numbers: even numbers n such that root mean square of divisors of n is an integer.
+
+The programs for A224988, there is no canonical definition to state claims against.
+-/
+
+/-! ## A224988.P1696640290302970375
+
+`A327056(∑[char[5*n+n+1]]^n+n)`
+-/
+
+namespace A224988.P1696640290302970375
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  5 * n + (n + 1)
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f2 j = n then 1 else 0
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327056 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ n + n)
+
+end
+
+end A224988.P1696640290302970375
+
+/-! ## A224988.P2744756422574273287
+
+`lcm(A020639(2^C(n, 2)), A327056(n+1))`
+-/
+
+namespace A224988.P2744756422574273287
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A020639 (2 ^ Nat.choose n 2)) (A327056 (n + 1))
+
+end
+
+end A224988.P2744756422574273287
+
+/-! ## A224988.P11478325812475905823
+
+`A327056(n+1)+A000007(A000666(n))`
+-/
+
+namespace A224988.P11478325812475905823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327056 (n + 1) + A000007 (A000666 n).toNat
+
+end
+
+end A224988.P11478325812475905823
 
 /-!
 # A224989: Let p = prime(n). a(n) = number of primes q less than p, such that both p-q+1 and p-q-1 are primes.

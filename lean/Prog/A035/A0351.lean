@@ -110,6 +110,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -10455,7 +10456,9 @@ end A035170
 /-!
 # A035171: Coefficients in expansion of Dirichlet series Product_p (1-(Kronecker(m,p)+1)*p^(-s) + Kronecker(m,p)*p^(-2s))^(-1) for m = -19.
 
-The programs for A035171, there is no canonical definition to state claims against.
+The programs for A035171, the canonical program `A035171.P5722442926785609002` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A035171 has offset 1).
+
+The definition of A035171 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A035171.P13766550857074875810
@@ -10472,6 +10475,14 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A035171.P13766550857074875810
+
+namespace A035171
+
+/-- `A028641(1+n)/2` -/
+def P13766550857074875810.Spec : Prop :=
+  ∀ n, P13766550857074875810.a n = (A035171 (n + 1) : ℚ)
+
+end A035171
 
 /-! ## A035171.P17911974507958283656
 
@@ -10494,6 +10505,14 @@ end
 
 end A035171.P17911974507958283656
 
+namespace A035171
+
+/-- `Δ[∑[A028641(n)]/2]` -/
+def P17911974507958283656.Spec : Prop :=
+  ∀ n, P17911974507958283656.a n = (A035171 (n + 1) : ℚ)
+
+end A035171
+
 /-! ## A035171.P8069680657063346710
 
 `A001281(A028641(1+n))`
@@ -10508,6 +10527,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035171.P8069680657063346710
+
+namespace A035171
+
+/-- `A001281(A028641(1+n))` -/
+def P8069680657063346710.Spec : Prop :=
+  ∀ n, P8069680657063346710.a n = A035171 (n + 1)
+
+end A035171
 
 /-! ## A035171.P14674140533303083749
 
@@ -10524,23 +10551,32 @@ end
 
 end A035171.P14674140533303083749
 
+namespace A035171
+
+/-- `A026741(A028641(n+1))` -/
+def P14674140533303083749.Spec : Prop :=
+  ∀ n, P14674140533303083749.a n = A035171 (n + 1)
+
+end A035171
+
 /-! ## A035171.P5722442926785609002
 
 `∑{d}[n+1, A011585(#)]`
+
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
-namespace A035171.P5722442926785609002
-noncomputable section
+namespace A035171
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
+/-- `∑{d}[n+1, A011585(#)]` -/
+def P5722442926785609002.Spec : Prop :=
+  ∀ n, P5722442926785609002.a n = A035171 (n + 1)
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A011585 d
+theorem P5722442926785609002.correct : P5722442926785609002.Spec := by
+  intro n
+  simp only [A035171, Nat.add_sub_cancel]
 
-end
-
-end A035171.P5722442926785609002
+end A035171
 
 /-! ## A035171.P13649728996158100158
 
@@ -10563,6 +10599,14 @@ end
 
 end A035171.P13649728996158100158
 
+namespace A035171
+
+/-- `Δ[A008619(∑[A028641(n)])]` -/
+def P13649728996158100158.Spec : Prop :=
+  ∀ n, P13649728996158100158.a n = A035171 (n + 1)
+
+end A035171
+
 /-! ## A035171.P17768172474253936037
 
 `A033731(A008574(n+1))/2`
@@ -10577,6 +10621,14 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A035171.P17768172474253936037
+
+namespace A035171
+
+/-- `A033731(A008574(n+1))/2` -/
+def P17768172474253936037.Spec : Prop :=
+  ∀ n, P17768172474253936037.a n = (A035171 (n + 1) : ℚ)
+
+end A035171
 
 /-! ## A035171.P4121664891543145105
 
@@ -10593,6 +10645,14 @@ end
 
 end A035171.P4121664891543145105
 
+namespace A035171
+
+/-- `A033731(A008586(n+1))/2` -/
+def P4121664891543145105.Spec : Prop :=
+  ∀ n, P4121664891543145105.a n = (A035171 (n + 1) : ℚ)
+
+end A035171
+
 /-! ## A035171.P9874770779505163277
 
 `A033731(A008598(n+1))/2`
@@ -10607,6 +10667,14 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A035171.P9874770779505163277
+
+namespace A035171
+
+/-- `A033731(A008598(n+1))/2` -/
+def P9874770779505163277.Spec : Prop :=
+  ∀ n, P9874770779505163277.a n = (A035171 (n + 1) : ℚ)
+
+end A035171
 
 /-! ## A035171.P12681557900544049718
 
@@ -10623,6 +10691,14 @@ end
 
 end A035171.P12681557900544049718
 
+namespace A035171
+
+/-- `A033731(A044102(n+1))/2` -/
+def P12681557900544049718.Spec : Prop :=
+  ∀ n, P12681557900544049718.a n = (A035171 (n + 1) : ℚ)
+
+end A035171
+
 /-! ## A035171.P6632405175464693784
 
 `A001221(A028641(n+1)!)`
@@ -10638,6 +10714,14 @@ end
 
 end A035171.P6632405175464693784
 
+namespace A035171
+
+/-- `A001221(A028641(n+1)!)` -/
+def P6632405175464693784.Spec : Prop :=
+  ∀ n, P6632405175464693784.a n = A035171 (n + 1)
+
+end A035171
+
 /-! ## A035171.P7581131045976857197
 
 `A033731(A152691(n+1))/2`
@@ -10652,6 +10736,14 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A035171.P7581131045976857197
+
+namespace A035171
+
+/-- `A033731(A152691(n+1))/2` -/
+def P7581131045976857197.Spec : Prop :=
+  ∀ n, P7581131045976857197.a n = (A035171 (n + 1) : ℚ)
+
+end A035171
 
 /-!
 # A035172: a(n) = Sum_{d|n} Kronecker(-18, d).

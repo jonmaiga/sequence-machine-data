@@ -37,6 +37,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 
 set_option linter.unusedSimpArgs false
@@ -2180,6 +2181,34 @@ end
 end A345541.P5085098393341149373
 
 /-!
+# A345542: Numbers that are the sum of nine positive cubes in three or more ways.
+
+The programs for A345542, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345542.P17988637068755674660
+
+`∪[A345795(n+1), A345796(n+1)]%A345795(3*n+1)`
+-/
+
+namespace A345542.P17988637068755674660
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345795 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345796 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A345795 (3 * n + 1))
+
+end
+
+end A345542.P17988637068755674660
+
+/-!
 # A345543: Numbers that are the sum of nine cubes in four or more ways.
 
 The programs for A345543, there is no canonical definition to state claims against.
@@ -2222,6 +2251,34 @@ end
 end A345544.P11340468522603861658
 
 /-!
+# A345545: Numbers that are the sum of nine cubes in six or more ways.
+
+The programs for A345545, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345545.P15476359884902868139
+
+`∪[A345798(n+1), A345799(n+1)]%A345801(2*(n+2))`
+-/
+
+namespace A345545.P15476359884902868139
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345798 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345799 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A345801 (2 * (n + 2)))
+
+end
+
+end A345545.P15476359884902868139
+
+/-!
 # A345546: Numbers that are the sum of nine cubes in seven or more ways.
 
 The programs for A345546, there is no canonical definition to state claims against.
@@ -2241,6 +2298,34 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A345546.P10617319888203407786
+
+/-!
+# A345547: Numbers that are the sum of nine cubes in eight or more ways.
+
+The programs for A345547, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345547.P11811959704802398190
+
+`∪[A345800(n+1), A345801(n+1)]%A345801(2*(n+2))`
+-/
+
+namespace A345547.P11811959704802398190
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345800 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345801 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A345801 (2 * (n + 2)))
+
+end
+
+end A345547.P11811959704802398190
 
 /-!
 # A345548: Numbers that are the sum of nine cubes in nine or more ways.
@@ -3419,6 +3504,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A345584.P6535745808272649969
+
+/-!
+# A345585: Numbers that are the sum of eight fourth powers in ten or more ways.
+
+The programs for A345585, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345585.P4668409785771619241
+
+`A345842(A292125(n+1))`
+-/
+
+namespace A345585.P4668409785771619241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345842 (A292125 (n + 1)).toNat
+
+end
+
+end A345585.P4668409785771619241
+
+/-! ## A345585.P11202803794882351874
+
+`A345842(n+1)^A102233(n)!`
+-/
+
+namespace A345585.P11202803794882351874
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345842 (n + 1) ^ Nat.factorial (A102233 n).toNat
+
+end
+
+end A345585.P11202803794882351874
 
 /-!
 # A345586: Numbers that are the sum of nine fourth powers in two or more ways.

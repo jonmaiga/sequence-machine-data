@@ -111,6 +111,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -6899,6 +6900,87 @@ def P10987428177620294053.Spec : Prop :=
   ∀ n, P10987428177620294053.a n = A063453 (n + 1)
 
 end A063453
+
+/-!
+# A063454: Number of solutions to x^3 + y^3 = z^3 mod n.
+
+The programs for A063454, there is no canonical definition to state claims against.
+-/
+
+/-! ## A063454.P4336547053711585630
+
+`A288104(A187829(n+1))`
+-/
+
+namespace A063454.P4336547053711585630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288104 (A187829 (n + 1)).toNat
+
+end
+
+end A063454.P4336547053711585630
+
+/-! ## A063454.P4600589338636856326
+
+`A056926(A288104(n+1)²)`
+-/
+
+namespace A063454.P4600589338636856326
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A288104 (n + 1) ^ 2).toNat
+
+end
+
+end A063454.P4600589338636856326
+
+/-! ## A063454.P1979674062365729575
+
+`A157271(2*A288104(n+1))`
+-/
+
+namespace A063454.P1979674062365729575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157271 (2 * A288104 (n + 1)).toNat
+
+end
+
+end A063454.P1979674062365729575
+
+/-! ## A063454.P4789118578674142549
+
+`A106617(16*A288104(n+1))`
+-/
+
+namespace A063454.P4789118578674142549
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106617 (16 * A288104 (n + 1)).toNat
+
+end
+
+end A063454.P4789118578674142549
+
+/-! ## A063454.P16043992469405469351
+
+`A288104(n+1)%A119300(n+1)`
+-/
+
+namespace A063454.P16043992469405469351
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A288104 (n + 1)) (A119300 (n + 1))
+
+end
+
+end A063454.P16043992469405469351
 
 /-!
 # A063457: a(n) = floor(a(n-1)*(Pi-1)); a(1) = 1.

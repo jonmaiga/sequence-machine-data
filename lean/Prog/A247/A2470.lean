@@ -89,6 +89,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -537,6 +538,147 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A247010.P5699779119043745315
+
+/-!
+# A247011: Numbers n for which A242719(n) = (prime(n) + 2)^2 + 1.
+
+The programs for A247011, there is no canonical definition to state claims against.
+-/
+
+/-! ## A247011.P12341514676184182627
+
+`A340770(n+3)-A296082(A079848(n+1))`
+-/
+
+namespace A247011.P12341514676184182627
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340770 (n + 3) - A296082 (A079848 (n + 1)).toNat
+
+end
+
+end A247011.P12341514676184182627
+
+/-! ## A247011.P2876070558103952226
+
+`A000720(A128550(n+3))%A088510(n+1)²`
+-/
+
+namespace A247011.P2876070558103952226
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000720 (A128550 (n + 3)).toNat) (A088510 (n + 1) ^ 2)
+
+end
+
+end A247011.P2876070558103952226
+
+/-! ## A247011.P3059336564114477816
+
+`A000720(A128550(n+3))+C(n, A250216(n+1))`
+-/
+
+namespace A247011.P3059336564114477816
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000720 (A128550 (n + 3)).toNat + (Nat.choose n (A250216 (n + 1)).toNat : ℤ)
+
+end
+
+end A247011.P3059336564114477816
+
+/-! ## A247011.P9978688280390001854
+
+`A000720(A128550(n+3))%A262149(A341291(n))`
+-/
+
+namespace A247011.P9978688280390001854
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000720 (A128550 (n + 3)).toNat) (A262149 (A341291 n).toNat)
+
+end
+
+end A247011.P9978688280390001854
+
+/-! ## A247011.P16127488221706416964
+
+`A143759(A049450(n+2))+A000720(A128550(n+3))`
+-/
+
+namespace A247011.P16127488221706416964
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143759 (A049450 (n + 2)).toNat + A000720 (A128550 (n + 3)).toNat
+
+end
+
+end A247011.P16127488221706416964
+
+/-! ## A247011.P17520717260810630094
+
+`A001222(A092195(n+1))*A000720(A128550(n+3))`
+-/
+
+namespace A247011.P17520717260810630094
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A092195 (n + 1)).toNat * A000720 (A128550 (n + 3)).toNat
+
+end
+
+end A247011.P17520717260810630094
+
+/-! ## A247011.P15594202603413438352
+
+`A340770(n+3)-A000041(A000038(n)*A339166(n))`
+-/
+
+namespace A247011.P15594202603413438352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340770 (n + 3) - A000041 (A000038 n * A339166 n).toNat
+
+end
+
+end A247011.P15594202603413438352
+
+/-! ## A247011.P14810985151382600229
+
+`A340770(n+3)-A014963(A318262(n+1))`
+-/
+
+namespace A247011.P14810985151382600229
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340770 (n + 3) - A014963 (A318262 (n + 1)).toNat
+
+end
+
+end A247011.P14810985151382600229
+
+/-! ## A247011.P10179198428812254330
+
+`A000720(A128550(n+3))*A161381(A057944(n))`
+-/
+
+namespace A247011.P10179198428812254330
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000720 (A128550 (n + 3)).toNat * A161381 (A057944 n).toNat
+
+end
+
+end A247011.P10179198428812254330
 
 /-!
 # A247013: Consider the prime factors, with multiplicity, in ascending order, of a composite number not ending in 0. Take their sum and repeat the process deleting the minimum number and adding the previous sum. The sequence lists the numbers that after some iterations reach a sum equal to the reverse of themselves.

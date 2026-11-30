@@ -48,6 +48,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -83,6 +84,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -2086,6 +2088,87 @@ theorem P5904106709824261984.correct : P5904106709824261984.Spec := by
   simp only [A103517]
 
 end A103517
+
+/-!
+# A103518: Indices of increasing partial quotients PQ_i of the continued fraction for the prime constant (A051006).
+
+The programs for A103518, there is no canonical definition to state claims against.
+-/
+
+/-! ## A103518.P9736938080293136300
+
+`A103313(n)+A000007(A026007(n))`
+-/
+
+namespace A103518.P9736938080293136300
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103313 n + A000007 (A026007 n).toNat
+
+end
+
+end A103518.P9736938080293136300
+
+/-! ## A103518.P4761349114341847931
+
+`A103313(n)%A198311(A103297(n))`
+-/
+
+namespace A103518.P4761349114341847931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A103313 n) (A198311 (A103297 n).toNat)
+
+end
+
+end A103518.P4761349114341847931
+
+/-! ## A103518.P9037635878943177306
+
+`A391503(A066966(n+3))+A103313(n)`
+-/
+
+namespace A103518.P9037635878943177306
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391503 (A066966 (n + 3)).toNat + A103313 n
+
+end
+
+end A103518.P9037635878943177306
+
+/-! ## A103518.P17355315112120930153
+
+`A103313(n)+A000122(A069540(n+4))`
+-/
+
+namespace A103518.P17355315112120930153
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103313 n + A000122 (A069540 (n + 4)).toNat
+
+end
+
+end A103518.P17355315112120930153
+
+/-! ## A103518.P2234525727401457717
+
+`lcm(A011585(A373110(2*n)), A103313(n))`
+-/
+
+namespace A103518.P2234525727401457717
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A011585 (A373110 (2 * n)).toNat) (A103313 n)
+
+end
+
+end A103518.P2234525727401457717
 
 /-!
 # A103519: a(1) = 1, a(n) = Sum_{k=1..n} a(n-1) + k.

@@ -11691,6 +11691,120 @@ end
 end A128249.P8526443559421201096
 
 /-!
+# A128250: LCG periods: periods of the output sequences produced by multiplicative linear congruential generators (LCGs) with prime moduli, for all valid combinations of multiplier and modulus.
+
+The programs for A128250, there is no canonical definition to state claims against.
+-/
+
+/-! ## A128250.P2998125141806577526
+
+`A086145(n+1)%19`
+-/
+
+namespace A128250.P2998125141806577526
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A086145 (n + 1)) 19
+
+end
+
+end A128250.P2998125141806577526
+
+/-! ## A128250.P11061184411063046106
+
+`A003965(A086145(n+1))`
+-/
+
+namespace A128250.P11061184411063046106
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003965 (A086145 (n + 1)).toNat
+
+end
+
+end A128250.P11061184411063046106
+
+/-! ## A128250.P7653003327685884205
+
+`A086145(A118759(n)+1)`
+-/
+
+namespace A128250.P7653003327685884205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086145 (A118759 n + 1).toNat
+
+end
+
+end A128250.P7653003327685884205
+
+/-! ## A128250.P5643450867232369247
+
+`A249818(A086145(1+n))`
+-/
+
+namespace A128250.P5643450867232369247
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249818 (A086145 (1 + n)).toNat
+
+end
+
+end A128250.P5643450867232369247
+
+/-! ## A128250.P17242226033687384915
+
+`and(-A017080(n), A086145(n+1))`
+-/
+
+namespace A128250.P17242226033687384915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (-A017080 n) (A086145 (n + 1))
+
+end
+
+end A128250.P17242226033687384915
+
+/-! ## A128250.P3327810040311482639
+
+`∑{d}[A086145(n+1), dr(A000010(#))]`
+-/
+
+namespace A128250.P3327810040311482639
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086145 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n).natAbs, SequenceMachineLib.digitalRoot (A000010 d)
+
+end
+
+end A128250.P3327810040311482639
+
+/-! ## A128250.P1095765324857550021
+
+`lcm(A007318(val(n+1, 4)+1), A086145(n+1))`
+-/
+
+namespace A128250.P1095765324857550021
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A007318 (SequenceMachineLib.valuation (n + 1) 4 + 1)) (A086145 (n + 1))
+
+end
+
+end A128250.P1095765324857550021
+
+/-!
 # A128251: n^4 - 1 divided by its largest fourth power divisor.
 
 The programs for A128251, the canonical program `A128251.P3815899443712150694` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A128251 has offset 2).

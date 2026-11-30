@@ -67,6 +67,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
@@ -5202,6 +5203,33 @@ theorem P15416505600227344223.correct : P15416505600227344223.Spec := by
   simp only [A324471, Nat.add_sub_cancel]
 
 end A324471
+
+/-!
+# A324472: a(n) = 1000 mod n.
+
+The programs for A324472, the canonical program `A324472.P9683868638575580254` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324472 has offset 1).
+
+The definition of A324472 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4096 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+-/
+
+/-! ## A324472.P9683868638575580254
+
+`A038459(A059126(3*n+1))%(n+1)`
+
+The canonical program, it is in `Seq.B006.C001`.
+-/
+
+namespace A324472
+
+/-- `A038459(A059126(3*n+1))%(n+1)` -/
+def P9683868638575580254.Spec : Prop :=
+  ∀ n, P9683868638575580254.a n = A324472 (n + 1)
+
+theorem P9683868638575580254.correct : P9683868638575580254.Spec := by
+  intro n
+  simp only [A324472, Nat.add_sub_cancel]
+
+end A324472
 
 /-!
 # A324473: k appears A278045(k)+1 times.

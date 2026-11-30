@@ -92,6 +92,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1329,6 +1330,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A156215.P1437631838789846059
+
+/-!
+# A156216: G.f.: A(x) = exp( Sum_{n>=1} A000204(n)^n * x^n/n ), a power series in x with integer coefficients.
+
+The programs for A156216, there is no canonical definition to state claims against.
+-/
+
+/-! ## A156216.P11923098169487621794
+
+`∏{p}[A156217(n)², #]`
+-/
+
+namespace A156216.P11923098169487621794
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A156217 n ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A156216.P11923098169487621794
 
 /-!
 # A156218: Denominator of Euler(n, 1/9).

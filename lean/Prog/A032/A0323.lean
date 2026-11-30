@@ -1129,6 +1129,57 @@ end
 end A032315.P220026787151715194
 
 /-!
+# A032316: "EGJ" (unordered, element, labeled) transform of 1,3,5,7...
+
+The programs for A032316, there is no canonical definition to state claims against.
+-/
+
+/-! ## A032316.P10956656228624772278
+
+`A020725(A032225(n))-1`
+-/
+
+namespace A032316.P10956656228624772278
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020725 (A032225 n).toNat - 1
+
+end
+
+end A032316.P10956656228624772278
+
+/-! ## A032316.P12041498836078654110
+
+`A026741(2*A032225(n))`
+-/
+
+namespace A032316.P12041498836078654110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 (2 * A032225 n).toNat
+
+end
+
+end A032316.P12041498836078654110
+
+/-! ## A032316.P17937044189284348574
+
+`A032742(2*A032225(n))`
+-/
+
+namespace A032316.P17937044189284348574
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032742 (2 * A032225 n).toNat
+
+end
+
+end A032316.P17937044189284348574
+
+/-!
 # A032318: Shifts left under "EGJ" (unordered, element, labeled) transform.
 
 The programs for A032318, there is no canonical definition to state claims against.

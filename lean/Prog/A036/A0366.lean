@@ -60,6 +60,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -97,6 +98,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -930,6 +932,87 @@ def P12510201867879310225.Spec : Prop :=
   ∀ n, P12510201867879310225.a n = A036605 n
 
 end A036605
+
+/-!
+# A036607: Triangle of coefficients of generating function of 5-ary rooted trees of height at most n.
+
+The programs for A036607, there is no canonical definition to state claims against.
+-/
+
+/-! ## A036607.P13852156551918849889
+
+`A170974(A016813(n))%A005879(A017818(n))`
+-/
+
+namespace A036607.P13852156551918849889
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A170974 (A016813 n).toNat) (A005879 (A017818 n).toNat)
+
+end
+
+end A036607.P13852156551918849889
+
+/-! ## A036607.P5389475439059384337
+
+`A257531(A051988(n+1))+A170974(A016813(n))`
+-/
+
+namespace A036607.P5389475439059384337
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257531 (A051988 (n + 1)).toNat + A170974 (A016813 n).toNat
+
+end
+
+end A036607.P5389475439059384337
+
+/-! ## A036607.P6812099857049000274
+
+`A032742(A257551(n+1))*A170974(A016813(n))`
+-/
+
+namespace A036607.P6812099857049000274
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032742 (A257551 (n + 1)).toNat * A170974 (A016813 n).toNat
+
+end
+
+end A036607.P6812099857049000274
+
+/-! ## A036607.P283056282910572349
+
+`A170974(A016813(n))+A000038(A008778(n))`
+-/
+
+namespace A036607.P283056282910572349
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A170974 (A016813 n).toNat + A000038 (A008778 n).toNat
+
+end
+
+end A036607.P283056282910572349
+
+/-! ## A036607.P17969526980058703709
+
+`A170974(A016813(n))/A032742(A257551(n+2))`
+-/
+
+namespace A036607.P17969526980058703709
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A170974 (A016813 n).toNat : ℚ) / (A032742 (A257551 (n + 2)).toNat : ℚ)
+
+end
+
+end A036607.P17969526980058703709
 
 /-!
 # A036609: Number of 4-ary rooted trees with n nodes and height at most 4.
@@ -5976,6 +6059,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A036661.P14010712349777633557
+
+/-!
+# A036662: Shapes of height-balanced AVL trees of height at most 5 with n nodes.
+
+The programs for A036662, there is no canonical definition to state claims against.
+-/
+
+/-! ## A036662.P7683715509043494539
+
+`A103205(A134306(n))`
+-/
+
+namespace A036662.P7683715509043494539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103205 (A134306 n).toNat
+
+end
+
+end A036662.P7683715509043494539
+
+/-! ## A036662.P11623381021316663197
+
+`A023443(A134306(n)+1)`
+-/
+
+namespace A036662.P11623381021316663197
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A134306 n + 1).toNat
+
+end
+
+end A036662.P11623381021316663197
+
+/-! ## A036662.P12163743154206906616
+
+`A023444(A134306(n)+2)`
+-/
+
+namespace A036662.P12163743154206906616
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023444 (A134306 n + 2).toNat
+
+end
+
+end A036662.P12163743154206906616
+
+/-! ## A036662.P3252904107232746060
+
+`A289207(A134306(n)+2)`
+-/
+
+namespace A036662.P3252904107232746060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A134306 n + 2).toNat
+
+end
+
+end A036662.P3252904107232746060
+
+/-! ## A036662.P6979335253345677254
+
+`A023445(A134306(n)+3)`
+-/
+
+namespace A036662.P6979335253345677254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023445 (A134306 n + 3).toNat
+
+end
+
+end A036662.P6979335253345677254
 
 /-!
 # A036663: Decimal expansion of 1/98019801.

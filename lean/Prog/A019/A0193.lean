@@ -28,6 +28,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C039
+import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -11817,6 +11818,90 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A019382.P17883072934178245635
+
+/-!
+# A019383: Primes with primitive root 59.
+
+The programs for A019383, there is no canonical definition to state claims against.
+-/
+
+/-! ## A019383.P1746491959501375191
+
+`A038940(n+1)%A075956(n)`
+-/
+
+namespace A019383.P1746491959501375191
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A038940 (n + 1)) (A075956 n)
+
+end
+
+end A019383.P1746491959501375191
+
+/-! ## A019383.P8150183604126425586
+
+`A038940(A187829(n+1))`
+-/
+
+namespace A019383.P8150183604126425586
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038940 (A187829 (n + 1)).toNat
+
+end
+
+end A019383.P8150183604126425586
+
+/-! ## A019383.P18398616029528570439
+
+`A038940(n+1)*A305715(A183102(n+1))`
+-/
+
+namespace A019383.P18398616029528570439
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038940 (n + 1) * A305715 (A183102 (n + 1)).toNat
+
+end
+
+end A019383.P18398616029528570439
+
+/-! ## A019383.P18173168305118999616
+
+`∑{d}[A038940(n+1)*A365297(A275425(n)), #]-1`
+-/
+
+namespace A019383.P18173168305118999616
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038940 (n + 1) * A365297 (A275425 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∑ d ∈ Nat.divisors (f1 n).natAbs, d : ℕ) : ℤ) - 1
+
+end
+
+end A019383.P18173168305118999616
+
+/-! ## A019383.P8808022631504045181
+
+`A038940(A077168(n))`
+-/
+
+namespace A019383.P8808022631504045181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038940 (A077168 n).toNat
+
+end
+
+end A019383.P8808022631504045181
 
 /-!
 # A019384: Primes with primitive root 60.

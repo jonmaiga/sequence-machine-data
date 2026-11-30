@@ -62,6 +62,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -76,6 +77,7 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -6652,6 +6654,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A212280.P16980095221808728640
+
+/-!
+# A212281: Minimal m >= 1 such that n!/m+1 is prime.
+
+The programs for A212281, there is no canonical definition to state claims against.
+-/
+
+/-! ## A212281.P3144407774529979940
+
+`A206762(round(acot(n)+n))%A139202(n+1)`
+-/
+
+namespace A212281.P3144407774529979940
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A206762 (SequenceMachineLib.roundAway (SequenceMachineLib.acot (n : ℝ) + (n : ℝ))).toNat) (A139202 (n + 1))
+
+end
+
+end A212281.P3144407774529979940
+
+/-! ## A212281.P5153840469897511032
+
+`A206762(A233583(n+1))%A139202(n+1)`
+-/
+
+namespace A212281.P5153840469897511032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A206762 (A233583 (n + 1)).toNat) (A139202 (n + 1))
+
+end
+
+end A212281.P5153840469897511032
+
+/-! ## A212281.P9293167618022945679
+
+`A206762(A233583(n+1)^A290104(n+2))`
+-/
+
+namespace A212281.P9293167618022945679
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A206762 (SequenceMachineLib.roundAway ((A233583 (n + 1) : ℚ) ^ (A290104 (n + 2) : ℤ))).toNat
+
+end
+
+end A212281.P9293167618022945679
+
+/-! ## A212281.P18207874463187972301
+
+`A206762(round(acot(n)+n)^A295658(n+1))`
+-/
+
+namespace A212281.P18207874463187972301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A206762 (SequenceMachineLib.roundAway ((SequenceMachineLib.roundAway (SequenceMachineLib.acot (n : ℝ) + (n : ℝ)) : ℚ) ^ (A295658 (n + 1) : ℤ))).toNat
+
+end
+
+end A212281.P18207874463187972301
 
 /-!
 # A212282: Minimal m >= 1 such that n!/m-1 is prime.

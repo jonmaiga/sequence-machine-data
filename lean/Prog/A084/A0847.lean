@@ -93,6 +93,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2520,6 +2521,48 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A084738.P2124272154773086434
+
+/-!
+# A084739: Let p = n-th prime, then a(n) = smallest prime having p as its least prime primitive root.
+
+The programs for A084739, there is no canonical definition to state claims against.
+-/
+
+/-! ## A084739.P1324988625692508914
+
+`∑{p}[A133434(n+1)², #]`
+-/
+
+namespace A084739.P1324988625692508914
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133434 (n + 1) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A084739.P1324988625692508914
+
+/-! ## A084739.P7832903586176127684
+
+`A133434(C(n+1, gcd(n, ∑[n]²)))`
+-/
+
+namespace A084739.P7832903586176127684
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133434 (Nat.choose (n + 1) (Nat.gcd n ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2)))
+
+end
+
+end A084739.P7832903586176127684
 
 /-!
 # A084740: Least k such that (n^k-1)/(n-1) is prime, or 0 if no such prime exists.

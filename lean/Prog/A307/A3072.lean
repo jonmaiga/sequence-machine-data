@@ -100,7 +100,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -6977,6 +6976,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A307297.P15140437641729743219
+
+/-!
+# A307298: Array read by antidiagonals: Sprague-Grundy values for the game NimHof with 5 rules [1,0], [1,1], [2,3], [1,2], [0,1].
+
+The programs for A307298, there is no canonical definition to state claims against.
+-/
+
+/-! ## A307298.P14264673543167851044
+
+`A307299(n^A030599(n+1))`
+-/
+
+namespace A307298.P14264673543167851044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307299 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A030599 (n + 1) : ℤ))).toNat
+
+end
+
+end A307298.P14264673543167851044
+
+/-! ## A307298.P14183766427801403028
+
+`A307299(n)%A001212(n+1)`
+-/
+
+namespace A307298.P14183766427801403028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A307299 n) (A001212 (n + 1))
+
+end
+
+end A307298.P14183766427801403028
 
 /-!
 # A307299: Array read by antidiagonals: Sprague-Grundy values for the game NimHof with 4 rules [1,0], [1,1], [1,2], [0,1].

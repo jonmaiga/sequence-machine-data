@@ -81,7 +81,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -647,6 +646,128 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A338316.P2340292902580215208
+
+/-!
+# A338318: Composite numbers whose prime indices are pairwise intersecting (non-coprime).
+
+The programs for A338318, there is no canonical definition to state claims against.
+-/
+
+/-! ## A338318.P17394106996282395564
+
+`A322336(n+1)+A243835(n)`
+-/
+
+namespace A338318.P17394106996282395564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322336 (n + 1) + A243835 n
+
+end
+
+end A338318.P17394106996282395564
+
+/-! ## A338318.P9682596214226369229
+
+`A322336(n+1)+A025444(n+1)`
+-/
+
+namespace A338318.P9682596214226369229
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322336 (n + 1) + A025444 (n + 1)
+
+end
+
+end A338318.P9682596214226369229
+
+/-! ## A338318.P16545699595253544551
+
+`∪[A158316(n+1), A322336(n+1)]`
+-/
+
+namespace A338318.P16545699595253544551
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158316 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322336 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A338318.P16545699595253544551
+
+/-! ## A338318.P6138454222967631620
+
+`A322336(n+1)%A306926(n+1)²`
+-/
+
+namespace A338318.P6138454222967631620
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A322336 (n + 1)) (A306926 (n + 1) ^ 2)
+
+end
+
+end A338318.P6138454222967631620
+
+/-! ## A338318.P1708925886984255596
+
+`A322336(n+1)-char[A350886(n+1)]`
+-/
+
+namespace A338318.P1708925886984255596
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350886 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322336 (n + 1) - ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A338318.P1708925886984255596
+
+/-! ## A338318.P10545601392226674005
+
+`gcd(val(A289509(n+1), 90), A322336(n+1))`
+-/
+
+namespace A338318.P10545601392226674005
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (SequenceMachineLib.valuation (A289509 (n + 1)).toNat 90 : ℤ) (A322336 (n + 1))
+
+end
+
+end A338318.P10545601392226674005
+
+/-! ## A338318.P16926392038211093947
+
+`A322336(n+1)+A008857(A002262(n))`
+-/
+
+namespace A338318.P16926392038211093947
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322336 (n + 1) + A008857 (A002262 n).toNat
+
+end
+
+end A338318.P16926392038211093947
 
 /-!
 # A338321: Trace of complement matrix for polynomial triangle centers of degree n (on the Nagel line).

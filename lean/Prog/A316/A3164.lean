@@ -1339,6 +1339,87 @@ end
 end A316426.P564131620294162680
 
 /-!
+# A316427: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 0, 1, 3, 5, 6 or 8 king-move adjacent elements, with upper left element zero.
+
+The programs for A316427, there is no canonical definition to state claims against.
+-/
+
+/-! ## A316427.P287570896313611529
+
+`A194514(7*A317429(n+1))`
+-/
+
+namespace A316427.P287570896313611529
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194514 (7 * A317429 (n + 1)).toNat
+
+end
+
+end A316427.P287570896313611529
+
+/-! ## A316427.P10142391278179589461
+
+`A026730(8*A317429(n+1))`
+-/
+
+namespace A316427.P10142391278179589461
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026730 (8 * A317429 (n + 1)).toNat
+
+end
+
+end A316427.P10142391278179589461
+
+/-! ## A316427.P10783032410425333974
+
+`A106609(8*A317429(n+1))`
+-/
+
+namespace A316427.P10783032410425333974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106609 (8 * A317429 (n + 1)).toNat
+
+end
+
+end A316427.P10783032410425333974
+
+/-! ## A316427.P11165442080627936718
+
+`A317429(n+1)%A168003(n+1)`
+-/
+
+namespace A316427.P11165442080627936718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A317429 (n + 1)) (A168003 (n + 1))
+
+end
+
+end A316427.P11165442080627936718
+
+/-! ## A316427.P2310940802515106787
+
+`A003963(A000040(A317429(n+1)))`
+-/
+
+namespace A316427.P2310940802515106787
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003963 (A000040 (A317429 (n + 1)).toNat).toNat
+
+end
+
+end A316427.P2310940802515106787
+
+/-!
 # A316428: Heinz numbers of integer partitions such that every part is divisible by the number of parts.
 
 The programs for A316428, there is no canonical definition to state claims against.

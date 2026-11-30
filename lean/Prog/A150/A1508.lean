@@ -3,6 +3,7 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C004
+import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -1220,6 +1221,60 @@ end
 end A150829.P18428108112581536382
 
 /-!
+# A150830: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 0, 0), (0, 1, 1), (1, 0, -1), (1, 1, 1)}.
+
+The programs for A150830, there is no canonical definition to state claims against.
+-/
+
+/-! ## A150830.P6404996332400260536
+
+`∏{e}[7^n, A150831(#)]`
+-/
+
+namespace A150830.P6404996332400260536
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n), A150831 (Nat.factorization (f1 n) p)
+
+end
+
+end A150830.P6404996332400260536
+
+/-! ## A150830.P14616075257688494867
+
+`A004182(A150831(n))`
+-/
+
+namespace A150830.P14616075257688494867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004182 (A150831 n).toNat
+
+end
+
+end A150830.P14616075257688494867
+
+/-! ## A150830.P10581708848127681900
+
+`A150831(A073789(n))`
+-/
+
+namespace A150830.P10581708848127681900
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A150831 (A073789 n).toNat
+
+end
+
+end A150830.P10581708848127681900
+
+/-!
 # A150832: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 0), (0, -1, 0), (0, 0, -1), (0, 0, 1), (1, 1, 1)}.
 
 The programs for A150832, there is no canonical definition to state claims against.
@@ -1944,6 +1999,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A150848.P10127054924284217571
+
+/-!
+# A150849: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 0), (0, -1, 0), (0, 1, 0), (1, 1, -1), (1, 1, 1)}.
+
+The programs for A150849, there is no canonical definition to state claims against.
+-/
+
+/-! ## A150849.P13896027288661420850
+
+`A004184(A150850(n))`
+-/
+
+namespace A150849.P13896027288661420850
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004184 (A150850 n).toNat
+
+end
+
+end A150849.P13896027288661420850
+
+/-! ## A150849.P2722700268073276583
+
+`A150850(A073788(n))`
+-/
+
+namespace A150849.P2722700268073276583
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A150850 (A073788 n).toNat
+
+end
+
+end A150849.P2722700268073276583
 
 /-!
 # A150851: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 0), (0, -1, 0), (0, 1, 1), (1, 0, 1), (1, 1, -1)}.
@@ -3649,6 +3740,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A150893.P1006366836718324916
+
+/-!
+# A150894: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 0), (0, 0, 1), (1, -1, 1), (1, 1, -1), (1, 1, 1)}.
+
+The programs for A150894, there is no canonical definition to state claims against.
+-/
+
+/-! ## A150894.P10313116016029199948
+
+`A028310(A150895(n))`
+-/
+
+namespace A150894.P10313116016029199948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A150895 n).toNat
+
+end
+
+end A150894.P10313116016029199948
+
+/-! ## A150894.P11493524884805641507
+
+`A150895(A004868(n+1))`
+-/
+
+namespace A150894.P11493524884805641507
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A150895 (A004868 (n + 1)).toNat
+
+end
+
+end A150894.P11493524884805641507
+
+/-! ## A150894.P4079433006541115825
+
+`A023443(A150895(n)+1)`
+-/
+
+namespace A150894.P4079433006541115825
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A150895 n + 1).toNat
+
+end
+
+end A150894.P4079433006541115825
 
 /-!
 # A150896: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, 0, 1), (0, 1, 1), (1, -1, 1), (1, 1, -1), (1, 1, 0)}.

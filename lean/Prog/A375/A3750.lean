@@ -19,6 +19,8 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C027
+import Seq.B000.C030
+import Seq.B000.C032
 import Seq.B000.C043
 import Seq.B000.C048
 import Seq.B000.C050
@@ -68,6 +70,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -1347,6 +1350,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A375028.P767739242655802435
+
+/-!
+# A375029: Lexicographically least increasing sequence such that for any prime number p, any run of consecutive multiples of p has length exactly 2.
+
+The programs for A375029, there is no canonical definition to state claims against.
+-/
+
+/-! ## A375029.P1041531010142134499
+
+`A177186(A077168(n))`
+-/
+
+namespace A375029.P1041531010142134499
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177186 (A077168 n).toNat
+
+end
+
+end A375029.P1041531010142134499
+
+/-! ## A375029.P17727173235427972803
+
+`A177186(n+1)%A177216(2*n+5)`
+-/
+
+namespace A375029.P17727173235427972803
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A177186 (n + 1)) (A177216 (2 * n + 5))
+
+end
+
+end A375029.P17727173235427972803
+
+/-! ## A375029.P6864641534945115531
+
+`A177186(n+1)%A174157(A189836(n))`
+-/
+
+namespace A375029.P6864641534945115531
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A177186 (n + 1)) (A174157 (A189836 n).toNat)
+
+end
+
+end A375029.P6864641534945115531
+
+/-! ## A375029.P9545845732801083592
+
+`A005361(A177192(n+1))*A177186(n+1)`
+-/
+
+namespace A375029.P9545845732801083592
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005361 (A177192 (n + 1)).toNat * A177186 (n + 1)
+
+end
+
+end A375029.P9545845732801083592
+
+/-! ## A375029.P8798812637433037113
+
+`A177186(n+1)+A177154(A006038(n+5))`
+-/
+
+namespace A375029.P8798812637433037113
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177186 (n + 1) + A177154 (A006038 (n + 5)).toNat
+
+end
+
+end A375029.P8798812637433037113
 
 /-!
 # A375030: Irregular triangle T(n, k), n > 0, k = 1..A373797(n), read by rows; the n-th row corresponds to the lexicographically earliest sequence S of A373797(n) distinct integers in the range 1..n such that for any prime number p, any run of consecutive multiples of p in S has length exactly 2.
@@ -7532,6 +7616,57 @@ def P17472343769632094412.Spec : Prop :=
   ∀ n, P17472343769632094412.a n = A375087 (n + 1)
 
 end A375087
+
+/-!
+# A375089: Number of positive integers with Pisano period equal to 2n.
+
+The programs for A375089, there is no canonical definition to state claims against.
+-/
+
+/-! ## A375089.P15216863159742163158
+
+`A375519(2*(n+2))+A059841(A094136(2*n+1))`
+-/
+
+namespace A375089.P15216863159742163158
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375519 (2 * (n + 2)) + A059841 (A094136 (2 * n + 1)).toNat
+
+end
+
+end A375089.P15216863159742163158
+
+/-! ## A375089.P17460850641332495094
+
+`A009194(A286520(2*(n+3)))*A375519(2*(n+2))`
+-/
+
+namespace A375089.P17460850641332495094
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009194 (A286520 (2 * (n + 3))).toNat * A375519 (2 * (n + 2))
+
+end
+
+end A375089.P17460850641332495094
+
+/-! ## A375089.P15438050287746022210
+
+`A055396(A266538(3*n+4))*A375519(2*(n+2))`
+-/
+
+namespace A375089.P15438050287746022210
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055396 (A266538 (3 * n + 4)).toNat * A375519 (2 * (n + 2))
+
+end
+
+end A375089.P15438050287746022210
 
 /-!
 # A375090: Omit the trailing 4 from the terms of the Lucas-Lehmer sequence A003010.

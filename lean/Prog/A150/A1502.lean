@@ -1347,6 +1347,42 @@ end
 end A150231.P4111636599851194277
 
 /-!
+# A150232: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, 0, 0), (0, 0, 1), (1, -1, 1), (1, 1, 0)}.
+
+The programs for A150232, there is no canonical definition to state claims against.
+-/
+
+/-! ## A150232.P17407614623685876703
+
+`A004151(A150233(n))`
+-/
+
+namespace A150232.P17407614623685876703
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A150233 n).toNat
+
+end
+
+end A150232.P17407614623685876703
+
+/-! ## A150232.P14764084542579174165
+
+`A150233(A073789(n))`
+-/
+
+namespace A150232.P14764084542579174165
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A150233 (A073789 n).toNat
+
+end
+
+end A150232.P14764084542579174165
+
+/-!
 # A150234: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, 0, 1), (0, 0, 1), (1, 0, -1), (1, 1, 0)}.
 
 The programs for A150234, there is no canonical definition to state claims against.

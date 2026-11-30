@@ -108,6 +108,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1840,6 +1841,87 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A143812.P7373837139027978655
+
+/-!
+# A143813: Sum of two powerful numbers greater than 1.
+
+The programs for A143813, there is no canonical definition to state claims against.
+-/
+
+/-! ## A143813.P5760112974449806543
+
+`A290135(n+1)%A382914(3*(n+1))`
+-/
+
+namespace A143813.P5760112974449806543
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A290135 (n + 1)) (A382914 (3 * (n + 1)))
+
+end
+
+end A143813.P5760112974449806543
+
+/-! ## A143813.P6758771914183590301
+
+`A290135(n+1)+A000007(A000048(n))`
+-/
+
+namespace A143813.P6758771914183590301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290135 (n + 1) + A000007 (A000048 n).toNat
+
+end
+
+end A143813.P6758771914183590301
+
+/-! ## A143813.P11425656850006210605
+
+`A290135(n+1)%A096455(A290133(n))`
+-/
+
+namespace A143813.P11425656850006210605
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A290135 (n + 1)) (A096455 (A290133 n).toNat)
+
+end
+
+end A143813.P11425656850006210605
+
+/-! ## A143813.P1065408583182234422
+
+`A290135(n+1)+A000007(A233862(n+1))`
+-/
+
+namespace A143813.P1065408583182234422
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290135 (n + 1) + A000007 (A233862 (n + 1)).toNat
+
+end
+
+end A143813.P1065408583182234422
+
+/-! ## A143813.P14834477079840479738
+
+`A290135(n+1)+A185274(A074761(n+1))`
+-/
+
+namespace A143813.P14834477079840479738
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290135 (n + 1) + A185274 (A074761 (n + 1)).toNat
+
+end
+
+end A143813.P14834477079840479738
 
 /-!
 # A143814: Triangle T(n,m) read along rows: T(n,m) = n^2 - (m+1)^2 for 1<=m<n-1, T(n,n-1) = n^2-1.

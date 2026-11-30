@@ -34,6 +34,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
@@ -22648,4 +22649,43 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A038396.P11904947177682518115
+
+/-!
+# A038399: Concatenate first n nonzero Fibonacci numbers in reverse order.
+
+The programs for A038399, there is no canonical definition to state claims against.
+-/
+
+/-! ## A038399.P6577888403562964552
+
+`A249604(∑[A240830(n+1)!])`
+-/
+
+namespace A038399.P6577888403562964552
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (A240830 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249604 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A038399.P6577888403562964552
+
+/-! ## A038399.P17963070285072415678
+
+`A249604(n+1)+A000007(A023881(n))`
+-/
+
+namespace A038399.P17963070285072415678
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249604 (n + 1) + A000007 (A023881 n).toNat
+
+end
+
+end A038399.P17963070285072415678
 

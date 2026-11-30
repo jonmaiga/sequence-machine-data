@@ -81,6 +81,7 @@ import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -5825,6 +5826,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358252.P18262657120488430922
+
+/-!
+# A358253: Numbers with a record number of non-unitary square divisors.
+
+The programs for A358253, there is no canonical definition to state claims against.
+-/
+
+/-! ## A358253.P16472186688909201473
+
+`A358252(A007095(n))%A045345(n+3)`
+-/
+
+namespace A358253.P16472186688909201473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A358252 (A007095 n).toNat) (A045345 (n + 3))
+
+end
+
+end A358253.P16472186688909201473
 
 /-!
 # A358255: Primitive Niven numbers ending with zero.

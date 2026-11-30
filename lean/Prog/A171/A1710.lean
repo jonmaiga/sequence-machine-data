@@ -75,6 +75,8 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -82,7 +84,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -312,6 +314,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171002.P5466183088712547047
+
+/-!
+# A171004: Numbers which are the lunar product of lunar primes in more than one way.
+
+The programs for A171004, there is no canonical definition to state claims against.
+-/
+
+/-! ## A171004.P16601243536473247780
+
+`A169977(A242474(n+1)+1)`
+-/
+
+namespace A171004.P16601243536473247780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A169977 (A242474 (n + 1) + 1).toNat
+
+end
+
+end A171004.P16601243536473247780
+
+/-! ## A171004.P12547344646223867338
+
+`A169977(n+2)%A239939(Δ[n²])`
+-/
+
+namespace A171004.P12547344646223867338
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A169977 (n + 2)) (A239939 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat)
+
+end
+
+end A171004.P12547344646223867338
+
+/-! ## A171004.P12381064449092049140
+
+`A169977(n+2)+and(1, A050549(n+1))`
+-/
+
+namespace A171004.P12381064449092049140
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A169977 (n + 2) + Int.land 1 (A050549 (n + 1))
+
+end
+
+end A171004.P12381064449092049140
+
+/-! ## A171004.P12376540007341109043
+
+`A169977(n+2)%A235174(A027907(n))`
+-/
+
+namespace A171004.P12376540007341109043
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A169977 (n + 2)) (A235174 (A027907 n).toNat)
+
+end
+
+end A171004.P12376540007341109043
 
 /-!
 # A171005: a(n) = (n+1)*(n-1)!/2.

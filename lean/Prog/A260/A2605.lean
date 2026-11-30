@@ -2122,6 +2122,170 @@ end
 end A260527.P300157484577414927
 
 /-!
+# A260528: Concatenate the positions of digits 9, 8,..., 0 in the decimal representation of n, using 1 for the leftmost digit etc., skip digits which don't occur.
+
+The programs for A260528, there is no canonical definition to state claims against.
+-/
+
+/-! ## A260528.P8259047507720020815
+
+`A260526(or(n, char[∑[n]]))`
+-/
+
+namespace A260528.P8259047507720020815
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260526 (Nat.lor n (if ∃ j, f1 j = n then 1 else 0))
+
+end
+
+end A260528.P8259047507720020815
+
+/-! ## A260528.P15587247765117200027
+
+`A260526(n)*a(row(n)-1)` with `a(0)=1`
+-/
+
+namespace A260528.P15587247765117200027
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A260526 n * a (SequenceMachineLib.triRow n - 1)
+
+end
+
+end A260528.P15587247765117200027
+
+/-! ## A260528.P16804008538367967414
+
+`A260526(n)+A243836(n)`
+-/
+
+namespace A260528.P16804008538367967414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260526 n + A243836 n
+
+end
+
+end A260528.P16804008538367967414
+
+/-! ## A260528.P17364613415782383857
+
+`A025438(n)!*A260526(n)`
+-/
+
+namespace A260528.P17364613415782383857
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A025438 n).toNat : ℤ) * A260526 n
+
+end
+
+end A260528.P17364613415782383857
+
+/-! ## A260528.P11192358908804485608
+
+`or(char[A086645(n)], A260526(n))`
+-/
+
+namespace A260528.P11192358908804485608
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086645 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A260526 n)
+
+end
+
+end A260528.P11192358908804485608
+
+/-! ## A260528.P7205240758610085801
+
+`or(char[A210492(n)], A260526(n))`
+-/
+
+namespace A260528.P7205240758610085801
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210492 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A260526 n)
+
+end
+
+end A260528.P7205240758610085801
+
+/-! ## A260528.P4424476840175393568
+
+`or(char[A262047(n)], A260526(n))`
+-/
+
+namespace A260528.P4424476840175393568
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262047 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A260526 n)
+
+end
+
+end A260528.P4424476840175393568
+
+/-! ## A260528.P13386941618655458601
+
+`A260526(n)+char[A260553(2*(n+2))]`
+-/
+
+namespace A260528.P13386941618655458601
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260553 (2 * (n + 2))
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260526 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A260528.P13386941618655458601
+
+/-! ## A260528.P13561616782017659867
+
+`A260526(n)+A004198(A260516(n))`
+-/
+
+namespace A260528.P13561616782017659867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260526 n + A004198 (A260516 n).toNat
+
+end
+
+end A260528.P13561616782017659867
+
+/-!
 # A260529: Concatenate the positions of digits 9, 8,..., 0 in the decimal representation of n, using 1 for the rightmost digit etc., skip it if a digit does not occur.
 
 The programs for A260529, there is no canonical definition to state claims against.

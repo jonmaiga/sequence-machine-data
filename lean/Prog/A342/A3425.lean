@@ -665,6 +665,12 @@ namespace A342507
 def P16986076902289306367.Spec : Prop :=
   ∀ n, P16986076902289306367.a n = A342507 (n + 1)
 
+theorem P16986076902289306367.correct : P16986076902289306367.Spec := by
+  intro n
+  simp only [A342507, Nat.add_sub_cancel, A342507.P16986076902289306367.a, A342507.P14713030360092801855.a, A103517, A103517.P5904106709824261984.a, A109082, A109082.P2849542924064461301.a, A109129, A109129.P5306028924478752351.a, A196050, A196050.P11943135614677890186.a, A358724, A358724.P6669633908810563997.a, A324922, A324922.P11869538492641672189.f1, A324922.P11869538492641672189.a, A358552, A358552.P818502783784525105.a, A366385, A366385.P9857088472437292857.a, A003963, A003963.P6853423646423809573.a, A003977, A003977.P11857829048812260673.f1, A003977.P11857829048812260673.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A052126, A052126.P1944428405920482243.a, A061395, A061395.P8431317036300486107.a, A006530, A006530.P7497384957521200611.a, A029837, A029837.P1050578713049589.a, A087207, A087207.P11502774318173954539.a, A156552, A156552.P8999755264744801691.a, A243499, A243499.P13821279400790425584.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A342507
 
 /-!
@@ -3961,6 +3967,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A342550.P12901971888367464067
+
+/-!
+# A342551: a(n) is the smallest m such that A008477(m) is the n-th powerful number (A001694).
+
+The programs for A342551, there is no canonical definition to state claims against.
+-/
+
+/-! ## A342551.P690741247273665687
+
+`A304481(A001694(n+1))%A056781(3*n+5)`
+-/
+
+namespace A342551.P690741247273665687
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A304481 (A001694 (n + 1)).toNat) (A056781 (3 * n + 5))
+
+end
+
+end A342551.P690741247273665687
+
+/-! ## A342551.P17188365761452594609
+
+`A304481(record[(n+1)*A075802(n+1)]%A267491(n+1))`
+-/
+
+namespace A342551.P17188365761452594609
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * A075802 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304481 (Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A267491 (n + 1))).toNat
+
+end
+
+end A342551.P17188365761452594609
 
 /-!
 # A342553: Least integer m > 2*n such that m-2*n and m+2*n are both squares, for n>1.

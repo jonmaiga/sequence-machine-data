@@ -8301,6 +8301,87 @@ end
 end A354047.P4029717205252190163
 
 /-!
+# A354049: The smallest number that includes all the digits of n but does not equal n.
+
+The programs for A354049, there is no canonical definition to state claims against.
+-/
+
+/-! ## A354049.P17857249361583822167
+
+`A354113(n)^A036600(n)!`
+-/
+
+namespace A354049.P17857249361583822167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354113 n ^ Nat.factorial (A036600 n).toNat
+
+end
+
+end A354049.P17857249361583822167
+
+/-! ## A354049.P8128910054386026896
+
+`A354113(n)^A108782(n)!`
+-/
+
+namespace A354049.P8128910054386026896
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354113 n ^ Nat.factorial (A108782 n).toNat
+
+end
+
+end A354049.P8128910054386026896
+
+/-! ## A354049.P15985207156337844657
+
+`A354113(n)^A267479(n)!`
+-/
+
+namespace A354049.P15985207156337844657
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354113 n ^ Nat.factorial (A267479 n).toNat
+
+end
+
+end A354049.P15985207156337844657
+
+/-! ## A354049.P11037667362476425281
+
+`A354113(n)%A164333(A000930(n))`
+-/
+
+namespace A354049.P11037667362476425281
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A354113 n) (A164333 (A000930 n).toNat)
+
+end
+
+end A354049.P11037667362476425281
+
+/-! ## A354049.P7515292897805527301
+
+`A354113(n)+A000035(A388293(n+1))`
+-/
+
+namespace A354049.P7515292897805527301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354113 n + A000035 (A388293 (n + 1)).toNat
+
+end
+
+end A354049.P7515292897805527301
+
+/-!
 # A354050: a(n) is the number of distinct numbers of intercalates that an orthogonal diagonal Latin square of order n can have.
 
 The programs for A354050, there is no canonical definition to state claims against.

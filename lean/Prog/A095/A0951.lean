@@ -14004,6 +14004,34 @@ theorem P1514599706685779946.correct : P1514599706685779946.Spec := by
 end A095190
 
 /-!
+# A095191: Composites k such that k + A001414(k) is a semiprime.
+
+The programs for A095191, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095191.P14289300222248050617
+
+`∪[A050707(3*n+4), A050706(n+1)]%A057874(n)`
+-/
+
+namespace A095191.P14289300222248050617
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050707 (3 * n + 4)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050706 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A057874 n)
+
+end
+
+end A095191.P14289300222248050617
+
+/-!
 # A095192: Smallest semiprime with same leading digits as n!.
 
 The programs for A095192, there is no canonical definition to state claims against.

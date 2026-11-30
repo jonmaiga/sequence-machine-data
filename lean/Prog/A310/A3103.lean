@@ -1132,6 +1132,57 @@ end
 end A310333.P9205492159917869139
 
 /-!
+# A310334: Coordination sequence Gal.6.52.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A310334, there is no canonical definition to state claims against.
+-/
+
+/-! ## A310334.P10391408783187501718
+
+`A310335(A087051(n))`
+-/
+
+namespace A310334.P10391408783187501718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A310335 (A087051 n).toNat
+
+end
+
+end A310334.P10391408783187501718
+
+/-! ## A310334.P11228571621554350859
+
+`A036445(2*A310335(n))`
+-/
+
+namespace A310334.P11228571621554350859
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036445 (2 * A310335 n).toNat
+
+end
+
+end A310334.P11228571621554350859
+
+/-! ## A310334.P14686537986540137741
+
+`A323462(2*A310335(n))`
+-/
+
+namespace A310334.P14686537986540137741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323462 (2 * A310335 n).toNat
+
+end
+
+end A310334.P14686537986540137741
+
+/-!
 # A310337: Coordination sequence Gal.5.126.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
 The programs for A310337, there is no canonical definition to state claims against.

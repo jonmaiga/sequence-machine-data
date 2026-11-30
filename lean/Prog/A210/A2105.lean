@@ -31,6 +31,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -76,6 +77,7 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -2623,6 +2625,93 @@ def P8385587781114055681.Spec : Prop :=
   ∀ n, P8385587781114055681.a n = A210527 n
 
 end A210527
+
+/-!
+# A210529: a(n) is 1 or the smallest prime that makes |a(n)^2 - prime(n)^2| divisible by all primes smaller than sqrt(prime(n)).
+
+The programs for A210529, there is no canonical definition to state claims against.
+-/
+
+/-! ## A210529.P16196080673140909673
+
+`A020639(∏{d}[A210708(n+1), #])`
+-/
+
+namespace A210529.P16196080673140909673
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210708 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (∏ d ∈ Nat.divisors (f1 n).natAbs, d)
+
+end
+
+end A210529.P16196080673140909673
+
+/-! ## A210529.P1111790942135789275
+
+`A051176(∏{d}[A210708(n+1), #])`
+-/
+
+namespace A210529.P1111790942135789275
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210708 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051176 (∏ d ∈ Nat.divisors (f1 n).natAbs, d)
+
+end
+
+end A210529.P1111790942135789275
+
+/-! ## A210529.P7189740638669435324
+
+`A210708(n+1)%A224384(n)²`
+-/
+
+namespace A210529.P7189740638669435324
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A210708 (n + 1)) (A224384 n ^ 2)
+
+end
+
+end A210529.P7189740638669435324
+
+/-! ## A210529.P3852661483284479699
+
+`A210708(n+1)+A185245(A185245(n))`
+-/
+
+namespace A210529.P3852661483284479699
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210708 (n + 1) + A185245 (A185245 n).toNat
+
+end
+
+end A210529.P3852661483284479699
+
+/-! ## A210529.P18230003969860626561
+
+`A061347(A005897(n))*A210708(n+1)`
+-/
+
+namespace A210529.P18230003969860626561
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061347 (A005897 n).toNat * A210708 (n + 1)
+
+end
+
+end A210529.P18230003969860626561
 
 /-!
 # A210530: T(n,k) = (k + 3*n - 2 - (k+n-2)*(-1)^(k+n))/2 n, k > 0, read by antidiagonals.

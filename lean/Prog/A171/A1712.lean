@@ -5408,6 +5408,60 @@ def P5723764066228734005.Spec : Prop :=
 end A171241
 
 /-!
+# A171242: a(n) = k is the smallest exponent k such that at least 3 equal decimal digits "n n n" appear in the decimal representation of 2^k (n=0,1,...,9).
+
+The programs for A171242, there is no canonical definition to state claims against.
+-/
+
+/-! ## A171242.P2802961508355567832
+
+`A259092(∑{digits}[n, #])`
+-/
+
+namespace A171242.P2802961508355567832
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A259092 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A171242.P2802961508355567832
+
+/-! ## A171242.P1763012528780479975
+
+`A259092(n)%252`
+-/
+
+namespace A171242.P1763012528780479975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A259092 n) 252
+
+end
+
+end A171242.P1763012528780479975
+
+/-! ## A171242.P15429994199624336089
+
+`A004181(A259092(n))`
+-/
+
+namespace A171242.P15429994199624336089
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004181 (A259092 n).toNat
+
+end
+
+end A171242.P15429994199624336089
+
+/-!
 # A171244: a(n)=Mod(2^Fibonacci(n),Fibonacci(n)).
 
 The programs for A171244, there is no canonical definition to state claims against.

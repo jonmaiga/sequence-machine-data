@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -56,6 +57,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -85,6 +87,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -209,6 +212,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A167800.P1483595339570757749
+
+/-!
+# A167802: Numbers with primitive root -6.
+
+The programs for A167802, there is no canonical definition to state claims against.
+-/
+
+/-! ## A167802.P16597989677492653540
+
+`A105878(A187829(n+1))`
+-/
+
+namespace A167802.P16597989677492653540
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105878 (A187829 (n + 1)).toNat
+
+end
+
+end A167802.P16597989677492653540
+
+/-! ## A167802.P14719731468269993790
+
+`A316941(A105878(n+1))`
+-/
+
+namespace A167802.P14719731468269993790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316941 (A105878 (n + 1)).toNat
+
+end
+
+end A167802.P14719731468269993790
+
+/-! ## A167802.P10468312869686078740
+
+`A105878(n+1)+A007814(A351292(n))`
+-/
+
+namespace A167802.P10468312869686078740
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105878 (n + 1) + A007814 (A351292 n).toNat
+
+end
+
+end A167802.P10468312869686078740
+
+/-! ## A167802.P9840093283356004205
+
+`A098178(A001045(n))*A105878(n+1)`
+-/
+
+namespace A167802.P9840093283356004205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A098178 (A001045 n).toNat * A105878 (n + 1)
+
+end
+
+end A167802.P9840093283356004205
+
+/-! ## A167802.P2630131284793186113
+
+`A105878(n+1)%A002997(A008860(n))`
+-/
+
+namespace A167802.P2630131284793186113
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A105878 (n + 1)) (A002997 (A008860 n).toNat)
+
+end
+
+end A167802.P2630131284793186113
 
 /-!
 # A167804: Numbers with primitive root -8.
@@ -562,6 +646,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A167805.P7131067676223867482
+
+/-!
+# A167806: Numbers with primitive root -10.
+
+The programs for A167806, there is no canonical definition to state claims against.
+-/
+
+/-! ## A167806.P10488735505629151475
+
+`A007348(n+1)%Δ[A345459(n)]`
+-/
+
+namespace A167806.P10488735505629151475
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345459 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A007348 (n + 1)) (f1 (n + 1) - f1 n)
+
+end
+
+end A167806.P10488735505629151475
+
+/-! ## A167806.P18189005617454848341
+
+`A007348(n+1)+A000007(A000070(n))`
+-/
+
+namespace A167806.P18189005617454848341
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007348 (n + 1) + A000007 (A000070 n).toNat
+
+end
+
+end A167806.P18189005617454848341
+
+/-! ## A167806.P9544074189649876332
+
+`A290081(A016826(n))+A007348(n+1)`
+-/
+
+namespace A167806.P9544074189649876332
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290081 (A016826 n).toNat + A007348 (n + 1)
+
+end
+
+end A167806.P9544074189649876332
+
+/-! ## A167806.P14773405988579514553
+
+`A007348(n+1)*A309873(A032020(n))`
+-/
+
+namespace A167806.P14773405988579514553
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007348 (n + 1) * A309873 (A032020 n).toNat
+
+end
+
+end A167806.P14773405988579514553
+
+/-! ## A167806.P11963189214306289250
+
+`or(A007348(n+1), A010054(A000930(n)))`
+-/
+
+namespace A167806.P11963189214306289250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A007348 (n + 1)) (A010054 (A000930 n).toNat)
+
+end
+
+end A167806.P11963189214306289250
 
 /-!
 # A167808: Numerator of Fibonacci(n)/2.

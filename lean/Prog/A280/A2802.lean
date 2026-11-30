@@ -1905,6 +1905,42 @@ end
 end A280232.P6479562089563994230
 
 /-!
+# A280233: T(n,k)=Number of nXk 0..1 arrays with no element unequal to a strict majority of its king-move neighbors, with the exception of exactly one element, and with new values introduced in order 0 sequentially upwards.
+
+The programs for A280233, there is no canonical definition to state claims against.
+-/
+
+/-! ## A280233.P8261791282350903746
+
+`A094937(A008835(n+1)*A279268(n+1))`
+-/
+
+namespace A280233.P8261791282350903746
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094937 (A008835 (n + 1) * A279268 (n + 1)).toNat
+
+end
+
+end A280233.P8261791282350903746
+
+/-! ## A280233.P7155090907814292809
+
+`A094937(A279268(n+1))%A319564(3*(n+1))`
+-/
+
+namespace A280233.P7155090907814292809
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A094937 (A279268 (n + 1)).toNat) (A319564 (3 * (n + 1)))
+
+end
+
+end A280233.P7155090907814292809
+
+/-!
 # A280236: Numbers n such that A278981(n) < A278981(m) for all m > n (excluding values of m where A278981(m) = 0).
 
 The programs for A280236, there is no canonical definition to state claims against.

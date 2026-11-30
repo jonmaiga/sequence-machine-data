@@ -13,6 +13,7 @@ import Seq.B000.C014
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -1607,6 +1608,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377026.P4732704605642334250
+
+/-!
+# A377027: a(1) = 1. For n > 1, if a(n-1) is a novel term, a(n) = a(a(n-1)), and if a(n-1) seen k (>1) times (including a(n-1)), with k*a(n-1) < n then a(n) = k*a(n-1); else a(n) = 1.
+
+The programs for A377027, there is no canonical definition to state claims against.
+-/
+
+/-! ## A377027.P2213089796311422426
+
+`A379730(n+1)^A256756(n)!`
+-/
+
+namespace A377027.P2213089796311422426
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379730 (n + 1) ^ Nat.factorial (A256756 n).toNat
+
+end
+
+end A377027.P2213089796311422426
+
+/-! ## A377027.P2596985635964235037
+
+`A379730(n+1)+A000007(A045623(n))`
+-/
+
+namespace A377027.P2596985635964235037
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379730 (n + 1) + A000007 (A045623 n).toNat
+
+end
+
+end A377027.P2596985635964235037
+
+/-! ## A377027.P9827585772644784923
+
+`A379730(n+1)+A000007(A283877(n))`
+-/
+
+namespace A377027.P9827585772644784923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379730 (n + 1) + A000007 (A283877 n).toNat
+
+end
+
+end A377027.P9827585772644784923
+
+/-! ## A377027.P7485448274260023133
+
+`A379730(n+1)+A000007(A295147(n))`
+-/
+
+namespace A377027.P7485448274260023133
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379730 (n + 1) + A000007 (A295147 n).toNat
+
+end
+
+end A377027.P7485448274260023133
+
+/-! ## A377027.P3722805103202324805
+
+`A344759(A133494(n))*A379730(n+1)`
+-/
+
+namespace A377027.P3722805103202324805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344759 (A133494 n).toNat * A379730 (n + 1)
+
+end
+
+end A377027.P3722805103202324805
 
 /-!
 # A377028: a(n) = number of integers k <= n such that k is a term in A055932.

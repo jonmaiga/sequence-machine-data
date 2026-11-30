@@ -91,6 +91,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -4650,6 +4651,57 @@ def P7507104348543964676.Spec : Prop :=
   ∀ n, P7507104348543964676.a n = A131227 n
 
 end A131227
+
+/-!
+# A131228: 3*A051340 - 2*A128174.
+
+The programs for A131228, there is no canonical definition to state claims against.
+-/
+
+/-! ## A131228.P17681097766984308019
+
+`A032766(A131227(n))%A001844(A013610(n))`
+-/
+
+namespace A131228.P17681097766984308019
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032766 (A131227 n).toNat) (A001844 (A013610 n).toNat)
+
+end
+
+end A131228.P17681097766984308019
+
+/-! ## A131228.P6233434205896909519
+
+`A032766(A131227(n))+A010051(A201009(n+1))`
+-/
+
+namespace A131228.P6233434205896909519
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032766 (A131227 n).toNat + A010051 (A201009 (n + 1)).toNat
+
+end
+
+end A131228.P6233434205896909519
+
+/-! ## A131228.P9376805028874897828
+
+`A032766(A131227(n))^A014963(A028273(n))`
+-/
+
+namespace A131228.P9376805028874897828
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A032766 (A131227 n).toNat : ℚ) ^ (A014963 (A028273 n).toNat : ℤ)
+
+end
+
+end A131228.P9376805028874897828
 
 /-!
 # A131229: Numbers congruent to {1,7} mod 10.

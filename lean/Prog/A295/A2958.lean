@@ -10393,6 +10393,75 @@ end
 end A295876.P6112681577540880765
 
 /-!
+# A295877: Restricted growth sequence transform of A173557, Product_{p|n} (p-1).
+
+The programs for A295877, there is no canonical definition to state claims against.
+-/
+
+/-! ## A295877.P4846612839501858522
+
+`A286610(A007947(n+1))%A000053(n+2)`
+-/
+
+namespace A295877.P4846612839501858522
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A286610 (A007947 (n + 1)).toNat) (A000053 (n + 2))
+
+end
+
+end A295877.P4846612839501858522
+
+/-! ## A295877.P1338071044495317116
+
+`A286610(A007947(n+1)%A126269(n+3))`
+-/
+
+namespace A295877.P1338071044495317116
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286610 (Int.tmod (A007947 (n + 1)) (A126269 (n + 3))).toNat
+
+end
+
+end A295877.P1338071044495317116
+
+/-! ## A295877.P5872635799773126444
+
+`A286610(A007947(n+1))^A014963(A025747(n))`
+-/
+
+namespace A295877.P5872635799773126444
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A286610 (A007947 (n + 1)).toNat : ℚ) ^ (A014963 (A025747 n).toNat : ℤ)
+
+end
+
+end A295877.P5872635799773126444
+
+/-! ## A295877.P2447884477983160422
+
+`A286610(∏{p}[A212714(2*(n+1)), #])`
+-/
+
+namespace A295877.P2447884477983160422
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212714 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286610 (∏ p ∈ Nat.primeFactors (f1 n).natAbs, p)
+
+end
+
+end A295877.P2447884477983160422
+
+/-!
 # A295878: Multiplicative with a(p^(2e)) = 1, a(p^(2e-1)) = prime(e).
 
 The programs for A295878, the canonical program `A295878.P12559335493611426634` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A295878 has offset 1).
@@ -12179,6 +12248,72 @@ end
 end A295885.P7954556468394554662
 
 /-!
+# A295886: Filter-sequence combining A003557(n) and A023900(n).
+
+The programs for A295886, there is no canonical definition to state claims against.
+-/
+
+/-! ## A295886.P9418793957956421541
+
+`A318893(n+1)%A120764(n)`
+-/
+
+namespace A295886.P9418793957956421541
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A318893 (n + 1)) (A120764 n)
+
+end
+
+end A295886.P9418793957956421541
+
+/-! ## A295886.P13295112734011629905
+
+`A318893(n+1)+A185017(A005897(n))`
+-/
+
+namespace A295886.P13295112734011629905
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318893 (n + 1) + A185017 (A005897 n).toNat
+
+end
+
+end A295886.P13295112734011629905
+
+/-! ## A295886.P12650039095005770864
+
+`A318893(n+1)+A000007(A347446(n))`
+-/
+
+namespace A295886.P12650039095005770864
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318893 (n + 1) + A000007 (A347446 n).toNat
+
+end
+
+end A295886.P12650039095005770864
+
+/-! ## A295886.P10332199617591849267
+
+`A318893(n+1)+A000007(A329341(n+1))`
+-/
+
+namespace A295886.P10332199617591849267
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318893 (n + 1) + A000007 (A329341 (n + 1)).toNat
+
+end
+
+end A295886.P10332199617591849267
+
+/-!
 # A295887: Filter sequence combining A003557(n) and A173557(n); the restricted growth sequence transform of A291756.
 
 The programs for A295887, there is no canonical definition to state claims against.
@@ -12265,6 +12400,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A295887.P3683924203986169009
+
+/-!
+# A295888: Filter combining prime signature of n (A101296) with Dedekind's psi (A001615).
+
+The programs for A295888, there is no canonical definition to state claims against.
+-/
+
+/-! ## A295888.P9468758841180554976
+
+`A323372(A291769(n)%A248753(n+1))`
+-/
+
+namespace A295888.P9468758841180554976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323372 (Int.tmod (A291769 n) (A248753 (n + 1))).toNat
+
+end
+
+end A295888.P9468758841180554976
+
+/-! ## A295888.P4485885186465867908
+
+`A323372(A291769(n))+A000035(A033547(n))`
+-/
+
+namespace A295888.P4485885186465867908
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323372 (A291769 n).toNat + A000035 (A033547 n).toNat
+
+end
+
+end A295888.P4485885186465867908
+
+/-! ## A295888.P18325115673296594509
+
+`A008833(A088050(n+1))*A323372(A291769(n))`
+-/
+
+namespace A295888.P18325115673296594509
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008833 (A088050 (n + 1)).toNat * A323372 (A291769 n).toNat
+
+end
+
+end A295888.P18325115673296594509
+
+/-! ## A295888.P2473202541841677201
+
+`A291769(A323372(n+1))-A008833(A088050(n+1))`
+-/
+
+namespace A295888.P2473202541841677201
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A291769 (A323372 (n + 1)).toNat - A008833 (A088050 (n + 1)).toNat
+
+end
+
+end A295888.P2473202541841677201
 
 /-!
 # A295889: a(n) = 1 if binary weights of n and 3n have the same parity, 0 otherwise.
@@ -13591,6 +13792,12 @@ namespace A295892
 /-- `1-A295891(n+1)` -/
 def P2205499078369335971.Spec : Prop :=
   ∀ n, P2205499078369335971.a n = A295892 (n + 1)
+
+theorem P2205499078369335971.correct : P2205499078369335971.Spec := by
+  intro n
+  simp only [A295892, Nat.add_sub_cancel, A295892.P2205499078369335971.a, A295892.P17225918726782502796.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A295891, A295891.P5603642694867004673.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A005187, A005187.P3874015513960485494.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A295892
 

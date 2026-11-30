@@ -2086,6 +2086,72 @@ end
 end A221138.P13767464084492398768
 
 /-!
+# A221139: T(n,k) = number of n X k arrays of occupancy after each element moves to some horizontal or vertical neighbor, with no occupancy greater than 2.
+
+The programs for A221139, there is no canonical definition to state claims against.
+-/
+
+/-! ## A221139.P3127052300829828275
+
+`A154255(A180985(n+1)^A087028(n+1))`
+-/
+
+namespace A221139.P3127052300829828275
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154255 (SequenceMachineLib.roundAway ((A180985 (n + 1) : ℚ) ^ (A087028 (n + 1) : ℤ))).toNat
+
+end
+
+end A221139.P3127052300829828275
+
+/-! ## A221139.P13092123245820446915
+
+`A188112(A220553(n+1)^A087028(n+1))`
+-/
+
+namespace A221139.P13092123245820446915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A188112 (SequenceMachineLib.roundAway ((A220553 (n + 1) : ℚ) ^ (A087028 (n + 1) : ℤ))).toNat
+
+end
+
+end A221139.P13092123245820446915
+
+/-! ## A221139.P3894404716041947155
+
+`A154255(A180985(n+1))%A133253(n+3)`
+-/
+
+namespace A221139.P3894404716041947155
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A154255 (A180985 (n + 1)).toNat) (A133253 (n + 3))
+
+end
+
+end A221139.P3894404716041947155
+
+/-! ## A221139.P7713074656081860653
+
+`A188112(A220553(n+1))%A133253(n+3)`
+-/
+
+namespace A221139.P7713074656081860653
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A188112 (A220553 (n + 1)).toNat) (A133253 (n + 3))
+
+end
+
+end A221139.P7713074656081860653
+
+/-!
 # A221140: Second-order spt function.
 
 The programs for A221140, there is no canonical definition to state claims against.

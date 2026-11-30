@@ -2342,6 +2342,72 @@ end
 end A202229.P17254921049031882686
 
 /-!
+# A202235: Number of permutations avoiding the consecutive pattern 32415.
+
+The programs for A202235, there is no canonical definition to state claims against.
+-/
+
+/-! ## A202235.P7750523393901231193
+
+`A202233(n+1)+A000007(A117158(n))`
+-/
+
+namespace A202235.P7750523393901231193
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202233 (n + 1) + A000007 (A117158 n).toNat
+
+end
+
+end A202235.P7750523393901231193
+
+/-! ## A202235.P12729207209265882817
+
+`A202233(n+1)+A000007(A177523(n))`
+-/
+
+namespace A202235.P12729207209265882817
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202233 (n + 1) + A000007 (A177523 n).toNat
+
+end
+
+end A202235.P12729207209265882817
+
+/-! ## A202235.P7361153909323579229
+
+`A202233(n+1)+A000007(A177533(n))`
+-/
+
+namespace A202235.P7361153909323579229
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202233 (n + 1) + A000007 (A177533 n).toNat
+
+end
+
+end A202235.P7361153909323579229
+
+/-! ## A202235.P1913259016319441441
+
+`A202233(n+1)+A000007(A177553(n))`
+-/
+
+namespace A202235.P1913259016319441441
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202233 (n + 1) + A000007 (A177553 n).toNat
+
+end
+
+end A202235.P1913259016319441441
+
+/-!
 # A202236: Number of permutations avoiding the consecutive pattern 35241.
 
 The programs for A202236, there is no canonical definition to state claims against.

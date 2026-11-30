@@ -3655,6 +3655,30 @@ end
 end A377690.P4758438371303219023
 
 /-!
+# A377691: E.g.f. satisfies A(x) = (1 - x * log(1 - x) * A(x))^3.
+
+The programs for A377691, there is no canonical definition to state claims against.
+-/
+
+/-! ## A377691.P14658896711460981743
+
+`row(∑{#}[A377686(n), #])`
+-/
+
+namespace A377691.P14658896711460981743
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377686 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A377691.P14658896711460981743
+
+/-!
 # A377692: E.g.f. satisfies A(x) = (1 - log(1 - x) * A(x))^2.
 
 The programs for A377692, there is no canonical definition to state claims against.

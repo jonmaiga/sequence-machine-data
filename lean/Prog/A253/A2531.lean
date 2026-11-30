@@ -92,6 +92,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -103,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5388,6 +5390,87 @@ def P4745437447154155588.Spec : Prop :=
   ∀ n, P4745437447154155588.a n = A253146 (n + 1)
 
 end A253146
+
+/-!
+# A253148: Nontrivial palindromes in base 10 and base 256.
+
+The programs for A253148, there is no canonical definition to state claims against.
+-/
+
+/-! ## A253148.P6722289330600013398
+
+`A253147(n+4)+A000122(A317716(n+1))`
+-/
+
+namespace A253148.P6722289330600013398
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A253147 (n + 4) + A000122 (A317716 (n + 1)).toNat
+
+end
+
+end A253148.P6722289330600013398
+
+/-! ## A253148.P5668634584653131821
+
+`A253147(n+4)+A000122(A352283(n+3))`
+-/
+
+namespace A253148.P5668634584653131821
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A253147 (n + 4) + A000122 (A352283 (n + 3)).toNat
+
+end
+
+end A253148.P5668634584653131821
+
+/-! ## A253148.P2597180668674248287
+
+`A253147(n+4)%A212761(A066644(2*(n+1)))`
+-/
+
+namespace A253148.P2597180668674248287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A253147 (n + 4)) (A212761 (A066644 (2 * (n + 1))).toNat)
+
+end
+
+end A253148.P2597180668674248287
+
+/-! ## A253148.P2314731479764729159
+
+`A253147(A382083(n+1)+1)`
+-/
+
+namespace A253148.P2314731479764729159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A253147 (A382083 (n + 1) + 1).toNat
+
+end
+
+end A253148.P2314731479764729159
+
+/-! ## A253148.P12109924451571893173
+
+`A253147(n+4)%A352350(n+3)²`
+-/
+
+namespace A253148.P12109924451571893173
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A253147 (n + 4)) (A352350 (n + 3) ^ 2)
+
+end
+
+end A253148.P12109924451571893173
 
 /-!
 # A253151: Number of (n+1)X(n+1) 0..1 arrays with every 2X2 subblock diagonal minus antidiagonal sum nondecreasing horizontally and vertically.

@@ -9,6 +9,7 @@ import Seq.B000.C006
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
@@ -61,6 +62,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -2028,6 +2030,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283119.P3855252862027788694
+
+/-!
+# A283121: Expansion of exp( Sum_{n>=1} sigma(9*n)*x^n/n ) in powers of x.
+
+The programs for A283121, there is no canonical definition to state claims against.
+-/
+
+/-! ## A283121.P15684343521904191823
+
+`A028310(A002409(n)-A060446(n))`
+-/
+
+namespace A283121.P15684343521904191823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A002409 n - A060446 n).toNat
+
+end
+
+end A283121.P15684343521904191823
 
 /-!
 # A283122: a(n) = sigma(8*n).
@@ -5823,6 +5846,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A283184.P3451541130584789134
+
+/-!
+# A283187: a(0) = 0; a(1) = 1; a(2*n) = 2*a(n), a(2*n+1) = a(n) + (-1)^a(n+1).
+
+The programs for A283187, there is no canonical definition to state claims against.
+-/
+
+/-! ## A283187.P4267189049964144560
+
+`A283165(A087808(n))%A288152(n+5)`
+-/
+
+namespace A283187.P4267189049964144560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A283165 (A087808 n).toNat) (A288152 (n + 5))
+
+end
+
+end A283187.P4267189049964144560
+
+/-! ## A283187.P15132025880849940377
+
+`A283165(A000265(A000079(n))*A087808(n))`
+-/
+
+namespace A283187.P15132025880849940377
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283165 (A000265 (A000079 n).toNat * A087808 n).toNat
+
+end
+
+end A283187.P15132025880849940377
 
 /-!
 # A283189: Number of oriented circulant graphs of order n up to Cayley isomorphism.

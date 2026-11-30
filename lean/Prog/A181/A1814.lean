@@ -1314,6 +1314,78 @@ end
 end A181419.P17424294280648734322
 
 /-!
+# A181420: Numbers of the form Fibonacci(p^c)/Fibonacci(p^b), where p is some prime and 1<=b<c are two integer exponents.
+
+The programs for A181420, there is no canonical definition to state claims against.
+-/
+
+/-! ## A181420.P14932100473602748697
+
+`A007913(∪[A181393(n+1), A181419(n+1)])`
+-/
+
+namespace A181420.P14932100473602748697
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181393 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181419 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007913 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A181420.P14932100473602748697
+
+/-! ## A181420.P4855023471263990797
+
+`A093178(∪[A181393(n+1), A181419(n+1)])`
+-/
+
+namespace A181420.P4855023471263990797
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181393 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181419 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093178 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A181420.P4855023471263990797
+
+/-! ## A181420.P17453812377866905524
+
+`A181440(∪[A181393(n+1), A181419(n+1)])`
+-/
+
+namespace A181420.P17453812377866905524
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181393 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181419 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181440 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A181420.P17453812377866905524
+
+/-!
 # A181421: Primes such that the square of the sum of itself and next prime, when added to 1 is a prime.
 
 The programs for A181421, the canonical program `A181421.P7941151460370424266` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181421 has offset 1).

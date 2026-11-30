@@ -94,6 +94,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
@@ -4475,6 +4476,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302543.P8687437227109647387
+
+/-!
+# A302544: Lexicographically earliest sequence of distinct nonnegative numbers such that for any n >= 0, A065359(a(n)) = - A065359(n).
+
+The programs for A302544, there is no canonical definition to state claims against.
+-/
+
+/-! ## A302544.P13824668804304623463
+
+`A222251(A057300(n))+A000007(A124441(n+1))`
+-/
+
+namespace A302544.P13824668804304623463
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222251 (A057300 n).toNat + A000007 (A124441 (n + 1)).toNat
+
+end
+
+end A302544.P13824668804304623463
+
+/-! ## A302544.P1140421065788513434
+
+`A222251(A057300(n))%A006530(A005262(n))`
+-/
+
+namespace A302544.P1140421065788513434
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A222251 (A057300 n).toNat) (A006530 (A005262 n).toNat)
+
+end
+
+end A302544.P1140421065788513434
+
+/-! ## A302544.P15460444943979812239
+
+`and(A152388(2*n+1), A222251(A057300(n)))`
+-/
+
+namespace A302544.P15460444943979812239
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A152388 (2 * n + 1)) (A222251 (A057300 n).toNat)
+
+end
+
+end A302544.P15460444943979812239
+
+/-! ## A302544.P16724574690007224437
+
+`A222251(A057300(n)%A210969(n+1))`
+-/
+
+namespace A302544.P16724574690007224437
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222251 (Int.tmod (A057300 n) (A210969 (n + 1))).toNat
+
+end
+
+end A302544.P16724574690007224437
+
+/-! ## A302544.P10655889063591172262
+
+`A001221(A083685(n+1))*A222251(A057300(n))`
+-/
+
+namespace A302544.P10655889063591172262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A083685 (n + 1)).toNat * A222251 (A057300 n).toNat
+
+end
+
+end A302544.P10655889063591172262
 
 /-!
 # A302545: Number of non-isomorphic multiset partitions of weight n with no singletons.

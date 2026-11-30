@@ -2914,6 +2914,57 @@ end
 end A306135.P10367879569619014272
 
 /-!
+# A306136: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 0, 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A306136, there is no canonical definition to state claims against.
+-/
+
+/-! ## A306136.P14193953327754672743
+
+`A317271(A010894(n)!+n)`
+-/
+
+namespace A306136.P14193953327754672743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317271 (Nat.factorial (A010894 (n + 21)).toNat + n)
+
+end
+
+end A306136.P14193953327754672743
+
+/-! ## A306136.P13427249675743539849
+
+`A317271(n+1)^A062513(n+2)`
+-/
+
+namespace A306136.P13427249675743539849
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A317271 (n + 1) : ℚ) ^ (A062513 (n + 2) : ℤ)
+
+end
+
+end A306136.P13427249675743539849
+
+/-! ## A306136.P13941213287597488816
+
+`A317271(n+1)%A118544(n+1)`
+-/
+
+namespace A306136.P13941213287597488816
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A317271 (n + 1)) (A118544 (n + 1))
+
+end
+
+end A306136.P13941213287597488816
+
+/-!
 # A306137: Number of nXn 0..1 arrays with every element unequal to 1, 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
 
 The programs for A306137, there is no canonical definition to state claims against.

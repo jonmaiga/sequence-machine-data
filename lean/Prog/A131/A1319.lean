@@ -4743,6 +4743,222 @@ end
 end A131929.P1395653342998955313
 
 /-!
+# A131930: Numbers k such that the decimal representation of k contains at least one prime factor of k.
+
+The programs for A131930, there is no canonical definition to state claims against.
+-/
+
+/-! ## A131930.P17258431217686775750
+
+`lt[A010051(A071562(n+1)²), A131929(n+1)]+1`
+-/
+
+namespace A131930.P17258431217686775750
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A071562 (n + 1) ^ 2).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
+
+end
+
+end A131930.P17258431217686775750
+
+/-! ## A131930.P11748820298827699858
+
+`lt[A010051(A319630(2*n+3)²), A131929(n+1)]+1`
+-/
+
+namespace A131930.P11748820298827699858
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A319630 (2 * n + 3) ^ 2).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
+
+end
+
+end A131930.P11748820298827699858
+
+/-! ## A131930.P12482217289072411454
+
+`lt[A010051(A001844(2*n)+1), A131929(n+1)]+1`
+-/
+
+namespace A131930.P12482217289072411454
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A001844 (2 * n) + 1).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
+
+end
+
+end A131930.P12482217289072411454
+
+/-! ## A131930.P14710860110859468062
+
+`lt[A079208(2*n)/12, A131929(n+1)]+1`
+-/
+
+namespace A131930.P14710860110859468062
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A079208 (2 * n) : ℚ) / 12
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℚ)) n + 1
+
+end
+
+end A131930.P14710860110859468062
+
+/-! ## A131930.P13591400763531277354
+
+`eq[A057427(A108773(n)+1), A131929(n+1)]+1`
+-/
+
+namespace A131930.P13591400763531277354
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A108773 n + 1).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n + 1
+
+end
+
+end A131930.P13591400763531277354
+
+/-! ## A131930.P2364261315780333177
+
+`eq[A057427(A279421(2*n+3)), A131929(n+1)]+1`
+-/
+
+namespace A131930.P2364261315780333177
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A279421 (2 * n + 3)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n + 1
+
+end
+
+end A131930.P2364261315780333177
+
+/-! ## A131930.P12991589121629947115
+
+`lt[2/(A107956(n)-A326547(n)), A131929(n+1)]+1`
+-/
+
+namespace A131930.P12991589121629947115
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  2 / (A107956 n - A326547 n : ℚ)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℚ)) n + 1
+
+end
+
+end A131930.P12991589121629947115
+
+/-! ## A131930.P9928868974321723680
+
+`lt[A010051(A054353(2*(n+1))²), A131929(n+1)]+1`
+-/
+
+namespace A131930.P9928868974321723680
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A054353 (2 * (n + 1)) ^ 2).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
+
+end
+
+end A131930.P9928868974321723680
+
+/-! ## A131930.P7835654207890730126
+
+`eq[A057427(A226833(n+1)), A131929(n+1)]+1`
+-/
+
+namespace A131930.P7835654207890730126
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A226833 (n + 1)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n + 1
+
+end
+
+end A131930.P7835654207890730126
+
+/-! ## A131930.P16985489760292513761
+
+`lt[A010051(A309834(n)+4), A131929(n+1)]+1`
+-/
+
+namespace A131930.P16985489760292513761
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A309834 n + 4).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131929 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n + 1
+
+end
+
+end A131930.P16985489760292513761
+
+/-!
 # A131933: a(n) = A056866(n)/4.
 
 The programs for A131933, there is no canonical definition to state claims against.

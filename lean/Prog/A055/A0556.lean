@@ -2907,6 +2907,30 @@ def P17096634322746999429.Spec : Prop :=
 end A055622
 
 /-!
+# A055623: First occurrence of run of primes congruent to 1 mod 4 of exactly length n.
+
+The programs for A055623, there is no canonical definition to state claims against.
+-/
+
+/-! ## A055623.P13698735369881062274
+
+`A057624((n+1)^∑{p}[n+1, gcd(n, #)])`
+-/
+
+namespace A055623.P13698735369881062274
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057624 ((n + 1) ^ (∑ p ∈ Nat.primeFactors (f1 n), Nat.gcd n p))
+
+end
+
+end A055623.P13698735369881062274
+
+/-!
 # A055628: Primes p whose period of the reciprocal 1/p is (p-1)/3.
 
 The programs for A055628, there is no canonical definition to state claims against.
@@ -6907,6 +6931,105 @@ theorem P957885938962698107.correct : P957885938962698107.Spec := by
   first | ring1 | ((try field_simp); ring_nf)
 
 end A055642
+
+/-!
+# A055643: Babylonian numbers: integers in base 60 with each sexagesimal digit represented by 2 decimal digits, leading zeros omitted.
+
+The programs for A055643, there is no canonical definition to state claims against.
+-/
+
+/-! ## A055643.P3439929404648416651
+
+`A000035(A278484(n))+A257847(A262079(n+1))+n`
+-/
+
+namespace A055643.P3439929404648416651
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A278484 n).toNat + (A257847 (A262079 (n + 1)).toNat + (n : ℤ))
+
+end
+
+end A055643.P3439929404648416651
+
+/-! ## A055643.P9817723108373829915
+
+`A257847(A262079(n+1))+n%A037917(3*n+2)`
+-/
+
+namespace A055643.P9817723108373829915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257847 (A262079 (n + 1)).toNat + Int.tmod (n : ℤ) (A037917 (3 * n + 2))
+
+end
+
+end A055643.P9817723108373829915
+
+/-! ## A055643.P2267745468693041482
+
+`A257847(A262079(n+1))+A159335(∑[n])`
+-/
+
+namespace A055643.P2267745468693041482
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257847 (A262079 (n + 1)).toNat + A159335 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A055643.P2267745468693041482
+
+/-! ## A055643.P9960441264725748239
+
+`A257847(A262079(n+1))%A325676(n)+n`
+-/
+
+namespace A055643.P9960441264725748239
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A257847 (A262079 (n + 1)).toNat) (A325676 n) + (n : ℤ)
+
+end
+
+end A055643.P9960441264725748239
+
+/-! ## A055643.P5668282383740580541
+
+`A257847(A262079(n+1))+A000194(n²)`
+-/
+
+namespace A055643.P5668282383740580541
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257847 (A262079 (n + 1)).toNat + A000194 (n ^ 2)
+
+end
+
+end A055643.P5668282383740580541
+
+/-! ## A055643.P5554959812353548782
+
+`A257847(A262079(n+1))+A000007((n+1)²)+n`
+-/
+
+namespace A055643.P5554959812353548782
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257847 (A262079 (n + 1)).toNat + (A000007 ((n + 1) ^ 2) + (n : ℤ))
+
+end
+
+end A055643.P5554959812353548782
 
 /-!
 # A055644: Integers in base 20 with each base 20 digit represented by 2 decimal digits.

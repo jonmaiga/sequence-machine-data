@@ -11063,6 +11063,27 @@ theorem P13718448671311095032.correct : P13718448671311095032.Spec := by
 end A073174
 
 /-!
+# A073176: First n-digit prime in the concatenation of odd integers allowing leading zeros.
+
+The programs for A073176, there is no canonical definition to state claims against.
+-/
+
+/-! ## A073176.P9216545452808629458
+
+`A000265(A073428(n+1))`
+-/
+
+namespace A073176.P9216545452808629458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A073428 (n + 1)).toNat
+
+end
+
+end A073176.P9216545452808629458
+
+/-!
 # A073177: (n-th digit of Pi) times (n-th digit of e).
 
 The programs for A073177, there is no canonical definition to state claims against.

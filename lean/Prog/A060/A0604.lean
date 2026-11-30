@@ -74,6 +74,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -97,6 +98,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -6616,6 +6618,87 @@ def P18174280831205192745.Spec : Prop :=
   ∀ n, P18174280831205192745.a n = A060453 (n + 1)
 
 end A060453
+
+/-!
+# A060454: Consider the line segment in R^n from the origin to the point v = (1,4,9,...,n^2); let d = squared distance to this line from the closest point of Z^n (excluding the endpoints). Sequence gives d times v.v.
+
+The programs for A060454, there is no canonical definition to state claims against.
+-/
+
+/-! ## A060454.P13035799987633760763
+
+`A060452(n+2)%(A093472(n)^3)`
+-/
+
+namespace A060454.P13035799987633760763
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A060452 (n + 2)) (A093472 n ^ 3)
+
+end
+
+end A060454.P13035799987633760763
+
+/-! ## A060454.P13722392510190412659
+
+`A060452(n+2)+A000038(A283613(n))`
+-/
+
+namespace A060454.P13722392510190412659
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060452 (n + 2) + A000038 (A283613 n).toNat
+
+end
+
+end A060454.P13722392510190412659
+
+/-! ## A060454.P4946383686849423962
+
+`A060452(n+2)%A005897(A008527(n))`
+-/
+
+namespace A060454.P4946383686849423962
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A060452 (n + 2)) (A005897 (A008527 n).toNat)
+
+end
+
+end A060454.P4946383686849423962
+
+/-! ## A060454.P15619065558820638433
+
+`A060452(n+2)+A000038(A032581(n+3))`
+-/
+
+namespace A060454.P15619065558820638433
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060452 (n + 2) + A000038 (A032581 (n + 3)).toNat
+
+end
+
+end A060454.P15619065558820638433
+
+/-! ## A060454.P2652226779519628443
+
+`A014577(A056798(n+1))*A060452(n+2)`
+-/
+
+namespace A060454.P2652226779519628443
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014577 (A056798 (n + 1)).toNat * A060452 (n + 2)
+
+end
+
+end A060454.P2652226779519628443
 
 /-!
 # A060455: 7th-order Fibonacci numbers with a(0)=...=a(6)=1.

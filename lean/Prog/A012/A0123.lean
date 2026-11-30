@@ -30,6 +30,7 @@ import Seq.B003.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
+import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
@@ -40,8 +41,8 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -201,6 +202,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012304.P13335309557412754557
+
+/-!
+# A012305: Expansion of e.g.f. arcsin(arcsin(x)*log(x+1)).
+
+The programs for A012305, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012305.P5838330475145690030
+
+`A012309(n)%A174250(n+1)`
+-/
+
+namespace A012305.P5838330475145690030
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A012309 n) (A174250 (n + 1))
+
+end
+
+end A012305.P5838330475145690030
 
 /-!
 # A012306: Expansion of e.g.f. tan(arcsin(x) * log(x+1)).
@@ -821,6 +843,27 @@ end
 end A012331.P7489676961980248741
 
 /-!
+# A012332: cos(arcsin(x)*sin(x))=1-12/4!*x^4-560/8!*x^8-120960/10!*x^10...
+
+The programs for A012332, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012332.P15865693272084420282
+
+`A012455(n)^(3^n)^and(1, n)`
+-/
+
+namespace A012332.P15865693272084420282
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A012455 n ^ (3 ^ n) ^ Nat.land 1 n
+
+end
+
+end A012332.P15865693272084420282
+
+/-!
 # A012333: sinh(arcsin(x)*sin(x))=2/2!*x^2+160/6!*x^6+1344/8!*x^8+216448/10!*x^10...
 
 The programs for A012333, there is no canonical definition to state claims against.
@@ -903,6 +946,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012339.P14713573774180107951
+
+/-!
+# A012340: exp(arcsin(x)*arcsin(x))=1+2/2!*x^2+20/4!*x^4+488/6!*x^6+22416/8!*x^8...
+
+The programs for A012340, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012340.P4238443717080576413
+
+`A000027(A012349(n)+A012341(n))`
+-/
+
+namespace A012340.P4238443717080576413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A012349 n + A012341 n).toNat
+
+end
+
+end A012340.P4238443717080576413
 
 /-!
 # A012341: arcsin(arcsin(x)*arcsin(x))=2/2!*x^2+8/4!*x^4+248/6!*x^6+11328/8!*x^8...
@@ -1311,6 +1375,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012373.P12630336667147939715
+
+/-!
+# A012378: tan(tan(x)*arcsin(x))=2/2!*x^2+12/4!*x^4+430/6!*x^6+26040/8!*x^8...
+
+The programs for A012378, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012378.P3186128399035427980
+
+`A300234(A012383(n)+1)`
+-/
+
+namespace A012378.P3186128399035427980
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300234 (A012383 n + 1).toNat
+
+end
+
+end A012378.P3186128399035427980
 
 /-!
 # A012379: Expansion of e.g.f. cos(tan(x)*arcsin(x)) (even powers only).

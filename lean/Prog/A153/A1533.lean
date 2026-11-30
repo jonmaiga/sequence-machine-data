@@ -8352,6 +8352,87 @@ def P14955325180868412572.Spec : Prop :=
 end A153340
 
 /-!
+# A153341: Triangle read by rows, A065941 * A007318.
+
+The programs for A153341, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153341.P14901435836847667187
+
+`A071542(A121574(n))+A000007(A000712(n))`
+-/
+
+namespace A153341.P14901435836847667187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071542 (A121574 n).toNat + A000007 (A000712 n).toNat
+
+end
+
+end A153341.P14901435836847667187
+
+/-! ## A153341.P2826152595055172243
+
+`A000035(A159047(n+1))*A071542(A121574(n))`
+-/
+
+namespace A153341.P2826152595055172243
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A159047 (n + 1)).toNat * A071542 (A121574 n).toNat
+
+end
+
+end A153341.P2826152595055172243
+
+/-! ## A153341.P6285715267769670953
+
+`and(A000203(2^n), A071542(A121574(n)))`
+-/
+
+namespace A153341.P6285715267769670953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A000203 (2 ^ n)) (A071542 (A121574 n).toNat)
+
+end
+
+end A153341.P6285715267769670953
+
+/-! ## A153341.P11109981741149525333
+
+`A071542(A121574(n))^A001221(A000079(n))`
+-/
+
+namespace A153341.P11109981741149525333
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A071542 (A121574 n).toNat : ℚ) ^ (A001221 (A000079 n).toNat : ℤ)
+
+end
+
+end A153341.P11109981741149525333
+
+/-! ## A153341.P11827958618102660161
+
+`A071542(A121574(n))%A000040(A048573(n))`
+-/
+
+namespace A153341.P11827958618102660161
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A071542 (A121574 n).toNat) (A000040 (A048573 n).toNat)
+
+end
+
+end A153341.P11827958618102660161
+
+/-!
 # A153342: Binomial transform of triangle A046854 (shifted).
 
 The programs for A153342, the canonical program `A153342.P13411374878313049971` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A153342 has offset 0).

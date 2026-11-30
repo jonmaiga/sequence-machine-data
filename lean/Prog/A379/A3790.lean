@@ -70,6 +70,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -101,6 +102,75 @@ import SequenceMachineLib.Triangle
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A379001: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(i) = A046523(j), v_2(i) = v_2(j), v_3(i) = v_3(j) and v_5(i) = v_5(j), for all i, j, where v_2 (A007814), v_3 (A007949) and v_5 (A112765) give the 2-, 3- and 5-adic valuations of n respectively.
+
+The programs for A379001, there is no canonical definition to state claims against.
+-/
+
+/-! ## A379001.P4191141440423092342
+
+`A007966(A379000(n+1)²)`
+-/
+
+namespace A379001.P4191141440423092342
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007966 (A379000 (n + 1) ^ 2).toNat
+
+end
+
+end A379001.P4191141440423092342
+
+/-! ## A379001.P16872084894348206060
+
+`A379000(n+1)%record[A360458(n+1)]`
+-/
+
+namespace A379001.P16872084894348206060
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A360458 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A379000 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A379001.P16872084894348206060
+
+/-! ## A379001.P14371478964670858262
+
+`A379000(n+1)+A000007(A003271(n))`
+-/
+
+namespace A379001.P14371478964670858262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379000 (n + 1) + A000007 (A003271 n).toNat
+
+end
+
+end A379001.P14371478964670858262
+
+/-! ## A379001.P5566637788036490829
+
+`A379000(n+1)+A000038(A117265(n))`
+-/
+
+namespace A379001.P5566637788036490829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379000 (n + 1) + A000038 (A117265 n).toNat
+
+end
+
+end A379001.P5566637788036490829
 
 /-!
 # A379002: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(i) = A046523(j) and A112765(i) = A112765(j), for all i, j, where A046523 gives the least representative of the prime signature of n and A112765 gives the 5-adic valuation of n.
@@ -3156,6 +3226,27 @@ def P9106666018172607119.Spec : Prop :=
 end A379034
 
 /-!
+# A379035: Number of intervals in the lattice of Schroeder paths of length 2*n.
+
+The programs for A379035, there is no canonical definition to state claims against.
+-/
+
+/-! ## A379035.P7867671171048052129
+
+`A137564(A386613(n)+A161688(n))`
+-/
+
+namespace A379035.P7867671171048052129
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137564 (A386613 n + A161688 n).toNat
+
+end
+
+end A379035.P7867671171048052129
+
+/-!
 # A379036: Indices of zeros in binary concatenation of primes.
 
 The programs for A379036, there is no canonical definition to state claims against.
@@ -5215,6 +5306,87 @@ end
 end A379065.P10924888649848381066
 
 /-!
+# A379066: Indices in A377091 where there is a record upward jump from a negative term to a positive term.
+
+The programs for A379066, there is no canonical definition to state claims against.
+-/
+
+/-! ## A379066.P15639566544312071786
+
+`A379788(n+1)-A057427(A028660(n))`
+-/
+
+namespace A379066.P15639566544312071786
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379788 (n + 1) - A057427 (A028660 n).toNat
+
+end
+
+end A379066.P15639566544312071786
+
+/-! ## A379066.P1473634582698258609
+
+`A379788(n+1)-A288120(A121412(n))`
+-/
+
+namespace A379066.P1473634582698258609
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379788 (n + 1) - A288120 (A121412 n).toNat
+
+end
+
+end A379066.P1473634582698258609
+
+/-! ## A379066.P9026745456289074562
+
+`A379788(n+1)-A351202(A118751(n))`
+-/
+
+namespace A379066.P9026745456289074562
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379788 (n + 1) - A351202 (A118751 n).toNat
+
+end
+
+end A379066.P9026745456289074562
+
+/-! ## A379066.P2354502831777244695
+
+`A379788(n+1)+A008683(A000043(n+1))`
+-/
+
+namespace A379066.P2354502831777244695
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379788 (n + 1) + A008683 (A000043 (n + 1)).toNat
+
+end
+
+end A379066.P2354502831777244695
+
+/-! ## A379066.P16767355722916746771
+
+`A379788(n+1)+A008683(A126721(n+1))`
+-/
+
+namespace A379066.P16767355722916746771
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379788 (n + 1) + A008683 (A126721 (n + 1)).toNat
+
+end
+
+end A379066.P16767355722916746771
+
+/-!
 # A379067: Smallest missing positive number after A377091(n) has been found.
 
 The programs for A379067, there is no canonical definition to state claims against.
@@ -7249,6 +7421,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A379085.P212697133791606216
+
+/-!
+# A379086: a(n) = Sum_{k=0..floor(n/2)} binomial(3*n+k-1,k) * binomial(3*n+k,n-2*k).
+
+The programs for A379086, there is no canonical definition to state claims against.
+-/
+
+/-! ## A379086.P4614451536254290961
+
+`A028310(A257675(n))`
+-/
+
+namespace A379086.P4614451536254290961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A257675 n).toNat
+
+end
+
+end A379086.P4614451536254290961
 
 /-!
 # A379087: a(n) = Sum_{k=0..floor(n/3)} binomial(3*n+k-1,k) * binomial(3*n+k,n-3*k).

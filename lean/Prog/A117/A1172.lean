@@ -9580,6 +9580,87 @@ end
 end A117278.P1452026207143659304
 
 /-!
+# A117279: Triangle read by rows: T(n,k) is number of labeled bipartite graphs with n nodes and k edges.
+
+The programs for A117279, there is no canonical definition to state claims against.
+-/
+
+/-! ## A117279.P9303833706892162423
+
+`A396974(n)%A396967(n+3)`
+-/
+
+namespace A117279.P9303833706892162423
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A396974 n) (A396967 (n + 3))
+
+end
+
+end A117279.P9303833706892162423
+
+/-! ## A117279.P11667368162365728414
+
+`A396974(n)+A007814(A118190(n))`
+-/
+
+namespace A117279.P11667368162365728414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A396974 n + A007814 (A118190 n).toNat
+
+end
+
+end A117279.P11667368162365728414
+
+/-! ## A117279.P6573135007216628280
+
+`A396974(n)+A235127(A022172(n))`
+-/
+
+namespace A117279.P6573135007216628280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A396974 n + A235127 (A022172 n).toNat
+
+end
+
+end A117279.P6573135007216628280
+
+/-! ## A117279.P7997920247557873871
+
+`A396974(n)+A318468(A000079(n))`
+-/
+
+namespace A117279.P7997920247557873871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A396974 n + A318468 (A000079 n).toNat
+
+end
+
+end A117279.P7997920247557873871
+
+/-! ## A117279.P3751667912294275188
+
+`A396974(n)%A228302(A022166(n))`
+-/
+
+namespace A117279.P3751667912294275188
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A396974 n) (A228302 (A022166 n).toNat)
+
+end
+
+end A117279.P3751667912294275188
+
+/-!
 # A117280: a(n) = n^r(n), where r(n) is the digital root of n.
 
 The programs for A117280, the canonical program `A117280.P17097251739463287571` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A117280 has offset 0).

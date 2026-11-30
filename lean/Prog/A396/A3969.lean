@@ -1577,6 +1577,90 @@ end
 end A396934.P6988186604727024524
 
 /-!
+# A396936: A knight starts at the origin on an infinite chessboard. In each step, it makes a knight's move to the unvisited point closest to the origin, avoiding steps that inevitably lead to a dead end at some point in the future. See comments for how ties are resolved. a(n) is the x-coordinate of the knight after the n-th step.
+
+The programs for A396936, there is no canonical definition to state claims against.
+-/
+
+/-! ## A396936.P7637678326937104638
+
+`A324606(A004918(n+2))`
+-/
+
+namespace A396936.P7637678326937104638
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A324606 (A004918 (n + 2)).toNat
+
+end
+
+end A396936.P7637678326937104638
+
+/-! ## A396936.P5876390287433617216
+
+`A324606(n+1)^A157149(n)`
+-/
+
+namespace A396936.P5876390287433617216
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A324606 (n + 1) : ℚ) ^ (A157149 n : ℤ)
+
+end
+
+end A396936.P5876390287433617216
+
+/-! ## A396936.P8091780832367521167
+
+`A324606(n+1)^∑[A390736(n)]`
+-/
+
+namespace A396936.P8091780832367521167
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390736 n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A324606 (n + 1) : ℚ) ^ (∑ j ∈ Finset.range (n + 1), f1 j : ℤ)
+
+end
+
+end A396936.P8091780832367521167
+
+/-! ## A396936.P18035380710207286238
+
+`A324606(n+1)^A210545((n+1)²)`
+-/
+
+namespace A396936.P18035380710207286238
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A324606 (n + 1) : ℚ) ^ (A210545 ((n + 1) ^ 2) : ℤ)
+
+end
+
+end A396936.P18035380710207286238
+
+/-! ## A396936.P4512280642935099667
+
+`A324606(n+1)^A223511(2*n+1)`
+-/
+
+namespace A396936.P4512280642935099667
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A324606 (n + 1) : ℚ) ^ (A223511 (2 * n + 1) : ℤ)
+
+end
+
+end A396936.P4512280642935099667
+
+/-!
 # A396938: a(1) = 1, a(n) = Product_{i=1..omega(n)} prime(i)^(m_i-1), with n = Product_{i=1..omega(n)} p_i^m_i, omega = A001221, and p_i < p_(i+1).
 
 The programs for A396938, there is no canonical definition to state claims against.

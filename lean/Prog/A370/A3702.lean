@@ -3482,6 +3482,42 @@ end
 end A370246.P1200321195459969890
 
 /-!
+# A370247: Coefficient of x^n in the expansion of ( 1/(1-x)^2 * (1+x^3) )^n.
+
+The programs for A370247, there is no canonical definition to state claims against.
+-/
+
+/-! ## A370247.P13370182840174296513
+
+`A028310(A370273(n))`
+-/
+
+namespace A370247.P13370182840174296513
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A370273 n).toNat
+
+end
+
+end A370247.P13370182840174296513
+
+/-! ## A370247.P12397908506390325965
+
+`A004526(2*A370273(n))`
+-/
+
+namespace A370247.P12397908506390325965
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (2 * A370273 n).toNat
+
+end
+
+end A370247.P12397908506390325965
+
+/-!
 # A370248: Coefficient of x^n in the expansion of ( 1/(1-x) * (1+x^3)^2 )^n.
 
 The programs for A370248, there is no canonical definition to state claims against.

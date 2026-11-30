@@ -73,6 +73,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
@@ -6767,6 +6768,42 @@ def P6453597043298742767.Spec : Prop :=
   ∀ n, (P6453597043298742767.a n : ℤ) = A094743 (n + 1)
 
 end A094743
+
+/-!
+# A094744: Rearrangement of primes so that sum of the absolute value of the successive differences is also a prime.
+
+The programs for A094744, there is no canonical definition to state claims against.
+-/
+
+/-! ## A094744.P518466611639487238
+
+`A028864(A191672(n+1)%A101451(n+1))`
+-/
+
+namespace A094744.P518466611639487238
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028864 (Int.tmod (A191672 (n + 1)) (A101451 (n + 1))).toNat
+
+end
+
+end A094744.P518466611639487238
+
+/-! ## A094744.P12628559068606105805
+
+`A028864(A191672(n+1))%A094745(A028864(n+1))`
+-/
+
+namespace A094744.P12628559068606105805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028864 (A191672 (n + 1)).toNat) (A094745 (A028864 (n + 1)).toNat)
+
+end
+
+end A094744.P12628559068606105805
 
 /-!
 # A094745: Primes arising as the partial sums of the successive differences in A094744.

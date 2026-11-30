@@ -7516,6 +7516,45 @@ end
 end A104759.P11089221702631838998
 
 /-!
+# A104760: Smallest semiprime containing exactly n 7's.
+
+The programs for A104760, there is no canonical definition to state claims against.
+-/
+
+/-! ## A104760.P2049129121262472701
+
+`A106662(n+1)^C(n, 6)!`
+-/
+
+namespace A104760.P2049129121262472701
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106662 (n + 1) ^ Nat.factorial (Nat.choose n 6)
+
+end
+
+end A104760.P2049129121262472701
+
+/-! ## A104760.P3370476861481972450
+
+`A106662(A143796(∑[n]))`
+-/
+
+namespace A104760.P3370476861481972450
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106662 (A143796 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A104760.P3370476861481972450
+
+/-!
 # A104762: Triangle read by rows: row n contains first n nonzero Fibonacci numbers in decreasing order.
 
 The programs for A104762, the canonical program `A104762.P3269042206724362753` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104762 has offset 1).

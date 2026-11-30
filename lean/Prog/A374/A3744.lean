@@ -5696,6 +5696,57 @@ def P11734081389850316353.Spec : Prop :=
 end A374461
 
 /-!
+# A374463: Numbers k such that the odd parts of sigma(k) and A064989(k) are equal, where A064989 shifts the prime factorization one step towards lower primes, and sigma is the sum of divisors function.
+
+The programs for A374463, there is no canonical definition to state claims against.
+-/
+
+/-! ## A374463.P4373617059598196473
+
+`A003961(A374464(n+1)%A000215(n))`
+-/
+
+namespace A374463.P4373617059598196473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003961 (Int.tmod (A374464 (n + 1)) (A000215 n)).toNat
+
+end
+
+end A374463.P4373617059598196473
+
+/-! ## A374463.P17359413041108622054
+
+`A003961(A374464(n+1))%A351448(3*n+5)`
+-/
+
+namespace A374463.P17359413041108622054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A003961 (A374464 (n + 1)).toNat) (A351448 (3 * n + 5))
+
+end
+
+end A374463.P17359413041108622054
+
+/-! ## A374463.P10168549659998119736
+
+`A003961(A374464(n+1)^A266499(n))`
+-/
+
+namespace A374463.P10168549659998119736
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003961 (SequenceMachineLib.roundAway ((A374464 (n + 1) : ℚ) ^ (A266499 n : ℤ))).toNat
+
+end
+
+end A374463.P10168549659998119736
+
+/-!
 # A374464: Numbers k such that the odd parts of k and sigma(A003961(k)) are equal, where A003961 is fully multiplicative function with a(prime(i)) = prime(i+1), and sigma is the sum of divisors function.
 
 The programs for A374464, there is no canonical definition to state claims against.

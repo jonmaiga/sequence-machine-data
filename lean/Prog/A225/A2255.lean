@@ -93,7 +93,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -4188,6 +4187,64 @@ def P2272845599396927723.Spec : Prop :=
   ∀ n, (P2272845599396927723.a n : ℤ) = A225534 (n + 1)
 
 end A225534
+
+/-!
+# A225535: Numbers whose cubed digits sum to a cube, and have more than one nonzero digit.
+
+The programs for A225535, there is no canonical definition to state claims against.
+-/
+
+/-! ## A225535.P12310415688983257886
+
+`A255408(A254960(n+10))`
+-/
+
+namespace A225535.P12310415688983257886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255408 (A254960 (n + 10)).toNat
+
+end
+
+end A225535.P12310415688983257886
+
+/-! ## A225535.P9977801663226298353
+
+`∩[A254960(n+1), A288353(n+1)]`
+-/
+
+namespace A225535.P9977801663226298353
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254960 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288353 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A225535.P9977801663226298353
+
+/-! ## A225535.P15961730078241868019
+
+`A254960(A062399(n)+10)`
+-/
+
+namespace A225535.P15961730078241868019
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254960 (A062399 n + 10).toNat
+
+end
+
+end A225535.P15961730078241868019
 
 /-!
 # A225536: Numbers of triples {x, y, z} such that z >= y > 1 and prime(x) + prime(y) * prime(z) = 2^n.

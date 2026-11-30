@@ -79,6 +79,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -1174,6 +1175,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A328112.P16465932309624049491
+
+/-!
+# A328113: Lexicographically earliest infinite sequence such that a(i) = a(j) => A327963(i) = A327963(j) for all i, j.
+
+The programs for A328113, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328113.P11431947904749196012
+
+`A389896(A300833(n+1))%A158035(A014752(n+1))`
+-/
+
+namespace A328113.P11431947904749196012
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A389896 (A300833 (n + 1)).toNat) (A158035 (A014752 (n + 1)).toNat)
+
+end
+
+end A328113.P11431947904749196012
+
+/-! ## A328113.P1869788682579522442
+
+`A389896(A305895(n+1))%A034012(A001462(n+5))`
+-/
+
+namespace A328113.P1869788682579522442
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A389896 (A305895 (n + 1)).toNat) (A034012 (A001462 (n + 5)).toNat)
+
+end
+
+end A328113.P1869788682579522442
+
+/-! ## A328113.P13827158953568000697
+
+`A389896(A300833(n+1)%A080558(n))`
+-/
+
+namespace A328113.P13827158953568000697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389896 (Int.tmod (A300833 (n + 1)) (A080558 n)).toNat
+
+end
+
+end A328113.P13827158953568000697
 
 /-!
 # A328114: Maximal digit value used when n is written in primorial base (cf. A049345).
@@ -3606,6 +3658,61 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A328142.P6703848323764285181
+
+/-!
+# A328144: Orders of cubic (i.e., trivalent, 3-regular) distance-transitive connected graphs, from smallest to largest, with duplications when there exist multiple graphs with the same order.
+
+The programs for A328144, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328144.P15099245212530172961
+
+`A327888(n+1)+char[12]`
+-/
+
+namespace A328144.P15099245212530172961
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  12
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327888 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A328144.P15099245212530172961
+
+/-! ## A328144.P15225826534763687098
+
+`A327888(A004186(n)+1)`
+-/
+
+namespace A328144.P15225826534763687098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327888 (A004186 n + 1).toNat
+
+end
+
+end A328144.P15225826534763687098
+
+/-! ## A328144.P1606021348454174201
+
+`A291179(A327888(n+1)+1)`
+-/
+
+namespace A328144.P1606021348454174201
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A291179 (A327888 (n + 1) + 1).toNat
+
+end
+
+end A328144.P1606021348454174201
 
 /-!
 # A328146: Numbers k such that binomial(d(i),d(j)) = k for some proper divisors d(i) > d(j) of k.

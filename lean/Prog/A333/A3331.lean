@@ -4109,6 +4109,42 @@ end
 end A333149.P5130738154159923752
 
 /-!
+# A333150: Number of strict compositions of n whose non-adjacent parts are strictly decreasing.
+
+The programs for A333150, there is no canonical definition to state claims against.
+-/
+
+/-! ## A333150.P7074263861407128694
+
+`A239086(A342343(n)-A326592(n))`
+-/
+
+namespace A333150.P7074263861407128694
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239086 (A342343 n - A326592 n).toNat
+
+end
+
+end A333150.P7074263861407128694
+
+/-! ## A333150.P1209938046631174049
+
+`A269394(A342343(n)-A326592(n))`
+-/
+
+namespace A333150.P1209938046631174049
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A269394 (A342343 n - A326592 n).toNat
+
+end
+
+end A333150.P1209938046631174049
+
+/-!
 # A333152: G.f.: Sum_{k>=1} (k^4 * x^(k^2) / Product_{j=1..k} (1 - x^j)).
 
 The programs for A333152, there is no canonical definition to state claims against.
@@ -8790,6 +8826,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333179.P16138559089769586810
+
+/-!
+# A333180: G.f.: Sum_{k>=1} (k * x^(k^2) * Product_{j=1..k} (1 + x^j)).
+
+The programs for A333180, there is no canonical definition to state claims against.
+-/
+
+/-! ## A333180.P12706070721379731564
+
+`A333181(A028392(n))+A000007(A025065(2*n))`
+-/
+
+namespace A333180.P12706070721379731564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333181 (A028392 n).toNat + A000007 (A025065 (2 * n)).toNat
+
+end
+
+end A333180.P12706070721379731564
+
+/-! ## A333180.P12120089414076359980
+
+`A333181(A028392(n))+A000007(A272402(n+1))`
+-/
+
+namespace A333180.P12120089414076359980
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333181 (A028392 n).toNat + A000007 (A272402 (n + 1)).toNat
+
+end
+
+end A333180.P12120089414076359980
 
 /-!
 # A333181: G.f.: Sum_{k>=1} (k * x^(k*(k+1)) * Product_{j=1..k} (1 + x^j)).

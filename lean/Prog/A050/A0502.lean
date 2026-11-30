@@ -82,7 +82,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -92,6 +91,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -7309,6 +7309,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A050266.P3196248959921070730
+
+/-!
+# A050267: Primes or negative values of primes in the sequence b(n) = 47*n^2 - 1701*n + 10181, n >= 0.
+
+The programs for A050267, there is no canonical definition to state claims against.
+-/
+
+/-! ## A050267.P12275941899187417321
+
+`A128878(A000005(5^n))`
+-/
+
+namespace A050267.P12275941899187417321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128878 (A000005 (5 ^ n)).toNat
+
+end
+
+end A050267.P12275941899187417321
+
+/-! ## A050267.P5391552457050316684
+
+`A128878(n+1)+A000122(A008776(n))`
+-/
+
+namespace A050267.P5391552457050316684
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A128878 (n + 1) + A000122 (A008776 n).toNat
+
+end
+
+end A050267.P5391552457050316684
 
 /-!
 # A050268: Primes of the form 36*k^2 - 810*k + 2753, listed in order of increasing parameter k >= 0.

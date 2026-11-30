@@ -3693,6 +3693,12 @@ namespace A099325
 def P10334923368546963809.Spec : Prop :=
   ∀ n, P10334923368546963809.a n = A099325 n
 
+theorem P10334923368546963809.correct : P10334923368546963809.Spec := by
+  intro n
+  simp only [A099325, Nat.add_sub_cancel, A099325.P10334923368546963809.a, A099325.P12936310421759002979.f1, A099325.P12936310421759002979.a, A001787, A001787.P15038746391147746720.a, A099326, A099326.P18251766925370423032.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A099325
 
 /-! ## A099325.P7533704809105075686
@@ -3904,6 +3910,12 @@ namespace A099326
 def P15295683781240185783.Spec : Prop :=
   ∀ n, P15295683781240185783.a n = A099326 n
 
+theorem P15295683781240185783.correct : P15295683781240185783.Spec := by
+  intro n
+  simp only [A099326, Nat.add_sub_cancel, A099326.P15295683781240185783.a, A099326.P18251766925370423032.a, A000079, A000079.P10855139691139572931.a, A001787, A001787.P15038746391147746720.a, A099325, A099325.P12936310421759002979.f1, A099325.P12936310421759002979.a, A189391, A189391.P15865450611382863579.f1, A189391.P15865450611382863579.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A099326
 
 /-! ## A099326.P4048999024711244311
@@ -3926,6 +3938,12 @@ namespace A099326
 /-- `A099325(n)+A206603(n)+A189391(n)` -/
 def P4048999024711244311.Spec : Prop :=
   ∀ n, P4048999024711244311.a n = A099326 n
+
+theorem P4048999024711244311.correct : P4048999024711244311.Spec := by
+  intro n
+  simp only [A099326, Nat.add_sub_cancel, A099326.P4048999024711244311.a, A099326.P18251766925370423032.a, A001787, A001787.P15038746391147746720.a, A099325, A099325.P12936310421759002979.f1, A099325.P12936310421759002979.a, A189391, A189391.P15865450611382863579.f1, A189391.P15865450611382863579.a, A206603, A206603.P3063521816794991771.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A099326
 
@@ -11782,6 +11800,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A099384.P4404621638169034269
+
+/-!
+# A099385: Number of partitions of 2*n into minimal numbers.
+
+The programs for A099385, there is no canonical definition to state claims against.
+-/
+
+/-! ## A099385.P17084726960471322888
+
+`A099383(2*n)%p?[A007664(n)]`
+-/
+
+namespace A099385.P17084726960471322888
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007664 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A099383 (2 * n)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A099385.P17084726960471322888
+
+/-! ## A099385.P12187447070050360082
+
+`A099383(2*n)*A210501(A275043(n))`
+-/
+
+namespace A099385.P12187447070050360082
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A099383 (2 * n) * A210501 (A275043 n).toNat
+
+end
+
+end A099385.P12187447070050360082
+
+/-! ## A099385.P17404395010787829602
+
+`A099383(2*n+1)+A000122(A086120(n+1))`
+-/
+
+namespace A099385.P17404395010787829602
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A099383 (2 * n + 1) + A000122 (A086120 (n + 1)).toNat
+
+end
+
+end A099385.P17404395010787829602
+
+/-! ## A099385.P13575429416401212041
+
+`gcd(A099383(2*n), A394400(A188999(2*n+5)))`
+-/
+
+namespace A099385.P13575429416401212041
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A099383 (2 * n)) (A394400 (A188999 (2 * n + 5)).toNat)
+
+end
+
+end A099385.P13575429416401212041
+
+/-! ## A099385.P8187319483265389810
+
+`A099383(2*n+1)+A007814(A080335(3*(n+1)))`
+-/
+
+namespace A099385.P8187319483265389810
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A099383 (2 * n + 1) + A007814 (A080335 (3 * (n + 1))).toNat
+
+end
+
+end A099385.P8187319483265389810
 
 /-!
 # A099386: Number of partitions of 2*n into distinct minimal numbers.

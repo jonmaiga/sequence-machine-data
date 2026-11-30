@@ -174,6 +174,63 @@ end
 end A224203.P9465727909155387040
 
 /-!
+# A224204: T(n,k)=Number of nXk 0..3 arrays with rows unimodal and antidiagonals nondecreasing.
+
+The programs for A224204, there is no canonical definition to state claims against.
+-/
+
+/-! ## A224204.P5039123207947496688
+
+`∑{e}[3^(n+1), A224281(#)]`
+-/
+
+namespace A224204.P5039123207947496688
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 ^ (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n), A224281 (Nat.factorization (f1 n) p)
+
+end
+
+end A224204.P5039123207947496688
+
+/-! ## A224204.P4222767353988561403
+
+`A224281(A084192(∑[n]))`
+-/
+
+namespace A224204.P4222767353988561403
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224281 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A224204.P4222767353988561403
+
+/-! ## A224204.P3208163529624734627
+
+`A005451(A224281(n+1))`
+-/
+
+namespace A224204.P3208163529624734627
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005451 (A224281 (n + 1)).toNat
+
+end
+
+end A224204.P3208163529624734627
+
+/-!
 # A224205: Number of 3Xn 0..3 arrays with rows unimodal and antidiagonals nondecreasing.
 
 The programs for A224205, there is no canonical definition to state claims against.

@@ -3306,6 +3306,12 @@ namespace A332221
 def P7527150001934026849.Spec : Prop :=
   ∀ n, P7527150001934026849.a n = A332221 (n + 1)
 
+theorem P7527150001934026849.correct : P7527150001934026849.Spec := by
+  intro n
+  simp only [A332221, Nat.add_sub_cancel, A332221.P7527150001934026849.a, A332221.P10236177898118334507.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A156552, A156552.P8999755264744801691.a, A331750, A331750.P157088168861994408.a, A347876, A347876.P12593403235840957228.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A048675, A048675.P14660327672949980217.a, A052126, A052126.P1944428405920482243.a, A061395, A061395.P8431317036300486107.a, A323905, A323905.P339970777162455812.a, A006530, A006530.P7497384957521200611.a, A029837, A029837.P1050578713049589.a, A032742, A032742.P14489579072839730134.a, A055396, A055396.P17826085050628259744.a, A087207, A087207.P11502774318173954539.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A049084, A049084.P10934933317972537770.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A332221
 
 /-! ## A332221.P13769474262053990156
@@ -3328,6 +3334,12 @@ namespace A332221
 /-- `A331750(n+1)+A323905(A000203(n+1))` -/
 def P13769474262053990156.Spec : Prop :=
   ∀ n, P13769474262053990156.a n = A332221 (n + 1)
+
+theorem P13769474262053990156.correct : P13769474262053990156.Spec := by
+  intro n
+  simp only [A332221, Nat.add_sub_cancel, A332221.P13769474262053990156.a, A332221.P10236177898118334507.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A156552, A156552.P8999755264744801691.a, A323905, A323905.P339970777162455812.a, A331750, A331750.P157088168861994408.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A048675, A048675.P14660327672949980217.a, A052126, A052126.P1944428405920482243.a, A061395, A061395.P8431317036300486107.a, A006530, A006530.P7497384957521200611.a, A029837, A029837.P1050578713049589.a, A032742, A032742.P14489579072839730134.a, A055396, A055396.P17826085050628259744.a, A087207, A087207.P11502774318173954539.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A049084, A049084.P10934933317972537770.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A332221
 
@@ -3403,6 +3415,12 @@ namespace A332221
 /-- `A347876(n+1)+A048675(A000203(n+1))` -/
 def P4710524501500251809.Spec : Prop :=
   ∀ n, P4710524501500251809.a n = A332221 (n + 1)
+
+theorem P4710524501500251809.correct : P4710524501500251809.Spec := by
+  intro n
+  simp only [A332221, Nat.add_sub_cancel, A332221.P4710524501500251809.a, A332221.P10236177898118334507.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A048675, A048675.P14660327672949980217.a, A156552, A156552.P8999755264744801691.a, A347876, A347876.P12593403235840957228.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A032742, A032742.P14489579072839730134.a, A052126, A052126.P1944428405920482243.a, A055396, A055396.P17826085050628259744.a, A061395, A061395.P8431317036300486107.a, A323905, A323905.P339970777162455812.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A029837, A029837.P1050578713049589.a, A049084, A049084.P10934933317972537770.a, A087207, A087207.P11502774318173954539.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A332221
 
@@ -5697,6 +5715,153 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A332244.P4544071431123453161
+
+/-!
+# A332245: Positive integers represented by the ternary quadratic form 5x^2 + 8y^2 + 8z^2 - 5yz - xz - 4xy; equally, positive integers represented by the ternary quadratic form 5x^2 + 5y^2 + 8z^2 - yz - 4xz - 2xy.
+
+The programs for A332245, there is no canonical definition to state claims against.
+-/
+
+/-! ## A332245.P5402203247059211415
+
+`A255176(A027337(n))+A189707(n+1)`
+-/
+
+namespace A332245.P5402203247059211415
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255176 (A027337 n).toNat + A189707 (n + 1)
+
+end
+
+end A332245.P5402203247059211415
+
+/-! ## A332245.P11299183016358334190
+
+`A255176(A027338(n))+A189707(n+1)`
+-/
+
+namespace A332245.P11299183016358334190
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255176 (A027338 n).toNat + A189707 (n + 1)
+
+end
+
+end A332245.P11299183016358334190
+
+/-! ## A332245.P16585564754951062452
+
+`A189707(n+1)+A040032(A007641(2*(n+1)))`
+-/
+
+namespace A332245.P16585564754951062452
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A189707 (n + 1) + A040032 (A007641 (2 * (n + 1))).toNat
+
+end
+
+end A332245.P16585564754951062452
+
+/-! ## A332245.P5466852503881420028
+
+`A255176(A027336(n+4))+A189707(n+1)`
+-/
+
+namespace A332245.P5466852503881420028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255176 (A027336 (n + 4)).toNat + A189707 (n + 1)
+
+end
+
+end A332245.P5466852503881420028
+
+/-! ## A332245.P1015001728363477502
+
+`A255176(A308790(n+5))+A189707(n+1)`
+-/
+
+namespace A332245.P1015001728363477502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255176 (A308790 (n + 5)).toNat + A189707 (n + 1)
+
+end
+
+end A332245.P1015001728363477502
+
+/-!
+# A332246: a(n) is the X-coordinate of the n-th point of the Minkowski sausage (or Minkowski curve). Sequence A332247 gives Y-coordinates.
+
+The programs for A332246, there is no canonical definition to state claims against.
+-/
+
+/-! ## A332246.P3797794317859315603
+
+`A116939((A151818(n)+1)*A116942(n))`
+-/
+
+namespace A332246.P3797794317859315603
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116939 ((A151818 n + 1) * A116942 n).toNat
+
+end
+
+end A332246.P3797794317859315603
+
+/-! ## A332246.P1977916623495829922
+
+`A000041(A151818(n))*A116939(A116942(n))`
+-/
+
+namespace A332246.P1977916623495829922
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (A151818 n).toNat * A116939 (A116942 n).toNat
+
+end
+
+end A332246.P1977916623495829922
+
+/-! ## A332246.P17581464409176998602
+
+`A116939(A116942(n))/A000041(A151818(n)²)`
+-/
+
+namespace A332246.P17581464409176998602
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A116939 (A116942 n).toNat : ℚ) / (A000041 (A151818 n ^ 2).toNat : ℚ)
+
+end
+
+end A332246.P17581464409176998602
+
+/-! ## A332246.P12153736164578209396
+
+`A116939(A116942(n))%A074698(n+1)`
+-/
+
+namespace A332246.P12153736164578209396
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A116939 (A116942 n).toNat) (A074698 (n + 1))
+
+end
+
+end A332246.P12153736164578209396
 
 /-!
 # A332248: Number of set partitions of [n] where all prime-indexed blocks are not singletons.

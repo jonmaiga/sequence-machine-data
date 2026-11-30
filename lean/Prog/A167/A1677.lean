@@ -2972,6 +2972,27 @@ end
 end A167711.P15584394531766811112
 
 /-!
+# A167712: a(n) = the smallest positive number, not ending in 0, whose square has a substring of exactly n identical digits.
+
+The programs for A167712, there is no canonical definition to state claims against.
+-/
+
+/-! ## A167712.P11370056557290259428
+
+`sqrt(A137416(n+1))%A003010(n)`
+-/
+
+namespace A167712.P11370056557290259428
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A137416 (n + 1) : ℝ))) (A003010 n)
+
+end
+
+end A167712.P11370056557290259428
+
+/-!
 # A167713: a(n) = 16^n * Sum_{k=0..n} binomial(2*k, k) / 16^k.
 
 The programs for A167713, there is no canonical definition to state claims against.

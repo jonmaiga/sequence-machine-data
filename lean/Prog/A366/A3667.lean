@@ -91,6 +91,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -101,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -709,6 +711,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A366711.P14382708376766449086
+
+/-!
+# A366712: Number of distinct prime divisors of 12^n + 1.
+
+The programs for A366712, there is no canonical definition to state claims against.
+-/
+
+/-! ## A366712.P3620277387391890062
+
+`A277013(A366714(n))%A023394(n+1)`
+-/
+
+namespace A366712.P3620277387391890062
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A277013 (A366714 n).toNat) (A023394 (n + 1))
+
+end
+
+end A366712.P3620277387391890062
+
+/-! ## A366712.P12449548705540815726
+
+`A001222(A366714(n)%A143823(2*(n+1)))`
+-/
+
+namespace A366712.P12449548705540815726
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (Int.tmod (A366714 n) (A143823 (2 * (n + 1)))).toNat
+
+end
+
+end A366712.P12449548705540815726
+
+/-! ## A366712.P4813999091434236436
+
+`A001222(A366714(n))%A242894(A366655(n))`
+-/
+
+namespace A366712.P4813999091434236436
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A001222 (A366714 n).toNat) (A242894 (A366655 n).toNat)
+
+end
+
+end A366712.P4813999091434236436
+
+/-! ## A366712.P18289476635439863837
+
+`A001222(A366714(n))%A187645(n+1)`
+-/
+
+namespace A366712.P18289476635439863837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A001222 (A366714 n).toNat) (A187645 (n + 1))
+
+end
+
+end A366712.P18289476635439863837
+
+/-! ## A366712.P4658830357603532387
+
+`A121341(A366714(n))`
+-/
+
+namespace A366712.P4658830357603532387
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121341 (A366714 n).toNat
+
+end
+
+end A366712.P4658830357603532387
 
 /-!
 # A366713: Number of prime factors of 12^n + 1 (counted with multiplicity).
@@ -7062,6 +7145,12 @@ namespace A366786
 def P14649008701562887805.Spec : Prop :=
   ∀ n, P14649008701562887805.a n = A366786 (n + 1)
 
+theorem P14649008701562887805.correct : P14649008701562887805.Spec := by
+  intro n
+  simp only [A366786, Nat.add_sub_cancel, A366786.P14649008701562887805.a, A366786.P7275163345605445147.a, A005117, A005117.P8954503998193661401.f1, A005117.P8954503998193661401.a, A073481, A073481.P14382759356375307791.a, A073482, A073482.P3442386469960361362.a, A115013, A115013.P17592408718051028075.a, A006530, A006530.P7497384957521200611.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A366786
 
 /-! ## A366786.P5381505419426121161
@@ -8087,6 +8176,27 @@ def P8522375552649757453.Spec : Prop :=
   ∀ n, P8522375552649757453.a n = A366797 n
 
 end A366797
+
+/-!
+# A366798: Lexicographically earliest infinite sequence such that a(i) = a(j) => A366797(i) = A366797(j) for all i, j >= 0, where A366797 is the number of odd divisors permuted by A163511.
+
+The programs for A366798, there is no canonical definition to state claims against.
+-/
+
+/-! ## A366798.P14493370556907874864
+
+`A243571(A366797(n))%A251909(n+1)`
+-/
+
+namespace A366798.P14493370556907874864
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A243571 (A366797 n).toNat) (A251909 (n + 1))
+
+end
+
+end A366798.P14493370556907874864
 
 /-!
 # A366799: Number of divisors d of n that are not of the form 4k+2, as permuted by the Doudna sequence.

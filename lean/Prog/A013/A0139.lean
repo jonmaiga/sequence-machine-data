@@ -96,6 +96,7 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
+import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -16410,6 +16411,48 @@ def P6223728730912433276.Spec : Prop :=
   ∀ n, P6223728730912433276.a n = A013987 n
 
 end A013987
+
+/-!
+# A013988: Triangle read by rows, the inverse Bell transform of n!*binomial(5,n) (without column 0).
+
+The programs for A013988, there is no canonical definition to state claims against.
+-/
+
+/-! ## A013988.P12649382381068601739
+
+`and(p?[∑[2^n]], A144268(n+1))`
+-/
+
+namespace A013988.P12649382381068601739
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 ^ n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ) (A144268 (n + 1))
+
+end
+
+end A013988.P12649382381068601739
+
+/-! ## A013988.P8423530107395417615
+
+`A144268(A024647(n+1))`
+-/
+
+namespace A013988.P8423530107395417615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A144268 (A024647 (n + 1)).toNat
+
+end
+
+end A013988.P8423530107395417615
 
 /-!
 # A013989: a(n) = (n+1)*(a(n-1)/n + a(n-2)), with a(0)=1, a(1)=2.

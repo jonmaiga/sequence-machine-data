@@ -6407,6 +6407,42 @@ end
 end A088368.P10764534937320056248
 
 /-!
+# A088369: Expansion of e.g.f. 1/(1 - x - x^2)^x.
+
+The programs for A088369, there is no canonical definition to state claims against.
+-/
+
+/-! ## A088369.P1056713015513530515
+
+`A354623(lcm(n, T(n-1,k+1)+1))` with `a(0)=1`
+-/
+
+namespace A088369.P1056713015513530515
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A354623 (Int.lcm (n : ℤ) (SequenceMachineLib.triUpRight a n + 1))
+
+end
+
+end A088369.P1056713015513530515
+
+/-! ## A088369.P16523592951054684044
+
+`A076313(10*A354623(n))`
+-/
+
+namespace A088369.P16523592951054684044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076313 (10 * A354623 n).toNat
+
+end
+
+end A088369.P16523592951054684044
+
+/-!
 # A088370: Triangle T(n,k), read by rows, where the n-th row is a binary arrangement of the numbers 1 through n.
 
 The programs for A088370, there is no canonical definition to state claims against.

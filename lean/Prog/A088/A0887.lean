@@ -98,7 +98,6 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -9508,6 +9507,56 @@ def P1771378693882593867.Spec : Prop :=
   ∀ n, P1771378693882593867.a n = A088752 (n + 3)
 
 end A088752
+
+/-!
+# A088753: Numbers k such that the Reverse and Add! trajectory of k (presumably) does not reach a palindrome (with the exception of k itself) and does not join the trajectory of any term m < k.
+
+The programs for A088753, there is no canonical definition to state claims against.
+-/
+
+/-! ## A088753.P1243993095874686420
+
+`∪[A063048(n+1), A089521(n+1)]%A089521(n+1)`
+-/
+
+namespace A088753.P1243993095874686420
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063048 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089521 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A089521 (n + 1))
+
+end
+
+end A088753.P1243993095874686420
+
+/-! ## A088753.P10306536989941405179
+
+`∪[A089521(n+1), A306232(n+1)]%A089521(n+1)`
+-/
+
+namespace A088753.P10306536989941405179
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089521 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306232 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A089521 (n + 1))
+
+end
+
+end A088753.P10306536989941405179
 
 /-!
 # A088754: Number of n-digit primes beginning with prime(n).

@@ -6866,6 +6866,34 @@ end
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A140545.anchor (n : ℕ) (hn : 1 ≤ n) : A140545 n = (Nat.nth (fun p => p.Prime ∧ p % 17 ∈ ({6} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A140.A140545`. -/
 def A140545.provenance : SequenceMachineLib.Provenance := .verified
 
+/-! ## A122872.P183094974031716195
+
+`row(n)-col(n)+1+col(n)*A053644(row(n)-col(n)+1)`
+-/
+
+namespace A122872.P183094974031716195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) + 1 + (SequenceMachineLib.triCol n : ℤ) * A053644 ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) + 1).toNat
+
+end
+
+end A122872.P183094974031716195
+
+noncomputable section
+
+/-- A122872: Table by antidiagonals, T(n,k) is k-th number that starts with n in binary representation.
+
+Offset 1, canonical program `A122872.P183094974031716195`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A122872 (n : ℕ) : ℤ :=
+  A122872.P183094974031716195.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A122872.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A122880.P9603902106566322994
 
 `A000108(n+1)-A001519(n+1)`
@@ -16353,34 +16381,6 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A140659.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A140662.P10525022962344994397
-
-`A001006(n+2)-1`
--/
-
-namespace A140662.P10525022962344994397
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A001006 (n + 2) - 1
-
-end
-
-end A140662.P10525022962344994397
-
-noncomputable section
-
-/-- A140662: Number of possible column states for self-avoiding polygons in a slit of width n.
-
-Offset 1, canonical program `A140662.P10525022962344994397`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A140662 (n : ℕ) : ℤ :=
-  A140662.P10525022962344994397.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A140662.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A122931.P9109639114546519688
 

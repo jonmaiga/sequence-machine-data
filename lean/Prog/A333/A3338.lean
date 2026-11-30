@@ -83,7 +83,6 @@ import Seq.B010.C000
 import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
-import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -105,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4031,6 +4031,12 @@ namespace A333842
 /-- `A066328((n+1)/∏{p}[n+1, #])` -/
 def P7998597449892916694.Spec : Prop :=
   ∀ n, P7998597449892916694.a n = A333842 (n + 1)
+
+theorem P7998597449892916694.correct : P7998597449892916694.Spec := by
+  intro n
+  simp only [A333842, Nat.add_sub_cancel, A333842.P7998597449892916694.f1, A333842.P7998597449892916694.a, A333842.P12933037220548875688.a, A003557, A003557.P6364735403900941810.a, A066328, A066328.P12696213530568252908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A056239, A056239.P13287054745083951466.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A108951, A108951.P1294613322156543690.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A333842
 

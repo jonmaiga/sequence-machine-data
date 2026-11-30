@@ -19,6 +19,7 @@ import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C036
@@ -70,6 +71,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -78,6 +80,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 /-!
@@ -384,6 +387,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A229606.P4341530436935633647
+
+/-!
+# A229607: Square array read by antidiagonals downwards in which each row starts with the least prime not in a previous row, and each prime p in a row is followed by the greatest prime < 2*p.
+
+The programs for A229607, there is no canonical definition to state claims against.
+-/
+
+/-! ## A229607.P14748758737071385251
+
+`A380277(n+1)%A141214(n+1)`
+-/
+
+namespace A229607.P14748758737071385251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A380277 (n + 1)) (A141214 (n + 1))
+
+end
+
+end A229607.P14748758737071385251
+
+/-! ## A229607.P13492911601005495222
+
+`A380277(n+1)+A000007(A245501(n))`
+-/
+
+namespace A229607.P13492911601005495222
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380277 (n + 1) + A000007 (A245501 n).toNat
+
+end
+
+end A229607.P13492911601005495222
+
+/-! ## A229607.P13263072742713235014
+
+`A380277(n+1)+A185012(A152751(n))`
+-/
+
+namespace A229607.P13263072742713235014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380277 (n + 1) + A185012 (A152751 n).toNat
+
+end
+
+end A229607.P13263072742713235014
+
+/-! ## A229607.P7623617877234395705
+
+`A380277(n+1)%A176542(A291655(n))`
+-/
+
+namespace A229607.P7623617877234395705
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A380277 (n + 1)) (A176542 (A291655 n).toNat)
+
+end
+
+end A229607.P7623617877234395705
+
+/-! ## A229607.P2811031200654729764
+
+`A380277(n+1)+A000007(A054436(n+3))`
+-/
+
+namespace A229607.P2811031200654729764
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380277 (n + 1) + A000007 (A054436 (n + 3)).toNat
+
+end
+
+end A229607.P2811031200654729764
 
 /-!
 # A229608: Square array read by antidiagonals downwards: each row starts with the least prime not in a previous row, and each prime p in a row is followed by the least prime > 2*p.
@@ -2594,6 +2678,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A229648.P13292602916997581470
+
+/-!
+# A229649: Cogrowth function of the group Baumslag-Solitar(7,7).
+
+The programs for A229649, there is no canonical definition to state claims against.
+-/
+
+/-! ## A229649.P6318366473165561404
+
+`A359705(A004914(n+1))`
+-/
+
+namespace A229649.P6318366473165561404
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359705 (A004914 (n + 1)).toNat
+
+end
+
+end A229649.P6318366473165561404
+
+/-! ## A229649.P6185764427984770056
+
+`A359705(n)^exp(A165110(n))`
+-/
+
+namespace A229649.P6185764427984770056
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A359705 n : ℝ) ^ (Real.exp (A165110 n : ℝ))
+
+end
+
+end A229649.P6185764427984770056
+
+/-! ## A229649.P4232478512933440120
+
+`A359705(n)%A359664(n+1)²`
+-/
+
+namespace A229649.P4232478512933440120
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A359705 n) (A359664 (n + 1) ^ 2)
+
+end
+
+end A229649.P4232478512933440120
 
 /-!
 # A229650: Cogrowth function of the group Baumslag-Solitar(8,8).

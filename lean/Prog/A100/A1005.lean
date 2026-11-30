@@ -99,6 +99,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -8576,6 +8577,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A100558.P4017901903164330696
+
+/-!
+# A100559: Smallest prime equal to the sum of n distinct squares.
+
+The programs for A100559, there is no canonical definition to state claims against.
+-/
+
+/-! ## A100559.P5880308885925931454
+
+`∑{p}[A224498(n+2)², #]`
+-/
+
+namespace A100559.P5880308885925931454
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224498 (n + 2) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A100559.P5880308885925931454
+
+/-! ## A100559.P4398817762369358706
+
+`A060653(A224498(n+2))`
+-/
+
+namespace A100559.P4398817762369358706
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060653 (A224498 (n + 2)).toNat
+
+end
+
+end A100559.P4398817762369358706
+
+/-! ## A100559.P2905720702370269901
+
+`A224498(n+2)%A007304(A006356(n))`
+-/
+
+namespace A100559.P2905720702370269901
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A224498 (n + 2)) (A007304 (A006356 n).toNat)
+
+end
+
+end A100559.P2905720702370269901
+
+/-! ## A100559.P7472325465190939575
+
+`A224498(n+2)+A121373(A326181(n+1))`
+-/
+
+namespace A100559.P7472325465190939575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224498 (n + 2) + A121373 (A326181 (n + 1)).toNat
+
+end
+
+end A100559.P7472325465190939575
+
+/-! ## A100559.P10498356734345743348
+
+`A224498(n+2)+A121373(A078248(n+2))`
+-/
+
+namespace A100559.P10498356734345743348
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224498 (n + 2) + A121373 (A078248 (n + 2)).toNat
+
+end
+
+end A100559.P10498356734345743348
 
 /-!
 # A100560: Numerator of Sum_{k=0..[n/2]} 1/binomial(n,k).

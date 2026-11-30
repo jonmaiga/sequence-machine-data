@@ -34,6 +34,7 @@ import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C004
+import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -2878,6 +2879,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147467.P13423286801470367721
+
+/-!
+# A147469: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 1100-1111-0100-0100 pattern in any orientation.
+
+The programs for A147469, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147469.P8815850273277451417
+
+`A146719(A368729(n+2)-n)`
+-/
+
+namespace A147469.P8815850273277451417
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146719 (A368729 (n + 2) - (n : ℤ)).toNat
+
+end
+
+end A147469.P8815850273277451417
+
+/-! ## A147469.P17604541257111422532
+
+`A146721(n+1)%2*A146719(n+5)`
+-/
+
+namespace A147469.P17604541257111422532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A146721 (n + 1)) 2 * A146719 (n + 5)
+
+end
+
+end A147469.P17604541257111422532
+
+/-! ## A147469.P3183103210176866760
+
+`A146719(n+5)^A003415(A214732(n))`
+-/
+
+namespace A147469.P3183103210176866760
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A146719 (n + 5) : ℚ) ^ (A003415 (A214732 n).toNat : ℤ)
+
+end
+
+end A147469.P3183103210176866760
+
+/-! ## A147469.P10692800166284629175
+
+`or(A130779(A206399(n)), A146719(n+5))`
+-/
+
+namespace A147469.P10692800166284629175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A130779 (A206399 n).toNat) (A146719 (n + 5))
+
+end
+
+end A147469.P10692800166284629175
 
 /-!
 # A147470: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 1100-1111-0100-0100 pattern in any orientation.

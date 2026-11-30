@@ -38,6 +38,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -117,6 +118,87 @@ import SequenceMachineLib.Triangle
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A004600: Expansion of e in base 9.
+
+The programs for A004600, there is no canonical definition to state claims against.
+-/
+
+/-! ## A004600.P4239114542197860187
+
+`gcd(A272598(n+1), A332395(n+1))`
+-/
+
+namespace A004600.P4239114542197860187
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A272598 (n + 1)) (A332395 (n + 1))
+
+end
+
+end A004600.P4239114542197860187
+
+/-! ## A004600.P4192835539682115376
+
+`A332395(n+1)+A101455(A335527(n+1))`
+-/
+
+namespace A004600.P4192835539682115376
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332395 (n + 1) + A101455 (A335527 (n + 1)).toNat
+
+end
+
+end A004600.P4192835539682115376
+
+/-! ## A004600.P5077195860166054465
+
+`A332395(n+1)+A178225(A264443(n+1))`
+-/
+
+namespace A004600.P5077195860166054465
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332395 (n + 1) + A178225 (A264443 (n + 1)).toNat
+
+end
+
+end A004600.P5077195860166054465
+
+/-! ## A004600.P15411897787208836197
+
+`A332395(n+1)+A088917(A332368(n+2))`
+-/
+
+namespace A004600.P15411897787208836197
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332395 (n + 1) + A088917 (A332368 (n + 2)).toNat
+
+end
+
+end A004600.P15411897787208836197
+
+/-! ## A004600.P10847074517309760323
+
+`A010054(A008837(n+1))*A332395(n+1)`
+-/
+
+namespace A004600.P10847074517309760323
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010054 (A008837 (n + 1)).toNat * A332395 (n + 1)
+
+end
+
+end A004600.P10847074517309760323
 
 /-!
 # A004601: Expansion of Pi in base 2 (or, binary expansion of Pi).

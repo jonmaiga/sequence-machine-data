@@ -51,6 +51,7 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -60,7 +61,7 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
-import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -5047,6 +5048,63 @@ end
 end A035962.P9149715966627054793
 
 /-!
+# A035963: Number of partitions of n into parts not of the form 17k, 17k+2 or 17k-2. Also number of partitions with 1 part of size 1 and differences between parts at distance 7 are greater than 1.
+
+The programs for A035963, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035963.P8535924156000334410
+
+`A104408(record[A131308(n)+2])`
+-/
+
+namespace A035963.P8535924156000334410
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131308 n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104408 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+
+end
+
+end A035963.P8535924156000334410
+
+/-! ## A035963.P2180891856407619953
+
+`A104408(2*(n+1))%Δ[A061978(n+1)]`
+-/
+
+namespace A035963.P2180891856407619953
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061978 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A104408 (2 * (n + 1))) (f1 (n + 1) - f1 n)
+
+end
+
+end A035963.P2180891856407619953
+
+/-! ## A035963.P9627096687532517592
+
+`A104408(2*(n+1))+A010815(A317637(n+1)+1)`
+-/
+
+namespace A035963.P9627096687532517592
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104408 (2 * (n + 1)) + A010815 (A317637 (n + 1) + 1).toNat
+
+end
+
+end A035963.P9627096687532517592
+
+/-!
 # A035964: Number of partitions in parts not of the form 17k, 17k+3 or 17k-3. Also number of partitions with at most 2 parts of size 1 and differences between parts at distance 7 are greater than 1.
 
 The programs for A035964, there is no canonical definition to state claims against.
@@ -6395,6 +6453,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035980.P17548957337637452740
+
+/-!
+# A035981: Number of partitions in parts not of the form 21k, 21k+3 or 21k-3. Also number of partitions with at most 2 parts of size 1 and differences between parts at distance 9 are greater than 1.
+
+The programs for A035981, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035981.P17050738121773323200
+
+`A262346(2*(n+1))%A124249(n+2)`
+-/
+
+namespace A035981.P17050738121773323200
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A262346 (2 * (n + 1))) (A124249 (n + 2))
+
+end
+
+end A035981.P17050738121773323200
+
+/-! ## A035981.P7833899125561754906
+
+`A262346(2*n+2)%A226259(n+3)`
+-/
+
+namespace A035981.P7833899125561754906
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A262346 (2 * n + 2)) (A226259 (n + 3))
+
+end
+
+end A035981.P7833899125561754906
+
+/-! ## A035981.P18122892282127979313
+
+`A262346(2*(n+1))+A000038(A001498(n))`
+-/
+
+namespace A035981.P18122892282127979313
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262346 (2 * (n + 1)) + A000038 (A001498 n).toNat
+
+end
+
+end A035981.P18122892282127979313
+
+/-! ## A035981.P11824925947789910517
+
+`A262346(2*n+2)+A187795(A058137(n+4))`
+-/
+
+namespace A035981.P11824925947789910517
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262346 (2 * n + 2) + A187795 (A058137 (n + 4)).toNat
+
+end
+
+end A035981.P11824925947789910517
+
+/-! ## A035981.P15427603362687637888
+
+`A355739(A139251(n+4))+A262346(2*n+2)`
+-/
+
+namespace A035981.P15427603362687637888
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355739 (A139251 (n + 4)).toNat + A262346 (2 * n + 2)
+
+end
+
+end A035981.P15427603362687637888
 
 /-!
 # A035982: Number of partitions of n into parts not of the form 21k, 21k+4 or 21k-4. Also number of partitions with at most 3 parts of size 1 and differences between parts at distance 9 are greater than 1.

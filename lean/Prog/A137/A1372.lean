@@ -113,6 +113,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -14814,4 +14815,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A137297.P14188281048646425114
+
+/-!
+# A137298: Triangle read by rows: coefficients of a Hermite-like set of recursive polynomials that appear by integration to be orthogonal using the substitution on the Hermite recursion of n->f(n) where f(n)=A000931[n] is the Padovan sequence.
+
+The programs for A137298, there is no canonical definition to state claims against.
+-/
+
+/-! ## A137298.P12943094532512839485
+
+`A178090(lt[1, A157403(n+1)])`
+-/
+
+namespace A137298.P12943094532512839485
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157403 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178090 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n)
+
+end
+
+end A137298.P12943094532512839485
+
+/-! ## A137298.P12372720078882539735
+
+`A178090(comp[∑[n]])%A323579(n+3)`
+-/
+
+namespace A137298.P12372720078882539735
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A178090 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A323579 (n + 3))
+
+end
+
+end A137298.P12372720078882539735
+
+/-! ## A137298.P11349647569313902226
+
+`A178090(comp[∑[n]])%A323536(A080036(n))`
+-/
+
+namespace A137298.P11349647569313902226
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A178090 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A323536 (A080036 n).toNat)
+
+end
+
+end A137298.P11349647569313902226
 

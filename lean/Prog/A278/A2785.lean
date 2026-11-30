@@ -6460,6 +6460,48 @@ end
 end A278555.P11947438892991890020
 
 /-!
+# A278556: Expansion of Product_{n>=1} (1 - x^(5*n))^18/(1 - x^n)^19 in powers of x.
+
+The programs for A278556, there is no canonical definition to state claims against.
+-/
+
+/-! ## A278556.P4032218893679411144
+
+`A344758(A023017(n))`
+-/
+
+namespace A278556.P4032218893679411144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344758 (A023017 n).toNat
+
+end
+
+end A278556.P4032218893679411144
+
+/-!
+# A278557: Expansion of Product_{n>=1} (1 - x^(5*n))^24/(1 - x^n)^25 in powers of x.
+
+The programs for A278557, there is no canonical definition to state claims against.
+-/
+
+/-! ## A278557.P9167605578464840606
+
+`A014682(2*A282924(n))`
+-/
+
+namespace A278557.P9167605578464840606
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014682 (2 * A282924 n).toNat
+
+end
+
+end A278557.P9167605578464840606
+
+/-!
 # A278559: a(n) = A000041(25*n + 24).
 
 The programs for A278559, there is no canonical definition to state claims against.

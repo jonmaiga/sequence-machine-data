@@ -99,6 +99,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2298,6 +2299,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048938.P2109893596343974536
+
+/-!
+# A048941: Smallest positive integer x such that x^2 - A000037(n)*y^2 = +-4 for some positive integer y.
+
+The programs for A048941, there is no canonical definition to state claims against.
+-/
+
+/-! ## A048941.P5388184655426718928
+
+`A346419(n+1)%p?[10*n^3+9]`
+-/
+
+namespace A048941.P5388184655426718928
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  10 * n ^ 3 + 9
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A346419 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A048941.P5388184655426718928
+
+/-! ## A048941.P4101776330936178215
+
+`A346419(A043318(n+1))`
+-/
+
+namespace A048941.P4101776330936178215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346419 (A043318 (n + 1)).toNat
+
+end
+
+end A048941.P4101776330936178215
 
 /-!
 # A048942: Smallest positive integer y such that x^2 - A000037(n)*y^2 = +-4 for some positive integer x.
@@ -4761,6 +4801,102 @@ end
 end A048970.P8032395203583948045
 
 /-!
+# A048971: Let d(n) = number of distinct primes dividing n (A001221); sequence gives t such that d(t)=d(t+1)=...=d(t+n-1) is a run of record length.
+
+The programs for A048971, there is no canonical definition to state claims against.
+-/
+
+/-! ## A048971.P9241685409758718432
+
+`record[A048932(A070939(n))]`
+-/
+
+namespace A048971.P9241685409758718432
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048932 (A070939 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A048971.P9241685409758718432
+
+/-! ## A048971.P9804695133855532071
+
+`record[A048932(A077168(n))]`
+-/
+
+namespace A048971.P9804695133855532071
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048932 (A077168 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A048971.P9804695133855532071
+
+/-! ## A048971.P15901914994771877080
+
+`record[A048932(A094528(n+1))]`
+-/
+
+namespace A048971.P15901914994771877080
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048932 (A094528 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A048971.P15901914994771877080
+
+/-! ## A048971.P5849432221201528996
+
+`record[A048932(A319572(n)+1)]`
+-/
+
+namespace A048971.P5849432221201528996
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048932 (A319572 n + 1).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A048971.P5849432221201528996
+
+/-! ## A048971.P11173760033140967242
+
+`record[A048932(n+1)]%A019273(n+2)`
+-/
+
+namespace A048971.P11173760033140967242
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048932 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A019273 (n + 2))
+
+end
+
+end A048971.P11173760033140967242
+
+/-!
 # A048973: Complement of A005243.
 
 The programs for A048973, there is no canonical definition to state claims against.
@@ -6724,6 +6860,42 @@ def P15597493241311542410.Spec : Prop :=
   ∀ n, P15597493241311542410.a n = A048984 (n + 1)
 
 end A048984
+
+/-!
+# A048986: Home primes in base 2: primes reached when you start with n and (working in base 2) concatenate its prime factors (A048985); repeat until a prime is reached (or -1 if no prime is ever reached). Answer is written in base 10.
+
+The programs for A048986, there is no canonical definition to state claims against.
+-/
+
+/-! ## A048986.P15527955068986501198
+
+`A112417(A048985(A048985(A048985(n+1))))`
+-/
+
+namespace A048986.P15527955068986501198
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112417 (A048985 (A048985 (A048985 (n + 1)).toNat).toNat).toNat
+
+end
+
+end A048986.P15527955068986501198
+
+/-! ## A048986.P15926888755739368574
+
+`A048985(A048985(A048985(A340594(A340595(n+1)))))`
+-/
+
+namespace A048986.P15926888755739368574
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048985 (A048985 (A048985 (A340594 (A340595 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A048986.P15926888755739368574
 
 /-!
 # A048987: Number of possible chess games at the end of the n-th ply.

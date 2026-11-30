@@ -958,6 +958,27 @@ end
 end A126515.P14234314185366941300
 
 /-!
+# A126516: Number of base 21 n-digit numbers with adjacent digits differing by four or less.
+
+The programs for A126516, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126516.P2515718108871048207
+
+`A000027(A126515(n)+A140429(n)²)`
+-/
+
+namespace A126516.P2515718108871048207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A126515 n + A140429 n ^ 2).toNat
+
+end
+
+end A126516.P2515718108871048207
+
+/-!
 # A126517: Number of base 22 n-digit numbers with adjacent digits differing by four or less.
 
 The programs for A126517, there is no canonical definition to state claims against.
@@ -1015,6 +1036,42 @@ end
 end A126518.P14384790072913951745
 
 /-!
+# A126519: Number of base 24 n-digit numbers with adjacent digits differing by four or less.
+
+The programs for A126519, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126519.P7721743002691586476
+
+`A000027(A126522(n)-A140429(2*n))`
+-/
+
+namespace A126519.P7721743002691586476
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A126522 n - A140429 (2 * n)).toNat
+
+end
+
+end A126519.P7721743002691586476
+
+/-! ## A126519.P2551853987234151023
+
+`A126522(n)-A140429(A062399(2*n))`
+-/
+
+namespace A126519.P2551853987234151023
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126522 n - A140429 (A062399 (2 * n)).toNat
+
+end
+
+end A126519.P2551853987234151023
+
+/-!
 # A126520: Number of base 25 n-digit numbers with adjacent digits differing by four or less.
 
 The programs for A126520, there is no canonical definition to state claims against.
@@ -1049,6 +1106,78 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126520.P3246418734951408174
+
+/-!
+# A126521: Number of base 26 n-digit numbers with adjacent digits differing by four or less.
+
+The programs for A126521, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126521.P7785121264107104884
+
+`A000027(A126524(n)-A140429(2*n))`
+-/
+
+namespace A126521.P7785121264107104884
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A126524 n - A140429 (2 * n)).toNat
+
+end
+
+end A126521.P7785121264107104884
+
+/-! ## A126521.P14606854378102336959
+
+`A126524(n)-A140429(A062399(2*n))`
+-/
+
+namespace A126521.P14606854378102336959
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126524 n - A140429 (A062399 (2 * n)).toNat
+
+end
+
+end A126521.P14606854378102336959
+
+/-!
+# A126522: Number of base 27 n-digit numbers with adjacent digits differing by four or less.
+
+The programs for A126522, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126522.P8749114220918867572
+
+`A000027(A126525(n)-A140429(2*n))`
+-/
+
+namespace A126522.P8749114220918867572
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A126525 n - A140429 (2 * n)).toNat
+
+end
+
+end A126522.P8749114220918867572
+
+/-! ## A126522.P2986807510023593370
+
+`A126525(n)-A140429(A062399(2*n))`
+-/
+
+namespace A126522.P2986807510023593370
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126525 n - A140429 (A062399 (2 * n)).toNat
+
+end
+
+end A126522.P2986807510023593370
 
 /-!
 # A126523: Number of base 28 n-digit numbers with adjacent digits differing by four or less.
@@ -1111,6 +1240,27 @@ end
 end A126524.P760815565227892092
 
 /-!
+# A126525: Number of base 30 n-digit numbers with adjacent digits differing by four or less.
+
+The programs for A126525, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126525.P8843312135871257898
+
+`A000027(A126524(n)+A140429(n)²)`
+-/
+
+namespace A126525.P8843312135871257898
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A126524 n + A140429 n ^ 2).toNat
+
+end
+
+end A126525.P8843312135871257898
+
+/-!
 # A126526: Number of base 31 n-digit numbers with adjacent digits differing by four or less.
 
 The programs for A126526, there is no canonical definition to state claims against.
@@ -1130,6 +1280,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126526.P15160257104445856374
+
+/-!
+# A126527: Number of base 32 n-digit numbers with adjacent digits differing by four or less.
+
+The programs for A126527, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126527.P8250293369775164189
+
+`A000027(A126526(n)+A140429(n)²)`
+-/
+
+namespace A126527.P8250293369775164189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A126526 n + A140429 n ^ 2).toNat
+
+end
+
+end A126527.P8250293369775164189
 
 /-!
 # A126528: Number of base 7 n-digit numbers with adjacent digits differing by five or less.

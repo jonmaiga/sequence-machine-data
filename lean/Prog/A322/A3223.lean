@@ -2788,6 +2788,90 @@ end
 end A322322.P17741588551172870785
 
 /-!
+# A322324: Square array A(n,k), n >= 1, k >= 0, read by antidiagonals: A(n,k) = Product_{p|n, p prime} (1 - p^k).
+
+The programs for A322324, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322324.P6057130159243972042
+
+`A093521((n+1)*Δ[n^3])-A322080(n+1)`
+-/
+
+namespace A322324.P6057130159243972042
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093521 ((n + 1 : ℤ) * ((f1 (n + 1) : ℤ) - (f1 n : ℤ))).toNat - A322080 (n + 1)
+
+end
+
+end A322324.P6057130159243972042
+
+/-! ## A322324.P4617604084021194344
+
+`A000035(A001588(n))-A322080(n+1)`
+-/
+
+namespace A322324.P4617604084021194344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A001588 n).toNat - A322080 (n + 1)
+
+end
+
+end A322324.P4617604084021194344
+
+/-! ## A322324.P13273012413731197451
+
+`A057427(A010017(n))-A322080(n+1)`
+-/
+
+namespace A322324.P13273012413731197451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A010017 n).toNat - A322080 (n + 1)
+
+end
+
+end A322324.P13273012413731197451
+
+/-! ## A322324.P2964923357745975386
+
+`A057427(A026636(n))-A322080(n+1)`
+-/
+
+namespace A322324.P2964923357745975386
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A026636 n).toNat - A322080 (n + 1)
+
+end
+
+end A322324.P2964923357745975386
+
+/-! ## A322324.P5023833324605278399
+
+`A115364(A050268(n+1))-A322080(n+1)`
+-/
+
+namespace A322324.P5023833324605278399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115364 (A050268 (n + 1)).toNat - A322080 (n + 1)
+
+end
+
+end A322324.P5023833324605278399
+
+/-!
 # A322325: Number of nondecreasing Motzkin paths of length n.
 
 The programs for A322325, the canonical program `A322325.P16754585651807856184` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322325 has offset 0).
@@ -4804,6 +4888,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A322344.P7437272208123064192
+
+/-!
+# A322345: Maximal number of vertices of a convex lattice polygon containing n lattice points in its interior.
+
+The programs for A322345, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322345.P8037259467577131137
+
+`A298562(n)%A298562(∑[n+2])`
+-/
+
+namespace A322345.P8037259467577131137
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A298562 n) (A298562 (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A322345.P8037259467577131137
+
+/-! ## A322345.P4821919959486844437
+
+`A298562(n)+A000007(A000712(n))`
+-/
+
+namespace A322345.P4821919959486844437
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298562 n + A000007 (A000712 n).toNat
+
+end
+
+end A322345.P4821919959486844437
+
+/-! ## A322345.P2258443039946706269
+
+`A298562(n)+A000038(A001037(n))`
+-/
+
+namespace A322345.P2258443039946706269
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298562 n + A000038 (A001037 n).toNat
+
+end
+
+end A322345.P2258443039946706269
+
+/-! ## A322345.P11150148626051291666
+
+`A298755(n)+A000038(A001037(n))`
+-/
+
+namespace A322345.P11150148626051291666
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298755 n + A000038 (A001037 n).toNat
+
+end
+
+end A322345.P11150148626051291666
+
+/-! ## A322345.P7114497713461084360
+
+`A298562(n)+A139600(A050534(n))`
+-/
+
+namespace A322345.P7114497713461084360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298562 n + A139600 (A050534 n).toNat
+
+end
+
+end A322345.P7114497713461084360
 
 /-!
 # A322346: Maximal number of vertices of a convex lattice polygon of genus n, restricted to those polygons that are interior to another polygon.

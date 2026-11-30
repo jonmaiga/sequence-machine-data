@@ -86,10 +86,9 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -6592,6 +6591,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286856.P11340642696696412088
+
+/-!
+# A286857: Decimal representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 809", based on the 5-celled von Neumann neighborhood.
+
+The programs for A286857, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286857.P6208702304175488242
+
+`A289268(n^A152844(n))`
+-/
+
+namespace A286857.P6208702304175488242
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289268 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A152844 n : ℤ))).toNat
+
+end
+
+end A286857.P6208702304175488242
+
+/-! ## A286857.P9073743177770245455
+
+`A080953(n)!*A289268(n)`
+-/
+
+namespace A286857.P9073743177770245455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A080953 n).toNat : ℤ) * A289268 n
+
+end
+
+end A286857.P9073743177770245455
+
+/-! ## A286857.P13676725168008855092
+
+`A289268(n)%A289274(n+1)`
+-/
+
+namespace A286857.P13676725168008855092
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A289268 n) (A289274 (n + 1))
+
+end
+
+end A286857.P13676725168008855092
 
 /-!
 # A286858: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 809", based on the 5-celled von Neumann neighborhood.

@@ -3,6 +3,7 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
+import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C009
 import Seq.B000.C010
@@ -12,6 +13,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C025
 import Seq.B000.C026
@@ -51,7 +53,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -1606,6 +1608,42 @@ end
 end A043839.P10022862917220034852
 
 /-!
+# A043840: Numbers n such that number of runs in the base 4 representation of n is congruent to 3 mod 6.
+
+The programs for A043840, there is no canonical definition to state claims against.
+-/
+
+/-! ## A043840.P17973798855900124462
+
+`A091225(A024644(2*(n+2)))+A043853(n+1)`
+-/
+
+namespace A043840.P17973798855900124462
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091225 (A024644 (2 * (n + 2))).toNat + A043853 (n + 1)
+
+end
+
+end A043840.P17973798855900124462
+
+/-! ## A043840.P1813537095269244500
+
+`A091225(A024644(2*(n+2)))+A043861(n+1)`
+-/
+
+namespace A043840.P1813537095269244500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091225 (A024644 (2 * (n + 2))).toNat + A043861 (n + 1)
+
+end
+
+end A043840.P1813537095269244500
+
+/-!
 # A043844: Numbers n such that number of runs in the base 4 representation of n is congruent to 1 mod 7.
 
 The programs for A043844, there is no canonical definition to state claims against.
@@ -1656,6 +1694,312 @@ end
 end A043844.P1036527781881029676
 
 /-!
+# A043845: Numbers k such that number of runs in the base 4 representation of k is congruent to 2 mod 7.
+
+The programs for A043845, there is no canonical definition to state claims against.
+-/
+
+/-! ## A043845.P15092777276617374597
+
+`A043593(n+1)%A033649(n)`
+-/
+
+namespace A043845.P15092777276617374597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043593 (n + 1)) (A033649 n)
+
+end
+
+end A043845.P15092777276617374597
+
+/-! ## A043845.P1809841432778482708
+
+`A043852(1+n)%A033649(n)`
+-/
+
+namespace A043845.P1809841432778482708
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043852 (1 + n)) (A033649 n)
+
+end
+
+end A043845.P1809841432778482708
+
+/-! ## A043845.P7074317017793634765
+
+`A043860(n+1)%A033649(n)`
+-/
+
+namespace A043845.P7074317017793634765
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043860 (n + 1)) (A033649 n)
+
+end
+
+end A043845.P7074317017793634765
+
+/-! ## A043845.P8221199532410467417
+
+`A043869(n+1)%A033649(n)`
+-/
+
+namespace A043845.P8221199532410467417
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043869 (n + 1)) (A033649 n)
+
+end
+
+end A043845.P8221199532410467417
+
+/-! ## A043845.P13906124666743073050
+
+`A043593(n+1)%A014718(n)`
+-/
+
+namespace A043845.P13906124666743073050
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043593 (n + 1)) (A014718 n)
+
+end
+
+end A043845.P13906124666743073050
+
+/-! ## A043845.P14724986506259960952
+
+`A043852(n+1)%A014718(n)`
+-/
+
+namespace A043845.P14724986506259960952
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043852 (n + 1)) (A014718 n)
+
+end
+
+end A043845.P14724986506259960952
+
+/-! ## A043845.P16651207939340251399
+
+`A043860(n+1)%A014718(n)`
+-/
+
+namespace A043845.P16651207939340251399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043860 (n + 1)) (A014718 n)
+
+end
+
+end A043845.P16651207939340251399
+
+/-! ## A043845.P15694233553156690523
+
+`A043869(n+1)%A014718(n)`
+-/
+
+namespace A043845.P15694233553156690523
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043869 (n + 1)) (A014718 n)
+
+end
+
+end A043845.P15694233553156690523
+
+/-! ## A043845.P5226841318114731844
+
+`A043593(n+1)%A006960(n)`
+-/
+
+namespace A043845.P5226841318114731844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043593 (n + 1)) (A006960 n)
+
+end
+
+end A043845.P5226841318114731844
+
+/-! ## A043845.P13348682106582646997
+
+`A043852(n+1)%A006960(n)`
+-/
+
+namespace A043845.P13348682106582646997
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043852 (n + 1)) (A006960 n)
+
+end
+
+end A043845.P13348682106582646997
+
+/-! ## A043845.P6933312890279968336
+
+`A043860(n+1)%A006960(n)`
+-/
+
+namespace A043845.P6933312890279968336
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043860 (n + 1)) (A006960 n)
+
+end
+
+end A043845.P6933312890279968336
+
+/-! ## A043845.P6286675428816154049
+
+`A043869(n+1)%A006960(n)`
+-/
+
+namespace A043845.P6286675428816154049
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043869 (n + 1)) (A006960 n)
+
+end
+
+end A043845.P6286675428816154049
+
+/-! ## A043845.P11438234892953489383
+
+`A043593(n+1)%A005030(n)`
+-/
+
+namespace A043845.P11438234892953489383
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043593 (n + 1)) (A005030 n)
+
+end
+
+end A043845.P11438234892953489383
+
+/-! ## A043845.P5497202292943470453
+
+`A043852(n+1)%A005030(n)`
+-/
+
+namespace A043845.P5497202292943470453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043852 (n + 1)) (A005030 n)
+
+end
+
+end A043845.P5497202292943470453
+
+/-! ## A043845.P14238040041450988465
+
+`A043860(n+1)%A005030(n)`
+-/
+
+namespace A043845.P14238040041450988465
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043860 (n + 1)) (A005030 n)
+
+end
+
+end A043845.P14238040041450988465
+
+/-! ## A043845.P6407237270827368921
+
+`A043869(n+1)%A005030(n)`
+-/
+
+namespace A043845.P6407237270827368921
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043869 (n + 1)) (A005030 n)
+
+end
+
+end A043845.P6407237270827368921
+
+/-! ## A043845.P10588366672099985441
+
+`A043593(n+1)%A003539(n)`
+-/
+
+namespace A043845.P10588366672099985441
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043593 (n + 1)) (A003539 n)
+
+end
+
+end A043845.P10588366672099985441
+
+/-! ## A043845.P9823719768010826718
+
+`A043852(n+1)%A003539(n)`
+-/
+
+namespace A043845.P9823719768010826718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043852 (n + 1)) (A003539 n)
+
+end
+
+end A043845.P9823719768010826718
+
+/-! ## A043845.P5326341766157100698
+
+`A043860(n+1)%A003539(n)`
+-/
+
+namespace A043845.P5326341766157100698
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043860 (n + 1)) (A003539 n)
+
+end
+
+end A043845.P5326341766157100698
+
+/-! ## A043845.P9943217533061897235
+
+`A043869(n+1)%A003539(n)`
+-/
+
+namespace A043845.P9943217533061897235
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043869 (n + 1)) (A003539 n)
+
+end
+
+end A043845.P9943217533061897235
+
+/-!
 # A043851: Numbers k such that number of runs in the base 4 representation of k is congruent to 1 mod 8.
 
 The programs for A043851, there is no canonical definition to state claims against.
@@ -1704,6 +2048,243 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A043851.P8517974419502041519
+
+/-!
+# A043852: Numbers k such that number of runs in the base 4 representation of k is congruent to 2 mod 8.
+
+The programs for A043852, there is no canonical definition to state claims against.
+-/
+
+/-! ## A043852.P12977711834907211451
+
+`and(A043593(n+1), A107392(n))`
+-/
+
+namespace A043852.P12977711834907211451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A043593 (n + 1)) (A107392 n)
+
+end
+
+end A043852.P12977711834907211451
+
+/-! ## A043852.P16482034264686909189
+
+`A043860(and(1, A107392(n))+n)`
+-/
+
+namespace A043852.P16482034264686909189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043860 (Int.land 1 (A107392 n) + (n : ℤ)).toNat
+
+end
+
+end A043852.P16482034264686909189
+
+/-! ## A043852.P1236364742526718562
+
+`A043869(and(1, A107392(n))+n)`
+-/
+
+namespace A043852.P1236364742526718562
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043869 (Int.land 1 (A107392 n) + (n : ℤ)).toNat
+
+end
+
+end A043852.P1236364742526718562
+
+/-! ## A043852.P10521369651695243220
+
+`A043860(n+1)%A000554(n+4)`
+-/
+
+namespace A043852.P10521369651695243220
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043860 (n + 1)) (A000554 (n + 4))
+
+end
+
+end A043852.P10521369651695243220
+
+/-! ## A043852.P5656022561134869588
+
+`A043869(n+1)%A000554(n+4)`
+-/
+
+namespace A043852.P5656022561134869588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043869 (n + 1)) (A000554 (n + 4))
+
+end
+
+end A043852.P5656022561134869588
+
+/-! ## A043852.P3407730930099845502
+
+`A043593(n+1)%A005567(n)`
+-/
+
+namespace A043852.P3407730930099845502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043593 (n + 1)) (A005567 n)
+
+end
+
+end A043852.P3407730930099845502
+
+/-! ## A043852.P14730777778953122327
+
+`A043860(n+1)%A005567(n)`
+-/
+
+namespace A043852.P14730777778953122327
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043860 (n + 1)) (A005567 n)
+
+end
+
+end A043852.P14730777778953122327
+
+/-! ## A043852.P2298807775934098583
+
+`A043869(n+1)%A005567(n)`
+-/
+
+namespace A043852.P2298807775934098583
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043869 (n + 1)) (A005567 n)
+
+end
+
+end A043852.P2298807775934098583
+
+/-! ## A043852.P2607193175250065065
+
+`and(A043593(n+1), A107953(n))`
+-/
+
+namespace A043852.P2607193175250065065
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A043593 (n + 1)) (A107953 n)
+
+end
+
+end A043852.P2607193175250065065
+
+/-! ## A043852.P11751564354380182022
+
+`A043593(n+1)%A001816(n)`
+-/
+
+namespace A043852.P11751564354380182022
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043593 (n + 1)) (A001816 n)
+
+end
+
+end A043852.P11751564354380182022
+
+/-! ## A043852.P11658965940255438832
+
+`A043860(n+1)%A001816(n)`
+-/
+
+namespace A043852.P11658965940255438832
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043860 (n + 1)) (A001816 n)
+
+end
+
+end A043852.P11658965940255438832
+
+/-! ## A043852.P11539829856921129035
+
+`A043869(n+1)%A001816(n)`
+-/
+
+namespace A043852.P11539829856921129035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043869 (n + 1)) (A001816 n)
+
+end
+
+end A043852.P11539829856921129035
+
+/-! ## A043852.P6965915262483950233
+
+`and(A043593(n+1), A107954(n))`
+-/
+
+namespace A043852.P6965915262483950233
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A043593 (n + 1)) (A107954 n)
+
+end
+
+end A043852.P6965915262483950233
+
+/-! ## A043852.P17638843533286962159
+
+`and(A043860(n+1), A107954(n))`
+-/
+
+namespace A043852.P17638843533286962159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A043860 (n + 1)) (A107954 n)
+
+end
+
+end A043852.P17638843533286962159
+
+/-!
+# A043853: Numbers k such that number of runs in the base 4 representation of k is congruent to 3 mod 8.
+
+The programs for A043853, there is no canonical definition to state claims against.
+-/
+
+/-! ## A043853.P2415551327252096303
+
+`A043861(n+1)+A000007(A000203(n+1))`
+-/
+
+namespace A043853.P2415551327252096303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043861 (n + 1) + A000007 (A000203 (n + 1)).toNat
+
+end
+
+end A043853.P2415551327252096303
 
 /-!
 # A043859: Numbers k such that number of runs in the base 4 representation of k is congruent to 1 mod 9.

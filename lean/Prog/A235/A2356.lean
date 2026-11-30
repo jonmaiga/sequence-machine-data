@@ -2556,6 +2556,12 @@ namespace A235622
 def P16083945539622677805.Spec : Prop :=
   ∀ n, P16083945539622677805.a n = A235622 (n + 1)
 
+theorem P16083945539622677805.correct : P16083945539622677805.Spec := by
+  intro n
+  simp only [A235622, Nat.add_sub_cancel, A235622.P16083945539622677805.f1, A235622.P16083945539622677805.a, A235622.P15548937306164557030.f1, A235622.P15548937306164557030.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A006093, A006093.P2906174024863549003.a, A037474, A037474.P6444879889403224104.f1, A037474.P6444879889403224104.f2, A037474.P6444879889403224104.a, A006530, A006530.P7497384957521200611.a, A338881, A338881.P16098821748611333482.f1, A338881.P16098821748611333482.a, A007094, A007094.P10071338308652589409.f1, A007094.P10071338308652589409.f2, A007094.P10071338308652589409.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A028310, A028310.P18130301328277559831.a, A102681, A102681.P12754123710607123299.f1, A102681.P12754123710607123299.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A235622
 
 /-! ## A235622.P6317443359895387913
@@ -8380,6 +8386,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A235687.P13124942455934345063
+
+/-!
+# A235688: Semiprimes which remain semiprimes when the leftmost digit is removed.
+
+The programs for A235688, there is no canonical definition to state claims against.
+-/
+
+/-! ## A235688.P13900403549996763243
+
+`A086697(A087051(n)+4)`
+-/
+
+namespace A235688.P13900403549996763243
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086697 (A087051 n + 4).toNat
+
+end
+
+end A235688.P13900403549996763243
+
+/-! ## A235688.P11462204953265708804
+
+`A003059(A086697(n+4)²)`
+-/
+
+namespace A235688.P11462204953265708804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003059 (A086697 (n + 4) ^ 2).toNat
+
+end
+
+end A235688.P11462204953265708804
+
+/-! ## A235688.P11407595160158438536
+
+`A137735(A086697(n+4)²)`
+-/
+
+namespace A235688.P11407595160158438536
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137735 (A086697 (n + 4) ^ 2).toNat
+
+end
+
+end A235688.P11407595160158438536
+
+/-! ## A235688.P8515057934797047913
+
+`filter[A086697(n+1), A377191(#)]`
+-/
+
+namespace A235688.P8515057934797047913
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086697 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => A377191 (f1 j).toNat = 1) n)
+
+end
+
+end A235688.P8515057934797047913
 
 /-!
 # A235689: Semiprimes which remain semiprimes when the leftmost and rightmost digits are removed.

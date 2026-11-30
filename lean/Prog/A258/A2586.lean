@@ -84,8 +84,8 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -6356,6 +6356,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A258680.P15614174651749484160
+
+/-!
+# A258682: Remove from n^2 all digits of n from left to right, in decimal representation.
+
+The programs for A258682, there is no canonical definition to state claims against.
+-/
+
+/-! ## A258682.P7720417912000797163
+
+`A387070(n)%A230713(n+1)`
+-/
+
+namespace A258682.P7720417912000797163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A387070 n) (A230713 (n + 1))
+
+end
+
+end A258682.P7720417912000797163
+
+/-! ## A258682.P9486616642828340986
+
+`A387070(n)+A000007(A000032(n))`
+-/
+
+namespace A258682.P9486616642828340986
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387070 n + A000007 (A000032 n).toNat
+
+end
+
+end A258682.P9486616642828340986
+
+/-! ## A258682.P16596784494409364252
+
+`A387070(n)+A000007(A246256(n))`
+-/
+
+namespace A258682.P16596784494409364252
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387070 n + A000007 (A246256 n).toNat
+
+end
+
+end A258682.P16596784494409364252
+
+/-! ## A258682.P3902228713327594285
+
+`A116891(A284577(n))*A387070(n)`
+-/
+
+namespace A258682.P3902228713327594285
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116891 (A284577 n).toNat * A387070 n
+
+end
+
+end A258682.P3902228713327594285
+
+/-! ## A258682.P14958258099890275658
+
+`A387070(n)+A121373(A337231(n+1))`
+-/
+
+namespace A258682.P14958258099890275658
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387070 n + A121373 (A337231 (n + 1)).toNat
+
+end
+
+end A258682.P14958258099890275658
 
 /-!
 # A258683: Total number of permutations on {1,2,...,n} that have a unique longest increasing subsequence and a unique longest decreasing subsequence.

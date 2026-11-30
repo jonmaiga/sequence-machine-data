@@ -101,6 +101,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -4730,6 +4731,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A105530.P13839329647181629014
+
+/-!
+# A105535: Triangular matrix T, read by rows, where diagonal n equals T^(n+1) when flattened (as read by rows), for n>=0.
+
+The programs for A105535, there is no canonical definition to state claims against.
+-/
+
+/-! ## A105535.P9777455034909937422
+
+`A105540(A243833(n)+A061579(n))`
+-/
+
+namespace A105535.P9777455034909937422
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105540 (A243833 n + A061579 n).toNat
+
+end
+
+end A105535.P9777455034909937422
+
+/-! ## A105535.P17448710316524646289
+
+`A105540(A061579(n))%A141214(n)`
+-/
+
+namespace A105535.P17448710316524646289
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A105540 (A061579 n).toNat) (A141214 n)
+
+end
+
+end A105535.P17448710316524646289
+
+/-! ## A105535.P16532215550395053108
+
+`A105540(A061579(n))^A120263(A023545(n+1))`
+-/
+
+namespace A105535.P16532215550395053108
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A105540 (A061579 n).toNat : ℚ) ^ (A120263 (A023545 (n + 1)).toNat : ℤ)
+
+end
+
+end A105535.P16532215550395053108
 
 /-!
 # A105536: Row sums of triangular matrix A105535, in which diagonal n equals A105535^(n+1) when flattened as read by rows.

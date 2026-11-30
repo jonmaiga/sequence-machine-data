@@ -70,7 +70,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -4800,6 +4799,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A202794.P10413668671391673130
+
+/-!
+# A202795: T(n,k)=Number of nXk binary arrays with every one adjacent to another one horizontally, diagonally, antidiagonally or vertically.
+
+The programs for A202795, there is no canonical definition to state claims against.
+-/
+
+/-! ## A202795.P16459686615810287837
+
+`A004181(A219569(n+1))`
+-/
+
+namespace A202795.P16459686615810287837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004181 (A219569 (n + 1)).toNat
+
+end
+
+end A202795.P16459686615810287837
+
+/-! ## A202795.P17573589421381126003
+
+`A023443(A219569(n+1)+1)`
+-/
+
+namespace A202795.P17573589421381126003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A219569 (n + 1) + 1).toNat
+
+end
+
+end A202795.P17573589421381126003
+
+/-! ## A202795.P18386261812747742606
+
+`A023444(A219569(n+1)+2)`
+-/
+
+namespace A202795.P18386261812747742606
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023444 (A219569 (n + 1) + 2).toNat
+
+end
+
+end A202795.P18386261812747742606
+
+/-! ## A202795.P6159205826810847225
+
+`A289207(A219569(n+1)+2)`
+-/
+
+namespace A202795.P6159205826810847225
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A219569 (n + 1) + 2).toNat
+
+end
+
+end A202795.P6159205826810847225
+
+/-! ## A202795.P16593469436128285664
+
+`A001281(2*A219569(n+1))`
+-/
+
+namespace A202795.P16593469436128285664
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001281 (2 * A219569 (n + 1)).toNat
+
+end
+
+end A202795.P16593469436128285664
 
 /-!
 # A202796: Number of n X 2 binary arrays with every one adjacent to another one horizontally or vertically.

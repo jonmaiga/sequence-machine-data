@@ -70,7 +70,7 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -82,6 +82,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -196,6 +197,27 @@ def P13677119666703622500.Spec : Prop :=
   ∀ n, P13677119666703622500.a n = A394800 n
 
 end A394800
+
+/-!
+# A394801: G.f. A(x) satisfies A(x) = 1 - x^3 * d/dx log(1 - x*A(x)).
+
+The programs for A394801, there is no canonical definition to state claims against.
+-/
+
+/-! ## A394801.P4602690804465227163
+
+`A006046(A346503(n))%A003433(2*n+3)`
+-/
+
+namespace A394801.P4602690804465227163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A006046 (A346503 n).toNat) (A003433 (2 * n + 3))
+
+end
+
+end A394801.P4602690804465227163
 
 /-!
 # A394802: G.f. A(x) satisfies A(x) = 1 - x^4 * d/dx log(1 - x*A(x)).
@@ -2549,7 +2571,7 @@ end A394859.P9808911328588231448
 /-!
 # A394860: Numbers that are neither squarefree nor squareful, with exponents of prime power factors that are distinct.
 
-The programs for A394860, the canonical program `A394860.P10650046253602753616` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A394860 has offset 1).
+The programs for A394860, the canonical program `A394860.P10650046253602753616` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A394860 has offset 1).
 
 The definition of A394860 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8159 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2558,7 +2580,7 @@ The definition of A394860 is `conjectured`: the Lean definition is a formula tha
 
 `filter[A177425(n+1), A389905(#)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A394860

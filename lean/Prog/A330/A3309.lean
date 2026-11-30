@@ -50,6 +50,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -416,6 +417,72 @@ def P9792082832550257875.Spec : Prop :=
   ∀ n, (P9792082832550257875.a n : ℤ) = A330904 (n + 1)
 
 end A330904
+
+/-!
+# A330907: Denominator of the variance of the random number of comparisons in quicksort applied to lists of length n.
+
+The programs for A330907, there is no canonical definition to state claims against.
+-/
+
+/-! ## A330907.P13618736549042163464
+
+`A309002(A115389(n+1))`
+-/
+
+namespace A330907.P13618736549042163464
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309002 (A115389 (n + 1)).toNat
+
+end
+
+end A330907.P13618736549042163464
+
+/-! ## A330907.P14163109016550170247
+
+`A000027(A115389(n+1)²)`
+-/
+
+namespace A330907.P14163109016550170247
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A115389 (n + 1) ^ 2).toNat
+
+end
+
+end A330907.P14163109016550170247
+
+/-! ## A330907.P15804018603980877087
+
+`A115389(A161948(n+1))²`
+-/
+
+namespace A330907.P15804018603980877087
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115389 (A161948 (n + 1)).toNat ^ 2
+
+end
+
+end A330907.P15804018603980877087
+
+/-! ## A330907.P10249369114677998433
+
+`A244568(A115389(n+1)²)`
+-/
+
+namespace A330907.P10249369114677998433
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A244568 (A115389 (n + 1) ^ 2).toNat
+
+end
+
+end A330907.P10249369114677998433
 
 /-!
 # A330908: a(n+1) = a(n) + (number of divisors of a(n) that are not divisors of other divisors of a(n)) for n>1; a(1)=1.

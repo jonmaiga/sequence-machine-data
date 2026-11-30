@@ -4715,6 +4715,75 @@ end
 end A281754.P4222769225984356996
 
 /-!
+# A281755: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 397", based on the 5-celled von Neumann neighborhood.
+
+The programs for A281755, there is no canonical definition to state claims against.
+-/
+
+/-! ## A281755.P10842303916011831143
+
+`A282120(n)%p?[3^n+16]`
+-/
+
+namespace A281755.P10842303916011831143
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 ^ n + 16
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A282120 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A281755.P10842303916011831143
+
+/-! ## A281755.P17942933992586470289
+
+`A033862(A282120(n))`
+-/
+
+namespace A281755.P17942933992586470289
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033862 (A282120 n).toNat
+
+end
+
+end A281755.P17942933992586470289
+
+/-! ## A281755.P619019327013178295
+
+`A052410(A282120(n)²)`
+-/
+
+namespace A281755.P619019327013178295
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052410 (A282120 n ^ 2).toNat
+
+end
+
+end A281755.P619019327013178295
+
+/-! ## A281755.P8075946980429609438
+
+`A282120(A004891(n+1))`
+-/
+
+namespace A281755.P8075946980429609438
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282120 (A004891 (n + 1)).toNat
+
+end
+
+end A281755.P8075946980429609438
+
+/-!
 # A281756: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 398", based on the 5-celled von Neumann neighborhood.
 
 The programs for A281756, there is no canonical definition to state claims against.

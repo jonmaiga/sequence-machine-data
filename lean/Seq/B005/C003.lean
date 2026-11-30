@@ -785,6 +785,34 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A392608.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A355689.P15683903993202269668
+
+`A359156(n+1)-A359158(n+1)`
+-/
+
+namespace A355689.P15683903993202269668
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359156 (n + 1) - A359158 (n + 1)
+
+end
+
+end A355689.P15683903993202269668
+
+noncomputable section
+
+/-- A355689: Dirichlet inverse of A166486, characteristic function of numbers that are not multiples of 4.
+
+Offset 1, canonical program `A355689.P15683903993202269668`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A355689 (n : ℕ) : ℤ :=
+  A355689.P15683903993202269668.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A355689.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A356299.P6838311421198862720
 
 `gcd(A276086(n+1), A342001(n+1))`

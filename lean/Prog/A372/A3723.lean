@@ -94,6 +94,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -881,6 +882,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A372307.P4259079034900810699
+
+/-!
+# A372308: Composite numbers k such that the digits of k are in nonincreasing order while the digits of the concatenation of k's ascending order prime factors, with repetition, are in nondecreasing order.
+
+The programs for A372308, there is no canonical definition to state claims against.
+-/
+
+/-! ## A372308.P6893007898116816609
+
+`A003090(A212390(n))*A212372(n+2)`
+-/
+
+namespace A372308.P6893007898116816609
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003090 (A212390 n).toNat * A212372 (n + 2)
+
+end
+
+end A372308.P6893007898116816609
+
+/-! ## A372308.P13774231767965998788
+
+`A212372(n+2)+A133010(A062434(n+1))`
+-/
+
+namespace A372308.P13774231767965998788
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212372 (n + 2) + A133010 (A062434 (n + 1)).toNat
+
+end
+
+end A372308.P13774231767965998788
+
+/-! ## A372308.P18357027519253614378
+
+`A240465(A219019(n+1))+A212372(n+2)`
+-/
+
+namespace A372308.P18357027519253614378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240465 (A219019 (n + 1)).toNat + A212372 (n + 2)
+
+end
+
+end A372308.P18357027519253614378
+
+/-! ## A372308.P12840551811344437365
+
+`A212372(A077741(n+1)+1)`
+-/
+
+namespace A372308.P12840551811344437365
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212372 (A077741 (n + 1) + 1).toNat
+
+end
+
+end A372308.P12840551811344437365
+
+/-! ## A372308.P12408476034156734018
+
+`A240465(A212421(n))+A212372(n+2)`
+-/
+
+namespace A372308.P12408476034156734018
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240465 (A212421 n).toNat + A212372 (n + 2)
+
+end
+
+end A372308.P12408476034156734018
 
 /-!
 # A372310: Number of permutations of length n avoiding the pattern 1324 and with 1 appearing before n.
@@ -3716,6 +3798,168 @@ end
 end A372351.P16279627360873179472
 
 /-!
+# A372353: Array read by upward antidiagonals: A(n, k) = A372352(A372282(n, k)), n,k >= 1.
+
+The programs for A372353, there is no canonical definition to state claims against.
+-/
+
+/-! ## A372353.P10073159051219807778
+
+`A372359(1+n)%A293441(n)²`
+-/
+
+namespace A372353.P10073159051219807778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A372359 (1 + n)) (A293441 n ^ 2)
+
+end
+
+end A372353.P10073159051219807778
+
+/-! ## A372353.P9640015445839294397
+
+`A372359(runs[A242394(1+n)]+n)`
+-/
+
+namespace A372353.P9640015445839294397
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242394 (1 + n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372359 (SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) n + n)
+
+end
+
+end A372353.P9640015445839294397
+
+/-! ## A372353.P14305040161884237860
+
+`A372359(n+1)+C(2, A361833(n+5))`
+-/
+
+namespace A372353.P14305040161884237860
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372359 (n + 1) + (Nat.choose 2 (A361833 (n + 5)).toNat : ℤ)
+
+end
+
+end A372353.P14305040161884237860
+
+/-! ## A372353.P9718927752762447456
+
+`A372359(n+1)+A008683(∑[72*n+16])`
+-/
+
+namespace A372353.P9718927752762447456
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  72 * n + 16
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372359 (n + 1) + A008683 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A372353.P9718927752762447456
+
+/-! ## A372353.P18248490938177784724
+
+`A372359(A225641(n))+A372359(n+1)`
+-/
+
+namespace A372353.P18248490938177784724
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372359 (A225641 n).toNat + A372359 (n + 1)
+
+end
+
+end A372353.P18248490938177784724
+
+/-! ## A372353.P15761278320519028638
+
+`A372359(n+1)/A115582(A349000(n))`
+-/
+
+namespace A372353.P15761278320519028638
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A372359 (n + 1) : ℚ) / (A115582 (A349000 n).toNat : ℚ)
+
+end
+
+end A372353.P15761278320519028638
+
+/-! ## A372353.P15260387796173984205
+
+`A372359(n+1)+A000007(A072381(n+1))`
+-/
+
+namespace A372353.P15260387796173984205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372359 (n + 1) + A000007 (A072381 (n + 1)).toNat
+
+end
+
+end A372353.P15260387796173984205
+
+/-! ## A372353.P1886268182337158107
+
+`A003415(A152451(n+4))*A372359(n+1)`
+-/
+
+namespace A372353.P1886268182337158107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003415 (A152451 (n + 4)).toNat * A372359 (n + 1)
+
+end
+
+end A372353.P1886268182337158107
+
+/-! ## A372353.P9651181635131110976
+
+`lcm(A100047(A303646(n+1)), A372359(n+1))`
+-/
+
+namespace A372353.P9651181635131110976
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A100047 (A303646 (n + 1)).toNat) (A372359 (n + 1))
+
+end
+
+end A372353.P9651181635131110976
+
+/-! ## A372353.P11348620712236170666
+
+`C(A372359(n+1), A181936(A210501(n+1)))`
+-/
+
+namespace A372353.P11348620712236170666
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A372359 (n + 1)).toNat (A181936 (A210501 (n + 1)).toNat).toNat
+
+end
+
+end A372353.P11348620712236170666
+
+/-!
 # A372355: Array read by upward antidiagonals: A(n,k) = A372285(1+n, k)-A372285(n, k), n,k >= 1.
 
 The programs for A372355, there is no canonical definition to state claims against.
@@ -4306,6 +4550,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A372362.P15034863175680017521
+
+/-!
+# A372368: a(1) = 1. Thereafter, if A007947(a(n-1)) is a term in A002110, a(n) is the smallest prime not already in the sequence. Otherwise a(n) is the smallest novel multiple of p, the greatest prime < g = gpf(a(n-1)).
+
+The programs for A372368, there is no canonical definition to state claims against.
+-/
+
+/-! ## A372368.P10377726916763446144
+
+`A376865(n+1)+A000007(A027642(n))`
+-/
+
+namespace A372368.P10377726916763446144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376865 (n + 1) + A000007 (A027642 n).toNat
+
+end
+
+end A372368.P10377726916763446144
+
+/-! ## A372368.P9346161512970344338
+
+`A376865(n+1)+A073490(A000978(n+1))`
+-/
+
+namespace A372368.P9346161512970344338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376865 (n + 1) + A073490 (A000978 (n + 1)).toNat
+
+end
+
+end A372368.P9346161512970344338
+
+/-! ## A372368.P13924424059457730372
+
+`A376865(n+1)+A000007(A284921(n+1))`
+-/
+
+namespace A372368.P13924424059457730372
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376865 (n + 1) + A000007 (A284921 (n + 1)).toNat
+
+end
+
+end A372368.P13924424059457730372
+
+/-! ## A372368.P6803926324277443300
+
+`A376865(n+1)+A335520(A020757(n+1))`
+-/
+
+namespace A372368.P6803926324277443300
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376865 (n + 1) + A335520 (A020757 (n + 1)).toNat
+
+end
+
+end A372368.P6803926324277443300
+
+/-! ## A372368.P6359354085642548105
+
+`A376865(n+1)+A010051(A232515(n+3))`
+-/
+
+namespace A372368.P6359354085642548105
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376865 (n + 1) + A010051 (A232515 (n + 3)).toNat
+
+end
+
+end A372368.P6359354085642548105
 
 /-!
 # A372369: Coefficient of x^n in the expansion of ( (1+x+x^2)^3 / (1+x) )^n.

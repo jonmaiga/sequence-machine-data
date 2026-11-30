@@ -3381,6 +3381,87 @@ end
 end A169616.P9937910928039795127
 
 /-!
+# A169617: List of numbers k such that k=6*m-1=r*j, r>=j and n>=q where r=6*n-1 or r=6*n+1 and j=6*q-1 or j=6*q+1.
+
+The programs for A169617, there is no canonical definition to state claims against.
+-/
+
+/-! ## A169617.P11724068853346423444
+
+`A174130(n+1)+A105700(n^3)`
+-/
+
+namespace A169617.P11724068853346423444
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174130 (n + 1) + A105700 (n ^ 3)
+
+end
+
+end A169617.P11724068853346423444
+
+/-! ## A169617.P10811096512194878264
+
+`A174130(n+1)%A174152(A079908(n))`
+-/
+
+namespace A169617.P10811096512194878264
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A174130 (n + 1)) (A174152 (A079908 n).toNat)
+
+end
+
+end A169617.P10811096512194878264
+
+/-! ## A169617.P2366722742126322283
+
+`lcm(A008836(A007368(n)), A174130(n+1))`
+-/
+
+namespace A169617.P2366722742126322283
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A008836 (A007368 n).toNat) (A174130 (n + 1))
+
+end
+
+end A169617.P2366722742126322283
+
+/-! ## A169617.P9627295933870632814
+
+`or(A008683(A337353(n)), A174130(n+1))`
+-/
+
+namespace A169617.P9627295933870632814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A008683 (A337353 n).toNat) (A174130 (n + 1))
+
+end
+
+end A169617.P9627295933870632814
+
+/-! ## A169617.P3770064573524132005
+
+`A174130(A055644(n+1))`
+-/
+
+namespace A169617.P3770064573524132005
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174130 (A055644 (n + 1)).toNat
+
+end
+
+end A169617.P3770064573524132005
+
+/-!
 # A169619: Hankel transform of quartic (or 4-fold) factorial numbers A007696.
 
 The programs for A169619, there is no canonical definition to state claims against.

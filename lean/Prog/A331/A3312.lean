@@ -51,6 +51,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -1012,6 +1013,90 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A331214.P2050013751793175330
+
+/-!
+# A331215: Lexicographically earliest sequence of distinct positive integers such that four successive digits are always distinct.
+
+The programs for A331215, there is no canonical definition to state claims against.
+-/
+
+/-! ## A331215.P1513038981812697659
+
+`A276766(record[A151934(n)+n])`
+-/
+
+namespace A331215.P1513038981812697659
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151934 n + (n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276766 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+
+end
+
+end A331215.P1513038981812697659
+
+/-! ## A331215.P14226060814233614183
+
+`A276766(n+1)%A000217(A029611(n))`
+-/
+
+namespace A331215.P14226060814233614183
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A276766 (n + 1)) (A000217 (A029611 n).toNat)
+
+end
+
+end A331215.P14226060814233614183
+
+/-! ## A331215.P5502996063036922118
+
+`A276766(n+1)+A000035(A368249(n+1))`
+-/
+
+namespace A331215.P5502996063036922118
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276766 (n + 1) + A000035 (A368249 (n + 1)).toNat
+
+end
+
+end A331215.P5502996063036922118
+
+/-! ## A331215.P4714750131718409029
+
+`A276766(n+1)+A005088(A059867(n+1))`
+-/
+
+namespace A331215.P4714750131718409029
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276766 (n + 1) + A005088 (A059867 (n + 1)).toNat
+
+end
+
+end A331215.P4714750131718409029
+
+/-! ## A331215.P11906222855058157113
+
+`A276766(n+1)+A000035(A172412(n+1))`
+-/
+
+namespace A331215.P11906222855058157113
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A276766 (n + 1) + A000035 (A172412 (n + 1)).toNat
+
+end
+
+end A331215.P11906222855058157113
 
 /-!
 # A331216: a(n) is the number of ways to write n = u + v where the binary representations of u and of v have the same number of 0's and the same number of 1's.

@@ -61,6 +61,7 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C002
+import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
@@ -2823,6 +2824,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A339542.P15357987981872395179
+
+/-!
+# A339548: 1 - 1/a(n) is the largest resistance value of this form that can be obtained from a resistor network of not more than n one-ohm resistors.
+
+The programs for A339548, there is no canonical definition to state claims against.
+-/
+
+/-! ## A339548.P6576976837590336164
+
+`∑{d}[A339808(n+2), A225530(#)]`
+-/
+
+namespace A339548.P6576976837590336164
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339808 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n).natAbs, A225530 d
+
+end
+
+end A339548.P6576976837590336164
+
+/-! ## A339548.P15759625765533539609
+
+`(A339808(n+2)+1)%A353141(n+1)`
+-/
+
+namespace A339548.P15759625765533539609
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A339808 (n + 2) + 1) (A353141 (n + 1))
+
+end
+
+end A339548.P15759625765533539609
+
+/-! ## A339548.P14904851510470882261
+
+`A339808(n+2)%A066218(2*n+5)+1`
+-/
+
+namespace A339548.P14904851510470882261
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A339808 (n + 2)) (A066218 (2 * n + 5)) + 1
+
+end
+
+end A339548.P14904851510470882261
+
+/-! ## A339548.P13841426401954335343
+
+`A339808(n+2)+A011655(A000085(n))`
+-/
+
+namespace A339548.P13841426401954335343
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339808 (n + 2) + A011655 (A000085 n).toNat
+
+end
+
+end A339548.P13841426401954335343
+
+/-! ## A339548.P15259478120571556044
+
+`A339808(n+2)+A040001(A002426(n))`
+-/
+
+namespace A339548.P15259478120571556044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339808 (n + 2) + A040001 (A002426 n).toNat
+
+end
+
+end A339548.P15259478120571556044
 
 /-!
 # A339549: a(n) is the product of the binary weights (A000120) of the divisors of n.

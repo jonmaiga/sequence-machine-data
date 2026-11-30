@@ -6072,6 +6072,118 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A394112.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A362983.P985398595454489324
+
+`A001222(n+1)-A067029(n+1)`
+-/
+
+namespace A362983.P985398595454489324
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (n + 1) - A067029 (n + 1)
+
+end
+
+end A362983.P985398595454489324
+
+noncomputable section
+
+/-- A362983: Number of prime factors of n (with multiplicity) that are greater than the least.
+
+Offset 1, canonical program `A362983.P985398595454489324`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A067029, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A362983 (n : ℕ) : ℤ :=
+  A362983.P985398595454489324.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A067029, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A362983.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A363025.P16048530436688451139
+
+`A284280(5*(n+1)-2)`
+-/
+
+namespace A363025.P16048530436688451139
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284280 (5 * (n + 1) - 2)
+
+end
+
+end A363025.P16048530436688451139
+
+noncomputable section
+
+/-- A363025: Sum of divisors of 5*n-2 of form 5*k+2.
+
+Offset 1, canonical program `A363025.P16048530436688451139`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A363025 (n : ℕ) : ℤ :=
+  A363025.P16048530436688451139.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A363025.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A363026.P15677157071995467369
+
+`A284280(5*(n+1)-3)`
+-/
+
+namespace A363026.P15677157071995467369
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284280 (5 * (n + 1) - 3)
+
+end
+
+end A363026.P15677157071995467369
+
+noncomputable section
+
+/-- A363026: Sum of divisors of 5*n-3 of form 5*k+2.
+
+Offset 1, canonical program `A363026.P15677157071995467369`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A363026 (n : ℕ) : ℤ :=
+  A363026.P15677157071995467369.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A363026.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A363027.P4064144166879926127
+
+`A284280(5*n+1)`
+-/
+
+namespace A363027.P4064144166879926127
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284280 (5 * n + 1)
+
+end
+
+end A363027.P4064144166879926127
+
+noncomputable section
+
+/-- A363027: Sum of divisors of 5*n-4 of form 5*k+2.
+
+Offset 1, canonical program `A363027.P4064144166879926127`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A363027 (n : ℕ) : ℤ :=
+  A363027.P4064144166879926127.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A363027.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A363060.P4728981238833991095
 
 `eq[5, A008952(n)]`

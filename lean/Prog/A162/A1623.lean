@@ -98,6 +98,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -6891,6 +6892,27 @@ end
 end A162346.P15568616871442233520
 
 /-!
+# A162347: Number of reduced words of length n in the Weyl group D_19.
+
+The programs for A162347, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162347.P10239367112347900409
+
+`A161879(n)+A037213(A000230(n))`
+-/
+
+namespace A162347.P10239367112347900409
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161879 n + A037213 (A000230 n).toNat
+
+end
+
+end A162347.P10239367112347900409
+
+/-!
 # A162348: List of pairs (i,j) of central factors of n, such that i*j = n, where i is the largest divisor of n <= sqrt(n) and j is the smallest divisor of n >= sqrt(n).
 
 The programs for A162348, there is no canonical definition to state claims against.
@@ -8299,6 +8321,27 @@ end
 end A162358.P13035932549653389942
 
 /-!
+# A162359: Number of reduced words of length n in the Weyl group D_20.
+
+The programs for A162359, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162359.P2755925843052805367
+
+`A161880(n)^a(A185037(n+4))` with `a(0)=1`
+-/
+
+namespace A162359.P2755925843052805367
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.rec [1] fun n a =>
+  (A161880 n : ℝ) ^ (a (A185037 (n + 4)).toNat)
+
+end
+
+end A162359.P2755925843052805367
+
+/-!
 # A162360: Number of reduced words of length n in the Weyl group D_21.
 
 The programs for A162360, there is no canonical definition to state claims against.
@@ -8347,6 +8390,12 @@ namespace A162361
 /-- `A014612(n+1)-A162731(n+1)` -/
 def P13278442224766101448.Spec : Prop :=
   ∀ n, P13278442224766101448.a n = A162361 (n + 1)
+
+theorem P13278442224766101448.correct : P13278442224766101448.Spec := by
+  intro n
+  simp only [A162361, Nat.add_sub_cancel, A162361.P13278442224766101448.a, A162361.P4203513439730037896.a, A006530, A006530.P7497384957521200611.a, A014612, A014612.P5035219895023979827.f1, A014612.P5035219895023979827.f2, A014612.P5035219895023979827.a, A162731, A162731.P11062943425591500254.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A318473, A318473.P15254297892022099386.a, A007814, A007814.P13537437864234730737.a, A318474, A318474.P8998040803889606684.a, A001511, A001511.P17146462531039486101.a, A064549, A064549.P18019400484953624932.a, A318472, A318472.P17460137329707848954.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A162361
 
@@ -9088,6 +9137,27 @@ end
 end A162369.P4206640380441805926
 
 /-!
+# A162370: Number of reduced words of length n in the Weyl group D_28.
+
+The programs for A162370, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162370.P17354718200965093534
+
+`A161956(n^A319101(n+1))`
+-/
+
+namespace A162370.P17354718200965093534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161956 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A319101 (n + 1) : ℤ))).toNat
+
+end
+
+end A162370.P17354718200965093534
+
+/-!
 # A162371: Lexicographically earliest permutation of the natural numbers such that, when seen as a triangle read by rows, for n>1 the sums of rows are prime numbers.
 
 The programs for A162371, there is no canonical definition to state claims against.
@@ -9428,6 +9498,54 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162376.P12988879735388275944
+
+/-!
+# A162379: Number of reduced words of length n in the Weyl group D_32.
+
+The programs for A162379, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162379.P3985598867161849897
+
+`∑[A005135(A005135(n))*A161977(n)]`
+-/
+
+namespace A162379.P3985598867161849897
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005135 (A005135 n).toNat * A161977 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162379.P3985598867161849897
+
+/-!
+# A162380: Number of reduced words of length n in the Weyl group D_33.
+
+The programs for A162380, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162380.P9826283268519519708
+
+`∑[A161987(n)+A011737(A185037(n))]`
+-/
+
+namespace A162380.P9826283268519519708
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161987 n + A011737 (A185037 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162380.P9826283268519519708
 
 /-!
 # A162382: Triangle, read by rows, defined by: T(n,k) = 1/((k+1)n-1) binomial((k+1)n-1,n) for n,k>0.
@@ -11258,4 +11376,28 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162398.P15531009875965569984
+
+/-!
+# A162399: Number of reduced words of length n in the Weyl group D_39.
+
+The programs for A162399, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162399.P3108431537289614116
+
+`∑[A005135(A029635(n))*A162166(n)]`
+-/
+
+namespace A162399.P3108431537289614116
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005135 (A029635 n).toNat * A162166 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162399.P3108431537289614116
 

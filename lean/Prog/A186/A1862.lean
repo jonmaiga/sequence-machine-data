@@ -98,7 +98,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -858,6 +857,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A186217.P3966776979980178631
+
+/-!
+# A186218: T(n,k)=Number of (n+1)X(k+1) 0..2 arrays with every 2X2 subblock determinant equal to some horizontal or vertical neighbor 2X2 subblock determinant.
+
+The programs for A186218, there is no canonical definition to state claims against.
+-/
+
+/-! ## A186218.P16616627919923946875
+
+`A187425(∑[C(n, 7)*720+1])`
+-/
+
+namespace A186218.P16616627919923946875
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose n 7 * 720 + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187425 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A186218.P16616627919923946875
 
 /-!
 # A186219: Adjusted joint rank sequence of (f(i)) and (g(j)) with f(i) before g(j) when f(i)=g(j), where f and g are the triangular numbers and squares. Complement of A186220.

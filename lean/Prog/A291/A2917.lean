@@ -99,7 +99,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -5358,6 +5357,12 @@ namespace A291763
 def P638486481277374795.Spec : Prop :=
   ∀ n, P638486481277374795.a n = A291763 n
 
+theorem P638486481277374795.correct : P638486481277374795.Spec := by
+  intro n
+  simp only [A291763, Nat.add_sub_cancel, A291763.P638486481277374795.a, A291763.P8562917103276515339.a, A245612, A245612.P9111246450174136386.a, A289814, A289814.P11371932108795153936.a, A305295, A305295.P5022715488973413442.a, A328749, A328749.P17846108739945119774.a, A048673, A048673.P12408119014961415605.a, A163511, A163511.P5635496813650871695.a, A289813, A289813.P9011554254818249259.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A004488, A004488.P15486159278781190577.a, A145342, A145342.P11180459690303212781.a, A253563, A253563.P8520361847049590329.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A003557, A003557.P6364735403900941810.a, A057335, A057335.P1378643245781663048.a, A145341, A145341.P17834554394848515737.a, A168237, A168237.P16144499980385937737.a, A300222, A300222.P16406266268068730929.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A291763
 
 /-!
@@ -8346,6 +8351,87 @@ def P18155362276280350577.Spec : Prop :=
 end A291784
 
 /-!
+# A291785: Iterate the map A291784: k -> (psi(k)+phi(k))/2, starting with n, until a power of a prime (A000961) is reached, or -1 if that never happens.
+
+The programs for A291785, there is no canonical definition to state claims against.
+-/
+
+/-! ## A291785.P12882288671816825809
+
+`A000015(A306369(n+1))%A102454(3*n+5)`
+-/
+
+namespace A291785.P12882288671816825809
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000015 (A306369 (n + 1)).toNat) (A102454 (3 * n + 5))
+
+end
+
+end A291785.P12882288671816825809
+
+/-! ## A291785.P10846175376701120991
+
+`A000015(A291786(A000961(n+9))+A291784(n+1))`
+-/
+
+namespace A291785.P10846175376701120991
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000015 (A291786 (A000961 (n + 9)).toNat + A291784 (n + 1)).toNat
+
+end
+
+end A291785.P10846175376701120991
+
+/-! ## A291785.P10993368564962661398
+
+`A291934(A291784(n+1))%A290447(A291787(n))`
+-/
+
+namespace A291785.P10993368564962661398
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A291934 (A291784 (n + 1)).toNat) (A290447 (A291787 n).toNat)
+
+end
+
+end A291785.P10993368564962661398
+
+/-! ## A291785.P14394785473946478646
+
+`A291934(A000005(2^n))`
+-/
+
+namespace A291785.P14394785473946478646
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A291934 (A000005 (2 ^ n)).toNat
+
+end
+
+end A291785.P14394785473946478646
+
+/-! ## A291785.P15329757897414173047
+
+`A291934(n+1)%A128344(n+1)`
+-/
+
+namespace A291785.P15329757897414173047
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A291934 (n + 1)) (A128344 (n + 1))
+
+end
+
+end A291785.P15329757897414173047
+
+/-!
 # A291786: a(n) = number of iterations of k -> (psi(k)+phi(k))/2 (A291784) needed to reach a prime or a power of a prime or 1, or -1 if that doesn't happen.
 
 The programs for A291786, there is no canonical definition to state claims against.
@@ -9258,4 +9344,40 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291796.P3116164639196387669
+
+/-!
+# A291799: Take n-th word over {1,2} listed in A291797 and apply the Post tag system described in A284116 (but adapted to the alphabet {1,2}); a(n) = period of orbit of that word, or 0 if the orbit ends at the empty word.
+
+The programs for A291799, there is no canonical definition to state claims against.
+-/
+
+/-! ## A291799.P5292136174790186256
+
+`A057354(A291800(n+1))%A290441(n+1)`
+-/
+
+namespace A291799.P5292136174790186256
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A057354 (A291800 (n + 1)).toNat) (A290441 (n + 1))
+
+end
+
+end A291799.P5292136174790186256
+
+/-! ## A291799.P3772929999204947386
+
+`A057354(A291800(n+1)%A290439(n+2))`
+-/
+
+namespace A291799.P3772929999204947386
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057354 (Int.tmod (A291800 (n + 1)) (A290439 (n + 2))).toNat
+
+end
+
+end A291799.P3772929999204947386
 

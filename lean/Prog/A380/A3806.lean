@@ -34,6 +34,7 @@ import Seq.B000.C047
 import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C005
 import Seq.B001.C006
@@ -2106,6 +2107,51 @@ end
 end A380654.P7391385451476166144
 
 /-!
+# A380655: Smallest prime p > 10^(n-1) for which successive cyclic shifts of digits by 1, ..., n-1 positions to the left are all prime, or -1 if no such p exists.
+
+The programs for A380655, there is no canonical definition to state claims against.
+-/
+
+/-! ## A380655.P13768119740621573544
+
+`∑{d}[A380669(n+1), #]-1`
+-/
+
+namespace A380655.P13768119740621573544
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380669 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∑ d ∈ Nat.divisors (f1 n).natAbs, d : ℕ) : ℤ) - 1
+
+end
+
+end A380655.P13768119740621573544
+
+/-! ## A380655.P18388586127021250798
+
+`A380669(∑[∑[A031136(n)]])`
+-/
+
+namespace A380655.P18388586127021250798
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A031136 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380669 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A380655.P18388586127021250798
+
+/-!
 # A380656: a(n) is the number of divisors d such that -d^n mod n = d.
 
 The programs for A380656, there is no canonical definition to state claims against.
@@ -3509,6 +3555,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A380684.P12081566818057486829
+
+/-!
+# A380685: G.f. A(x) satisfies 11*x = Sum_{n=-oo..+oo} (-1)^n * x^(11*n) * (A(x) + x^n)^(11*n) with A(0) = 1.
+
+The programs for A380685, there is no canonical definition to state claims against.
+-/
+
+/-! ## A380685.P10173379355610236229
+
+`record[gcd(A271933(n+1), A308923(n))]`
+-/
+
+namespace A380685.P10173379355610236229
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A271933 (n + 1)) (A308923 n)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A380685.P10173379355610236229
+
+/-! ## A380685.P4573102350167276632
+
+`A271933(A057427(lcm(10, 2^n))+1+n)`
+-/
+
+namespace A380685.P4573102350167276632
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A271933 (A057427 (Nat.lcm 10 (2 ^ n)) + 1 + (n : ℤ)).toNat
+
+end
+
+end A380685.P4573102350167276632
+
+/-! ## A380685.P4497376434874928669
+
+`A271933(n+2)+A025426(A095309(n+1))`
+-/
+
+namespace A380685.P4497376434874928669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A271933 (n + 2) + A025426 (A095309 (n + 1)).toNat
+
+end
+
+end A380685.P4497376434874928669
 
 /-!
 # A380687: G.f. satisfies A(x) = Sum_{n>=0} x^n * (1+x)^(2*n^2) / A(x)^(n*(n+1)).

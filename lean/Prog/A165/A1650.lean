@@ -2,6 +2,7 @@ import SequenceMachineLib
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
@@ -22,6 +23,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C040
+import Seq.B000.C043
 import Seq.B000.C048
 import Seq.B000.C052
 import Seq.B001.C000
@@ -46,6 +48,7 @@ import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
@@ -72,7 +75,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 
 /-!
@@ -446,6 +448,90 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A165009.P7324535791749971824
+
+/-!
+# A165010: Smallest member of cycle corresponding to n-th term of A165009.
+
+The programs for A165010, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165010.P15557994942938545026
+
+`A165002(A195098(n+1)%record[A236142(n+1)])`
+-/
+
+namespace A165010.P15557994942938545026
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236142 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165002 (Int.tmod (A195098 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))).toNat
+
+end
+
+end A165010.P15557994942938545026
+
+/-! ## A165010.P1587487852995486974
+
+`A165002(A195098(n+1))%A236142(A000069(n+3))`
+-/
+
+namespace A165010.P1587487852995486974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A165002 (A195098 (n + 1)).toNat) (A236142 (A000069 (n + 3)).toNat)
+
+end
+
+end A165010.P1587487852995486974
+
+/-! ## A165010.P12471045403248720522
+
+`A000265(A000079(n))*A165002(A195098(n+1))`
+-/
+
+namespace A165010.P12471045403248720522
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A000079 n).toNat * A165002 (A195098 (n + 1)).toNat
+
+end
+
+end A165010.P12471045403248720522
+
+/-! ## A165010.P8219530063886244859
+
+`A164886(A163205(n+1))*A165002(A195098(n+1))`
+-/
+
+namespace A165010.P8219530063886244859
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A164886 (A163205 (n + 1)).toNat * A165002 (A195098 (n + 1)).toNat
+
+end
+
+end A165010.P8219530063886244859
+
+/-! ## A165010.P12924016243913063557
+
+`A165002(A195098(n+1)%A008062(n+1))`
+-/
+
+namespace A165010.P12924016243913063557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165002 (Int.tmod (A195098 (n + 1)) (A008062 (n + 1))).toNat
+
+end
+
+end A165010.P12924016243913063557
 
 /-!
 # A165011: Length of cycle corresponding to n-th term of A165009.
@@ -2570,6 +2656,42 @@ end
 end A165045.P3010063631382345752
 
 /-!
+# A165046: Number of n-digit numbers in a cycle (including fixed points) under the base-5 Kaprekar map A165032.
+
+The programs for A165046, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165046.P8205080922881288459
+
+`A161953(A324233(n+1)+A165042(n+1))`
+-/
+
+namespace A165046.P8205080922881288459
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161953 (A324233 (n + 1) + A165042 (n + 1)).toNat
+
+end
+
+end A165046.P8205080922881288459
+
+/-! ## A165046.P7609254620749327043
+
+`A187829(A324233(n+1)+A165042(n+1))`
+-/
+
+namespace A165046.P7609254620749327043
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187829 (A324233 (n + 1) + A165042 (n + 1)).toNat
+
+end
+
+end A165046.P7609254620749327043
+
+/-!
 # A165048: a(n) = smallest number that leads to a new cycle under the base-5 Kaprekar map of A165032.
 
 The programs for A165048, there is no canonical definition to state claims against.
@@ -2604,6 +2726,76 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A165048.P11948230647773630910
+
+/-!
+# A165049: Smallest member of cycle corresponding to n-th term of A165048.
+
+The programs for A165049, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165049.P15433835718140745684
+
+`A165041(A052409(2^(n+1)))`
+-/
+
+namespace A165049.P15433835718140745684
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165041 (A052409 (2 ^ (n + 1))).toNat
+
+end
+
+end A165049.P15433835718140745684
+
+/-! ## A165049.P5028413781047987199
+
+`A165041(n+1)%A001395(n)`
+-/
+
+namespace A165049.P5028413781047987199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A165041 (n + 1)) (A001395 n)
+
+end
+
+end A165049.P5028413781047987199
+
+/-! ## A165049.P8604216195518465175
+
+`C(A165041(n+1), A185236(n)!)`
+-/
+
+namespace A165049.P8604216195518465175
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A165041 (n + 1)).toNat (Nat.factorial (A185236 n).toNat)
+
+end
+
+end A165049.P8604216195518465175
+
+/-! ## A165049.P8335840354005716199
+
+`char[A350823(n+1)]*A165041(n+1)`
+-/
+
+namespace A165049.P8335840354005716199
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350823 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) * A165041 (n + 1)
+
+end
+
+end A165049.P8335840354005716199
 
 /-!
 # A165050: Length of cycle corresponding to n-th term of A165048.
@@ -3005,6 +3197,258 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A165053.P4058943102118095118
+
+/-!
+# A165054: (Length of preperiodic part) + (length of cycle) of trajectory of n under iteration of the base-6 Kaprekar map in A165051.
+
+The programs for A165054, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165054.P9388918524531442102
+
+`A294333(p?[A017353(n)])+A165053(n)`
+-/
+
+namespace A165054.P9388918524531442102
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017353 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294333 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat + A165053 n
+
+end
+
+end A165054.P9388918524531442102
+
+/-! ## A165054.P10203743250735506644
+
+`A165053(n)+A057427(A078287(n+1))`
+-/
+
+namespace A165054.P10203743250735506644
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A057427 (A078287 (n + 1)).toNat
+
+end
+
+end A165054.P10203743250735506644
+
+/-! ## A165054.P3323471737081737743
+
+`A257680(A200143(1+n))+A165053(n)`
+-/
+
+namespace A165054.P3323471737081737743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257680 (A200143 (1 + n)).toNat + A165053 n
+
+end
+
+end A165054.P3323471737081737743
+
+/-! ## A165054.P12687550645369372687
+
+`A267936(A253769(n+1))+A165053(n)`
+-/
+
+namespace A165054.P12687550645369372687
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A267936 (A253769 (n + 1)).toNat + A165053 n
+
+end
+
+end A165054.P12687550645369372687
+
+/-! ## A165054.P15125612696999909430
+
+`A165053(n)+A060576(A053204(n))`
+-/
+
+namespace A165054.P15125612696999909430
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A060576 (A053204 n).toNat
+
+end
+
+end A165054.P15125612696999909430
+
+/-! ## A165054.P13479294251556318594
+
+`A165053(n)+A108998(A008805(n))`
+-/
+
+namespace A165054.P13479294251556318594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A108998 (A008805 n).toNat
+
+end
+
+end A165054.P13479294251556318594
+
+/-! ## A165054.P8696472483205515382
+
+`A165053(n)+A072411(A215361(n+1))`
+-/
+
+namespace A165054.P8696472483205515382
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A072411 (A215361 (n + 1)).toNat
+
+end
+
+end A165054.P8696472483205515382
+
+/-! ## A165054.P2578471673868389999
+
+`A165053(n)+A010051(A180451(n+1))`
+-/
+
+namespace A165054.P2578471673868389999
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A010051 (A180451 (n + 1)).toNat
+
+end
+
+end A165054.P2578471673868389999
+
+/-! ## A165054.P4808399628460153739
+
+`A165053(n)+A072411(A031157(n+1))`
+-/
+
+namespace A165054.P4808399628460153739
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A072411 (A031157 (n + 1)).toNat
+
+end
+
+end A165054.P4808399628460153739
+
+/-! ## A165054.P2844238396357350346
+
+`A165053(n)+A000034(A044217(A076396(n+1)))`
+-/
+
+namespace A165054.P2844238396357350346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A000034 (A044217 (A076396 (n + 1)).toNat).toNat
+
+end
+
+end A165054.P2844238396357350346
+
+/-! ## A165054.P12024884911305690155
+
+`A165053(n)+A118102(A257418(A300360(n+1)))`
+-/
+
+namespace A165054.P12024884911305690155
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A118102 (A257418 (A300360 (n + 1)).toNat).toNat
+
+end
+
+end A165054.P12024884911305690155
+
+/-! ## A165054.P13198038865475541062
+
+`A165053(n)+A107286(A258185(n+1))`
+-/
+
+namespace A165054.P13198038865475541062
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A107286 (A258185 (n + 1)).toNat
+
+end
+
+end A165054.P13198038865475541062
+
+/-! ## A165054.P14349702704658295863
+
+`A165053(n)+A000034(A044217(n+1))²`
+-/
+
+namespace A165054.P14349702704658295863
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A000034 (A044217 (n + 1)).toNat ^ 2
+
+end
+
+end A165054.P14349702704658295863
+
+/-! ## A165054.P17634641348416831636
+
+`A294333(p?[A294333(n)])+A165053(n)`
+-/
+
+namespace A165054.P17634641348416831636
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294333 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294333 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat + A165053 n
+
+end
+
+end A165054.P17634641348416831636
+
+/-! ## A165054.P7070139490160159921
+
+`A267936(n²)+A165053(n)`
+-/
+
+namespace A165054.P7070139490160159921
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A267936 (n ^ 2) + A165053 n
+
+end
+
+end A165054.P7070139490160159921
+
+/-! ## A165054.P12991539127396180303
+
+`A165053(n)+A118102(n²)`
+-/
+
+namespace A165054.P12991539127396180303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165053 n + A118102 (n ^ 2)
+
+end
+
+end A165054.P12991539127396180303
 
 /-!
 # A165055: Fixed points of the base-6 Kaprekar map A165051.
@@ -3750,6 +4194,117 @@ end
 end A165073.P6195654744959922419
 
 /-!
+# A165074: (Length of preperiodic part) + (length of cycle) of trajectory of n under iteration of the base-7 Kaprekar map in A165071.
+
+The programs for A165074, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165074.P15846845722146648687
+
+`dr(A165073(n)+A146091(n+1))`
+-/
+
+namespace A165074.P15846845722146648687
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.digitalRoot (A165073 n + A146091 (n + 1))
+
+end
+
+end A165074.P15846845722146648687
+
+/-! ## A165074.P5710947562044110782
+
+`A165073(n)+A000688(A256481(n))`
+-/
+
+namespace A165074.P5710947562044110782
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165073 n + A000688 (A256481 n).toNat
+
+end
+
+end A165074.P5710947562044110782
+
+/-! ## A165074.P417809428191150755
+
+`A165073(n)+A001222(A002496(n+1))`
+-/
+
+namespace A165074.P417809428191150755
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165073 n + A001222 (A002496 (n + 1)).toNat
+
+end
+
+end A165074.P417809428191150755
+
+/-! ## A165074.P5622863514196877143
+
+`A165073(n)+A054977(A054554(n+1))`
+-/
+
+namespace A165074.P5622863514196877143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165073 n + A054977 (A054554 (n + 1)).toNat
+
+end
+
+end A165074.P5622863514196877143
+
+/-! ## A165074.P11455876249010958112
+
+`A165073(n)+A001222(A118915(n+1))`
+-/
+
+namespace A165074.P11455876249010958112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165073 n + A001222 (A118915 (n + 1)).toNat
+
+end
+
+end A165074.P11455876249010958112
+
+/-! ## A165074.P16741304824646460715
+
+`A165073(n)+A001221(A168454(n+1))`
+-/
+
+namespace A165074.P16741304824646460715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165073 n + A001221 (A168454 (n + 1)).toNat
+
+end
+
+end A165074.P16741304824646460715
+
+/-! ## A165074.P16903390308006513739
+
+`A165073(n)+A001222(A228991(n+1))`
+-/
+
+namespace A165074.P16903390308006513739
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165073 n + A001222 (A228991 (n + 1)).toNat
+
+end
+
+end A165074.P16903390308006513739
+
+/-!
 # A165075: Fixed points of the base-7 Kaprekar map A165071.
 
 The programs for A165075, there is no canonical definition to state claims against.
@@ -3866,6 +4421,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A165076.P11104687433492388374
+
+/-!
+# A165078: Consider the base-7 Kaprekar map n->K(n) defined in A165071. Sequence gives numbers belonging to cycles of length greater than 1.
+
+The programs for A165078, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165078.P7178407547672683053
+
+`lcm(A084989(n+1), A165076(n+2))`
+-/
+
+namespace A165078.P7178407547672683053
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A084989 (n + 1)) (A165076 (n + 2))
+
+end
+
+end A165078.P7178407547672683053
+
+/-! ## A165078.P5980865020214303361
+
+`A165076(n+2)+A088806(n²+1)`
+-/
+
+namespace A165078.P5980865020214303361
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165076 (n + 2) + A088806 (n ^ 2 + 1)
+
+end
+
+end A165078.P5980865020214303361
+
+/-! ## A165078.P16070195995354767623
+
+`A165076(n+2)%A080132(A000217(n))`
+-/
+
+namespace A165078.P16070195995354767623
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A165076 (n + 2)) (A080132 (A000217 n).toNat)
+
+end
+
+end A165078.P16070195995354767623
+
+/-! ## A165078.P17015163099978270869
+
+`A165076(n+2)+A000007(A062786(n+1))`
+-/
+
+namespace A165078.P17015163099978270869
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165076 (n + 2) + A000007 (A062786 (n + 1)).toNat
+
+end
+
+end A165078.P17015163099978270869
+
+/-! ## A165078.P1085553464546050884
+
+`A165076(n+2)+A165000(n+1)%A084989(n+1)`
+-/
+
+namespace A165078.P1085553464546050884
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165076 (n + 2) + Int.tmod (A165000 (n + 1)) (A084989 (n + 1))
+
+end
+
+end A165078.P1085553464546050884
 
 /-!
 # A165079: Length of cycle mentioned in A165078.
@@ -4721,6 +5357,255 @@ end
 end A165092.P4091414693377471450
 
 /-!
+# A165093: (Length of preperiodic part) + (length of cycle) of trajectory of n under iteration of the base-8 Kaprekar map in A165090.
+
+The programs for A165093, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165093.P8066866458160352960
+
+`A165092(n)+A033676(A106856(n+1))`
+-/
+
+namespace A165093.P8066866458160352960
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A033676 (A106856 (n + 1)).toNat
+
+end
+
+end A165093.P8066866458160352960
+
+/-! ## A165093.P16921869866800753542
+
+`A165092(n)+A001222(A127042(3*n+4))`
+-/
+
+namespace A165093.P16921869866800753542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A001222 (A127042 (3 * n + 4)).toNat
+
+end
+
+end A165093.P16921869866800753542
+
+/-! ## A165093.P16795247083327683419
+
+`A165092(n)+A001222(A141908(n+1))`
+-/
+
+namespace A165093.P16795247083327683419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A001222 (A141908 (n + 1)).toNat
+
+end
+
+end A165093.P16795247083327683419
+
+/-! ## A165093.P8403418131980907251
+
+`A165092(n)+A001221(A100201(n+1))`
+-/
+
+namespace A165093.P8403418131980907251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A001221 (A100201 (n + 1)).toNat
+
+end
+
+end A165093.P8403418131980907251
+
+/-! ## A165093.P5650168703859967986
+
+`A165092(n)+A006519(A350052(n))`
+-/
+
+namespace A165093.P5650168703859967986
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A006519 (A350052 n).toNat
+
+end
+
+end A165093.P5650168703859967986
+
+/-! ## A165093.P11395973110735642173
+
+`A165092(n)+A006519(A343099(3*(n+1)))`
+-/
+
+namespace A165093.P11395973110735642173
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A006519 (A343099 (3 * (n + 1))).toNat
+
+end
+
+end A165093.P11395973110735642173
+
+/-! ## A165093.P5255456693997747553
+
+`A165092(n)+A001065(A000040(3*(n+1)))`
+-/
+
+namespace A165093.P5255456693997747553
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A001065 (A000040 (3 * (n + 1))).toNat
+
+end
+
+end A165093.P5255456693997747553
+
+/-! ## A165093.P11665409000631754467
+
+`A165092(n)+A001222(A107190(3*n+1))`
+-/
+
+namespace A165093.P11665409000631754467
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A001222 (A107190 (3 * n + 1)).toNat
+
+end
+
+end A165093.P11665409000631754467
+
+/-! ## A165093.P4925989385683337611
+
+`A165092(n)+A001222(A107208(2*(n+2)))`
+-/
+
+namespace A165093.P4925989385683337611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A001222 (A107208 (2 * (n + 2))).toNat
+
+end
+
+end A165093.P4925989385683337611
+
+/-! ## A165093.P14734372349567658673
+
+`A165092(n)+A001222(A107194(3*n+4))`
+-/
+
+namespace A165093.P14734372349567658673
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A001222 (A107194 (3 * n + 4)).toNat
+
+end
+
+end A165093.P14734372349567658673
+
+/-! ## A165093.P6388246699517080698
+
+`A165092(n)+A020639(n²+1)²%3`
+-/
+
+namespace A165093.P6388246699517080698
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + Int.tmod (A020639 (n ^ 2 + 1) ^ 2) 3
+
+end
+
+end A165093.P6388246699517080698
+
+/-! ## A165093.P15621176350777941039
+
+`A165092(n)+A000041(A052409(n²+1))`
+-/
+
+namespace A165093.P15621176350777941039
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A000041 (A052409 (n ^ 2 + 1)).toNat
+
+end
+
+end A165093.P15621176350777941039
+
+/-! ## A165093.P9091910319706574723
+
+`A165092(n)+A052409((n+1)²+1)`
+-/
+
+namespace A165093.P9091910319706574723
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A052409 ((n + 1) ^ 2 + 1)
+
+end
+
+end A165093.P9091910319706574723
+
+/-! ## A165093.P10701498223391091040
+
+`A257680(A000523(n+1)!)+A165092(n)`
+-/
+
+namespace A165093.P10701498223391091040
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257680 (Nat.factorial (A000523 (n + 1)).toNat) + A165092 n
+
+end
+
+end A165093.P10701498223391091040
+
+/-! ## A165093.P3907761031702783537
+
+`A165092(n)^A127013(∑[n+1]+1)+1`
+-/
+
+namespace A165093.P3907761031702783537
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A165092 n : ℚ) ^ (A127013 (∑ j ∈ Finset.range (n + 1), f1 j + 1) : ℤ) + 1
+
+end
+
+end A165093.P3907761031702783537
+
+/-! ## A165093.P15408598075111702435
+
+`A165092(n)+A165092(A284002(n))`
+-/
+
+namespace A165093.P15408598075111702435
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165092 n + A165092 (A284002 n).toNat
+
+end
+
+end A165093.P15408598075111702435
+
+/-!
 # A165094: Fixed points of the base-8 Kaprekar map A165090.
 
 The programs for A165094, there is no canonical definition to state claims against.
@@ -4832,6 +5717,97 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A165095.P5883802948104975844
+
+/-!
+# A165097: Consider the base-8 Kaprekar map n->K(n) defined in A165090. Sequence gives numbers belonging to cycles of length greater than 1.
+
+The programs for A165097, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165097.P3638632876065734201
+
+`A165095(A187829(n+1)+3)`
+-/
+
+namespace A165097.P3638632876065734201
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165095 (A187829 (n + 1) + 3).toNat
+
+end
+
+end A165097.P3638632876065734201
+
+/-! ## A165097.P12965813788692560526
+
+`A165095(n+4)^A288683(n)!`
+-/
+
+namespace A165097.P12965813788692560526
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165095 (n + 4) ^ Nat.factorial (A288683 n).toNat
+
+end
+
+end A165097.P12965813788692560526
+
+/-! ## A165097.P1403627738299240845
+
+`C(A165095(n+4), ∑[A106433(n)])`
+-/
+
+namespace A165097.P1403627738299240845
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106433 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A165095 (n + 4)).toNat (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A165097.P1403627738299240845
+
+/-! ## A165097.P9795197033967241801
+
+`A277322(2^n)+A165095(n+4)`
+-/
+
+namespace A165097.P9795197033967241801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A277322 (2 ^ n) + A165095 (n + 4)
+
+end
+
+end A165097.P9795197033967241801
+
+/-! ## A165097.P4847427369036568941
+
+`A165095(n+4)%A218416(comp[∑[n]])`
+-/
+
+namespace A165097.P4847427369036568941
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A165095 (n + 4)) (A218416 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n))
+
+end
+
+end A165097.P4847427369036568941
 
 /-!
 # A165098: Length of cycle mentioned in A165097.

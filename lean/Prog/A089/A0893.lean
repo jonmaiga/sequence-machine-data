@@ -194,6 +194,87 @@ end
 end A089300.P17628170909320795214
 
 /-!
+# A089302: Triangle read by rows in which each row is the inverse binomial transform of a diagonal of A089246.
+
+The programs for A089302, there is no canonical definition to state claims against.
+-/
+
+/-! ## A089302.P15384126888933085046
+
+`A172381(A055645(n))+A048142(n+1)`
+-/
+
+namespace A089302.P15384126888933085046
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172381 (A055645 n).toNat + A048142 (n + 1)
+
+end
+
+end A089302.P15384126888933085046
+
+/-! ## A089302.P8472001575905728846
+
+`A118759(A172381(n)+A048142(n+1))`
+-/
+
+namespace A089302.P8472001575905728846
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A172381 n + A048142 (n + 1)).toNat
+
+end
+
+end A089302.P8472001575905728846
+
+/-! ## A089302.P6286096675088504428
+
+`A269394(A172381(n)+A048142(n+1))`
+-/
+
+namespace A089302.P6286096675088504428
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A269394 (A172381 n + A048142 (n + 1)).toNat
+
+end
+
+end A089302.P6286096675088504428
+
+/-! ## A089302.P467080084567190721
+
+`(A172381(n)+A048142(n+1))%A264755(n+2)`
+-/
+
+namespace A089302.P467080084567190721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A172381 n + A048142 (n + 1)) (A264755 (n + 2))
+
+end
+
+end A089302.P467080084567190721
+
+/-! ## A089302.P11276501349930455169
+
+`A048142(n+1)+A172381(n)+A000038(A001405(n))`
+-/
+
+namespace A089302.P11276501349930455169
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048142 (n + 1) + (A172381 n + A000038 (A001405 n).toNat)
+
+end
+
+end A089302.P11276501349930455169
+
+/-!
 # A089303: a(n) = floor( (10^n - 1) / (9*n) ).
 
 The programs for A089303, the canonical program `A089303.P2829233237180184215` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A089303 has offset 1).
@@ -8280,6 +8361,30 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A089392.P5091472148007112073
+
+/-!
+# A089394: Largest n-digit member of A089392, or 0 if there is no such n-digit term.
+
+The programs for A089394, there is no canonical definition to state claims against.
+-/
+
+/-! ## A089394.P15457731636541696302
+
+`A001221(2*4^n)*A089392(∑[A211160(n+1)])`
+-/
+
+namespace A089394.P15457731636541696302
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A211160 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (2 * 4 ^ n) * A089392 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A089394.P15457731636541696302
 
 /-!
 # A089395: Prime productive numbers m: Let the digits of m be abcd. Then the numbers bcd*a+1, cd*ab+1, d*abc+1, abcd+1 etc. are all primes. If m is a k-digit number it produces k such primes.

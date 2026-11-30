@@ -54,6 +54,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
@@ -91,6 +92,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 
 /-!
 # A298700: a(n) = (n/2)*Sum_{k=1..n} C(n + k, n)*C(k, n - k)/k.
@@ -2798,6 +2800,163 @@ def P12287596912734425079.Spec : Prop :=
 end A298754
 
 /-!
+# A298755: Quantitative (discrete) Helly numbers for the integer lattice Z^2.
+
+The programs for A298755, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298755.P10917323197354002487
+
+`A298562(n)%19`
+-/
+
+namespace A298755.P10917323197354002487
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A298562 n) 19
+
+end
+
+end A298755.P10917323197354002487
+
+/-! ## A298755.P6931105501369261641
+
+`A089867(A298562(n))`
+-/
+
+namespace A298755.P6931105501369261641
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089867 (A298562 n).toNat
+
+end
+
+end A298755.P6931105501369261641
+
+/-! ## A298755.P10852005886614075950
+
+`A298562(A033619(n+1))`
+-/
+
+namespace A298755.P10852005886614075950
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298562 (A033619 (n + 1)).toNat
+
+end
+
+end A298755.P10852005886614075950
+
+/-! ## A298755.P13077266126428953953
+
+`A353886(A298562(n)+1)`
+-/
+
+namespace A298755.P13077266126428953953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353886 (A298562 n + 1).toNat
+
+end
+
+end A298755.P13077266126428953953
+
+/-! ## A298755.P8822014592836158194
+
+`A298562(n)+char[A224433(n)]`
+-/
+
+namespace A298755.P8822014592836158194
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224433 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298562 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A298755.P8822014592836158194
+
+/-! ## A298755.P6261202527829721234
+
+`A298562(n)+C(A069010(n), 4)`
+-/
+
+namespace A298755.P6261202527829721234
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298562 n + (Nat.choose (A069010 n).toNat 4 : ℤ)
+
+end
+
+end A298755.P6261202527829721234
+
+/-! ## A298755.P878942343863682130
+
+`A298562(n)+char[A096279(n+1)]`
+-/
+
+namespace A298755.P878942343863682130
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A096279 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298562 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A298755.P878942343863682130
+
+/-! ## A298755.P11251287202730757537
+
+`A298562(n)+char[A235421(n+1)]`
+-/
+
+namespace A298755.P11251287202730757537
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235421 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298562 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A298755.P11251287202730757537
+
+/-! ## A298755.P9918387118159826304
+
+`A298562(n)+char[A072260(2*(n+1))]`
+-/
+
+namespace A298755.P9918387118159826304
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072260 (2 * (n + 1))
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298562 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A298755.P9918387118159826304
+
+/-!
 # A298758: Numbers k such that both k and 2k-1 are Poulet numbers (Fermat pseudoprimes to base 2).
 
 The programs for A298758, there is no canonical definition to state claims against.
@@ -3147,6 +3306,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298769.P15105229130842009866
+
+/-!
+# A298770: T(n,k)=Number of nXk 0..1 arrays with every element equal to 1, 2, 3, 5 or 8 king-move adjacent elements, with upper left element zero.
+
+The programs for A298770, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298770.P9428531601398128486
+
+`A051724(12*A299567(n+1))`
+-/
+
+namespace A298770.P9428531601398128486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051724 (12 * A299567 (n + 1)).toNat
+
+end
+
+end A298770.P9428531601398128486
+
+/-! ## A298770.P10792208864985428630
+
+`A299567(n+1)^A185203(n)!`
+-/
+
+namespace A298770.P10792208864985428630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299567 (n + 1) ^ Nat.factorial (A185203 n).toNat
+
+end
+
+end A298770.P10792208864985428630
+
+/-! ## A298770.P11270071377945953301
+
+`A299567(n+1)%A074304(n+1)`
+-/
+
+namespace A298770.P11270071377945953301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A299567 (n + 1)) (A074304 (n + 1))
+
+end
+
+end A298770.P11270071377945953301
+
+/-! ## A298770.P8402149616580186085
+
+`A299567(n+1)+A000007(A104978(n))`
+-/
+
+namespace A298770.P8402149616580186085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299567 (n + 1) + A000007 (A104978 n).toNat
+
+end
+
+end A298770.P8402149616580186085
+
+/-! ## A298770.P16483597271996985045
+
+`A299567(n+1)+A000007(A212585(n))`
+-/
+
+namespace A298770.P16483597271996985045
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299567 (n + 1) + A000007 (A212585 n).toNat
+
+end
+
+end A298770.P16483597271996985045
 
 /-!
 # A298771: Number of n X n 0..1 arrays with every element equal to 1, 2, 4, 5 or 8 king-move adjacent elements, with upper left element zero.

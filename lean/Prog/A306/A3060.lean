@@ -3498,6 +3498,42 @@ end
 end A306080.P17947608404148526379
 
 /-!
+# A306081: Expansion of e.g.f. Product_{k>=1} ((1 + (exp(x) - 1)^k) / (1 - (exp(x) - 1)^k))^k.
+
+The programs for A306081, there is no canonical definition to state claims against.
+-/
+
+/-! ## A306081.P13414502816383601618
+
+`A007913(A326886(n))`
+-/
+
+namespace A306081.P13414502816383601618
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007913 (A326886 n).toNat
+
+end
+
+end A306081.P13414502816383601618
+
+/-! ## A306081.P9668231853819144341
+
+`A326886(n)+A010051(A326871(n))`
+-/
+
+namespace A306081.P9668231853819144341
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326886 n + A010051 (A326871 n).toNat
+
+end
+
+end A306081.P9668231853819144341
+
+/-!
 # A306082: Expansion of e.g.f. Product_{k>=1} 1/(1 - (exp(x) - 1)^(k^2)).
 
 The programs for A306082, there is no canonical definition to state claims against.

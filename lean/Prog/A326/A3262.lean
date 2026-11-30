@@ -20,6 +20,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -68,6 +69,7 @@ import Seq.B004.C000
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -4255,6 +4257,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326256.P12428865967431652933
+
+/-!
+# A326257: MM-numbers of weakly nesting multiset partitions.
+
+The programs for A326257, there is no canonical definition to state claims against.
+-/
+
+/-! ## A326257.P2493655863700372000
+
+`A387216(n+1)+A000007(A245126(n))`
+-/
+
+namespace A326257.P2493655863700372000
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387216 (n + 1) + A000007 (A245126 (n + 25)).toNat
+
+end
+
+end A326257.P2493655863700372000
+
+/-! ## A326257.P1907816637889717344
+
+`A387216(n+1)^A050361(A173314(n))`
+-/
+
+namespace A326257.P1907816637889717344
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A387216 (n + 1) : ℚ) ^ (A050361 (A173314 n).toNat : ℤ)
+
+end
+
+end A326257.P1907816637889717344
+
+/-! ## A326257.P13070925480670677518
+
+`A387216(n+1)%A023108(A154638(n))`
+-/
+
+namespace A326257.P13070925480670677518
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A387216 (n + 1)) (A023108 (A154638 n).toNat)
+
+end
+
+end A326257.P13070925480670677518
 
 /-!
 # A326261: E.g.f.: Sum_{n>=0} (3 + exp(n*x))^n * x^n/n!.

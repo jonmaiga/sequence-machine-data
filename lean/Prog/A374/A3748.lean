@@ -37,6 +37,7 @@ import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C002
@@ -77,6 +78,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -3479,6 +3481,27 @@ def P12231724458857411411.Spec : Prop :=
   ∀ n, P12231724458857411411.a n = (A374878 n : ℚ)
 
 end A374878
+
+/-!
+# A374880: Obverse convolution (floor(3n/2))**(floor(3n/2)); see Comments.
+
+The programs for A374880, there is no canonical definition to state claims against.
+-/
+
+/-! ## A374880.P4246663502927318585
+
+`A245092(A374862(n))`
+-/
+
+namespace A374880.P4246663502927318585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A374862 n).toNat
+
+end
+
+end A374880.P4246663502927318585
 
 /-!
 # A374881: Obverse convolution (n)**(n^2); see Comments.

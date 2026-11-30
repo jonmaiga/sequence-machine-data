@@ -88,7 +88,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C014
+import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -833,6 +833,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121609.P14734693728810949993
+
+/-!
+# A121610: Composite numbers that can be written as concatenation of two composite numbers in decimal representation.
+
+The programs for A121610, there is no canonical definition to state claims against.
+-/
+
+/-! ## A121610.P411288983179446270
+
+`A037282(A225619(n+1))`
+-/
+
+namespace A121610.P411288983179446270
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037282 (A225619 (n + 1)).toNat
+
+end
+
+end A121610.P411288983179446270
+
+/-! ## A121610.P15683769007016261030
+
+`record[A225619(A167430(n+1))]`
+-/
+
+namespace A121610.P15683769007016261030
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225619 (A167430 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A121610.P15683769007016261030
+
+/-! ## A121610.P17075264270132573096
+
+`record[A225619(A200779(n+1))]`
+-/
+
+namespace A121610.P17075264270132573096
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225619 (A200779 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A121610.P17075264270132573096
+
+/-! ## A121610.P6166758191036290338
+
+`A225595(A225599(n+4))*A225619(n+1)`
+-/
+
+namespace A121610.P6166758191036290338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225595 (A225599 (n + 4)).toNat * A225619 (n + 1)
+
+end
+
+end A121610.P6166758191036290338
+
+/-! ## A121610.P172829021727676834
+
+`lcm(A008683(A165571(n+1)), A225619(n+1))`
+-/
+
+namespace A121610.P172829021727676834
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A008683 (A165571 (n + 1)).toNat) (A225619 (n + 1))
+
+end
+
+end A121610.P172829021727676834
 
 /-!
 # A121611: Number of ways to express n as an average of three distinct primes.

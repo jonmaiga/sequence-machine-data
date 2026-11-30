@@ -12920,6 +12920,87 @@ end
 end A082570.P12575760192833024926
 
 /-!
+# A082572: a(n) is the least number m such that the arithmetic mean of the distinct primes dividing m equals n.
+
+The programs for A082572, there is no canonical definition to state claims against.
+-/
+
+/-! ## A082572.P6623065125474407283
+
+`gcd(A238711(n+2)²², A266618(n+2))`
+-/
+
+namespace A082572.P6623065125474407283
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd ((A238711 (n + 2) ^ 2) ^ 2) (A266618 (n + 2))
+
+end
+
+end A082572.P6623065125474407283
+
+/-! ## A082572.P11511983382616146076
+
+`or(A266588(A008279(n)), A266618(n+2))`
+-/
+
+namespace A082572.P11511983382616146076
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A266588 (A008279 n).toNat) (A266618 (n + 2))
+
+end
+
+end A082572.P11511983382616146076
+
+/-! ## A082572.P14182943827562484766
+
+`A266618(n+2)+A010054(A341740(2*n+3))`
+-/
+
+namespace A082572.P14182943827562484766
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A266618 (n + 2) + A010054 (A341740 (2 * n + 3)).toNat
+
+end
+
+end A082572.P14182943827562484766
+
+/-! ## A082572.P16393469750364239228
+
+`A266618(n+2)%A002762(n)`
+-/
+
+namespace A082572.P16393469750364239228
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A266618 (n + 2)) (A002762 n)
+
+end
+
+end A082572.P16393469750364239228
+
+/-! ## A082572.P14857719011158243509
+
+`A266618(n+2)+A063524(A134331(2*n+1)%A209209(n+1))`
+-/
+
+namespace A082572.P14857719011158243509
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A266618 (n + 2) + A063524 (Int.tmod (A134331 (2 * n + 1)) (A209209 (n + 1))).toNat
+
+end
+
+end A082572.P14857719011158243509
+
+/-!
 # A082573: a(1)=1, a(n)=ceiling(n*(a(n-1)+3/a(n-1))).
 
 The programs for A082573, there is no canonical definition to state claims against.

@@ -3923,6 +3923,42 @@ end
 end A153137.P2610054567789364884
 
 /-!
+# A153138: Smallest sequence of odd primes such that no sum of at least two terms is prime.
+
+The programs for A153138, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153138.P7496286732394730324
+
+`A254925(A100793(n))`
+-/
+
+namespace A153138.P7496286732394730324
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254925 (A100793 n).toNat
+
+end
+
+end A153138.P7496286732394730324
+
+/-! ## A153138.P5571518147009312975
+
+`A006530(C(A254925(n+1), 2))`
+-/
+
+namespace A153138.P5571518147009312975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (Nat.choose (A254925 (n + 1)).toNat 2)
+
+end
+
+end A153138.P5571518147009312975
+
+/-!
 # A153140: Coefficients of the second order mock theta function B(q).
 
 The programs for A153140, there is no canonical definition to state claims against.

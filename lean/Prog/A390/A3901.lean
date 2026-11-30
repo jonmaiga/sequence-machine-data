@@ -674,6 +674,27 @@ end
 end A390118.P4779849464879169230
 
 /-!
+# A390121: Irregular triangular array read by rows: T(n,k) is the number of compatible pairs (f,g) of functions from [n] into [n] such that the integer partition induced by f and g is the k-th partition in the canonical (reverse lexicographic) ordering of the partitions, n>=0, 1<=k<=A000041(n).
+
+The programs for A390121, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390121.P6598625616260302780
+
+`A028310(A049009(n)*A078760(n))`
+-/
+
+namespace A390121.P6598625616260302780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A049009 n * A078760 n).toNat
+
+end
+
+end A390121.P6598625616260302780
+
+/-!
 # A390122: Number of directed cycles in the n X n grid graph, reduced for symmetry (with rotations, reflections, and translations not counted as distinct).
 
 The programs for A390122, there is no canonical definition to state claims against.

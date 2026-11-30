@@ -5325,6 +5325,81 @@ end
 end A047163.P1042484442595580002
 
 /-!
+# A047164: Number of nonempty subsets of {1,2,...,n} in which exactly 3/4 of the elements are <= n/2.
+
+The programs for A047164, there is no canonical definition to state claims against.
+-/
+
+/-! ## A047164.P14927536584279750468
+
+`A330299(∑[A053501(n)])`
+-/
+
+namespace A047164.P14927536584279750468
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053501 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330299 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A047164.P14927536584279750468
+
+/-! ## A047164.P12350607432083454344
+
+`A097449(A330299(n+1))`
+-/
+
+namespace A047164.P12350607432083454344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097449 (A330299 (n + 1)).toNat
+
+end
+
+end A047164.P12350607432083454344
+
+/-!
+# A047165: Number of nonempty subsets of {1,2,...,n} in which exactly 1/5 of the elements are <= n/2.
+
+The programs for A047165, there is no canonical definition to state claims against.
+-/
+
+/-! ## A047165.P14220875204948336301
+
+`A333320(A077168(n))`
+-/
+
+namespace A047165.P14220875204948336301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333320 (A077168 n).toNat
+
+end
+
+end A047165.P14220875204948336301
+
+/-! ## A047165.P9919765658167778825
+
+`A333320(n+1)+A000007(A000079(n))`
+-/
+
+namespace A047165.P9919765658167778825
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333320 (n + 1) + A000007 (A000079 n).toNat
+
+end
+
+end A047165.P9919765658167778825
+
+/-!
 # A047166: Number of nonempty subsets of {1,2,...,n} in which exactly 2/5 of the elements are <= n/2.
 
 The programs for A047166, there is no canonical definition to state claims against.
@@ -5422,6 +5497,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A047167.P13078789702311939480
+
+/-!
+# A047168: Number of nonempty subsets of {1,2,...,n} in which exactly 4/5 of the elements are <= n/2.
+
+The programs for A047168, there is no canonical definition to state claims against.
+-/
+
+/-! ## A047168.P1666448948727492567
+
+`A333321(A187829(n+1))`
+-/
+
+namespace A047168.P1666448948727492567
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333321 (A187829 (n + 1)).toNat
+
+end
+
+end A047168.P1666448948727492567
+
+/-! ## A047168.P2623672104925129595
+
+`A171181(2*A333321(n+1))`
+-/
+
+namespace A047168.P2623672104925129595
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171181 (2 * A333321 (n + 1)).toNat
+
+end
+
+end A047168.P2623672104925129595
 
 /-!
 # A047169: Number of nonempty subsets of {1,2,...,n} in which exactly 1/6 of the elements are <= n/2.

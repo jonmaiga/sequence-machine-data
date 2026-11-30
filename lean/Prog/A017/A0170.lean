@@ -26,7 +26,7 @@ import Seq.B000.C040
 import Seq.B000.C045
 import Seq.B000.C052
 import Seq.B001.C010
-import Seq.Opaque.C003
+import Seq.Opaque.C004
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

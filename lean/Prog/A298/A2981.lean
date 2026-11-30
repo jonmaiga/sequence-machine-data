@@ -2964,6 +2964,162 @@ end
 end A298145.P12797827277232040946
 
 /-!
+# A298146: T(n,k)=Number of nXk 0..1 arrays with every element equal to 2, 3, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A298146, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298146.P11942723601001423821
+
+`A298177(n+1)%A000105(n)`
+-/
+
+namespace A298146.P11942723601001423821
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A298177 (n + 1)) (A000105 n)
+
+end
+
+end A298146.P11942723601001423821
+
+/-! ## A298146.P9816101701219494972
+
+`A298177(n+1)+val(A331936(n+1), 5)`
+-/
+
+namespace A298146.P9816101701219494972
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298177 (n + 1) + (SequenceMachineLib.valuation (A331936 (n + 1)).toNat 5 : ℤ)
+
+end
+
+end A298146.P9816101701219494972
+
+/-! ## A298146.P5608530024769669043
+
+`A298177(n+1)+A000007(A000009(n))`
+-/
+
+namespace A298146.P5608530024769669043
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298177 (n + 1) + A000007 (A000009 n).toNat
+
+end
+
+end A298146.P5608530024769669043
+
+/-! ## A298146.P1697238910192392030
+
+`A057427(A052839(n))*A298177(n+1)`
+-/
+
+namespace A298146.P1697238910192392030
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A052839 n).toNat * A298177 (n + 1)
+
+end
+
+end A298146.P1697238910192392030
+
+/-! ## A298146.P5228608343654472037
+
+`A057427(A356607(n))*A298177(n+1)`
+-/
+
+namespace A298146.P5228608343654472037
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A356607 n).toNat * A298177 (n + 1)
+
+end
+
+end A298146.P5228608343654472037
+
+/-! ## A298146.P7680569923693286515
+
+`A298177(n+1)+A000007(A118679(n+1))`
+-/
+
+namespace A298146.P7680569923693286515
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298177 (n + 1) + A000007 (A118679 (n + 1)).toNat
+
+end
+
+end A298146.P7680569923693286515
+
+/-! ## A298146.P11405501623065166917
+
+`A298177(n+1)+A000007(A331936(n+1))`
+-/
+
+namespace A298146.P11405501623065166917
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298177 (n + 1) + A000007 (A331936 (n + 1)).toNat
+
+end
+
+end A298146.P11405501623065166917
+
+/-! ## A298146.P7523173228089587490
+
+`A298177(n+1)+A005171(A343775(n+1))`
+-/
+
+namespace A298146.P7523173228089587490
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298177 (n + 1) + A005171 (A343775 (n + 1)).toNat
+
+end
+
+end A298146.P7523173228089587490
+
+/-! ## A298146.P14558855157150032345
+
+`A160338(A283002(n+1))*A298177(n+1)`
+-/
+
+namespace A298146.P14558855157150032345
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160338 (A283002 (n + 1)).toNat * A298177 (n + 1)
+
+end
+
+end A298146.P14558855157150032345
+
+/-! ## A298146.P9957847285414034953
+
+`and(A052551(A300506(n+1)), A298177(n+1))`
+-/
+
+namespace A298146.P9957847285414034953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A052551 (A300506 (n + 1)).toNat) (A298177 (n + 1))
+
+end
+
+end A298146.P9957847285414034953
+
+/-!
 # A298147: Number of n X n 0..1 arrays with every element equal to 0, 1, 3, 4, 5 or 8 king-move adjacent elements, with upper left element zero.
 
 The programs for A298147, there is no canonical definition to state claims against.
@@ -4152,6 +4308,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298166.P9158097017253965881
+
+/-!
+# A298167: T(n,k)=Number of nXk 0..1 arrays with every element equal to 3, 4, 5 or 8 king-move adjacent elements, with upper left element zero.
+
+The programs for A298167, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298167.P7187345300736359365
+
+`A298957(n+1)%A000077(n)`
+-/
+
+namespace A298167.P7187345300736359365
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A298957 (n + 1)) (A000077 n)
+
+end
+
+end A298167.P7187345300736359365
+
+/-! ## A298167.P10079376433592357189
+
+`A298957(C(A296873(n+1), n))`
+-/
+
+namespace A298167.P10079376433592357189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298957 (Nat.choose (A296873 (n + 1)).toNat n)
+
+end
+
+end A298167.P10079376433592357189
+
+/-! ## A298167.P16312372680222856586
+
+`lcm(A103754(n+1), A298957(n+1))`
+-/
+
+namespace A298167.P16312372680222856586
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A103754 (n + 1)) (A298957 (n + 1))
+
+end
+
+end A298167.P16312372680222856586
+
+/-! ## A298167.P6372983261123139213
+
+`A298957(n+1)+A000007(A027575(n))`
+-/
+
+namespace A298167.P6372983261123139213
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298957 (n + 1) + A000007 (A027575 n).toNat
+
+end
+
+end A298167.P6372983261123139213
+
+/-! ## A298167.P6711031006146234233
+
+`A298957(n+1)+A000007(A078371(n))`
+-/
+
+namespace A298167.P6711031006146234233
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298957 (n + 1) + A000007 (A078371 n).toNat
+
+end
+
+end A298167.P6711031006146234233
 
 /-!
 # A298168: The first of three consecutive triangular numbers the sum of which is equal to the sum of three consecutive primes.

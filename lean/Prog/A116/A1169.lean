@@ -6817,6 +6817,42 @@ end
 end A116945.P13375267170362336848
 
 /-!
+# A116946: Closest semiprime to n-th semiprime S that is different from S (break ties by taking the smaller semiprime).
+
+The programs for A116946, there is no canonical definition to state claims against.
+-/
+
+/-! ## A116946.P5583635243669488948
+
+`A001358(abs(xor(n, -2))^A355588(n))`
+-/
+
+namespace A116946.P5583635243669488948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001358 (SequenceMachineLib.roundAway ((|Int.xor (n : ℤ) (-2)| : ℚ) ^ (A355588 n : ℤ))).toNat
+
+end
+
+end A116946.P5583635243669488948
+
+/-! ## A116946.P3804707214188561922
+
+`A001358(xor(1, n)+1)%A185240(n+1)`
+-/
+
+namespace A116946.P3804707214188561922
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A001358 (Nat.xor 1 n + 1)) (A185240 (n + 1))
+
+end
+
+end A116946.P3804707214188561922
+
+/-!
 # A116947: Numbers k such that 4*k^6 + 1 is prime.
 
 The programs for A116947, there is no canonical definition to state claims against.

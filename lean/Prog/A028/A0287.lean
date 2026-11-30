@@ -1201,6 +1201,90 @@ end
 end A028715.P1571226277187504521
 
 /-!
+# A028716: Expansion of (theta_3(z)*theta_3(6z)*theta_3(36z)+theta_2(z)*theta_2(6z)*theta_2(36z))^3.
+
+The programs for A028716, there is no canonical definition to state claims against.
+-/
+
+/-! ## A028716.P1862898882090090327
+
+`A028592(A088440(n))%record[A198277(n)]`
+-/
+
+namespace A028716.P1862898882090090327
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198277 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028592 (A088440 n).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A028716.P1862898882090090327
+
+/-! ## A028716.P491461376933379032
+
+`A178333(A045947(n))+A028592(A088440(n))`
+-/
+
+namespace A028716.P491461376933379032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178333 (A045947 n).toNat + A028592 (A088440 n).toNat
+
+end
+
+end A028716.P491461376933379032
+
+/-! ## A028716.P10724026020634529479
+
+`A001492(A241416(n))*A028592(A088440(n))`
+-/
+
+namespace A028716.P10724026020634529479
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001492 (A241416 n).toNat * A028592 (A088440 n).toNat
+
+end
+
+end A028716.P10724026020634529479
+
+/-! ## A028716.P4184301028552354388
+
+`A028592(A088440(n))*A124010(A185446(n+1))`
+-/
+
+namespace A028716.P4184301028552354388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028592 (A088440 n).toNat * A124010 (A185446 (n + 1)).toNat
+
+end
+
+end A028716.P4184301028552354388
+
+/-! ## A028716.P16816373732470612017
+
+`A001221(A088486(n+1))*A028592(A088440(n))`
+-/
+
+namespace A028716.P16816373732470612017
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A088486 (n + 1)).toNat * A028592 (A088440 n).toNat
+
+end
+
+end A028716.P16816373732470612017
+
+/-!
 # A028717: Expansion of (theta_3(z)*theta_3(6z)*theta_3(36z)+theta_2(z)*theta_2(6z)*theta_2(36z))^4.
 
 The programs for A028717, there is no canonical definition to state claims against.

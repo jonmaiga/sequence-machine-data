@@ -1733,6 +1733,87 @@ end
 end A097216.P16481150057110083683
 
 /-!
+# A097217: Odd numbers n such that A076078(n) > n, where A076078(n) equals the number of sets of distinct positive integers with a least common multiple of n.
+
+The programs for A097217, there is no canonical definition to state claims against.
+-/
+
+/-! ## A097217.P5349374147293833262
+
+`A068355(A077168(n+1))`
+-/
+
+namespace A097217.P5349374147293833262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A068355 (A077168 (n + 1)).toNat
+
+end
+
+end A097217.P5349374147293833262
+
+/-! ## A097217.P4789378838100774408
+
+`or(A000688(A049002(n+1)), A068355(n+2))`
+-/
+
+namespace A097217.P4789378838100774408
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A000688 (A049002 (n + 1)).toNat) (A068355 (n + 2))
+
+end
+
+end A097217.P4789378838100774408
+
+/-! ## A097217.P7837844650289799064
+
+`A000688(A049002(n+2))*A068355(n+2)`
+-/
+
+namespace A097217.P7837844650289799064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000688 (A049002 (n + 2)).toNat * A068355 (n + 2)
+
+end
+
+end A097217.P7837844650289799064
+
+/-! ## A097217.P7218588617731463932
+
+`or(A068355(n+2), A320655(A068342(n+1)))`
+-/
+
+namespace A097217.P7218588617731463932
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A068355 (n + 2)) (A320655 (A068342 (n + 1)).toNat)
+
+end
+
+end A097217.P7218588617731463932
+
+/-! ## A097217.P8344925553433950458
+
+`or(A068355(n+2), A320655(A079936(n+1)))`
+-/
+
+namespace A097217.P8344925553433950458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A068355 (n + 2)) (A320655 (A079936 (n + 1)).toNat)
+
+end
+
+end A097217.P8344925553433950458
+
+/-!
 # A097218: Numbers n such that A076078(n) < n, where A076078(n) equals the number of sets of distinct positive integers with a least common multiple of n.
 
 The programs for A097218, there is no canonical definition to state claims against.
@@ -1951,6 +2032,162 @@ end
 end A097218.P10394761791232178581
 
 /-!
+# A097219: Numbers n that are the hypotenuse of exactly 6 distinct integer-sided right triangles, i.e., n^2 can be written as a sum of two squares in 6 ways.
+
+The programs for A097219, there is no canonical definition to state claims against.
+-/
+
+/-! ## A097219.P13121959388124683808
+
+`A167865(A051507(n+1))*A290499(n+1)/25`
+-/
+
+namespace A097219.P13121959388124683808
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A167865 (A051507 (n + 1)).toNat * A290499 (n + 1) : ℚ) / 25
+
+end
+
+end A097219.P13121959388124683808
+
+/-! ## A097219.P14276780210643885216
+
+`A290499(n+1)/A010686(A351377(n+1))²`
+-/
+
+namespace A097219.P14276780210643885216
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290499 (n + 1) : ℚ) / (A010686 (A351377 (n + 1)).toNat ^ 2 : ℚ)
+
+end
+
+end A097219.P14276780210643885216
+
+/-! ## A097219.P12519181546470315378
+
+`ceil(A290500(n+1)/A010686(A351377(n+1)))/25`
+-/
+
+namespace A097219.P12519181546470315378
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (⌈(A290500 (n + 1) : ℚ) / (A010686 (A351377 (n + 1)).toNat : ℚ)⌉ : ℚ) / 25
+
+end
+
+end A097219.P12519181546470315378
+
+/-! ## A097219.P16159000005108996806
+
+`A290499(n+1)/A165826(A248201(n+1))`
+-/
+
+namespace A097219.P16159000005108996806
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290499 (n + 1) : ℚ) / (A165826 (A248201 (n + 1)).toNat : ℚ)
+
+end
+
+end A097219.P16159000005108996806
+
+/-! ## A097219.P9331976638764795728
+
+`A003983(A000217(2*n+1))*A290499(n+1)/25`
+-/
+
+namespace A097219.P9331976638764795728
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A003983 (A000217 (2 * n + 1)).toNat * A290499 (n + 1) : ℚ) / 25
+
+end
+
+end A097219.P9331976638764795728
+
+/-! ## A097219.P3468295198056108124
+
+`A015539(A241153(n+2))+5*A084649(n+1)`
+-/
+
+namespace A097219.P3468295198056108124
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015539 (A241153 (n + 2)).toNat + 5 * A084649 (n + 1)
+
+end
+
+end A097219.P3468295198056108124
+
+/-! ## A097219.P2670769872514147652
+
+`A046080(A084649(A256452(n+1)))*A084649(n+1)`
+-/
+
+namespace A097219.P2670769872514147652
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046080 (A084649 (A256452 (n + 1)).toNat).toNat * A084649 (n + 1)
+
+end
+
+end A097219.P2670769872514147652
+
+/-! ## A097219.P9651526990351712701
+
+`A010676(A246685(n))*A084649(n+1)`
+-/
+
+namespace A097219.P9651526990351712701
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010676 (A246685 n).toNat * A084649 (n + 1)
+
+end
+
+end A097219.P9651526990351712701
+
+/-! ## A097219.P9126422416323372183
+
+`A010676(A165826(n+1))*A084649(n+1)`
+-/
+
+namespace A097219.P9126422416323372183
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010676 (A165826 (n + 1)).toNat * A084649 (n + 1)
+
+end
+
+end A097219.P9126422416323372183
+
+/-! ## A097219.P1814772846829238685
+
+`A040021(A209819(n+1))*A084649(n+1)`
+-/
+
+namespace A097219.P1814772846829238685
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040021 (A209819 (n + 1)).toNat * A084649 (n + 1)
+
+end
+
+end A097219.P1814772846829238685
+
+/-!
 # A097220: Numbers n such that pi(n) = product of digits of n.
 
 The programs for A097220, there is no canonical definition to state claims against.
@@ -2075,6 +2312,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097221.P3564444009188476248
+
+/-!
+# A097225: Numbers n that are the hypotenuse of exactly 10 distinct integer-sided right triangles, i.e., n^2 can be written as a sum of two squares in 10 ways.
+
+The programs for A097225, there is no canonical definition to state claims against.
+-/
+
+/-! ## A097225.P1418670030848058499
+
+`(A097238(n+1)/25)%A124491(n+1)`
+-/
+
+namespace A097225.P1418670030848058499
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway ((A097238 (n + 1) : ℚ) / 25)) (A124491 (n + 1))
+
+end
+
+end A097225.P1418670030848058499
+
+/-! ## A097225.P16146762671521168245
+
+`(A097238(n+1)/25)^Δ[A008554(n+1)]`
+-/
+
+namespace A097225.P16146762671521168245
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008554 (n + 1)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((A097238 (n + 1) : ℚ) / 25) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A097225.P16146762671521168245
+
+/-! ## A097225.P6632998145465720090
+
+`A000007(A002496(n+1))+A097238(n+1)/25`
+-/
+
+namespace A097225.P6632998145465720090
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000007 (A002496 (n + 1)).toNat : ℚ) + (A097238 (n + 1) : ℚ) / 25
+
+end
+
+end A097225.P6632998145465720090
+
+/-! ## A097225.P3388908374705086118
+
+`A097238(n+1)/25*A005171(A022093(n+1))`
+-/
+
+namespace A097225.P3388908374705086118
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097238 (n + 1) : ℚ) / 25 * (A005171 (A022093 (n + 1)).toNat : ℚ)
+
+end
+
+end A097225.P3388908374705086118
+
+/-! ## A097225.P206047121103155905
+
+`A097238(n+1)/25*A001221(A118722(n+1))`
+-/
+
+namespace A097225.P206047121103155905
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A097238 (n + 1) : ℚ) / 25 * (A001221 (A118722 (n + 1)).toNat : ℚ)
+
+end
+
+end A097225.P206047121103155905
 
 /-!
 # A097229: Triangle read by rows: number of Motzkin paths by length and by number of humps.
@@ -3341,6 +3662,153 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097243.P7326992877680271189
+
+/-!
+# A097244: Numbers n that are the hypotenuse of exactly 31 distinct integer-sided right triangles, i.e., n^2 can be written as a sum of two squares in 31 ways.
+
+The programs for A097244, there is no canonical definition to state claims against.
+-/
+
+/-! ## A097244.P5937914281124748910
+
+`A008607(lcm(5, A097102(n+1)))`
+-/
+
+namespace A097244.P5937914281124748910
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008607 (Int.lcm 5 (A097102 (n + 1)))
+
+end
+
+end A097244.P5937914281124748910
+
+/-! ## A097244.P16547873707306915514
+
+`A008607(A097102(n+1))%A345119(n+12)`
+-/
+
+namespace A097244.P16547873707306915514
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A008607 (A097102 (n + 1)).toNat) (A345119 (n + 12))
+
+end
+
+end A097244.P16547873707306915514
+
+/-! ## A097244.P16205111669247910583
+
+`A008607(A097102(n+1))*A195768(A195768(n+1))`
+-/
+
+namespace A097244.P16205111669247910583
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008607 (A097102 (n + 1)).toNat * A195768 (A195768 (n + 1)).toNat
+
+end
+
+end A097244.P16205111669247910583
+
+/-! ## A097244.P2643038173457769421
+
+`A097102(n+1)*A165826(A001248(n+1))`
+-/
+
+namespace A097244.P2643038173457769421
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097102 (n + 1) * A165826 (A001248 (n + 1)).toNat
+
+end
+
+end A097244.P2643038173457769421
+
+/-! ## A097244.P14968632251012967948
+
+`A097102(n+1)*A165826(A006094(n+1))`
+-/
+
+namespace A097244.P14968632251012967948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097102 (n + 1) * A165826 (A006094 (n + 1)).toNat
+
+end
+
+end A097244.P14968632251012967948
+
+/-!
+# A097245: Numbers k that are the hypotenuse of exactly 37 distinct integer-sided right triangles, i.e., k^2 can be written as a sum of two squares in 37 ways.
+
+The programs for A097245, there is no canonical definition to state claims against.
+-/
+
+/-! ## A097245.P7295883915981981518
+
+`A025292(A032551(n+1)+1)`
+-/
+
+namespace A097245.P7295883915981981518
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025292 (A032551 (n + 1) + 1).toNat
+
+end
+
+end A097245.P7295883915981981518
+
+/-! ## A097245.P6941807318448299912
+
+`A025292(n+1)^A161739(n)!`
+-/
+
+namespace A097245.P6941807318448299912
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025292 (n + 1) ^ Nat.factorial (A161739 n).toNat
+
+end
+
+end A097245.P6941807318448299912
+
+/-! ## A097245.P2702487093319959671
+
+`A025292(n+1)%A339537(n+1)`
+-/
+
+namespace A097245.P2702487093319959671
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A025292 (n + 1)) (A339537 (n + 1))
+
+end
+
+end A097245.P2702487093319959671
+
+/-! ## A097245.P2668916357690185423
+
+`A025292(n+1)^exp(A255324(n+1))`
+-/
+
+namespace A097245.P2668916357690185423
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A025292 (n + 1) : ℝ) ^ (Real.exp (A255324 (n + 1) : ℝ))
+
+end
+
+end A097245.P2668916357690185423
 
 /-!
 # A097246: Replace factors of n that are squares of a prime with the prime succeeding this prime.
@@ -7869,6 +8337,12 @@ namespace A097272
 /-- `A003961(A336158(n+1))*A006519(n+1)` -/
 def P835923418145014536.Spec : Prop :=
   ∀ n, P835923418145014536.a n = A097272 (n + 1)
+
+theorem P835923418145014536.correct : P835923418145014536.Spec := by
+  intro n
+  simp only [A097272, Nat.add_sub_cancel, A097272.P835923418145014536.a, A097272.P984936321937266580.a, A000265, A000265.P16482698636471710744.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A006519, A006519.P10435570611646570274.a, A046523, A046523.P3407874444772092792.a, A336158, A336158.P5052491878283479858.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A171977, A171977.P14092944863121073856.a, A181819, A181819.P15090535388863431201.a, A181821, A181821.P11277667539367847379.a, A001511, A001511.P17146462531039486101.a, A008578, A008578.P3639467937083264764.a, A038712, A038712.P3404197303190209645.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A108951, A108951.P1294613322156543690.a, A122111, A122111.P18124015185857335041.a, A105560, A105560.P10934841406439867276.a, A158611, A158611.P9275629407611603775.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A097272
 

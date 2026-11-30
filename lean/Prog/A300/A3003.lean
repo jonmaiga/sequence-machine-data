@@ -26,11 +26,13 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
@@ -4154,6 +4156,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A300383.P16665299497956491152
+
+/-!
+# A300384: In the ranked poset of integer partitions ordered by refinement, number of maximal chains from the local minimum to the partition with Heinz number n.
+
+The programs for A300384, there is no canonical definition to state claims against.
+-/
+
+/-! ## A300384.P17464013019870002535
+
+`A300385(A241909(n+1))%A306316(n+1)`
+-/
+
+namespace A300384.P17464013019870002535
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300385 (A241909 (n + 1)).toNat) (A306316 (n + 1))
+
+end
+
+end A300384.P17464013019870002535
+
+/-! ## A300384.P14219201314850232570
+
+`A300385(A241909(n+1))+A220164(n+1)%((-1)^floor(n/2))`
+-/
+
+namespace A300384.P14219201314850232570
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300385 (A241909 (n + 1)).toNat + Int.tmod (A220164 (n + 1)) (SequenceMachineLib.roundAway ((-1 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ)))
+
+end
+
+end A300384.P14219201314850232570
+
+/-! ## A300384.P18184234816326023921
+
+`A300385(A241909(n+1))^A000188(A273366(n))`
+-/
+
+namespace A300384.P18184234816326023921
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A300385 (A241909 (n + 1)).toNat : ℚ) ^ (A000188 (A273366 n).toNat : ℤ)
+
+end
+
+end A300384.P18184234816326023921
+
+/-! ## A300384.P11548892721383508530
+
+`A300385(A241909(n+1))%A031338(A306343(n))`
+-/
+
+namespace A300384.P11548892721383508530
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300385 (A241909 (n + 1)).toNat) (A031338 (A306343 n).toNat)
+
+end
+
+end A300384.P11548892721383508530
+
+/-! ## A300384.P4103013992756978433
+
+`A300385(A241909(n+1)%A185223(2*n+1))`
+-/
+
+namespace A300384.P4103013992756978433
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300385 (Int.tmod (A241909 (n + 1)) (A185223 (2 * n + 1))).toNat
+
+end
+
+end A300384.P4103013992756978433
 
 /-!
 # A300385: In the ranked poset of integer partitions ordered by refinement, number of maximal chains from the partition with Heinz number n to the local maximum.

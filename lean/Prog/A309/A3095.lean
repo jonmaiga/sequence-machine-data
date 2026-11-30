@@ -100,7 +100,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -2283,6 +2282,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309520.P13289333521892480298
+
+/-!
+# A309521: The sequence is always extended by subtracting the n-th digit of the sequence from a(n) if a(n) is prime, else adding it to a(n), starting with a(1) = 4.
+
+The programs for A309521, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309521.P9235032595094583003
+
+`A309529(A108322(n+1)+2+n)`
+-/
+
+namespace A309521.P9235032595094583003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309529 (A108322 (n + 1) + 2 + (n : ℤ)).toNat
+
+end
+
+end A309521.P9235032595094583003
+
+/-! ## A309521.P12228373538021435286
+
+`A309529(n+2)%A096283(n+1)`
+-/
+
+namespace A309521.P12228373538021435286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A309529 (n + 2)) (A096283 (n + 1))
+
+end
+
+end A309521.P12228373538021435286
+
+/-! ## A309521.P6966216952384663072
+
+`abs(A309529(n+2))%A309540(2*n+1)`
+-/
+
+namespace A309521.P6966216952384663072
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod |A309529 (n + 2)| (A309540 (2 * n + 1))
+
+end
+
+end A309521.P6966216952384663072
+
+/-! ## A309521.P16465169063550555399
+
+`A309529(n+2)+A000007(A016116(n))`
+-/
+
+namespace A309521.P16465169063550555399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309529 (n + 2) + A000007 (A016116 n).toNat
+
+end
+
+end A309521.P16465169063550555399
+
+/-! ## A309521.P9899064461356231899
+
+`A054977(A194672(n))*A309529(n+2)`
+-/
+
+namespace A309521.P9899064461356231899
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A194672 n).toNat * A309529 (n + 2)
+
+end
+
+end A309521.P9899064461356231899
 
 /-!
 # A309522: Generalized Blasius numbers, square array read by ascending antidiagonals, A(n, k) for n, k >= 0.

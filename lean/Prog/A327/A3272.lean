@@ -96,6 +96,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -9849,6 +9850,31 @@ end
 end A327231.P7379664366659529831
 
 /-!
+# A327234: Smallest BII-number of a set-system with cut-connectivity n.
+
+The programs for A327234, there is no canonical definition to state claims against.
+-/
+
+/-! ## A327234.P16956370071933601318
+
+`A327373(n)+char[5]`
+-/
+
+namespace A327234.P16956370071933601318
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  5
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327373 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A327234.P16956370071933601318
+
+/-!
 # A327235: Number of unlabeled simple graphs with n vertices whose edge-set is not connected.
 
 The programs for A327235, there is no canonical definition to state claims against.
@@ -15949,6 +15975,87 @@ def P14847754256861528657.Spec : Prop :=
   ∀ n, (P14847754256861528657.a n : ℤ) = A327264 (n + 1)
 
 end A327264
+
+/-!
+# A327267: Minimal determinant of a finite-dimensional integer lattice having an orthogonal basis containing a given vector with all entries positive.
+
+The programs for A327267, there is no canonical definition to state claims against.
+-/
+
+/-! ## A327267.P15916281188559459505
+
+`A328666(A153679(n+1))`
+-/
+
+namespace A327267.P15916281188559459505
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328666 (A153679 (n + 1)).toNat
+
+end
+
+end A327267.P15916281188559459505
+
+/-! ## A327267.P11154660993147009598
+
+`and(A328666(n+1), A356877(n))`
+-/
+
+namespace A327267.P11154660993147009598
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A328666 (n + 1)) (A356877 n)
+
+end
+
+end A327267.P11154660993147009598
+
+/-! ## A327267.P15706673623723642177
+
+`A328666(n+1)%A227293(n+3)`
+-/
+
+namespace A327267.P15706673623723642177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A328666 (n + 1)) (A227293 (n + 3))
+
+end
+
+end A327267.P15706673623723642177
+
+/-! ## A327267.P9281261970693475489
+
+`and(A328666(n+1), A359085(n+1))`
+-/
+
+namespace A327267.P9281261970693475489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A328666 (n + 1)) (A359085 (n + 1))
+
+end
+
+end A327267.P9281261970693475489
+
+/-! ## A327267.P7636920443755713420
+
+`A328666(n+1)%A246701(A246719(n))`
+-/
+
+namespace A327267.P7636920443755713420
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A328666 (n + 1)) (A246701 (A246719 n).toNat)
+
+end
+
+end A327267.P7636920443755713420
 
 /-!
 # A327268: Dirichlet g.f.: 1 / (zeta(s) * zeta(s-1) * (1 - 2^(2 - s))).

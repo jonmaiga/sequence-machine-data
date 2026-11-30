@@ -1,4 +1,4 @@
-import SequenceMachineLib.Basic
+import SequenceMachineLib
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -32,6 +32,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C006
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B004.C000
 import Seq.B004.C002
@@ -53,7 +54,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C018
@@ -784,6 +784,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A023342.P2676146269820619413
+
+/-!
+# A023352: Primes that remain prime through 5 iterations of function f(x) = 9x + 2.
+
+The programs for A023352, there is no canonical definition to state claims against.
+-/
+
+/-! ## A023352.P9294219060808358300
+
+`sqrt(A069549(A023324(∑[n]+1)))`
+-/
+
+namespace A023352.P9294219060808358300
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (A069549 (A023324 (∑ j ∈ Finset.range (n + 1), f1 j + 1)).toNat : ℝ)
+
+end
+
+end A023352.P9294219060808358300
 
 /-!
 # A023358: Number of compositions into sums of cubes.

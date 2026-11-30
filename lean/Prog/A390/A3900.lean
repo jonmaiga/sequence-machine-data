@@ -5,6 +5,7 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
+import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
@@ -22,6 +23,7 @@ import Seq.B000.C032
 import Seq.B000.C036
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C048
 import Seq.B000.C051
 import Seq.B000.C052
@@ -696,6 +698,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A390013.P9378212537753381075
+
+/-!
+# A390014: E.g.f. A(x) satisfies A(x) = exp( x * (1-x^3) * A(x) ).
+
+The programs for A390014, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390014.P911193301552121663
+
+`A014682(2*A390215(n))`
+-/
+
+namespace A390014.P911193301552121663
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014682 (2 * A390215 n).toNat
+
+end
+
+end A390014.P911193301552121663
+
+/-! ## A390014.P10063496130289217481
+
+`A390215(A392994(n)+n)`
+-/
+
+namespace A390014.P10063496130289217481
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390215 (A392994 n + (n : ℤ)).toNat
+
+end
+
+end A390014.P10063496130289217481
+
+/-!
+# A390015: E.g.f. A(x) satisfies A(x) = exp( x * (1-x^3)^2 * A(x) ).
+
+The programs for A390015, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390015.P8980705227964572805
+
+`A028310(A390216(n))`
+-/
+
+namespace A390015.P8980705227964572805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A390216 n).toNat
+
+end
+
+end A390015.P8980705227964572805
+
+/-! ## A390015.P2706873193402305626
+
+`A390216(A303164(n+1))`
+-/
+
+namespace A390015.P2706873193402305626
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390216 (A303164 (n + 1)).toNat
+
+end
+
+end A390015.P2706873193402305626
+
+/-! ## A390015.P7344314102379859154
+
+`A289207(A390216(n)+2)`
+-/
+
+namespace A390015.P7344314102379859154
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A390216 n + 2).toNat
+
+end
+
+end A390015.P7344314102379859154
 
 /-!
 # A390019: Smallest prime number != n obtained by removing or adding a single digit anywhere in n, or 0 if no such prime exists.
@@ -2865,6 +2954,27 @@ end
 end A390053.P14551097034129349775
 
 /-!
+# A390054: a(1) = 1; for n > 1, a(n) is the least number not already in the sequence that is a multiple of the largest digit of a(n-1).
+
+The programs for A390054, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390054.P5932275950031209388
+
+`A237851(A080197(n+1))%A290365(3*n+4)`
+-/
+
+namespace A390054.P5932275950031209388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A237851 (A080197 (n + 1)).toNat) (A290365 (3 * n + 4))
+
+end
+
+end A390054.P5932275950031209388
+
+/-!
 # A390055: Powers k^m, m > 0, of nonsquarefree numbers k that are not squareful.
 
 The programs for A390055, there is no canonical definition to state claims against.
@@ -3008,6 +3118,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A390059.P17908825328769850631
+
+/-!
+# A390060: E.g.f. A(x) satisfies A(x) = exp( x * (1+x^2)^2 * A(x)^2 ).
+
+The programs for A390060, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390060.P10858434627788162208
+
+`∏{p}[A390303(n)², #]`
+-/
+
+namespace A390060.P10858434627788162208
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390303 n ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A390060.P10858434627788162208
 
 /-!
 # A390062: E.g.f. A(x) satisfies A(x) = exp( x*A(x) / (1-x*A(x))^2 ) * (1-x*A(x)).
@@ -3764,6 +3898,87 @@ def P17121446038156012529.Spec : Prop :=
   ∀ n, (P17121446038156012529.a n : ℤ) = A390090 (n + 3)
 
 end A390090
+
+/-!
+# A390091: Numbers whose binary indices have distinct first differences.
+
+The programs for A390091, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390091.P14183460136898697338
+
+`A337582(n+1)%A337617(n)`
+-/
+
+namespace A390091.P14183460136898697338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A337582 (n + 1)) (A337617 n)
+
+end
+
+end A390091.P14183460136898697338
+
+/-! ## A390091.P17818214660154016684
+
+`and(A337582(n+1), A387410(n+1))`
+-/
+
+namespace A390091.P17818214660154016684
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A337582 (n + 1)) (A387410 (n + 1))
+
+end
+
+end A390091.P17818214660154016684
+
+/-! ## A390091.P8156402900321308407
+
+`A337582(n+1)+A010054(A136191(n+1))`
+-/
+
+namespace A390091.P8156402900321308407
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A337582 (n + 1) + A010054 (A136191 (n + 1)).toNat
+
+end
+
+end A390091.P8156402900321308407
+
+/-! ## A390091.P11917856931454901346
+
+`and(A337582(n+1), A387415(n+1))`
+-/
+
+namespace A390091.P11917856931454901346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A337582 (n + 1)) (A387415 (n + 1))
+
+end
+
+end A390091.P11917856931454901346
+
+/-! ## A390091.P14553169379277805502
+
+`and(A337582(n+1), A387418(n+1))`
+-/
+
+namespace A390091.P14553169379277805502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A337582 (n + 1)) (A387418 (n + 1))
+
+end
+
+end A390091.P14553169379277805502
 
 /-!
 # A390092: Number of integer partitions of n such that the least part plus the greatest part is odd.

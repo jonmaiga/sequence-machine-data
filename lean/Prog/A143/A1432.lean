@@ -19106,6 +19106,42 @@ def P1671461303409580281.Spec : Prop :=
 end A143290
 
 /-!
+# A143291: Triangle T(n,k), n>=2, 0<=k<=n-2, read by rows: numbers of binary words of length n containing at least one subword 10^{k}1 and no subwords 10^{i}1 with i<k.
+
+The programs for A143291, there is no canonical definition to state claims against.
+-/
+
+/-! ## A143291.P17035733714786471660
+
+`A093717(A134546(n+1)%A093793(n+1))`
+-/
+
+namespace A143291.P17035733714786471660
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093717 (Int.tmod (A134546 (n + 1)) (A093793 (n + 1))).toNat
+
+end
+
+end A143291.P17035733714786471660
+
+/-! ## A143291.P13863351810429731042
+
+`A093717(A134546(n+1))%A171280(n+1)`
+-/
+
+namespace A143291.P13863351810429731042
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A093717 (A134546 (n + 1)).toNat) (A171280 (n + 1))
+
+end
+
+end A143291.P13863351810429731042
+
+/-!
 # A143292: Gray code of prime(n) (decimal representation).
 
 The programs for A143292, the canonical program `A143292.P9561529969644033132` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143292 has offset 1).

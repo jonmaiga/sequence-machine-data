@@ -4893,6 +4893,27 @@ end
 end A343848.P2618281138685064632
 
 /-!
+# A343849: a(n) = Sum_{k = 0..n} n! * LaguerreL(n, -k).
+
+The programs for A343849, there is no canonical definition to state claims against.
+-/
+
+/-! ## A343849.P6704218266388989322
+
+`A028310(A065920(n)+A000165(n))`
+-/
+
+namespace A343849.P6704218266388989322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A065920 n + A000165 n).toNat
+
+end
+
+end A343849.P6704218266388989322
+
+/-!
 # A343850: Integer part of the area of an irregular hexagon, formed by the regular overlap of two regular pentagons each of side length n.
 
 The programs for A343850, the canonical program `A343850.P12068198282639319983` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343850 has offset 1).

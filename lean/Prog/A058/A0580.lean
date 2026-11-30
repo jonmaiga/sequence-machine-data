@@ -6913,6 +6913,27 @@ def P3184768770281258444.Spec : Prop :=
 end A058051
 
 /-!
+# A058052: Sum of the distances between the 2^n vertices in the De Bruijn Graphs on words of length n on alphabet {0,1}.
+
+The programs for A058052, there is no canonical definition to state claims against.
+-/
+
+/-! ## A058052.P2178403702077022045
+
+`A201629(A074141(2*n+1)-A048728(n))`
+-/
+
+namespace A058052.P2178403702077022045
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A201629 (A074141 (2 * n + 1) - A048728 n).toNat
+
+end
+
+end A058052.P2178403702077022045
+
+/-!
 # A058053: Number of 3-rowed binary matrices with n ones and no zero columns, up to row and column permutation.
 
 The programs for A058053, the canonical program `A058053.P2509255081695082303` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A058053 has offset 0).

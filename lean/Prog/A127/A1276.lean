@@ -7664,6 +7664,42 @@ end
 end A127657.P1802918869609472896
 
 /-!
+# A127660: Integers whose exponential aliquot sequences end in an exponential amicable pair.
+
+The programs for A127660, there is no canonical definition to state claims against.
+-/
+
+/-! ## A127660.P11385099884024878171
+
+`A127659(A062399(n+1))`
+-/
+
+namespace A127660.P11385099884024878171
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127659 (A062399 (n + 1)).toNat
+
+end
+
+end A127660.P11385099884024878171
+
+/-! ## A127660.P17867601424922935841
+
+`A127659(n+1)%A096931(2*n+5)`
+-/
+
+namespace A127660.P17867601424922935841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A127659 (n + 1)) (A096931 (2 * n + 5))
+
+end
+
+end A127660.P17867601424922935841
+
+/-!
 # A127661: Lengths of the infinitary aliquot sequences.
 
 The programs for A127661, there is no canonical definition to state claims against.

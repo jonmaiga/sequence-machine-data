@@ -1,4 +1,4 @@
-import SequenceMachineLib.Basic
+import SequenceMachineLib
 import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
@@ -96,6 +96,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4827,6 +4828,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A387079.P11139928433702654068
+
+/-!
+# A387082: Triangle T(n,k) read by rows: T(n,k) is the number of partitions of [n] whose set of block sizes equals [k]; n >= 0, 0 <= k <= A003056(n).
+
+The programs for A387082, there is no canonical definition to state claims against.
+-/
+
+/-! ## A387082.P6978430370343276181
+
+`A393036(n)^a(n-1)` with `a(0)=1`
+-/
+
+namespace A387082.P6978430370343276181
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.rec [1] fun n a =>
+  (A393036 n : ℝ) ^ (a (n - 1))
+
+end
+
+end A387082.P6978430370343276181
+
+/-! ## A387082.P17430414685080050206
+
+`A097449(A393036(n))`
+-/
+
+namespace A387082.P17430414685080050206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097449 (A393036 n).toNat
+
+end
+
+end A387082.P17430414685080050206
+
+/-! ## A387082.P1575647182893678702
+
+`A000196(A393036(n)²)`
+-/
+
+namespace A387082.P1575647182893678702
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A393036 n ^ 2).toNat
+
+end
+
+end A387082.P1575647182893678702
+
+/-! ## A387082.P14200513498156904913
+
+`A393036(n)+A318679(A000079(n))`
+-/
+
+namespace A387082.P14200513498156904913
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A393036 n + A318679 (A000079 n).toNat
+
+end
+
+end A387082.P14200513498156904913
 
 /-!
 # A387083: Expansion of e.g.f. (2*(1-x)^2)/(2-4*x+x^2).

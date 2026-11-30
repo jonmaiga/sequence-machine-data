@@ -74,6 +74,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -2146,6 +2147,48 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A224049.P11920147674077265453
+
+/-!
+# A224050: T(n,k)=Number of nXk 0..3 arrays with rows and columns unimodal and antidiagonals nondecreasing.
+
+The programs for A224050, there is no canonical definition to state claims against.
+-/
+
+/-! ## A224050.P6096862474569976821
+
+`∑{e}[3^(n+1), A224064(#)]`
+-/
+
+namespace A224050.P6096862474569976821
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 ^ (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n), A224064 (Nat.factorization (f1 n) p)
+
+end
+
+end A224050.P6096862474569976821
+
+/-! ## A224050.P5778646635826352575
+
+`A224064(A084192(∑[n]))`
+-/
+
+namespace A224050.P5778646635826352575
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224064 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A224050.P5778646635826352575
 
 /-!
 # A224051: Number of n X n 0..2 arrays with rows and columns unimodal and antidiagonals nondecreasing.

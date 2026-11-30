@@ -6910,6 +6910,42 @@ end
 end A185749.P8139840319254075124
 
 /-!
+# A185750: T(n,k)=Number of (n+1)X(k+1) binary arrays with every 2X2 subblock trace equal to some horizontal or vertical neighbor 2X2 subblock trace.
+
+The programs for A185750, there is no canonical definition to state claims against.
+-/
+
+/-! ## A185750.P9811251106329296627
+
+`A186939(n+1)^C(n, 6)!`
+-/
+
+namespace A185750.P9811251106329296627
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A186939 (n + 1) ^ Nat.factorial (Nat.choose n 6)
+
+end
+
+end A185750.P9811251106329296627
+
+/-! ## A185750.P4379298579420320279
+
+`A186939((n+1)*gcd(7, n)^n)`
+-/
+
+namespace A185750.P4379298579420320279
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A186939 ((n + 1) * Nat.gcd 7 n ^ n)
+
+end
+
+end A185750.P4379298579420320279
+
+/-!
 # A185751: a(n) equals the coefficient of x^(2n-1) in the n-th iteration of x/(1-x^2) for n>=1.
 
 The programs for A185751, there is no canonical definition to state claims against.

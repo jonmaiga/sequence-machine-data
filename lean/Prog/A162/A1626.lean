@@ -178,6 +178,30 @@ end
 end A162601.P8588067688295954422
 
 /-!
+# A162602: G.f. is the polynomial (1-x^3) * (1-x^6) * (1-x^9) * (1-x^12) * (1-x^15) * (1-x^18) * (1-x^21) * (1-x^24) * (1-x^27) / (1-x)^9.
+
+The programs for A162602, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162602.P2754119517904775346
+
+`∑[A057427(A033174(n+1))*A162596(n)]`
+-/
+
+namespace A162602.P2754119517904775346
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A033174 (n + 1)).toNat * A162596 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162602.P2754119517904775346
+
+/-!
 # A162607: a(n) = n*(n^2 - 4*n + 5)/2.
 
 The programs for A162607, the canonical program `A162607.P9650580987024435272` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162607 has offset 0).
@@ -3482,6 +3506,30 @@ def P10483357773883021333.Spec : Prop :=
 end A162616
 
 /-!
+# A162617: G.f. is the polynomial (1-x^3) * (1-x^6) * (1-x^9) * (1-x^12) * (1-x^15) * (1-x^18) * (1-x^21) * (1-x^24) * (1-x^27) * (1-x^30) / (1-x)^10.
+
+The programs for A162617, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162617.P10286695355261219464
+
+`∑[A001221(A000043(n+1))*A162602(n)]`
+-/
+
+namespace A162617.P10286695355261219464
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A000043 (n + 1)).toNat * A162602 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162617.P10286695355261219464
+
+/-!
 # A162618: Triangle read by rows in which row n lists n consecutive natural numbers A000027, starting with A008578(n-1) - n + 1.
 
 The programs for A162618, there is no canonical definition to state claims against.
@@ -4963,6 +5011,54 @@ end
 end A162627.P7883124598104032010
 
 /-!
+# A162628: G.f. is the polynomial (1-x^3) * (1-x^6) * (1-x^9) * (1-x^12) * (1-x^15) * (1-x^18) * (1-x^21) * (1-x^24) * (1-x^27) * (1-x^30) * (1-x^33) / (1-x)^11.
+
+The programs for A162628, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162628.P11852767360140579522
+
+`∑[A060576(A075931(n))*A162617(n)]`
+-/
+
+namespace A162628.P11852767360140579522
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060576 (A075931 n).toNat * A162617 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162628.P11852767360140579522
+
+/-!
+# A162629: G.f. is the polynomial (1-x^3) * (1-x^6) * (1-x^9) * (1-x^12) * (1-x^15) * (1-x^18) * (1-x^21) * (1-x^24) * (1-x^27) * (1-x^30) * (1-x^33) * (1-x^36) / (1-x)^12.
+
+The programs for A162629, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162629.P9299801225869492268
+
+`∑[A060576(8*n²)*A162628(n)]`
+-/
+
+namespace A162629.P9299801225869492268
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060576 (8 * n ^ 2) * A162628 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162629.P9299801225869492268
+
+/-!
 # A162630: Triangle read by rows in which row n lists the number of states of the subshells of the n-th shell of the nuclear shell model ordered by energy level in increasing order.
 
 The programs for A162630, the canonical program `A162630.P7067745107647930616` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162630 has offset 1).
@@ -5404,6 +5500,30 @@ def P5136405086342373419.Spec : Prop :=
 end A162630
 
 /-!
+# A162631: G.f. is the polynomial (1-x^3) * (1-x^6) * (1-x^9) * (1-x^12) * (1-x^15) * (1-x^18) * (1-x^21) * (1-x^24) * (1-x^27) * (1-x^30) * (1-x^33) * (1-x^36) * (1-x^39) / (1-x)^13.
+
+The programs for A162631, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162631.P5212190489402425358
+
+`∑[A162629(n)+A000007(A174546(n))]`
+-/
+
+namespace A162631.P5212190489402425358
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162629 n + A000007 (A174546 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162631.P5212190489402425358
+
+/-!
 # A162632: G.f. is the polynomial (Product_{k=1..14} (1 - x^(3*k)))/(1-x)^14.
 
 The programs for A162632, there is no canonical definition to state claims against.
@@ -5579,6 +5699,30 @@ def P9121878811755920454.Spec : Prop :=
 end A162634
 
 /-!
+# A162635: G.f. is the polynomial (1-x^3) * (1-x^6) * (1-x^9) * (1-x^12) * (1-x^15) * (1-x^18) * (1-x^21) * (1-x^24) * (1-x^27) * (1-x^30) * (1-x^33) * (1-x^36) * (1-x^39) * (1-x^42) * (1-x^45) / (1-x)^15.
+
+The programs for A162635, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162635.P9488612420218684542
+
+`∑[A162632(n)/A001222(A325145(n+4))]`
+-/
+
+namespace A162635.P9488612420218684542
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A162632 n : ℚ) / (A001222 (A325145 (n + 4)).toNat : ℚ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162635.P9488612420218684542
+
+/-!
 # A162636: G.f. is the polynomial (Product_{k=1..16} (1 - x^(3*k)))/(1-x)^16.
 
 The programs for A162636, there is no canonical definition to state claims against.
@@ -5627,6 +5771,30 @@ end
 end A162637.P1287377416270939924
 
 /-!
+# A162638: G.f. is the polynomial (Product_{k=1..18} (1 - x^(3*k)))/(1-x)^18.
+
+The programs for A162638, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162638.P2273793437873237447
+
+`∑[A113711(1+n)%2*A162637(n)]`
+-/
+
+namespace A162638.P2273793437873237447
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A113711 (1 + n)) 2 * A162637 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162638.P2273793437873237447
+
+/-!
 # A162639: G.f. is the polynomial (Product_{k=1..19} (1 - x^(3*k)))/(1-x)^19.
 
 The programs for A162639, there is no canonical definition to state claims against.
@@ -5649,6 +5817,36 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162639.P5784890331975236024
+
+/-!
+# A162640: G.f. is the polynomial (Product_{k=1..20} (1 - x^(3*k)))/(1-x)^20.
+
+The programs for A162640, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162640.P3822867278516021643
+
+`∑[∑[∑[A113711(n+1)%2*A162637(n)]]]`
+-/
+
+namespace A162640.P3822867278516021643
+noncomputable section
+
+def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A113711 (n + 1)) 2 * A162637 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f3 j
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162640.P3822867278516021643
 
 /-!
 # A162641: Number of even exponents in canonical prime factorization of n.

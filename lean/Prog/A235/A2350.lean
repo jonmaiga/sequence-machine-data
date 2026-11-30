@@ -6222,6 +6222,27 @@ end
 end A235059.P6146224758947088595
 
 /-!
+# A235060: The greedy sequence of real numbers at least 1 that do not contain any 9-term geometric progressions with integer ratio.
+
+The programs for A235060, there is no canonical definition to state claims against.
+-/
+
+/-! ## A235060.P9799477045203134231
+
+`A326690(A235057(n+1)²/A235054(n+1))`
+-/
+
+namespace A235060.P9799477045203134231
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326690 (SequenceMachineLib.roundAway ((A235057 (n + 1) ^ 2 : ℚ) / (A235054 (n + 1) : ℚ))).toNat
+
+end
+
+end A235060.P9799477045203134231
+
+/-!
 # A235061: Number of ways to write n = k*(k+1)/2 + m with k > 0 and m > 0 such that prime(k*(k+1)/2) + phi(m) is prime, where phi(.) is Euler's totient function.
 
 The programs for A235061, there is no canonical definition to state claims against.

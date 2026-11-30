@@ -31,6 +31,7 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C044
+import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
@@ -58,6 +59,7 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -5333,6 +5335,171 @@ def P8204090994363363942.Spec : Prop :=
   ∀ n, P8204090994363363942.a n = A210882 (n + 1)
 
 end A210882
+
+/-!
+# A210889: Number of days after Mar 01 00 such that the date written in the format D.M.YY (and considered as a number without the dots) is palindromic.
+
+The programs for A210889, there is no canonical definition to state claims against.
+-/
+
+/-! ## A210889.P6337322056209012627
+
+`A286956(A210891(n+1))`
+-/
+
+namespace A210889.P6337322056209012627
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286956 (A210891 (n + 1)).toNat
+
+end
+
+end A210889.P6337322056209012627
+
+/-! ## A210889.P16182323935605753216
+
+`A002264(3*A210891(n+1))`
+-/
+
+namespace A210889.P16182323935605753216
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002264 (3 * A210891 (n + 1)).toNat
+
+end
+
+end A210889.P16182323935605753216
+
+/-! ## A210889.P345837015986822063
+
+`A051176(3*A210891(n+1))`
+-/
+
+namespace A210889.P345837015986822063
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051176 (3 * A210891 (n + 1)).toNat
+
+end
+
+end A210889.P345837015986822063
+
+/-! ## A210889.P6408028949974884963
+
+`A075861(3*A210891(n+1))`
+-/
+
+namespace A210889.P6408028949974884963
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075861 (3 * A210891 (n + 1)).toNat
+
+end
+
+end A210889.P6408028949974884963
+
+/-! ## A210889.P10644797001879588563
+
+`A135997(3*A210891(n+1))`
+-/
+
+namespace A210889.P10644797001879588563
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A135997 (3 * A210891 (n + 1)).toNat
+
+end
+
+end A210889.P10644797001879588563
+
+/-!
+# A210890: Dates after Jan 01 00 in chronological order which are palindromic when they are written in the format D.M.YY. The terms are listed as numbers (without the dots).
+
+The programs for A210890, there is no canonical definition to state claims against.
+-/
+
+/-! ## A210890.P3364123802045401746
+
+`A210892(n+1)%A031652(n+1)`
+-/
+
+namespace A210890.P3364123802045401746
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A210892 (n + 1)) (A031652 (n + 1))
+
+end
+
+end A210890.P3364123802045401746
+
+/-! ## A210890.P13480831291966822975
+
+`A210892(n+1)+A000035(12*n²)`
+-/
+
+namespace A210890.P13480831291966822975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210892 (n + 1) + A000035 (12 * n ^ 2)
+
+end
+
+end A210890.P13480831291966822975
+
+/-! ## A210890.P4762788181964353895
+
+`A210892(n+1)+val(∏{p}[A000032(n), #], 10)`
+-/
+
+namespace A210890.P4762788181964353895
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000032 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210892 (n + 1) + (SequenceMachineLib.valuation (∏ p ∈ Nat.primeFactors (f1 n).natAbs, p) 10 : ℤ)
+
+end
+
+end A210890.P4762788181964353895
+
+/-! ## A210890.P6390576664626075144
+
+`A210892(n+1)+A000122(A246343(n))`
+-/
+
+namespace A210890.P6390576664626075144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210892 (n + 1) + A000122 (A246343 n).toNat
+
+end
+
+end A210890.P6390576664626075144
+
+/-! ## A210890.P11110420754946325042
+
+`A369054(A354788(n))+A210892(n+1)`
+-/
+
+namespace A210890.P11110420754946325042
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369054 (A354788 n).toNat + A210892 (n + 1)
+
+end
+
+end A210890.P11110420754946325042
 
 /-!
 # A210893: Dates after Jan 01 1000 in chronological order which are palindromic when they are written according to the format MMDDYYYY (American standard). Leading zeros of the terms are suppressed.

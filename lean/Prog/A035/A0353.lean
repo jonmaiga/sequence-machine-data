@@ -79,7 +79,6 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -9543,6 +9542,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035377.P9718637117097099868
+
+/-!
+# A035379: Number of partitions of n into parts 6k or 6k+5.
+
+The programs for A035379, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035379.P3938568760676112219
+
+`A035395(A247419(n+1))%A079225(n)`
+-/
+
+namespace A035379.P3938568760676112219
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A035395 (A247419 (n + 1)).toNat) (A079225 n)
+
+end
+
+end A035379.P3938568760676112219
+
+/-! ## A035379.P1324941703545442932
+
+`A035395(A247419(n+1))^Δ[A004883(n+2)]`
+-/
+
+namespace A035379.P1324941703545442932
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004883 (n + 2)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A035395 (A247419 (n + 1)).toNat : ℚ) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A035379.P1324941703545442932
+
+/-! ## A035379.P14979600692955956270
+
+`A035395(A247419(n+1))+A005087(A016116(n))`
+-/
+
+namespace A035379.P14979600692955956270
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035395 (A247419 (n + 1)).toNat + A005087 (A016116 n).toNat
+
+end
+
+end A035379.P14979600692955956270
+
+/-! ## A035379.P8163412192755397533
+
+`A035395(A247419(n+1))*A093178(2*A002624(n))`
+-/
+
+namespace A035379.P8163412192755397533
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035395 (A247419 (n + 1)).toNat * A093178 (2 * A002624 n).toNat
+
+end
+
+end A035379.P8163412192755397533
+
+/-! ## A035379.P15154428798521421283
+
+`A035395(A247419(n+1)%A102617(2*n+3))`
+-/
+
+namespace A035379.P15154428798521421283
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035395 (Int.tmod (A247419 (n + 1)) (A102617 (2 * n + 3))).toNat
+
+end
+
+end A035379.P15154428798521421283
 
 /-!
 # A035380: Number of partitions of n into parts 6k+1 or 6k+2.

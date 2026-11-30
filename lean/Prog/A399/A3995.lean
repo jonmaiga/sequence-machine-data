@@ -67,9 +67,8 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1773,6 +1772,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399540.P982499058107725202
+
+/-!
+# A399541: Numbers k such that psi(k) = phi(k) + tau(k)^6.
+
+The programs for A399541, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399541.P11100848503590601091
+
+`A399226(A090106(n+1))`
+-/
+
+namespace A399541.P11100848503590601091
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399226 (A090106 (n + 1)).toNat
+
+end
+
+end A399541.P11100848503590601091
+
+/-! ## A399541.P16393906881127738941
+
+`A399226(n+1)%A320873(n+1)`
+-/
+
+namespace A399541.P16393906881127738941
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A399226 (n + 1)) (A320873 (n + 1))
+
+end
+
+end A399541.P16393906881127738941
+
+/-! ## A399541.P15578789939643247511
+
+`A399226(n+1)+A007239(n+2)%2`
+-/
+
+namespace A399541.P15578789939643247511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399226 (n + 1) + Int.tmod (A007239 (n + 2)) 2
+
+end
+
+end A399541.P15578789939643247511
+
+/-! ## A399541.P17401125015206884370
+
+`A398806(n+2)%2*A399226(n+1)`
+-/
+
+namespace A399541.P17401125015206884370
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A398806 (n + 2)) 2 * A399226 (n + 1)
+
+end
+
+end A399541.P17401125015206884370
 
 /-!
 # A399542: Array read by ascending antidiagonals: A(n,k) = n*k*(n^2 - k^2)/6, with n, k >= 0.

@@ -34,6 +34,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
@@ -63,10 +64,12 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
+import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B009.C000
@@ -297,6 +300,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097102.P9666499258695522021
+
+/-!
+# A097103: Numbers m that are the hypotenuse of exactly 22 distinct integer-sided right triangles, i.e., m^2 can be written as a sum of two squares in 22 ways.
+
+The programs for A097103, there is no canonical definition to state claims against.
+-/
+
+/-! ## A097103.P14444183737067969020
+
+`A175068(A025289(n+1))`
+-/
+
+namespace A097103.P14444183737067969020
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175068 (A025289 (n + 1)).toNat
+
+end
+
+end A097103.P14444183737067969020
+
+/-! ## A097103.P15952207938876520475
+
+`A025297(A000005(5^n))`
+-/
+
+namespace A097103.P15952207938876520475
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025297 (A000005 (5 ^ n)).toNat
+
+end
+
+end A097103.P15952207938876520475
+
+/-! ## A097103.P11469187606433773162
+
+`A025289(A032551(n+1)+1)`
+-/
+
+namespace A097103.P11469187606433773162
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025289 (A032551 (n + 1) + 1).toNat
+
+end
+
+end A097103.P11469187606433773162
 
 /-!
 # A097104: Start with positive integers in order. At m-th iteration, let a(k) become a(k-1) for m+1<=k<=p_m and let a(m) become a(p_m), where p_m is the m-th prime. Record the limiting sequence.
@@ -11797,6 +11851,27 @@ def P8626109460399020496.Spec : Prop :=
   ∀ n, P8626109460399020496.a n = (A097178 n : ℚ)
 
 end A097178
+
+/-!
+# A097179: Triangle read by rows in which row n gives coefficients of polynomial R_n(y) that satisfies R_n(1/2) = 4^n, where R_n(y) forms the initial (n+1) terms of g.f. A077860(y)^(n+1).
+
+The programs for A097179, there is no canonical definition to state claims against.
+-/
+
+/-! ## A097179.P5698347651083848624
+
+`A112351(A245300(n))%A310398(A000108(n))`
+-/
+
+namespace A097179.P5698347651083848624
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A112351 (A245300 n).toNat) (A310398 (A000108 n).toNat)
+
+end
+
+end A097179.P5698347651083848624
 
 /-!
 # A097180: Row sums of triangle A097179, in which the n-th row polynomial R_n(y) is formed from the initial (n+1) terms of g.f. A077860(y)^(n+1), where R_n(1/2) = 4^n for all n>=0.

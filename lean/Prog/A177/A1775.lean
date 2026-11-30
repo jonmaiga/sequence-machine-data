@@ -1677,6 +1677,60 @@ end
 end A177524.P6089861105774653029
 
 /-!
+# A177525: Number of permutations of {1,...,n} avoiding adjacent step pattern up, down, down, down, up.
+
+The programs for A177525, there is no canonical definition to state claims against.
+-/
+
+/-! ## A177525.P8315311693711936413
+
+`A177532(A171679(n))`
+-/
+
+namespace A177525.P8315311693711936413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A177532 (A171679 n).toNat
+
+end
+
+end A177525.P8315311693711936413
+
+/-! ## A177525.P8529337806304982405
+
+`A177532(n)%A176692(n)`
+-/
+
+namespace A177525.P8529337806304982405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A177532 n) (A176692 n)
+
+end
+
+end A177525.P8529337806304982405
+
+/-! ## A177525.P4658600847448578010
+
+`∏{e}[A000351(n), A177532(#)]`
+-/
+
+namespace A177525.P4658600847448578010
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000351 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A177532 (Nat.factorization (f1 n).natAbs p)
+
+end
+
+end A177525.P4658600847448578010
+
+/-!
 # A177526: Number of permutations of {1,...,n} avoiding adjacent step pattern up, down, down, up, down.
 
 The programs for A177526, there is no canonical definition to state claims against.
@@ -2674,6 +2728,72 @@ end
 end A177542.P12431785412039209481
 
 /-!
+# A177543: Number of permutations of {1,...,n} avoiding adjacent step pattern up, down, up, down, up, down.
+
+The programs for A177543, there is no canonical definition to state claims against.
+-/
+
+/-! ## A177543.P717251891365019033
+
+`A000027(A230832(n)+A177520(n))`
+-/
+
+namespace A177543.P717251891365019033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A230832 n + A177520 n).toNat
+
+end
+
+end A177543.P717251891365019033
+
+/-! ## A177543.P6978334513923775378
+
+`A230832(A002998(n))+A177520(n)`
+-/
+
+namespace A177543.P6978334513923775378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230832 (A002998 n).toNat + A177520 n
+
+end
+
+end A177543.P6978334513923775378
+
+/-! ## A177543.P13117510011892132057
+
+`A230832(A087036(n))+A177520(n)`
+-/
+
+namespace A177543.P13117510011892132057
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230832 (A087036 n).toNat + A177520 n
+
+end
+
+end A177543.P13117510011892132057
+
+/-! ## A177543.P6941386195397261701
+
+`A230832(A004893(n+1))+A177520(n)`
+-/
+
+namespace A177543.P6941386195397261701
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230832 (A004893 (n + 1)).toNat + A177520 n
+
+end
+
+end A177543.P6941386195397261701
+
+/-!
 # A177544: Number of permutations of {1,...,n} avoiding adjacent step pattern up, down, up, down, up, up.
 
 The programs for A177544, there is no canonical definition to state claims against.
@@ -2891,6 +3011,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A177547.P1429427254426575450
+
+/-!
+# A177548: Number of permutations of {1,...,n} avoiding adjacent step pattern up, up, down, down, down, down.
+
+The programs for A177548, there is no canonical definition to state claims against.
+-/
+
+/-! ## A177548.P10368099691392356227
+
+`A324136(n^floor(n^(1/3))!)`
+-/
+
+namespace A177548.P10368099691392356227
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A324136 (n ^ Nat.factorial ⌊(n : ℝ) ^ ((1 : ℚ) / 3 : ℝ)⌋.toNat)
+
+end
+
+end A177548.P10368099691392356227
+
+/-! ## A177548.P10201272117866962987
+
+`A028310(A324136(n))`
+-/
+
+namespace A177548.P10201272117866962987
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A324136 n).toNat
+
+end
+
+end A177548.P10201272117866962987
+
+/-! ## A177548.P8576503191703088256
+
+`A038572(2*A324136(n))`
+-/
+
+namespace A177548.P8576503191703088256
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038572 (2 * A324136 n).toNat
+
+end
+
+end A177548.P8576503191703088256
 
 /-!
 # A177549: Number of permutations of {1,...,n} avoiding adjacent step pattern up, up, down, down, up, up.

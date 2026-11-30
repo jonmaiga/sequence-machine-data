@@ -7466,6 +7466,33 @@ end
 end A104078.P3120630888735672006
 
 /-!
+# A104079: Numbers of the form prime(n) + n! such that Gamma(n) + prime(n) is prime.
+
+The programs for A104079, there is no canonical definition to state claims against.
+-/
+
+/-! ## A104079.P11590738587653022139
+
+`A000027(A121926(∑[2^(∑[n]%(n+1))]))`
+-/
+
+namespace A104079.P11590738587653022139
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 ^ ((∑ j ∈ Finset.range (n + 1), f2 j) % (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A121926 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A104079.P11590738587653022139
+
+/-!
 # A104080: Smallest prime >= 2^n.
 
 The programs for A104080, the canonical program `A104080.P2628032959439395287` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104080 has offset 0).

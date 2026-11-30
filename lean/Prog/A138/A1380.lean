@@ -84,7 +84,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -8020,6 +8019,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A138092.P1543850833434773336
+
+/-!
+# A138093: A triangular sequence of six back recursive polynomial that are Hermite H(x,n) like and alternating orthogonal on domain {-Infinity,Infinity} and weight function Exp[ -x^2/2]:k=6 P(x, n) = Sum[If[Mod[m, 2] == 1, (m + 1)*x^m*P(x, n - m), n^(m/2)*P(x, n - m)], {m, 1, k}].
+
+The programs for A138093, there is no canonical definition to state claims against.
+-/
+
+/-! ## A138093.P18144939118727056534
+
+`A138094(n+1)%A141214(n)²`
+-/
+
+namespace A138093.P18144939118727056534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A138094 (n + 1)) (A141214 n ^ 2)
+
+end
+
+end A138093.P18144939118727056534
+
+/-! ## A138093.P2476011077297912830
+
+`A138094(and(1, A117060(n+1))+n)`
+-/
+
+namespace A138093.P2476011077297912830
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138094 (Int.land 1 (A117060 (n + 1)) + (n : ℤ)).toNat
+
+end
+
+end A138093.P2476011077297912830
+
+/-! ## A138093.P15143182555536877814
+
+`A138094(n+1)^A093313(n+1)!`
+-/
+
+namespace A138093.P15143182555536877814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138094 (n + 1) ^ Nat.factorial (A093313 (n + 1)).toNat
+
+end
+
+end A138093.P15143182555536877814
+
+/-! ## A138093.P17033573773418617673
+
+`A138094(n+1)^A135086(∏{p}[n+1, #^val(n+1, #²)]²)`
+-/
+
+namespace A138093.P17033573773418617673
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A138094 (n + 1) : ℚ) ^ (A135086 ((∏ p ∈ Nat.primeFactors (f1 n), p ^ SequenceMachineLib.valuation (n + 1) (p ^ 2)) ^ 2) : ℤ)
+
+end
+
+end A138093.P17033573773418617673
 
 /-!
 # A138096: Number of elements in the n-th column of the second extension of the Mendeleyev-Seaborg periodic table of elements.

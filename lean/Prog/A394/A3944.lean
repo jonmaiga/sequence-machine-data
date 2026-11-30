@@ -576,6 +576,87 @@ end
 end A394412.P2114330627061046774
 
 /-!
+# A394413: a(1) = 1, a(2) = 2; for n > 2, a(n) is an unused positive number that shares a factor with a(n-1) while being as close as possible to a(n-2). If two such numbers exist then the smaller is chosen.
+
+The programs for A394413, there is no canonical definition to state claims against.
+-/
+
+/-! ## A394413.P5850460031085198530
+
+`A394514(n+1)%A157426(3*n+4)`
+-/
+
+namespace A394413.P5850460031085198530
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394514 (n + 1)) (A157426 (3 * n + 4))
+
+end
+
+end A394413.P5850460031085198530
+
+/-! ## A394413.P9320027262542370865
+
+`A394514(n+1)+A000007(A327000(n))`
+-/
+
+namespace A394413.P9320027262542370865
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394514 (n + 1) + A000007 (A327000 n).toNat
+
+end
+
+end A394413.P9320027262542370865
+
+/-! ## A394413.P10778281062037466762
+
+`A394514(n+1)%A008486(A001405(n))`
+-/
+
+namespace A394413.P10778281062037466762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394514 (n + 1)) (A008486 (A001405 n).toNat)
+
+end
+
+end A394413.P10778281062037466762
+
+/-! ## A394413.P6199556249276577657
+
+`A394514(n+1)+A000007(A060947(n+1))`
+-/
+
+namespace A394413.P6199556249276577657
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394514 (n + 1) + A000007 (A060947 (n + 1)).toNat
+
+end
+
+end A394413.P6199556249276577657
+
+/-! ## A394413.P8705630970200940755
+
+`A394514(n+1)+A318515(A075101(n+1))`
+-/
+
+namespace A394413.P8705630970200940755
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394514 (n + 1) + A318515 (A075101 (n + 1)).toNat
+
+end
+
+end A394413.P8705630970200940755
+
+/-!
 # A394414: The prime terms in A394413, in order of appearance.
 
 The programs for A394414, there is no canonical definition to state claims against.
@@ -668,6 +749,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A394420.P3242586100857362419
+
+/-!
+# A394421: a(1) = 1, a(2) = 2; for n > 2, a(n) is an unused number that is as close as possible to a(n-1), shares a factor with a(n-1), and rad(a(n)*a(n-1)) has not previously occurred as the rad value of the product of adjacent terms, where rad(k) = A007947(k). If two such numbers exist then the smaller is chosen.
+
+The programs for A394421, there is no canonical definition to state claims against.
+-/
+
+/-! ## A394421.P13903693650183340687
+
+`A394416(n+1)%A061931(n+2)`
+-/
+
+namespace A394421.P13903693650183340687
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394416 (n + 1)) (A061931 (n + 2))
+
+end
+
+end A394421.P13903693650183340687
+
+/-! ## A394421.P1318803665264297392
+
+`A394416(n+1)%A185413(A005893(n))`
+-/
+
+namespace A394421.P1318803665264297392
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394416 (n + 1)) (A185413 (A005893 n).toNat)
+
+end
+
+end A394421.P1318803665264297392
+
+/-! ## A394421.P17238806498110162697
+
+`A394416(n+1)+A000007(A000127(n+1))`
+-/
+
+namespace A394421.P17238806498110162697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394416 (n + 1) + A000007 (A000127 (n + 1)).toNat
+
+end
+
+end A394421.P17238806498110162697
+
+/-! ## A394421.P7027030132168958418
+
+`A394416(n+1)+A000007(A324509(n+1))`
+-/
+
+namespace A394421.P7027030132168958418
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394416 (n + 1) + A000007 (A324509 (n + 1)).toNat
+
+end
+
+end A394421.P7027030132168958418
+
+/-! ## A394421.P16301997608855568834
+
+`A394416(n+1)+A347244(A280752(n+1))`
+-/
+
+namespace A394421.P16301997608855568834
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394416 (n + 1) + A347244 (A280752 (n + 1)).toNat
+
+end
+
+end A394421.P16301997608855568834
 
 /-!
 # A394422: The radical value of the product of adjacent terms of A394421.

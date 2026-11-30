@@ -60,7 +60,7 @@ import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C001
-import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
@@ -2880,6 +2880,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A370927.P14401136428729935635
+
+/-!
+# A370928: Expansion of e.g.f. (1/x) * Series_Reversion( x*(1 - x*exp(x^3)) ).
+
+The programs for A370928, there is no canonical definition to state claims against.
+-/
+
+/-! ## A370928.P16451746496272292506
+
+`A000027(A000142(n)*A366054(n))`
+-/
+
+namespace A370928.P16451746496272292506
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A000142 n * A366054 n).toNat
+
+end
+
+end A370928.P16451746496272292506
 
 /-!
 # A370929: Number of compositions of n with parts (p_1, ..., p_i) such that the set of adjacent differences is a subset of {-k,k} for some k > 0 and the number of parts equals ceiling(p_1/k).

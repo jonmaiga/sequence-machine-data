@@ -85,6 +85,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -3455,6 +3456,90 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A191919.P13345807848466775015
+
+/-!
+# A191922: Ordered sequence of nonnegative differences 3*f-g, where f and g are Lucas numbers (A000032 beginning at 1).
+
+The programs for A191922, there is no canonical definition to state claims against.
+-/
+
+/-! ## A191922.P6502167640834799823
+
+`A191923(C(A132264(n+1), n))`
+-/
+
+namespace A191922.P6502167640834799823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191923 (Nat.choose (A132264 (n + 1)).toNat n)
+
+end
+
+end A191922.P6502167640834799823
+
+/-! ## A191922.P12707657166739780325
+
+`A191923(n+1)%A316489(n+1)`
+-/
+
+namespace A191922.P12707657166739780325
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A191923 (n + 1)) (A316489 (n + 1))
+
+end
+
+end A191922.P12707657166739780325
+
+/-! ## A191922.P7059923011036601671
+
+`A280810(∑[n]+1)+A191923(n+1)`
+-/
+
+namespace A191922.P7059923011036601671
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A280810 (∑ j ∈ Finset.range (n + 1), f1 j + 1) + A191923 (n + 1)
+
+end
+
+end A191922.P7059923011036601671
+
+/-! ## A191922.P17417922958218750660
+
+`A191923(n+1)+A258884(n+2)%2`
+-/
+
+namespace A191922.P17417922958218750660
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191923 (n + 1) + Int.tmod (A258884 (n + 2)) 2
+
+end
+
+end A191922.P17417922958218750660
+
+/-! ## A191922.P4050434059466121447
+
+`A191923(n+1)+A010894(A132047(n))`
+-/
+
+namespace A191922.P4050434059466121447
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191923 (n + 1) + A010894 ((A132047 n).toNat + 21)
+
+end
+
+end A191922.P4050434059466121447
 
 /-!
 # A191923: Ordered sequence of nonnegative differences c*f-d*g, where f and g are Lucas numbers (A000032 beginning at 1) and {c,d}={1,3}.

@@ -5127,6 +5127,57 @@ end
 end A298286.P1926386776344231151
 
 /-!
+# A298287: T(n,k)=Number of nXk 0..1 arrays with every element equal to 0, 1, 2, 3 or 6 king-move adjacent elements, with upper left element zero.
+
+The programs for A298287, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298287.P18146648503857681206
+
+`A299359((n+1)^A036225(n))`
+-/
+
+namespace A298287.P18146648503857681206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299359 (SequenceMachineLib.roundAway ((n + 1 : ℚ) ^ (A036225 n : ℤ))).toNat
+
+end
+
+end A298287.P18146648503857681206
+
+/-! ## A298287.P8196395886529277199
+
+`A299359(n+1)^A010894(n)!`
+-/
+
+namespace A298287.P8196395886529277199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299359 (n + 1) ^ Nat.factorial (A010894 (n + 21)).toNat
+
+end
+
+end A298287.P8196395886529277199
+
+/-! ## A298287.P11276676184598299542
+
+`A299359(n+1)%A213321(n+1)`
+-/
+
+namespace A298287.P11276676184598299542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A299359 (n + 1)) (A213321 (n + 1))
+
+end
+
+end A298287.P11276676184598299542
+
+/-!
 # A298288: Number of n X n 0..1 arrays with every element equal to 0, 1, 2, 4 or 6 king-move adjacent elements, with upper left element zero.
 
 The programs for A298288, there is no canonical definition to state claims against.

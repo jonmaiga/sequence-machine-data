@@ -9694,6 +9694,96 @@ theorem P7188761840120446357.correct : P7188761840120446357.Spec := by
 end A132079
 
 /-!
+# A132080: Numbers having in decimal representation no common digits with all their proper divisors.
+
+The programs for A132080, there is no canonical definition to state claims against.
+-/
+
+/-! ## A132080.P9072042006546989756
+
+`record[A121042(n+2)]%A113915(n+2)`
+-/
+
+namespace A132080.P9072042006546989756
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121042 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A113915 (n + 2))
+
+end
+
+end A132080.P9072042006546989756
+
+/-! ## A132080.P7308200765948794786
+
+`record[A121042(n+2)]^A000079(A256974(n))`
+-/
+
+namespace A132080.P7308200765948794786
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121042 (n + 2)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) : ℚ) ^ (A000079 (A256974 n).toNat : ℤ)
+
+end
+
+end A132080.P7308200765948794786
+
+/-! ## A132080.P1442385141286786556
+
+`record[A121042(n+2)]%A039484(A121576(n))`
+-/
+
+namespace A132080.P1442385141286786556
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121042 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A039484 (A121576 n).toNat)
+
+end
+
+end A132080.P1442385141286786556
+
+/-! ## A132080.P8709059242872822542
+
+`A383749(n+2)%A268496(A020898(n+1))`
+-/
+
+namespace A132080.P8709059242872822542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A383749 (n + 2)) (A268496 (A020898 (n + 1)).toNat)
+
+end
+
+end A132080.P8709059242872822542
+
+/-! ## A132080.P2216693975153519343
+
+`A383749(n+2)%A045535(A096111(n))`
+-/
+
+namespace A132080.P2216693975153519343
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A383749 (n + 2)) (A045535 (A096111 n).toNat)
+
+end
+
+end A132080.P2216693975153519343
+
+/-!
 # A132081: Triangle (read by rows) with row sums = Motzkin sums (also called Riordan numbers) (A005043): T(n,s) = (1/n)*C(n,s)*(C(n-s,s+1) - C(n-s-2,s-1)).
 
 The programs for A132081, there is no canonical definition to state claims against.

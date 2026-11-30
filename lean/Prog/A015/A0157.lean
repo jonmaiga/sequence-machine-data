@@ -6645,6 +6645,170 @@ end
 end A015748.P15197095382725812352
 
 /-!
+# A015749: Inverse of 1740th cyclotomic polynomial.
+
+The programs for A015749, there is no canonical definition to state claims against.
+-/
+
+/-! ## A015749.P15066369754415868217
+
+`A015869(n)^A103465(A319225(n+1))`
+-/
+
+namespace A015749.P15066369754415868217
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A015869 n : ℚ) ^ (A103465 (A319225 (n + 1)).toNat : ℤ)
+
+end
+
+end A015749.P15066369754415868217
+
+/-! ## A015749.P1609692205650716269
+
+`A015869(n)^A005187(A125615(n+3))`
+-/
+
+namespace A015749.P1609692205650716269
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A015869 n : ℚ) ^ (A005187 (A125615 (n + 3)).toNat : ℤ)
+
+end
+
+end A015749.P1609692205650716269
+
+/-! ## A015749.P435376722033432388
+
+`A016229(n)^A115728(comp[A025487(n+1)])`
+-/
+
+namespace A015749.P435376722033432388
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025487 (n + 1)
+
+open Classical in
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016229 n : ℚ) ^ (A115728 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n) : ℤ)
+
+end
+
+end A015749.P435376722033432388
+
+/-! ## A015749.P15545515912443986983
+
+`(1-A000038(A210802(n+1)))*A016229(n)`
+-/
+
+namespace A015749.P15545515912443986983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (1 - A000038 (A210802 (n + 1)).toNat) * A016229 n
+
+end
+
+end A015749.P15545515912443986983
+
+/-! ## A015749.P17370609175647117280
+
+`A016229(n)+A000007(A182536(3*n+1))`
+-/
+
+namespace A015749.P17370609175647117280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016229 n + A000007 (A182536 (3 * n + 1)).toNat
+
+end
+
+end A015749.P17370609175647117280
+
+/-! ## A015749.P5678618167998441195
+
+`A309873(A210802(n+1)+1)²*A016229(n)`
+-/
+
+namespace A015749.P5678618167998441195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309873 (A210802 (n + 1) + 1).toNat ^ 2 * A016229 n
+
+end
+
+end A015749.P5678618167998441195
+
+/-! ## A015749.P4256562400952897328
+
+`A015869(n)^(n+1)^n`
+-/
+
+namespace A015749.P4256562400952897328
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015869 n ^ (n + 1) ^ n
+
+end
+
+end A015749.P4256562400952897328
+
+/-! ## A015749.P4628423761631199271
+
+`A016229(n)^(n+1)^n`
+-/
+
+namespace A015749.P4628423761631199271
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016229 n ^ (n + 1) ^ n
+
+end
+
+end A015749.P4628423761631199271
+
+/-! ## A015749.P16868014974622011737
+
+`A016229(comp[A121852(n+1)-A025487(3*(n+1))])`
+-/
+
+namespace A015749.P16868014974622011737
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121852 (n + 1) - A025487 (3 * (n + 1))
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016229 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)
+
+end
+
+end A015749.P16868014974622011737
+
+/-! ## A015749.P11806747549297894306
+
+`A015869(n)*A347621(n)`
+-/
+
+namespace A015749.P11806747549297894306
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015869 n * A347621 n
+
+end
+
+end A015749.P11806747549297894306
+
+/-!
 # A015750: Number of partitions of n into distinct parts, none being 5.
 
 The programs for A015750, there is no canonical definition to state claims against.

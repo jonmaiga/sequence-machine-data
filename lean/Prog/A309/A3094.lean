@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
@@ -88,6 +89,8 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1823,6 +1826,126 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309436.P3493899122597738643
+
+/-!
+# A309437: Number of prime parts in the partitions of n into 8 parts.
+
+The programs for A309437, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309437.P10791778271979882739
+
+`A089856(A309438(n+1))`
+-/
+
+namespace A309437.P10791778271979882739
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089856 (A309438 (n + 1)).toNat
+
+end
+
+end A309437.P10791778271979882739
+
+/-! ## A309437.P14955371394154956625
+
+`A309439(A151764(n+2))`
+-/
+
+namespace A309437.P14955371394154956625
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309439 (A151764 (n + 2)).toNat
+
+end
+
+end A309437.P14955371394154956625
+
+/-! ## A309437.P7120772519750392522
+
+`A372192(A386047(n+4))+A309438(n+1)`
+-/
+
+namespace A309437.P7120772519750392522
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372192 (A386047 (n + 4)).toNat + A309438 (n + 1)
+
+end
+
+end A309437.P7120772519750392522
+
+/-! ## A309437.P2353336208625099617
+
+`∑{e}[A003945(A028242(2*(n+2))), A309439(#)]`
+-/
+
+namespace A309437.P2353336208625099617
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003945 (A028242 (2 * (n + 2))).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, A309439 (Nat.factorization (f1 n).natAbs p)
+
+end
+
+end A309437.P2353336208625099617
+
+/-!
+# A309438: Number of prime parts in the partitions of n into 9 parts.
+
+The programs for A309438, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309438.P18038243035398674840
+
+`A309439(A077342(n+1))`
+-/
+
+namespace A309438.P18038243035398674840
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309439 (A077342 (n + 1)).toNat
+
+end
+
+end A309438.P18038243035398674840
+
+/-! ## A309438.P10640577968891403398
+
+`A309439(n+1)%A332362(2*(n+2))`
+-/
+
+namespace A309438.P10640577968891403398
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A309439 (n + 1)) (A332362 (2 * (n + 2)))
+
+end
+
+end A309438.P10640577968891403398
+
+/-! ## A309438.P5853045678061817608
+
+`A309439(n+1)+A151674(A000009(3*(n+1)))`
+-/
+
+namespace A309438.P5853045678061817608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309439 (n + 1) + A151674 (A000009 (3 * (n + 1))).toNat
+
+end
+
+end A309438.P5853045678061817608
 
 /-!
 # A309439: Number of prime parts in the partitions of n into 10 parts.
@@ -4891,6 +5014,57 @@ theorem P3690274714061289843.correct : P3690274714061289843.Spec := by
   simp only [A309494, Nat.add_sub_cancel]
 
 end A309494
+
+/-!
+# A309495: Triangle read by rows, derived from A007318, row sums = the Bell Sequence.
+
+The programs for A309495, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309495.P15293647518231775685
+
+`A325361(A071944(n))%A209622(2*(n+2))`
+-/
+
+namespace A309495.P15293647518231775685
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A325361 (A071944 n).toNat) (A209622 (2 * (n + 2)))
+
+end
+
+end A309495.P15293647518231775685
+
+/-! ## A309495.P431235088570783827
+
+`A325361(A071944(n)%A270613(2*n+5))`
+-/
+
+namespace A309495.P431235088570783827
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325361 (Int.tmod (A071944 n) (A270613 (2 * n + 5))).toNat
+
+end
+
+end A309495.P431235088570783827
+
+/-! ## A309495.P14071180122651067936
+
+`A052040(A071944(n))%A401225(n+8)`
+-/
+
+namespace A309495.P14071180122651067936
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A052040 (A071944 n).toNat) (A401225 (n + 8))
+
+end
+
+end A309495.P14071180122651067936
 
 /-!
 # A309496: a(1) = 1, a(2) = 3, a(3) = a(4) = a(6) = 6, a(5) = 2, a(7) = 4; a(n) = a(n-a(n-4)) + a(n-a(n-5)) for n > 7.

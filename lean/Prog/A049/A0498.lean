@@ -740,6 +740,87 @@ end
 end A049804.P10317577387230142473
 
 /-!
+# A049805: Triangular array T read by rows: T(n,k) is the number of Farey fractions of order n that are <= 1/k for k=1..n, for n>=1.
+
+The programs for A049805, there is no canonical definition to state claims against.
+-/
+
+/-! ## A049805.P13858143297406206634
+
+`A078898(A087112(n+1))%A177201(3*n+5)`
+-/
+
+namespace A049805.P13858143297406206634
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A078898 (A087112 (n + 1)).toNat) (A177201 (3 * n + 5))
+
+end
+
+end A049805.P13858143297406206634
+
+/-! ## A049805.P4618412928737650601
+
+`A078898(A087112(n+1))+A000038(A122412(n+1))`
+-/
+
+namespace A049805.P4618412928737650601
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078898 (A087112 (n + 1)).toNat + A000038 (A122412 (n + 1)).toNat
+
+end
+
+end A049805.P4618412928737650601
+
+/-! ## A049805.P16366463811117192479
+
+`A078898(A087112(n+1))+A000038(A122413(n+1))`
+-/
+
+namespace A049805.P16366463811117192479
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078898 (A087112 (n + 1)).toNat + A000038 (A122413 (n + 1)).toNat
+
+end
+
+end A049805.P16366463811117192479
+
+/-! ## A049805.P16630607231935125205
+
+`A078898(A087112(n+1))+A000007(A011379(n+1)+1)`
+-/
+
+namespace A049805.P16630607231935125205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078898 (A087112 (n + 1)).toNat + A000007 (A011379 (n + 1) + 1).toNat
+
+end
+
+end A049805.P16630607231935125205
+
+/-! ## A049805.P17090397762133303806
+
+`A078898(A087112(n+1))+A016141(A011379(n+1)+1)`
+-/
+
+namespace A049805.P17090397762133303806
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078898 (A087112 (n + 1)).toNat + A016141 (A011379 (n + 1) + 1).toNat
+
+end
+
+end A049805.P17090397762133303806
+
+/-!
 # A049806: Number of Farey fractions of order n that are <=1/2; cf. A049805.
 
 The programs for A049806, the canonical program `A049806.P8436587211597941545` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A049806 has offset 1).
@@ -1606,6 +1687,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A049809.P1223554878942930879
+
+/-!
+# A049812: a(n)=number of Farey fractions of order n that are <=1/8; cf. A049805.
+
+The programs for A049812, there is no canonical definition to state claims against.
+-/
+
+/-! ## A049812.P12310317521426978533
+
+`A033110(n+10)^A067453(A152714(n))`
+-/
+
+namespace A049812.P12310317521426978533
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A033110 (n + 10) : ℚ) ^ (A067453 (A152714 n).toNat : ℤ)
+
+end
+
+end A049812.P12310317521426978533
+
+/-! ## A049812.P13496877362885849875
+
+`or(A004530(A000045(n+1)), A033110(n+10))`
+-/
+
+namespace A049812.P13496877362885849875
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A004530 (A000045 (n + 1)).toNat) (A033110 (n + 10))
+
+end
+
+end A049812.P13496877362885849875
 
 /-!
 # A049815: a(n) = Sum_{k=1..n} T(n,k), array T as in A049805.

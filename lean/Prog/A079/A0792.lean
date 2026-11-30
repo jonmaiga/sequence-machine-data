@@ -73,6 +73,7 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
@@ -752,6 +753,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A079209.P13033187632743585399
+
+/-!
+# A079210: Positive divisors of n!, listed in increasing order for each n, a new row for each n.
+
+The programs for A079210, there is no canonical definition to state claims against.
+-/
+
+/-! ## A079210.P2949669034517166546
+
+`A070861(n)%A034302(3*n+4)`
+-/
+
+namespace A079210.P2949669034517166546
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A070861 n) (A034302 (3 * n + 4))
+
+end
+
+end A079210.P2949669034517166546
+
+/-! ## A079210.P8785504068891085671
+
+`A070861(n)+A000007(A175773(n))`
+-/
+
+namespace A079210.P8785504068891085671
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070861 n + A000007 (A175773 n).toNat
+
+end
+
+end A079210.P8785504068891085671
+
+/-! ## A079210.P2345026317926903754
+
+`A070861(n)%A004767(A000292(n))`
+-/
+
+namespace A079210.P2345026317926903754
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A070861 n) (A004767 (A000292 n).toNat)
+
+end
+
+end A079210.P2345026317926903754
+
+/-! ## A079210.P5898182125988660772
+
+`A214264(A325004(n+1))+A070861(n)`
+-/
+
+namespace A079210.P5898182125988660772
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A214264 (A325004 (n + 1)).toNat + A070861 n
+
+end
+
+end A079210.P5898182125988660772
+
+/-! ## A079210.P8430125427862332546
+
+`A070861(n)+A070565(A367582(2*n))`
+-/
+
+namespace A079210.P8430125427862332546
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070861 n + A070565 (A367582 (2 * n)).toNat
+
+end
+
+end A079210.P8430125427862332546
 
 /-!
 # A079212: Numbers n in which the last k digits of n form an integer divisible by the k-th prime, for k = 1, 2, ..., m, where m is the number of digits in n.

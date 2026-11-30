@@ -123,6 +123,33 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A161900: Number of reduced words of length n in the Weyl group B_22.
+
+The programs for A161900, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161900.P5238458041631180276
+
+`∑[∑[A161880(n)-A161875(A161868(n+1))]]`
+-/
+
+namespace A161900.P5238458041631180276
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161880 n - A161875 (A161868 (n + 1)).toNat
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161900.P5238458041631180276
+
+/-!
 # A161901: Array read by rows in which row n lists the divisors of n, but if n is a square then the square root of n appears twice.
 
 The programs for A161901, there is no canonical definition to state claims against.
@@ -5543,6 +5570,54 @@ end
 end A161929.P12990027278831315150
 
 /-!
+# A161930: Number of reduced words of length n in the Weyl group B_23.
+
+The programs for A161930, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161930.P9598483545772242247
+
+`∑[A005135(A326687(n))*A161900(n)]`
+-/
+
+namespace A161930.P9598483545772242247
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005135 (A326687 n).toNat * A161900 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161930.P9598483545772242247
+
+/-!
+# A161931: Number of reduced words of length n in the Weyl group B_24.
+
+The programs for A161931, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161931.P14725054777735953912
+
+`∑[A161930(n)+A011737(A185284(n))]`
+-/
+
+namespace A161931.P14725054777735953912
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161930 n + A011737 (A185284 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161931.P14725054777735953912
+
+/-!
 # A161932: Number of reduced words of length n in the Weyl group B_25.
 
 The programs for A161932, there is no canonical definition to state claims against.
@@ -5562,6 +5637,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161932.P11848987125324859710
+
+/-!
+# A161933: Number of reduced words of length n in the Weyl group B_26.
+
+The programs for A161933, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161933.P5636322987679135938
+
+`∑[A161932(n)-A011737(A185284(n))]`
+-/
+
+namespace A161933.P5636322987679135938
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161932 n - A011737 (A185284 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161933.P5636322987679135938
 
 /-!
 # A161935: 28-gonal numbers: a(n) = n*(13*n - 12).

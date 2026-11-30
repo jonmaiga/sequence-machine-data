@@ -2068,6 +2068,46 @@ def P3906615942855918441.Spec : Prop :=
 end A096738
 
 /-!
+# A096739: Numbers k such that k^4 can be written as a sum of four distinct positive 4th powers.
+
+The programs for A096739, there is no canonical definition to state claims against.
+-/
+
+/-! ## A096739.P7386328749737148378
+
+`A003294(n+1)+char[42]`
+-/
+
+namespace A096739.P7386328749737148378
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  42
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003294 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A096739.P7386328749737148378
+
+/-! ## A096739.P12476670324592412763
+
+`A003294(3^C(n, 68)+n)`
+-/
+
+namespace A096739.P12476670324592412763
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003294 (3 ^ Nat.choose n 68 + n)
+
+end
+
+end A096739.P12476670324592412763
+
+/-!
 # A096740: Number of partitions of n into distinct parts >= 11.
 
 The programs for A096740, there is no canonical definition to state claims against.

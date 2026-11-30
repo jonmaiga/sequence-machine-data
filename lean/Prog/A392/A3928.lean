@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -20,9 +21,11 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
@@ -1307,6 +1310,72 @@ end
 end A392825.P9006400593792931574
 
 /-!
+# A392827: Expansion of e.g.f. (1/x) * Series_Reversion( x/(1 + x^2*(exp(x) - 1)^2) ).
+
+The programs for A392827, there is no canonical definition to state claims against.
+-/
+
+/-! ## A392827.P12326016237664646250
+
+`A186421(A392767(n))`
+-/
+
+namespace A392827.P12326016237664646250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A186421 (A392767 n).toNat
+
+end
+
+end A392827.P12326016237664646250
+
+/-! ## A392827.P16283475684539147785
+
+`A004525(2*A392767(n))`
+-/
+
+namespace A392827.P16283475684539147785
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004525 (2 * A392767 n).toNat
+
+end
+
+end A392827.P16283475684539147785
+
+/-! ## A392827.P14904731576795939282
+
+`A006370(2*A392767(n))`
+-/
+
+namespace A392827.P14904731576795939282
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006370 (2 * A392767 n).toNat
+
+end
+
+end A392827.P14904731576795939282
+
+/-! ## A392827.P13936168519649517394
+
+`A014682(2*A392767(n))`
+-/
+
+namespace A392827.P13936168519649517394
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014682 (2 * A392767 n).toNat
+
+end
+
+end A392827.P13936168519649517394
+
+/-!
 # A392828: Expansion of e.g.f. (1/x) * Series_Reversion( x/(1 + x^2*(exp(x) - 1)^3) ).
 
 The programs for A392828, there is no canonical definition to state claims against.
@@ -1422,6 +1491,57 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A392829.P9270155774156108192
+
+/-!
+# A392831: Expansion of e.g.f. (1/x) * Series_Reversion( x/(1 + x^2*log(1-x)^2) ).
+
+The programs for A392831, there is no canonical definition to state claims against.
+-/
+
+/-! ## A392831.P4195014662393328249
+
+`A222254(A392761(n))`
+-/
+
+namespace A392831.P4195014662393328249
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222254 (A392761 n).toNat
+
+end
+
+end A392831.P4195014662393328249
+
+/-! ## A392831.P13679233463965453804
+
+`A006370(2*A392761(n))`
+-/
+
+namespace A392831.P13679233463965453804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006370 (2 * A392761 n).toNat
+
+end
+
+end A392831.P13679233463965453804
+
+/-! ## A392831.P9969869792293470083
+
+`A392761(n^A000700(n))`
+-/
+
+namespace A392831.P9969869792293470083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392761 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A000700 n : ℤ))).toNat
+
+end
+
+end A392831.P9969869792293470083
 
 /-!
 # A392832: Expansion of e.g.f. (1/x) * Series_Reversion( x/(1 - x^2*log(1-x)^3) ).
@@ -2520,6 +2640,42 @@ def P10256045217928817516.Spec : Prop :=
 end A392842
 
 /-!
+# A392843: a(n) is the least divisor d of n such that n is the product of distinct elements of 1..d.
+
+The programs for A392843, there is no canonical definition to state claims against.
+-/
+
+/-! ## A392843.P16721446481926325032
+
+`A140271(A353897(n+1)%A114612(2*n+1))`
+-/
+
+namespace A392843.P16721446481926325032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140271 (Int.tmod (A353897 (n + 1)) (A114612 (2 * n + 1))).toNat
+
+end
+
+end A392843.P16721446481926325032
+
+/-! ## A392843.P15185540615939838592
+
+`A140271(A353897(n+1))%A329395(2*n+3)`
+-/
+
+namespace A392843.P15185540615939838592
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A140271 (A353897 (n + 1)).toNat) (A329395 (2 * n + 3))
+
+end
+
+end A392843.P15185540615939838592
+
+/-!
 # A392844: Stellated octahemioctahedral numbers.
 
 The programs for A392844, the canonical program `A392844.P4021648935066291138` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392844 has offset 1).
@@ -3423,6 +3579,12 @@ namespace A392865
 /-- `(1+n)%A151800(A006530(n+1))` -/
 def P17503076227806159750.Spec : Prop :=
   ∀ n, P17503076227806159750.a n = A392865 (n + 1)
+
+theorem P17503076227806159750.correct : P17503076227806159750.Spec := by
+  intro n
+  simp only [A392865, Nat.add_sub_cancel, A392865.P17503076227806159750.a, A392865.P3837088784219684153.a, A006530, A006530.P7497384957521200611.a, A117366, A117366.P12979558578758758009.a, A151800, A151800.P4570031678714564115.a, A007918, A007918.P9623913995348804173.f2, A007918.P9623913995348804173.f1, A007918.P9623913995348804173.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008864, A008864.P9177617808325052279.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A392865
 
@@ -4591,6 +4753,12 @@ namespace A392872
 def P12120961287113863482.Spec : Prop :=
   ∀ n, P12120961287113863482.a n = A392872 (n + 1)
 
+theorem P12120961287113863482.correct : P12120961287113863482.Spec := by
+  intro n
+  simp only [A392872, Nat.add_sub_cancel, A392872.P12120961287113863482.a, A392872.P9743280895304921278.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A073093, A073093.P258081957281391684.a, A122111, A122111.P18124015185857335041.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A105560, A105560.P10934841406439867276.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A158611, A158611.P9275629407611603775.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A392872
 
 /-! ## A392872.P15162497601931880277
@@ -5678,6 +5846,57 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A392886.P3302422369195252034
+
+/-!
+# A392887: Expansion of e.g.f. (1/x) * Series_Reversion( x/(1 + log(1-x^2)^2/x) ).
+
+The programs for A392887, there is no canonical definition to state claims against.
+-/
+
+/-! ## A392887.P10843322048872729238
+
+`A392891(n)^A022172(n)`
+-/
+
+namespace A392887.P10843322048872729238
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A392891 n : ℚ) ^ (A022172 n : ℤ)
+
+end
+
+end A392887.P10843322048872729238
+
+/-! ## A392887.P14839665611301534652
+
+`A392891(n)^A154231(n)`
+-/
+
+namespace A392887.P14839665611301534652
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A392891 n : ℚ) ^ (A154231 n : ℤ)
+
+end
+
+end A392887.P14839665611301534652
+
+/-! ## A392887.P6746868873184076666
+
+`A022173(n)!*A392891(n)`
+-/
+
+namespace A392887.P6746868873184076666
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A022173 n).toNat : ℤ) * A392891 n
+
+end
+
+end A392887.P6746868873184076666
 
 /-!
 # A392888: Expansion of e.g.f. (1/x) * Series_Reversion( x/(1 + log(1-x^3)^2/x^2) ).

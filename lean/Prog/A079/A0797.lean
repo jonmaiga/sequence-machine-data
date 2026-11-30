@@ -45,7 +45,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -98,7 +98,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -8513,6 +8513,49 @@ end
 end A079744.P15962262278249982934
 
 /-!
+# A079745: Number of positions that are exactly n moves from the starting position in the Skewb puzzle.
+
+The programs for A079745, there is no canonical definition to state claims against.
+-/
+
+/-! ## A079745.P14440371126375447167
+
+`A079758(n^∑[char[6*n]])`
+-/
+
+namespace A079745.P14440371126375447167
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  6 * n
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f2 j = n then 1 else 0
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079758 (n ^ (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A079745.P14440371126375447167
+
+/-! ## A079745.P12639878295043590413
+
+`A245092(A079758(n))`
+-/
+
+namespace A079745.P12639878295043590413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A079758 n).toNat
+
+end
+
+end A079745.P12639878295043590413
+
+/-!
 # A079747: Numbers k such that gpf(k-1) < gpf(k) < gpf(k+1), where gpf(k) is the greatest prime factor of k (A006530).
 
 The programs for A079747, there is no canonical definition to state claims against.
@@ -10282,6 +10325,42 @@ end
 end A079766.P10930071848924182552
 
 /-!
+# A079767: Number of positions that are exactly n moves from the starting position in the Dino Cube puzzle, mirror positions counted once.
+
+The programs for A079767, there is no canonical definition to state claims against.
+-/
+
+/-! ## A079767.P11155922970789446669
+
+`A000027(A079768(n))`
+-/
+
+namespace A079767.P11155922970789446669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A079768 n).toNat
+
+end
+
+end A079767.P11155922970789446669
+
+/-! ## A079767.P1624195473503235946
+
+`A079768(A228909(n)+n)`
+-/
+
+namespace A079767.P1624195473503235946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079768 (A228909 n + (n : ℤ)).toNat
+
+end
+
+end A079767.P1624195473503235946
+
+/-!
 # A079769: Number of positions that are exactly n moves from the starting position in the Bandaged Pyraminx puzzle.
 
 The programs for A079769, there is no canonical definition to state claims against.
@@ -10406,6 +10485,12 @@ namespace A079772
 /-- `A085428(n)+A085273(n+1)` -/
 def P10873523098867468157.Spec : Prop :=
   ∀ n, P10873523098867468157.a n = A079772 (n + 1)
+
+theorem P10873523098867468157.correct : P10873523098867468157.Spec := by
+  intro n
+  simp only [A079772, Nat.add_sub_cancel, A079772.P10873523098867468157.a, A079772.P14877712380787135765.a, A002808, A002808.P568819275912777150.f1, A002808.P568819275912777150.f2, A002808.P568819275912777150.a, A056608, A056608.P12256704911818935102.a, A085273, A085273.P13640611895502787184.f1, A085273.P13640611895502787184.a, A085428, A085428.P4744533111564587144.a, A000005, A000005.P16091521709108585461.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A052369, A052369.P7787911746371594632.a, A053767, A053767.P11805917997260904903.a, A006530, A006530.P7497384957521200611.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051349, A051349.P2414547720400107792.a, A018252, A018252.P12209368398324920531.a, A051731, A051731.P11318043630102858095.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A079772
 

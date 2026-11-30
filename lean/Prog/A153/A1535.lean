@@ -23,6 +23,7 @@ import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C042
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C007
 import Seq.B001.C009
@@ -1432,6 +1433,45 @@ def P5310722617306013468.Spec : Prop :=
 end A153520
 
 /-!
+# A153521: Triangle T(n, k) = T(n-1, k) + T(n-1, k-1) + 11*T(n-2, k-1), read by rows.
+
+The programs for A153521, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153521.P13887600697108427897
+
+`A153650(∑[(val(n+1, 10)+1)^16])`
+-/
+
+namespace A153521.P13887600697108427897
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (SequenceMachineLib.valuation (n + 1) 10 + 1) ^ 16
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153650 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A153521.P13887600697108427897
+
+/-! ## A153521.P6672123308779126208
+
+`A153650(n+1)^(val(n+1, 10)+1)^16`
+-/
+
+namespace A153521.P6672123308779126208
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153650 (n + 1) ^ (SequenceMachineLib.valuation (n + 1) 10 + 1) ^ 16
+
+end
+
+end A153521.P6672123308779126208
+
+/-!
 # A153523: Number of planar n X n X n binary triangular grids with no more than 2 ones in any 3 X 3 X 3 subtriangle.
 
 The programs for A153523, there is no canonical definition to state claims against.
@@ -1499,6 +1539,27 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2, 8] fun n a =>
 end
 
 end A153525.P16611769137240811510
+
+/-!
+# A153526: Number of planar n X n X n binary triangular grids with no more than 5 ones in any 3 X 3 X 3 subtriangle.
+
+The programs for A153526, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153526.P8789474356705059217
+
+`A028310(A153554(n))`
+-/
+
+namespace A153526.P8789474356705059217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A153554 n).toNat
+
+end
+
+end A153526.P8789474356705059217
 
 /-!
 # A153527: Number of planar n X n X n binary triangular grids with no more than 2 ones in any 4 X 4 X 4 subtriangle.
@@ -1628,6 +1689,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153532.P6247102985747032367
+
+/-!
+# A153533: Number of planar n X n X n binary triangular grids with no more than 8 ones in any 4 X 4 X 4 subtriangle.
+
+The programs for A153533, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153533.P17338261950214256088
+
+`A000027(A153562(n))`
+-/
+
+namespace A153533.P17338261950214256088
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A153562 n).toNat
+
+end
+
+end A153533.P17338261950214256088
+
+/-! ## A153533.P15537241204151745018
+
+`A153562(C(A056453(n+1), 7)+n)`
+-/
+
+namespace A153533.P15537241204151745018
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153562 (Nat.choose (A056453 (n + 1)).toNat 7 + n)
+
+end
+
+end A153533.P15537241204151745018
 
 /-!
 # A153534: Number of planar n X n X n binary triangular grids with no more than 9 ones in any 4 X 4 X 4 subtriangle.
@@ -1805,6 +1902,222 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A153537.P9796280676518577151
+
+/-!
+# A153538: Number of planar n X n X n binary triangular grids with no more than 4 ones in any 5 X 5 X 5 subtriangle.
+
+The programs for A153538, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153538.P15580733026464185910
+
+`A028310(A153566(n))`
+-/
+
+namespace A153538.P15580733026464185910
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A153566 n).toNat
+
+end
+
+end A153538.P15580733026464185910
+
+/-! ## A153538.P9096895923079012637
+
+`A026741(2*A153566(n))`
+-/
+
+namespace A153538.P9096895923079012637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 (2 * A153566 n).toNat
+
+end
+
+end A153538.P9096895923079012637
+
+/-!
+# A153539: Number of planar n X n X n binary triangular grids with no more than 5 ones in any 5 X 5 X 5 subtriangle.
+
+The programs for A153539, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153539.P14552466310980438687
+
+`A028310(A153567(n))`
+-/
+
+namespace A153539.P14552466310980438687
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A153567 n).toNat
+
+end
+
+end A153539.P14552466310980438687
+
+/-! ## A153539.P16693427456664863590
+
+`A004719(A006261(∑[n]))`
+-/
+
+namespace A153539.P16693427456664863590
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004719 (A006261 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A153539.P16693427456664863590
+
+/-!
+# A153541: Number of planar n X n X n binary triangular grids with no more than 7 ones in any 5 X 5 X 5 subtriangle.
+
+The programs for A153541, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153541.P16298226863927367956
+
+`A000027(A153569(n))`
+-/
+
+namespace A153541.P16298226863927367956
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A153569 n).toNat
+
+end
+
+end A153541.P16298226863927367956
+
+/-! ## A153541.P12895762110332830404
+
+`A245092(A008860(∑[n]))`
+-/
+
+namespace A153541.P12895762110332830404
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A008860 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A153541.P12895762110332830404
+
+/-!
+# A153542: Number of planar n X n X n binary triangular grids with no more than 8 ones in any 5 X 5 X 5 subtriangle.
+
+The programs for A153542, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153542.P4411069989508355333
+
+`A000027(A153570(n))`
+-/
+
+namespace A153542.P4411069989508355333
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A153570 n).toNat
+
+end
+
+end A153542.P4411069989508355333
+
+/-! ## A153542.P5380450571898006705
+
+`A325959(A008861(∑[n]))`
+-/
+
+namespace A153542.P5380450571898006705
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325959 (A008861 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A153542.P5380450571898006705
+
+/-!
+# A153543: Number of planar n X n X n binary triangular grids with no more than 9 ones in any 5 X 5 X 5 subtriangle.
+
+The programs for A153543, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153543.P16055823924020469252
+
+`A000027(A153571(n))`
+-/
+
+namespace A153543.P16055823924020469252
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A153571 n).toNat
+
+end
+
+end A153543.P16055823924020469252
+
+/-!
+# A153544: Number of planar n X n X n binary triangular grids with no more than 10 ones in any 5 X 5 X 5 subtriangle.
+
+The programs for A153544, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153544.P15931847989243709976
+
+`A000027(A153572(n))`
+-/
+
+namespace A153544.P15931847989243709976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A153572 n).toNat
+
+end
+
+end A153544.P15931847989243709976
+
+/-!
+# A153545: Number of planar n X n X n binary triangular grids with no more than 11 ones in any 5 X 5 X 5 subtriangle.
+
+The programs for A153545, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153545.P14996887371998230561
+
+`A000027(A153573(n))`
+-/
+
+namespace A153545.P14996887371998230561
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A153573 n).toNat
+
+end
+
+end A153545.P14996887371998230561
 
 /-!
 # A153546: Number of planar n X n X n binary triangular grids with no more than 12 ones in any 5 X 5 X 5 subtriangle.

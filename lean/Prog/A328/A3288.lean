@@ -6492,6 +6492,42 @@ def P3010484518434498447.Spec : Prop :=
 end A328844
 
 /-!
+# A328845: The first Fibonacci based variant of arithmetic derivative: a(p) = A000045(p) for prime p, a(u*v) = a(u)*v + u*a(v), with a(0) = a(1) = 0.
+
+The programs for A328845, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328845.P2247975861125155160
+
+`A374125(A001222(2^n))`
+-/
+
+namespace A328845.P2247975861125155160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374125 (A001222 (2 ^ n)).toNat
+
+end
+
+end A328845.P2247975861125155160
+
+/-! ## A328845.P9574390473620765578
+
+`A374125(n)%A195465(3*(n+1))`
+-/
+
+namespace A328845.P9574390473620765578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A374125 n) (A195465 (3 * (n + 1)))
+
+end
+
+end A328845.P9574390473620765578
+
+/-!
 # A328847: Number of terms in Zeckendorf expansion needed to write the first Fibonacci based variant of arithmetic derivative of n.
 
 The programs for A328847, there is no canonical definition to state claims against.
@@ -8761,6 +8797,72 @@ end
 end A328867.P4932700436074485315
 
 /-!
+# A328868: Heinz numbers of integer partitions with no two (not necessarily distinct) parts relatively prime, but with no divisor in common to all of the parts.
+
+The programs for A328868, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328868.P2546000782912685164
+
+`A318716(A328617(n+1)+1)`
+-/
+
+namespace A328868.P2546000782912685164
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318716 (A328617 (n + 1) + 1).toNat
+
+end
+
+end A328868.P2546000782912685164
+
+/-! ## A328868.P18246294394882303357
+
+`A318716(n+2)%A132660(n+2)`
+-/
+
+namespace A328868.P18246294394882303357
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A318716 (n + 2)) (A132660 (n + 2))
+
+end
+
+end A328868.P18246294394882303357
+
+/-! ## A328868.P14068603165820166943
+
+`A000034((4*(n+1))²)*A318716(n+2)`
+-/
+
+namespace A328868.P14068603165820166943
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 ((4 * (n + 1)) ^ 2) * A318716 (n + 2)
+
+end
+
+end A328868.P14068603165820166943
+
+/-! ## A328868.P5521935013908273532
+
+`A318716(n+2)+A000007(A265064(n))`
+-/
+
+namespace A328868.P5521935013908273532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318716 (n + 2) + A000007 (A265064 n).toNat
+
+end
+
+end A328868.P5521935013908273532
+
+/-!
 # A328869: Numbers whose lengths of runs of 1's in their reversed binary expansion are weakly increasing.
 
 The programs for A328869, there is no canonical definition to state claims against.
@@ -10243,6 +10345,72 @@ def P17775929221833477498.Spec : Prop :=
   ∀ n, P17775929221833477498.a n = A328879 (n + 1)
 
 end A328879
+
+/-!
+# A328880: If n = Product (p_j^k_j) then a(n) = Product (a(pi(p_j)) + 1), where pi = A000720, with a(1) = 1.
+
+The programs for A328880, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328880.P5139965443663283380
+
+`A184160(or(A244173(n), A348066(n+1)))`
+-/
+
+namespace A328880.P5139965443663283380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184160 (Int.lor (A244173 (n + 10)) (A348066 (n + 1))).toNat
+
+end
+
+end A328880.P5139965443663283380
+
+/-! ## A328880.P6625615989805417106
+
+`A184160(A348066(n+1))+A000038(A070550(n))`
+-/
+
+namespace A328880.P6625615989805417106
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184160 (A348066 (n + 1)).toNat + A000038 (A070550 n).toNat
+
+end
+
+end A328880.P6625615989805417106
+
+/-! ## A328880.P10667467780803035189
+
+`A184160(A348066(n+1))+A000007(A000045(n+1))`
+-/
+
+namespace A328880.P10667467780803035189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184160 (A348066 (n + 1)).toNat + A000007 (A000045 (n + 1)).toNat
+
+end
+
+end A328880.P10667467780803035189
+
+/-! ## A328880.P12419509255825038839
+
+`A184160(A348066(n+1))%A000040(A046630(n))`
+-/
+
+namespace A328880.P12419509255825038839
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A184160 (A348066 (n + 1)).toNat) (A000040 (A046630 n).toNat)
+
+end
+
+end A328880.P12419509255825038839
 
 /-!
 # A328881: a(n+3) = 2^n - a(n), a(0)=a(2)=1, a(1)=0 for n >= 0.

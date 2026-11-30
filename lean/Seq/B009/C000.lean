@@ -2394,6 +2394,37 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 320 terms. -/
 def A026744.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A028644.P14001608310389930881
+
+`∑{#}[n, A028642(#)*A028642(n-#)]`
+-/
+
+namespace A028644.P14001608310389930881
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), A028642 k * A028642 (n - k)
+
+end
+
+end A028644.P14001608310389930881
+
+noncomputable section
+
+/-- A028644: Expansion of (theta_3(z)*theta_3(19z) + theta_2(z)*theta_2(19z))^4.
+
+Offset 0, canonical program `A028644.P14001608310389930881`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1024 terms. -/
+def A028644 (n : ℕ) : ℤ :=
+  A028644.P14001608310389930881.a n
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1024 terms. -/
+def A028644.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A045438.P18307851375055473180
 
 `∪[A023251(n+1), A045448(n+1)]`
@@ -12963,6 +12994,40 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 154 terms. -/
 def A135355.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A140625.P9861376329909270609
+
+`A139978(lt[A139978(n+1)%3, 2]+1)`
+-/
+
+namespace A140625.P9861376329909270609
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A139978 (n + 1)) 3
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139978 (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 1)
+
+end
+
+end A140625.P9861376329909270609
+
+noncomputable section
+
+/-- A140625: Primes of the form 28x^2+20xy+85y^2.
+
+Offset 1, canonical program `A140625.P9861376329909270609`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5036 terms. -/
+def A140625 (n : ℕ) : ℤ :=
+  A140625.P9861376329909270609.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5036 terms. -/
+def A140625.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A140814.P18246206347557195138
 
 `A106458(2*n)+A106458(2*n+1)`
@@ -14269,6 +14334,41 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 336 terms. -/
 def A212791.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A213972.P5176232075261778965
+
+`∩[A007931(n+1), A239018(n+1)]`
+-/
+
+namespace A213972.P5176232075261778965
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007931 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239018 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A213972.P5176232075261778965
+
+noncomputable section
+
+/-- A213972: List of imprimitive words over the alphabet {1,2}.
+
+Offset 1, canonical program `A213972.P5176232075261778965`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 159 terms. -/
+def A213972 (n : ℕ) : ℤ :=
+  (A213972.P5176232075261778965.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 159 terms. -/
+def A213972.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A214867.P17011782320696284606
 

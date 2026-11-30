@@ -46,6 +46,7 @@ import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
+import Seq.B002.C003
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
@@ -4720,6 +4721,147 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A362887.P11797008135364009033
+
+/-!
+# A362889: a(n) = n for n <= 2. Let i = a(n-2), j = a(n-1), q = gpf(i*j) = prime(s), and k = product of all distinct primes < q which do not divide i*j. For n > 2 a(n) is the least novel multiple of either k (if k is not the empty product), or of prime(s+1) if it is.
+
+The programs for A362889, there is no canonical definition to state claims against.
+-/
+
+/-! ## A362889.P17114851036517143856
+
+`A374379(n+1)%A007622(A084139(3*n+1))`
+-/
+
+namespace A362889.P17114851036517143856
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A374379 (n + 1)) (A007622 (A084139 (3 * n + 1)).toNat)
+
+end
+
+end A362889.P17114851036517143856
+
+/-! ## A362889.P7014395187206349649
+
+`A037291(A160014(n))*A374379(n+1)`
+-/
+
+namespace A362889.P7014395187206349649
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037291 (A160014 n).toNat * A374379 (n + 1)
+
+end
+
+end A362889.P7014395187206349649
+
+/-! ## A362889.P14921618539463670774
+
+`A119288(A107200(n+1))*A374379(n+1)`
+-/
+
+namespace A362889.P14921618539463670774
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A119288 (A107200 (n + 1)).toNat * A374379 (n + 1)
+
+end
+
+end A362889.P14921618539463670774
+
+/-! ## A362889.P16289333402939806436
+
+`A374379(n+1)+A000122(A006450(3*n+2))`
+-/
+
+namespace A362889.P16289333402939806436
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374379 (n + 1) + A000122 (A006450 (3 * n + 2)).toNat
+
+end
+
+end A362889.P16289333402939806436
+
+/-! ## A362889.P17683223217625362795
+
+`A037291(A160014(1+n))+A374379(n+1)-1`
+-/
+
+namespace A362889.P17683223217625362795
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037291 (A160014 (1 + n)).toNat + (A374379 (n + 1) - 1)
+
+end
+
+end A362889.P17683223217625362795
+
+/-! ## A362889.P15199801178478364742
+
+`A374379(n+1)+A007949(A079524(3*n+1))`
+-/
+
+namespace A362889.P15199801178478364742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374379 (n + 1) + A007949 (A079524 (3 * n + 1)).toNat
+
+end
+
+end A362889.P15199801178478364742
+
+/-! ## A362889.P1438430199309391084
+
+`A374379(n+1)+A000038(A292733(n+1))`
+-/
+
+namespace A362889.P1438430199309391084
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374379 (n + 1) + A000038 (A292733 (n + 1)).toNat
+
+end
+
+end A362889.P1438430199309391084
+
+/-! ## A362889.P12015679193125826951
+
+`A040001(A282037(n+1))*A374379(n+1)`
+-/
+
+namespace A362889.P12015679193125826951
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040001 (A282037 (n + 1)).toNat * A374379 (n + 1)
+
+end
+
+end A362889.P12015679193125826951
+
+/-! ## A362889.P14005007373634944828
+
+`or(A319401(A151935(n)), A374379(n+1))`
+-/
+
+namespace A362889.P14005007373634944828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A319401 (A151935 n).toNat) (A374379 (n + 1))
+
+end
+
+end A362889.P14005007373634944828
 
 /-!
 # A362890: a(1)=a(2)=1. For n>2, a(n) is the number of times that a(n-1) and a(n-2) are adjacent in the sequence thus far (in any order).

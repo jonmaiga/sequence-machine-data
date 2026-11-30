@@ -5570,6 +5570,94 @@ end
 end A179027.P15668395388627821724
 
 /-!
+# A179028: Primes whose only prime digits are 5's.
+
+The programs for A179028, there is no canonical definition to state claims against.
+-/
+
+/-! ## A179028.P17098179343209269781
+
+`A051664(∪[A179029(n+1), A179036(n+1)])`
+-/
+
+namespace A179028.P17098179343209269781
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A179029 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A179036 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051664 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A179028.P17098179343209269781
+
+/-! ## A179028.P9533369028860459860
+
+`A050367(A179029(n+1))`
+-/
+
+namespace A179028.P9533369028860459860
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050367 (A179029 (n + 1)).toNat
+
+end
+
+end A179028.P9533369028860459860
+
+/-! ## A179028.P12178691769861460106
+
+`A179029(A187829(n+1))`
+-/
+
+namespace A179028.P12178691769861460106
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A179029 (A187829 (n + 1)).toNat
+
+end
+
+end A179028.P12178691769861460106
+
+/-! ## A179028.P13491895131280172160
+
+`A065330(6*A179029(n+1))`
+-/
+
+namespace A179028.P13491895131280172160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065330 (6 * A179029 (n + 1)).toNat
+
+end
+
+end A179028.P13491895131280172160
+
+/-! ## A179028.P11910319645029133448
+
+`A179029(n+1)%A190900(3*(n+1))²`
+-/
+
+namespace A179028.P11910319645029133448
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A179029 (n + 1)) (A190900 (3 * (n + 1)) ^ 2)
+
+end
+
+end A179028.P11910319645029133448
+
+/-!
 # A179029: Primes with a 5 as the only prime digit.
 
 The programs for A179029, there is no canonical definition to state claims against.

@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -98,6 +99,10 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A342600: a(n) = f(n,n) where f(m,n) = max(m,n) if m < 2 or n < 2; f(m,n) = f(m-1,n-1) + f(m-1,n-2) + f(m-2,n-1) otherwise. Diagonal of A342859.
@@ -2443,6 +2448,87 @@ end
 end A342634.P12773246849666903152
 
 /-!
+# A342636: a(0) = 0, a(1) = 1; a(2*n) = a(n), a(2*n+1) = 7*a(n) + a(n+1).
+
+The programs for A342636, there is no canonical definition to state claims against.
+-/
+
+/-! ## A342636.P6893081795705212825
+
+`A303789(A342637(n)%A268394(n+1))`
+-/
+
+namespace A342636.P6893081795705212825
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A303789 (Int.tmod (A342637 n) (A268394 (n + 1))).toNat
+
+end
+
+end A342636.P6893081795705212825
+
+/-! ## A342636.P12978483946422898524
+
+`A303789(A342637(n))^A014963(A105213(n+1))`
+-/
+
+namespace A342636.P12978483946422898524
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A303789 (A342637 n).toNat : ℚ) ^ (A014963 (A105213 (n + 1)).toNat : ℤ)
+
+end
+
+end A342636.P12978483946422898524
+
+/-! ## A342636.P4212155949230340222
+
+`A303789(A342637(n))%A037468(A232896(n+1))`
+-/
+
+namespace A342636.P4212155949230340222
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A303789 (A342637 n).toNat) (A037468 (A232896 (n + 1)).toNat)
+
+end
+
+end A342636.P4212155949230340222
+
+/-! ## A342636.P16749948561276888462
+
+`A303789(A342637(n))^A014963(A043786(n+13))`
+-/
+
+namespace A342636.P16749948561276888462
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A303789 (A342637 n).toNat : ℚ) ^ (A014963 (A043786 (n + 13)).toNat : ℤ)
+
+end
+
+end A342636.P16749948561276888462
+
+/-! ## A342636.P12509110593109062562
+
+`A303789(A342637(n))%A071865(2*n+3)`
+-/
+
+namespace A342636.P12509110593109062562
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A303789 (A342637 n).toNat) (A071865 (2 * n + 3))
+
+end
+
+end A342636.P12509110593109062562
+
+/-!
 # A342637: a(0) = 0, a(1) = 1; a(2*n) = a(n), a(2*n+1) = 8*a(n) + a(n+1).
 
 The programs for A342637, there is no canonical definition to state claims against.
@@ -3969,7 +4055,7 @@ end A342654.P6604712227254790346
 /-!
 # A342655: Number of prime factors (counted with multiplicity) in A156552(n).
 
-The programs for A342655, the canonical program `A342655.P3591896914257476547` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342655 has offset 2).
+The programs for A342655, the canonical program `A342655.P3591896914257476547` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342655 has offset 2).
 
 The definition of A342655 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4001,7 +4087,7 @@ end A342655
 
 `A001222(A156552(n+2))`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A342655
@@ -4209,7 +4295,7 @@ end A342655
 /-!
 # A342656: a(n) = A087436(A156552(n)); Number of odd prime factors in A156552(n), counted with repetitions.
 
-The programs for A342656, the canonical program `A342656.P18308073440426204089` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342656 has offset 2).
+The programs for A342656, the canonical program `A342656.P18308073440426204089` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342656 has offset 2).
 
 The definition of A342656 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4287,7 +4373,7 @@ end A342656
 
 `A087436(A156552(n+2))`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A342656
@@ -4539,6 +4625,12 @@ namespace A342657
 /-- `A325134(n+2)-A342655(n+2)-2` -/
 def P15434260919122084627.Spec : Prop :=
   ∀ n, P15434260919122084627.a n = A342657 (n + 2)
+
+theorem P15434260919122084627.correct : P15434260919122084627.Spec := by
+  intro n
+  simp only [A342657, Nat.add_sub_cancel, A342657.P15434260919122084627.a, A342657.P4250325100183927900.a, A252464, A252464.P3254356038760733171.a, A325134, A325134.P8946370293622767949.a, A342655, A342655.P3591896914257476547.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A156552, A156552.P8999755264744801691.a, A252463, A252463.P9404790189412916411.a, A000079, A000079.P10855139691139572931.a, A052126, A052126.P1944428405920482243.a, A061395, A061395.P8431317036300486107.a, A152271, A152271.P6659965972248271911.a, A243502, A243502.P11791647281875328885.a, A006530, A006530.P7497384957521200611.a, A029837, A029837.P1050578713049589.a, A064216, A064216.P5935432423843156478.a, A087207, A087207.P11502774318173954539.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A342657
 
@@ -5042,6 +5134,12 @@ namespace A342662
 def P8095220823089569220.Spec : Prop :=
   ∀ n, P8095220823089569220.a n = A342662 (n + 1)
 
+theorem P8095220823089569220.correct : P8095220823089569220.Spec := by
+  intro n
+  simp only [A342662, Nat.add_sub_cancel, A342662.P8095220823089569220.f1, A342662.P8095220823089569220.a, A342662.P18301386623075577230.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A342662
 
 /-! ## A342662.P7506018138777544069
@@ -5365,6 +5463,12 @@ namespace A342662
 def P1518989877439442246.Spec : Prop :=
   ∀ n, P1518989877439442246.a n = A342662 (n + 1)
 
+theorem P1518989877439442246.correct : P1518989877439442246.Spec := by
+  intro n
+  simp only [A342662, Nat.add_sub_cancel, A342662.P1518989877439442246.a, A342662.P18301386623075577230.a, A000010, A000010.P4673923239450215316.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A353747, A353747.P3016860989461656940.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A003557, A003557.P6364735403900941810.a, A008578, A008578.P3639467937083264764.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A342662
 
 /-! ## A342662.P15180207806018383854
@@ -5387,6 +5491,12 @@ namespace A342662
 /-- `(A005187(n+1)-A294898(n+1))*A064989(n+1)` -/
 def P15180207806018383854.Spec : Prop :=
   ∀ n, P15180207806018383854.a n = A342662 (n + 1)
+
+theorem P15180207806018383854.correct : P15180207806018383854.Spec := by
+  intro n
+  simp only [A342662, Nat.add_sub_cancel, A342662.P15180207806018383854.a, A342662.P18301386623075577230.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A005187, A005187.P3874015513960485494.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A294898, A294898.P11311681912968614755.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A342662
 
@@ -6070,7 +6180,7 @@ end A342665.P2516633001568962217
 /-!
 # A342666: a(n) = A336466(A156552(n)).
 
-The programs for A342666, the canonical program `A342666.P2794440531727793622` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342666 has offset 2).
+The programs for A342666, the canonical program `A342666.P2794440531727793622` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342666 has offset 2).
 
 The definition of A342666 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A336466, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -6102,7 +6212,7 @@ end A342666
 
 `A336466(A156552(n+2))`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A342666
@@ -6166,7 +6276,7 @@ end A342666
 /-!
 # A342667: Largest prime in the numerator of ratio A341528(n)/A341529(n) (when presented in its lowest terms).
 
-The programs for A342667, the canonical program `A342667.P311384965998967573` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342667 has offset 1).
+The programs for A342667, the canonical program `A342667.P311384965998967573` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342667 has offset 1).
 
 The definition of A342667 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6198,7 +6308,7 @@ end A342667
 
 `A006530(A342664(A003961(n+1)))`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A342667
@@ -7275,6 +7385,12 @@ namespace A342671
 /-- `(A379487(n+1)-A379489(n+1))/A324198(n+1)` -/
 def P7880445200491096434.Spec : Prop :=
   ∀ n, P7880445200491096434.a n = (A342671 (n + 1) : ℚ)
+
+theorem P7880445200491096434.correct : P7880445200491096434.Spec := by
+  intro n
+  simp only [A342671, Nat.add_sub_cancel, A342671.P7880445200491096434.a, A342671.P9094584972548148984.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A324198, A324198.P3143808062619626115.a, A379487, A379487.P11509981562223596240.a, A379489, A379489.P5639158952111483684.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A276086, A276086.P2628529171982043184.a, A002110, A002110.P13704446489392701398.a, A053669, A053669.P10326959857469451860.f1, A053669.P10326959857469451860.a, A276084, A276084.P15799807898370521007.a, A257993, A257993.P18260690725132556195.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A342671
 

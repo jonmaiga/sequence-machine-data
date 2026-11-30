@@ -59,6 +59,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -87,6 +88,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -94,6 +96,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -5630,6 +5633,165 @@ end
 end A115571.P5196577253540170641
 
 /-!
+# A115572: Array read by rows: row n (>= 1) gives the Betti numbers for the n-th element of the Weyl group of type A4 (in Goresky's standard ordering).
+
+The programs for A115572, there is no canonical definition to state claims against.
+-/
+
+/-! ## A115572.P4067581276123488810
+
+`lcm(A115576(n+1), A156734(n+1))`
+-/
+
+namespace A115572.P4067581276123488810
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A115576 (n + 1)) (A156734 (n + 1))
+
+end
+
+end A115572.P4067581276123488810
+
+/-! ## A115572.P514902405479521983
+
+`A156734(1+n)²*A115581(n+1)`
+-/
+
+namespace A115572.P514902405479521983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A156734 (1 + n) ^ 2 * A115581 (n + 1)
+
+end
+
+end A115572.P514902405479521983
+
+/-! ## A115572.P16115284843062762205
+
+`gcd(Δ[A305671(n+1)], A115576(n+1))`
+-/
+
+namespace A115572.P16115284843062762205
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305671 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (f1 (n + 1) - f1 n) (A115576 (n + 1))
+
+end
+
+end A115572.P16115284843062762205
+
+/-! ## A115572.P4788535460358420064
+
+`A115581(n+1)+A000007(A034971(n+1))`
+-/
+
+namespace A115572.P4788535460358420064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115581 (n + 1) + A000007 (A034971 (n + 1)).toNat
+
+end
+
+end A115572.P4788535460358420064
+
+/-! ## A115572.P2794464019195016238
+
+`A115576(n+1)+A000007(A140633(n+1))`
+-/
+
+namespace A115572.P2794464019195016238
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115576 (n + 1) + A000007 (A140633 (n + 1)).toNat
+
+end
+
+end A115572.P2794464019195016238
+
+/-! ## A115572.P13810933324394177905
+
+`A115581(n+1)+A011765(A140633(n+1))`
+-/
+
+namespace A115572.P13810933324394177905
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115581 (n + 1) + A011765 (A140633 (n + 1)).toNat
+
+end
+
+end A115572.P13810933324394177905
+
+/-! ## A115572.P6753188615027220371
+
+`A115576(n+1)+A000007(A347878(n+1))`
+-/
+
+namespace A115572.P6753188615027220371
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115576 (n + 1) + A000007 (A347878 (n + 1)).toNat
+
+end
+
+end A115572.P6753188615027220371
+
+/-! ## A115572.P17262772187783110796
+
+`A192541(A182982(n+1))+A115576(n+1)`
+-/
+
+namespace A115572.P17262772187783110796
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A192541 (A182982 (n + 1)).toNat + A115576 (n + 1)
+
+end
+
+end A115572.P17262772187783110796
+
+/-! ## A115572.P13547928094824834946
+
+`A054977(A308985(n+1))*A115581(n+1)`
+-/
+
+namespace A115572.P13547928094824834946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A308985 (n + 1)).toNat * A115581 (n + 1)
+
+end
+
+end A115572.P13547928094824834946
+
+/-! ## A115572.P6585312241186965295
+
+`A115581(n+1)+A000007(A115067(n+5))`
+-/
+
+namespace A115572.P6585312241186965295
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115581 (n + 1) + A000007 (A115067 (n + 5)).toNat
+
+end
+
+end A115572.P6585312241186965295
+
+/-!
 # A115573: Array read by rows: row n (>= 1) gives the Betti numbers for the n-th element of the Weyl group of type A_5 (in Goresky's standard ordering).
 
 The programs for A115573, there is no canonical definition to state claims against.
@@ -6224,6 +6386,162 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A115582.P15240216681569166285
+
+/-!
+# A115583: Array read by rows: row n (>= 1) gives the Betti numbers for the n-th element of the affine Weyl group of type G2_tilde (in Goresky's standard ordering).
+
+The programs for A115583, there is no canonical definition to state claims against.
+-/
+
+/-! ## A115583.P17348760261185960300
+
+`gcd(A187446(n)!, A115574(n+1))`
+-/
+
+namespace A115583.P17348760261185960300
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (Nat.factorial (A187446 n).toNat : ℤ) (A115574 (n + 1))
+
+end
+
+end A115583.P17348760261185960300
+
+/-! ## A115583.P2667609960075029274
+
+`A115574(1+n)+A000035(A001105(n))`
+-/
+
+namespace A115583.P2667609960075029274
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115574 (1 + n) + A000035 (A001105 n).toNat
+
+end
+
+end A115583.P2667609960075029274
+
+/-! ## A115583.P5778207412900550889
+
+`A115574(1+n)+A000007(A001844(n))`
+-/
+
+namespace A115583.P5778207412900550889
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115574 (1 + n) + A000007 (A001844 n).toNat
+
+end
+
+end A115583.P5778207412900550889
+
+/-! ## A115583.P10945738995148137037
+
+`A115574(n+1)+A000007(A005893(n))`
+-/
+
+namespace A115583.P10945738995148137037
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115574 (n + 1) + A000007 (A005893 n).toNat
+
+end
+
+end A115583.P10945738995148137037
+
+/-! ## A115583.P10102822440693183637
+
+`A115574(n+1)+A000035(A046092(n))`
+-/
+
+namespace A115583.P10102822440693183637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115574 (n + 1) + A000035 (A046092 n).toNat
+
+end
+
+end A115583.P10102822440693183637
+
+/-! ## A115583.P14275556839385999995
+
+`A115574(n+1)+A000007(A058331(n))`
+-/
+
+namespace A115583.P14275556839385999995
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115574 (n + 1) + A000007 (A058331 n).toNat
+
+end
+
+end A115583.P14275556839385999995
+
+/-! ## A115583.P17875584551614753680
+
+`A115574(n+1)+A000007(A084849(n))`
+-/
+
+namespace A115583.P17875584551614753680
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115574 (n + 1) + A000007 (A084849 n).toNat
+
+end
+
+end A115583.P17875584551614753680
+
+/-! ## A115583.P156613743617555355
+
+`A115574(n+1)+A000007(A255844(n))`
+-/
+
+namespace A115583.P156613743617555355
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115574 (n + 1) + A000007 (A255844 n).toNat
+
+end
+
+end A115583.P156613743617555355
+
+/-! ## A115583.P109128380634735359
+
+`A115574(n+1)+A000007(A322528(n))`
+-/
+
+namespace A115583.P109128380634735359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115574 (n + 1) + A000007 (A322528 n).toNat
+
+end
+
+end A115583.P109128380634735359
+
+/-! ## A115583.P15538660515321903683
+
+`A002828(A016754(n))*A115574(n+1)`
+-/
+
+namespace A115583.P15538660515321903683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002828 (A016754 n).toNat * A115574 (n + 1)
+
+end
+
+end A115583.P15538660515321903683
 
 /-!
 # A115584: Number of partitions of n in which each part k occurs more than k times.

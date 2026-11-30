@@ -10,6 +10,7 @@ import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C017
@@ -50,6 +51,7 @@ import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C005
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B004.C000
 import Seq.B004.C003
 import Seq.B005.C000
@@ -555,6 +557,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220312.P3808904467545274700
+
+/-!
+# A220313: T(n,k)=Majority value maps: number of nXk binary arrays indicating the locations of corresponding elements equal to at least half of their horizontal, vertical and antidiagonal neighbors in a random 0..3 nXk array.
+
+The programs for A220313, there is no canonical definition to state claims against.
+-/
+
+/-! ## A220313.P16874224348288141676
+
+`A220369(A000005(2^n))`
+-/
+
+namespace A220313.P16874224348288141676
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220369 (A000005 (2 ^ n)).toNat
+
+end
+
+end A220313.P16874224348288141676
+
+/-! ## A220313.P10363224654565492643
+
+`A002265(4*A220369(n+1))`
+-/
+
+namespace A220313.P10363224654565492643
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002265 (4 * A220369 (n + 1)).toNat
+
+end
+
+end A220313.P10363224654565492643
+
+/-! ## A220313.P1267125941928722808
+
+`A026922(4*A220369(n+1))`
+-/
+
+namespace A220313.P1267125941928722808
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026922 (4 * A220369 (n + 1)).toNat
+
+end
+
+end A220313.P1267125941928722808
+
+/-! ## A220313.P1871699261472975349
+
+`A060819(4*A220369(n+1))`
+-/
+
+namespace A220313.P1871699261472975349
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060819 (4 * A220369 (n + 1)).toNat
+
+end
+
+end A220313.P1871699261472975349
+
+/-! ## A220313.P12001102572088082595
+
+`A220369(n+1)+A073267(A305989(n))`
+-/
+
+namespace A220313.P12001102572088082595
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220369 (n + 1) + A073267 (A305989 n).toNat
+
+end
+
+end A220313.P12001102572088082595
 
 /-!
 # A220314: binomial(2n,n) - (2n)^pi(n), where pi(n) is the number of primes <= n.
@@ -4799,6 +4882,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220374.P8567111579983719937
+
+/-!
+# A220375: T(n,k)=Equals two maps: number of nXk binary arrays indicating the locations of corresponding elements equal to exactly two of their horizontal and vertical neighbors in a random 0..2 nXk array.
+
+The programs for A220375, there is no canonical definition to state claims against.
+-/
+
+/-! ## A220375.P15732342105715499112
+
+`A220430(A000005(2^n))`
+-/
+
+namespace A220375.P15732342105715499112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220430 (A000005 (2 ^ n)).toNat
+
+end
+
+end A220375.P15732342105715499112
+
+/-! ## A220375.P372158467125974906
+
+`A002266(5*A220430(n+1))`
+-/
+
+namespace A220375.P372158467125974906
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002266 (5 * A220430 (n + 1)).toNat
+
+end
+
+end A220375.P372158467125974906
 
 /-!
 # A220376: a(n) = position of first occurrence of n-th "early bird" number (cf. A116700) in the string 1234567891011121314151617181920212223242526272... .

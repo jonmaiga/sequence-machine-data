@@ -3827,6 +3827,60 @@ end
 end A369340.P3395019476164833765
 
 /-!
+# A369341: Number of compositions (ordered partitions) of n into triangular numbers not greater than sqrt(n).
+
+The programs for A369341, there is no canonical definition to state claims against.
+-/
+
+/-! ## A369341.P12778391905091540247
+
+`A000027(A000930(n*A186729(n)))`
+-/
+
+namespace A369341.P12778391905091540247
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A000930 ((n : ℤ) * A186729 n).toNat).toNat
+
+end
+
+end A369341.P12778391905091540247
+
+/-! ## A369341.P2297593373425920489
+
+`A000930(n%A305632(2*n+1))`
+-/
+
+namespace A369341.P2297593373425920489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000930 (Int.tmod (n : ℤ) (A305632 (2 * n + 1))).toNat
+
+end
+
+end A369341.P2297593373425920489
+
+/-! ## A369341.P5731652627898970902
+
+`A000930(n^∑[A025465(n)])`
+-/
+
+namespace A369341.P5731652627898970902
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025465 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000930 (SequenceMachineLib.roundAway ((n : ℚ) ^ (∑ j ∈ Finset.range (n + 1), f1 j : ℤ))).toNat
+
+end
+
+end A369341.P5731652627898970902
+
+/-!
 # A369342: Number of compositions (ordered partitions) of n into squares not greater than sqrt(n).
 
 The programs for A369342, there is no canonical definition to state claims against.

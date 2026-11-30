@@ -2351,6 +2351,95 @@ end
 end A350046.P4609380859908189051
 
 /-!
+# A350049: a(1) = 1; for n > 1, a(n) is the smallest number with at least as many divisors as 2*a(n-1).
+
+The programs for A350049, there is no canonical definition to state claims against.
+-/
+
+/-! ## A350049.P8369969670763220332
+
+`A019505(comp[45*n])`
+-/
+
+namespace A350049.P8369969670763220332
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  45 * n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019505 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)
+
+end
+
+end A350049.P8369969670763220332
+
+/-! ## A350049.P953742402104888837
+
+`A019505(n+1)+char[37]`
+-/
+
+namespace A350049.P953742402104888837
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  37
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019505 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A350049.P953742402104888837
+
+/-! ## A350049.P8095246804843618179
+
+`A066035(n)+A019505(n+1)`
+-/
+
+namespace A350049.P8095246804843618179
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066035 n + A019505 (n + 1)
+
+end
+
+end A350049.P8095246804843618179
+
+/-! ## A350049.P12596267525440364408
+
+`A185245(n)+A019505(n+1)`
+-/
+
+namespace A350049.P12596267525440364408
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185245 n + A019505 (n + 1)
+
+end
+
+end A350049.P12596267525440364408
+
+/-! ## A350049.P4712165224340699109
+
+`A243834(n)+A019505(n+1)`
+-/
+
+namespace A350049.P4712165224340699109
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243834 n + A019505 (n + 1)
+
+end
+
+end A350049.P4712165224340699109
+
+/-!
 # A350050: a(n) = (2*n^4 - 6*(-1)^n*n^2 - 2*n^2 + 3*(-1)^n - 3)/96.
 
 The programs for A350050, the canonical program `A350050.P14525690482896302436` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A350050 has offset 0).

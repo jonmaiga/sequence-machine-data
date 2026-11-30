@@ -3888,6 +3888,42 @@ end
 end A381748.P17315400747634409668
 
 /-!
+# A381750: Nonprime-powers k such that, for any prime p dividing k and m = 1+floor(log k/log p), rad(p^m (mod k)) divides k, where rad = A007947.
+
+The programs for A381750, there is no canonical definition to state claims against.
+-/
+
+/-! ## A381750.P7081051593440012287
+
+`A396967((n+1)*A081297(n))`
+-/
+
+namespace A381750.P7081051593440012287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A396967 ((n + 1 : ℤ) * A081297 n).toNat
+
+end
+
+end A381750.P7081051593440012287
+
+/-! ## A381750.P5402465550114003020
+
+`A396967(n+1)%A217320(n+1)²`
+-/
+
+namespace A381750.P5402465550114003020
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A396967 (n + 1)) (A217320 (n + 1) ^ 2)
+
+end
+
+end A381750.P5402465550114003020
+
+/-!
 # A381754: Numbers k such that k and 3*k have the same number of zeros in their binary expansions.
 
 The programs for A381754, there is no canonical definition to state claims against.

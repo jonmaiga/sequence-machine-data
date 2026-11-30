@@ -53,6 +53,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -80,6 +81,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -351,6 +353,288 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A357003.P14292507919270338294
+
+/-!
+# A357004: Smallest k for which the cyclic Haar graphs with indices k and n are isomorphic.
+
+The programs for A357004, there is no canonical definition to state claims against.
+-/
+
+/-! ## A357004.P8898522027207445238
+
+`A357005(n+1)+A036987(A120622(n+1))`
+-/
+
+namespace A357004.P8898522027207445238
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357005 (n + 1) + A036987 (A120622 (n + 1)).toNat
+
+end
+
+end A357004.P8898522027207445238
+
+/-! ## A357004.P4995183419315808876
+
+`A357005(n+1)+A000007(A370567(n+1))`
+-/
+
+namespace A357004.P4995183419315808876
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357005 (n + 1) + A000007 (A370567 (n + 1)).toNat
+
+end
+
+end A357004.P4995183419315808876
+
+/-! ## A357004.P1863291471731233513
+
+`A357005(n+1)+A354097(A048413(n+1))`
+-/
+
+namespace A357004.P1863291471731233513
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357005 (n + 1) + A354097 (A048413 (n + 1)).toNat
+
+end
+
+end A357004.P1863291471731233513
+
+/-! ## A357004.P3123077636462150898
+
+`A002260(A000124(n+4))*A357005(n+1)`
+-/
+
+namespace A357004.P3123077636462150898
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002260 (A000124 (n + 4)).toNat * A357005 (n + 1)
+
+end
+
+end A357004.P3123077636462150898
+
+/-! ## A357004.P3101130194792084827
+
+`A000035(A171832(n+4))*A357005(n+1)`
+-/
+
+namespace A357004.P3101130194792084827
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A171832 (n + 4)).toNat * A357005 (n + 1)
+
+end
+
+end A357004.P3101130194792084827
+
+/-! ## A357004.P9703799348029962183
+
+`A357005(n+1)%A226380(A101864(n+1))`
+-/
+
+namespace A357004.P9703799348029962183
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A357005 (n + 1)) (A226380 (A101864 (n + 1)).toNat)
+
+end
+
+end A357004.P9703799348029962183
+
+/-! ## A357004.P15942293689207662239
+
+`A357005(n+1)+A000007(A014011(3*(n+1)))`
+-/
+
+namespace A357004.P15942293689207662239
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357005 (n + 1) + A000007 (A014011 (3 * (n + 1))).toNat
+
+end
+
+end A357004.P15942293689207662239
+
+/-! ## A357004.P8443115400072153392
+
+`A357005(gcd(n+1, A072486(n+1)))`
+-/
+
+namespace A357004.P8443115400072153392
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357005 (Int.gcd (n + 1 : ℤ) (A072486 (n + 1)))
+
+end
+
+end A357004.P8443115400072153392
+
+/-! ## A357004.P16080733755627148830
+
+`A060576(A235394(n+1))*A357005(n+1)`
+-/
+
+namespace A357004.P16080733755627148830
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060576 (A235394 (n + 1)).toNat * A357005 (n + 1)
+
+end
+
+end A357004.P16080733755627148830
+
+/-! ## A357004.P5123408971199049585
+
+`A357005(n+1)+A185013(A023896(n+4))`
+-/
+
+namespace A357004.P5123408971199049585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357005 (n + 1) + A185013 (A023896 (n + 4)).toNat
+
+end
+
+end A357004.P5123408971199049585
+
+/-! ## A357004.P9645784717087473207
+
+`A334230(A000124(n))*A357005(n+1)`
+-/
+
+namespace A357004.P9645784717087473207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334230 (A000124 n).toNat * A357005 (n + 1)
+
+end
+
+end A357004.P9645784717087473207
+
+/-! ## A357004.P216832016339693344
+
+`A357005(n+1)+A000038(A007318(n))`
+-/
+
+namespace A357004.P216832016339693344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357005 (n + 1) + A000038 (A007318 n).toNat
+
+end
+
+end A357004.P216832016339693344
+
+/-! ## A357004.P12964730881625922713
+
+`A357005(n+1)%A357020(n+1)`
+-/
+
+namespace A357004.P12964730881625922713
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A357005 (n + 1)) (A357020 (n + 1))
+
+end
+
+end A357004.P12964730881625922713
+
+/-! ## A357004.P296297732058103028
+
+`A357005(n+1)-A066799(∑[n+1])+1`
+-/
+
+namespace A357004.P296297732058103028
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357005 (n + 1) - A066799 (∑ j ∈ Finset.range (n + 1), f1 j) + 1
+
+end
+
+end A357004.P296297732058103028
+
+/-! ## A357004.P8446383690659831597
+
+`A357005(n+1)%p?[A233312(n)]`
+-/
+
+namespace A357004.P8446383690659831597
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A233312 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A357005 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A357004.P8446383690659831597
+
+/-! ## A357004.P1683218082324079873
+
+`and(A357005(n+1), A381707(n+1))`
+-/
+
+namespace A357004.P1683218082324079873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A357005 (n + 1)) (A381707 (n + 1))
+
+end
+
+end A357004.P1683218082324079873
+
+/-! ## A357004.P8610350941531345119
+
+`A357005(A357005(n+1))%A356984(2*n+2)`
+-/
+
+namespace A357004.P8610350941531345119
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A357005 (A357005 (n + 1)).toNat) (A356984 (2 * n + 2))
+
+end
+
+end A357004.P8610350941531345119
+
+/-! ## A357004.P4564335201876626310
+
+`and(A086827(n+1), A357005(n+1))`
+-/
+
+namespace A357004.P4564335201876626310
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A086827 (n + 1)) (A357005 (n + 1))
+
+end
+
+end A357004.P4564335201876626310
 
 /-!
 # A357006: Numbers k that are the smallest of all numbers that are cyclically equivalent to k.
@@ -3024,6 +3308,27 @@ def P14678151794595116008.Spec : Prop :=
   ∀ n, P14678151794595116008.a n = A357042 (n + 1)
 
 end A357042
+
+/-!
+# A357045: Lexicographically earliest sequence of distinct non-palindromic numbers (A029742) such that a(n)+a(n+1) is always a palindrome (A002113).
+
+The programs for A357045, there is no canonical definition to state claims against.
+-/
+
+/-! ## A357045.P11134936568985894206
+
+`A320170(A043315(n+1))`
+-/
+
+namespace A357045.P11134936568985894206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320170 (A043315 (n + 1)).toNat
+
+end
+
+end A357045.P11134936568985894206
 
 /-!
 # A357048: Terms in the Fibostracci sequence A359128 that arise as the sum of the two previous terms.

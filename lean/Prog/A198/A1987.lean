@@ -38,6 +38,7 @@ import Seq.B000.C045
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
@@ -74,6 +75,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -7180,6 +7182,72 @@ end
 end A198775.P8061230826222022676
 
 /-!
+# A198777: Primes from merging of 3 successive digits in decimal expansion of Euler-Mascheroni constant.
+
+The programs for A198777, there is no canonical definition to state claims against.
+-/
+
+/-! ## A198777.P10242736167620712646
+
+`A104937(n+1)%A104973(n+1)`
+-/
+
+namespace A198777.P10242736167620712646
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A104937 (n + 1)) (A104973 (n + 1))
+
+end
+
+end A198777.P10242736167620712646
+
+/-! ## A198777.P15423963360256890876
+
+`A104937(n+1)+A083929(A060498(n))`
+-/
+
+namespace A198777.P15423963360256890876
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104937 (n + 1) + A083929 (A060498 n).toNat
+
+end
+
+end A198777.P15423963360256890876
+
+/-! ## A198777.P9719315989176360068
+
+`A104937(n+1)+A083929(A104978(n))`
+-/
+
+namespace A198777.P9719315989176360068
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104937 (n + 1) + A083929 (A104978 n).toNat
+
+end
+
+end A198777.P9719315989176360068
+
+/-! ## A198777.P17278361862049091934
+
+`A104937(n+1)+A083929(A273712(n))`
+-/
+
+namespace A198777.P17278361862049091934
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104937 (n + 1) + A083929 (A273712 n).toNat
+
+end
+
+end A198777.P17278361862049091934
+
+/-!
 # A198779: Primes from merging of 5 successive digits in decimal expansion of Euler-Mascheroni constant.
 
 The programs for A198779, there is no canonical definition to state claims against.
@@ -7216,6 +7284,234 @@ end
 end A198779.P8644954886616445512
 
 /-!
+# A198780: Primes from merging of 6 successive digits in decimal expansion of Euler-Mascheroni constant.
+
+The programs for A198780, there is no canonical definition to state claims against.
+-/
+
+/-! ## A198780.P10737855205378859151
+
+`A104940(A077168(n))`
+-/
+
+namespace A198780.P10737855205378859151
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104940 (A077168 n).toNat
+
+end
+
+end A198780.P10737855205378859151
+
+/-! ## A198780.P12058355184329227814
+
+`A124760((2^n+(-2)^n)/2)+A104940(n+1)`
+-/
+
+namespace A198780.P12058355184329227814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124760 (SequenceMachineLib.roundAway (((2 ^ n : ℤ) + (-2) ^ n : ℚ) / 2)).toNat + A104940 (n + 1)
+
+end
+
+end A198780.P12058355184329227814
+
+/-! ## A198780.P8177145778227821697
+
+`A129760(A000079(n))+A104940(n+1)`
+-/
+
+namespace A198780.P8177145778227821697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129760 (A000079 n).toNat + A104940 (n + 1)
+
+end
+
+end A198780.P8177145778227821697
+
+/-! ## A198780.P14460946878432881264
+
+`A125005(A185314(n))+A104940(n+1)`
+-/
+
+namespace A198780.P14460946878432881264
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125005 (A185314 n).toNat + A104940 (n + 1)
+
+end
+
+end A198780.P14460946878432881264
+
+/-! ## A198780.P12421298061827548873
+
+`A001222(A033844(n))*A104940(n+1)`
+-/
+
+namespace A198780.P12421298061827548873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A033844 n).toNat * A104940 (n + 1)
+
+end
+
+end A198780.P12421298061827548873
+
+/-!
+# A198781: Primes from merging of 7 successive digits in decimal expansion of Euler-Mascheroni constant.
+
+The programs for A198781, there is no canonical definition to state claims against.
+-/
+
+/-! ## A198781.P10916438187429945352
+
+`A104941(n+1)/A045345(n+1)%2`
+-/
+
+namespace A198781.P10916438187429945352
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A104941 (n + 1) : ℚ) / (Int.tmod (A045345 (n + 1)) 2 : ℚ)
+
+end
+
+end A198781.P10916438187429945352
+
+/-! ## A198781.P9188605604280831925
+
+`A104941(n+1)+A083929(A000055(n))`
+-/
+
+namespace A198781.P9188605604280831925
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104941 (n + 1) + A083929 (A000055 n).toNat
+
+end
+
+end A198781.P9188605604280831925
+
+/-! ## A198781.P12423684489742319162
+
+`A184955(A184955(n))+A104941(n+1)`
+-/
+
+namespace A198781.P12423684489742319162
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184955 (A184955 n).toNat + A104941 (n + 1)
+
+end
+
+end A198781.P12423684489742319162
+
+/-! ## A198781.P15180865783870137361
+
+`A104941(n+1)*A258280(A078495(n))`
+-/
+
+namespace A198781.P15180865783870137361
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104941 (n + 1) * A258280 (A078495 n).toNat
+
+end
+
+end A198781.P15180865783870137361
+
+/-! ## A198781.P12197792997862627344
+
+`A104941(n+1)*A254434(A290686(n))`
+-/
+
+namespace A198781.P12197792997862627344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104941 (n + 1) * A254434 (A290686 n).toNat
+
+end
+
+end A198781.P12197792997862627344
+
+/-!
+# A198782: Primes from merging of 8 successive digits in decimal expansion of Euler-Mascheroni constant.
+
+The programs for A198782, there is no canonical definition to state claims against.
+-/
+
+/-! ## A198782.P8622751197622198862
+
+`A104942(A077168(n))`
+-/
+
+namespace A198782.P8622751197622198862
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104942 (A077168 n).toNat
+
+end
+
+end A198782.P8622751197622198862
+
+/-! ## A198782.P17612663764682441964
+
+`A104942(n+1)+A000007(A000079(n))`
+-/
+
+namespace A198782.P17612663764682441964
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104942 (n + 1) + A000007 (A000079 n).toNat
+
+end
+
+end A198782.P17612663764682441964
+
+/-! ## A198782.P5500567068513264942
+
+`A104942(n+1)+A001877(A095805(n))`
+-/
+
+namespace A198782.P5500567068513264942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104942 (n + 1) + A001877 (A095805 n).toNat
+
+end
+
+end A198782.P5500567068513264942
+
+/-! ## A198782.P5882750234118306643
+
+`A104942(n+1)+A083929(A126291(n))`
+-/
+
+namespace A198782.P5882750234118306643
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104942 (n + 1) + A083929 (A126291 n).toNat
+
+end
+
+end A198782.P5882750234118306643
+
+/-!
 # A198783: Primes from merging of 9 successive digits in decimal expansion of Euler-Mascheroni constant.
 
 The programs for A198783, there is no canonical definition to state claims against.
@@ -7235,6 +7531,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198783.P12691642295712689479
+
+/-!
+# A198784: Primes from merging of 10 successive digits in decimal expansion of Euler-Mascheroni constant (in the order of appearance).
+
+The programs for A198784, there is no canonical definition to state claims against.
+-/
+
+/-! ## A198784.P2473366107786730381
+
+`A104944(A122203(∑[n+1]))`
+-/
+
+namespace A198784.P2473366107786730381
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104944 (A122203 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A198784.P2473366107786730381
+
+/-! ## A198784.P3475966288907514861
+
+`A104944(n+1)+A000007(A055796(n))`
+-/
+
+namespace A198784.P3475966288907514861
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104944 (n + 1) + A000007 (A055796 n).toNat
+
+end
+
+end A198784.P3475966288907514861
 
 /-!
 # A198785: G.f. satisfies: A(x) = exp( Sum_{n>=1} A(x^n) / A(-x^n) * x^n/n ).

@@ -89,7 +89,6 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -5245,4 +5244,40 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A393996.P17286245466393264774
+
+/-!
+# A393998: a(n) is the least y such that A393978(n)^2 - y^2 is an anagram of y^2.
+
+The programs for A393998, there is no canonical definition to state claims against.
+-/
+
+/-! ## A393998.P12062979387934701844
+
+`A394001(A292125(n+1))`
+-/
+
+namespace A393998.P12062979387934701844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394001 (A292125 (n + 1)).toNat
+
+end
+
+end A393998.P12062979387934701844
+
+/-! ## A393998.P5010371774568108584
+
+`A394001(n+1)%A097464(n+1)`
+-/
+
+namespace A393998.P5010371774568108584
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394001 (n + 1)) (A097464 (n + 1))
+
+end
+
+end A393998.P5010371774568108584
 

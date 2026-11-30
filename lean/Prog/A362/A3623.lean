@@ -25,6 +25,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -44,6 +45,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
+import Seq.B001.C011
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -87,7 +89,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -172,6 +173,87 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 1] fun n a =>
 end
 
 end A362301.P5636449527527967241
+
+/-!
+# A362302: Square array T(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where T(n,k) = n! * Sum_{j=0..floor(n/3)} (-k/6)^j * binomial(n-2*j,j)/(n-2*j)!.
+
+The programs for A362302, there is no canonical definition to state claims against.
+-/
+
+/-! ## A362302.P11794149269104428833
+
+`1-A351831(A362043(n))`
+-/
+
+namespace A362302.P11794149269104428833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  1 - A351831 (A362043 n).toNat
+
+end
+
+end A362302.P11794149269104428833
+
+/-! ## A362302.P1914612862961062614
+
+`A030057(A085104(n+1))-A362043(n)`
+-/
+
+namespace A362302.P1914612862961062614
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030057 (A085104 (n + 1)).toNat - A362043 n
+
+end
+
+end A362302.P1914612862961062614
+
+/-! ## A362302.P14025314052397549637
+
+`A040000(A128824(n+1))-A362043(n)`
+-/
+
+namespace A362302.P14025314052397549637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040000 (A128824 (n + 1)).toNat - A362043 n
+
+end
+
+end A362302.P14025314052397549637
+
+/-! ## A362302.P12988707112798792110
+
+`A048272(A142114(n+1))-A362043(n)`
+-/
+
+namespace A362302.P12988707112798792110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048272 (A142114 (n + 1)).toNat - A362043 n
+
+end
+
+end A362302.P12988707112798792110
+
+/-! ## A362302.P2481960287920416755
+
+`A287841(A085041(n+1))-A362043(n)`
+-/
+
+namespace A362302.P2481960287920416755
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A287841 (A085041 (n + 1)).toNat - A362043 n
+
+end
+
+end A362302.P2481960287920416755
 
 /-!
 # A362303: a(n) = n! * Sum_{k=0..floor(n/3)} (-n/6)^k * binomial(n-2*k,k)/(n-2*k)!.

@@ -101,6 +101,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1841,6 +1842,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A327819.P9420843681265802464
+
+/-!
+# A327820: Smallest prime with n holes in its decimal digits.
+
+The programs for A327820, there is no canonical definition to state claims against.
+-/
+
+/-! ## A327820.P17070281054642438455
+
+`A331898(A001096(n))`
+-/
+
+namespace A327820.P17070281054642438455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331898 (A001096 n).toNat
+
+end
+
+end A327820.P17070281054642438455
+
+/-! ## A327820.P9036174550455867141
+
+`A050368(A331898(n))`
+-/
+
+namespace A327820.P9036174550455867141
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050368 (A331898 n).toNat
+
+end
+
+end A327820.P9036174550455867141
 
 /-!
 # A327821: Number of legal Go positions on a board which is an n-cycle graph.

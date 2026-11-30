@@ -3909,6 +3909,30 @@ end
 end A294135.P8431509723280252251
 
 /-!
+# A294136: Sorted list of prime factors of numbers of the form 11^(2^m) + 2^(2^m) with m >= 0.
+
+The programs for A294136, there is no canonical definition to state claims against.
+-/
+
+/-! ## A294136.P7448132775362051239
+
+`∏{p}[A002716(n+1)², #]`
+-/
+
+namespace A294136.P7448132775362051239
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002716 (n + 1) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A294136.P7448132775362051239
+
+/-!
 # A294137: Number of compositions (ordered partitions) of n into nontrivial divisors of n.
 
 The programs for A294137, there is no canonical definition to state claims against.

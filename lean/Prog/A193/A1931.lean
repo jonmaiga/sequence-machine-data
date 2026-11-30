@@ -86,6 +86,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -101,6 +102,45 @@ import Seq.Opaque.C024
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A193101: Minimal number of numbers of the form (m^3+5m)/6 (see A004006) needed to sum to n.
+
+The programs for A193101, there is no canonical definition to state claims against.
+-/
+
+/-! ## A193101.P8745349985712694497
+
+`A088696(∑[A020903(A143172(n+1))])`
+-/
+
+namespace A193101.P8745349985712694497
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020903 (A143172 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088696 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A193101.P8745349985712694497
+
+/-! ## A193101.P10103549750127528885
+
+`A088696(A325044(n+1))%A344161(3*(n+1))`
+-/
+
+namespace A193101.P10103549750127528885
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A088696 (A325044 (n + 1)).toNat) (A344161 (3 * (n + 1)))
+
+end
+
+end A193101.P10103549750127528885
 
 /-!
 # A193102: G.f.: exp( Sum_{n>=1} 2*sigma(n*3^n)*x^n/n ).
@@ -149,6 +189,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A193105.P3831244656588409564
+
+/-!
+# A193106: Minimal number of terms of A005826 needed to sum to n.
+
+The programs for A193106, there is no canonical definition to state claims against.
+-/
+
+/-! ## A193106.P10906287466554301968
+
+`gcd(A134856(n+1), A338479(A028310(n)))`
+-/
+
+namespace A193106.P10906287466554301968
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A134856 (n + 1)) (A338479 (A028310 n).toNat)
+
+end
+
+end A193106.P10906287466554301968
+
+/-! ## A193106.P13065769568201064783
+
+`A338479(A028310(n))+A000038(A145825(n+1))`
+-/
+
+namespace A193106.P13065769568201064783
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338479 (A028310 n).toNat + A000038 (A145825 (n + 1)).toNat
+
+end
+
+end A193106.P13065769568201064783
+
+/-! ## A193106.P2658085717911921916
+
+`A338479(A028310(n))^A156581(A164659(n))`
+-/
+
+namespace A193106.P2658085717911921916
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A338479 (A028310 n).toNat : ℚ) ^ (A156581 (A164659 n).toNat : ℤ)
+
+end
+
+end A193106.P2658085717911921916
+
+/-! ## A193106.P16875714791443311407
+
+`A338479(C(A365042(n), n²)+n)`
+-/
+
+namespace A193106.P16875714791443311407
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338479 (Nat.choose (A365042 n).toNat (n ^ 2) + n)
+
+end
+
+end A193106.P16875714791443311407
+
+/-! ## A193106.P9477301158342151670
+
+`A200370(C(n, 2)+1)*A338479(A028310(n))`
+-/
+
+namespace A193106.P9477301158342151670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A200370 (Nat.choose n 2 + 1) * A338479 (A028310 n).toNat
+
+end
+
+end A193106.P9477301158342151670
 
 /-!
 # A193108: The tetrahedral numbers A000292 mod 10.

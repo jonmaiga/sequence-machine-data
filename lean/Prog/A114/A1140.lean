@@ -18,6 +18,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -87,6 +88,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -4194,6 +4196,168 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A114043.P10750715771731767480
+
+/-!
+# A114044: Number of (ordered) sequences of coins (each of which has value 1, 5, 10, 25, 50 or 100) which add to n.
+
+The programs for A114044, there is no canonical definition to state claims against.
+-/
+
+/-! ## A114044.P1174598230379064168
+
+`A351724(A317205(∑[n]))`
+-/
+
+namespace A114044.P1174598230379064168
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351724 (A317205 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A114044.P1174598230379064168
+
+/-! ## A114044.P17326750969785902755
+
+`A351724(n)+A000007(Δ[n²]²)`
+-/
+
+namespace A114044.P17326750969785902755
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351724 n + A000007 (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2).toNat
+
+end
+
+end A114044.P17326750969785902755
+
+/-! ## A114044.P7634194873477143176
+
+`A351724(n)/A101455(Δ[n²]²)`
+-/
+
+namespace A114044.P7634194873477143176
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A351724 n : ℚ) / (A101455 (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2).toNat : ℚ)
+
+end
+
+end A114044.P7634194873477143176
+
+/-! ## A114044.P70721063983118658
+
+`A351724(n)/A225561(Δ[n²]²)`
+-/
+
+namespace A114044.P70721063983118658
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A351724 n : ℚ) / (A225561 (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2).toNat : ℚ)
+
+end
+
+end A114044.P70721063983118658
+
+/-! ## A114044.P2675708334048227268
+
+`A351724(n)%A001248(Δ[n²]²)`
+-/
+
+namespace A114044.P2675708334048227268
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A351724 n) (A001248 (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2).toNat)
+
+end
+
+end A114044.P2675708334048227268
+
+/-! ## A114044.P7875869028472346191
+
+`-(A351724(n)/A057428(Δ[n²]²))`
+-/
+
+namespace A114044.P7875869028472346191
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  -((A351724 n : ℚ) / (A057428 (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2).toNat : ℚ))
+
+end
+
+end A114044.P7875869028472346191
+
+/-! ## A114044.P3475562452474848542
+
+`A351724(n)+A101455(Δ[n²]²+1)`
+-/
+
+namespace A114044.P3475562452474848542
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351724 n + A101455 (((f1 (n + 1) : ℤ) - (f1 n : ℤ)) ^ 2 + 1).toNat
+
+end
+
+end A114044.P3475562452474848542
+
+/-! ## A114044.P6453444701469900675
+
+`A351724(n)+val(A351673(2*n+5), 2)`
+-/
+
+namespace A114044.P6453444701469900675
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351724 n + (SequenceMachineLib.valuation (A351673 (2 * n + 5)).toNat 2 : ℤ)
+
+end
+
+end A114044.P6453444701469900675
+
+/-! ## A114044.P12884492758897221773
+
+`A007814(A060626(n))*A351724(n)`
+-/
+
+namespace A114044.P12884492758897221773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007814 (A060626 n).toNat * A351724 n
+
+end
+
+end A114044.P12884492758897221773
 
 /-!
 # A114045: a(n) = n*a(n-1)! with a(0) = 0, a(1) = 1.

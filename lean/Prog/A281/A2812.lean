@@ -86,6 +86,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -98,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2058,6 +2060,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A281220.P3357121296274884951
+
+/-!
+# A281222: Products of 10 distinct primes (squarefree 10-almost primes).
+
+The programs for A281222, there is no canonical definition to state claims against.
+-/
+
+/-! ## A281222.P1894542097055141713
+
+`A374785(n+4)+A066760(A145354(n+1))`
+-/
+
+namespace A281222.P1894542097055141713
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374785 (n + 4) + A066760 (A145354 (n + 1)).toNat
+
+end
+
+end A281222.P1894542097055141713
+
+/-! ## A281222.P3396709892216774075
+
+`A374785(n+4)+A051907(A051882(n+1))`
+-/
+
+namespace A281222.P3396709892216774075
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374785 (n + 4) + A051907 (A051882 (n + 1)).toNat
+
+end
+
+end A281222.P3396709892216774075
+
+/-! ## A281222.P16560945886375392424
+
+`lcm(A010704(A067323(n)), A374785(n+4))`
+-/
+
+namespace A281222.P16560945886375392424
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A010704 (A067323 n).toNat) (A374785 (n + 4))
+
+end
+
+end A281222.P16560945886375392424
+
+/-! ## A281222.P18148155050346524016
+
+`A374785(A001221(A375168(n+1))+n+1)`
+-/
+
+namespace A281222.P18148155050346524016
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374785 (A001221 (A375168 (n + 1)).toNat + (n + 1 : ℤ)).toNat
+
+end
+
+end A281222.P18148155050346524016
+
+/-! ## A281222.P15568753104330765003
+
+`A001221(A051362(n+1))*A374785(n+4)`
+-/
+
+namespace A281222.P15568753104330765003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A051362 (n + 1)).toNat * A374785 (n + 4)
+
+end
+
+end A281222.P15568753104330765003
 
 /-!
 # A281223: The decimal representation of the Elias omega code for n (A281193(n)).

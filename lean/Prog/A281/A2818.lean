@@ -92,6 +92,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -3362,6 +3363,75 @@ end
 end A281850.P10077621663038544186
 
 /-!
+# A281851: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 405", based on the 5-celled von Neumann neighborhood.
+
+The programs for A281851, there is no canonical definition to state claims against.
+-/
+
+/-! ## A281851.P10031646568309792642
+
+`∏{e}[7^n, A282217(#)]`
+-/
+
+namespace A281851.P10031646568309792642
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n), A282217 (Nat.factorization (f1 n) p)
+
+end
+
+end A281851.P10031646568309792642
+
+/-! ## A281851.P17339959599797885211
+
+`A109680(A282217(n))`
+-/
+
+namespace A281851.P17339959599797885211
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109680 (A282217 n).toNat
+
+end
+
+end A281851.P17339959599797885211
+
+/-! ## A281851.P16097442167565259489
+
+`A329888(A282217(n)²)`
+-/
+
+namespace A281851.P16097442167565259489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329888 (A282217 n ^ 2).toNat
+
+end
+
+end A281851.P16097442167565259489
+
+/-! ## A281851.P4347322876732623620
+
+`A282217(A004891(n+1))`
+-/
+
+namespace A281851.P4347322876732623620
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282217 (A004891 (n + 1)).toNat
+
+end
+
+end A281851.P4347322876732623620
+
+/-!
 # A281852: Expansion of Sum_{p prime, i>=1} x^(p^i) / (1 - Sum_{p prime, j>=1} x^(p^j))^2.
 
 The programs for A281852, there is no canonical definition to state claims against.
@@ -6620,6 +6690,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A281896.P3408517261127209399
+
+/-!
+# A281897: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 411", based on the 5-celled von Neumann neighborhood.
+
+The programs for A281897, there is no canonical definition to state claims against.
+-/
+
+/-! ## A281897.P13176072696632474878
+
+`A282106(A004895(n+1))`
+-/
+
+namespace A281897.P13176072696632474878
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282106 (A004895 (n + 1)).toNat
+
+end
+
+end A281897.P13176072696632474878
+
+/-! ## A281897.P14103703699810074767
+
+`or(A321609(∑[n+1]), A282106(n))`
+-/
+
+namespace A281897.P14103703699810074767
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A321609 (∑ j ∈ Finset.range (n + 1), f1 j)) (A282106 n)
+
+end
+
+end A281897.P14103703699810074767
+
+/-! ## A281897.P5746041430964416937
+
+`A282106(n)%A235310(gcd(n!, 2^n))`
+-/
+
+namespace A281897.P5746041430964416937
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A282106 n) (A235310 (Nat.gcd (Nat.factorial n) (2 ^ n)))
+
+end
+
+end A281897.P5746041430964416937
 
 /-!
 # A281898: Numbers k such that k - floor(sqrt(k))^2 and 2k - floor(sqrt(2k))^2 are both squares.

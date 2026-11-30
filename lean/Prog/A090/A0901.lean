@@ -4290,6 +4290,45 @@ end
 end A090141.P10393564690019439129
 
 /-!
+# A090144: Numbers n which when converted to some base between 2 and 9 yield a result with the same digits as n in a different order.
+
+The programs for A090144, there is no canonical definition to state claims against.
+-/
+
+/-! ## A090144.P3039176385661809691
+
+`A162572(∑[A089170(n)])`
+-/
+
+namespace A090144.P3039176385661809691
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089170 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162572 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A090144.P3039176385661809691
+
+/-! ## A090144.P6573157008325647673
+
+`A118759(A162572(n+1))`
+-/
+
+namespace A090144.P6573157008325647673
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A162572 (n + 1)).toNat
+
+end
+
+end A090144.P6573157008325647673
+
+/-!
 # A090145: Even-indexed terms of the binomial transform equal 1 and the odd-indexed terms of the second binomial transform equal 1.
 
 The programs for A090145, there is no canonical definition to state claims against.

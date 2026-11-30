@@ -34,6 +34,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -2247,6 +2248,87 @@ def P3907357160814298128.Spec : Prop :=
   ∀ n, P3907357160814298128.a n = A120424 n
 
 end A120424
+
+/-!
+# A120425: a(n) = maximum value among all k where 1<=k<=n of GCD(k,ceiling(n/k)).
+
+The programs for A120425, there is no canonical definition to state claims against.
+-/
+
+/-! ## A120425.P17730510077542313642
+
+`A242112(A055086(n)%A241983(n))`
+-/
+
+namespace A120425.P17730510077542313642
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242112 (Int.tmod (A055086 n) (A241983 n)).toNat
+
+end
+
+end A120425.P17730510077542313642
+
+/-! ## A120425.P12435758798589305085
+
+`A242112(A055086(n))+A000038(A241984(n))`
+-/
+
+namespace A120425.P12435758798589305085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242112 (A055086 n).toNat + A000038 (A241984 n).toNat
+
+end
+
+end A120425.P12435758798589305085
+
+/-! ## A120425.P13028910470197334175
+
+`A010121(A076338(n))*A242112(A055086(n))`
+-/
+
+namespace A120425.P13028910470197334175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010121 (A076338 n).toNat * A242112 (A055086 n).toNat
+
+end
+
+end A120425.P13028910470197334175
+
+/-! ## A120425.P9619592645595740882
+
+`A242112(A055086(n))%A190731(A007318(n))`
+-/
+
+namespace A120425.P9619592645595740882
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A242112 (A055086 n).toNat) (A190731 (A007318 n).toNat)
+
+end
+
+end A120425.P9619592645595740882
+
+/-! ## A120425.P3884253999185203504
+
+`A242112(A055086(n))+A003982(A253367(n+1))`
+-/
+
+namespace A120425.P3884253999185203504
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242112 (A055086 n).toNat + A003982 (A253367 (n + 1)).toNat
+
+end
+
+end A120425.P3884253999185203504
 
 /-!
 # A120426: n-th number with the same prime signature as n.

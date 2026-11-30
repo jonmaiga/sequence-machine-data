@@ -29,6 +29,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B000.C051
@@ -67,6 +68,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
@@ -81,6 +83,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -988,6 +991,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221034.P7232001007729270733
+
+/-!
+# A221035: T(n,k)=Majority value maps: number of nXk binary arrays indicating the locations of corresponding elements equal to at least half of their horizontal and antidiagonal neighbors in a random 0..2 nXk array.
+
+The programs for A221035, there is no canonical definition to state claims against.
+-/
+
+/-! ## A221035.P5242263115746975206
+
+`A028310(A221499(n+1))`
+-/
+
+namespace A221035.P5242263115746975206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A221499 (n + 1)).toNat
+
+end
+
+end A221035.P5242263115746975206
+
+/-! ## A221035.P10388664244428808551
+
+`A221499(∑[∑[A111332(n)]])`
+-/
+
+namespace A221035.P10388664244428808551
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111332 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221499 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A221035.P10388664244428808551
+
+/-! ## A221035.P14681572204315140357
+
+`A023443(A221499(n+1)+1)`
+-/
+
+namespace A221035.P14681572204315140357
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A221499 (n + 1) + 1).toNat
+
+end
+
+end A221035.P14681572204315140357
+
+/-! ## A221035.P1585797752667016612
+
+`A023444(A221499(n+1)+2)`
+-/
+
+namespace A221035.P1585797752667016612
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023444 (A221499 (n + 1) + 2).toNat
+
+end
+
+end A221035.P1585797752667016612
+
+/-! ## A221035.P10073454584295488471
+
+`A289207(A221499(n+1)+2)`
+-/
+
+namespace A221035.P10073454584295488471
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A221499 (n + 1) + 2).toNat
+
+end
+
+end A221035.P10073454584295488471
 
 /-!
 # A221036: Majority value maps: number of 2 X n binary arrays indicating the locations of corresponding elements equal to at least half of their horizontal and antidiagonal neighbors in a random 0..2 2 X n array.
@@ -3403,6 +3493,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A221061.P15028562900221372927
+
+/-!
+# A221062: T(n,k)=Equals one maps: number of nXk binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal and antidiagonal neighbors in a random 0..3 nXk array.
+
+The programs for A221062, there is no canonical definition to state claims against.
+-/
+
+/-! ## A221062.P12471122826763123364
+
+`A221660(A281873(n+1))`
+-/
+
+namespace A221062.P12471122826763123364
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221660 (A281873 (n + 1)).toNat
+
+end
+
+end A221062.P12471122826763123364
+
+/-! ## A221062.P4560290542289776696
+
+`A221660(n+1)%A221706(n)`
+-/
+
+namespace A221062.P4560290542289776696
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A221660 (n + 1)) (A221706 n)
+
+end
+
+end A221062.P4560290542289776696
 
 /-!
 # A221063: Equals one maps: number of 2Xn binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal and antidiagonal neighbors in a random 0..3 2Xn array.

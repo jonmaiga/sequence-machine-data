@@ -225,6 +225,72 @@ def P16925129803110783074.Spec : Prop :=
 end A114800
 
 /-!
+# A114801: 2-concatenation-free sequence starting (1,2).
+
+The programs for A114801, there is no canonical definition to state claims against.
+-/
+
+/-! ## A114801.P1737439819031024887
+
+`A114802(A153679(n+1))`
+-/
+
+namespace A114801.P1737439819031024887
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A114802 (A153679 (n + 1)).toNat
+
+end
+
+end A114801.P1737439819031024887
+
+/-! ## A114801.P3989535526296503086
+
+`A114802(n+1)%A359253(n+2)`
+-/
+
+namespace A114801.P3989535526296503086
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A114802 (n + 1)) (A359253 (n + 2))
+
+end
+
+end A114801.P3989535526296503086
+
+/-! ## A114801.P474892194762758613
+
+`and(A114802(n+1), A359085(n+1))`
+-/
+
+namespace A114801.P474892194762758613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A114802 (n + 1)) (A359085 (n + 1))
+
+end
+
+end A114801.P474892194762758613
+
+/-! ## A114801.P15871772242437208204
+
+`A114802(n+1)%A016755(A114806(n))`
+-/
+
+namespace A114801.P15871772242437208204
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A114802 (n + 1)) (A016755 (A114806 n).toNat)
+
+end
+
+end A114801.P15871772242437208204
+
+/-!
 # A114802: 3-concatenation-free sequence starting (1,2).
 
 The programs for A114802, there is no canonical definition to state claims against.
@@ -5336,6 +5402,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A114851.P17431326455201867608
+
+/-!
+# A114852: The number of closed lambda calculus terms of size n, where size(lambda x.M)=2+size(M), size(M N)=2+size(M)+size(N), and size(V)=1+i for a variable V bound by the i-th enclosing lambda (corresponding to a binary encoding).
+
+The programs for A114852, there is no canonical definition to state claims against.
+-/
+
+/-! ## A114852.P15859625811511149196
+
+`A333958(n+2-A006530(2^n))`
+-/
+
+namespace A114852.P15859625811511149196
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333958 ((n + 2 : ℤ) - A006530 (2 ^ n)).toNat
+
+end
+
+end A114852.P15859625811511149196
+
+/-! ## A114852.P1461344979706480055
+
+`A001221(A000079(n))*A333958(A028310(n))`
+-/
+
+namespace A114852.P1461344979706480055
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A000079 n).toNat * A333958 (A028310 n).toNat
+
+end
+
+end A114852.P1461344979706480055
 
 /-!
 # A114853: a(n) = floor(n^n/n!!).

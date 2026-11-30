@@ -41,6 +41,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C047
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -6920,6 +6921,174 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A217767.P8532235486359213314
+
+/-!
+# A217768: Smallest number k > 0 for which sigma(k - n) = sigma(k + n).
+
+The programs for A217768, there is no canonical definition to state claims against.
+-/
+
+/-! ## A217768.P7854420334608795414
+
+`A217704(n+1)%A365258(n+1)`
+-/
+
+namespace A217768.P7854420334608795414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A217704 (n + 1)) (A365258 (n + 1))
+
+end
+
+end A217768.P7854420334608795414
+
+/-! ## A217768.P14555157051824193384
+
+`A380439(A063834(n))+A217704(n+1)`
+-/
+
+namespace A217768.P14555157051824193384
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380439 (A063834 n).toNat + A217704 (n + 1)
+
+end
+
+end A217768.P14555157051824193384
+
+/-! ## A217768.P10310896701182453246
+
+`A217704(n+1)%A217742(A064318(n))`
+-/
+
+namespace A217768.P10310896701182453246
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A217704 (n + 1)) (A217742 (A064318 n).toNat)
+
+end
+
+end A217768.P10310896701182453246
+
+/-! ## A217768.P14197026187143810848
+
+`A217704(n+1)+A076142(A094605(2*(n+1)))`
+-/
+
+namespace A217768.P14197026187143810848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A217704 (n + 1) + A076142 (A094605 (2 * (n + 1))).toNat
+
+end
+
+end A217768.P14197026187143810848
+
+/-! ## A217768.P1030811913696354971
+
+`A217704(n+1)*A249739(A217691(3*n+2))`
+-/
+
+namespace A217768.P1030811913696354971
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A217704 (n + 1) * A249739 (A217691 (3 * n + 2)).toNat
+
+end
+
+end A217768.P1030811913696354971
+
+/-!
+# A217769: Least number k > n such that sigma(k) = 2*(k-n), or 0 if no such k exists.
+
+The programs for A217769, there is no canonical definition to state claims against.
+-/
+
+/-! ## A217769.P18289711209901126328
+
+`A082730(2*n)%A238046(n+1)`
+-/
+
+namespace A217769.P18289711209901126328
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A082730 (2 * n)) (A238046 (n + 1))
+
+end
+
+end A217769.P18289711209901126328
+
+/-! ## A217769.P5415762828172001443
+
+`A082730(2*n)/A007318(∑[n])`
+-/
+
+namespace A217769.P5415762828172001443
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A082730 (2 * n) : ℚ) / (A007318 (∑ j ∈ Finset.range (n + 1), f1 j) : ℚ)
+
+end
+
+end A217769.P5415762828172001443
+
+/-! ## A217769.P6682070151719192892
+
+`A082730(A005843(n))%A056000(∑[n]+7)`
+-/
+
+namespace A217769.P6682070151719192892
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A082730 (A005843 n).toNat) (A056000 (∑ j ∈ Finset.range (n + 1), f1 j + 7))
+
+end
+
+end A217769.P6682070151719192892
+
+/-! ## A217769.P11695496288083850001
+
+`A151878(n)!*A082730(A005843(n))`
+-/
+
+namespace A217769.P11695496288083850001
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A151878 n).toNat : ℤ) * A082730 (A005843 n).toNat
+
+end
+
+end A217769.P11695496288083850001
+
+/-! ## A217769.P10354028924498088229
+
+`A082730(A033880(A082731(2*n)))`
+-/
+
+namespace A217769.P10354028924498088229
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082730 (A033880 (A082731 (2 * n)).toNat).toNat
+
+end
+
+end A217769.P10354028924498088229
 
 /-!
 # A217770: Square array T, read by antidiagonals: T(n,k) = 0 if n-k >=4 or if k-n >= 6, T(3,0) = T(2,0) = T(1,0) = T(0,0) = T(0,1) = T(0,2) = T(0,3) = T(0,4) = T(0,5) = 1, T(n,k) = T(n-1,k) + T(n,k-1).

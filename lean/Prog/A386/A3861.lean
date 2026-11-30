@@ -44,7 +44,6 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
@@ -6266,6 +6265,56 @@ end
 end A386145.P15778926638054767333
 
 /-!
+# A386146: Primes having only {2, 3, 5, 9} as digits.
+
+The programs for A386146, there is no canonical definition to state claims against.
+-/
+
+/-! ## A386146.P8825952435778172528
+
+`∩[A034470(n+1), A386326(n+1)]%A349500(3*n+5)`
+-/
+
+namespace A386146.P8825952435778172528
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034470 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386326 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A349500 (3 * n + 5))
+
+end
+
+end A386146.P8825952435778172528
+
+/-! ## A386146.P17206698883074783595
+
+`∩[A034470(n+1)%A349500(3*n+5), A386326(n+1)]`
+-/
+
+namespace A386146.P17206698883074783595
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A034470 (n + 1)) (A349500 (3 * n + 5))
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386326 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A386146.P17206698883074783595
+
+/-!
 # A386147: Primes having only {2, 3, 6, 7} as digits.
 
 The programs for A386147, there is no canonical definition to state claims against.
@@ -7167,6 +7216,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A386161.P997481051904112490
+
+/-!
+# A386164: Primes having only {2, 5, 8, 9} as digits.
+
+The programs for A386164, there is no canonical definition to state claims against.
+-/
+
+/-! ## A386164.P9436498064659689977
+
+`A034470(A083964(n+1))`
+-/
+
+namespace A386164.P9436498064659689977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034470 (A083964 (n + 1)).toNat
+
+end
+
+end A386164.P9436498064659689977
+
+/-! ## A386164.P13664678088548740027
+
+`A006530(A034470(2*n+1)*A060656(n))`
+-/
+
+namespace A386164.P13664678088548740027
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (A034470 (2 * n + 1) * A060656 n).toNat
+
+end
+
+end A386164.P13664678088548740027
 
 /-!
 # A386167: Primes having only {2, 6, 8, 9} as digits.

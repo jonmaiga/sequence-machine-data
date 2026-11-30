@@ -2902,34 +2902,6 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `a(n-1)+∑{d}[n+1, A000010(lcm(#, (n+1)/#))]` (program `A374352.P3715974137800976504`, by `A374352.P3715974137800976504.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A374352.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A317841.P1605425394467167167
-
-`A000010(n+1)-A317839(n+1)`
--/
-
-namespace A317841.P1605425394467167167
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000010 (n + 1) - A317839 (n + 1)
-
-end
-
-end A317841.P1605425394467167167
-
-noncomputable section
-
-/-- A317841: Möbius transform of A284013 (= n - A002487(n)), where A002487 is Stern's Diatomic sequence.
-
-Offset 1, canonical program `A317841.P1605425394467167167`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A317841 (n : ℕ) : ℤ :=
-  A317841.P1605425394467167167.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A317841.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A317844.P7793600775375958411
 
 `A300244(n+1)-A001065(n+1)`
@@ -24321,6 +24293,34 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 105 terms. -/
 def A329615.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A329997.P990311493460245139
+
+`A060107(2*n+4)-A001227(A115103(n+1))`
+-/
+
+namespace A329997.P990311493460245139
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060107 (2 * n + 4) - A001227 (A115103 (n + 1)).toNat
+
+end
+
+end A329997.P990311493460245139
+
+noncomputable section
+
+/-- A329997: Beatty sequence for 3^x, where 1/x^3 + 1/3^x = 1.
+
+Offset 1, canonical program `A329997.P990311493460245139`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 169 terms. -/
+def A329997 (n : ℕ) : ℤ :=
+  A329997.P990311493460245139.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 169 terms. -/
+def A329997.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A331109.P2249905351014711055
 

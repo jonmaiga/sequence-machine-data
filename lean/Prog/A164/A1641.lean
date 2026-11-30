@@ -7468,6 +7468,72 @@ def P10687987069476315272.Spec : Prop :=
 end A164158
 
 /-!
+# A164159: Number of binary strings of length n with equal numbers of 0001 and 0110 substrings.
+
+The programs for A164159, there is no canonical definition to state claims against.
+-/
+
+/-! ## A164159.P13459373311938759033
+
+`A109680(A164172(n))`
+-/
+
+namespace A164159.P13459373311938759033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109680 (A164172 n).toNat
+
+end
+
+end A164159.P13459373311938759033
+
+/-! ## A164159.P13429971538031923567
+
+`A056926(A164172(n)²)`
+-/
+
+namespace A164159.P13429971538031923567
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A164172 n ^ 2).toNat
+
+end
+
+end A164159.P13429971538031923567
+
+/-! ## A164159.P10434566568281456344
+
+`A262689(A164172(n)²)`
+-/
+
+namespace A164159.P10434566568281456344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262689 (A164172 n ^ 2).toNat
+
+end
+
+end A164159.P10434566568281456344
+
+/-! ## A164159.P6486648731245672563
+
+`A164172(A004892(n+1))`
+-/
+
+namespace A164159.P6486648731245672563
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A164172 (A004892 (n + 1)).toNat
+
+end
+
+end A164159.P6486648731245672563
+
+/-!
 # A164160: Number of binary strings of length n with equal numbers of 0001 and 0111 substrings.
 
 The programs for A164160, there is no canonical definition to state claims against.

@@ -104,6 +104,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -5854,6 +5855,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A125251.P17742844183469541643
+
+/-!
+# A125252: Primes p that divide Fibonacci[(p+1)/7].
+
+The programs for A125252, there is no canonical definition to state claims against.
+-/
+
+/-! ## A125252.P7006230717337841083
+
+`A082572(A308785(n+1))`
+-/
+
+namespace A125252.P7006230717337841083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082572 (A308785 (n + 1)).toNat
+
+end
+
+end A125252.P7006230717337841083
+
+/-! ## A125252.P15104606461709411294
+
+`A308785(A258256(5^n))`
+-/
+
+namespace A125252.P15104606461709411294
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A308785 (A258256 (5 ^ n)).toNat
+
+end
+
+end A125252.P15104606461709411294
 
 /-!
 # A125254: Smallest prime divisor of 4n-1 that is of the form 4k-1.

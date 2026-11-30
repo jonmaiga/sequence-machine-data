@@ -81,6 +81,7 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -10169,6 +10170,90 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A123294.P9329356857811428785
+
+/-!
+# A123295: Sum of 14 positive 5th powers.
+
+The programs for A123295, there is no canonical definition to state claims against.
+-/
+
+/-! ## A123295.P17521042352267546310
+
+`A123294(n+1)+A076710(n)!`
+-/
+
+namespace A123295.P17521042352267546310
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A123294 (n + 1) + (Nat.factorial (A076710 n).toNat : ℤ)
+
+end
+
+end A123295.P17521042352267546310
+
+/-! ## A123295.P13647184831817399502
+
+`A123294(n+1)+A151818(n)!`
+-/
+
+namespace A123295.P13647184831817399502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A123294 (n + 1) + (Nat.factorial (A151818 n).toNat : ℤ)
+
+end
+
+end A123295.P13647184831817399502
+
+/-! ## A123295.P15133490174883603482
+
+`A350529(∑[n])+A123294(n+1)`
+-/
+
+namespace A123295.P15133490174883603482
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350529 (∑ j ∈ Finset.range (n + 1), f1 j) + A123294 (n + 1)
+
+end
+
+end A123295.P15133490174883603482
+
+/-! ## A123295.P5602114008971165360
+
+`A123294(n+1)*A274459((n+1)^3)+1`
+-/
+
+namespace A123295.P5602114008971165360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A123294 (n + 1) * A274459 ((n + 1) ^ 3) + 1
+
+end
+
+end A123295.P5602114008971165360
+
+/-! ## A123295.P17957489261719921070
+
+`A348734(A168022(n))+A123294(n+1)`
+-/
+
+namespace A123295.P17957489261719921070
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A348734 (A168022 n).toNat + A123294 (n + 1)
+
+end
+
+end A123295.P17957489261719921070
 
 /-!
 # A123296: Number of permutations of n distinct letters (ABCD...) each of which appears 5 times and having n-2 fixed points.

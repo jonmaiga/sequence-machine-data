@@ -88,8 +88,8 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C020
 import Seq.Opaque.C022
@@ -1981,6 +1981,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A187527.P4367478726871291632
+
+/-!
+# A187528: T(n,k)=Number of (n+1)X(n+1) 0..k arrays with each 2X2 subblock determinant nonzero and the array of 2X2 subblock determinants symmetric under 90 degree rotation.
+
+The programs for A187528, there is no canonical definition to state claims against.
+-/
+
+/-! ## A187528.P6495168796681348834
+
+`A187699(∑[A241601(n)])`
+-/
+
+namespace A187528.P6495168796681348834
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241601 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187699 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A187528.P6495168796681348834
 
 /-!
 # A187529: Number of 3X3 0..n arrays with each 2X2 subblock determinant nonzero and the array of 2X2 subblock determinants symmetric under 90 degree rotation.

@@ -3763,7 +3763,7 @@ end A144417.P11146520130012649720
 /-!
 # A144419: Primes of the form prime(k) - 2*k (terms can be repeated).
 
-The programs for A144419, the canonical program `A144419.P7004838141369626204` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144419 has offset 1).
+The programs for A144419, the canonical program `A144419.P7004838141369626204` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144419 has offset 1).
 
 The definition of A144419 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1943 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3798,7 +3798,7 @@ end A144419
 
 `p?[Δ[A135267(n+1)]]`
 
-The canonical program, it is in `Seq.B004.C001`.
+The canonical program, it is in `Seq.B004.C002`.
 -/
 
 namespace A144419

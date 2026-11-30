@@ -6004,6 +6004,72 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A401022.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A341636.P16268835266605445739
+
+`∑{d}[n+1, A000010(#)*A000005(#)*A000005((n+1)/#)]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A341636.P16268835266605445739
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A000010 d * A000005 d * A000005 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
+
+end
+
+end A341636.P16268835266605445739
+
+noncomputable section
+
+/-- A341636: a(n) = Sum_{d|n} phi(d) * tau(d) * tau(n/d).
+
+Offset 1, canonical program `A341636.P16268835266605445739`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A000010(#)*A000005(#)*A000005((n+1)/#)]` (program `A341636.P16268835266605445739`, by `A341636.P16268835266605445739.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A341636 (n : ℕ) : ℤ :=
+  A341636.P16268835266605445739.a (n - 1)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A000010(#)*A000005(#)*A000005((n+1)/#)]` (program `A341636.P16268835266605445739`, by `A341636.P16268835266605445739.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A341636.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A341638.P13702245136291836765
+
+`∑{d}[n+1, A000010(#)*A000203(#)*A000005((n+1)/#)]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A341638.P13702245136291836765
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A000010 d * A000203 d * A000005 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
+
+end
+
+end A341638.P13702245136291836765
+
+noncomputable section
+
+/-- A341638: a(n) = Sum_{d|n} phi(d) * sigma(d) * tau(n/d).
+
+Offset 1, canonical program `A341638.P13702245136291836765`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A000010(#)*A000203(#)*A000005((n+1)/#)]` (program `A341638.P13702245136291836765`, by `A341638.P13702245136291836765.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A341638 (n : ℕ) : ℤ :=
+  A341638.P13702245136291836765.a (n - 1)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A000010(#)*A000203(#)*A000005((n+1)/#)]` (program `A341638.P13702245136291836765`, by `A341638.P13702245136291836765.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A341638.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A341655.P6120096683060314371
 
 `A000005(A084920(n+1))`
@@ -26964,6 +27030,34 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 221 terms. -/
 def A392236.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A341619.P17909477736440970559
+
+`A063524(A341620(1+n))`
+-/
+
+namespace A341619.P17909477736440970559
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063524 (A341620 (1 + n)).toNat
+
+end
+
+end A341619.P17909477736440970559
+
+noncomputable section
+
+/-- A341619: Characteristic function of primitive nondeficient numbers (A006039): a(n) = 1 if proper multiples of n are all abundant, and proper divisors of n are all deficient, 0 otherwise.
+
+Offset 1, canonical program `A341619.P17909477736440970559`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A341619 (n : ℕ) : ℤ :=
+  A341619.P17909477736440970559.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A341619.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A353830.P1157779251727351386
 

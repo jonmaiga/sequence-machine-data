@@ -26,6 +26,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C034
@@ -103,6 +104,56 @@ import SequenceMachineLib.Triangle
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A094800: First term of a run of exactly two consecutive numbers such that for each m in the run, exactly m 1's are used in writing out all numbers 1 through m.
+
+The programs for A094800, there is no canonical definition to state claims against.
+-/
+
+/-! ## A094800.P8967649904703120002
+
+`∪[A130428(n+1), A200863(n+1)]%A094799(n+1)`
+-/
+
+namespace A094800.P8967649904703120002
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130428 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A200863 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A094799 (n + 1))
+
+end
+
+end A094800.P8967649904703120002
+
+/-! ## A094800.P10096926800176085946
+
+`∪[A130429(n+1), A200863(n+1)]%A094799(n+1)`
+-/
+
+namespace A094800.P10096926800176085946
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130429 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A200863 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A094799 (n + 1))
+
+end
+
+end A094800.P10096926800176085946
 
 /-!
 # A094802: a(n) = smallest k such that all of 1 through n divides k!.
@@ -8872,6 +8923,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A094846.P7554300290676968639
+
+/-!
+# A094847: Let p = n-th odd prime. Then a(n) = least positive integer congruent to 5 modulo 8 such that Legendre(a(n), q) = -1 for all odd primes q <= p.
+
+The programs for A094847, there is no canonical definition to state claims against.
+-/
+
+/-! ## A094847.P8288608229446182143
+
+`A094849(A172104(n+1))%A249482(3*(n+1))`
+-/
+
+namespace A094847.P8288608229446182143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A094849 (A172104 (n + 1)).toNat) (A249482 (3 * (n + 1)))
+
+end
+
+end A094847.P8288608229446182143
+
+/-! ## A094847.P17650060194949024675
+
+`A094849(∑[A351609(n)%2])`
+-/
+
+namespace A094847.P17650060194949024675
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A351609 n) 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094849 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A094847.P17650060194949024675
 
 /-!
 # A094849: Records in A094847.

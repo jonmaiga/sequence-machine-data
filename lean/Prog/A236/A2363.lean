@@ -76,6 +76,7 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -1663,6 +1664,162 @@ def P12601345885779548322.Spec : Prop :=
   ∀ n, P12601345885779548322.a n = A236313 (n + 1)
 
 end A236313
+
+/-!
+# A236314: Number of non-overlapping occurrences of n in the decimal representation of n^n.
+
+The programs for A236314, there is no canonical definition to state claims against.
+-/
+
+/-! ## A236314.P17774231179823292405
+
+`A255270(A236322(1+n)²²)`
+-/
+
+namespace A236314.P17774231179823292405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255270 ((A236322 (1 + n) ^ 2) ^ 2).toNat
+
+end
+
+end A236314.P17774231179823292405
+
+/-! ## A236314.P14430270723212880618
+
+`A331097(n*(n+5))+A236322(n+1)`
+-/
+
+namespace A236314.P14430270723212880618
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331097 (n * (n + 5)) + A236322 (n + 1)
+
+end
+
+end A236314.P14430270723212880618
+
+/-! ## A236314.P17042212611967003698
+
+`A236322(1+n)+A000122(A236312(n))`
+-/
+
+namespace A236314.P17042212611967003698
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236322 (1 + n) + A000122 (A236312 n).toNat
+
+end
+
+end A236314.P17042212611967003698
+
+/-! ## A236314.P15061846262759686355
+
+`A236322(n+1)+A209229(A020338(n+2))`
+-/
+
+namespace A236314.P15061846262759686355
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236322 (n + 1) + A209229 (A020338 (n + 2)).toNat
+
+end
+
+end A236314.P15061846262759686355
+
+/-! ## A236314.P16697634815877478577
+
+`A236322(n+1)%A233583(A327270(n+3))`
+-/
+
+namespace A236314.P16697634815877478577
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A236322 (n + 1)) (A233583 (A327270 (n + 3)).toNat)
+
+end
+
+end A236314.P16697634815877478577
+
+/-! ## A236314.P10497477429101298097
+
+`A236322(n+1)+A107078(A219697(2*n+1))`
+-/
+
+namespace A236314.P10497477429101298097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236322 (n + 1) + A107078 (A219697 (2 * n + 1)).toNat
+
+end
+
+end A236314.P10497477429101298097
+
+/-! ## A236314.P3719381771690881602
+
+`A236322(n+1)+A137579(A130402(n))`
+-/
+
+namespace A236314.P3719381771690881602
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236322 (n + 1) + A137579 (A130402 n).toNat
+
+end
+
+end A236314.P3719381771690881602
+
+/-! ## A236314.P17566631091104727304
+
+`A236322(n+1)+A000038(A109805(n+1))`
+-/
+
+namespace A236314.P17566631091104727304
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236322 (n + 1) + A000038 (A109805 (n + 1)).toNat
+
+end
+
+end A236314.P17566631091104727304
+
+/-! ## A236314.P16885551196156281788
+
+`A236322(n+1)+A000122(A070181(n+1))`
+-/
+
+namespace A236314.P16885551196156281788
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236322 (n + 1) + A000122 (A070181 (n + 1)).toNat
+
+end
+
+end A236314.P16885551196156281788
+
+/-! ## A236314.P9220276054307460755
+
+`A236322(n+1)+A000038(A119416(n+5))`
+-/
+
+namespace A236314.P9220276054307460755
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236322 (n + 1) + A000038 (A119416 (n + 5)).toNat
+
+end
+
+end A236314.P9220276054307460755
 
 /-!
 # A236315: Number of (n+1)X(1+1) 0..3 arrays colored with the maximum plus the lower median minus the minimum of every 2X2 subblock.

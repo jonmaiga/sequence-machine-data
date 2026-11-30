@@ -4524,6 +4524,237 @@ def P14278052135933434738.Spec : Prop :=
 end A379239
 
 /-!
+# A379240: Lexicographically earliest infinite sequence such that a(i) = a(j) => f(i) = f(j), for all i, j, where f(n) = [A003415(n), A085731(n)] if A359550(n) = 1, otherwise f(n) = n.
+
+The programs for A379240, there is no canonical definition to state claims against.
+-/
+
+/-! ## A379240.P2331270049826787541
+
+`A369046(n+1)%A032679(A180559(n+3))`
+-/
+
+namespace A379240.P2331270049826787541
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A369046 (n + 1)) (A032679 (A180559 (n + 3)).toNat)
+
+end
+
+end A379240.P2331270049826787541
+
+/-! ## A379240.P11917559583487174060
+
+`A369046(n+1)+A057635(A211422(3*n+4))`
+-/
+
+namespace A379240.P11917559583487174060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A057635 (A211422 (3 * n + 4)).toNat
+
+end
+
+end A379240.P11917559583487174060
+
+/-! ## A379240.P17489311174914068875
+
+`A369046(n+1)+A091397(A080194(n+1))`
+-/
+
+namespace A379240.P17489311174914068875
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A091397 (A080194 (n + 1)).toNat
+
+end
+
+end A379240.P17489311174914068875
+
+/-! ## A379240.P14038186213054560429
+
+`A369046(n+1)%A082000(A000040(n+1))`
+-/
+
+namespace A379240.P14038186213054560429
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A369046 (n + 1)) (A082000 (A000040 (n + 1)).toNat)
+
+end
+
+end A379240.P14038186213054560429
+
+/-! ## A379240.P15196004542121381325
+
+`A369046(n+1)+A000007(A391974(n+1))`
+-/
+
+namespace A379240.P15196004542121381325
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A000007 (A391974 (n + 1)).toNat
+
+end
+
+end A379240.P15196004542121381325
+
+/-! ## A379240.P17144839751206650329
+
+`A369046(n+1)+A012245(A165446(2*n+5))`
+-/
+
+namespace A379240.P17144839751206650329
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A012245 (A165446 (2 * n + 5)).toNat
+
+end
+
+end A379240.P17144839751206650329
+
+/-! ## A379240.P16043236592438207294
+
+`A369046(n+1)+A000122(A251544(n+4))`
+-/
+
+namespace A379240.P16043236592438207294
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A000122 (A251544 (n + 4)).toNat
+
+end
+
+end A379240.P16043236592438207294
+
+/-! ## A379240.P16928141527302024566
+
+`A369046(n+1)/A001055(A024785(n+1))`
+-/
+
+namespace A379240.P16928141527302024566
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A369046 (n + 1) : ℚ) / (A001055 (A024785 (n + 1)).toNat : ℚ)
+
+end
+
+end A379240.P16928141527302024566
+
+/-! ## A379240.P14575082588679236656
+
+`A353626(A085132(2*(n+1)))*A369046(n+1)`
+-/
+
+namespace A379240.P14575082588679236656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353626 (A085132 (2 * (n + 1))).toNat * A369046 (n + 1)
+
+end
+
+end A379240.P14575082588679236656
+
+/-! ## A379240.P14715551206791445828
+
+`A369046(n+1)+A243055(A139827(n+1))`
+-/
+
+namespace A379240.P14715551206791445828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A243055 (A139827 (n + 1)).toNat
+
+end
+
+end A379240.P14715551206791445828
+
+/-! ## A379240.P8844464510320808893
+
+`A369046(n+1)/A323483(A179833(n+1))`
+-/
+
+namespace A379240.P8844464510320808893
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A369046 (n + 1) : ℚ) / (A323483 (A179833 (n + 1)).toNat : ℚ)
+
+end
+
+end A379240.P8844464510320808893
+
+/-! ## A379240.P3098911429374712049
+
+`A369046(n+1)%A032679(A045708(n+1))`
+-/
+
+namespace A379240.P3098911429374712049
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A369046 (n + 1)) (A032679 (A045708 (n + 1)).toNat)
+
+end
+
+end A379240.P3098911429374712049
+
+/-! ## A379240.P16725480468233730778
+
+`A033676(A369046(n+1)²)`
+-/
+
+namespace A379240.P16725480468233730778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033676 (A369046 (n + 1) ^ 2).toNat
+
+end
+
+end A379240.P16725480468233730778
+
+/-! ## A379240.P6613658213995429658
+
+`A043545(A344025(n+2)²)*A369046(n+1)`
+-/
+
+namespace A379240.P6613658213995429658
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043545 (A344025 (n + 2) ^ 2).toNat * A369046 (n + 1)
+
+end
+
+end A379240.P6613658213995429658
+
+/-! ## A379240.P3303787055921749470
+
+`A369046(n+1)+A000007(A076746(n+1))`
+-/
+
+namespace A379240.P3303787055921749470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369046 (n + 1) + A000007 (A076746 (n + 1)).toNat
+
+end
+
+end A379240.P3303787055921749470
+
+/-!
 # A379241: Maximum number of connections for a 2 X n rectangle.
 
 The programs for A379241, there is no canonical definition to state claims against.

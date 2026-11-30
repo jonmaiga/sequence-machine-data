@@ -5613,6 +5613,75 @@ end
 end A292560.P4392076086405096394
 
 /-!
+# A292561: Expansion of Product_{k>=1} (1 - mu(k)^2*x^k), where mu() is the Moebius function (A008683).
+
+The programs for A292561, there is no canonical definition to state claims against.
+-/
+
+/-! ## A292561.P6594303326240041451
+
+`A182038(n+1)%(∑[A348453(n+4)+2]+4)`
+-/
+
+namespace A292561.P6594303326240041451
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A348453 (n + 4) + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A182038 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j + 4)
+
+end
+
+end A292561.P6594303326240041451
+
+/-! ## A292561.P15747138985742483516
+
+`A182038(n+1)+A000007(A075427(n))`
+-/
+
+namespace A292561.P15747138985742483516
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182038 (n + 1) + A000007 (A075427 n).toNat
+
+end
+
+end A292561.P15747138985742483516
+
+/-! ## A292561.P770403178303810368
+
+`A185203(A185203(n))+A182038(n+1)`
+-/
+
+namespace A292561.P770403178303810368
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185203 (A185203 n).toNat + A182038 (n + 1)
+
+end
+
+end A292561.P770403178303810368
+
+/-! ## A292561.P10258369679569046397
+
+`A182038(n+1)%A123288(A070914(n))`
+-/
+
+namespace A292561.P10258369679569046397
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A182038 (n + 1)) (A123288 ((A070914 n).toNat + 62))
+
+end
+
+end A292561.P10258369679569046397
+
+/-!
 # A292563: Expansion of Product_{k>=1} (1 + x^((2*k-1)^3)) / (1 - x^((2*k-1)^3)).
 
 The programs for A292563, there is no canonical definition to state claims against.
@@ -8839,6 +8908,12 @@ namespace A292589
 /-- `A046523((n+1)/∏{p}[n+1, #])` -/
 def P18371625577166775147.Spec : Prop :=
   ∀ n, P18371625577166775147.a n = A292589 (n + 1)
+
+theorem P18371625577166775147.correct : P18371625577166775147.Spec := by
+  intro n
+  simp only [A292589, Nat.add_sub_cancel, A292589.P18371625577166775147.f1, A292589.P18371625577166775147.a, A292589.P517279146687819941.a, A003557, A003557.P6364735403900941810.a, A046523, A046523.P3407874444772092792.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A181819, A181819.P15090535388863431201.a, A181821, A181821.P11277667539367847379.a, A001511, A001511.P17146462531039486101.a, A008578, A008578.P3639467937083264764.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A108951, A108951.P1294613322156543690.a, A122111, A122111.P18124015185857335041.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A006519, A006519.P10435570611646570274.a, A105560, A105560.P10934841406439867276.a, A158611, A158611.P9275629407611603775.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A292589
 

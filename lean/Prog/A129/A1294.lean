@@ -1988,6 +1988,48 @@ end
 end A129407.P12215870876812424410
 
 /-!
+# A129409: Engel expansion of L(3, chi3), where L(s, chi3) is the Dirichlet L-function for the non-principal character modulo 3.
+
+The programs for A129409, there is no canonical definition to state claims against.
+-/
+
+/-! ## A129409.P17335995916806292774
+
+`ratio[A129661(n)]%A306522(n+1)`
+-/
+
+namespace A129409.P17335995916806292774
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129661 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway ((f1 (n + 1) : ℚ) / (f1 n : ℚ))) (A306522 (n + 1))
+
+end
+
+end A129409.P17335995916806292774
+
+/-! ## A129409.P11375244528099682166
+
+`ratio[A129661(n)^A216645(2*n+1)]`
+-/
+
+namespace A129409.P11375244528099682166
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A129661 n : ℚ) ^ (A216645 (2 * n + 1) : ℤ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) / f1 n
+
+end
+
+end A129409.P11375244528099682166
+
+/-!
 # A129412: Numbers k such that mean of 7 consecutive squares starting with k^2 is prime.
 
 The programs for A129412, there is no canonical definition to state claims against.

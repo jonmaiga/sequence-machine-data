@@ -48,6 +48,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -4141,6 +4142,102 @@ end
 end A330743.P769854780809972103
 
 /-!
+# A330744: Primorial deflation of A133411(n), where A133411(n) is the smallest highly composite number of the form k*a(n-1) where k is an integer greater than 1.
+
+The programs for A330744, there is no canonical definition to state claims against.
+-/
+
+/-! ## A330744.P12062785579148259592
+
+`record[A330745(A092982(n+1))]`
+-/
+
+namespace A330744.P12062785579148259592
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330745 (A092982 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A330744.P12062785579148259592
+
+/-! ## A330744.P9242531140343148373
+
+`record[A330745(A097369(n+2))]`
+-/
+
+namespace A330744.P9242531140343148373
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330745 (A097369 (n + 2)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A330744.P9242531140343148373
+
+/-! ## A330744.P15744595668182376151
+
+`record[A330745(A123271(n+2)²+n)]`
+-/
+
+namespace A330744.P15744595668182376151
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330745 (A123271 (n + 2) ^ 2 + (n : ℤ)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A330744.P15744595668182376151
+
+/-! ## A330744.P14048818147467773701
+
+`record[A330745(n+1)%A054036(n+1)]`
+-/
+
+namespace A330744.P14048818147467773701
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A330745 (n + 1)) (A054036 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A330744.P14048818147467773701
+
+/-! ## A330744.P5482105359711761212
+
+`record[A330745(n+1)]%A091637(n+1)`
+-/
+
+namespace A330744.P5482105359711761212
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330745 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A091637 (n + 1))
+
+end
+
+end A330744.P5482105359711761212
+
+/-!
 # A330745: Primorial deflation of A019505(n), where A019505(n) is smallest number with same number of divisors as 2*A019505(n-1), starting from A019505(1) = 1.
 
 The programs for A330745, there is no canonical definition to state claims against.
@@ -4843,6 +4940,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A330752.P13157747359354311852
+
+/-!
+# A330753: Number of values of k, 1 <= k <= n, with A309639(k) = A309639(n), where A309639 gives the index of the least harmonic number whose denominator is divisible by n.
+
+The programs for A330753, there is no canonical definition to state claims against.
+-/
+
+/-! ## A330753.P15005014572719978029
+
+`A330754(n+1)%A127821(n+1)`
+-/
+
+namespace A330753.P15005014572719978029
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A330754 (n + 1)) (A127821 (n + 1))
+
+end
+
+end A330753.P15005014572719978029
+
+/-! ## A330753.P14128868792752334412
+
+`A330754(and(1, A117060(n+1))+n)`
+-/
+
+namespace A330753.P14128868792752334412
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330754 (Int.land 1 (A117060 (n + 1)) + (n : ℤ)).toNat
+
+end
+
+end A330753.P14128868792752334412
+
+/-! ## A330753.P16171394591368223058
+
+`and(A145038(n+1), A330754(n+1))`
+-/
+
+namespace A330753.P16171394591368223058
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A145038 (n + 1)) (A330754 (n + 1))
+
+end
+
+end A330753.P16171394591368223058
+
+/-! ## A330753.P1606779137797206641
+
+`A330754(n+1)^(A204060(n+1)+1)`
+-/
+
+namespace A330753.P1606779137797206641
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A330754 (n + 1) : ℚ) ^ (A204060 (n + 1) + 1 : ℤ)
+
+end
+
+end A330753.P1606779137797206641
+
+/-! ## A330753.P9722278740065511302
+
+`A330754(n+1)+A000007(A011757(n+1))`
+-/
+
+namespace A330753.P9722278740065511302
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330754 (n + 1) + A000007 (A011757 (n + 1)).toNat
+
+end
+
+end A330753.P9722278740065511302
 
 /-!
 # A330755: Number of values of k, 1 <= k <= n, with A034684(k) = A034684(n), where A034684 gives the smallest unitary divisor of n that is larger than 1.

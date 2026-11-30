@@ -7385,6 +7385,87 @@ def P1668277227373269540.Spec : Prop :=
 end A340781
 
 /-!
+# A340783: a(n) = n if n <= 3; for n>3, a(n) = the closest number to a(n-1) that has not occurred earlier and has at least one common factor with a(n-2), but none with a(n-1). In case of a tie, choose the smaller.
+
+The programs for A340783, there is no canonical definition to state claims against.
+-/
+
+/-! ## A340783.P4217164536213525194
+
+`A387731(A077168(n))`
+-/
+
+namespace A340783.P4217164536213525194
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387731 (A077168 n).toNat
+
+end
+
+end A340783.P4217164536213525194
+
+/-! ## A340783.P9307352023174851498
+
+`A387731(n+1)%A133590(n+1)`
+-/
+
+namespace A340783.P9307352023174851498
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A387731 (n + 1)) (A133590 (n + 1))
+
+end
+
+end A340783.P9307352023174851498
+
+/-! ## A340783.P5632903009806473149
+
+`A387731(n+1)+A000007(A000079(n))`
+-/
+
+namespace A340783.P5632903009806473149
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387731 (n + 1) + A000007 (A000079 n).toNat
+
+end
+
+end A340783.P5632903009806473149
+
+/-! ## A340783.P750560464262611376
+
+`A387731(n+1)+A000007(A014210(n))`
+-/
+
+namespace A340783.P750560464262611376
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387731 (n + 1) + A000007 (A014210 n).toNat
+
+end
+
+end A340783.P750560464262611376
+
+/-! ## A340783.P3329298346249169778
+
+`A387731(n+1)+A075206(A228147(n))`
+-/
+
+namespace A340783.P3329298346249169778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387731 (n + 1) + A075206 (A228147 n).toNat
+
+end
+
+end A340783.P3329298346249169778
+
+/-!
 # A340784: Heinz numbers of even-length integer partitions of even numbers.
 
 The programs for A340784, the canonical program `A340784.P18190419391720154980` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A340784 has offset 1).

@@ -104,7 +104,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -5761,6 +5760,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A080832.P15296911718358457228
+
+/-!
+# A080833: E.g.f.: exp( x/(1 - x - x^2) ).
+
+The programs for A080833, there is no canonical definition to state claims against.
+-/
+
+/-! ## A080833.P4890008934121876777
+
+`A019554(A293527(n))`
+-/
+
+namespace A080833.P4890008934121876777
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019554 (A293527 n).toNat
+
+end
+
+end A080833.P4890008934121876777
+
+/-! ## A080833.P12702809773305586368
+
+`A014681(A293527(n)+1)`
+-/
+
+namespace A080833.P12702809773305586368
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014681 (A293527 n + 1).toNat
+
+end
+
+end A080833.P12702809773305586368
 
 /-!
 # A080835: E.g.f.: exp( x/( 1 - x - x^2 - x^3 ) ).

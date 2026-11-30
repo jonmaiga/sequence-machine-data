@@ -2597,6 +2597,27 @@ end
 end A271429.P18040353114568397923
 
 /-!
+# A271431: Primes with at least four digits that remain prime when any two adjacent groups of two digits switch places.
+
+The programs for A271431, there is no canonical definition to state claims against.
+-/
+
+/-! ## A271431.P8780281236454192669
+
+`A166572(A213363(n+4))+A000007(A255236(n))`
+-/
+
+namespace A271431.P8780281236454192669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166572 (A213363 (n + 4)).toNat + A000007 (A255236 n).toNat
+
+end
+
+end A271431.P8780281236454192669
+
+/-!
 # A271432: Number of n-step excursions on the 4-dimensional f.c.c. lattice.
 
 The programs for A271432, there is no canonical definition to state claims against.
@@ -2715,6 +2736,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A271436.P18045725162845378766
+
+/-!
+# A271437: T(n,k)=Number of nXnXn triangular 0..k arrays with new values introduced in sequential zero-upwards order and exactly one 2x2x2 triangle having values all equal and exactly one 2x2x2 triangle having values all different.
+
+The programs for A271437, there is no canonical definition to state claims against.
+-/
+
+/-! ## A271437.P6275115499534984953
+
+`A091202(A271517(n+1)%A050279(n+1))`
+-/
+
+namespace A271437.P6275115499534984953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091202 (Int.tmod (A271517 (n + 1)) (A050279 (n + 1))).toNat
+
+end
+
+end A271437.P6275115499534984953
+
+/-! ## A271437.P14189766527066769473
+
+`A091202(A271517(n+1))%A265791(n+1)`
+-/
+
+namespace A271437.P14189766527066769473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A091202 (A271517 (n + 1)).toNat) (A265791 (n + 1))
+
+end
+
+end A271437.P14189766527066769473
 
 /-!
 # A271439: If n is a triangular number, a(n) = 0, otherwise a(n) = n - A002024(n) + 1.

@@ -90,7 +90,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -2859,6 +2858,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303917.P15504813406368675733
+
+/-!
+# A303918: Prime numbers with property that left half and right half have the same pattern of consecutive increasing/decreasing/equal digits:.
+
+The programs for A303918, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303918.P17962138545324172363
+
+`A371378(A032555(n+1))`
+-/
+
+namespace A303918.P17962138545324172363
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371378 (A032555 (n + 1)).toNat
+
+end
+
+end A303918.P17962138545324172363
+
+/-! ## A303918.P8581926068560100571
+
+`A050367(A371378(n+1))`
+-/
+
+namespace A303918.P8581926068560100571
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050367 (A371378 (n + 1)).toNat
+
+end
+
+end A303918.P8581926068560100571
 
 /-!
 # A303919: G.f.: Sum_{n>=0} ((1+x)^n - 1)^n / (1+x - x*(1+x)^n)^(n+1).

@@ -2222,6 +2222,45 @@ end
 end A155236.P1760827952944386914
 
 /-!
+# A155237: Number of ways to place zero or more nonadjacent 0,0 1,0 2,0 3,0 4,0 polyhexes in any orientation on a planar nXnXn triangular grid.
+
+The programs for A155237, there is no canonical definition to state claims against.
+-/
+
+/-! ## A155237.P8046767735802716584
+
+`A155386(n+7)%p?[or(n, 2^n-1)]`
+-/
+
+namespace A155237.P8046767735802716584
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (n : ℤ) ((2 ^ n : ℤ) - 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A155386 (n + 7)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A155237.P8046767735802716584
+
+/-! ## A155237.P13557781475282257140
+
+`A014684(A155278(n+5))`
+-/
+
+namespace A155237.P13557781475282257140
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014684 (A155278 (n + 5)).toNat
+
+end
+
+end A155237.P13557781475282257140
+
+/-!
 # A155238: Number of ways to place zero or more nonadjacent 1,0 1,1 2,0 3,0 4,1 polyhexes in any orientation on a planar n X n X n triangular grid.
 
 The programs for A155238, there is no canonical definition to state claims against.
@@ -2262,6 +2301,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A155239.P13607210686097631438
+
+/-!
+# A155240: Number of ways to place zero or more nonadjacent 0,0 1,0 2,0 3,1 3,2 polyhexes in any orientation on a planar nXnXn triangular grid.
+
+The programs for A155240, there is no canonical definition to state claims against.
+-/
+
+/-! ## A155240.P10184179147950964364
+
+`A155306(n+4)^(lcm(12, n)/12)!`
+-/
+
+namespace A155240.P10184179147950964364
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155306 (n + 4) ^ Nat.factorial (SequenceMachineLib.roundAway ((Nat.lcm 12 n : ℚ) / 12)).toNat
+
+end
+
+end A155240.P10184179147950964364
 
 /-!
 # A155242: Number of ways to place zero or more nonadjacent 0,0 1,0 2,0 3,1 4,2 polyhexes in any orientation on a planar nXnXn triangular grid.
@@ -2381,6 +2441,27 @@ end
 end A155247.P6581089194206376007
 
 /-!
+# A155248: Number of ways to place zero or more nonadjacent 1,0 1,1 2,0 2,1 3,0 3,1 polyhexes in any orientation on a planar nXnXn triangular grid.
+
+The programs for A155248, there is no canonical definition to state claims against.
+-/
+
+/-! ## A155248.P9369877762482587207
+
+`A155367(n+5)%A233393(3^(n+1))`
+-/
+
+namespace A155248.P9369877762482587207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A155367 (n + 5)) (A233393 (3 ^ (n + 1)))
+
+end
+
+end A155248.P9369877762482587207
+
+/-!
 # A155249: Number of ways to place zero or more nonadjacent 0,0 1,0 1,1 2,0 2,1 2,2 polyhexes in any orientation on a planar nXnXn triangular grid.
 
 The programs for A155249, there is no canonical definition to state claims against.
@@ -2466,6 +2547,45 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A155250.P5220998216125903850
+
+/-!
+# A155251: Number of ways to place zero or more nonadjacent 1,0 1,1 2,1 2,2 3,1 4,1 polyhexes in any orientation on a planar nXnXn triangular grid.
+
+The programs for A155251, there is no canonical definition to state claims against.
+-/
+
+/-! ## A155251.P12997912104282726957
+
+`∏{p}[A155255(n+4)², #]`
+-/
+
+namespace A155251.P12997912104282726957
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155255 (n + 4) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A155251.P12997912104282726957
+
+/-! ## A155251.P12783564330512188411
+
+`A155255(A034710(n+4))`
+-/
+
+namespace A155251.P12783564330512188411
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155255 (A034710 (n + 4)).toNat
+
+end
+
+end A155251.P12783564330512188411
 
 /-!
 # A155252: Number of ways to place zero or more nonadjacent 1,0 1,1 2,0 2,1 3,0 4,0 polyhexes in any orientation on a planar nXnXn triangular grid.
@@ -2924,6 +3044,72 @@ end
 end A155274.P9271186136811916779
 
 /-!
+# A155278: Number of ways to place zero or more nonadjacent 0,0 1,0 2,0 3,0 4,0 5,0 polyhexes in any orientation on a planar nXnXn triangular grid.
+
+The programs for A155278, there is no canonical definition to state claims against.
+-/
+
+/-! ## A155278.P12878965617105752299
+
+`A155330(A004880(n+1)+6)`
+-/
+
+namespace A155278.P12878965617105752299
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155330 (A004880 (n + 1) + 6).toNat
+
+end
+
+end A155278.P12878965617105752299
+
+/-! ## A155278.P2673316404240008596
+
+`A155386(A257554(n+2)+5)`
+-/
+
+namespace A155278.P2673316404240008596
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155386 (A257554 (n + 2) + 5).toNat
+
+end
+
+end A155278.P2673316404240008596
+
+/-! ## A155278.P12944260730918276828
+
+`A155386(n+7)%A000215(n+1)`
+-/
+
+namespace A155278.P12944260730918276828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A155386 (n + 7)) (A000215 (n + 1))
+
+end
+
+end A155278.P12944260730918276828
+
+/-! ## A155278.P5362336858975550399
+
+`A155330(n+6)%A155322(2*n+5)`
+-/
+
+namespace A155278.P5362336858975550399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A155330 (n + 6)) (A155322 (2 * n + 5))
+
+end
+
+end A155278.P5362336858975550399
+
+/-!
 # A155279: Number of ways to place zero or more nonadjacent 1,0 1,1 2,0 3,0 4,0 5,1 polyhexes in any orientation on a planar nXnXn triangular grid.
 
 The programs for A155279, there is no canonical definition to state claims against.
@@ -3021,6 +3207,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A155283.P17595893247793453719
+
+/-!
+# A155284: Number of ways to place zero or more nonadjacent 1,0 1,1 2,1 3,1 4,2 4,3 polyhexes in any orientation on a planar nXnXn triangular grid.
+
+The programs for A155284, there is no canonical definition to state claims against.
+-/
+
+/-! ## A155284.P7480089291287934643
+
+`A004151(A155304(n+4))`
+-/
+
+namespace A155284.P7480089291287934643
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A155304 (n + 4)).toNat
+
+end
+
+end A155284.P7480089291287934643
+
+/-! ## A155284.P4273503355261519297
+
+`A155304(A154562(n+4))`
+-/
+
+namespace A155284.P4273503355261519297
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155304 (A154562 (n + 4)).toNat
+
+end
+
+end A155284.P4273503355261519297
 
 /-!
 # A155286: Number of ways to place zero or more nonadjacent 1,1 2,1 3,0 3,1 4,2 4,3 polyhexes in any orientation on a planar nXnXn triangular grid.
@@ -3168,6 +3390,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A155291.P5128246545865137801
+
+/-!
+# A155292: Number of ways to place zero or more nonadjacent 1,1 2,0 2,1 3,1 4,2 5,2 polyhexes in any orientation on a planar nXnXn triangular grid.
+
+The programs for A155292, there is no canonical definition to state claims against.
+-/
+
+/-! ## A155292.P2412336136366372939
+
+`A155298(n+4)^(lcm(12, n)/12)!`
+-/
+
+namespace A155292.P2412336136366372939
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155298 (n + 4) ^ Nat.factorial (SequenceMachineLib.roundAway ((Nat.lcm 12 n : ℚ) / 12)).toNat
+
+end
+
+end A155292.P2412336136366372939
 
 /-!
 # A155293: Number of ways to place zero or more nonadjacent 1,1 2,1 3,0 3,1 4,2 5,2 polyhexes in any orientation on a planar nXnXn triangular grid.

@@ -542,6 +542,105 @@ end
 end A196115.P11874362476080361461
 
 /-!
+# A196117: Positive integers c for which there is a primitive 3-Pythagorean triple (a,b,c) satisfying a<=b.
+
+The programs for A196117, there is no canonical definition to state claims against.
+-/
+
+/-! ## A196117.P18209168879612929173
+
+`p?[∏{d}[A196114(n+1), #]]`
+-/
+
+namespace A196117.P18209168879612929173
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196114 (n + 1)
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ d ∈ Nat.divisors (f2 n).natAbs, d
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n)
+
+end
+
+end A196117.P18209168879612929173
+
+/-! ## A196117.P536752319787255150
+
+`p?[A007947(A196114(n+1)²)]`
+-/
+
+namespace A196117.P536752319787255150
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007947 (A196114 (n + 1) ^ 2).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A196117.P536752319787255150
+
+/-! ## A196117.P12511511622315562314
+
+`p?[A196114(n+1)%A237181(n+1)]`
+-/
+
+namespace A196117.P12511511622315562314
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A196114 (n + 1)) (A237181 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A196117.P12511511622315562314
+
+/-! ## A196117.P9410773398446105896
+
+`p?[A196114(n+1)]%A246630(n+1)`
+-/
+
+namespace A196117.P9410773398446105896
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196114 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A246630 (n + 1))
+
+end
+
+end A196117.P9410773398446105896
+
+/-! ## A196117.P3676814104911262157
+
+`p?[A001281(A196114(n+1))]`
+-/
+
+namespace A196117.P3676814104911262157
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001281 (A196114 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A196117.P3676814104911262157
+
+/-!
 # A196118: Partial sums of A004111.
 
 The programs for A196118, there is no canonical definition to state claims against.

@@ -95,6 +95,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -1238,6 +1239,87 @@ def P6205602231854382406.Spec : Prop :=
   ∀ n, P6205602231854382406.a n = A391917 (n + 1)
 
 end A391917
+
+/-!
+# A391919: Triangle read by rows: T(n, k) is the number of singular meanders with n intersections having k tangential intersections.
+
+The programs for A391919, there is no canonical definition to state claims against.
+-/
+
+/-! ## A391919.P594893028577312658
+
+`A394216(n)%A061955(n+3)`
+-/
+
+namespace A391919.P594893028577312658
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394216 n) (A061955 (n + 3))
+
+end
+
+end A391919.P594893028577312658
+
+/-! ## A391919.P13532868134596863900
+
+`A394216(n)^A391048(A326842(n))`
+-/
+
+namespace A391919.P13532868134596863900
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A394216 n : ℚ) ^ (A391048 (A326842 n).toNat : ℤ)
+
+end
+
+end A391919.P13532868134596863900
+
+/-! ## A391919.P8196218417327179935
+
+`A394216(n)%A066523(A000041(n))`
+-/
+
+namespace A391919.P8196218417327179935
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394216 n) (A066523 (A000041 n).toNat)
+
+end
+
+end A391919.P8196218417327179935
+
+/-! ## A391919.P5615053841911245606
+
+`C(A394216(n), A052409(A000055(n)))`
+-/
+
+namespace A391919.P5615053841911245606
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A394216 n).toNat (A052409 (A000055 n).toNat).toNat
+
+end
+
+end A391919.P5615053841911245606
+
+/-! ## A391919.P169994610946611346
+
+`A394216(n)+A000007(A139205(n+1))`
+-/
+
+namespace A391919.P169994610946611346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394216 n + A000007 (A139205 (n + 1)).toNat
+
+end
+
+end A391919.P169994610946611346
 
 /-!
 # A391921: Powerful numbers that are not cubefree and are divisible by exactly 2 distinct primes.
@@ -4423,6 +4505,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A391966.P8765272608491150084
+
+/-!
+# A391968: Numbers divisible by at least 2 cubes greater than 1.
+
+The programs for A391968, there is no canonical definition to state claims against.
+-/
+
+/-! ## A391968.P5768331732159236912
+
+`A250248(A391506(n+1))`
+-/
+
+namespace A391968.P5768331732159236912
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250248 (A391506 (n + 1)).toNat
+
+end
+
+end A391968.P5768331732159236912
+
+/-! ## A391968.P9573340105968011132
+
+`A391506(n+1)%A391475(3*n+4)²`
+-/
+
+namespace A391968.P9573340105968011132
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A391506 (n + 1)) (A391475 (3 * n + 4) ^ 2)
+
+end
+
+end A391968.P9573340105968011132
+
+/-! ## A391968.P16106860662483864800
+
+`A391506(n+1)+C(2, A362286(2*n+5))`
+-/
+
+namespace A391968.P16106860662483864800
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391506 (n + 1) + (Nat.choose 2 (A362286 (2 * n + 5)).toNat : ℤ)
+
+end
+
+end A391968.P16106860662483864800
+
+/-! ## A391968.P14532085762656476437
+
+`A391506(n+1)%A216002(A351016(n))`
+-/
+
+namespace A391968.P14532085762656476437
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A391506 (n + 1)) (A216002 (A351016 n).toNat)
+
+end
+
+end A391968.P14532085762656476437
+
+/-! ## A391968.P1839000575317871154
+
+`A000688(A002496(n+1))*A391506(n+1)`
+-/
+
+namespace A391968.P1839000575317871154
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000688 (A002496 (n + 1)).toNat * A391506 (n + 1)
+
+end
+
+end A391968.P1839000575317871154
 
 /-!
 # A391969: Number of quotients of the lattice of alternating sign matrices of size n isomorphic to the lattice of Dyck paths of length 2*n.

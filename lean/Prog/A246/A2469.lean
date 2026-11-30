@@ -101,6 +101,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 
 set_option linter.unusedSimpArgs false
@@ -8983,6 +8984,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A246982.P9077941510484750489
+
+/-!
+# A246983: Coefficients in Molien series for a 25-dimensional representation of SO(3) X SO(3).
+
+The programs for A246983, there is no canonical definition to state claims against.
+-/
+
+/-! ## A246983.P7812603877850221708
+
+`A118759(or(A350628(n+1), A350662(n)))`
+-/
+
+namespace A246983.P7812603877850221708
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (Int.lor (A350628 (n + 1)) (A350662 n)).toNat
+
+end
+
+end A246983.P7812603877850221708
 
 /-!
 # A246984: Coefficients in Molien series for a 25-dimensional representation of SO(3) wreath Z_2.

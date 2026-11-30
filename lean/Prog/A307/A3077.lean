@@ -7469,6 +7469,87 @@ end
 end A307796.P475160532431823363
 
 /-!
+# A307797: Lexicographically earliest version of a self referencing "Kimberling shuffle" expulsion array sequence.
+
+The programs for A307797, there is no canonical definition to state claims against.
+-/
+
+/-! ## A307797.P37090072157231526
+
+`A008619(A307536(n+1))+A000007(A051033(n))`
+-/
+
+namespace A307797.P37090072157231526
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008619 (A307536 (n + 1)).toNat + A000007 (A051033 n).toNat
+
+end
+
+end A307797.P37090072157231526
+
+/-! ## A307797.P17882293383376229935
+
+`A008619(A307536(n+1))^A001221(A060546(n)²)`
+-/
+
+namespace A307797.P17882293383376229935
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A008619 (A307536 (n + 1)).toNat : ℚ) ^ (A001221 (A060546 n ^ 2).toNat : ℤ)
+
+end
+
+end A307797.P17882293383376229935
+
+/-! ## A307797.P9247416060725546717
+
+`A008683(A245430(n+1))+A008619(A307536(n+1))`
+-/
+
+namespace A307797.P9247416060725546717
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008683 (A245430 (n + 1)).toNat + A008619 (A307536 (n + 1)).toNat
+
+end
+
+end A307797.P9247416060725546717
+
+/-! ## A307797.P1543601205514774264
+
+`A008619(A307536(n+1))^A001221(A011782(n+1))`
+-/
+
+namespace A307797.P1543601205514774264
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A008619 (A307536 (n + 1)).toNat : ℚ) ^ (A001221 (A011782 (n + 1)).toNat : ℤ)
+
+end
+
+end A307797.P1543601205514774264
+
+/-! ## A307797.P11019251533415034983
+
+`A008619(A307536(n+1))^A001221(A060546(2*n))`
+-/
+
+namespace A307797.P11019251533415034983
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A008619 (A307536 (n + 1)).toNat : ℚ) ^ (A001221 (A060546 (2 * n)).toNat : ℤ)
+
+end
+
+end A307797.P11019251533415034983
+
+/-!
 # A307799: a(0) = 0, a(1) = 3; a(n) = rev(a(n-1))*a(n-1) + a(n-2), where rev = digit reversal (A004086).
 
 The programs for A307799, there is no canonical definition to state claims against.

@@ -6083,6 +6083,87 @@ end
 end A323368.P3505871857189898954
 
 /-!
+# A323369: Lexicographically earliest such sequence a that for all i, j, a(i) = a(j) => f(i) = f(j), where f(n) = 0 for odd primes, and f(n) = A323368(n) for any other number.
+
+The programs for A323369, there is no canonical definition to state claims against.
+-/
+
+/-! ## A323369.P8093081385131631436
+
+`A323400(n+1)%A110798(n)`
+-/
+
+namespace A323369.P8093081385131631436
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A323400 (n + 1)) (A110798 n)
+
+end
+
+end A323369.P8093081385131631436
+
+/-! ## A323369.P18142798810353044165
+
+`and(A323400(n+1), A387410(n+1))`
+-/
+
+namespace A323369.P18142798810353044165
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A323400 (n + 1)) (A387410 (n + 1))
+
+end
+
+end A323369.P18142798810353044165
+
+/-! ## A323369.P4180609958046496575
+
+`A323400(n+1)+and(4, A010894(n))`
+-/
+
+namespace A323369.P4180609958046496575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323400 (n + 1) + Int.land 4 (A010894 (n + 21))
+
+end
+
+end A323369.P4180609958046496575
+
+/-! ## A323369.P5467904961234910159
+
+`A007318(A010894(n))*A323400(n+1)`
+-/
+
+namespace A323369.P5467904961234910159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 (A010894 (n + 21)).toNat * A323400 (n + 1)
+
+end
+
+end A323369.P5467904961234910159
+
+/-! ## A323369.P7416306585774439405
+
+`A323400(n+1)+A010894(A007913(n+1))`
+-/
+
+namespace A323369.P7416306585774439405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323400 (n + 1) + A010894 ((A007913 (n + 1)).toNat + 21)
+
+end
+
+end A323369.P7416306585774439405
+
+/-!
 # A323371: Lexicographically earliest sequence such that for all i, j, a(i) = a(j) => f(i) = f(j) where f(n) = A295886(n) for all other numbers, except f(n) = 0 for odd primes.
 
 The programs for A323371, there is no canonical definition to state claims against.

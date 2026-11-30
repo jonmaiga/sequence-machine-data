@@ -105,6 +105,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -2670,6 +2671,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A122818.P4989580138108027758
+
+/-!
+# A122819: Array read by rows in which the n-th row contains smallest odd numbers in increasing order of all possible prime signatures with n divisors.
+
+The programs for A122819, there is no canonical definition to state claims against.
+-/
+
+/-! ## A122819.P4820560452987152818
+
+`A003961(A077569(n+1)^A319099(n+2))`
+-/
+
+namespace A122819.P4820560452987152818
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003961 (SequenceMachineLib.roundAway ((A077569 (n + 1) : ℚ) ^ (A319099 (n + 2) : ℤ))).toNat
+
+end
+
+end A122819.P4820560452987152818
+
+/-! ## A122819.P8502770942793914497
+
+`A003961(A077569(n+1))%A228018(n+1)`
+-/
+
+namespace A122819.P8502770942793914497
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A003961 (A077569 (n + 1)).toNat) (A228018 (n + 1))
+
+end
+
+end A122819.P8502770942793914497
+
+/-! ## A122819.P14874207477994880042
+
+`A143754(A001599(n+4))+A003961(A077569(n+1))`
+-/
+
+namespace A122819.P14874207477994880042
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143754 (A001599 (n + 4)).toNat + A003961 (A077569 (n + 1)).toNat
+
+end
+
+end A122819.P14874207477994880042
 
 /-!
 # A122821: Number of ways n can be represented as the arithmetic mean of consecutive primes.
@@ -12128,7 +12180,7 @@ end A122871
 /-!
 # A122872: Table by antidiagonals, T(n,k) is k-th number that starts with n in binary representation.
 
-The programs for A122872, the canonical program `A122872.P183094974031716195` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122872 has offset 1).
+The programs for A122872, the canonical program `A122872.P183094974031716195` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122872 has offset 1).
 
 The definition of A122872 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12160,7 +12212,7 @@ end A122872
 
 `row(n)-col(n)+1+col(n)*A053644(row(n)-col(n)+1)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A122872

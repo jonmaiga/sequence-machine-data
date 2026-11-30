@@ -59,6 +59,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A102307.P6854254064607287272
+
+`A000045(2*n+1)*C(2*n, n)`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A102307.P6854254064607287272
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000045 (2 * n + 1) * (Nat.choose (2 * n) n : ℤ)
+
+end
+
+end A102307.P6854254064607287272
+
+noncomputable section
+
+/-- A102307: a(n) = Fibonacci(2n+1) * binomial(2n,n).
+
+Offset 0, canonical program `A102307.P6854254064607287272`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000045(2*n+1)*C(2*n, n)` (program `A102307.P6854254064607287272`, by `A102307.P6854254064607287272.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A102307 (n : ℕ) : ℤ :=
+  A102307.P6854254064607287272.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000045(2*n+1)*C(2*n, n)` (program `A102307.P6854254064607287272`, by `A102307.P6854254064607287272.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A102307.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A102311.P7262076182272194846
 
 `∑{#}[n-1, A000045((#+1)*(n-#))]`
@@ -15757,34 +15787,6 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A122832.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A122872.P183094974031716195
-
-`row(n)-col(n)+1+col(n)*A053644(row(n)-col(n)+1)`
--/
-
-namespace A122872.P183094974031716195
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) + 1 + (SequenceMachineLib.triCol n : ℤ) * A053644 ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) + 1).toNat
-
-end
-
-end A122872.P183094974031716195
-
-noncomputable section
-
-/-- A122872: Table by antidiagonals, T(n,k) is k-th number that starts with n in binary representation.
-
-Offset 1, canonical program `A122872.P183094974031716195`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A122872 (n : ℕ) : ℤ :=
-  A122872.P183094974031716195.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A122872.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A102761.P3229534643039108365
 

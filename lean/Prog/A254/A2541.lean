@@ -64,8 +64,10 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
+import Seq.Opaque.C004
 import Seq.Opaque.C007
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -4073,6 +4075,63 @@ def P7281216067159839581.Spec : Prop :=
   ∀ n, P7281216067159839581.a n = A254142 n
 
 end A254142
+
+/-!
+# A254143: Products of any two not necessarily distinct terms of A237424.
+
+The programs for A254143, there is no canonical definition to state claims against.
+-/
+
+/-! ## A254143.P700502621295693021
+
+`A254323(A077168(n))`
+-/
+
+namespace A254143.P700502621295693021
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254323 (A077168 n).toNat
+
+end
+
+end A254143.P700502621295693021
+
+/-! ## A254143.P730881282920676284
+
+`record[A254323(A194053(n+1))]`
+-/
+
+namespace A254143.P730881282920676284
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254323 (A194053 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A254143.P730881282920676284
+
+/-! ## A254143.P14626886035149753119
+
+`A254323(n+1)%A269160(∑[2^n])`
+-/
+
+namespace A254143.P14626886035149753119
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A254323 (n + 1)) (A269160 (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A254143.P14626886035149753119
 
 /-!
 # A254144: a(n) = 1*6^n + 2*5^n + 3*4^n + 4*3^n + 5*2^n + 6*1^n.

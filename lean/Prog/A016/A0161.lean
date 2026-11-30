@@ -118,6 +118,42 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A016100: Inverse of 2091st cyclotomic polynomial.
+
+The programs for A016100, there is no canonical definition to state claims against.
+-/
+
+/-! ## A016100.P15664296173026528750
+
+`A016202(n)%A282535(n+4)`
+-/
+
+namespace A016100.P15664296173026528750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A016202 n) (A282535 (n + 4))
+
+end
+
+end A016100.P15664296173026528750
+
+/-! ## A016100.P11973932188594609604
+
+`A016202(n)%A260651(n+2)`
+-/
+
+namespace A016100.P11973932188594609604
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A016202 n) (A260651 (n + 2))
+
+end
+
+end A016100.P11973932188594609604
+
+/-!
 # A016101: (n! - n)/2 for even n.
 
 The programs for A016101, there is no canonical definition to state claims against.
@@ -21013,6 +21049,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A016193.P15374441050912430564
+
+/-!
+# A016194: Inverse of 2185th cyclotomic polynomial.
+
+The programs for A016194, there is no canonical definition to state claims against.
+-/
+
+/-! ## A016194.P16733410512145247950
+
+`A011647(A222228(n))^A004729(n)`
+-/
+
+namespace A016194.P16733410512145247950
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A011647 (A222228 n).toNat : ℚ) ^ (A004729 n : ℤ)
+
+end
+
+end A016194.P16733410512145247950
+
+/-! ## A016194.P16667112884422329491
+
+`A011647(A256577(n))`
+-/
+
+namespace A016194.P16667112884422329491
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A011647 (A256577 n).toNat
+
+end
+
+end A016194.P16667112884422329491
 
 /-!
 # A016195: a(n) = 11^n - 10^n.

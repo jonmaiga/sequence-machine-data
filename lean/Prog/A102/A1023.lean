@@ -107,7 +107,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -2325,7 +2324,7 @@ end A102306.P894514910935444947
 /-!
 # A102307: a(n) = Fibonacci(2n+1) * binomial(2n,n).
 
-The programs for A102307, the canonical program `A102307.P6854254064607287272` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102307 has offset 0).
+The programs for A102307, the canonical program `A102307.P6854254064607287272` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102307 has offset 0).
 
 The definition of A102307 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000045(2*n+1)*C(2*n, n)` (program `A102307.P6854254064607287272`, by `A102307.P6854254064607287272.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2334,7 +2333,7 @@ The definition of A102307 is `verified`: the Lean definition is proven equivalen
 
 `A000045(2*n+1)*C(2*n, n)`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A102307
@@ -10378,6 +10377,102 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A102368.P15799799442118495313
+
+/-!
+# A102369: Intervals between successive arrivals of Langton's Ant at the origin.
+
+The programs for A102369, there is no canonical definition to state claims against.
+-/
+
+/-! ## A102369.P14515290873495888650
+
+`Δ[A102358(A061497(n+1))]`
+-/
+
+namespace A102369.P14515290873495888650
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102358 (A061497 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A102369.P14515290873495888650
+
+/-! ## A102369.P3679384763071947494
+
+`Δ[A102358(A285769(n+1))]`
+-/
+
+namespace A102369.P3679384763071947494
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102358 (A285769 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A102369.P3679384763071947494
+
+/-! ## A102369.P3579048513494702195
+
+`Δ[A102358(A000005(3^n))]`
+-/
+
+namespace A102369.P3579048513494702195
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102358 (A000005 (3 ^ n)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A102369.P3579048513494702195
+
+/-! ## A102369.P2888860786186453421
+
+`Δ[A102358(n+1)]%A095643(n)`
+-/
+
+namespace A102369.P2888860786186453421
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102358 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (n + 1) - f1 n) (A095643 n)
+
+end
+
+end A102369.P2888860786186453421
+
+/-! ## A102369.P9353494542931914372
+
+`Δ[A102358(n+1)%A004023(n+1)]`
+-/
+
+namespace A102369.P9353494542931914372
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A102358 (n + 1)) (A004023 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A102369.P9353494542931914372
 
 /-!
 # A102370: "Sloping binary numbers": write numbers in binary under each other (right-justified), read diagonals in upward direction, convert to decimal.

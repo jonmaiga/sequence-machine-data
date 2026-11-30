@@ -55,6 +55,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C003
@@ -583,6 +584,57 @@ end
 end A032215.P15096152884682020205
 
 /-!
+# A032217: "DFK" (bracelet, size, unlabeled) transform of 1,3,5,7...
+
+The programs for A032217, there is no canonical definition to state claims against.
+-/
+
+/-! ## A032217.P4892747475999244352
+
+`A032304(A087051(n))`
+-/
+
+namespace A032217.P4892747475999244352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032304 (A087051 n).toNat
+
+end
+
+end A032217.P4892747475999244352
+
+/-! ## A032217.P13739723469511504165
+
+`A032304(n)+A000007(A000108(n))`
+-/
+
+namespace A032217.P13739723469511504165
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032304 n + A000007 (A000108 n).toNat
+
+end
+
+end A032217.P13739723469511504165
+
+/-! ## A032217.P15755071625348854844
+
+`A032304(n)+A000007(A027151(n))`
+-/
+
+namespace A032217.P15755071625348854844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032304 n + A000007 (A027151 n).toNat
+
+end
+
+end A032217.P15755071625348854844
+
+/-!
 # A032218: Number of dyslexic rooted compound windmills with n nodes where any 2 submills extending from the same node are different sizes.
 
 The programs for A032218, there is no canonical definition to state claims against.
@@ -767,6 +819,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032222.P17039188020649115676
+
+/-!
+# A032223: "DGJ" (bracelet, element, labeled) transform of 2,1,1,1...
+
+The programs for A032223, there is no canonical definition to state claims against.
+-/
+
+/-! ## A032223.P17805682008137418612
+
+`A032313(A073788(n))`
+-/
+
+namespace A032223.P17805682008137418612
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032313 (A073788 n).toNat
+
+end
+
+end A032223.P17805682008137418612
+
+/-! ## A032223.P12741726197036110065
+
+`A115060(A032313(n))`
+-/
+
+namespace A032223.P12741726197036110065
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115060 (A032313 n).toNat
+
+end
+
+end A032223.P12741726197036110065
+
+/-!
+# A032226: Shifts left under "DGJ" (bracelet, element, labeled) transform.
+
+The programs for A032226, there is no canonical definition to state claims against.
+-/
+
+/-! ## A032226.P7428873057399784325
+
+`A032317(A051022(n)+1)`
+-/
+
+namespace A032226.P7428873057399784325
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032317 (A051022 n + 1).toNat
+
+end
+
+end A032226.P7428873057399784325
+
+/-! ## A032226.P12953611869623484315
+
+`C(A032317(n+1), A260529(n))`
+-/
+
+namespace A032226.P12953611869623484315
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A032317 (n + 1)).toNat (A260529 n).toNat
+
+end
+
+end A032226.P12953611869623484315
+
+/-! ## A032226.P16106808443649517255
+
+`A032317(n+1)%A032365(n+5)`
+-/
+
+namespace A032226.P16106808443649517255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032317 (n + 1)) (A032365 (n + 5))
+
+end
+
+end A032226.P16106808443649517255
 
 /-!
 # A032227: Doubles (index 2+) under "DGJ" (bracelet, element, labeled) transform.
@@ -5717,6 +5856,87 @@ end
 end A032296.P17594027146221525976
 
 /-!
+# A032297: "EFJ" (unordered, size, labeled) transform of 2,2,2,2,...
+
+The programs for A032297, there is no canonical definition to state claims against.
+-/
+
+/-! ## A032297.P8837125888544466086
+
+`A000027(A032209(n))`
+-/
+
+namespace A032297.P8837125888544466086
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A032209 n).toNat
+
+end
+
+end A032297.P8837125888544466086
+
+/-! ## A032297.P4673037421130284348
+
+`A004277(floor(A032209(n)/2))`
+-/
+
+namespace A032297.P4673037421130284348
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004277 ⌊(A032209 n : ℚ) / 2⌋.toNat
+
+end
+
+end A032297.P4673037421130284348
+
+/-! ## A032297.P14145350225704455488
+
+`A032209(n)+A000007(A007716(n))`
+-/
+
+namespace A032297.P14145350225704455488
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032209 n + A000007 (A007716 n).toNat
+
+end
+
+end A032297.P14145350225704455488
+
+/-! ## A032297.P14795341231997117207
+
+`A032209(n)+A000007(A032196(n))`
+-/
+
+namespace A032297.P14795341231997117207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032209 n + A000007 (A032196 (n + 11)).toNat
+
+end
+
+end A032297.P14795341231997117207
+
+/-! ## A032297.P4403514928773674691
+
+`A032209(n)+A000007(A032210(n))`
+-/
+
+namespace A032297.P4403514928773674691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032209 n + A000007 (A032210 n).toNat
+
+end
+
+end A032297.P4403514928773674691
+
+/-!
 # A032298: "EFJ" (unordered, size, labeled) transform of 2,1,1,1,...
 
 The programs for A032298, there is no canonical definition to state claims against.
@@ -5844,4 +6064,85 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A032298.P16157464014616894989
+
+/-!
+# A032299: "EFJ" (unordered, size, labeled) transform of 1,2,3,4,...
+
+The programs for A032299, there is no canonical definition to state claims against.
+-/
+
+/-! ## A032299.P1116061268344347275
+
+`A000027(A032211(n))`
+-/
+
+namespace A032299.P1116061268344347275
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A032211 n).toNat
+
+end
+
+end A032299.P1116061268344347275
+
+/-! ## A032299.P17096837268588159329
+
+`A032211(A061479(n))`
+-/
+
+namespace A032299.P17096837268588159329
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032211 (A061479 n).toNat
+
+end
+
+end A032299.P17096837268588159329
+
+/-! ## A032299.P4030706796640816813
+
+`A032211(n)+A000007(A032210(n))`
+-/
+
+namespace A032299.P4030706796640816813
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032211 n + A000007 (A032210 n).toNat
+
+end
+
+end A032299.P4030706796640816813
+
+/-! ## A032299.P1708946162193140288
+
+`A032211(n)+A000007(A297708(n))`
+-/
+
+namespace A032299.P1708946162193140288
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032211 n + A000007 (A297708 n).toNat
+
+end
+
+end A032299.P1708946162193140288
+
+/-! ## A032299.P15075071751228249606
+
+`A032211(n)%A000096(A003013(n))`
+-/
+
+namespace A032299.P15075071751228249606
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032211 n) (A000096 (A003013 n).toNat)
+
+end
+
+end A032299.P15075071751228249606
 

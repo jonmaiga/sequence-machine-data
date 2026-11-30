@@ -82,7 +82,7 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
+import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C013
@@ -25156,6 +25156,12 @@ namespace A063271
 /-- `A074476(4*n)` -/
 def P15858918778922856362.Spec : Prop :=
   ∀ n, P15858918778922856362.a n = A063271 n
+
+theorem P15858918778922856362.correct : P15858918778922856362.Spec := by
+  intro n
+  simp only [A063271, Nat.add_sub_cancel, A063271.P15858918778922856362.a, A063271.P3500976719291592108.a, A002592, A002592.P13531105049726928344.a, A074476, A074476.P1190046633127875077.a, A006530, A006530.P7497384957521200611.a, A034472, A034472.P6935477064191477456.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A063271
 

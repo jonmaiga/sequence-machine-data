@@ -38,6 +38,8 @@ import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
+import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C004
 import Seq.B005.C000
 import Seq.B006.C000
@@ -50,6 +52,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -3220,6 +3223,87 @@ end
 end A028591.P9531170775542549910
 
 /-!
+# A028592: Expansion of (theta_3(z)*theta_3(6z)+theta_2(z)*theta_2(6z))^3.
+
+The programs for A028592, there is no canonical definition to state claims against.
+-/
+
+/-! ## A028592.P11945686342931256467
+
+`A028599(A120634(n)%A246775(n+1))`
+-/
+
+namespace A028592.P11945686342931256467
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028599 (Int.tmod (A120634 n) (A246775 (n + 1))).toNat
+
+end
+
+end A028592.P11945686342931256467
+
+/-! ## A028592.P2109535830024374012
+
+`A028599(A120634(n))%A101163(n+3)`
+-/
+
+namespace A028592.P2109535830024374012
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028599 (A120634 n).toNat) (A101163 (n + 3))
+
+end
+
+end A028592.P2109535830024374012
+
+/-! ## A028592.P2752522161687572192
+
+`A000034(A195321(n))*A028599(A120634(n))`
+-/
+
+namespace A028592.P2752522161687572192
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A195321 n).toNat * A028599 (A120634 n).toNat
+
+end
+
+end A028592.P2752522161687572192
+
+/-! ## A028592.P12964149521667394946
+
+`A028599(A120634(n))*A345932(A028596(n))`
+-/
+
+namespace A028592.P12964149521667394946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028599 (A120634 n).toNat * A345932 (A028596 n).toNat
+
+end
+
+end A028592.P12964149521667394946
+
+/-! ## A028592.P10111175322564724696
+
+`A028599(A120634(n))*A345932(A089408(n))`
+-/
+
+namespace A028592.P10111175322564724696
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028599 (A120634 n).toNat * A345932 (A089408 n).toNat
+
+end
+
+end A028592.P10111175322564724696
+
+/-!
 # A028593: Expansion of (theta_3(z)*theta_3(6z)+theta_2(z)*theta_2(6z))^4.
 
 The programs for A028593, there is no canonical definition to state claims against.
@@ -3530,4 +3614,85 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028598.P16548727248410777928
+
+/-!
+# A028599: Expansion of (theta_3(z)*theta_3(8z)+theta_2(z)*theta_2(8z))^3.
+
+The programs for A028599, there is no canonical definition to state claims against.
+-/
+
+/-! ## A028599.P12491689296363172395
+
+`A000196(A028607(2*and(3, n)+n)²)`
+-/
+
+namespace A028599.P12491689296363172395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A028607 (2 * Nat.land 3 n + n) ^ 2).toNat
+
+end
+
+end A028599.P12491689296363172395
+
+/-! ## A028599.P9462882834732683729
+
+`A000034(A342274(3*(n+1)))*A028623(A120634(n))`
+-/
+
+namespace A028599.P9462882834732683729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A342274 (3 * (n + 1))).toNat * A028623 (A120634 n).toNat
+
+end
+
+end A028599.P9462882834732683729
+
+/-! ## A028599.P10028833820051180853
+
+`A000005(2^n)/(n+1)*A028623(A120634(n))`
+-/
+
+namespace A028599.P10028833820051180853
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000005 (2 ^ n) : ℚ) / (n + 1 : ℚ) * (A028623 (A120634 n).toNat : ℚ)
+
+end
+
+end A028599.P10028833820051180853
+
+/-! ## A028599.P13733785215697107574
+
+`A001221(A014210(n))*A028623(A120634(n))`
+-/
+
+namespace A028599.P13733785215697107574
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A014210 n).toNat * A028623 (A120634 n).toNat
+
+end
+
+end A028599.P13733785215697107574
+
+/-! ## A028599.P6597318907221309914
+
+`A028623(A120634(n))%A006530(A000051(n))`
+-/
+
+namespace A028599.P6597318907221309914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028623 (A120634 n).toNat) (A006530 (A000051 n).toNat)
+
+end
+
+end A028599.P6597318907221309914
 

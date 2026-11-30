@@ -106,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5306,6 +5307,147 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309260.P4253097684321753697
+
+/-!
+# A309261: The sum of the number of times each unique digit in the previous number occurred in the numbers before that with a(1) = 0.
+
+The programs for A309261, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309261.P6969632214943521828
+
+`A326834(n^A304042(n))`
+-/
+
+namespace A309261.P6969632214943521828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326834 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A304042 n : ℤ))).toNat
+
+end
+
+end A309261.P6969632214943521828
+
+/-! ## A309261.P10360653157836325611
+
+`A326834(n)%A003271(n)`
+-/
+
+namespace A309261.P10360653157836325611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A326834 n) (A003271 n)
+
+end
+
+end A309261.P10360653157836325611
+
+/-! ## A309261.P8462813589903959846
+
+`A326834(n)+A000007(A008034(n))`
+-/
+
+namespace A309261.P8462813589903959846
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326834 n + A000007 (A008034 n).toNat
+
+end
+
+end A309261.P8462813589903959846
+
+/-! ## A309261.P16533940466598954014
+
+`A326834(n)+A000007(A024991(n))`
+-/
+
+namespace A309261.P16533940466598954014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326834 n + A000007 (A024991 n).toNat
+
+end
+
+end A309261.P16533940466598954014
+
+/-! ## A309261.P1249474862090517916
+
+`A014963(A256270(n+1))*A326834(n)`
+-/
+
+namespace A309261.P1249474862090517916
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A256270 (n + 1)).toNat * A326834 n
+
+end
+
+end A309261.P1249474862090517916
+
+/-! ## A309261.P5960324092677537684
+
+`lcm(A008683(A325183(n+1)), A326834(n))`
+-/
+
+namespace A309261.P5960324092677537684
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A008683 (A325183 (n + 1)).toNat) (A326834 n)
+
+end
+
+end A309261.P5960324092677537684
+
+/-! ## A309261.P15060885757030091658
+
+`A326834(n)+A000007(4*A000124(n+4))`
+-/
+
+namespace A309261.P15060885757030091658
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326834 n + A000007 (4 * A000124 (n + 4)).toNat
+
+end
+
+end A309261.P15060885757030091658
+
+/-! ## A309261.P5664382025625012590
+
+`A001222(2^A326834(n))`
+-/
+
+namespace A309261.P5664382025625012590
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A326834 n : ℤ))).toNat
+
+end
+
+end A309261.P5664382025625012590
+
+/-! ## A309261.P13988403172250215955
+
+`A326834(n)%A000664(n)`
+-/
+
+namespace A309261.P13988403172250215955
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A326834 n) (A000664 n)
+
+end
+
+end A309261.P13988403172250215955
 
 /-!
 # A309263: Terms of A140110 that are not divisible by 6.

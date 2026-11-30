@@ -89,6 +89,7 @@ import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
+import Seq.B011.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -5187,6 +5188,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A322566.P1872089064328356094
+
+/-!
+# A322568: Integers k such that the least prime factor of 2^k - 1 is not in A122094.
+
+The programs for A322568, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322568.P12763920930198235215
+
+`A350381(A076084(n+1))`
+-/
+
+namespace A322568.P12763920930198235215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350381 (A076084 (n + 1)).toNat
+
+end
+
+end A322568.P12763920930198235215
+
+/-! ## A322568.P5449981588928237671
+
+`A350381(n+1)%A292559(3*(n+1))`
+-/
+
+namespace A322568.P5449981588928237671
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A350381 (n + 1)) (A292559 (3 * (n + 1)))
+
+end
+
+end A322568.P5449981588928237671
+
+/-! ## A322568.P17212884460786665783
+
+`A350381(n+1)+A010054(A275918(n))`
+-/
+
+namespace A322568.P17212884460786665783
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350381 (n + 1) + A010054 (A275918 n).toNat
+
+end
+
+end A322568.P17212884460786665783
 
 /-!
 # A322569: a(n)=x is the least integer such that gcd(sigma(x), sigma(x+1)) = 2*n.

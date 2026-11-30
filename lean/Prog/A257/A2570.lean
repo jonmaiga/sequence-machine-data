@@ -1611,7 +1611,7 @@ end A257019
 /-!
 # A257020: Numbers whose quarter-square representation consists of three terms.
 
-The programs for A257020, the canonical program `A257020.P12343170561729900275` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257020 has offset 1).
+The programs for A257020, the canonical program `A257020.P12343170561729900275` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257020 has offset 1).
 
 The definition of A257020 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1765,7 +1765,7 @@ end A257020
 
 `eq[2, A001285(A055087(A055087(n)))]`
 
-The canonical program, it is in `Seq.B004.C002`.
+The canonical program, it is in `Seq.B004.C003`.
 -/
 
 namespace A257020
@@ -5189,7 +5189,7 @@ end A257057
 /-!
 # A257058: Numbers k such that (# squares) > (# nonsquares) in the quarter-squares representation of k.
 
-The programs for A257058, the canonical program `A257058.P2344251684287182145` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257058 has offset 1).
+The programs for A257058, the canonical program `A257058.P2344251684287182145` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257058 has offset 1).
 
 The definition of A257058 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5198,7 +5198,7 @@ The definition of A257058 is `conjectured`: the Lean definition is a formula tha
 
 `comp[∪[A257056(n+1), A257057(n+1)]]`
 
-The canonical program, it is in `Seq.B004.C002`.
+The canonical program, it is in `Seq.B004.C003`.
 -/
 
 namespace A257058

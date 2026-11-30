@@ -85,7 +85,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -2838,6 +2837,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A363439.P284117035372502806
+
+/-!
+# A363440: G.f. satisfies A(x) = exp( Sum_{k>=1} A(x^k) * (4*x)^k/k ).
+
+The programs for A363440, there is no canonical definition to state claims against.
+-/
+
+/-! ## A363440.P11615710791462540470
+
+`A245092(A000079(n)*A150843(n))`
+-/
+
+namespace A363440.P11615710791462540470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A000079 n * A150843 n).toNat
+
+end
+
+end A363440.P11615710791462540470
 
 /-!
 # A363441: G.f. satisfies A(x) = exp( Sum_{k>=1} (-1)^(k+1) * A(x^k) * (2*x)^k/k ).

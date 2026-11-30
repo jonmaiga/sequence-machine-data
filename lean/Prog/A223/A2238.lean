@@ -82,6 +82,45 @@ end
 end A223800.P16839092328245001439
 
 /-!
+# A223801: T(n,k)=Number of nXk 0..3 arrays with rows and antidiagonals unimodal.
+
+The programs for A223801, there is no canonical definition to state claims against.
+-/
+
+/-! ## A223801.P1611231155721918596
+
+`A223876(A084192(∑[n]))`
+-/
+
+namespace A223801.P1611231155721918596
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A223876 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A223801.P1611231155721918596
+
+/-! ## A223801.P9908741253621357845
+
+`A004182(A223876(n+1))`
+-/
+
+namespace A223801.P9908741253621357845
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004182 (A223876 (n + 1)).toNat
+
+end
+
+end A223801.P9908741253621357845
+
+/-!
 # A223802: Number of 3Xn 0..3 arrays with rows and antidiagonals unimodal.
 
 The programs for A223802, there is no canonical definition to state claims against.

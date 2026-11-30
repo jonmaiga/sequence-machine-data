@@ -7471,6 +7471,57 @@ end
 end A276371.P11937796173681004818
 
 /-!
+# A276372: Numbers n such that, in the prime factorization of n, the list of the exponents is a rotation of the list of the prime factors.
+
+The programs for A276372, there is no canonical definition to state claims against.
+-/
+
+/-! ## A276372.P1805668178036484452
+
+`A122406(A052040(n+1))%A228421(n+1)`
+-/
+
+namespace A276372.P1805668178036484452
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A122406 (A052040 (n + 1)).toNat) (A228421 (n + 1))
+
+end
+
+end A276372.P1805668178036484452
+
+/-! ## A276372.P18086737222731241076
+
+`A122406(A061487(n+1)%A353347(2*n+3))`
+-/
+
+namespace A276372.P18086737222731241076
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122406 (Int.tmod (A061487 (n + 1)) (A353347 (2 * n + 3))).toNat
+
+end
+
+end A276372.P18086737222731241076
+
+/-! ## A276372.P2906812486275598728
+
+`A122406(A061487(n+1))%A231293(3*n+5)`
+-/
+
+namespace A276372.P2906812486275598728
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A122406 (A061487 (n + 1)).toNat) (A231293 (3 * n + 5))
+
+end
+
+end A276372.P2906812486275598728
+
+/-!
 # A276373: Least k such that phi(k*n-1) = phi(k*n+1), or -1 if no such k exists.
 
 The programs for A276373, there is no canonical definition to state claims against.

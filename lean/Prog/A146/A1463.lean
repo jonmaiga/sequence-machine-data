@@ -10378,6 +10378,27 @@ end
 end A146368.P15877759132533410801
 
 /-!
+# A146369: Number of n X n binary arrays symmetric about both diagonal and antidiagonal with all ones connected only in a 0100-1111-0010 pattern in any orientation.
+
+The programs for A146369, there is no canonical definition to state claims against.
+-/
+
+/-! ## A146369.P10068075351684786211
+
+`A146377(A043317(n+1))`
+-/
+
+namespace A146369.P10068075351684786211
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146377 (A043317 (n + 1)).toNat
+
+end
+
+end A146369.P10068075351684786211
+
+/-!
 # A146370: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 0100-1111-0010 pattern in any orientation.
 
 The programs for A146370, there is no canonical definition to state claims against.
@@ -11120,6 +11141,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146397.P2643555187843910271
+
+/-!
+# A146398: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1000-1111-0010 pattern in any orientation.
+
+The programs for A146398, there is no canonical definition to state claims against.
+-/
+
+/-! ## A146398.P12456858407181742891
+
+`A000026(A146406(n+1))`
+-/
+
+namespace A146398.P12456858407181742891
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000026 (A146406 (n + 1)).toNat
+
+end
+
+end A146398.P12456858407181742891
+
+/-! ## A146398.P7410962634047639043
+
+`A146406(A002998(n)+1)`
+-/
+
+namespace A146398.P7410962634047639043
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146406 (A002998 n + 1).toNat
+
+end
+
+end A146398.P7410962634047639043
 
 /-!
 # A146399: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 1000-1111-0010 pattern in any orientation.

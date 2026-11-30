@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -87,6 +88,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -99,6 +101,10 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A137600: Numbers n such that sigma(sigma(n))-phi(phi(n)) = 3n.
@@ -7021,6 +7027,12 @@ namespace A137687
 /-- `A081399(n)-A137686(n)` -/
 def P10804638588007714536.Spec : Prop :=
   ∀ n, P10804638588007714536.a n = A137687 n
+
+theorem P10804638588007714536.correct : P10804638588007714536.Spec := by
+  intro n
+  simp only [A137687, Nat.add_sub_cancel, A137687.P10804638588007714536.a, A137687.P10130203708334766371.a, A081399, A081399.P317381506345155066.f1, A081399.P317381506345155066.a, A137686, A137686.P2137066375668895625.a, A111284, A111284.P6756907759956307917.a, A252736, A252736.P15775683899725067382.a, A080791, A080791.P6131873509789506769.a, A243071, A243071.P12484383641158862297.a, A007814, A007814.P13537437864234730737.a, A036987, A036987.P1789601236562705309.a, A122111, A122111.P18124015185857335041.a, A253566, A253566.P9103107584596957047.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A137687
 

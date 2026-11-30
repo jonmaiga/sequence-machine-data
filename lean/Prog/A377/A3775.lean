@@ -70,6 +70,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -2713,6 +2714,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A377541.P13556082555082606333
+
+/-!
+# A377543: a(n) = least prime > a(n - 1)*a(n - 3)/a(n - 2), with a(1) = 2, a(2) = 3, a(3) = 5.
+
+The programs for A377543, there is no canonical definition to state claims against.
+-/
+
+/-! ## A377543.P16930404440974756575
+
+`A000040(∑[A160427(3*n+1)%2])`
+-/
+
+namespace A377543.P16930404440974756575
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A160427 (3 * n + 1)) 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000040 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A377543.P16930404440974756575
+
+/-! ## A377543.P6260812490255191198
+
+`A000040(A004525(n+3))%A001770(2*n+3)`
+-/
+
+namespace A377543.P6260812490255191198
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000040 (A004525 (n + 3)).toNat) (A001770 (2 * n + 3))
+
+end
+
+end A377543.P6260812490255191198
+
+/-! ## A377543.P13283587336043934230
+
+`A000040(A004525(n+3))%A333543(n+3)`
+-/
+
+namespace A377543.P13283587336043934230
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000040 (A004525 (n + 3)).toNat) (A333543 (n + 3))
+
+end
+
+end A377543.P13283587336043934230
 
 /-!
 # A377544: a(n) = least prime > (5/3)*a(n - 1)*a(n - 3)/a(n - 2), with a(1) = 2, a(2) = 3, a(3) = 5.

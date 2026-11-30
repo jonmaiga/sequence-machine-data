@@ -11346,6 +11346,87 @@ end
 end A083247.P6966796360958729576
 
 /-!
+# A083248: Numbers k such that A045763(k) > A000010(k) > A000005(k).
+
+The programs for A083248, there is no canonical definition to state claims against.
+-/
+
+/-! ## A083248.P10683012926007812164
+
+`A076771(n+4)+A000007(A050531(n))`
+-/
+
+namespace A083248.P10683012926007812164
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076771 (n + 4) + A000007 (A050531 n).toNat
+
+end
+
+end A083248.P10683012926007812164
+
+/-! ## A083248.P11165072667129988039
+
+`A076771(n+4)+A000038(A325951(n))`
+-/
+
+namespace A083248.P11165072667129988039
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076771 (n + 4) + A000038 (A325951 n).toNat
+
+end
+
+end A083248.P11165072667129988039
+
+/-! ## A083248.P8989074832183829945
+
+`A076771(n+4)%A001235(A005915(n))`
+-/
+
+namespace A083248.P8989074832183829945
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A076771 (n + 4)) (A001235 (A005915 n).toNat)
+
+end
+
+end A083248.P8989074832183829945
+
+/-! ## A083248.P8753493858850780706
+
+`A000035(A229521(n+3))*A076771(n+4)`
+-/
+
+namespace A083248.P8753493858850780706
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A229521 (n + 3)).toNat * A076771 (n + 4)
+
+end
+
+end A083248.P8753493858850780706
+
+/-! ## A083248.P10749389370710510582
+
+`A076771(n+4)%A080557(n+3)²`
+-/
+
+namespace A083248.P10749389370710510582
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A076771 (n + 4)) (A080557 (n + 3) ^ 2)
+
+end
+
+end A083248.P10749389370710510582
+
+/-!
 # A083249: Numbers k with A045763(k) = k + 1 - d(k) - phi(k) < d(k) < phi(k).
 
 The programs for A083249, there is no canonical definition to state claims against.

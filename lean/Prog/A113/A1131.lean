@@ -8915,3 +8915,87 @@ def P6654641601427652297.Spec : Prop :=
 
 end A113196
 
+/-!
+# A113197: Positive integers sorted by rote weight, rote height and rote quench.
+
+The programs for A113197, there is no canonical definition to state claims against.
+-/
+
+/-! ## A113197.P9101532377125451424
+
+`A113199(n+1)%p?[floor((2/acot(2*n))²)-n²]`
+-/
+
+namespace A113197.P9101532377125451424
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(2 / SequenceMachineLib.acot (2 * n : ℝ)) ^ 2⌋ - (n ^ 2 : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A113199 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A113197.P9101532377125451424
+
+/-! ## A113197.P17869803113836217336
+
+`A113199(n-A163961(2*n+3))`
+-/
+
+namespace A113197.P17869803113836217336
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113199 ((n : ℤ) - A163961 (2 * n + 3)).toNat
+
+end
+
+end A113197.P17869803113836217336
+
+/-! ## A113197.P9196023962024931634
+
+`A113199(n+1)%A332366(n+2)`
+-/
+
+namespace A113197.P9196023962024931634
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A113199 (n + 1)) (A332366 (n + 2))
+
+end
+
+end A113197.P9196023962024931634
+
+/-! ## A113197.P16004279271215564681
+
+`lcm(A113199(n+1), A163961(2*n+3))`
+-/
+
+namespace A113197.P16004279271215564681
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A113199 (n + 1)) (A163961 (2 * n + 3))
+
+end
+
+end A113197.P16004279271215564681
+
+/-! ## A113197.P8051411934026171505
+
+`A113199(n+1)^A133687(A133687(n))`
+-/
+
+namespace A113197.P8051411934026171505
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A113199 (n + 1) : ℚ) ^ (A133687 (A133687 n).toNat : ℤ)
+
+end
+
+end A113197.P8051411934026171505
+

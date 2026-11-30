@@ -7,6 +7,7 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C010
+import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C018
 import Seq.B000.C020
@@ -20,6 +21,7 @@ import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
@@ -30,6 +32,8 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C013
@@ -58,6 +62,7 @@ import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -1424,6 +1429,165 @@ def P1341536653014124917.Spec : Prop :=
 end A399833
 
 /-!
+# A399834: The sum of divisors d of n such that gcud(d, n/d) is squarefree, where gcud is the greatest common unitary divisor.
+
+The programs for A399834, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399834.P17053162388430061733
+
+`A399837(n+1)%A215420(n+1)`
+-/
+
+namespace A399834.P17053162388430061733
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A399837 (n + 1)) (A215420 (n + 1))
+
+end
+
+end A399834.P17053162388430061733
+
+/-! ## A399834.P6148568517323637377
+
+`A399837(1+n)+A000007(A325828(n))`
+-/
+
+namespace A399834.P6148568517323637377
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399837 (1 + n) + A000007 (A325828 n).toNat
+
+end
+
+end A399834.P6148568517323637377
+
+/-! ## A399834.P6556468269572392802
+
+`A399837(n+1)+A240467(A032532(n+1))`
+-/
+
+namespace A399834.P6556468269572392802
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399837 (n + 1) + A240467 (A032532 (n + 1)).toNat
+
+end
+
+end A399834.P6556468269572392802
+
+/-! ## A399834.P14412208348669178405
+
+`A008480(A380884(n+1))*A399837(n+1)`
+-/
+
+namespace A399834.P14412208348669178405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008480 (A380884 (n + 1)).toNat * A399837 (n + 1)
+
+end
+
+end A399834.P14412208348669178405
+
+/-! ## A399834.P1470220300207913898
+
+`A399837(n+1)+A240467(A179972(n+4))`
+-/
+
+namespace A399834.P1470220300207913898
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399837 (n + 1) + A240467 (A179972 (n + 4)).toNat
+
+end
+
+end A399834.P1470220300207913898
+
+/-! ## A399834.P14079441658793398441
+
+`A399837(n+1)+A000007(A134059(2*n+1))`
+-/
+
+namespace A399834.P14079441658793398441
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399837 (n + 1) + A000007 (A134059 (2 * n + 1)).toNat
+
+end
+
+end A399834.P14079441658793398441
+
+/-! ## A399834.P11860811012657335773
+
+`A399837(n+1)+A000007(A049794(2*n+3))`
+-/
+
+namespace A399834.P11860811012657335773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399837 (n + 1) + A000007 (A049794 (2 * n + 3)).toNat
+
+end
+
+end A399834.P11860811012657335773
+
+/-! ## A399834.P9618708644396215122
+
+`A399837(n+1)+A000007(A243631(n))`
+-/
+
+namespace A399834.P9618708644396215122
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399837 (n + 1) + A000007 (A243631 n).toNat
+
+end
+
+end A399834.P9618708644396215122
+
+/-! ## A399834.P843176401805482715
+
+`A001221(A295511(n+1))*A399837(n+1)`
+-/
+
+namespace A399834.P843176401805482715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A295511 (n + 1)).toNat * A399837 (n + 1)
+
+end
+
+end A399834.P843176401805482715
+
+/-! ## A399834.P988822674514407282
+
+`A003986(∑{#}[A399837(n+1), #])`
+-/
+
+namespace A399834.P988822674514407282
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399837 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003986 (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A399834.P988822674514407282
+
+/-!
 # A399835: The sum of divisors d of n such that gcud(d, n/d) is a powerful number (A001694), where gcud is the greatest common unitary divisor.
 
 The programs for A399835, the canonical program `A399835.P11381840255084056267` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A399835 has offset 1).
@@ -1472,6 +1636,246 @@ def P9892477452123573056.Spec : Prop :=
   ∀ n, P9892477452123573056.a n = (A399835 (n + 1) : ℚ)
 
 end A399835
+
+/-!
+# A399836: The sum of divisors d of n such that gcud(d, n/d) is a square, where gcud is the greatest common unitary divisor.
+
+The programs for A399836, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399836.P10191292351090602995
+
+`A399835(n+1)%A101252(A325828(n))`
+-/
+
+namespace A399836.P10191292351090602995
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A399835 (n + 1)) (A101252 (A325828 n).toNat)
+
+end
+
+end A399836.P10191292351090602995
+
+/-! ## A399836.P15536271907699939130
+
+`A399835(n+1)+A240467(A032532(n+1))`
+-/
+
+namespace A399836.P15536271907699939130
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399835 (n + 1) + A240467 (A032532 (n + 1)).toNat
+
+end
+
+end A399836.P15536271907699939130
+
+/-! ## A399836.P8079499875176060168
+
+`A399835(n+1)+A000007(A327111(n+5))`
+-/
+
+namespace A399836.P8079499875176060168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399835 (n + 1) + A000007 (A327111 (n + 5)).toNat
+
+end
+
+end A399836.P8079499875176060168
+
+/-! ## A399836.P4891189065027630426
+
+`A399835(n+1)+A204220(A141856(2*(n+1)))`
+-/
+
+namespace A399836.P4891189065027630426
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399835 (n + 1) + A204220 (A141856 (2 * (n + 1))).toNat
+
+end
+
+end A399836.P4891189065027630426
+
+/-! ## A399836.P423477392490621220
+
+`(A366146(1+n)*A371242(n+1))%A027887(n+1)`
+-/
+
+namespace A399836.P423477392490621220
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A366146 (1 + n) * A371242 (n + 1)) (A027887 (n + 1))
+
+end
+
+end A399836.P423477392490621220
+
+/-! ## A399836.P17665319018932815725
+
+`A000007(A026648(2*(n+1)))+A366146(n+1)*A371242(n+1)`
+-/
+
+namespace A399836.P17665319018932815725
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 (A026648 (2 * (n + 1))).toNat + A366146 (n + 1) * A371242 (n + 1)
+
+end
+
+end A399836.P17665319018932815725
+
+/-! ## A399836.P10952892465956497547
+
+`A399835(n+1)+A240467(A299259(n))`
+-/
+
+namespace A399836.P10952892465956497547
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399835 (n + 1) + A240467 (A299259 n).toNat
+
+end
+
+end A399836.P10952892465956497547
+
+/-! ## A399836.P13860880286439185697
+
+`A054977(A108917(n+3))*A399835(n+1)`
+-/
+
+namespace A399836.P13860880286439185697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A108917 (n + 3)).toNat * A399835 (n + 1)
+
+end
+
+end A399836.P13860880286439185697
+
+/-! ## A399836.P11406178860447595645
+
+`A399835(n+1)+A121373(A271634(n+5))`
+-/
+
+namespace A399836.P11406178860447595645
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399835 (n + 1) + A121373 (A271634 (n + 5)).toNat
+
+end
+
+end A399836.P11406178860447595645
+
+/-! ## A399836.P9095075142024915818
+
+`A399835(n+1)%∑[A300096(3*n+5)]`
+-/
+
+namespace A399836.P9095075142024915818
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300096 (3 * n + 5)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A399835 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A399836.P9095075142024915818
+
+/-!
+# A399838: The sum of divisors d of n such that gcud(d, n/d) is odd, where gcud is the greatest common unitary divisor.
+
+The programs for A399838, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399838.P6104694090861384610
+
+`A400145(A187829(n+1))`
+-/
+
+namespace A399838.P6104694090861384610
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400145 (A187829 (n + 1)).toNat
+
+end
+
+end A399838.P6104694090861384610
+
+/-! ## A399838.P17630482945317987534
+
+`A400145(n+1)+A000122(A010922(n))`
+-/
+
+namespace A399838.P17630482945317987534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400145 (n + 1) + A000122 (A010922 n).toNat
+
+end
+
+end A399838.P17630482945317987534
+
+/-! ## A399838.P15371575878513734275
+
+`A400145(n+1)+A355444(A071879(n))`
+-/
+
+namespace A399838.P15371575878513734275
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400145 (n + 1) + A355444 (A071879 n).toNat
+
+end
+
+end A399838.P15371575878513734275
+
+/-! ## A399838.P290947965532082446
+
+`A400168(A064934(n))+A400145(n+1)`
+-/
+
+namespace A399838.P290947965532082446
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400168 (A064934 n).toNat + A400145 (n + 1)
+
+end
+
+end A399838.P290947965532082446
+
+/-! ## A399838.P5070163090644419197
+
+`A400145(n+1)%A121040(A011782(n))`
+-/
+
+namespace A399838.P5070163090644419197
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A400145 (n + 1)) (A121040 (A011782 n).toNat)
+
+end
+
+end A399838.P5070163090644419197
 
 /-!
 # A399839: The sum of divisors d of n such that gcud(d, n/d) is a power of 2, where gcud is the greatest common unitary divisor.

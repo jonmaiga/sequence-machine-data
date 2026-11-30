@@ -7786,6 +7786,42 @@ end
 end A213279.P14213145603354820219
 
 /-!
+# A213280: Triangle read by rows: T(n,k) (n>=1, 1 <= k <= n) = number of permutations of [1..n] in which none of the cycle lengths are divisible by k.
+
+The programs for A213280, there is no canonical definition to state claims against.
+-/
+
+/-! ## A213280.P6682851154289590530
+
+`A118759(A002262(n)*A293211(n+1))`
+-/
+
+namespace A213280.P6682851154289590530
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A002262 n * A293211 (n + 1)).toNat
+
+end
+
+end A213280.P6682851154289590530
+
+/-! ## A213280.P13059394098504278500
+
+`A000196((A002262(n)*A293211(n+1))²)`
+-/
+
+namespace A213280.P13059394098504278500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 ((A002262 n * A293211 (n + 1)) ^ 2).toNat
+
+end
+
+end A213280.P13059394098504278500
+
+/-!
 # A213282: G.f. satisfies A(x) = G(x/(1-x)^3) where G(x) = 1 + x*G(x)^3 is the g.f. of A001764.
 
 The programs for A213282, the canonical program `A213282.P9962592530736365046` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213282 has offset 0).

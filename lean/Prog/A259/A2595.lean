@@ -105,6 +105,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -6821,6 +6822,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A259564.P10988457572470571238
+
+/-!
+# A259565: a(1) = 1, for n > 1 a(n) = smallest number not already in the sequence such that the arithmetic mean of two neighboring terms is a squarefree number.
+
+The programs for A259565, there is no canonical definition to state claims against.
+-/
+
+/-! ## A259565.P2869237707695203779
+
+`A267299(2*n+1)%record[A136034(2*n+3)]`
+-/
+
+namespace A259565.P2869237707695203779
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A136034 (2 * n + 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A267299 (2 * n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A259565.P2869237707695203779
+
+/-! ## A259565.P3975321441897207020
+
+`A267299(2*n+1)%A002623(A024537(n))`
+-/
+
+namespace A259565.P3975321441897207020
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A267299 (2 * n + 1)) (A002623 (A024537 n).toNat)
+
+end
+
+end A259565.P3975321441897207020
+
+/-! ## A259565.P15003869177627451772
+
+`A267299(2*n+1)+A045763(A138960(n+1))`
+-/
+
+namespace A259565.P15003869177627451772
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A267299 (2 * n + 1) + A045763 (A138960 (n + 1)).toNat
+
+end
+
+end A259565.P15003869177627451772
+
+/-! ## A259565.P7910951195457542784
+
+`A267299(2*n+1)+A010054(A000079(n+2))`
+-/
+
+namespace A259565.P7910951195457542784
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A267299 (2 * n + 1) + A010054 (A000079 (n + 2)).toNat
+
+end
+
+end A259565.P7910951195457542784
+
+/-! ## A259565.P12195492134294140502
+
+`A039963(A326117(n+4))*A267299(2*n+1)`
+-/
+
+namespace A259565.P12195492134294140502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A039963 (A326117 (n + 4)).toNat * A267299 (2 * n + 1)
+
+end
+
+end A259565.P12195492134294140502
 
 /-!
 # A259566: Numbers following gaps in the sequence of base-3 numbers that don't contain 0.

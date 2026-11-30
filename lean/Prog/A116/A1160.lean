@@ -1651,6 +1651,75 @@ end
 end A116026.P13379961621802276463
 
 /-!
+# A116027: Numbers k such that k + phi(k) + phi(phi(k)) is a repdigit.
+
+The programs for A116027, there is no canonical definition to state claims against.
+-/
+
+/-! ## A116027.P10682851519664241270
+
+`A116044(A077168(n))`
+-/
+
+namespace A116027.P10682851519664241270
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116044 (A077168 n).toNat
+
+end
+
+end A116027.P10682851519664241270
+
+/-! ## A116027.P7026988127896139732
+
+`A097449(A116044(n+1))`
+-/
+
+namespace A116027.P7026988127896139732
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097449 (A116044 (n + 1)).toNat
+
+end
+
+end A116027.P7026988127896139732
+
+/-! ## A116027.P12298541554064806260
+
+`record[A116044(A326154(n+2))]`
+-/
+
+namespace A116027.P12298541554064806260
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116044 (A326154 (n + 2)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A116027.P12298541554064806260
+
+/-! ## A116027.P7955996847459190473
+
+`A116044(n+1)%A057469(n+1)`
+-/
+
+namespace A116027.P7955996847459190473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A116044 (n + 1)) (A057469 (n + 1))
+
+end
+
+end A116027.P7955996847459190473
+
+/-!
 # A116028: Numbers k such that k + sigma(k) + sigma(sigma(k)) is a repdigit.
 
 The programs for A116028, there is no canonical definition to state claims against.

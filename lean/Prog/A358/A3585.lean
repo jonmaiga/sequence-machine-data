@@ -16,6 +16,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -98,6 +99,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 
 set_option linter.unusedSimpArgs false
@@ -617,6 +619,27 @@ def P4081805272225719165.Spec : Prop :=
   ∀ n, P4081805272225719165.a n = (A358504 n : ℚ)
 
 end A358504
+
+/-!
+# A358505: Binary encoding of the n-th standard ordered rooted tree.
+
+The programs for A358505, there is no canonical definition to state claims against.
+-/
+
+/-! ## A358505.P4264415323493347791
+
+`A125974(A125974(A014486(A126315(n))))`
+-/
+
+namespace A358505.P4264415323493347791
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125974 (A125974 (A014486 (A126315 n).toNat).toNat).toNat
+
+end
+
+end A358505.P4264415323493347791
 
 /-!
 # A358507: Sorted list of positions of first appearances in the sequence counting permutations of Matula-Goebel trees (A206487).
@@ -4448,6 +4471,12 @@ namespace A358552
 def P3649226962539832574.Spec : Prop :=
   ∀ n, P3649226962539832574.a n = A358552 (n + 1)
 
+theorem P3649226962539832574.correct : P3649226962539832574.Spec := by
+  intro n
+  simp only [A358552, Nat.add_sub_cancel, A358552.P3649226962539832574.a, A358552.P818502783784525105.a, A003963, A003963.P6853423646423809573.a, A109082, A109082.P2849542924064461301.a, A156552, A156552.P8999755264744801691.a, A243499, A243499.P13821279400790425584.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A023416, A023416.P8124303482289229133.a, A052126, A052126.P1944428405920482243.a, A053645, A053645.P13234994043849603743.a, A061395, A061395.P8431317036300486107.a, A000120, A000120.P2816527436160941581.a, A006530, A006530.P7497384957521200611.a, A029837, A029837.P1050578713049589.a, A070939, A070939.P14677302147902843740.a, A087207, A087207.P11502774318173954539.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A358552
 
 /-! ## A358552.P6916209163615833139
@@ -4470,6 +4499,12 @@ namespace A358552
 /-- `A061775(n+1)-A358729(n+1)` -/
 def P6916209163615833139.Spec : Prop :=
   ∀ n, P6916209163615833139.a n = A358552 (n + 1)
+
+theorem P6916209163615833139.correct : P6916209163615833139.Spec := by
+  intro n
+  simp only [A358552, Nat.add_sub_cancel, A358552.P6916209163615833139.a, A358552.P818502783784525105.a, A003963, A003963.P6853423646423809573.a, A061775, A061775.P427790365559022256.a, A358729, A358729.P14469414811249503562.a, A109082, A109082.P2849542924064461301.a, A156552, A156552.P8999755264744801691.a, A196050, A196050.P11943135614677890186.a, A243499, A243499.P13821279400790425584.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A023416, A023416.P8124303482289229133.a, A052126, A052126.P1944428405920482243.a, A053645, A053645.P13234994043849603743.a, A061395, A061395.P8431317036300486107.a, A366385, A366385.P9857088472437292857.a, A000120, A000120.P2816527436160941581.a, A006530, A006530.P7497384957521200611.a, A029837, A029837.P1050578713049589.a, A070939, A070939.P14677302147902843740.a, A087207, A087207.P11502774318173954539.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A358552
 
@@ -4581,6 +4616,12 @@ namespace A358552
 /-- `A196050(n+1)+1-A358729(n+1)` -/
 def P5700579727014905198.Spec : Prop :=
   ∀ n, P5700579727014905198.a n = A358552 (n + 1)
+
+theorem P5700579727014905198.correct : P5700579727014905198.Spec := by
+  intro n
+  simp only [A358552, Nat.add_sub_cancel, A358552.P5700579727014905198.a, A358552.P818502783784525105.a, A003963, A003963.P6853423646423809573.a, A196050, A196050.P11943135614677890186.a, A358729, A358729.P14469414811249503562.a, A109082, A109082.P2849542924064461301.a, A156552, A156552.P8999755264744801691.a, A243499, A243499.P13821279400790425584.a, A366385, A366385.P9857088472437292857.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A023416, A023416.P8124303482289229133.a, A052126, A052126.P1944428405920482243.a, A053645, A053645.P13234994043849603743.a, A061395, A061395.P8431317036300486107.a, A000120, A000120.P2816527436160941581.a, A006530, A006530.P7497384957521200611.a, A029837, A029837.P1050578713049589.a, A070939, A070939.P14677302147902843740.a, A087207, A087207.P11502774318173954539.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A358552
 
@@ -5909,6 +5950,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358572.P1441072194356175456
+
+/-!
+# A358573: a(n) = smallest prime p such that q, r and s are all prime, where q = p + 2*(2*n + 1), r = (p - 2*n - 1)/2, and s = (q + 2*n + 1)/2.
+
+The programs for A358573, there is no canonical definition to state claims against.
+-/
+
+/-! ## A358573.P5998332234606620103
+
+`A092792(n+6)+A000035(A002023(n))`
+-/
+
+namespace A358573.P5998332234606620103
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092792 (n + 6) + A000035 (A002023 n).toNat
+
+end
+
+end A358573.P5998332234606620103
+
+/-! ## A358573.P867858825384646392
+
+`or(A092248(A092803(n)), A092792(n+6))`
+-/
+
+namespace A358573.P867858825384646392
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A092248 (A092803 n).toNat) (A092792 (n + 6))
+
+end
+
+end A358573.P867858825384646392
 
 /-!
 # A358574: Triangle read by rows: T(n,k) is the number of vertices formed when n points are placed along each edge of a square that divide the edges into n+1 equal parts and a line is continuously drawn from the current point to that k points, 2 <= k <= 2*n, counterclockwise around the square until the starting point is again reached.

@@ -1761,6 +1761,90 @@ end
 end A240620.P4508894194650344092
 
 /-!
+# A240623: Prime numbers n such that replacing each digit d in the decimal expansion of n with d^d produces a prime. Zeros are allowed with the convention 0^0 = 1.
+
+The programs for A240623, there is no canonical definition to state claims against.
+-/
+
+/-! ## A240623.P14902109923494115415
+
+`record[A240624(A161904(n+1))]`
+-/
+
+namespace A240623.P14902109923494115415
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240624 (A161904 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A240623.P14902109923494115415
+
+/-! ## A240623.P16939737271913544215
+
+`A225530(A240624(n+1))+1`
+-/
+
+namespace A240623.P16939737271913544215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225530 (A240624 (n + 1)).toNat + 1
+
+end
+
+end A240623.P16939737271913544215
+
+/-! ## A240623.P10628847414585609401
+
+`A240624(n+1)%A331011(2*(n+2))`
+-/
+
+namespace A240623.P10628847414585609401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A240624 (n + 1)) (A331011 (2 * (n + 2)))
+
+end
+
+end A240623.P10628847414585609401
+
+/-! ## A240623.P11315560215123805580
+
+`A240624(n+1)+A000007(A089408(n))`
+-/
+
+namespace A240623.P11315560215123805580
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240624 (n + 1) + A000007 (A089408 n).toNat
+
+end
+
+end A240623.P11315560215123805580
+
+/-! ## A240623.P2414957622612794915
+
+`A240624(n+1)+A000007(A107719(n))`
+-/
+
+namespace A240623.P2414957622612794915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240624 (n + 1) + A000007 (A107719 n).toNat
+
+end
+
+end A240623.P2414957622612794915
+
+/-!
 # A240624: Prime numbers n such that replacing each digit d in the decimal expansion of n with d^d produces a prime. Zeros are not allowed.
 
 The programs for A240624, there is no canonical definition to state claims against.

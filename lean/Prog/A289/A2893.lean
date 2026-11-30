@@ -79,12 +79,10 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -5474,6 +5472,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289378.P2171204003301520499
+
+/-!
+# A289380: Number of 10-digit numbers whose sum of digits is n.
+
+The programs for A289380, there is no canonical definition to state claims against.
+-/
+
+/-! ## A289380.P1352930837694123214
+
+`(C(n+9, 9)-C(n, 9))^∑[A228677(n)]`
+-/
+
+namespace A289380.P1352930837694123214
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228677 (n + 10)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((Nat.choose (n + 9) 9 : ℤ) - (Nat.choose n 9 : ℤ) : ℚ) ^ (∑ j ∈ Finset.range (n + 1), f1 j : ℤ)
+
+end
+
+end A289380.P1352930837694123214
 
 /-!
 # A289381: a(n) = numerator of Sum_{k=1..n} 1/(2*k-1)!!.

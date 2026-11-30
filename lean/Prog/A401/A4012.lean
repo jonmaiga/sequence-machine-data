@@ -14,6 +14,7 @@ import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C042
 import Seq.B000.C045
@@ -67,14 +68,13 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -2789,6 +2789,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A401283.P17912529797142563378
+
+/-!
+# A401284: Triangle read by rows: T(n,k) is the number of nonisomorphic n X k binary matrices with all column sums 2 and row sums at most 2, under row and column permutations.
+
+The programs for A401284, there is no canonical definition to state claims against.
+-/
+
+/-! ## A401284.P10955753101068157263
+
+`A212831(A292745(n))%A112633(n+1)`
+-/
+
+namespace A401284.P10955753101068157263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A212831 (A292745 n).toNat) (A112633 (n + 1))
+
+end
+
+end A401284.P10955753101068157263
 
 /-!
 # A401285: Number of nonempty convex vertex sets in the n X n black bishop graph.

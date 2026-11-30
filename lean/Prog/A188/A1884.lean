@@ -7168,6 +7168,57 @@ end
 end A188465.P10784285863825592948
 
 /-!
+# A188466: Numbers n such that lambda(n) = lambda(n + lambda(n)).
+
+The programs for A188466, there is no canonical definition to state claims against.
+-/
+
+/-! ## A188466.P17960126936831401888
+
+`A074465(A000079(n))*A277127(A185165(n+1))`
+-/
+
+namespace A188466.P17960126936831401888
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074465 (A000079 n).toNat * A277127 (A185165 (n + 1)).toNat
+
+end
+
+end A188466.P17960126936831401888
+
+/-! ## A188466.P4510331043370413320
+
+`A277127(A185165(n+1))^A056926(A051873(n))`
+-/
+
+namespace A188466.P4510331043370413320
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A277127 (A185165 (n + 1)).toNat : ℚ) ^ (A056926 (A051873 n).toNat : ℤ)
+
+end
+
+end A188466.P4510331043370413320
+
+/-! ## A188466.P15292105551584975223
+
+`A277127(A185165(n+1)%A346694(3*n+1))`
+-/
+
+namespace A188466.P15292105551584975223
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A277127 (Int.tmod (A185165 (n + 1)) (A346694 (3 * n + 1))).toNat
+
+end
+
+end A188466.P15292105551584975223
+
+/-!
 # A188467: [4r]-[nr]-[4r-nr], where r=(1+sqrt(5))/2 and [.]=floor.
 
 The programs for A188467, the canonical program `A188467.P12427925613613652829` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188467 has offset 1).

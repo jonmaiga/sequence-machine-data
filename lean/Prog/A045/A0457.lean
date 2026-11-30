@@ -17560,6 +17560,110 @@ end
 end A045789.P3471907670673287622
 
 /-!
+# A045790: Three-dimensional simplices of determinant n.
+
+The programs for A045790, there is no canonical definition to state claims against.
+-/
+
+/-! ## A045790.P16008592620583381430
+
+`C(A159842(n+1), ceil(n/63))`
+-/
+
+namespace A045790.P16008592620583381430
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A159842 (n + 1)).toNat ⌈(n : ℚ) / 63⌉.toNat
+
+end
+
+end A045790.P16008592620583381430
+
+/-! ## A045790.P9480226227192489873
+
+`A159842(A296765(n+1))`
+-/
+
+namespace A045790.P9480226227192489873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A159842 (A296765 (n + 1)).toNat
+
+end
+
+end A045790.P9480226227192489873
+
+/-! ## A045790.P10499525978355125532
+
+`A159842(n+1)^A178489(n)`
+-/
+
+namespace A045790.P10499525978355125532
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A159842 (n + 1) : ℚ) ^ (A178489 n : ℤ)
+
+end
+
+end A045790.P10499525978355125532
+
+/-! ## A045790.P10298655017438237783
+
+`or(A025469(n), A159842(n+1))`
+-/
+
+namespace A045790.P10298655017438237783
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A025469 n) (A159842 (n + 1))
+
+end
+
+end A045790.P10298655017438237783
+
+/-! ## A045790.P10832121445748151759
+
+`A159842(n+1)+char[A054267(n)]`
+-/
+
+namespace A045790.P10832121445748151759
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054267 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A159842 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A045790.P10832121445748151759
+
+/-! ## A045790.P4194899776873069136
+
+`A159842(n+1)+char[A075938(n)]`
+-/
+
+namespace A045790.P4194899776873069136
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075938 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A159842 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A045790.P4194899776873069136
+
+/-!
 # A045791: Squares with initial digit '7'.
 
 The programs for A045791, there is no canonical definition to state claims against.

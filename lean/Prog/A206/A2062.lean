@@ -1624,6 +1624,45 @@ def P16768811122674400527.Spec : Prop :=
 end A206224
 
 /-!
+# A206225: Numbers j such that the numbers Phi(j, m) are in sorted order for any integer m >= 2, where Phi(k, x) is the k-th cyclotomic polynomial.
+
+The programs for A206225, there is no canonical definition to state claims against.
+-/
+
+/-! ## A206225.P11762578089698008078
+
+`∑{e}[2^A208507(n+1), #]`
+-/
+
+namespace A206225.P11762578089698008078
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (A208507 (n + 1) : ℤ)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (SequenceMachineLib.roundAway (f1 n)).natAbs, Nat.factorization (SequenceMachineLib.roundAway (f1 n)).natAbs p
+
+end
+
+end A206225.P11762578089698008078
+
+/-! ## A206225.P16295839250314733123
+
+`A208507(A043318(n+1))`
+-/
+
+namespace A206225.P16295839250314733123
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A208507 (A043318 (n + 1)).toNat
+
+end
+
+end A206225.P16295839250314733123
+
+/-!
 # A206226: Number of partitions of n^2 into parts not greater than n.
 
 The programs for A206226, the canonical program `A206226.P9648194887520321505` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A206226 has offset 0).

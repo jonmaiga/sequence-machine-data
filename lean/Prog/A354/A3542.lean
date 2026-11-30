@@ -5172,6 +5172,42 @@ end
 end A354286.P16705183657753276959
 
 /-!
+# A354288: Expansion of e.g.f. (1 + x)^(2/(1 - 2 * log(1+x))).
+
+The programs for A354288, there is no canonical definition to state claims against.
+-/
+
+/-! ## A354288.P7062135814987718396
+
+`A182525(A305079(3*a(n-1)))` with `a(0)=1`
+-/
+
+namespace A354288.P7062135814987718396
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A182525 (A305079 (3 * a (n - 1)).toNat).toNat
+
+end
+
+end A354288.P7062135814987718396
+
+/-! ## A354288.P11051210584771569540
+
+`A182525(n)+A000007(A034430(n))`
+-/
+
+namespace A354288.P11051210584771569540
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182525 n + A000007 (A034430 n).toNat
+
+end
+
+end A354288.P11051210584771569540
+
+/-!
 # A354289: Expansion of e.g.f. (1 + x)^(3/(1 - 3 * log(1+x))).
 
 The programs for A354289, there is no canonical definition to state claims against.

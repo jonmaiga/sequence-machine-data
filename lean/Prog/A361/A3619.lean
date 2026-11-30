@@ -1923,6 +1923,162 @@ end
 end A361932.P7209478737807286913
 
 /-!
+# A361933: Lexicographically earliest sequence of positive integers such that no three terms a(j), a(j+k), a(j+2k) (for any j and k) form an arithmetic progression in any order.
+
+The programs for A361933, there is no canonical definition to state claims against.
+-/
+
+/-! ## A361933.P6742102010358105254
+
+`and(A141311(n+1), A381629(n+1))`
+-/
+
+namespace A361933.P6742102010358105254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A141311 (n + 1)) (A381629 (n + 1))
+
+end
+
+end A361933.P6742102010358105254
+
+/-! ## A361933.P369509242085397586
+
+`A381629(n+1)%(A028335(n+1)+1)`
+-/
+
+namespace A361933.P369509242085397586
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A381629 (n + 1)) (A028335 (n + 1) + 1)
+
+end
+
+end A361933.P369509242085397586
+
+/-! ## A361933.P14316881946668588926
+
+`A381629(n+1)%A090918(A123690(n))`
+-/
+
+namespace A361933.P14316881946668588926
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A381629 (n + 1)) (A090918 (A123690 n).toNat)
+
+end
+
+end A361933.P14316881946668588926
+
+/-! ## A361933.P16404357787973802364
+
+`A381629(1+n)%A190274(A136624(n))`
+-/
+
+namespace A361933.P16404357787973802364
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A381629 (1 + n)) (A190274 (A136624 n).toNat)
+
+end
+
+end A361933.P16404357787973802364
+
+/-! ## A361933.P18364795719243103640
+
+`gcd(A002448(A001107(n)), A381629(n+1))`
+-/
+
+namespace A361933.P18364795719243103640
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A002448 (A001107 n).toNat) (A381629 (n + 1))
+
+end
+
+end A361933.P18364795719243103640
+
+/-! ## A361933.P1572766211113932923
+
+`A381629(n+1)+A000007(A181484(n+2))`
+-/
+
+namespace A361933.P1572766211113932923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381629 (n + 1) + A000007 (A181484 (n + 2)).toNat
+
+end
+
+end A361933.P1572766211113932923
+
+/-! ## A361933.P378566459298716721
+
+`A381629(n+1)%A338909(n+5)`
+-/
+
+namespace A361933.P378566459298716721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A381629 (n + 1)) (A338909 (n + 5))
+
+end
+
+end A361933.P378566459298716721
+
+/-! ## A361933.P1397331528021642134
+
+`A381629(A000007(4*n²)+n+1)`
+-/
+
+namespace A361933.P1397331528021642134
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381629 (A000007 (4 * n ^ 2) + (n : ℤ) + 1).toNat
+
+end
+
+end A361933.P1397331528021642134
+
+/-! ## A361933.P17306748003759400265
+
+`A381629(n+1)+A000007(A173122(n))`
+-/
+
+namespace A361933.P17306748003759400265
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381629 (n + 1) + A000007 (A173122 n).toNat
+
+end
+
+end A361933.P17306748003759400265
+
+/-! ## A361933.P16341667099932498702
+
+`or(A000007(A002943(n)), A381629(n+1))`
+-/
+
+namespace A361933.P16341667099932498702
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A000007 (A002943 n).toNat) (A381629 (n + 1))
+
+end
+
+end A361933.P16341667099932498702
+
+/-!
 # A361936: Indices of the squares in the sequence of powerful numbers (A001694).
 
 The programs for A361936, the canonical program `A361936.P9667667875036611583` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A361936 has offset 1).

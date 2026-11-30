@@ -95,6 +95,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -915,6 +916,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298307.P2023220567415133402
+
+/-!
+# A298308: Expansion of (9*x^3+9*x+1)^(1/3).
+
+The programs for A298308, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298308.P14081552292457774167
+
+`A382196(n^A353755(n+1))`
+-/
+
+namespace A298308.P14081552292457774167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382196 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A353755 (n + 1) : ℤ))).toNat
+
+end
+
+end A298308.P14081552292457774167
+
+/-! ## A298308.P16660289535184775564
+
+`A382196(n)%A058166(3*n+4)`
+-/
+
+namespace A298308.P16660289535184775564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A382196 n) (A058166 (3 * n + 4))
+
+end
+
+end A298308.P16660289535184775564
+
+/-! ## A298308.P1143361180169362463
+
+`A382196(n)^A228712(18*round(n/18))`
+-/
+
+namespace A298308.P1143361180169362463
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A382196 n : ℚ) ^ (A228712 (18 * SequenceMachineLib.roundAway ((n : ℚ) / 18)).toNat : ℤ)
+
+end
+
+end A298308.P1143361180169362463
+
+/-! ## A298308.P10956874859513859381
+
+`A382196(n)^A382187(18*round(n/18))`
+-/
+
+namespace A298308.P10956874859513859381
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A382196 n : ℚ) ^ (A382187 (18 * SequenceMachineLib.roundAway ((n : ℚ) / 18)).toNat : ℤ)
+
+end
+
+end A298308.P10956874859513859381
 
 /-!
 # A298311: Expansion of Product_{k>=1} 1/((1 - x^(2*k))*(1 - x^(2*k-1))^3).
@@ -6348,6 +6415,42 @@ end
 end A298381.P10143065111590988545
 
 /-!
+# A298382: T(n,k)=Number of nXk 0..1 arrays with every element equal to 0, 2, 3, 5 or 6 king-move adjacent elements, with upper left element zero.
+
+The programs for A298382, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298382.P16201123815311103286
+
+`A299249(n+1)%A099969(n)`
+-/
+
+namespace A298382.P16201123815311103286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A299249 (n + 1)) (A099969 n)
+
+end
+
+end A298382.P16201123815311103286
+
+/-! ## A298382.P7690629485255654320
+
+`A299249(A053878(n+2)!+n)`
+-/
+
+namespace A298382.P7690629485255654320
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299249 (Nat.factorial (A053878 (n + 2)).toNat + n)
+
+end
+
+end A298382.P7690629485255654320
+
+/-!
 # A298383: Number of n X n 0..1 arrays with every element equal to 1, 2, 3, 5 or 6 king-move adjacent elements, with upper left element zero.
 
 The programs for A298383, there is no canonical definition to state claims against.
@@ -6579,6 +6682,87 @@ end
 end A298388.P3650980684823629322
 
 /-!
+# A298389: T(n,k)=Number of nXk 0..1 arrays with every element equal to 1, 2, 3, 5 or 6 king-move adjacent elements, with upper left element zero.
+
+The programs for A298389, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298389.P15273911567341249656
+
+`A059995(10*A299307(n+1))`
+-/
+
+namespace A298389.P15273911567341249656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059995 (10 * A299307 (n + 1)).toNat
+
+end
+
+end A298389.P15273911567341249656
+
+/-! ## A298389.P10241805230987952579
+
+`A076310(10*A299307(n+1))`
+-/
+
+namespace A298389.P10241805230987952579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076310 (10 * A299307 (n + 1)).toNat
+
+end
+
+end A298389.P10241805230987952579
+
+/-! ## A298389.P562677835131054369
+
+`A076311(10*A299307(n+1))`
+-/
+
+namespace A298389.P562677835131054369
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076311 (10 * A299307 (n + 1)).toNat
+
+end
+
+end A298389.P562677835131054369
+
+/-! ## A298389.P11523053256088818946
+
+`A076312(10*A299307(n+1))`
+-/
+
+namespace A298389.P11523053256088818946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076312 (10 * A299307 (n + 1)).toNat
+
+end
+
+end A298389.P11523053256088818946
+
+/-! ## A298389.P13220036779659883692
+
+`A106611(10*A299307(n+1))`
+-/
+
+namespace A298389.P13220036779659883692
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106611 (10 * A299307 (n + 1)).toNat
+
+end
+
+end A298389.P13220036779659883692
+
+/-!
 # A298390: Number of n X n 0..1 arrays with every element equal to 1, 2, 4, 5 or 6 king-move adjacent elements, with upper left element zero.
 
 The programs for A298390, there is no canonical definition to state claims against.
@@ -6769,6 +6953,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298395.P8697154157043094930
+
+/-!
+# A298396: T(n,k)=Number of nXk 0..1 arrays with every element equal to 1, 2, 4, 5 or 6 king-move adjacent elements, with upper left element zero.
+
+The programs for A298396, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298396.P898807143994899345
+
+`A056926(A299514(n+1)²)`
+-/
+
+namespace A298396.P898807143994899345
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A299514 (n + 1) ^ 2).toNat
+
+end
+
+end A298396.P898807143994899345
+
+/-! ## A298396.P7283263370053709088
+
+`A262689(A299514(n+1)²)`
+-/
+
+namespace A298396.P7283263370053709088
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262689 (A299514 (n + 1) ^ 2).toNat
+
+end
+
+end A298396.P7283263370053709088
+
+/-! ## A298396.P13786750147360787809
+
+`A299514(A276837(∑[n])+n)`
+-/
+
+namespace A298396.P13786750147360787809
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299514 (A276837 (∑ j ∈ Finset.range (n + 1), f1 j) + (n : ℤ)).toNat
+
+end
+
+end A298396.P13786750147360787809
+
+/-! ## A298396.P15773894177529911528
+
+`A299514(n+1)%A290175(n)`
+-/
+
+namespace A298396.P15773894177529911528
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A299514 (n + 1)) (A290175 n)
+
+end
+
+end A298396.P15773894177529911528
 
 /-!
 # A298397: Pentagonal numbers divisible by 4.

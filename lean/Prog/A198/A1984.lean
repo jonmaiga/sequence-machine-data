@@ -58,12 +58,15 @@ import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C016
+import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -3985,6 +3988,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198462.P17150474216503647541
+
+/-!
+# A198463: Consider triples a<=b<c where (a^2+b^2-c^2)/(c-a-b) = 3, ordered by a and then b; sequence gives b values.
+
+The programs for A198463, there is no canonical definition to state claims against.
+-/
+
+/-! ## A198463.P12380643457801829453
+
+`A198461(A296876(3*n+1)+1)`
+-/
+
+namespace A198463.P12380643457801829453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198461 (A296876 (3 * n + 1) + 1).toNat
+
+end
+
+end A198463.P12380643457801829453
+
+/-! ## A198463.P1213229131902859026
+
+`A198461(A016789(n))%A141739(n+3)`
+-/
+
+namespace A198463.P1213229131902859026
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A198461 (A016789 n).toNat) (A141739 (n + 3))
+
+end
+
+end A198463.P1213229131902859026
+
+/-! ## A198463.P17494334776906376765
+
+`A198461(3*n+2)*A309913(A213275(n))`
+-/
+
+namespace A198463.P17494334776906376765
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198461 (3 * n + 2) * A309913 (A213275 n).toNat
+
+end
+
+end A198463.P17494334776906376765
+
+/-! ## A198463.P4870226414259569974
+
+`A198461(A016789(n))%A000124(A048585(n))`
+-/
+
+namespace A198463.P4870226414259569974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A198461 (A016789 n).toNat) (A000124 (A048585 n).toNat)
+
+end
+
+end A198463.P4870226414259569974
+
+/-! ## A198463.P3279559325827746159
+
+`A198461(3*n+2)%record[A187812(n+2)]`
+-/
+
+namespace A198463.P3279559325827746159
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187812 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A198461 (3 * n + 2)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A198463.P3279559325827746159
 
 /-!
 # A198464: Consider triples a<=b<c where (a^2+b^2-c^2)/(c-a-b) = 3, ordered by a and then b; sequence gives c values.

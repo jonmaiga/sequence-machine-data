@@ -6,6 +6,7 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C006
 import Seq.B000.C007
+import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -3804,6 +3805,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A368077.P13016833405358368350
+
+/-!
+# A368078: Lexicographically earliest increasing sequence a(n) of products of 4 primes such that a(n) - a(n-1) and a(n) + a(n-1) are also products of 4 primes. The 4 primes are counted with multiplicity.
+
+The programs for A368078, there is no canonical definition to state claims against.
+-/
+
+/-! ## A368078.P8472457305376589218
+
+`A000005(A005109(n+1))*A361073(n+1)`
+-/
+
+namespace A368078.P8472457305376589218
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A005109 (n + 1)).toNat * A361073 (n + 1)
+
+end
+
+end A368078.P8472457305376589218
+
+/-! ## A368078.P11379075982672297966
+
+`A289441(4*A361073(n+1))`
+-/
+
+namespace A368078.P11379075982672297966
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289441 (4 * A361073 (n + 1)).toNat
+
+end
+
+end A368078.P11379075982672297966
+
+/-! ## A368078.P962745292703737794
+
+`A053669(A181741(n+1))*A361073(n+1)`
+-/
+
+namespace A368078.P962745292703737794
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053669 (A181741 (n + 1)).toNat * A361073 (n + 1)
+
+end
+
+end A368078.P962745292703737794
+
+/-! ## A368078.P15265349592838050566
+
+`A000122(A085986(n+1))*A361073(n+1)`
+-/
+
+namespace A368078.P15265349592838050566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000122 (A085986 (n + 1)).toNat * A361073 (n + 1)
+
+end
+
+end A368078.P15265349592838050566
+
+/-! ## A368078.P9999665781570791941
+
+`A040000(A039810(n+1))*A361073(n+1)`
+-/
+
+namespace A368078.P9999665781570791941
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040000 (A039810 (n + 1)).toNat * A361073 (n + 1)
+
+end
+
+end A368078.P9999665781570791941
 
 /-!
 # A368079: Expansion of (1/x) * Series_Reversion( x * (1-x)^3 * (1-x^2)^3 ).

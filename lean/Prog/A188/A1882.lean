@@ -4659,6 +4659,42 @@ theorem P16145881326737967148.correct : P16145881326737967148.Spec := by
 end A188225
 
 /-!
+# A188226: Smallest number having exactly n divisors of the form 8*k + 7.
+
+The programs for A188226, there is no canonical definition to state claims against.
+-/
+
+/-! ## A188226.P1301019305077843681
+
+`A343137((n+1)^gcd(7, n))`
+-/
+
+namespace A188226.P1301019305077843681
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343137 ((n + 1) ^ Nat.gcd 7 n)
+
+end
+
+end A188226.P1301019305077843681
+
+/-! ## A188226.P8190130659397466977
+
+`A003964(A343137(n+1))`
+-/
+
+namespace A188226.P8190130659397466977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003964 (A343137 (n + 1)).toNat
+
+end
+
+end A188226.P8190130659397466977
+
+/-!
 # A188227: Number of nondecreasing arrangements of n numbers in -(2n-2)..(2n-2) with sum zero and not more than two numbers equal.
 
 The programs for A188227, there is no canonical definition to state claims against.

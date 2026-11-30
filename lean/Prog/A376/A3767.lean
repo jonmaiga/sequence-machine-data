@@ -754,6 +754,87 @@ end
 end A376712.P1736879446241653960
 
 /-!
+# A376713: a(n) is the minimum number with exactly n triples (u,m,v) of divisors such that u < v and m^2 is the harmonic mean of u^2 and v^2.
+
+The programs for A376713, there is no canonical definition to state claims against.
+-/
+
+/-! ## A376713.P10354272927638344697
+
+`5*A008589(A005179(n+1))`
+-/
+
+namespace A376713.P10354272927638344697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  5 * A008589 (A005179 (n + 1)).toNat
+
+end
+
+end A376713.P10354272927638344697
+
+/-! ## A376713.P12646396981841987977
+
+`A000027(35*A005179(n+1))`
+-/
+
+namespace A376713.P12646396981841987977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (35 * A005179 (n + 1)).toNat
+
+end
+
+end A376713.P12646396981841987977
+
+/-! ## A376713.P15737840380465920688
+
+`A008589(5*A005179(n+1))`
+-/
+
+namespace A376713.P15737840380465920688
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008589 (5 * A005179 (n + 1)).toNat
+
+end
+
+end A376713.P15737840380465920688
+
+/-! ## A376713.P13805337700629717790
+
+`A119416(5*A005179(n+1))`
+-/
+
+namespace A376713.P13805337700629717790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A119416 (5 * A005179 (n + 1)).toNat
+
+end
+
+end A376713.P13805337700629717790
+
+/-! ## A376713.P2967307775396205204
+
+`A008587(7*A005179(n+1))`
+-/
+
+namespace A376713.P2967307775396205204
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008587 (7 * A005179 (n + 1)).toNat
+
+end
+
+end A376713.P2967307775396205204
+
+/-!
 # A376714: Sum of squares of the decimal digits of the n-th prime.
 
 The programs for A376714, the canonical program `A376714.P15979935111988966873` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376714 has offset 1).

@@ -91,6 +91,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -3067,6 +3068,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A112429.P8807510470898480100
+
+/-!
+# A112433: Next term is the sum of the last 10 digits in the sequence, beginning with a(10) = 2.
+
+The programs for A112433, there is no canonical definition to state claims against.
+-/
+
+/-! ## A112433.P401813086436189106
+
+`A062028(A112395(n+1))^A014963(A301065(n))`
+-/
+
+namespace A112433.P401813086436189106
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A062028 (A112395 (n + 1)).toNat : ℚ) ^ (A014963 (A301065 n).toNat : ℤ)
+
+end
+
+end A112433.P401813086436189106
 
 /-!
 # A112438: Next term is the sum of the last 10 digits in the sequence, beginning with a(10) = 7.

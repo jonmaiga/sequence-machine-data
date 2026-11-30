@@ -30,6 +30,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C049
 import Seq.B001.C000
@@ -5097,6 +5098,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A039052.P7186582241604653706
+
+/-!
+# A039053: Numbers whose base-8 representation has the same number of 0's and 4's.
+
+The programs for A039053, there is no canonical definition to state claims against.
+-/
+
+/-! ## A039053.P6580962654375492155
+
+`A028310(A296357(n+1)+A135381(n))`
+-/
+
+namespace A039053.P6580962654375492155
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A296357 (n + 1) + A135381 n).toNat
+
+end
+
+end A039053.P6580962654375492155
 
 /-!
 # A039054: Numbers whose base-8 representation has the same number of 0's and 5's.

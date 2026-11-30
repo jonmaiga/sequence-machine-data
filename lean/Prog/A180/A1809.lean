@@ -99,6 +99,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -107,7 +108,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1997,6 +1998,27 @@ def P13848334207346706246.Spec : Prop :=
   ∀ n, P13848334207346706246.a n = A180926 (n + 1)
 
 end A180926
+
+/-!
+# A180927: Largest n-digit number that is divisible by exactly 3 primes (counted with multiplicity).
+
+The programs for A180927, there is no canonical definition to state claims against.
+-/
+
+/-! ## A180927.P12072281707264354390
+
+`A000027(A004643(2*(n+1))-A094587(n+4))`
+-/
+
+namespace A180927.P12072281707264354390
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A004643 (2 * (n + 1)) - A094587 (n + 4)).toNat
+
+end
+
+end A180927.P12072281707264354390
 
 /-!
 # A180929: Numbers whose sum of divisors is a pentagonal number.

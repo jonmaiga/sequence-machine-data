@@ -29,7 +29,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C013
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C022
+import Seq.Opaque.C023
 
 /-!
 # A042601: Denominators of continued fraction convergents to sqrt(829).

@@ -12270,6 +12270,87 @@ end
 end A032593.P14776243219036481659
 
 /-!
+# A032594: Greater of two consecutive palindromes, both of which are prime.
+
+The programs for A032594, there is no canonical definition to state claims against.
+-/
+
+/-! ## A032594.P7576028466829708254
+
+`or(A181115(n+3), A246488(2*(n+1)))`
+-/
+
+namespace A032594.P7576028466829708254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A181115 (n + 3)) (A246488 (2 * (n + 1)))
+
+end
+
+end A032594.P7576028466829708254
+
+/-! ## A032594.P7254953359153770359
+
+`or(A064911(A052955(n)), A246488(2*(n+1)))`
+-/
+
+namespace A032594.P7254953359153770359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A064911 (A052955 n).toNat) (A246488 (2 * (n + 1)))
+
+end
+
+end A032594.P7254953359153770359
+
+/-! ## A032594.P4473824391901951766
+
+`or(A011558(A181144(n)), A246488(2*(n+1)))`
+-/
+
+namespace A032594.P4473824391901951766
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A011558 (A181144 n).toNat) (A246488 (2 * (n + 1)))
+
+end
+
+end A032594.P4473824391901951766
+
+/-! ## A032594.P18061091716501407715
+
+`A246488(2*n+2)*A326516(A048986(n+1))`
+-/
+
+namespace A032594.P18061091716501407715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246488 (2 * n + 2) * A326516 (A048986 (n + 1)).toNat
+
+end
+
+end A032594.P18061091716501407715
+
+/-! ## A032594.P9690139264369703649
+
+`A246488(2*(n+1))+A101349(A101325(2*(n+3)))`
+-/
+
+namespace A032594.P9690139264369703649
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246488 (2 * (n + 1)) + A101349 (A101325 (2 * (n + 3))).toNat
+
+end
+
+end A032594.P9690139264369703649
+
+/-!
 # A032596: Second of three consecutive palindromes all of which are prime.
 
 The programs for A032596, there is no canonical definition to state claims against.

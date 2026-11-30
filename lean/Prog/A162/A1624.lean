@@ -66,6 +66,7 @@ import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
+import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -313,6 +314,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162401.P3673395058090332125
+
+/-!
+# A162402: Number of reduced words of length n in the Weyl group D_40.
+
+The programs for A162402, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162402.P7940117913851325438
+
+`∑[A185037(A005135(n))+A162168(n)]`
+-/
+
+namespace A162402.P7940117913851325438
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185037 (A005135 n).toNat + A162168 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162402.P7940117913851325438
 
 /-!
 # A162404: a(1)=1. a(n) = a(n-1) + (the largest value among (a(1),a(2),...,a(n-1)) that when written in binary occurs as a substring in the binary representation of n).
@@ -1463,6 +1488,27 @@ def P5509662526541015424.Spec : Prop :=
 end A162417
 
 /-!
+# A162418: Number of reduced words of length n in the Weyl group D_45.
+
+The programs for A162418, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162418.P7683547510370779253
+
+`A162183(n)%A023875(A162189(n+1))`
+-/
+
+namespace A162418.P7683547510370779253
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A162183 n) (A023875 (A162189 (n + 1)).toNat)
+
+end
+
+end A162418.P7683547510370779253
+
+/-!
 # A162419: a(n) = sigma(n)*|A002129(n)| where sigma(n) = A000203(n).
 
 The programs for A162419, the canonical program `A162419.P17947664618881913813` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A162419 has offset 1).
@@ -2204,6 +2250,82 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A162422.P13926418396809504021
+
+/-!
+# A162423: Primes whose decimal expansion has the form XYYYX, for nonzero numbers X and Y, where Y is a single digit.
+
+The programs for A162423, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162423.P3203906013020857458
+
+`A006530(A056728(n+16))`
+-/
+
+namespace A162423.P3203906013020857458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (A056728 (n + 16)).toNat
+
+end
+
+end A162423.P3203906013020857458
+
+/-! ## A162423.P18153540584444383180
+
+`A056728(A047842(n+1)+5)`
+-/
+
+namespace A162423.P18153540584444383180
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056728 (A047842 (n + 1) + 5).toNat
+
+end
+
+end A162423.P18153540584444383180
+
+/-! ## A162423.P4294597905974478940
+
+`p?[A056728(n+1)%A059758(n+1)]`
+-/
+
+namespace A162423.P4294597905974478940
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A056728 (n + 1)) (A059758 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A162423.P4294597905974478940
+
+/-! ## A162423.P16055513707165208397
+
+`A000027(∩[A050786(n+1), A056728(n+1)])`
+-/
+
+namespace A162423.P16055513707165208397
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050786 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056728 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A162423.P16055513707165208397
 
 /-!
 # A162424: Square table defined by T(n,k) = Sum_{m=k(k+1)/2..k(k+1)/2+k} [x^m] S(x)^n for n>=1, k>=0, where S(x) = Sum_{n>=0} x^((n+1)(n+2)/2-1), as read by antidiagonals.
@@ -3833,6 +3955,90 @@ end
 end A162445.P1635396934003257304
 
 /-!
+# A162452: Number of reduced words of length n in the Weyl group D_46.
+
+The programs for A162452, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162452.P17514308316281569834
+
+`∑[A162183(n)+A046765(A040159(3*n+1))]`
+-/
+
+namespace A162452.P17514308316281569834
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162183 n + A046765 (A040159 (3 * n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A162452.P17514308316281569834
+
+/-! ## A162452.P10054437219688740141
+
+`A162186(n)%(A002961(2*(n+1))*A011557(2*(n+1)))`
+-/
+
+namespace A162452.P10054437219688740141
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A162186 n) (A002961 (2 * (n + 1)) * A011557 (2 * (n + 1)))
+
+end
+
+end A162452.P10054437219688740141
+
+/-! ## A162452.P4450321194021809527
+
+`A162186(n)%lcm(A011557(2*(n+1)), A161931(n))`
+-/
+
+namespace A162452.P4450321194021809527
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A162186 n) (Int.lcm (A011557 (2 * (n + 1))) (A161931 n) : ℤ)
+
+end
+
+end A162452.P4450321194021809527
+
+/-! ## A162452.P15024218821427536833
+
+`A162186(n)%(A011557(2*(n+1))*A161931(n))`
+-/
+
+namespace A162452.P15024218821427536833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A162186 n) (A011557 (2 * (n + 1)) * A161931 n)
+
+end
+
+end A162452.P15024218821427536833
+
+/-! ## A162452.P16952173503173448637
+
+`A162186(n)%(A162186(n)+A161409(n))`
+-/
+
+namespace A162452.P16952173503173448637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A162186 n) (A162186 n + A161409 n)
+
+end
+
+end A162452.P16952173503173448637
+
+/-!
 # A162453: Plane partition triangle, row sums = A000219; derived from the Euler transform of [1, 2, 3, ...].
 
 The programs for A162453, there is no canonical definition to state claims against.
@@ -5071,6 +5277,57 @@ def P16100927281395474175.Spec : Prop :=
   ∀ n, P16100927281395474175.a n = A162460 (n + 1)
 
 end A162460
+
+/-!
+# A162461: Number of reduced words of length n in the Weyl group D_48.
+
+The programs for A162461, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162461.P8442382045720012076
+
+`A185284(A034880(3*n+1))+A162193(n)`
+-/
+
+namespace A162461.P8442382045720012076
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185284 (A034880 (3 * n + 1)).toNat + A162193 n
+
+end
+
+end A162461.P8442382045720012076
+
+/-! ## A162461.P3143137870657301873
+
+`A185284(A185284(3*n))+A162193(n)`
+-/
+
+namespace A162461.P3143137870657301873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185284 (A185284 (3 * n)).toNat + A162193 n
+
+end
+
+end A162461.P3143137870657301873
+
+/-! ## A162461.P14093575554434987896
+
+`A162193(n%A271986(n+7))`
+-/
+
+namespace A162461.P14093575554434987896
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162193 (Int.tmod (n : ℤ) (A271986 (n + 7))).toNat
+
+end
+
+end A162461.P14093575554434987896
 
 /-!
 # A162462: Sum of all numbers from n to sigma(n).

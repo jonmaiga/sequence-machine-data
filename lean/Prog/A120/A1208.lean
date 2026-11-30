@@ -3256,6 +3256,87 @@ def P5176328934466463.Spec : Prop :=
 end A120849
 
 /-!
+# A120853: Triangle read by rows, where t(n,1) = 1, t(n,m) = t(n,m-1) + (largest nonprime {1 or composite} in row {n-1}).
+
+The programs for A120853, there is no canonical definition to state claims against.
+-/
+
+/-! ## A120853.P1555243818410962392
+
+`A120418(n+1)%A120433(A120446(n))`
+-/
+
+namespace A120853.P1555243818410962392
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A120418 (n + 1)) (A120433 (A120446 n).toNat)
+
+end
+
+end A120853.P1555243818410962392
+
+/-! ## A120853.P5333023889210110760
+
+`A120418(n+1)+A007031(A046206(n+1))`
+-/
+
+namespace A120853.P5333023889210110760
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120418 (n + 1) + A007031 (A046206 (n + 1)).toNat
+
+end
+
+end A120853.P5333023889210110760
+
+/-! ## A120853.P10491175333801772319
+
+`A120418(n+1)+A000007(A120434(n+3))`
+-/
+
+namespace A120853.P10491175333801772319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120418 (n + 1) + A000007 (A120434 (n + 3)).toNat
+
+end
+
+end A120853.P10491175333801772319
+
+/-! ## A120853.P12969238618678950749
+
+`A120418(n+1)*A348611(A000040(n+1))`
+-/
+
+namespace A120853.P12969238618678950749
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120418 (n + 1) * A348611 (A000040 (n + 1)).toNat
+
+end
+
+end A120853.P12969238618678950749
+
+/-! ## A120853.P16791173487501836517
+
+`A120418(n+1)^A120437(A000043(n+1))`
+-/
+
+namespace A120853.P16791173487501836517
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A120418 (n + 1) : ℚ) ^ (A120437 (A000043 (n + 1)).toNat : ℤ)
+
+end
+
+end A120853.P16791173487501836517
+
+/-!
 # A120855: Row sums of triangle A120854, which is the matrix log of triangle A117939.
 
 The programs for A120855, the canonical program `A120855.P10290313044670598870` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120855 has offset 0).

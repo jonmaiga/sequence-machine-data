@@ -14198,6 +14198,87 @@ end
 end A326192.P16320136088207181003
 
 /-!
+# A326193: Lexicographically earliest sequence such that for all i, j, a(i) = a(j) => f(i) = f(j), where f(n) = gcd(n,sigma(n)) * (-1)^[gcd(n,sigma(n))==n].
+
+The programs for A326193, there is no canonical definition to state claims against.
+-/
+
+/-! ## A326193.P6927975944881907571
+
+`A327163(n+1)+A185036(A185036(n))`
+-/
+
+namespace A326193.P6927975944881907571
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327163 (n + 1) + A185036 (A185036 n).toNat
+
+end
+
+end A326193.P6927975944881907571
+
+/-! ## A326193.P12635217703938189643
+
+`or(A000007(A007053(n)), A327163(n+1))`
+-/
+
+namespace A326193.P12635217703938189643
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A000007 (A007053 n).toNat) (A327163 (n + 1))
+
+end
+
+end A326193.P12635217703938189643
+
+/-! ## A326193.P17730315359553855584
+
+`A327163(n+1)+A000007(A063895(n+1))`
+-/
+
+namespace A326193.P17730315359553855584
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327163 (n + 1) + A000007 (A063895 (n + 1)).toNat
+
+end
+
+end A326193.P17730315359553855584
+
+/-! ## A326193.P6885202065853355474
+
+`A323166(A202264(n+1))*A327163(n+1)`
+-/
+
+namespace A326193.P6885202065853355474
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323166 (A202264 (n + 1)).toNat * A327163 (n + 1)
+
+end
+
+end A326193.P6885202065853355474
+
+/-! ## A326193.P2418299863091062143
+
+`gcd(A091940(A000045(n+4)), A327163(n+1))`
+-/
+
+namespace A326193.P2418299863091062143
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A091940 (A000045 (n + 4)).toNat) (A327163 (n + 1))
+
+end
+
+end A326193.P2418299863091062143
+
+/-!
 # A326194: Number of iterations of x -> A009194(x) needed to reach a fixed point when starting from x = n, where A009194(x) = gcd(x, sigma(x)).
 
 The programs for A326194, there is no canonical definition to state claims against.

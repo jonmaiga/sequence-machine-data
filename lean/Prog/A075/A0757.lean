@@ -87,7 +87,9 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -5311,6 +5313,42 @@ def P11820427371220269969.Spec : Prop :=
   ∀ n, P11820427371220269969.a n = A075743 (n + 1)
 
 end A075743
+
+/-!
+# A075744: Hierarchies of hierarchies.
+
+The programs for A075744, there is no canonical definition to state claims against.
+-/
+
+/-! ## A075744.P4476646676215604092
+
+`A028310(A031973(n)-A048679(n))`
+-/
+
+namespace A075744.P4476646676215604092
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A031973 n - A048679 n).toNat
+
+end
+
+end A075744.P4476646676215604092
+
+/-! ## A075744.P12276915922242359493
+
+`A250246(A031973(n)-A048679(n))`
+-/
+
+namespace A075744.P12276915922242359493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250246 (A031973 n - A048679 n).toNat
+
+end
+
+end A075744.P12276915922242359493
 
 /-!
 # A075745: Numbers n such that 210*n + 13 is prime.

@@ -2274,6 +2274,72 @@ def P17019800727349167448.Spec : Prop :=
 end A025126
 
 /-!
+# A025127: a(n) = s(1)*t(n) + s(2)*t(n-1) + ... + s(k)*t(n-k+1), where k = floor(n/2), s = A023533, t = A000040 (primes).
+
+The programs for A025127, there is no canonical definition to state claims against.
+-/
+
+/-! ## A025127.P3967783373688188533
+
+`A024328(A077168(n)+2)`
+-/
+
+namespace A025127.P3967783373688188533
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A024328 (A077168 n + 2).toNat
+
+end
+
+end A025127.P3967783373688188533
+
+/-! ## A025127.P9730747302358798531
+
+`A000188(A024328(n+3)²)`
+-/
+
+namespace A025127.P9730747302358798531
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A024328 (n + 3) ^ 2).toNat
+
+end
+
+end A025127.P9730747302358798531
+
+/-! ## A025127.P10105035326997526719
+
+`A000196(A024328(n+3)²)`
+-/
+
+namespace A025127.P10105035326997526719
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A024328 (n + 3) ^ 2).toNat
+
+end
+
+end A025127.P10105035326997526719
+
+/-! ## A025127.P17470897163009522983
+
+`A024328(n+3)+A000007(A174511(n+1))`
+-/
+
+namespace A025127.P17470897163009522983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A024328 (n + 3) + A000007 (A174511 (n + 1)).toNat
+
+end
+
+end A025127.P17470897163009522983
+
+/-!
 # A025128: a(n) = s(1)s(n) + s(2)s(n-1) + ... + s(k)s(n-k+1), where k = [ n/2 ], s = A014306.
 
 The programs for A025128, the canonical program `A025128.P10130047593084904901` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A025128 has offset 1).

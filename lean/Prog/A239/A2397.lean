@@ -4457,6 +4457,27 @@ end
 end A239747.P9761497172037328917
 
 /-!
+# A239749: Number of ordered pairs of functions f,g on a set of n elements into itself satisfying f(f(x)) = g(f(g(x))).
+
+The programs for A239749, there is no canonical definition to state claims against.
+-/
+
+/-! ## A239749.P12070369495980983322
+
+`A028310(A277337(n))`
+-/
+
+namespace A239749.P12070369495980983322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A277337 n).toNat
+
+end
+
+end A239749.P12070369495980983322
+
+/-!
 # A239750: Number of ordered pairs of endofunctions (f,g) on a set of n elements satisfying g(f(x)) = f(f(f(x))).
 
 The programs for A239750, the canonical program `A239750.P2059017852961339560` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239750 has offset 0).

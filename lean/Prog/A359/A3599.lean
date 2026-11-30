@@ -3,6 +3,7 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C004
+import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
@@ -222,6 +223,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A359902.P9329992223200974767
+
+/-!
+# A359904: Numbers whose prime factors and prime signature have the same mean.
+
+The programs for A359904, there is no canonical definition to state claims against.
+-/
+
+/-! ## A359904.P15191544059190363600
+
+`A028310(A351600(n+1)^((n+1)/2))`
+-/
+
+namespace A359904.P15191544059190363600
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (SequenceMachineLib.roundAway ((A351600 (n + 1) : ℝ) ^ ((n + 1 : ℚ) / 2 : ℝ))).toNat
+
+end
+
+end A359904.P15191544059190363600
 
 /-!
 # A359905: Numbers whose prime indices and prime signature both have integer mean.

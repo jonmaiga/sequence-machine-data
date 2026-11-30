@@ -108,6 +108,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -6948,6 +6949,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A060771.P14106268870602471850
+
+/-!
+# A060772: Minimal Thompson primes: a(n) is the smallest prime expressible as p1*p2*...*pk-q1*q2*...*qj, where k+j=n and {p1,...,qj} are the first n primes.
+
+The programs for A060772, there is no canonical definition to state claims against.
+-/
+
+/-! ## A060772.P658675651223809792
+
+`A003967(A246463(n+3))`
+-/
+
+namespace A060772.P658675651223809792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003967 (A246463 (n + 3)).toNat
+
+end
+
+end A060772.P658675651223809792
+
+/-! ## A060772.P15721322582487616011
+
+`A246463(A039723(n)+3)`
+-/
+
+namespace A060772.P15721322582487616011
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246463 (A039723 n + 3).toNat
+
+end
+
+end A060772.P15721322582487616011
+
+/-! ## A060772.P13786211932940494658
+
+`A006530(2*A246463(n+3))`
+-/
+
+namespace A060772.P13786211932940494658
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (2 * A246463 (n + 3)).toNat
+
+end
+
+end A060772.P13786211932940494658
 
 /-!
 # A060773: Numbers having a unique partition into three nonnegative triangular numbers.

@@ -98,6 +98,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5268,6 +5269,87 @@ def P14221031427633374265.Spec : Prop :=
   ∀ n, P14221031427633374265.a n = A245972 (n + 1)
 
 end A245972
+
+/-!
+# A245973: Tower of 6s mod n.
+
+The programs for A245973, there is no canonical definition to state claims against.
+-/
+
+/-! ## A245973.P8173234662469223792
+
+`A214128(n+1)%A000018(n)`
+-/
+
+namespace A245973.P8173234662469223792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A214128 (n + 1)) (A000018 n)
+
+end
+
+end A245973.P8173234662469223792
+
+/-! ## A245973.P9553250935531448096
+
+`A051904(A000041(n))*A214128(n+1)`
+-/
+
+namespace A245973.P9553250935531448096
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051904 (A000041 n).toNat * A214128 (n + 1)
+
+end
+
+end A245973.P9553250935531448096
+
+/-! ## A245973.P2658885220429930395
+
+`A294068(A028807(n+1))+A214128(n+1)`
+-/
+
+namespace A245973.P2658885220429930395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294068 (A028807 (n + 1)).toNat + A214128 (n + 1)
+
+end
+
+end A245973.P2658885220429930395
+
+/-! ## A245973.P120394499990659707
+
+`A243055(A109420(n+1))+A214128(n+1)`
+-/
+
+namespace A245973.P120394499990659707
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243055 (A109420 (n + 1)).toNat + A214128 (n + 1)
+
+end
+
+end A245973.P120394499990659707
+
+/-! ## A245973.P3851397602269849571
+
+`and(A214128(n+1), A387410(n+1))`
+-/
+
+namespace A245973.P3851397602269849571
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A214128 (n + 1)) (A387410 (n + 1))
+
+end
+
+end A245973.P3851397602269849571
 
 /-!
 # A245974: Tower of 7's mod n.

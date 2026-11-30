@@ -36,6 +36,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -79,6 +80,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -9081,6 +9083,87 @@ def P9585088426295593802.Spec : Prop :=
   ∀ n, P9585088426295593802.a n = A099938 (n + 1)
 
 end A099938
+
+/-!
+# A099939: Seven-segment LED clock sequence: starting at 00:00 midnight, sequence gives total number of illuminated segments every minute that appear in the hour and minute characters of the LED display on a digital clock.
+
+The programs for A099939, there is no canonical definition to state claims against.
+-/
+
+/-! ## A099939.P11251192174720450931
+
+`A357970(n)-A007953(A052219(n+1))`
+-/
+
+namespace A099939.P11251192174720450931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357970 n - A007953 (A052219 (n + 1)).toNat
+
+end
+
+end A099939.P11251192174720450931
+
+/-! ## A099939.P49185299354074378
+
+`A357970(n)+A339704(A081515(n+3))`
+-/
+
+namespace A099939.P49185299354074378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357970 n + A339704 (A081515 (n + 3)).toNat
+
+end
+
+end A099939.P49185299354074378
+
+/-! ## A099939.P14286907328499170395
+
+`A357970(n)-A271091(A132046(2*n+3))`
+-/
+
+namespace A099939.P14286907328499170395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357970 n - A271091 (A132046 (2 * n + 3)).toNat
+
+end
+
+end A099939.P14286907328499170395
+
+/-! ## A099939.P10784590073815684977
+
+`A357970(n)-A082476(A079850(n+5))`
+-/
+
+namespace A099939.P10784590073815684977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357970 n - A082476 (A079850 (n + 5)).toNat
+
+end
+
+end A099939.P10784590073815684977
+
+/-! ## A099939.P7594714934214799428
+
+`A357970(n)-A082476(A167168(n+1))`
+-/
+
+namespace A099939.P7594714934214799428
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357970 n - A082476 (A167168 (n + 1)).toNat
+
+end
+
+end A099939.P7594714934214799428
 
 /-!
 # A099940: a(n) = 2*(A056855(n)) /(phi(n)*n), where phi() is the Euler phi function.

@@ -72,6 +72,7 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -82,6 +83,7 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -2032,7 +2034,7 @@ end A284232.P17495396656070740091
 /-!
 # A284233: Sum of odd prime power divisors of n (not including 1).
 
-The programs for A284233, the canonical program `A284233.P14126985967628436746` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284233 has offset 1).
+The programs for A284233, the canonical program `A284233.P14126985967628436746` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284233 has offset 1).
 
 The definition of A284233 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2041,7 +2043,7 @@ The definition of A284233 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[1+n, #*A174275(#)]`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A284233
@@ -4969,6 +4971,12 @@ namespace A284256
 def P896112329188080805.Spec : Prop :=
   ∀ n, P896112329188080805.a n = A284256 (n + 1)
 
+theorem P896112329188080805.correct : P896112329188080805.Spec := by
+  intro n
+  simp only [A284256, Nat.add_sub_cancel, A284256.P896112329188080805.a, A284256.P14114492336096657413.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A006530, A006530.P7497384957521200611.a, A252372, A252372.P15131646275609339437.f2, A252372.P15131646275609339437.f1, A252372.P15131646275609339437.a, A284257, A284257.P1463760783412794732.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A251726, A251726.P4232722066668924169.f1, A251726.P4232722066668924169.f2, A251726.P4232722066668924169.a, A020725, A020725.P9662279067013051637.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A284256
 
 /-! ## A284256.P11897236061481465640
@@ -5020,6 +5028,12 @@ namespace A284256
 /-- `∑{e}[1+n, #]-A284257(n+1)` -/
 def P13542834888409898340.Spec : Prop :=
   ∀ n, P13542834888409898340.a n = A284256 (n + 1)
+
+theorem P13542834888409898340.correct : P13542834888409898340.Spec := by
+  intro n
+  simp only [A284256, Nat.add_sub_cancel, A284256.P13542834888409898340.f1, A284256.P13542834888409898340.a, A284256.P14114492336096657413.a, A006530, A006530.P7497384957521200611.a, A252372, A252372.P15131646275609339437.f2, A252372.P15131646275609339437.f1, A252372.P15131646275609339437.a, A284257, A284257.P1463760783412794732.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A251726, A251726.P4232722066668924169.f1, A251726.P4232722066668924169.f2, A251726.P4232722066668924169.a, A020725, A020725.P9662279067013051637.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A284256
 
@@ -5405,6 +5419,12 @@ namespace A284258
 /-- `A001221(n+1)-A284259(n+1)` -/
 def P15297693520356351531.Spec : Prop :=
   ∀ n, P15297693520356351531.a n = A284258 (n + 1)
+
+theorem P15297693520356351531.correct : P15297693520356351531.Spec := by
+  intro n
+  simp only [A284258, Nat.add_sub_cancel, A284258.P15297693520356351531.a, A284258.P13670865217046797129.f1, A284258.P13670865217046797129.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A284256, A284256.P14114492336096657413.a, A284259, A284259.P2862339921561059590.a, A006530, A006530.P7497384957521200611.a, A252372, A252372.P15131646275609339437.f2, A252372.P15131646275609339437.f1, A252372.P15131646275609339437.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A251726, A251726.P4232722066668924169.f1, A251726.P4232722066668924169.f2, A251726.P4232722066668924169.a, A020725, A020725.P9662279067013051637.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A284258
 
@@ -6205,6 +6225,42 @@ def P15416561084047768178.Spec : Prop :=
   ∀ n, P15416561084047768178.a n = A284261 (n + 1)
 
 end A284261
+
+/-!
+# A284262: a(n) = where A284259 for the first time obtains value n (positions of its records).
+
+The programs for A284262, there is no canonical definition to state claims against.
+-/
+
+/-! ## A284262.P16343741413015880338
+
+`A000027(A374006(n))`
+-/
+
+namespace A284262.P16343741413015880338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A374006 n).toNat
+
+end
+
+end A284262.P16343741413015880338
+
+/-! ## A284262.P15443256667695905057
+
+`A374006(A091931(row(n)+1)*n)`
+-/
+
+namespace A284262.P15443256667695905057
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374006 (A091931 (SequenceMachineLib.triRow n + 1) * (n : ℤ)).toNat
+
+end
+
+end A284262.P15443256667695905057
 
 /-!
 # A284263: a(n) = A252459(2*A000040(n)), a(0) = 0 by convention.
@@ -9116,7 +9172,7 @@ end A284286.P16622806459085672295
 /-!
 # A284288: Numbers n such that the average of the strong divisors of n is an integer.
 
-The programs for A284288, the canonical program `A284288.P10096626681298835112` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284288 has offset 1).
+The programs for A284288, the canonical program `A284288.P10096626681298835112` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A284288 has offset 1).
 
 The definition of A284288 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9513 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9151,7 +9207,7 @@ end A284288
 
 `eq[1, A296084(2+n)]+2`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A284288

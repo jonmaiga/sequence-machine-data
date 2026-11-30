@@ -24,6 +24,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C033
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -39,6 +40,7 @@ import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C014
@@ -607,6 +609,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299014.P7908525211338614206
+
+/-!
+# A299015: T(n,k) = Number of n X k 0..1 arrays with every element equal to 0, 1, 2, 4, 5 or 6 king-move adjacent elements, with upper left element zero.
+
+The programs for A299015, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299015.P12834274639299749510
+
+`A171181(2*A299806(n+1))`
+-/
+
+namespace A299015.P12834274639299749510
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171181 (2 * A299806 (n + 1)).toNat
+
+end
+
+end A299015.P12834274639299749510
+
+/-! ## A299015.P5069273105227216344
+
+`A059995(10*A299806(n+1))`
+-/
+
+namespace A299015.P5069273105227216344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059995 (10 * A299806 (n + 1)).toNat
+
+end
+
+end A299015.P5069273105227216344
+
+/-! ## A299015.P9143107869214921245
+
+`A076309(10*A299806(n+1))`
+-/
+
+namespace A299015.P9143107869214921245
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076309 (10 * A299806 (n + 1)).toNat
+
+end
+
+end A299015.P9143107869214921245
+
+/-! ## A299015.P6307657610826490399
+
+`A106611(10*A299806(n+1))`
+-/
+
+namespace A299015.P6307657610826490399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106611 (10 * A299806 (n + 1)).toNat
+
+end
+
+end A299015.P6307657610826490399
+
+/-! ## A299015.P10899386362159135725
+
+`A194524(11*A299806(n+1))`
+-/
+
+namespace A299015.P10899386362159135725
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194524 (11 * A299806 (n + 1)).toNat
+
+end
+
+end A299015.P10899386362159135725
 
 /-!
 # A299017: Intersection of A264041 and A000217.
@@ -2214,6 +2297,57 @@ end
 end A299042.P10554584298364866467
 
 /-!
+# A299043: G.f. Sum_{n>=0} Series_Reversion( x*(1-x)^n )^n.
+
+The programs for A299043, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299043.P17969059936126240759
+
+`A057386(n)+A004183(A104981(n))`
+-/
+
+namespace A299043.P17969059936126240759
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057386 n + A004183 (A104981 n).toNat
+
+end
+
+end A299043.P17969059936126240759
+
+/-! ## A299043.P7515462361330021097
+
+`A053166(A104981(n)+A057386(n))`
+-/
+
+namespace A299043.P7515462361330021097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053166 (A104981 n + A057386 n).toNat
+
+end
+
+end A299043.P7515462361330021097
+
+/-! ## A299043.P11074326666284116470
+
+`A106618(A104981(n)+A057386(n))`
+-/
+
+namespace A299043.P11074326666284116470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106618 (A104981 n + A057386 n).toNat
+
+end
+
+end A299043.P11074326666284116470
+
+/-!
 # A299044: G.f. Sum_{n>=0} Series_Reversion( x/(1+x)^n )^n.
 
 The programs for A299044, there is no canonical definition to state claims against.
@@ -3046,6 +3180,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299066.P7251901802268135813
+
+/-!
+# A299067: T(n,k) = Number of n X k 0..1 arrays with every element equal to 1, 2, 3, 4, 5 or 6 king-move adjacent elements, with upper left element zero.
+
+The programs for A299067, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299067.P12547539549977693031
+
+`A299728(n+1)%((2^n)^20)`
+-/
+
+namespace A299067.P12547539549977693031
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A299728 (n + 1)) ((2 ^ n) ^ 20 : ℤ)
+
+end
+
+end A299067.P12547539549977693031
+
+/-! ## A299067.P16492704696432375311
+
+`A299728(A000005(2^n))`
+-/
+
+namespace A299067.P16492704696432375311
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A299728 (A000005 (2 ^ n)).toNat
+
+end
+
+end A299067.P16492704696432375311
+
+/-! ## A299067.P1707218618738371572
+
+`A056926(A299728(n+1)²)`
+-/
+
+namespace A299067.P1707218618738371572
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A299728 (n + 1) ^ 2).toNat
+
+end
+
+end A299067.P1707218618738371572
 
 /-!
 # A299069: Expansion of Product_{k>=1} (1 + x^k)^phi(k), where phi() is the Euler totient function (A000010).

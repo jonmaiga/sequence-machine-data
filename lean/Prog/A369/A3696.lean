@@ -451,6 +451,87 @@ end
 end A369608.P4780334927873560078
 
 /-!
+# A369609: Irregular triangle read by rows where row n lists k <= n such that A007947(k) = A007947(n).
+
+The programs for A369609, there is no canonical definition to state claims against.
+-/
+
+/-! ## A369609.P12354169378894047799
+
+`A284318(n+1)%A078867(n+1)`
+-/
+
+namespace A369609.P12354169378894047799
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A284318 (n + 1)) (A078867 (n + 1))
+
+end
+
+end A369609.P12354169378894047799
+
+/-! ## A369609.P3317220176329276399
+
+`gcd(A284318(n+1), A340506(n+1))`
+-/
+
+namespace A369609.P3317220176329276399
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A284318 (n + 1)) (A340506 (n + 1))
+
+end
+
+end A369609.P3317220176329276399
+
+/-! ## A369609.P2488635557846370706
+
+`and(A152388(n+1), A284318(n+1))`
+-/
+
+namespace A369609.P2488635557846370706
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A152388 (n + 1)) (A284318 (n + 1))
+
+end
+
+end A369609.P2488635557846370706
+
+/-! ## A369609.P10731431019930962731
+
+`and(A284318(n+1), A383046(n+3))`
+-/
+
+namespace A369609.P10731431019930962731
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A284318 (n + 1)) (A383046 (n + 3))
+
+end
+
+end A369609.P10731431019930962731
+
+/-! ## A369609.P11289234949518383310
+
+`A284318(n+1)+A000007(A000070(n))`
+-/
+
+namespace A369609.P11289234949518383310
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284318 (n + 1) + A000007 (A000070 n).toNat
+
+end
+
+end A369609.P11289234949518383310
+
+/-!
 # A369610: a(n) is the number of nonprime numbers < prime(n) which are not equal to twice a prime.
 
 The programs for A369610, the canonical program `A369610.P10507155967084453302` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A369610 has offset 1).

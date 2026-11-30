@@ -89,6 +89,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C015
 import Seq.Opaque.C017
@@ -7520,6 +7521,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A090053.P12016738459881218288
+
+/-!
+# A090055: Numbers k divisible by at least one nontrivial permutation (rearrangement) of the digits of k.
+
+The programs for A090055, there is no canonical definition to state claims against.
+-/
+
+/-! ## A090055.P16110300439982620588
+
+`A090053(A043318(n+1))`
+-/
+
+namespace A090055.P16110300439982620588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090053 (A043318 (n + 1)).toNat
+
+end
+
+end A090055.P16110300439982620588
 
 /-!
 # A090063: Numbers n such that there are (presumably) two palindromes in the Reverse and Add! trajectory of n.

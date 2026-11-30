@@ -6380,6 +6380,57 @@ end
 end A305684.P8369368930041477110
 
 /-!
+# A305685: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 0, 2, 3, 4, 5 or 6 king-move adjacent elements, with upper left element zero.
+
+The programs for A305685, there is no canonical definition to state claims against.
+-/
+
+/-! ## A305685.P5606723904485202702
+
+`A317065(A010894(n)!+n)`
+-/
+
+namespace A305685.P5606723904485202702
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317065 (Nat.factorial (A010894 (n + 21)).toNat + n)
+
+end
+
+end A305685.P5606723904485202702
+
+/-! ## A305685.P663126870434158372
+
+`A317065(n+1)^A062513(n+2)`
+-/
+
+namespace A305685.P663126870434158372
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A317065 (n + 1) : ℚ) ^ (A062513 (n + 2) : ℤ)
+
+end
+
+end A305685.P663126870434158372
+
+/-! ## A305685.P7682710134753206434
+
+`A317065(n+1)+A024362(A005897(n+1))`
+-/
+
+namespace A305685.P7682710134753206434
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317065 (n + 1) + A024362 (A005897 (n + 1)).toNat
+
+end
+
+end A305685.P7682710134753206434
+
+/-!
 # A305686: Number of n X n 0..1 arrays with every element unequal to 1, 2, 3, 4, 5 or 6 king-move adjacent elements, with upper left element zero.
 
 The programs for A305686, there is no canonical definition to state claims against.

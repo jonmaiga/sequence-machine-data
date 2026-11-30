@@ -5090,6 +5090,42 @@ end
 end A233073.P12204880816804894256
 
 /-!
+# A233075: Numbers that are midway between the nearest square and the nearest cube.
+
+The programs for A233075, there is no canonical definition to state claims against.
+-/
+
+/-! ## A233075.P6968755979811556890
+
+`A075454(A100417(n+1)%A343973(n+4))`
+-/
+
+namespace A233075.P6968755979811556890
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075454 (Int.tmod (A100417 (n + 1)) (A343973 (n + 4))).toNat
+
+end
+
+end A233075.P6968755979811556890
+
+/-! ## A233075.P14974621287451667097
+
+`A001221(A084730(n+2))*A075454(A100417(n+1))`
+-/
+
+namespace A233075.P14974621287451667097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A084730 (n + 2)).toNat * A075454 (A100417 (n + 1)).toNat
+
+end
+
+end A233075.P14974621287451667097
+
+/-!
 # A233076: Number of n X n 0..3 arrays with no element x(i,j) adjacent to value 3-x(i,j) horizontally or antidiagonally, top left element zero, and 1 appearing before 2 in row major order.
 
 The programs for A233076, there is no canonical definition to state claims against.

@@ -3287,6 +3287,87 @@ end
 end A390842.P3057198036392543211
 
 /-!
+# A390843: 5-valuation of Product_{1 <= k <= n} (prime(k) + 1) / (prime(k+1) - prime(k)).
+
+The programs for A390843, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390843.P17214044761134350406
+
+`A185715(A008578(n+1))%A338580(A006039(n+1))`
+-/
+
+namespace A390843.P17214044761134350406
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A185715 (A008578 (n + 1)).toNat) (A338580 (A006039 (n + 1)).toNat)
+
+end
+
+end A390843.P17214044761134350406
+
+/-! ## A390843.P12498181628268778222
+
+`A185715(A008578(n+1))%A335126(2*(n+1))`
+-/
+
+namespace A390843.P12498181628268778222
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A185715 (A008578 (n + 1)).toNat) (A335126 (2 * (n + 1)))
+
+end
+
+end A390843.P12498181628268778222
+
+/-! ## A390843.P1292833734078599
+
+`A185715(A006093(n+1)%A285449(3*n+5))`
+-/
+
+namespace A390843.P1292833734078599
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185715 (Int.tmod (A006093 (n + 1)) (A285449 (3 * n + 5))).toNat
+
+end
+
+end A390843.P1292833734078599
+
+/-! ## A390843.P6379545715947003938
+
+`A185715(A006093(n+1))%A390840(A390842(3*n+2))`
+-/
+
+namespace A390843.P6379545715947003938
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A185715 (A006093 (n + 1)).toNat) (A390840 (A390842 (3 * n + 2)).toNat)
+
+end
+
+end A390843.P6379545715947003938
+
+/-! ## A390843.P6064697142730122588
+
+`A185715(A008578(n+1))%A350606(n+1)`
+-/
+
+namespace A390843.P6064697142730122588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A185715 (A008578 (n + 1)).toNat) (A350606 (n + 1))
+
+end
+
+end A390843.P6064697142730122588
+
+/-!
 # A390845: Expansion of e.g.f. exp( x^3/6 + x^4/24 ).
 
 The programs for A390845, there is no canonical definition to state claims against.

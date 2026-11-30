@@ -48,6 +48,7 @@ import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
+import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
@@ -57,6 +58,7 @@ import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
+import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
@@ -75,6 +77,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -86,6 +89,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3359,6 +3363,87 @@ end
 end A296743.P2348978339549655202
 
 /-!
+# A296744: Numbers whose base-11 digits d(m), d(m-1), ..., d(0) have #(rises) = #(falls); see Comments.
+
+The programs for A296744, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296744.P2950045252872363453
+
+`A043714(n+1)%A256220(n+4)`
+-/
+
+namespace A296744.P2950045252872363453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043714 (n + 1)) (A256220 (n + 4))
+
+end
+
+end A296744.P2950045252872363453
+
+/-! ## A296744.P4336371009119529760
+
+`A043714(n+1)%A006753(A000041(n))`
+-/
+
+namespace A296744.P4336371009119529760
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043714 (n + 1)) (A006753 (A000041 n).toNat)
+
+end
+
+end A296744.P4336371009119529760
+
+/-! ## A296744.P13630721840650604542
+
+`A130706(A331384(n+1))+A043714(n+1)`
+-/
+
+namespace A296744.P13630721840650604542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130706 (A331384 (n + 1)).toNat + A043714 (n + 1)
+
+end
+
+end A296744.P13630721840650604542
+
+/-! ## A296744.P7786476668285090093
+
+`A032741(A031934(n+1))*A043714(n+1)`
+-/
+
+namespace A296744.P7786476668285090093
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032741 (A031934 (n + 1)).toNat * A043714 (n + 1)
+
+end
+
+end A296744.P7786476668285090093
+
+/-! ## A296744.P9318894252092653770
+
+`lcm(A043714(n+1), A165031(A156604(n+4)))`
+-/
+
+namespace A296744.P9318894252092653770
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A043714 (n + 1)) (A165031 (A156604 (n + 4)).toNat)
+
+end
+
+end A296744.P9318894252092653770
+
+/-!
 # A296745: Numbers whose base-11 digits d(m), d(m-1), ..., d(0) have #(rises) > #(falls); see Comments.
 
 The programs for A296745, there is no canonical definition to state claims against.
@@ -3470,6 +3555,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296746.P2559220230412653504
+
+/-!
+# A296747: Numbers whose base-12 digits d(m), d(m-1), ..., d(0) have #(rises) = #(falls); see Comments.
+
+The programs for A296747, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296747.P5217741278917305145
+
+`A043715(n+1)%A002764(n)`
+-/
+
+namespace A296747.P5217741278917305145
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043715 (n + 1)) (A002764 n)
+
+end
+
+end A296747.P5217741278917305145
+
+/-! ## A296747.P3008014147987136199
+
+`and(A043715(n+1), A359082(n+1))`
+-/
+
+namespace A296747.P3008014147987136199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A043715 (n + 1)) (A359082 (n + 1))
+
+end
+
+end A296747.P3008014147987136199
+
+/-! ## A296747.P7110339100168198431
+
+`A127241(A141459(n))+A043715(n+1)`
+-/
+
+namespace A296747.P7110339100168198431
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127241 (A141459 n).toNat + A043715 (n + 1)
+
+end
+
+end A296747.P7110339100168198431
+
+/-! ## A296747.P2242265701868277087
+
+`A043715(n+1)+A000007(A053818(n+1))`
+-/
+
+namespace A296747.P2242265701868277087
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043715 (n + 1) + A000007 (A053818 (n + 1)).toNat
+
+end
+
+end A296747.P2242265701868277087
+
+/-! ## A296747.P8317755228217263725
+
+`A043715(n+1)+A000007(A219047(n+1))`
+-/
+
+namespace A296747.P8317755228217263725
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043715 (n + 1) + A000007 (A219047 (n + 1)).toNat
+
+end
+
+end A296747.P8317755228217263725
 
 /-!
 # A296748: Numbers whose base-12 digits d(m), d(m-1), ..., d(0) have #(rises) > #(falls); see Comments.
@@ -3654,6 +3820,87 @@ end
 end A296749.P16730902960182225259
 
 /-!
+# A296750: Numbers whose base-13 digits d(m), d(m-1), ..., d(0) have #(rises) = #(falls); see Comments.
+
+The programs for A296750, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296750.P16485522283939931571
+
+`A001511(A374985(n))*A043716(n+1)`
+-/
+
+namespace A296750.P16485522283939931571
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001511 (A374985 n).toNat * A043716 (n + 1)
+
+end
+
+end A296750.P16485522283939931571
+
+/-! ## A296750.P70529149774208691
+
+`A043716(n+1)%A058332(A007318(n))`
+-/
+
+namespace A296750.P70529149774208691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043716 (n + 1)) (A058332 (A007318 n).toNat)
+
+end
+
+end A296750.P70529149774208691
+
+/-! ## A296750.P1211705365289458529
+
+`lcm(A033999(A005581(n)), A043716(n+1))`
+-/
+
+namespace A296750.P1211705365289458529
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A033999 (A005581 n).toNat) (A043716 (n + 1))
+
+end
+
+end A296750.P1211705365289458529
+
+/-! ## A296750.P11749575344496164893
+
+`A080995(A115687(n+1))+A043716(n+1)`
+-/
+
+namespace A296750.P11749575344496164893
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080995 (A115687 (n + 1)).toNat + A043716 (n + 1)
+
+end
+
+end A296750.P11749575344496164893
+
+/-! ## A296750.P12417210131623622385
+
+`A043716(n+1)+A000122(A297407(n+1))`
+-/
+
+namespace A296750.P12417210131623622385
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043716 (n + 1) + A000122 (A297407 (n + 1)).toNat
+
+end
+
+end A296750.P12417210131623622385
+
+/-!
 # A296751: Numbers whose base-13 digits d(m), d(m-1), ..., d(0) have #(rises) > #(falls); see Comments.
 
 The programs for A296751, there is no canonical definition to state claims against.
@@ -3723,6 +3970,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296752.P5037839543654253647
+
+/-!
+# A296753: Numbers whose base-14 digits d(m), d(m-1), ..., d(0) have #(rises) = #(falls); see Comments.
+
+The programs for A296753, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296753.P9266302304645548842
+
+`A043717(n+1)%A167846(A008279(n))`
+-/
+
+namespace A296753.P9266302304645548842
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043717 (n + 1)) (A167846 (A008279 n).toNat)
+
+end
+
+end A296753.P9266302304645548842
+
+/-! ## A296753.P5484886134793582985
+
+`lcm(A043717(n+1), A165022(A104516(n)))`
+-/
+
+namespace A296753.P5484886134793582985
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A043717 (n + 1)) (A165022 (A104516 n).toNat)
+
+end
+
+end A296753.P5484886134793582985
+
+/-! ## A296753.P5543609764662208995
+
+`A043717(n+1)+A000007(A122111(n+1))`
+-/
+
+namespace A296753.P5543609764662208995
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043717 (n + 1) + A000007 (A122111 (n + 1)).toNat
+
+end
+
+end A296753.P5543609764662208995
+
+/-! ## A296753.P12802215271610054314
+
+`A132774(A092230(n+1))+A043717(n+1)`
+-/
+
+namespace A296753.P12802215271610054314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132774 (A092230 (n + 1)).toNat + A043717 (n + 1)
+
+end
+
+end A296753.P12802215271610054314
 
 /-!
 # A296754: Numbers whose base-14 digits d(m), d(m-1), ..., d(0) have #(rises) > #(falls); see Comments.
@@ -3944,6 +4257,90 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A296758.P6663904235038779141
+
+/-!
+# A296759: Numbers whose base-16 digits d(m), d(m-1), ..., d(0) have #(rises) = #(falls); see Comments.
+
+The programs for A296759, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296759.P9178122081842776833
+
+`A043719(n+1)%A272684(n+1)`
+-/
+
+namespace A296759.P9178122081842776833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043719 (n + 1)) (A272684 (n + 1))
+
+end
+
+end A296759.P9178122081842776833
+
+/-! ## A296759.P10614572340701922574
+
+`record[(n+1)*A043568(n+1)%2]%A272684(n+1)`
+-/
+
+namespace A296759.P10614572340701922574
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℤ) * Int.tmod (A043568 (n + 1)) 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A272684 (n + 1))
+
+end
+
+end A296759.P10614572340701922574
+
+/-! ## A296759.P4603707134706887779
+
+`A043719(n+1)%A048128(A098859(n))`
+-/
+
+namespace A296759.P4603707134706887779
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A043719 (n + 1)) (A048128 (A098859 n).toNat)
+
+end
+
+end A296759.P4603707134706887779
+
+/-! ## A296759.P11198574991482950940
+
+`A043719(n+1)+A010815(A129864(n+1))`
+-/
+
+namespace A296759.P11198574991482950940
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043719 (n + 1) + A010815 (A129864 (n + 1)).toNat
+
+end
+
+end A296759.P11198574991482950940
+
+/-! ## A296759.P2716811339808442745
+
+`A122840(A051129(n+1))+A043719(n+1)`
+-/
+
+namespace A296759.P2716811339808442745
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122840 (A051129 (n + 1)).toNat + A043719 (n + 1)
+
+end
+
+end A296759.P2716811339808442745
 
 /-!
 # A296760: Numbers whose base-16 digits d(m), d(m-1), ..., d(0) have #(rises) > #(falls); see Comments.
@@ -4432,6 +4829,339 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296764.P11047173843879227403
+
+/-!
+# A296765: Numbers whose base-60 digits d(m), d(m-1), ..., d(0) have #(rises) = #(falls); see Comments.
+
+The programs for A296765, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296765.P4333576402082716582
+
+`A262065(A195663(∑[1+n]))`
+-/
+
+namespace A296765.P4333576402082716582
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1 + n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (A195663 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A296765.P4333576402082716582
+
+/-! ## A296765.P6915065915189805467
+
+`A262065(n+2)+A000007(A059268(n))`
+-/
+
+namespace A296765.P6915065915189805467
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (n + 2) + A000007 (A059268 n).toNat
+
+end
+
+end A296765.P6915065915189805467
+
+/-! ## A296765.P10023159975138778535
+
+`A262065(n+2)+A000007(A271598(n))`
+-/
+
+namespace A296765.P10023159975138778535
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (n + 2) + A000007 (A271598 n).toNat
+
+end
+
+end A296765.P10023159975138778535
+
+/-! ## A296765.P13398146013725992028
+
+`A262065(n+2)+A000007(A125518(n+1))`
+-/
+
+namespace A296765.P13398146013725992028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (n + 2) + A000007 (A125518 (n + 1)).toNat
+
+end
+
+end A296765.P13398146013725992028
+
+/-! ## A296765.P3456102328740031292
+
+`A262065(n+2)+A000038(A328572(n))`
+-/
+
+namespace A296765.P3456102328740031292
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (n + 2) + A000038 (A328572 n).toNat
+
+end
+
+end A296765.P3456102328740031292
+
+/-! ## A296765.P11604013224156771554
+
+`A262065(n+2)+A007814(A180555(n+1))`
+-/
+
+namespace A296765.P11604013224156771554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (n + 2) + A007814 (A180555 (n + 1)).toNat
+
+end
+
+end A296765.P11604013224156771554
+
+/-! ## A296765.P14737443567348485101
+
+`A262065(n+2)+A000038(A188440(n))`
+-/
+
+namespace A296765.P14737443567348485101
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (n + 2) + A000038 (A188440 n).toNat
+
+end
+
+end A296765.P14737443567348485101
+
+/-! ## A296765.P6113377824647237004
+
+`A262065(n+2)+A010051(A013935(n+1))`
+-/
+
+namespace A296765.P6113377824647237004
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (n + 2) + A010051 (A013935 (n + 1)).toNat
+
+end
+
+end A296765.P6113377824647237004
+
+/-! ## A296765.P15373361754620864792
+
+`A001511(A034965(n+1))*A262065(n+2)`
+-/
+
+namespace A296765.P15373361754620864792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001511 (A034965 (n + 1)).toNat * A262065 (n + 2)
+
+end
+
+end A296765.P15373361754620864792
+
+/-! ## A296765.P3328806945519007399
+
+`A262065(n+2)+A000038(A293551(n))`
+-/
+
+namespace A296765.P3328806945519007399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (n + 2) + A000038 (A293551 n).toNat
+
+end
+
+end A296765.P3328806945519007399
+
+/-! ## A296765.P17836927878705326464
+
+`A001222(A002385(n+1))*A262065(n+2)`
+-/
+
+namespace A296765.P17836927878705326464
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A002385 (n + 1)).toNat * A262065 (n + 2)
+
+end
+
+end A296765.P17836927878705326464
+
+/-! ## A296765.P12445021072500949207
+
+`A262065(n+2)+A005369(A262065(2*(n+1)))`
+-/
+
+namespace A296765.P12445021072500949207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262065 (n + 2) + A005369 (A262065 (2 * (n + 1))).toNat
+
+end
+
+end A296765.P12445021072500949207
+
+/-! ## A296765.P8987486089283218666
+
+`A262065(n+2)^A001222(A002385(n+2))`
+-/
+
+namespace A296765.P8987486089283218666
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A262065 (n + 2) : ℚ) ^ (A001222 (A002385 (n + 2)).toNat : ℤ)
+
+end
+
+end A296765.P8987486089283218666
+
+/-! ## A296765.P2322955401974148227
+
+`A262065(n+2)^A094497(A094497(n))`
+-/
+
+namespace A296765.P2322955401974148227
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A262065 (n + 2) : ℚ) ^ (A094497 (A094497 n).toNat : ℤ)
+
+end
+
+end A296765.P2322955401974148227
+
+/-! ## A296765.P669873230268754752
+
+`and(A008683(A002385(n+3)), A262065(n+2))`
+-/
+
+namespace A296765.P669873230268754752
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A008683 (A002385 (n + 3)).toNat) (A262065 (n + 2))
+
+end
+
+end A296765.P669873230268754752
+
+/-!
+# A296766: Numbers whose base-60 digits d(m), d(m-1), ..., d(0) have #(rises) > #(falls); see Comments.
+
+The programs for A296766, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296766.P9452920157861564149
+
+`A040930(Δ[n^3])+n`
+-/
+
+namespace A296766.P9452920157861564149
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040930 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat + (n : ℤ)
+
+end
+
+end A296766.P9452920157861564149
+
+/-! ## A296766.P2056227185119774599
+
+`A335246(n+1)%2+n+62`
+-/
+
+namespace A296766.P2056227185119774599
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A335246 (n + 1)) 2 + (n + 62 : ℤ)
+
+end
+
+end A296766.P2056227185119774599
+
+/-! ## A296766.P17482082106999904185
+
+`57*A131713(3*n²)+n+5`
+-/
+
+namespace A296766.P17482082106999904185
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  57 * A131713 (3 * n ^ 2) + (n + 5 : ℤ)
+
+end
+
+end A296766.P17482082106999904185
+
+/-! ## A296766.P2655531261931664038
+
+`A116619(A137700(n))+61`
+-/
+
+namespace A296766.P2655531261931664038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116619 (A137700 n).toNat + 61
+
+end
+
+end A296766.P2655531261931664038
+
+/-! ## A296766.P8510756925362880449
+
+`A089120(A248549(n+1))+1+n`
+-/
+
+namespace A296766.P8510756925362880449
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089120 (A248549 (n + 1)).toNat + 1 + (n : ℤ)
+
+end
+
+end A296766.P8510756925362880449
+
+/-! ## A296766.P3808141649292568909
+
+`A327374(A020719(n))`
+-/
+
+namespace A296766.P3808141649292568909
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327374 (A020719 n).toNat
+
+end
+
+end A296766.P3808141649292568909
 
 /-!
 # A296767: Numbers whose base-60 digits d(m), d(m-1), ..., d(0) have #(rises) < #(falls); see Comments.

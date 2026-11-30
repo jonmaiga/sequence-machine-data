@@ -8759,6 +8759,90 @@ end
 end A069765.P16166847176596891289
 
 /-!
+# A069766: Self-inverse permutation of natural numbers induced by the automorphism RotateHandshakes180 (A069771) or xReflectHandshakes (A069772) acting on the symmetric parenthesizations encoded by A061855.
+
+The programs for A069766, there is no canonical definition to state claims against.
+-/
+
+/-! ## A069766.P13198277825325440498
+
+`∑{e}[3^n, A153150(#)]`
+-/
+
+namespace A069766.P13198277825325440498
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n), A153150 (Nat.factorization (f1 n) p)
+
+end
+
+end A069766.P13198277825325440498
+
+/-! ## A069766.P1919149941825643914
+
+`A153150(A004918(n+1))`
+-/
+
+namespace A069766.P1919149941825643914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153150 (A004918 (n + 1)).toNat
+
+end
+
+end A069766.P1919149941825643914
+
+/-! ## A069766.P13007275845456971395
+
+`A000523(2^A153150(n))`
+-/
+
+namespace A069766.P13007275845456971395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000523 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A153150 n : ℤ))).toNat
+
+end
+
+end A069766.P13007275845456971395
+
+/-! ## A069766.P12383017773771509928
+
+`A007814(2^A153150(n))`
+-/
+
+namespace A069766.P12383017773771509928
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007814 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A153150 n : ℤ))).toNat
+
+end
+
+end A069766.P12383017773771509928
+
+/-! ## A069766.P17345880664601916082
+
+`A023416(2^A153150(n))`
+-/
+
+namespace A069766.P17345880664601916082
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023416 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A153150 n : ℤ))).toNat
+
+end
+
+end A069766.P17345880664601916082
+
+/-!
 # A069767: Signature-permutation of Catalan bijection "Knick".
 
 The programs for A069767, there is no canonical definition to state claims against.

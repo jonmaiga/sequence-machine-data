@@ -80,7 +80,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -96,7 +95,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
@@ -10453,6 +10452,150 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A045887.P18341764488969401403
+
+/-!
+# A045888: Number of distinct odd numbers visible as proper subsequences of n.
+
+The programs for A045888, there is no canonical definition to state claims against.
+-/
+
+/-! ## A045888.P14567442612509446943
+
+`A342846(A272215(n+1))%∑[A103582(n)]`
+-/
+
+namespace A045888.P14567442612509446943
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103582 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A342846 (A272215 (n + 1)).toNat) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A045888.P14567442612509446943
+
+/-! ## A045888.P1100109399916213823
+
+`A342846(A272215(n+1))+A000038(A052221(n+1))`
+-/
+
+namespace A045888.P1100109399916213823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342846 (A272215 (n + 1)).toNat + A000038 (A052221 (n + 1)).toNat
+
+end
+
+end A045888.P1100109399916213823
+
+/-! ## A045888.P6124638275931134524
+
+`A342846(A272215(n+1))+A122840(A104793(n+1))`
+-/
+
+namespace A045888.P6124638275931134524
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342846 (A272215 (n + 1)).toNat + A122840 (A104793 (n + 1)).toNat
+
+end
+
+end A045888.P6124638275931134524
+
+/-! ## A045888.P5547202489802301032
+
+`A342846(A272215(n+1))^A014963(A017437(n))`
+-/
+
+namespace A045888.P5547202489802301032
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A342846 (A272215 (n + 1)).toNat : ℚ) ^ (A014963 (A017437 n).toNat : ℤ)
+
+end
+
+end A045888.P5547202489802301032
+
+/-! ## A045888.P1192244904363832849
+
+`A342846(A272215(n+1))^A014963(A016789(n))`
+-/
+
+namespace A045888.P1192244904363832849
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A342846 (A272215 (n + 1)).toNat : ℚ) ^ (A014963 (A016789 n).toNat : ℤ)
+
+end
+
+end A045888.P1192244904363832849
+
+/-! ## A045888.P5463497979385146240
+
+`A342846(A272215(n+1))^A019428(A017233(n))`
+-/
+
+namespace A045888.P5463497979385146240
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A342846 (A272215 (n + 1)).toNat : ℚ) ^ (A019428 (A017233 n).toNat : ℤ)
+
+end
+
+end A045888.P5463497979385146240
+
+/-! ## A045888.P5056509256599775696
+
+`and(A148524(n), A342846(n+1))`
+-/
+
+namespace A045888.P5056509256599775696
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A148524 n) (A342846 (n + 1))
+
+end
+
+end A045888.P5056509256599775696
+
+/-! ## A045888.P17565702150900946415
+
+`and(A148528(n), A342846(n+1))`
+-/
+
+namespace A045888.P17565702150900946415
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A148528 n) (A342846 (n + 1))
+
+end
+
+end A045888.P17565702150900946415
+
+/-! ## A045888.P13333062385920860576
+
+`A342846(and(1, A148930(n))+n)`
+-/
+
+namespace A045888.P13333062385920860576
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342846 (Int.land 1 (A148930 n) + (n : ℤ)).toNat
+
+end
+
+end A045888.P13333062385920860576
 
 /-!
 # A045889: Partial sums of A045618.

@@ -6521,6 +6521,90 @@ end
 end A285537.P14746432725312714744
 
 /-!
+# A285538: Decimal representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 30", based on the 5-celled von Neumann neighborhood.
+
+The programs for A285538, there is no canonical definition to state claims against.
+-/
+
+/-! ## A285538.P9807068188617173837
+
+`A072088(A285782(n))`
+-/
+
+namespace A285538.P9807068188617173837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A285782 n).toNat
+
+end
+
+end A285538.P9807068188617173837
+
+/-! ## A285538.P276496237292322176
+
+`A000194(A285782(n)²)`
+-/
+
+namespace A285538.P276496237292322176
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A285782 n ^ 2).toNat
+
+end
+
+end A285538.P276496237292322176
+
+/-! ## A285538.P7950504687206780606
+
+`A000196(A285782(n)²)`
+-/
+
+namespace A285538.P7950504687206780606
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A285782 n ^ 2).toNat
+
+end
+
+end A285538.P7950504687206780606
+
+/-! ## A285538.P9137594329888921565
+
+`A037213(A285782(n)²)`
+-/
+
+namespace A285538.P9137594329888921565
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037213 (A285782 n ^ 2).toNat
+
+end
+
+end A285538.P9137594329888921565
+
+/-! ## A285538.P7925270189303553642
+
+`A285782(A225640(∑[n]))`
+-/
+
+namespace A285538.P7925270189303553642
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285782 (A225640 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A285538.P7925270189303553642
+
+/-!
 # A285539: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 30", based on the 5-celled von Neumann neighborhood.
 
 The programs for A285539, there is no canonical definition to state claims against.

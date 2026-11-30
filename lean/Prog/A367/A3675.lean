@@ -32,6 +32,7 @@ import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
@@ -78,6 +79,7 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
+import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -4591,6 +4593,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A367576.P5903178292012075809
+
+/-!
+# A367578: a(0) = 0, a(1) = 1; for n > 1, a(n) = a(n-1) - CT(a(n-2),a(n-1)) if nonnegative and not already in the sequence, else a(n) = a(n-1) + CT(a(n-2),a(n-1)), where CT(a,b) is the Comma transform (cf. A367360) of a and b.
+
+The programs for A367578, there is no canonical definition to state claims against.
+-/
+
+/-! ## A367578.P4166799612316566955
+
+`A367646(A187829(n+3)-3)`
+-/
+
+namespace A367578.P4166799612316566955
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367646 (A187829 (n + 3) - 3).toNat
+
+end
+
+end A367578.P4166799612316566955
+
+/-! ## A367578.P4527307296052141232
+
+`A367646(n)%A367350(2^(n+1))`
+-/
+
+namespace A367578.P4527307296052141232
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A367646 n) (A367350 (2 ^ (n + 1)))
+
+end
+
+end A367578.P4527307296052141232
+
+/-! ## A367578.P3860466172082125035
+
+`A367646(n)+A000038(A056040(n))`
+-/
+
+namespace A367578.P3860466172082125035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367646 n + A000038 (A056040 n).toNat
+
+end
+
+end A367578.P3860466172082125035
+
+/-! ## A367578.P12435470752544841401
+
+`A367646(n)+A129186(A056993(n))`
+-/
+
+namespace A367578.P12435470752544841401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367646 n + A129186 (A056993 n).toNat
+
+end
+
+end A367578.P12435470752544841401
+
+/-! ## A367578.P3922439300415747164
+
+`A367646(n)+A281116(A051439(n))`
+-/
+
+namespace A367578.P3922439300415747164
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367646 n + A281116 (A051439 n).toNat
+
+end
+
+end A367578.P3922439300415747164
 
 /-!
 # A367579: Irregular triangle read by rows where row n is the multiset multiplicity kernel (MMK) of the multiset of prime indices of n.

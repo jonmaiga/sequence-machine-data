@@ -3689,6 +3689,93 @@ end
 end A333948.P11394898337202506066
 
 /-!
+# A333949: Numbers k such that s(k) = s(k+1), where s(k) is the sum of recursive divisors of k (A333926).
+
+The programs for A333949, there is no canonical definition to state claims against.
+-/
+
+/-! ## A333949.P10937236095493521684
+
+`A349283(∑[∑[A091536(n)]])`
+-/
+
+namespace A333949.P10937236095493521684
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091536 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349283 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A333949.P10937236095493521684
+
+/-! ## A333949.P14231922428615597750
+
+`A014682(2*A349283(n+1))`
+-/
+
+namespace A333949.P14231922428615597750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014682 (2 * A349283 (n + 1)).toNat
+
+end
+
+end A333949.P14231922428615597750
+
+/-! ## A333949.P10270455045541282175
+
+`A349283(n+1)/A015161(n)!`
+-/
+
+namespace A333949.P10270455045541282175
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A349283 (n + 1) : ℚ) / (Nat.factorial (A015161 n).toNat : ℚ)
+
+end
+
+end A333949.P10270455045541282175
+
+/-! ## A333949.P738070937322150054
+
+`A349283(n+1)/A091536(n)!`
+-/
+
+namespace A333949.P738070937322150054
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A349283 (n + 1) : ℚ) / (Nat.factorial (A091536 n).toNat : ℚ)
+
+end
+
+end A333949.P738070937322150054
+
+/-! ## A333949.P17815039795302786286
+
+`A349283(A187829(n+1))`
+-/
+
+namespace A333949.P17815039795302786286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349283 (A187829 (n + 1)).toNat
+
+end
+
+end A333949.P17815039795302786286
+
+/-!
 # A333950: Odd recursive abundant numbers: odd numbers k such that A333926(k) > 2*k.
 
 The programs for A333950, there is no canonical definition to state claims against.

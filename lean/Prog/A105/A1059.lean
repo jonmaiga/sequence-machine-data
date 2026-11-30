@@ -23,6 +23,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
@@ -7431,6 +7432,72 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A105965.P9166458220265522450
+
+/-!
+# A105967: Slowest increasing sequence all of whose successive digits are the digits of the Fibonacci numbers.
+
+The programs for A105967, there is no canonical definition to state claims against.
+-/
+
+/-! ## A105967.P3790837509789137196
+
+`A097473(A097448(n²))`
+-/
+
+namespace A105967.P3790837509789137196
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097473 (A097448 (n ^ 2)).toNat
+
+end
+
+end A105967.P3790837509789137196
+
+/-! ## A105967.P1810661193244215474
+
+`A004442(xor(1, A097473(n)))`
+-/
+
+namespace A105967.P1810661193244215474
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004442 (Int.xor 1 (A097473 n)).toNat
+
+end
+
+end A105967.P1810661193244215474
+
+/-! ## A105967.P5356125649426171927
+
+`A097473(n)*A112500(A097507(n+1))`
+-/
+
+namespace A105967.P5356125649426171927
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097473 n * A112500 (A097507 (n + 1)).toNat
+
+end
+
+end A105967.P5356125649426171927
+
+/-! ## A105967.P15110692978276832258
+
+`A137241(3*A097473(n))`
+-/
+
+namespace A105967.P15110692978276832258
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137241 (3 * A097473 n).toNat
+
+end
+
+end A105967.P15110692978276832258
 
 /-!
 # A105968: a(n) = 4*a(n-1) - a(n-2) - 2*(-1)^n, a(0) = 1, a(1) = 4.

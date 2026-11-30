@@ -6987,6 +6987,87 @@ end
 end A320668.P11224330138679861176
 
 /-!
+# A320672: a(n) is the smallest divisor of (n+2)*(n+3) not yet in the sequence.
+
+The programs for A320672, there is no canonical definition to state claims against.
+-/
+
+/-! ## A320672.P2862081176610397666
+
+`A153152(n)%A378140(n)+1`
+-/
+
+namespace A320672.P2862081176610397666
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A153152 n) (A378140 n) + 1
+
+end
+
+end A320672.P2862081176610397666
+
+/-! ## A320672.P10789199732942681542
+
+`A356224(2*n+5)+A153152(n)`
+-/
+
+namespace A320672.P10789199732942681542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356224 (2 * n + 5) + A153152 n
+
+end
+
+end A320672.P10789199732942681542
+
+/-! ## A320672.P17837620634338216514
+
+`A153152(n)-(A243310(2*(n+2))-1)`
+-/
+
+namespace A320672.P17837620634338216514
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153152 n - (A243310 (2 * (n + 2)) - 1)
+
+end
+
+end A320672.P17837620634338216514
+
+/-! ## A320672.P13518478352552374388
+
+`A153152(A342481(n+1)%2*n)+1`
+-/
+
+namespace A320672.P13518478352552374388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153152 (Int.tmod (A342481 (n + 1)) 2 * (n : ℤ)).toNat + 1
+
+end
+
+end A320672.P13518478352552374388
+
+/-! ## A320672.P13191383582191913127
+
+`(A153152(n)+1)%A002894(2*n+3)`
+-/
+
+namespace A320672.P13191383582191913127
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A153152 n + 1) (A002894 (2 * n + 3))
+
+end
+
+end A320672.P13191383582191913127
+
+/-!
 # A320673: Positive integers m with binary expansion (b_1, ..., b_k) (where k = A070939(m)) such that b_i = [m == 0 (mod i)] for i = 1..k (where [] is an Iverson bracket).
 
 The programs for A320673, there is no canonical definition to state claims against.

@@ -97,7 +97,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -105,8 +104,10 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -10703,6 +10704,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161772.P14542173748776175580
+
+/-!
+# A161776: Number of reduced words of length n in the Weyl group B_11.
+
+The programs for A161776, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161776.P12423277612537338600
+
+`∑[A309785(A270061(n+2))+A161755(n)]`
+-/
+
+namespace A161776.P12423277612537338600
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309785 (A270061 (n + 2)).toNat + A161755 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161776.P12423277612537338600
 
 /-!
 # A161777: n-th nonprime*(n-th nonprime-1)/2.

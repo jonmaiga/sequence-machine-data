@@ -18,6 +18,7 @@ import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C033
@@ -1452,6 +1453,129 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354438.P10055386837385539939
+
+/-!
+# A354441: Lexicographically earliest sequence of distinct positive integers on a square spiral such that any 3X3 square of numbers sums to a prime.
+
+The programs for A354441, there is no canonical definition to state claims against.
+-/
+
+/-! ## A354441.P11279141047434967588
+
+`A048266(A354435(n+1))`
+-/
+
+namespace A354441.P11279141047434967588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048266 (A354435 (n + 1)).toNat
+
+end
+
+end A354441.P11279141047434967588
+
+/-! ## A354441.P1846279880942090986
+
+`A354435(A328617(n+1))`
+-/
+
+namespace A354441.P1846279880942090986
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354435 (A328617 (n + 1)).toNat
+
+end
+
+end A354441.P1846279880942090986
+
+/-! ## A354441.P4609597879200906439
+
+`A354435(n+1)%A019285(n+1)`
+-/
+
+namespace A354441.P4609597879200906439
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A354435 (n + 1)) (A019285 (n + 1))
+
+end
+
+end A354441.P4609597879200906439
+
+/-! ## A354441.P3174053060920115199
+
+`A354435(n+1)+A000007(A271891(n))`
+-/
+
+namespace A354441.P3174053060920115199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354435 (n + 1) + A000007 (A271891 n).toNat
+
+end
+
+end A354441.P3174053060920115199
+
+/-! ## A354441.P12746876174045293729
+
+`A354435(n+1)^A050448(A000119(n))`
+-/
+
+namespace A354441.P12746876174045293729
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A354435 (n + 1) : ℚ) ^ (A050448 (A000119 n).toNat : ℤ)
+
+end
+
+end A354441.P12746876174045293729
+
+/-!
+# A354442: The primes sums formed for each completed 3 X 3 square of numbers in A354441.
+
+The programs for A354442, there is no canonical definition to state claims against.
+-/
+
+/-! ## A354442.P17313264451286911012
+
+`∑{e}[5^(n+1), A354461(#)]`
+-/
+
+namespace A354442.P17313264451286911012
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  5 ^ (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n), A354461 (Nat.factorization (f1 n) p)
+
+end
+
+end A354442.P17313264451286911012
+
+/-! ## A354442.P11544418424800757500
+
+`A354461(∑[A361705(n)])`
+-/
+
+namespace A354442.P11544418424800757500
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361705 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354461 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A354442.P11544418424800757500
 
 /-!
 # A354445: Number of polynomials per row where the minimum number of rows and polynomials per row necessary to transform A335105 into a triangular array are present.
@@ -3663,6 +3787,244 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354469.P15702964490388417410
+
+/-!
+# A354470: Square array A(n, k), n, k >= 0, read by antidiagonals; the primorial base expansion of A(n, k) is obtained by adding componentwise and reducing modulo their radix the digits of the primorial base expansions of n and k.
+
+The programs for A354470, there is no canonical definition to state claims against.
+-/
+
+/-! ## A354470.P12641103038359666789
+
+`A354438(n)%17`
+-/
+
+namespace A354470.P12641103038359666789
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A354438 n) 17
+
+end
+
+end A354470.P12641103038359666789
+
+/-! ## A354470.P15089223163910632796
+
+`A335467(A354438(n)+1)`
+-/
+
+namespace A354470.P15089223163910632796
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335467 (A354438 n + 1).toNat
+
+end
+
+end A354470.P15089223163910632796
+
+/-! ## A354470.P11820589504555604895
+
+`A354438(n)+char[A224452(n)]`
+-/
+
+namespace A354470.P11820589504555604895
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224452 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354438 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A354470.P11820589504555604895
+
+/-! ## A354470.P416709180648376519
+
+`A005555(A354438(n)+1)-2`
+-/
+
+namespace A354470.P416709180648376519
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005555 (A354438 n + 1).toNat - 2
+
+end
+
+end A354470.P416709180648376519
+
+/-! ## A354470.P13988730754511836505
+
+`A354438(A353473(n+1)+n)`
+-/
+
+namespace A354470.P13988730754511836505
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354438 (A353473 (n + 1) + (n : ℤ)).toNat
+
+end
+
+end A354470.P13988730754511836505
+
+/-! ## A354470.P11016851538120113050
+
+`A354438(n)^A354487(n+4)`
+-/
+
+namespace A354470.P11016851538120113050
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A354438 n : ℚ) ^ (A354487 (n + 4) : ℤ)
+
+end
+
+end A354470.P11016851538120113050
+
+/-! ## A354470.P6826695870434275376
+
+`A354438(n)+char[A352229(n+1)]`
+-/
+
+namespace A354470.P6826695870434275376
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352229 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354438 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A354470.P6826695870434275376
+
+/-! ## A354470.P13589794081982396663
+
+`A354438(n)+char[A352656(n+2)]`
+-/
+
+namespace A354470.P13589794081982396663
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352656 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354438 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A354470.P13589794081982396663
+
+/-! ## A354470.P4639074852718000076
+
+`A354438(n)+char[A367972(n+3)]`
+-/
+
+namespace A354470.P4639074852718000076
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367972 (n + 3)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354438 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A354470.P4639074852718000076
+
+/-!
+# A354474: Numbers that can be written as reversals in two different bases, where the bases are also reversals of each other. (Trailing zeros are not allowed.)
+
+The programs for A354474, there is no canonical definition to state claims against.
+-/
+
+/-! ## A354474.P3425057591824649148
+
+`A355313(C(A278297(n)+1+n, n))`
+-/
+
+namespace A354474.P3425057591824649148
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355313 (Nat.choose (A278297 n + 1 + (n : ℤ)).toNat n)
+
+end
+
+end A354474.P3425057591824649148
+
+/-! ## A354474.P6705279473691692639
+
+`A355313(n+1)%A355313(3*(n+1))`
+-/
+
+namespace A354474.P6705279473691692639
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A355313 (n + 1)) (A355313 (3 * (n + 1)))
+
+end
+
+end A354474.P6705279473691692639
+
+/-! ## A354474.P7863210292500137860
+
+`A355313(n+1)+A000007(floor(6^(n/4)))`
+-/
+
+namespace A354474.P7863210292500137860
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355313 (n + 1) + A000007 ⌊(6 : ℝ) ^ ((n : ℚ) / 4 : ℝ)⌋.toNat
+
+end
+
+end A354474.P7863210292500137860
+
+/-! ## A354474.P17680488661579259804
+
+`A355313(n+1)+A010054(A154357(n))`
+-/
+
+namespace A354474.P17680488661579259804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355313 (n + 1) + A010054 (A154357 n).toNat
+
+end
+
+end A354474.P17680488661579259804
+
+/-! ## A354474.P12135622456349084253
+
+`A355313(n+1)+A165878(A165878(n))`
+-/
+
+namespace A354474.P12135622456349084253
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355313 (n + 1) + A165878 (A165878 n).toNat
+
+end
+
+end A354474.P12135622456349084253
 
 /-!
 # A354475: Number of fusion rings of multiplicity 2 and rank n.

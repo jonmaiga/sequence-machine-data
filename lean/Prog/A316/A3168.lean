@@ -6396,6 +6396,93 @@ end
 end A316857.P1368938409336646586
 
 /-!
+# A316858: Triangle read by rows constructed from A090368 as sum of least prime factors.
+
+The programs for A316858, there is no canonical definition to state claims against.
+-/
+
+/-! ## A316858.P14592226283087304511
+
+`A316859(∑[∑[A076710(n)]])`
+-/
+
+namespace A316858.P14592226283087304511
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076710 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316859 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A316858.P14592226283087304511
+
+/-! ## A316858.P16834454237051726852
+
+`A076710(n)!*A316859(n+1)`
+-/
+
+namespace A316858.P16834454237051726852
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A076710 n).toNat : ℤ) * A316859 (n + 1)
+
+end
+
+end A316858.P16834454237051726852
+
+/-! ## A316858.P12970075161608105098
+
+`A316859(n+1)%A046049(n+4)`
+-/
+
+namespace A316858.P12970075161608105098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316859 (n + 1)) (A046049 (n + 4))
+
+end
+
+end A316858.P12970075161608105098
+
+/-! ## A316858.P18285499207035474096
+
+`lcm(A040000(C(n, 5)), A316859(n+1))`
+-/
+
+namespace A316858.P18285499207035474096
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A040000 (Nat.choose n 5)) (A316859 (n + 1))
+
+end
+
+end A316858.P18285499207035474096
+
+/-! ## A316858.P8495047572173068094
+
+`A316859(n+1)%A000143(A053375(n))`
+-/
+
+namespace A316858.P8495047572173068094
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316859 (n + 1)) (A000143 (A053375 n).toNat)
+
+end
+
+end A316858.P8495047572173068094
+
+/-!
 # A316860: Integers k that do not divide A053818(k).
 
 The programs for A316860, there is no canonical definition to state claims against.
@@ -11410,6 +11497,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316892.P3497384162354449095
+
+/-!
+# A316893: Number of aperiodic integer partitions of n into relatively prime parts whose reciprocal sum is 1.
+
+The programs for A316893, there is no canonical definition to state claims against.
+-/
+
+/-! ## A316893.P9643478582481887495
+
+`A316897(1+n)+A033684(A171824(n))`
+-/
+
+namespace A316893.P9643478582481887495
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316897 (1 + n) + A033684 (A171824 n).toNat
+
+end
+
+end A316893.P9643478582481887495
+
+/-! ## A316893.P12522166220302759008
+
+`A316897(n+1)+A059841(A316857(n+5))`
+-/
+
+namespace A316893.P12522166220302759008
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316897 (n + 1) + A059841 (A316857 (n + 5)).toNat
+
+end
+
+end A316893.P12522166220302759008
+
+/-! ## A316893.P5867741025752846919
+
+`A316897(n+1)%A235696(A210539(n+1))`
+-/
+
+namespace A316893.P5867741025752846919
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316897 (n + 1)) (A235696 (A210539 (n + 1)).toNat)
+
+end
+
+end A316893.P5867741025752846919
+
+/-! ## A316893.P7556269957777075316
+
+`A316897(1+n)%A316887(n+1)`
+-/
+
+namespace A316893.P7556269957777075316
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316897 (1 + n)) (A316887 (n + 1))
+
+end
+
+end A316893.P7556269957777075316
+
+/-! ## A316893.P14277376910263649998
+
+`A316897(n+1)^A124010(A316887(n+1))`
+-/
+
+namespace A316893.P14277376910263649998
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A316897 (n + 1) : ℚ) ^ (A124010 (A316887 (n + 1)).toNat : ℤ)
+
+end
+
+end A316893.P14277376910263649998
 
 /-!
 # A316895: Number of aperiodic integer partitions of n whose reciprocal sum is an integer.

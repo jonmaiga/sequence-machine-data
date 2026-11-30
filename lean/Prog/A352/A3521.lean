@@ -38,6 +38,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C048
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -1142,6 +1143,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A352110.P3286894235243709410
+
+/-!
+# A352111: In the factorial base expansion of n, replace each place value, say k! with k > 0, by (-1)^(k-1) * k!.
+
+The programs for A352111, there is no canonical definition to state claims against.
+-/
+
+/-! ## A352111.P6663400039034511
+
+`A352112(n)%A101554(n)`
+-/
+
+namespace A352111.P6663400039034511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A352112 n) (A101554 n)
+
+end
+
+end A352111.P6663400039034511
+
+/-! ## A352111.P3380775786812407316
+
+`A352112(n^A091717(n+1))`
+-/
+
+namespace A352111.P3380775786812407316
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352112 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A091717 (n + 1) : ℤ))).toNat
+
+end
+
+end A352111.P3380775786812407316
+
+/-! ## A352111.P12651093797802906273
+
+`A352112(n)+A010673(A352115(n))`
+-/
+
+namespace A352111.P12651093797802906273
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352112 n + A010673 (A352115 n).toNat
+
+end
+
+end A352111.P12651093797802906273
+
+/-! ## A352111.P6992112625511718391
+
+`A352112(n)+A000007(A370233(n))`
+-/
+
+namespace A352111.P6992112625511718391
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352112 n + A000007 (A370233 n).toNat
+
+end
+
+end A352111.P6992112625511718391
+
+/-! ## A352111.P18010103791517967464
+
+`A352112(n)*A361948(A361948(n))`
+-/
+
+namespace A352111.P18010103791517967464
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352112 n * A361948 (A361948 n).toNat
+
+end
+
+end A352111.P18010103791517967464
 
 /-!
 # A352112: In the primorial base expansion of n, replace each place value, say A002110(k) with k >= 0, by (-1)^k * A002110(k).

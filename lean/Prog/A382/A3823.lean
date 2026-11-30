@@ -12,6 +12,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
@@ -26,6 +27,7 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C043
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B000.C051
@@ -3248,6 +3250,192 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A382369.P3918448557081153931
+
+/-!
+# A382371: Remove all occurrences of a digit from n such that the resulting number, formed by the remaining digits in their original order, is as large as possible. If no digits remain, a(n)=0.
+
+The programs for A382371, there is no canonical definition to state claims against.
+-/
+
+/-! ## A382371.P17494821967674401415
+
+`A382401(n+1)+A000007(A089597(n))`
+-/
+
+namespace A382371.P17494821967674401415
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382401 (n + 1) + A000007 (A089597 n).toNat
+
+end
+
+end A382371.P17494821967674401415
+
+/-! ## A382371.P5314084279559107872
+
+`A382401(1+n)%A000578(A089597(n))`
+-/
+
+namespace A382371.P5314084279559107872
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A382401 (1 + n)) (A000578 (A089597 n).toNat)
+
+end
+
+end A382371.P5314084279559107872
+
+/-! ## A382371.P16506858675206848816
+
+`A382401(n+1)+A318518(A213078(n+1))`
+-/
+
+namespace A382371.P16506858675206848816
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382401 (n + 1) + A318518 (A213078 (n + 1)).toNat
+
+end
+
+end A382371.P16506858675206848816
+
+/-! ## A382371.P10145383763813160079
+
+`A382401(n+1)+A188585(A253717(2*(n+2)))`
+-/
+
+namespace A382371.P10145383763813160079
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382401 (n + 1) + A188585 (A253717 (2 * (n + 2))).toNat
+
+end
+
+end A382371.P10145383763813160079
+
+/-! ## A382371.P18310308690649549468
+
+`A382401(n+1)%A006530(A299285(n+4))`
+-/
+
+namespace A382371.P18310308690649549468
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A382401 (n + 1)) (A006530 (A299285 (n + 4)).toNat)
+
+end
+
+end A382371.P18310308690649549468
+
+/-! ## A382371.P7758259983912736104
+
+`A049240(A284067(2*(n+2)))*A382401(n+1)`
+-/
+
+namespace A382371.P7758259983912736104
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049240 (A284067 (2 * (n + 2))).toNat * A382401 (n + 1)
+
+end
+
+end A382371.P7758259983912736104
+
+/-! ## A382371.P16389497448355146906
+
+`and(A086827(n+1), A382401(n+1))`
+-/
+
+namespace A382371.P16389497448355146906
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A086827 (n + 1)) (A382401 (n + 1))
+
+end
+
+end A382371.P16389497448355146906
+
+/-! ## A382371.P9059979103469382324
+
+`A001222(2^A382401(1+n))`
+-/
+
+namespace A382371.P9059979103469382324
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A382401 (1 + n) : ℤ))).toNat
+
+end
+
+end A382371.P9059979103469382324
+
+/-! ## A382371.P12032285208488372912
+
+`A051903(2^A382401(n+1))`
+-/
+
+namespace A382371.P12032285208488372912
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051903 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A382401 (n + 1) : ℤ))).toNat
+
+end
+
+end A382371.P12032285208488372912
+
+/-! ## A382371.P4903169479053302987
+
+`A382401(n+1)%A000321(n)`
+-/
+
+namespace A382371.P4903169479053302987
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A382401 (n + 1)) (A000321 n)
+
+end
+
+end A382371.P4903169479053302987
+
+/-! ## A382371.P7074906013250336748
+
+`A382401(n+1)+A000007(A254053(n+1))`
+-/
+
+namespace A382371.P7074906013250336748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382401 (n + 1) + A000007 (A254053 (n + 1)).toNat
+
+end
+
+end A382371.P7074906013250336748
+
+/-! ## A382371.P1288300108018174677
+
+`A382401(n+1)+A000007(((n+1)/10^val(n+1, 10))%A344729(n+1))`
+-/
+
+namespace A382371.P1288300108018174677
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382401 (n + 1) + A000007 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (10 ^ SequenceMachineLib.valuation (n + 1) 10 : ℚ))) (A344729 (n + 1))).toNat
+
+end
+
+end A382371.P1288300108018174677
 
 /-!
 # A382372: Expansion of 1/( 1 - Sum_{k>=0} x^(4^k) / (1 - x^(4^k)) ).

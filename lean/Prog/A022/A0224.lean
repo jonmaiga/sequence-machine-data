@@ -36,6 +36,7 @@ import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
@@ -14534,6 +14535,87 @@ def P11125467280786463886.Spec : Prop :=
   ∀ n, P11125467280786463886.a n = A022463 (n + 1)
 
 end A022463
+
+/-!
+# A022464: Primes of the form 36*n^2 - 810*n + 2753, n >= 0, sorted.
+
+The programs for A022464, there is no canonical definition to state claims against.
+-/
+
+/-! ## A022464.P12514209043221172246
+
+`A366458(3*n+2)+A010054(A093160(n+1))`
+-/
+
+namespace A022464.P12514209043221172246
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366458 (3 * n + 2) + A010054 (A093160 (n + 1)).toNat
+
+end
+
+end A022464.P12514209043221172246
+
+/-! ## A022464.P13674744095362757858
+
+`A366458(3*n+2)+A000122(A363099(3*n+5))`
+-/
+
+namespace A022464.P13674744095362757858
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366458 (3 * n + 2) + A000122 (A363099 (3 * n + 5)).toNat
+
+end
+
+end A022464.P13674744095362757858
+
+/-! ## A022464.P13535339793487076242
+
+`A366458(3*n+2)%A179746(A293062(n))`
+-/
+
+namespace A022464.P13535339793487076242
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A366458 (3 * n + 2)) (A179746 (A293062 n).toNat)
+
+end
+
+end A022464.P13535339793487076242
+
+/-! ## A022464.P15071790007141865759
+
+`A366458(3*n+2)+A216230(A317859(n+1))`
+-/
+
+namespace A022464.P15071790007141865759
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366458 (3 * n + 2) + A216230 (A317859 (n + 1)).toNat
+
+end
+
+end A022464.P15071790007141865759
+
+/-! ## A022464.P3057572359770170491
+
+`A366458(3*n+2)^A299353(A326545(2*n+3))`
+-/
+
+namespace A022464.P3057572359770170491
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A366458 (3 * n + 2) : ℚ) ^ (A299353 (A326545 (2 * n + 3)).toNat : ℤ)
+
+end
+
+end A022464.P3057572359770170491
 
 /-!
 # A022465: Numbers n such that prime(n) mod n <= 10.

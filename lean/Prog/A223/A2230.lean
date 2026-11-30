@@ -13,6 +13,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -37,9 +38,11 @@ import Seq.B001.C003
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B002.C000
+import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B003.C005
@@ -3841,6 +3844,162 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A223081.P16512849115112707367
+
+/-!
+# A223083: Trajectory of 64 under the map n-> A006369(n).
+
+The programs for A223083, there is no canonical definition to state claims against.
+-/
+
+/-! ## A223083.P17108947419091789596
+
+`A185589(n+3)+A121373(A075430(2*n+5))`
+-/
+
+namespace A223083.P17108947419091789596
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185589 (n + 3) + A121373 (A075430 (2 * n + 5)).toNat
+
+end
+
+end A223083.P17108947419091789596
+
+/-! ## A223083.P3676432615187100877
+
+`A185589(n+3)+A121373(A000040(3*n+2))`
+-/
+
+namespace A223083.P3676432615187100877
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185589 (n + 3) + A121373 (A000040 (3 * n + 2)).toNat
+
+end
+
+end A223083.P3676432615187100877
+
+/-! ## A223083.P17684982269559388694
+
+`A086436(A000040(3*n+4))*A185589(n+3)`
+-/
+
+namespace A223083.P17684982269559388694
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086436 (A000040 (3 * n + 4)).toNat * A185589 (n + 3)
+
+end
+
+end A223083.P17684982269559388694
+
+/-! ## A223083.P1223973862559748405
+
+`A185589(n+3)%A274363(A008726(n))`
+-/
+
+namespace A223083.P1223973862559748405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A185589 (n + 3)) (A274363 (A008726 n).toNat)
+
+end
+
+end A223083.P1223973862559748405
+
+/-! ## A223083.P13245852459611542952
+
+`A003415(A158015(n+1))*A185589(n+3)`
+-/
+
+namespace A223083.P13245852459611542952
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003415 (A158015 (n + 1)).toNat * A185589 (n + 3)
+
+end
+
+end A223083.P13245852459611542952
+
+/-! ## A223083.P7101949867234636630
+
+`A097325(A232558(2*(n+1)))*A185589(n+3)`
+-/
+
+namespace A223083.P7101949867234636630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097325 (A232558 (2 * (n + 1))).toNat * A185589 (n + 3)
+
+end
+
+end A223083.P7101949867234636630
+
+/-! ## A223083.P37814359494937014
+
+`A003415(A167412(n+1))*A185589(n+3)`
+-/
+
+namespace A223083.P37814359494937014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003415 (A167412 (n + 1)).toNat * A185589 (n + 3)
+
+end
+
+end A223083.P37814359494937014
+
+/-! ## A223083.P11654968851108949618
+
+`A185589(n+3)+A121373(A075432(n+1))`
+-/
+
+namespace A223083.P11654968851108949618
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185589 (n + 3) + A121373 (A075432 (n + 1)).toNat
+
+end
+
+end A223083.P11654968851108949618
+
+/-! ## A223083.P8126389188364078308
+
+`A001222(A338083(n+1))*A185589(n+3)`
+-/
+
+namespace A223083.P8126389188364078308
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A338083 (n + 1)).toNat * A185589 (n + 3)
+
+end
+
+end A223083.P8126389188364078308
+
+/-! ## A223083.P7965373571029553367
+
+`A185589(A326199(A140125(n+1))+n)`
+-/
+
+namespace A223083.P7965373571029553367
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185589 (A326199 (A140125 (n + 1)).toNat + (n : ℤ)).toNat
+
+end
+
+end A223083.P7965373571029553367
 
 /-!
 # A223084: Trajectory of 80 under the map n-> A006369(n).

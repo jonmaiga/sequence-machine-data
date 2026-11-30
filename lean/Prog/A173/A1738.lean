@@ -5492,6 +5492,87 @@ end
 end A173819.P4255919677966367275
 
 /-!
+# A173821: The digital sum of a(n) is visible in the smallest a(n+1) not yet present in the sequence.
+
+The programs for A173821, there is no canonical definition to state claims against.
+-/
+
+/-! ## A173821.P8794315663003609790
+
+`A107408(A181440(n+1))%A258700(n)`
+-/
+
+namespace A173821.P8794315663003609790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A107408 (A181440 (n + 1)).toNat) (A258700 n)
+
+end
+
+end A173821.P8794315663003609790
+
+/-! ## A173821.P12670005483013637485
+
+`A004737((4*n+2)²)*A107408(A181440(n+1))`
+-/
+
+namespace A173821.P12670005483013637485
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004737 ((4 * n + 2) ^ 2) * A107408 (A181440 (n + 1)).toNat
+
+end
+
+end A173821.P12670005483013637485
+
+/-! ## A173821.P9286220200664175133
+
+`A107408(A181440(n+1))+A010054(A079705(n+1)/3)`
+-/
+
+namespace A173821.P9286220200664175133
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A107408 (A181440 (n + 1)).toNat + A010054 (SequenceMachineLib.roundAway ((A079705 (n + 1) : ℚ) / 3)).toNat
+
+end
+
+end A173821.P9286220200664175133
+
+/-! ## A173821.P7709657615150165731
+
+`A107408(A181440(n+1))^A204127(A025716(n+1))`
+-/
+
+namespace A173821.P7709657615150165731
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A107408 (A181440 (n + 1)).toNat : ℚ) ^ (A204127 (A025716 (n + 1)).toNat : ℤ)
+
+end
+
+end A173821.P7709657615150165731
+
+/-! ## A173821.P15641080033343260777
+
+`A107408(A181440(n+1))+A010054(A158326(n+1))`
+-/
+
+namespace A173821.P15641080033343260777
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A107408 (A181440 (n + 1)).toNat + A010054 (A158326 (n + 1)).toNat
+
+end
+
+end A173821.P15641080033343260777
+
+/-!
 # A173822: a(n) shows the digit sum of the smallest a(n+1) not yet present in the sequence.
 
 The programs for A173822, there is no canonical definition to state claims against.

@@ -106,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -7236,6 +7237,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A349249.P4336379870010190155
+
+/-!
+# A349251: a(n) is the integer reached after repeated application of the map x->A349194(x) or -1 if this process does not terminate.
+
+The programs for A349251, there is no canonical definition to state claims against.
+-/
+
+/-! ## A349251.P2622597295902883931
+
+`A349190(A007953(A349194(A349194(A349194(n+1)))))`
+-/
+
+namespace A349251.P2622597295902883931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349190 (A007953 (A349194 (A349194 (A349194 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A349251.P2622597295902883931
+
+/-! ## A349251.P18068540926109786032
+
+`A349190(A349194(A349194(A349194(n+1))))`
+-/
+
+namespace A349251.P18068540926109786032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349190 (A349194 (A349194 (A349194 (n + 1)).toNat).toNat).toNat
+
+end
+
+end A349251.P18068540926109786032
+
+/-! ## A349251.P15832034775853671961
+
+`A349190(A349194(A349194(n+1)))`
+-/
+
+namespace A349251.P15832034775853671961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349190 (A349194 (A349194 (n + 1)).toNat).toNat
+
+end
+
+end A349251.P15832034775853671961
+
+/-! ## A349251.P5400093549337068028
+
+`A001222(3^A349194(A349194(n+1)))`
+-/
+
+namespace A349251.P5400093549337068028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A349194 (A349194 (n + 1)).toNat : ℤ))).toNat
+
+end
+
+end A349251.P5400093549337068028
+
+/-! ## A349251.P3997546993030799557
+
+`A349194(A349194(n+1)%A038009(n))`
+-/
+
+namespace A349251.P3997546993030799557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349194 (Int.tmod (A349194 (n + 1)) (A038009 n)).toNat
+
+end
+
+end A349251.P3997546993030799557
 
 /-!
 # A349253: G.f. A(x) satisfies A(x) = 1 / ((1 - x) * (1 - 2 * x * A(x)^2)).

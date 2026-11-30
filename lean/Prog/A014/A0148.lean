@@ -1011,6 +1011,27 @@ def P18362000802064283167.Spec : Prop :=
 end A014803
 
 /-!
+# A014804: Inverse of 795th cyclotomic polynomial.
+
+The programs for A014804, there is no canonical definition to state claims against.
+-/
+
+/-! ## A014804.P10905866914284703083
+
+`A015074(n)^A113340(n+2)`
+-/
+
+namespace A014804.P10905866914284703083
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A015074 n : ℚ) ^ (A113340 (n + 2) : ℤ)
+
+end
+
+end A014804.P10905866914284703083
+
+/-!
 # A014805: Expansion of Jacobi theta constant (theta_2/2)^16.
 
 The programs for A014805, there is no canonical definition to state claims against.
@@ -11942,6 +11963,31 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014877.P9709829587024597636
+
+/-!
+# A014878: Inverse of 869th cyclotomic polynomial.
+
+The programs for A014878, there is no canonical definition to state claims against.
+-/
+
+/-! ## A014878.P9948107142037063172
+
+`A015966(A151878(n+2)+comp[A152412(n+1)])`
+-/
+
+namespace A014878.P9948107142037063172
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152412 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015966 (A151878 (n + 2) + (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ)).toNat
+
+end
+
+end A014878.P9948107142037063172
 
 /-!
 # A014879: Inverse of 870th cyclotomic polynomial.

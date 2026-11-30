@@ -1724,6 +1724,66 @@ end
 end A077326.P17756506867237315873
 
 /-!
+# A077328: Smallest number beginning with 3 and having exactly n distinct prime divisors.
+
+The programs for A077328, there is no canonical definition to state claims against.
+-/
+
+/-! ## A077328.P12223405480279442929
+
+`A000027(A106413(n+1))`
+-/
+
+namespace A077328.P12223405480279442929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A106413 (n + 1)).toNat
+
+end
+
+end A077328.P12223405480279442929
+
+/-! ## A077328.P17918579011232059745
+
+`A106413(C(A270890(n+2), n))`
+-/
+
+namespace A077328.P17918579011232059745
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106413 (Nat.choose (A270890 (n + 2)).toNat n)
+
+end
+
+end A077328.P17918579011232059745
+
+/-!
+# A077329: Smallest number beginning with 4 and having exactly n distinct prime divisors.
+
+The programs for A077329, there is no canonical definition to state claims against.
+-/
+
+/-! ## A077329.P17050675229939434572
+
+`A082794(A082794(C(record[n^(n%2)+1]+1, n)))`
+-/
+
+namespace A077329.P17050675229939434572
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ (n % 2) + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082794 (A082794 (Nat.choose (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) + 1) n)).toNat
+
+end
+
+end A077329.P17050675229939434572
+
+/-!
 # A077330: Smallest number beginning with 5 and having exactly n distinct prime divisors.
 
 The programs for A077330, there is no canonical definition to state claims against.

@@ -12,6 +12,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -77,7 +78,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -6982,6 +6982,87 @@ end
 end A263282.P3066270947787713962
 
 /-!
+# A263284: Triangle read by rows: T(n,k) is the number of unlabeled simple graphs on n vertices with domination number k.
+
+The programs for A263284, there is no canonical definition to state claims against.
+-/
+
+/-! ## A263284.P6542805661992366863
+
+`A332404(n+1)%A117785(n+1)`
+-/
+
+namespace A263284.P6542805661992366863
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A332404 (n + 1)) (A117785 (n + 1))
+
+end
+
+end A263284.P6542805661992366863
+
+/-! ## A263284.P16869051463980202002
+
+`A332404(n+1)^A304042(3*n+1)!`
+-/
+
+namespace A263284.P16869051463980202002
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332404 (n + 1) ^ Nat.factorial (A304042 (3 * n + 1)).toNat
+
+end
+
+end A263284.P16869051463980202002
+
+/-! ## A263284.P18135203546342250941
+
+`A332404(n+1)+A000007(A005252(n))`
+-/
+
+namespace A263284.P18135203546342250941
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332404 (n + 1) + A000007 (A005252 n).toNat
+
+end
+
+end A263284.P18135203546342250941
+
+/-! ## A263284.P3718050434099639218
+
+`lcm(A332404(n+1), A332433(A000041(n)))`
+-/
+
+namespace A263284.P3718050434099639218
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A332404 (n + 1)) (A332433 (A000041 n).toNat)
+
+end
+
+end A263284.P3718050434099639218
+
+/-! ## A263284.P265412523662255656
+
+`A332404(n+1)+A000007(A075498(n+1))`
+-/
+
+namespace A263284.P265412523662255656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332404 (n + 1) + A000007 (A075498 (n + 1)).toNat
+
+end
+
+end A263284.P265412523662255656
+
+/-!
 # A263285: Number of (n+3)X(2+3) 0..1 arrays with each row divisible by 11 and column not divisible by 11, read as a binary number with top and left being the most significant bits.
 
 The programs for A263285, there is no canonical definition to state claims against.
@@ -7542,6 +7623,12 @@ namespace A263297
 /-- `A056239(n+1)-A325223(n+1)` -/
 def P8379474612760603380.Spec : Prop :=
   ∀ n, P8379474612760603380.a n = A263297 (n + 1)
+
+theorem P8379474612760603380.correct : P8379474612760603380.Spec := by
+  intro n
+  simp only [A263297, Nat.add_sub_cancel, A263297.P8379474612760603380.a, A263297.P5892193695346266279.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A056239, A056239.P13287054745083951466.a, A061395, A061395.P8431317036300486107.a, A325223, A325223.P14926081058052058470.a, A029837, A029837.P1050578713049589.a, A087207, A087207.P11502774318173954539.a, A108951, A108951.P1294613322156543690.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A055396, A055396.P17826085050628259744.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A049084, A049084.P10934933317972537770.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A263297
 

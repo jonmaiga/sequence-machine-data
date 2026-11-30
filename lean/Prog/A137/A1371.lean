@@ -26,6 +26,7 @@ import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -37,6 +38,7 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -65,8 +67,10 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
@@ -4759,6 +4763,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A137170.P402613342712153077
+
+/-!
+# A137171: Interleaved reading of A000749 and its first to third differences.
+
+The programs for A137171, there is no canonical definition to state claims against.
+-/
+
+/-! ## A137171.P13597699607326585929
+
+`A376650(3*(n+1))+A209229(A335431(2*(n+1)))`
+-/
+
+namespace A137171.P13597699607326585929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376650 (3 * (n + 1)) + A209229 (A335431 (2 * (n + 1))).toNat
+
+end
+
+end A137171.P13597699607326585929
+
+/-! ## A137171.P8694400803649888721
+
+`A376650(A296882(3*(n+1)))%A212606(n)`
+-/
+
+namespace A137171.P8694400803649888721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A376650 (A296882 (3 * (n + 1))).toNat) (A212606 n)
+
+end
+
+end A137171.P8694400803649888721
+
+/-! ## A137171.P2440890421059645523
+
+`A376650(3*n+3)+A010815(A075595(n+1))`
+-/
+
+namespace A137171.P2440890421059645523
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376650 (3 * n + 3) + A010815 (A075595 (n + 1)).toNat
+
+end
+
+end A137171.P2440890421059645523
+
+/-! ## A137171.P13197225666490658331
+
+`A376650(3*n+3)*A376663(A376665(n+1))`
+-/
+
+namespace A137171.P13197225666490658331
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376650 (3 * n + 3) * A376663 (A376665 (n + 1)).toNat
+
+end
+
+end A137171.P13197225666490658331
+
+/-! ## A137171.P4339452936816937982
+
+`or(A340599(A156278(n)), A376650(3*(n+1)))`
+-/
+
+namespace A137171.P4339452936816937982
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A340599 (A156278 n).toNat) (A376650 (3 * (n + 1)))
+
+end
+
+end A137171.P4339452936816937982
 
 /-!
 # A137172: Numbers in the array A137171.

@@ -95,7 +95,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -9944,6 +9943,42 @@ end
 end A353880.P5671881655225290607
 
 /-!
+# A353881: Expansion of e.g.f. 1/(1 + (x * log(1-x))^3 / 36).
+
+The programs for A353881, there is no canonical definition to state claims against.
+-/
+
+/-! ## A353881.P7469347010919376381
+
+`A353892(A049872(n))`
+-/
+
+namespace A353881.P7469347010919376381
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353892 (A049872 n).toNat
+
+end
+
+end A353881.P7469347010919376381
+
+/-! ## A353881.P12226521228998330608
+
+`A353892(n)%A300398(n+1)`
+-/
+
+namespace A353881.P12226521228998330608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A353892 n) (A300398 (n + 1))
+
+end
+
+end A353881.P12226521228998330608
+
+/-!
 # A353882: Expansion of e.g.f. 1/(1 - (x * log(1-x))^4 / 576).
 
 The programs for A353882, there is no canonical definition to state claims against.
@@ -10057,6 +10092,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353884.P6801945276626707305
+
+/-!
+# A353885: Expansion of e.g.f. 1/(1 - (x * (exp(x) - 1))^4 / 576).
+
+The programs for A353885, there is no canonical definition to state claims against.
+-/
+
+/-! ## A353885.P1788050069543926346
+
+`A353896(n)^C(or(8, n), n)`
+-/
+
+namespace A353885.P1788050069543926346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353896 n ^ Nat.choose (Nat.lor 8 n) n
+
+end
+
+end A353885.P1788050069543926346
+
+/-! ## A353885.P6552809437337819121
+
+`A353896(a(floor(n/2))+n)` with `a(0)=1`
+-/
+
+namespace A353885.P6552809437337819121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A353896 (a ⌊(n : ℚ) / 2⌋.toNat + (n : ℤ)).toNat
+
+end
+
+end A353885.P6552809437337819121
+
+/-! ## A353885.P3928228604800446333
+
+`A353896(n)%A059118(n+1)`
+-/
+
+namespace A353885.P3928228604800446333
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A353896 n) (A059118 (n + 1))
+
+end
+
+end A353885.P3928228604800446333
 
 /-!
 # A353886: Nonnegative numbers k such that k^2 + k + 1 is squarefree.

@@ -1732,6 +1732,87 @@ def P17263406201703638317.Spec : Prop :=
 end A335412
 
 /-!
+# A335413: Irregular table read by rows: T(n,k) = number of k-sided polygons formed by n-secting the angles of an equilateral triangle for k >= 3.
+
+The programs for A335413, there is no canonical definition to state claims against.
+-/
+
+/-! ## A335413.P12344021838050027941
+
+`A356119(A090106(n+1))`
+-/
+
+namespace A335413.P12344021838050027941
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356119 (A090106 (n + 1)).toNat
+
+end
+
+end A335413.P12344021838050027941
+
+/-! ## A335413.P4308941716902759925
+
+`A356119(n+1)%A356142(n+2)`
+-/
+
+namespace A335413.P4308941716902759925
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A356119 (n + 1)) (A356142 (n + 2))
+
+end
+
+end A335413.P4308941716902759925
+
+/-! ## A335413.P7199626775511716140
+
+`A356119(n+1)+A000038(A290824(n))`
+-/
+
+namespace A335413.P7199626775511716140
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356119 (n + 1) + A000038 (A290824 n).toNat
+
+end
+
+end A335413.P7199626775511716140
+
+/-! ## A335413.P5875540409107901305
+
+`A356119(n+1)%A195942(A357008(n))`
+-/
+
+namespace A335413.P5875540409107901305
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A356119 (n + 1)) (A195942 (A357008 n).toNat)
+
+end
+
+end A335413.P5875540409107901305
+
+/-! ## A335413.P1246512376052769084
+
+`A356119(n+1)+A000007(A060735(n+1))`
+-/
+
+namespace A335413.P1246512376052769084
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356119 (n + 1) + A000007 (A060735 (n + 1)).toNat
+
+end
+
+end A335413.P1246512376052769084
+
+/-!
 # A335418: Largest odd side of primitive triples for integer-sided triangles that have two perpendicular medians, the triples being ordered by increasing perimeter.
 
 The programs for A335418, there is no canonical definition to state claims against.

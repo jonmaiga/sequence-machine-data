@@ -5808,6 +5808,42 @@ end
 end A071451.P2825735557776679941
 
 /-!
+# A071456: Sprague-Grundy values for octal game .13377.
+
+The programs for A071456, there is no canonical definition to state claims against.
+-/
+
+/-! ## A071456.P7952641209061157208
+
+`A180600(A071508(n+1)%A060699(n+1))`
+-/
+
+namespace A071456.P7952641209061157208
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A180600 (Int.tmod (A071508 (n + 1)) (A060699 (n + 1))).toNat
+
+end
+
+end A071456.P7952641209061157208
+
+/-! ## A071456.P10091967975730200414
+
+`A180600(A071508(n+1))%A180618(n+1)`
+-/
+
+namespace A071456.P10091967975730200414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A180600 (A071508 (n + 1)).toNat) (A180618 (n + 1))
+
+end
+
+end A071456.P10091967975730200414
+
+/-!
 # A071458: Sprague-Grundy values for octal game .106.
 
 The programs for A071458, there is no canonical definition to state claims against.
@@ -6100,6 +6136,117 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071461.P2005992179910789211
+
+/-!
+# A071462: Sprague-Grundy values for octal games .125 and .1251.
+
+The programs for A071462, there is no canonical definition to state claims against.
+-/
+
+/-! ## A071462.P12458505212596830587
+
+`xor(A000035(A000384(n+8)), A071466(n+1))`
+-/
+
+namespace A071462.P12458505212596830587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.xor (A000035 (A000384 (n + 8)).toNat) (A071466 (n + 1))
+
+end
+
+end A071462.P12458505212596830587
+
+/-! ## A071462.P18277303523814766727
+
+`A032741(3^xor(A000035(n), A071466(n+1)))`
+-/
+
+namespace A071462.P18277303523814766727
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032741 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (Int.xor (A000035 n) (A071466 (n + 1)) : ℤ))).toNat
+
+end
+
+end A071462.P18277303523814766727
+
+/-! ## A071462.P13076031003884633020
+
+`A062799(3^xor(A000035(n), A071466(n+1)))`
+-/
+
+namespace A071462.P13076031003884633020
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062799 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (Int.xor (A000035 n) (A071466 (n + 1)) : ℤ))).toNat
+
+end
+
+end A071462.P13076031003884633020
+
+/-! ## A071462.P5733274884057124036
+
+`A318995(3^xor(A000035(n), A071466(n+1)))`
+-/
+
+namespace A071462.P5733274884057124036
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318995 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (Int.xor (A000035 n) (A071466 (n + 1)) : ℤ))).toNat
+
+end
+
+end A071462.P5733274884057124036
+
+/-! ## A071462.P7375936065059399361
+
+`A001222(5^xor(A000035(n), A071466(n+1)))`
+-/
+
+namespace A071462.P7375936065059399361
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((5 : ℚ) ^ (Int.xor (A000035 n) (A071466 (n + 1)) : ℤ))).toNat
+
+end
+
+end A071462.P7375936065059399361
+
+/-! ## A071462.P13276632461741689041
+
+`A151934(n)!*xor(A000035(n), A071466(n+1))`
+-/
+
+namespace A071462.P13276632461741689041
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A151934 n).toNat : ℤ) * Int.xor (A000035 n) (A071466 (n + 1))
+
+end
+
+end A071462.P13276632461741689041
+
+/-! ## A071462.P150911899699172694
+
+`xor(A071466(n+1)%A102306(n+1), A000035(n))`
+-/
+
+namespace A071462.P150911899699172694
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.xor (Int.tmod (A071466 (n + 1)) (A102306 (n + 1))) (A000035 n)
+
+end
+
+end A071462.P150911899699172694
 
 /-!
 # A071464: Sprague-Grundy values for octal games .127 and .1271.
@@ -6643,4 +6790,70 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A071492.P16360491061095910289
+
+/-!
+# A071496: Sprague-Grundy values for octal games .354 and .3541.
+
+The programs for A071496, there is no canonical definition to state claims against.
+-/
+
+/-! ## A071496.P16830363679295722971
+
+`A000195(3^A071502(n+1))`
+-/
+
+namespace A071496.P16830363679295722971
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000195 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A071502 (n + 1) : ℤ))).toNat
+
+end
+
+end A071496.P16830363679295722971
+
+/-! ## A071496.P15801779998663261597
+
+`A007949(3^A071502(n+1))`
+-/
+
+namespace A071496.P15801779998663261597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007949 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A071502 (n + 1) : ℤ))).toNat
+
+end
+
+end A071496.P15801779998663261597
+
+/-! ## A071496.P11175526546452966124
+
+`A032741(3^A071502(n+1))`
+-/
+
+namespace A071496.P11175526546452966124
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032741 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A071502 (n + 1) : ℤ))).toNat
+
+end
+
+end A071496.P11175526546452966124
+
+/-! ## A071496.P15846690984340681499
+
+`A062799(3^A071502(n+1))`
+-/
+
+namespace A071496.P15846690984340681499
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062799 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A071502 (n + 1) : ℤ))).toNat
+
+end
+
+end A071496.P15846690984340681499
 

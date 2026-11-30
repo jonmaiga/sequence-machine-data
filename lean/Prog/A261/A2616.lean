@@ -104,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -4289,6 +4290,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A261673.P2263504487927030143
+
+/-!
+# A261675: Minimal number of palindromes in base 10 that add to n.
+
+The programs for A261675, there is no canonical definition to state claims against.
+-/
+
+/-! ## A261675.P9557631650208910038
+
+`A353832(A261913(n)+A007814(2*n+1))`
+-/
+
+namespace A261675.P9557631650208910038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353832 (A261913 n + A007814 (2 * n + 1)).toNat
+
+end
+
+end A261675.P9557631650208910038
 
 /-!
 # A261676: Numbers which when represented as a sum of palindromes using the greedy algorithm require more than 3 palindromes.

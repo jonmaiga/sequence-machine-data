@@ -1937,6 +1937,42 @@ end
 end A150447.P10303816407763701174
 
 /-!
+# A150448: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 1), (-1, 0, 1), (1, 0, 0), (1, 1, -1), (1, 1, 0)}.
+
+The programs for A150448, there is no canonical definition to state claims against.
+-/
+
+/-! ## A150448.P10137953695201690206
+
+`A256492(n)^C(n, 5)!`
+-/
+
+namespace A150448.P10137953695201690206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A256492 n ^ Nat.factorial (Nat.choose n 5)
+
+end
+
+end A150448.P10137953695201690206
+
+/-! ## A150448.P7701655239951950147
+
+`A256492(n)^A115981(n)!`
+-/
+
+namespace A150448.P7701655239951950147
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A256492 n ^ Nat.factorial (A115981 n).toNat
+
+end
+
+end A150448.P7701655239951950147
+
+/-!
 # A150449: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, 1, 1), (0, 0, 1), (1, 0, 1), (1, 1, -1)}.
 
 The programs for A150449, there is no canonical definition to state claims against.
@@ -2178,6 +2214,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A150454.P5648750308498187043
+
+/-!
+# A150455: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 0, -1), (0, 0, 1), (1, -1, 0), (1, 1, 1)}.
+
+The programs for A150455, there is no canonical definition to state claims against.
+-/
+
+/-! ## A150455.P2800117420038036283
+
+`A000027(A150456(n))`
+-/
+
+namespace A150455.P2800117420038036283
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A150456 n).toNat
+
+end
+
+end A150455.P2800117420038036283
+
+/-! ## A150455.P17838293623036447360
+
+`A150456(A002998(n))`
+-/
+
+namespace A150455.P17838293623036447360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A150456 (A002998 n).toNat
+
+end
+
+end A150455.P17838293623036447360
 
 /-!
 # A150457: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 0, 1), (0, 1, -1), (1, 0, 0), (1, 0, 1)}.
@@ -2883,6 +2955,78 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A150475.P13270339568700576824
+
+/-!
+# A150476: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 1, -1), (0, 0, 1), (1, -1, 0), (1, 1, 1)}.
+
+The programs for A150476, there is no canonical definition to state claims against.
+-/
+
+/-! ## A150476.P3807423356468722538
+
+`∏{e}[7^n, A150477(#)]`
+-/
+
+namespace A150476.P3807423356468722538
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n), A150477 (Nat.factorization (f1 n) p)
+
+end
+
+end A150476.P3807423356468722538
+
+/-! ## A150476.P1761963972200485539
+
+`A150477(n)%p?[2^n-3]`
+-/
+
+namespace A150476.P1761963972200485539
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A150477 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A150476.P1761963972200485539
+
+/-! ## A150476.P16267599949363429850
+
+`A004151(A150477(n))`
+-/
+
+namespace A150476.P16267599949363429850
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A150477 n).toNat
+
+end
+
+end A150476.P16267599949363429850
+
+/-! ## A150476.P17324954198235695438
+
+`A150477(A073789(n))`
+-/
+
+namespace A150476.P17324954198235695438
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A150477 (A073789 n).toNat
+
+end
+
+end A150476.P17324954198235695438
 
 /-!
 # A150478: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, 0, 0), (1, -1, 0), (1, 0, 1), (1, 1, 0)}.

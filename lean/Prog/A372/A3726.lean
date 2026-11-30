@@ -117,6 +117,42 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A372600: Least prime whose decimal representation has n distinct subsequences which are also prime.
+
+The programs for A372600, there is no canonical definition to state claims against.
+-/
+
+/-! ## A372600.P16912686178877867519
+
+`A139421(A094535(n+1))`
+-/
+
+namespace A372600.P16912686178877867519
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139421 (A094535 (n + 1)).toNat
+
+end
+
+end A372600.P16912686178877867519
+
+/-! ## A372600.P11097966637896711718
+
+`A094535(A365822(n+1))`
+-/
+
+namespace A372600.P11097966637896711718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094535 (A365822 (n + 1)).toNat
+
+end
+
+end A372600.P11097966637896711718
+
+/-!
 # A372601: The maximal exponent in the prime factorization of the largest exponentially odd divisor of n.
 
 The programs for A372601, the canonical program `A372601.P13128133087775148390` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A372601 has offset 1).

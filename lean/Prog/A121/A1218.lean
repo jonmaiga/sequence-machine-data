@@ -1354,6 +1354,30 @@ def P8863253648988244576.Spec : Prop :=
 end A121807
 
 /-!
+# A121808: Say what you see in previous term, reporting each digit encountered followed by frequency.
+
+The programs for A121808, there is no canonical definition to state claims against.
+-/
+
+/-! ## A121808.P14627845873486024383
+
+`A160265(∑[floor((2-n)/gcd(4, n))²!])`
+-/
+
+namespace A121808.P14627845873486024383
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (⌊(2 - (n : ℤ) : ℚ) / (Nat.gcd 4 n : ℚ)⌋ ^ 2).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160265 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A121808.P14627845873486024383
+
+/-!
 # A121810: a(n) = a(n - 1)*a(n - 2) + a(n - 2)*a(n - 3) + a(n - 1)*a(n - 3).
 
 The programs for A121810, there is no canonical definition to state claims against.
@@ -6622,6 +6646,57 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A121874.P4562420786961530491
+
+/-!
+# A121875: Triangular array read by rows: see Comments for definition.
+
+The programs for A121875, there is no canonical definition to state claims against.
+-/
+
+/-! ## A121875.P4712360038031367807
+
+`A006530(A209664(n+1)+A029577(n))`
+-/
+
+namespace A121875.P4712360038031367807
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (A209664 (n + 1) + A029577 n).toNat
+
+end
+
+end A121875.P4712360038031367807
+
+/-! ## A121875.P6125711255471940948
+
+`A006530(A209664(n+1))%A061954(2*(n+1))`
+-/
+
+namespace A121875.P6125711255471940948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A006530 (A209664 (n + 1)).toNat) (A061954 (2 * (n + 1)))
+
+end
+
+end A121875.P6125711255471940948
+
+/-! ## A121875.P10310706555474724786
+
+`A006530(A209664(n+1)²)`
+-/
+
+namespace A121875.P10310706555474724786
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (A209664 (n + 1) ^ 2).toNat
+
+end
+
+end A121875.P10310706555474724786
 
 /-!
 # A121876: a(n) = number of solutions to the Diophantine equation x+y^2+z^3=n^4 with positive x,y,z.

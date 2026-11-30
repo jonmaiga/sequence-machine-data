@@ -3,6 +3,7 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C004
+import Seq.B000.C005
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
@@ -10,6 +11,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
@@ -439,6 +441,126 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147107.P2328783803283849962
+
+/-!
+# A147108: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 1000-1000-1111-0010 pattern in any orientation.
+
+The programs for A147108, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147108.P12259002920766594640
+
+`A350348(A147116(n+1))`
+-/
+
+namespace A147108.P12259002920766594640
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350348 (A147116 (n + 1)).toNat
+
+end
+
+end A147108.P12259002920766594640
+
+/-! ## A147108.P7296776344281305140
+
+`A147116(∑[A147069(n+1)])`
+-/
+
+namespace A147108.P7296776344281305140
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147069 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147116 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A147108.P7296776344281305140
+
+/-!
+# A147109: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 1000-1000-1111-0010 pattern in any orientation.
+
+The programs for A147109, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147109.P7394642499169631920
+
+`A026741(A147117(n+1))`
+-/
+
+namespace A147109.P7394642499169631920
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 (A147117 (n + 1)).toNat
+
+end
+
+end A147109.P7394642499169631920
+
+/-! ## A147109.P6771392295535550919
+
+`A023443(A147117(n+1)+1)`
+-/
+
+namespace A147109.P6771392295535550919
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A147117 (n + 1) + 1).toNat
+
+end
+
+end A147109.P6771392295535550919
+
+/-! ## A147109.P4052300718141670315
+
+`A103889(A147117(n+1)+1)`
+-/
+
+namespace A147109.P4052300718141670315
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103889 (A147117 (n + 1) + 1).toNat
+
+end
+
+end A147109.P4052300718141670315
+
+/-! ## A147109.P15848273542132815356
+
+`A004526(2*A147117(n+1))`
+-/
+
+namespace A147109.P15848273542132815356
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (2 * A147117 (n + 1)).toNat
+
+end
+
+end A147109.P15848273542132815356
+
+/-! ## A147109.P7038618471401989467
+
+`A051176(3*A147117(n+1))`
+-/
+
+namespace A147109.P7038618471401989467
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051176 (3 * A147117 (n + 1)).toNat
+
+end
+
+end A147109.P7038618471401989467
 
 /-!
 # A147110: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 1000-1000-1111-0010 pattern in any orientation.
@@ -4684,6 +4806,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147194.P15528769192920134653
+
+/-!
+# A147195: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 1100-0100-0111-0001 pattern in any orientation.
+
+The programs for A147195, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147195.P13989384725956456149
+
+`A147399(A032951(n+1))`
+-/
+
+namespace A147195.P13989384725956456149
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147399 (A032951 (n + 1)).toNat
+
+end
+
+end A147195.P13989384725956456149
+
+/-! ## A147195.P3293204638900265707
+
+`A060653(A147399(n+1))`
+-/
+
+namespace A147195.P3293204638900265707
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060653 (A147399 (n + 1)).toNat
+
+end
+
+end A147195.P3293204638900265707
 
 /-!
 # A147196: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 1100-0100-0111-0001 pattern in any orientation.

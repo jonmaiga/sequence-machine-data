@@ -3431,6 +3431,42 @@ end
 end A179921.P5866186094819879691
 
 /-!
+# A179922: Primes with twelve embedded primes.
+
+The programs for A179922, there is no canonical definition to state claims against.
+-/
+
+/-! ## A179922.P1252723689852291816
+
+`A168169(n+4)+A112983(2*4^n)`
+-/
+
+namespace A179922.P1252723689852291816
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168169 (n + 4) + A112983 (2 * 4 ^ n)
+
+end
+
+end A179922.P1252723689852291816
+
+/-! ## A179922.P7694137697503929946
+
+`A168169(n+4)/A000120(2*4^n)`
+-/
+
+namespace A179922.P7694137697503929946
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A168169 (n + 4) : ℚ) / (A000120 (2 * 4 ^ n) : ℚ)
+
+end
+
+end A179922.P7694137697503929946
+
+/-!
 # A179923: Primes of the form (n^2)*(n+1)^2 + 1.
 
 The programs for A179923, there is no canonical definition to state claims against.

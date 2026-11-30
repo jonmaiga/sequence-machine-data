@@ -100,7 +100,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -836,7 +835,7 @@ end A104208.P10523637766611962594
 /-!
 # A104210: Positive integers divisible by at least 2 consecutive primes.
 
-The programs for A104210, the canonical program `A104210.P16745863598324152807` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104210 has offset 1).
+The programs for A104210, the canonical program `A104210.P16745863598324152807` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104210 has offset 1).
 
 The definition of A104210 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -961,7 +960,7 @@ end A104210
 
 `lt[1, A330749(n+1)]+1`
 
-The canonical program, it is in `Seq.B005.C000`.
+The canonical program, it is in `Seq.B005.C001`.
 -/
 
 namespace A104210
@@ -1387,7 +1386,7 @@ end A104210
 /-!
 # A104211: Integers n such that the sum of the digits of n is not prime.
 
-The programs for A104211, the canonical program `A104211.P8119416011438240202` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104211 has offset 1).
+The programs for A104211, the canonical program `A104211.P8119416011438240202` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A104211 has offset 1).
 
 The definition of A104211 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6990 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1450,7 +1449,7 @@ end A104211
 
 `eq[0, A055672(∑{digits}[n+1, #])]+1`
 
-The canonical program, it is in `Seq.B005.C000`.
+The canonical program, it is in `Seq.B005.C001`.
 -/
 
 namespace A104211
@@ -6818,6 +6817,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A104245.P17704796092819893757
+
+/-!
+# A104246: Minimal number of tetrahedral numbers (A000292(k) = k(k+1)(k+2)/6) needed to sum to n.
+
+The programs for A104246, there is no canonical definition to state claims against.
+-/
+
+/-! ## A104246.P9126437724249908263
+
+`A281367(and(1, A256172(n+1))+n)`
+-/
+
+namespace A104246.P9126437724249908263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281367 (Int.land 1 (A256172 (n + 1)) + (n : ℤ)).toNat
+
+end
+
+end A104246.P9126437724249908263
+
+/-! ## A104246.P15226945249921832907
+
+`gcd(A052787(lcm(n+1, n*(n+2))/6), A281367(n+1))`
+-/
+
+namespace A104246.P15226945249921832907
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A052787 (SequenceMachineLib.roundAway ((Nat.lcm (n + 1) (n * (n + 2)) : ℚ) / 6)).toNat) (A281367 (n + 1))
+
+end
+
+end A104246.P15226945249921832907
+
+/-! ## A104246.P2799480018979953197
+
+`A281367(n+1)+A000007(A027865(n))`
+-/
+
+namespace A104246.P2799480018979953197
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281367 (n + 1) + A000007 (A027865 n).toNat
+
+end
+
+end A104246.P2799480018979953197
 
 /-!
 # A104247: Primes that are the sum of digits of the first k primes for some k.

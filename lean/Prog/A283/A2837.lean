@@ -70,7 +70,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -4823,7 +4822,7 @@ end A283765
 /-!
 # A283766: Numbers k such that L(k) is odd, where L = A000201 = lower Wythoff sequence.
 
-The programs for A283766, the canonical program `A283766.P13369118954386203946` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283766 has offset 1).
+The programs for A283766, the canonical program `A283766.P13369118954386203946` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283766 has offset 1).
 
 The definition of A283766 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5065,7 +5064,7 @@ end A283766
 
 `lt[1, A135561(2-A005206(n)+n)]+1`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A283766

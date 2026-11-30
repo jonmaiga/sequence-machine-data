@@ -24,6 +24,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C043
@@ -54,6 +55,7 @@ import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -2057,6 +2059,168 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A304242.P15545693627183790887
+
+/-!
+# A304244: Numbers that yield a prime when prime(k) is inserted after the k-th digit, for any k >= 1, k < number of digits.
+
+The programs for A304244, there is no canonical definition to state claims against.
+-/
+
+/-! ## A304244.P10582957674429332314
+
+`A304247(n+1)%A333137(n+1)`
+-/
+
+namespace A304244.P10582957674429332314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A304247 (n + 1)) (A333137 (n + 1))
+
+end
+
+end A304244.P10582957674429332314
+
+/-! ## A304244.P18083978994936988456
+
+`A304245(n+1)%A331043(n+2)`
+-/
+
+namespace A304244.P18083978994936988456
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A304245 (n + 1)) (A331043 (n + 2))
+
+end
+
+end A304244.P18083978994936988456
+
+/-! ## A304244.P14905728274748064193
+
+`A304245(n+1)+A185284(A035382(n))`
+-/
+
+namespace A304244.P14905728274748064193
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304245 (n + 1) + A185284 (A035382 n).toNat
+
+end
+
+end A304244.P14905728274748064193
+
+/-! ## A304244.P16354780428236790288
+
+`A304247(n+1)+A185284(A035382(n))`
+-/
+
+namespace A304244.P16354780428236790288
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304247 (n + 1) + A185284 (A035382 n).toNat
+
+end
+
+end A304244.P16354780428236790288
+
+/-! ## A304244.P11996527405431184235
+
+`A215401(A000124(n))*A304245(n+1)`
+-/
+
+namespace A304244.P11996527405431184235
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215401 (A000124 n).toNat * A304245 (n + 1)
+
+end
+
+end A304244.P11996527405431184235
+
+/-!
+# A304245: Numbers that yield a prime when '2' is inserted between the first and second digit, or prime(k+1) is inserted after the k-th digit for any k > 1, k < number of digits.
+
+The programs for A304245, there is no canonical definition to state claims against.
+-/
+
+/-! ## A304245.P13996805940946890331
+
+`A304247(n+1)%A109139(n)`
+-/
+
+namespace A304245.P13996805940946890331
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A304247 (n + 1)) (A109139 n)
+
+end
+
+end A304245.P13996805940946890331
+
+/-! ## A304245.P15604806631941771815
+
+`A304247(n+1)+A000007(A299275(n))`
+-/
+
+namespace A304245.P15604806631941771815
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304247 (n + 1) + A000007 (A299275 n).toNat
+
+end
+
+end A304245.P15604806631941771815
+
+/-! ## A304245.P14337755692341791815
+
+`A043545(A016814(n))*A304247(n+1)`
+-/
+
+namespace A304245.P14337755692341791815
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043545 (A016814 n).toNat * A304247 (n + 1)
+
+end
+
+end A304245.P14337755692341791815
+
+/-! ## A304245.P1418759757465502719
+
+`A304247(n+1)+A000007(A209721(n+1))`
+-/
+
+namespace A304245.P1418759757465502719
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304247 (n + 1) + A000007 (A209721 (n + 1)).toNat
+
+end
+
+end A304245.P1418759757465502719
+
+/-! ## A304245.P7567104390102128181
+
+`A321797(A019538(n+1))+A304247(n+1)`
+-/
+
+namespace A304245.P7567104390102128181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321797 (A019538 (n + 1)).toNat + A304247 (n + 1)
+
+end
+
+end A304245.P7567104390102128181
 
 /-!
 # A304246: Numbers that yield a prime whenever a '1' is inserted between any two digits.

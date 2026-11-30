@@ -5184,6 +5184,87 @@ def P16229857009958406904.Spec : Prop :=
 end A137441
 
 /-!
+# A137442: n^2 followed by smallest integer not yet listed.
+
+The programs for A137442, there is no canonical definition to state claims against.
+-/
+
+/-! ## A137442.P3129062302560902065
+
+`A118759(A350150(n+1))`
+-/
+
+namespace A137442.P3129062302560902065
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A350150 (n + 1)).toNat
+
+end
+
+end A137442.P3129062302560902065
+
+/-! ## A137442.P7054601050477866136
+
+`A000188(A350150(n+1)²)`
+-/
+
+namespace A137442.P7054601050477866136
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A350150 (n + 1) ^ 2).toNat
+
+end
+
+end A137442.P7054601050477866136
+
+/-! ## A137442.P2177785709564131005
+
+`A000196(A350150(n+1)²)`
+-/
+
+namespace A137442.P2177785709564131005
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A350150 (n + 1) ^ 2).toNat
+
+end
+
+end A137442.P2177785709564131005
+
+/-! ## A137442.P13458643576886220143
+
+`A018851(A350150(n+1)²)`
+-/
+
+namespace A137442.P13458643576886220143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 (A350150 (n + 1) ^ 2).toNat
+
+end
+
+end A137442.P13458643576886220143
+
+/-! ## A137442.P6904602053532042198
+
+`A033676(A350150(n+1)²)`
+-/
+
+namespace A137442.P6904602053532042198
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033676 (A350150 (n + 1) ^ 2).toNat
+
+end
+
+end A137442.P6904602053532042198
+
+/-!
 # A137444: a(n) = 2*a(n-1) - 2*a(n-2) with a(0)=1, a(1)=4.
 
 The programs for A137444, the canonical program `A137444.P15274822118354202086` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A137444 has offset 0).

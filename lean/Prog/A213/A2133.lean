@@ -70,6 +70,7 @@ import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
+import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
@@ -78,6 +79,7 @@ import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -145,6 +147,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A213302.P14193712515367790407
+
+/-!
+# A213304: Smallest number with n nonprime substrings (Version 3: substrings with leading zeros are counted as nonprime if the corresponding number is not a prime).
+
+The programs for A213304, there is no canonical definition to state claims against.
+-/
+
+/-! ## A213304.P8849208575336264385
+
+`A004182(A213303(n))`
+-/
+
+namespace A213304.P8849208575336264385
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004182 (A213303 n).toNat
+
+end
+
+end A213304.P8849208575336264385
+
+/-! ## A213304.P1279358743192932828
+
+`A213303(A262545(n+1))`
+-/
+
+namespace A213304.P1279358743192932828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213303 (A262545 (n + 1)).toNat
+
+end
+
+end A213304.P1279358743192932828
+
+/-! ## A213304.P13656174736548415593
+
+`A213303(n)+A025465(A213302(n))`
+-/
+
+namespace A213304.P13656174736548415593
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213303 n + A025465 (A213302 n).toNat
+
+end
+
+end A213304.P13656174736548415593
+
+/-! ## A213304.P11200842597625865736
+
+`A213303(n)+A122840(A213290(n))`
+-/
+
+namespace A213304.P11200842597625865736
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213303 n + A122840 (A213290 n).toNat
+
+end
+
+end A213304.P11200842597625865736
+
+/-! ## A213304.P16201541527795631625
+
+`A213303(n)*A267936(A105636(n))`
+-/
+
+namespace A213304.P16201541527795631625
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213303 n * A267936 (A105636 n).toNat
+
+end
+
+end A213304.P16201541527795631625
 
 /-!
 # A213305: Minimal prime with n nonprime substrings (Version 1: substrings with leading zeros are considered to be nonprime).
@@ -226,6 +309,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A213307.P1233911030527829719
+
+/-!
+# A213309: Numbers with exactly 2 nonprime substrings (substrings with leading zeros are considered to be nonprime).
+
+The programs for A213309, there is no canonical definition to state claims against.
+-/
+
+/-! ## A213309.P419574964694306256
+
+`A000196(A213320(n+6)²)`
+-/
+
+namespace A213309.P419574964694306256
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A213320 (n + 6) ^ 2).toNat
+
+end
+
+end A213309.P419574964694306256
+
+/-! ## A213309.P16238233222640947513
+
+`A019554(A213320(n+6)²)`
+-/
+
+namespace A213309.P16238233222640947513
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019554 (A213320 (n + 6) ^ 2).toNat
+
+end
+
+end A213309.P16238233222640947513
+
+/-! ## A213309.P8495989603888183014
+
+`A033676(A213320(n+6)²)`
+-/
+
+namespace A213309.P8495989603888183014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033676 (A213320 (n + 6) ^ 2).toNat
+
+end
+
+end A213309.P8495989603888183014
+
+/-! ## A213309.P3535198757240304227
+
+`A001222(A000230(n))*A213320(n+6)`
+-/
+
+namespace A213309.P3535198757240304227
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A000230 n).toNat * A213320 (n + 6)
+
+end
+
+end A213309.P3535198757240304227
 
 /-!
 # A213311: Numbers with exactly 4 nonprime substrings (substrings with leading zeros are considered to be nonprime).
@@ -515,6 +664,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A213320.P2392125345482985114
+
+/-!
+# A213321: Minimal prime with n prime substrings (substrings with leading zeros are considered to be nonprime).
+
+The programs for A213321, there is no canonical definition to state claims against.
+-/
+
+/-! ## A213321.P10043063619741455806
+
+`A000015(A085822(n))`
+-/
+
+namespace A213321.P10043063619741455806
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000015 (A085822 n).toNat
+
+end
+
+end A213321.P10043063619741455806
+
+/-! ## A213321.P14898782119265360765
+
+`A085822(A024652(n))`
+-/
+
+namespace A213321.P14898782119265360765
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085822 (A024652 n).toNat
+
+end
+
+end A213321.P14898782119265360765
 
 /-!
 # A213322: Number of permutations of n objects such that no three-element subset is preserved.
@@ -2010,6 +2195,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A213348.P9541310989893602668
+
+/-!
+# A213354: Primes p with digit sums s(p) and s(s(p)) also prime, but s(s(s(p))) not prime.
+
+The programs for A213354, there is no canonical definition to state claims against.
+-/
+
+/-! ## A213354.P9749783749866917829
+
+`A106807(n+1)+C(n, 44)`
+-/
+
+namespace A213354.P9749783749866917829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106807 (n + 1) + (Nat.choose n 44 : ℤ)
+
+end
+
+end A213354.P9749783749866917829
+
+/-! ## A213354.P10186154684590975060
+
+`A106807(A348553(n))`
+-/
+
+namespace A213354.P10186154684590975060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106807 (A348553 n).toNat
+
+end
+
+end A213354.P10186154684590975060
 
 /-!
 # A213356: Numbers that are not the sum of distinct primes with prime subscripts.

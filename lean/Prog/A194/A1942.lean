@@ -11309,6 +11309,87 @@ end
 end A194262.P14685981932692809247
 
 /-!
+# A194263: Numbers that occur more than once in A193873, in order of appearance.
+
+The programs for A194263, there is no canonical definition to state claims against.
+-/
+
+/-! ## A194263.P8066821373080746456
+
+`or(A016350(n)², A193873(2*n+3))`
+-/
+
+namespace A194263.P8066821373080746456
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A016350 n ^ 2) (A193873 (2 * n + 3))
+
+end
+
+end A194263.P8066821373080746456
+
+/-! ## A194263.P11275006674059333664
+
+`A193873(2*n+3)+A000038(A019565(n))`
+-/
+
+namespace A194263.P11275006674059333664
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193873 (2 * n + 3) + A000038 (A019565 n).toNat
+
+end
+
+end A194263.P11275006674059333664
+
+/-! ## A194263.P6038189074217430724
+
+`A193873(2*n+3)+A000007(A196384(n+1))`
+-/
+
+namespace A194263.P6038189074217430724
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193873 (2 * n + 3) + A000007 (A196384 (n + 1)).toNat
+
+end
+
+end A194263.P6038189074217430724
+
+/-! ## A194263.P13848077724640347648
+
+`A193873(2*n+3)+A071090(A239929(n+1))`
+-/
+
+namespace A194263.P13848077724640347648
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193873 (2 * n + 3) + A071090 (A239929 (n + 1)).toNat
+
+end
+
+end A194263.P13848077724640347648
+
+/-! ## A194263.P17483717504263427002
+
+`A003484(A257836(n+1))*A193873(2*n+3)`
+-/
+
+namespace A194263.P17483717504263427002
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003484 (A257836 (n + 1)).toNat * A193873 (2 * n + 3)
+
+end
+
+end A194263.P17483717504263427002
+
+/-!
 # A194264: Sum of divisors of all elements of the n-th set of consecutive integers that are also nonprimes.
 
 The programs for A194264, there is no canonical definition to state claims against.

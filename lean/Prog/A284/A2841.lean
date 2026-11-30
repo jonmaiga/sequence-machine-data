@@ -5979,6 +5979,42 @@ end
 end A284184.P13791158660619584790
 
 /-!
+# A284185: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 825", based on the 5-celled von Neumann neighborhood.
+
+The programs for A284185, there is no canonical definition to state claims against.
+-/
+
+/-! ## A284185.P17432335685638223773
+
+`A030101(A284186(n)%A299710(n))`
+-/
+
+namespace A284185.P17432335685638223773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030101 (Int.tmod (A284186 n) (A299710 (n + 16))).toNat
+
+end
+
+end A284185.P17432335685638223773
+
+/-! ## A284185.P10407820997826352098
+
+`A030101(A284186(n))%A128026(n+1)`
+-/
+
+namespace A284185.P10407820997826352098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A030101 (A284186 n).toNat) (A128026 (n + 1))
+
+end
+
+end A284185.P10407820997826352098
+
+/-!
 # A284190: Numbers k such that k![14]-2 is prime, where k![14] is the fourteen-fold multifactorial.
 
 The programs for A284190, there is no canonical definition to state claims against.

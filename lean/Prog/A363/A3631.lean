@@ -2712,6 +2712,30 @@ end
 end A363134.P7491700580592054925
 
 /-!
+# A363135: Expansion of g.f. A(x) satisfying A(x)^2 = Sum_{n=-oo..+oo} (-x)^n * (A(x)^3 + x^(n-1))^(n+1).
+
+The programs for A363135, there is no canonical definition to state claims against.
+-/
+
+/-! ## A363135.P11785703311982087490
+
+`A004183(∑[A231615(n)])`
+-/
+
+namespace A363135.P11785703311982087490
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A231615 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004183 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A363135.P11785703311982087490
+
+/-!
 # A363136: Expansion of g.f. A(x) satisfying A(x)^3 = Sum_{n=-oo..+oo} (-x)^n * (A(x)^4 + x^(n-1))^(n+1).
 
 The programs for A363136, there is no canonical definition to state claims against.

@@ -83,7 +83,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -1463,6 +1462,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A305530.P16285332593793351882
+
+/-!
+# A305531: Smallest k >= 1 such that (n-1)*n^k + 1 is prime.
+
+The programs for A305531, there is no canonical definition to state claims against.
+-/
+
+/-! ## A305531.P17955154027751389174
+
+`A083258(ceil(atan(n+1)+(2*n)²/3))%A122853(n+1)`
+-/
+
+namespace A305531.P17955154027751389174
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A083258 ⌈Real.arctan (n + 1 : ℝ) + (((2 * n) ^ 2 : ℚ) / 3 : ℝ)⌉.toNat) (A122853 (n + 1))
+
+end
+
+end A305531.P17955154027751389174
+
+/-! ## A305531.P11059790079687932353
+
+`A083258(A115285(n)^A008676(n))`
+-/
+
+namespace A305531.P11059790079687932353
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A083258 (SequenceMachineLib.roundAway ((A115285 n : ℚ) ^ (A008676 n : ℤ))).toNat
+
+end
+
+end A305531.P11059790079687932353
+
+/-! ## A305531.P7938408383865214644
+
+`A083258(A115285(n))%A122853(n+1)`
+-/
+
+namespace A305531.P7938408383865214644
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A083258 (A115285 n).toNat) (A122853 (n + 1))
+
+end
+
+end A305531.P7938408383865214644
+
+/-! ## A305531.P13933643225963439260
+
+`gcd(A083258(A115285(n)), A200033(n+2))`
+-/
+
+namespace A305531.P13933643225963439260
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A083258 (A115285 n).toNat) (A200033 (n + 2))
+
+end
+
+end A305531.P13933643225963439260
 
 /-!
 # A305533: Expansion of 1/(1 - x/(1 - 1*x/(1 - 3*x/(1 - 6*x/(1 - 10*x/(1 - ... - (k*(k + 1)/2)*x/(1 - ...))))))), a continued fraction.

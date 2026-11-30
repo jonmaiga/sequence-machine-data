@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
@@ -70,6 +71,7 @@ import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -3301,6 +3303,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A274327.P18342608887111015513
+
+/-!
+# A274329: Erase all pairs of contiguous terms that sum up to a prime; the remaining terms rebuild the starting sequence.
+
+The programs for A274329, there is no canonical definition to state claims against.
+-/
+
+/-! ## A274329.P13772358888940363982
+
+`A222253(A304337(n+1))+A000038(A016116(n))`
+-/
+
+namespace A274329.P13772358888940363982
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222253 (A304337 (n + 1)).toNat + A000038 (A016116 n).toNat
+
+end
+
+end A274329.P13772358888940363982
+
+/-! ## A274329.P4333430990332006903
+
+`A222253(A304337(n+1))+A010054(A128674(n+1))`
+-/
+
+namespace A274329.P4333430990332006903
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222253 (A304337 (n + 1)).toNat + A010054 (A128674 (n + 1)).toNat
+
+end
+
+end A274329.P4333430990332006903
+
+/-! ## A274329.P18114713001244026324
+
+`A222253(A304337(n+1))+A000038(A260106(n+1))`
+-/
+
+namespace A274329.P18114713001244026324
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222253 (A304337 (n + 1)).toNat + A000038 (A260106 (n + 1)).toNat
+
+end
+
+end A274329.P18114713001244026324
 
 /-!
 # A274332: Team size n for which there exists a balanced tournament for 2n+1 players so that in 2n+1 matches each player plays exactly n-1 times with and n times against each other player.

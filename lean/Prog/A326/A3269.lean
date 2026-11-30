@@ -81,6 +81,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -1787,6 +1788,123 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A326922.P9331352688997965521
+
+/-!
+# A326924: Squares visited by a knight on a spirally numbered board, moving always to the unvisited square closest to the origin.
+
+The programs for A326924, there is no canonical definition to state claims against.
+-/
+
+/-! ## A326924.P2572712279470575172
+
+`A018851(A328908(n)²)`
+-/
+
+namespace A326924.P2572712279470575172
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 (A328908 n ^ 2).toNat
+
+end
+
+end A326924.P2572712279470575172
+
+/-! ## A326924.P6427237150356462287
+
+`A328908(n)%∑[A351996(n+5)]`
+-/
+
+namespace A326924.P6427237150356462287
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351996 (n + 5)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A328908 n) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A326924.P6427237150356462287
+
+/-! ## A326924.P17827645978363386350
+
+`A003056(A000124(A328908(n))-1)`
+-/
+
+namespace A326924.P17827645978363386350
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003056 (A000124 (A328908 n).toNat - 1).toNat
+
+end
+
+end A326924.P17827645978363386350
+
+/-! ## A326924.P9789892240489035948
+
+`A328908(n)+A000007(A060207(n))`
+-/
+
+namespace A326924.P9789892240489035948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328908 n + A000007 (A060207 n).toNat
+
+end
+
+end A326924.P9789892240489035948
+
+/-! ## A326924.P7873784598645265108
+
+`A328908(n)+A000038(∑[A034042(n+1)])`
+-/
+
+namespace A326924.P7873784598645265108
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034042 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328908 n + A000038 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A326924.P7873784598645265108
+
+/-! ## A326924.P5873896107181362897
+
+`A151810(A151810(n))*A328908(n)`
+-/
+
+namespace A326924.P5873896107181362897
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151810 (A151810 n).toNat * A328908 n
+
+end
+
+end A326924.P5873896107181362897
+
+/-! ## A326924.P9122257646907309766
+
+`A328908(A174344((2*n+1)²))`
+-/
+
+namespace A326924.P9122257646907309766
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328908 (A174344 ((2 * n + 1) ^ 2)).toNat
+
+end
+
+end A326924.P9122257646907309766
 
 /-!
 # A326925: Irregular triangular array read by rows: row n shows the coefficients of this polynomial of degree n: (1/n!)*(numerator of n-th derivative of (1-x)/(1-x-x^2)).

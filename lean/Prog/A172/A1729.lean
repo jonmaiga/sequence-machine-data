@@ -86,6 +86,81 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A172900: Number of n X 10 0..6 arrays with row sums 10 and column sums n.
+
+The programs for A172900, there is no canonical definition to state claims against.
+-/
+
+/-! ## A172900.P7968609763081276849
+
+`A172930(n+1)%A172936(n+4)`
+-/
+
+namespace A172900.P7968609763081276849
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A172930 (n + 1)) (A172936 (n + 4))
+
+end
+
+end A172900.P7968609763081276849
+
+/-! ## A172900.P5148055796094990866
+
+`A172930(n+1)+A067898(∑[ceil(9^(n-1))])`
+-/
+
+namespace A172900.P5148055796094990866
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈(9 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172930 (n + 1) + A067898 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A172900.P5148055796094990866
+
+/-!
+# A172902: Number of n X 11 0..6 arrays with row sums 11 and column sums n.
+
+The programs for A172902, there is no canonical definition to state claims against.
+-/
+
+/-! ## A172902.P17515987864815112521
+
+`A172926(n+1)%A172936(n+4)`
+-/
+
+namespace A172902.P17515987864815112521
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A172926 (n + 1)) (A172936 (n + 4))
+
+end
+
+end A172902.P17515987864815112521
+
+/-! ## A172902.P18091611482315423195
+
+`A172946(n+1)%A172936(n+4)`
+-/
+
+namespace A172902.P18091611482315423195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A172946 (n + 1)) (A172936 (n + 4))
+
+end
+
+end A172902.P18091611482315423195
+
+/-!
 # A172904: Number of n X 6 0..6 arrays with row sums 6 and column sums n.
 
 The programs for A172904, there is no canonical definition to state claims against.
@@ -105,6 +180,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A172904.P14546477382507344037
+
+/-!
+# A172906: Number of n X 12 0..6 arrays with row sums 12 and column sums n.
+
+The programs for A172906, there is no canonical definition to state claims against.
+-/
+
+/-! ## A172906.P10098664252886598824
+
+`A172927(n+1)%A172936(n+4)`
+-/
+
+namespace A172906.P10098664252886598824
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A172927 (n + 1)) (A172936 (n + 4))
+
+end
+
+end A172906.P10098664252886598824
+
+/-! ## A172906.P18273624303571173038
+
+`A172949(n+1)%A172936(n+4)`
+-/
+
+namespace A172906.P18273624303571173038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A172949 (n + 1)) (A172936 (n + 4))
+
+end
+
+end A172906.P18273624303571173038
 
 /-!
 # A172907: Number of n X n 0..6 arrays with row sums n and column sums n.
@@ -168,6 +279,114 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A172919.P9715189587470242062
+
+/-!
+# A172926: Number of n X 11 0..7 arrays with row sums 11 and column sums n.
+
+The programs for A172926, there is no canonical definition to state claims against.
+-/
+
+/-! ## A172926.P6001039037981292452
+
+`A172946(n+1)^A057270(n+1)!`
+-/
+
+namespace A172926.P6001039037981292452
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172946 (n + 1) ^ Nat.factorial (A057270 (n + 1)).toNat
+
+end
+
+end A172926.P6001039037981292452
+
+/-! ## A172926.P15435463032526783562
+
+`A172946(n+1)^A057278(n+1)!`
+-/
+
+namespace A172926.P15435463032526783562
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172946 (n + 1) ^ Nat.factorial (A057278 (n + 1)).toNat
+
+end
+
+end A172926.P15435463032526783562
+
+/-! ## A172926.P18419807320986024933
+
+`A172946(n+1)%Δ[A172914(n+2)]`
+-/
+
+namespace A172926.P18419807320986024933
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172914 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A172946 (n + 1)) (f1 (n + 1) - f1 n)
+
+end
+
+end A172926.P18419807320986024933
+
+/-!
+# A172927: Number of n X 12 0..7 arrays with row sums 12 and column sums n.
+
+The programs for A172927, there is no canonical definition to state claims against.
+-/
+
+/-! ## A172927.P5437132627158189896
+
+`A172949(n+1)^A057270(n+1)!`
+-/
+
+namespace A172927.P5437132627158189896
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172949 (n + 1) ^ Nat.factorial (A057270 (n + 1)).toNat
+
+end
+
+end A172927.P5437132627158189896
+
+/-! ## A172927.P10092937009058072230
+
+`A172949(n+1)^A057278(n+1)!`
+-/
+
+namespace A172927.P10092937009058072230
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172949 (n + 1) ^ Nat.factorial (A057278 (n + 1)).toNat
+
+end
+
+end A172927.P10092937009058072230
+
+/-! ## A172927.P12918125014772519059
+
+`A172949(n+1)%Δ[A172914(n+2)]`
+-/
+
+namespace A172927.P12918125014772519059
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A172914 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A172949 (n + 1)) (f1 (n + 1) - f1 n)
+
+end
+
+end A172927.P12918125014772519059
 
 /-!
 # A172931: Number of n X 7 0..7 arrays with row sums 7 and column sums n.

@@ -100,6 +100,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -3395,6 +3396,87 @@ def P8331982899782042637.Spec : Prop :=
   ∀ n, (P8331982899782042637.a n : ℤ) = A141026 (n + 1)
 
 end A141026
+
+/-!
+# A141027: a(n) = smallest number m which without its leftmost digit is equal to m/n (or 0 if no such number exists).
+
+The programs for A141027, there is no canonical definition to state claims against.
+-/
+
+/-! ## A141027.P7644601360793863746
+
+`A118759(A186436(n+2))`
+-/
+
+namespace A141027.P7644601360793863746
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A186436 (n + 2)).toNat
+
+end
+
+end A141027.P7644601360793863746
+
+/-! ## A141027.P15980173213453621721
+
+`A000194(A186436(n+2)²)`
+-/
+
+namespace A141027.P15980173213453621721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A186436 (n + 2) ^ 2).toNat
+
+end
+
+end A141027.P15980173213453621721
+
+/-! ## A141027.P10328503566243552295
+
+`A000196(A186436(n+2)²)`
+-/
+
+namespace A141027.P10328503566243552295
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A186436 (n + 2) ^ 2).toNat
+
+end
+
+end A141027.P10328503566243552295
+
+/-! ## A141027.P747718281740897319
+
+`A037213(A186436(n+2)²)`
+-/
+
+namespace A141027.P747718281740897319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037213 (A186436 (n + 2) ^ 2).toNat
+
+end
+
+end A141027.P747718281740897319
+
+/-! ## A141027.P4983986661044972170
+
+`A374247(A000040(n+3))+A186436(n+2)`
+-/
+
+namespace A141027.P4983986661044972170
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374247 (A000040 (n + 3)).toNat + A186436 (n + 2)
+
+end
+
+end A141027.P4983986661044972170
 
 /-!
 # A141031: Nonprimes in the triangle A141020.

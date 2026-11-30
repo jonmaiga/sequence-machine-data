@@ -527,6 +527,42 @@ end
 end A058907.P7312890308903217140
 
 /-!
+# A058909: Integers whose set of prime factors (taken with multiplicity) uses each digit exactly once (i.e., is pandigital) in base 10.
+
+The programs for A058909, there is no canonical definition to state claims against.
+-/
+
+/-! ## A058909.P3478133226289017078
+
+`A290385(A288819(n+2))%A290385(A067599(3*n+2))`
+-/
+
+namespace A058909.P3478133226289017078
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A290385 (A288819 (n + 2)).toNat) (A290385 (A067599 (3 * n + 2)).toNat)
+
+end
+
+end A058909.P3478133226289017078
+
+/-! ## A058909.P9799697088271548610
+
+`A290385(A288818(A288820(n+2)))`
+-/
+
+namespace A058909.P9799697088271548610
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290385 (A288818 (A288820 (n + 2)).toNat).toNat
+
+end
+
+end A058909.P9799697088271548610
+
+/-!
 # A058910: Smallest prime number, not already in sequence, such that the product M of it and all prior numbers in sequence satisfies 2^(M+1) = 1 (mod M).
 
 The programs for A058910, there is no canonical definition to state claims against.
@@ -6659,6 +6695,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A058970.P1688874722574664542
+
+/-!
+# A058974: a(n) = 0 if n = 1 or a prime, otherwise a(n) = s + a(s) iterated until no change occurs, where s (A008472) is sum of distinct primes dividing n.
+
+The programs for A058974, there is no canonical definition to state claims against.
+-/
+
+/-! ## A058974.P16607714797123458549
+
+`A061376((n+1)^3)%(n+1)`
+-/
+
+namespace A058974.P16607714797123458549
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A061376 ((n + 1) ^ 3)) (n + 1 : ℤ)
+
+end
+
+end A058974.P16607714797123458549
+
+/-! ## A058974.P15015638533387705187
+
+`A061376(A048671(n+1)^3)`
+-/
+
+namespace A058974.P15015638533387705187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061376 (A048671 (n + 1) ^ 3).toNat
+
+end
+
+end A058974.P15015638533387705187
+
+/-! ## A058974.P10453607908144325721
+
+`A061376(n+1)/A290971(2*n+1)!`
+-/
+
+namespace A058974.P10453607908144325721
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A061376 (n + 1) : ℚ) / (Nat.factorial (A290971 (2 * n + 1)).toNat : ℚ)
+
+end
+
+end A058974.P10453607908144325721
+
+/-! ## A058974.P10573503785688336537
+
+`A061376(n+1)+A000007(A001248(n+1))`
+-/
+
+namespace A058974.P10573503785688336537
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061376 (n + 1) + A000007 (A001248 (n + 1)).toNat
+
+end
+
+end A058974.P10573503785688336537
+
+/-! ## A058974.P248583493101752536
+
+`A061376(n+1)+A000122(A003373(n+1))`
+-/
+
+namespace A058974.P248583493101752536
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061376 (n + 1) + A000122 (A003373 (n + 1)).toNat
+
+end
+
+end A058974.P248583493101752536
 
 /-!
 # A058977: For a rational number p/q let f(p/q) = sum of distinct prime factors (A008472) of p+q divided by number of distinct prime factors (A001221) of p+q; a(n) is obtained by iterating f, starting at n/1, until an integer is reached, or if no integer is ever reached then a(n) = 0.

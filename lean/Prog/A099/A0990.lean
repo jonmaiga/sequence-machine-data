@@ -960,6 +960,87 @@ end
 end A099009.P8691115624863067523
 
 /-!
+# A099010: Consider the Kaprekar map n->K(n) defined in A151949. Sequence gives numbers belonging to cycles of length greater than 1.
+
+The programs for A099010, there is no canonical definition to state claims against.
+-/
+
+/-! ## A099010.P13728391620750966085
+
+`A000027(A164716(n+4))`
+-/
+
+namespace A099010.P13728391620750966085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A164716 (n + 4)).toNat
+
+end
+
+end A099010.P13728391620750966085
+
+/-! ## A099010.P9219577492793722444
+
+`A164716(A351870(n)+4)`
+-/
+
+namespace A099010.P9219577492793722444
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A164716 (A351870 n + 4).toNat
+
+end
+
+end A099010.P9219577492793722444
+
+/-! ## A099010.P1968872697046896296
+
+`A164716(n+4)+A004016(A002203(n))`
+-/
+
+namespace A099010.P1968872697046896296
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A164716 (n + 4) + A004016 (A002203 n).toNat
+
+end
+
+end A099010.P1968872697046896296
+
+/-! ## A099010.P16133358165486402801
+
+`A374246(A356546(n))+A164716(n+4)`
+-/
+
+namespace A099010.P16133358165486402801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374246 (A356546 n).toNat + A164716 (n + 4)
+
+end
+
+end A099010.P16133358165486402801
+
+/-! ## A099010.P14045615227679191617
+
+`A049586(A370430(n))*A164716(n+4)`
+-/
+
+namespace A099010.P14045615227679191617
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049586 (A370430 n).toNat * A164716 (n + 4)
+
+end
+
+end A099010.P14045615227679191617
+
+/-!
 # A099011: Pell pseudoprimes: odd composite numbers n such that P(n)-Kronecker(2,n) is divisible by n.
 
 The programs for A099011, there is no canonical definition to state claims against.
@@ -10517,6 +10598,72 @@ def P1196945429749776033.Spec : Prop :=
   ∀ n, P1196945429749776033.a n = A099051 (n + 1)
 
 end A099051
+
+/-!
+# A099052: All palindromes of length greater than 1 in the decimal expansion of e, ordered by the ending position of the palindrome. Multiple terms ending at the same position are ordered by the starting position of the palindrome.
+
+The programs for A099052, there is no canonical definition to state claims against.
+-/
+
+/-! ## A099052.P6347550254621208159
+
+`A226536(A175213(n²))`
+-/
+
+namespace A099052.P6347550254621208159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A226536 (A175213 (n ^ 2)).toNat
+
+end
+
+end A099052.P6347550254621208159
+
+/-! ## A099052.P2829496644533569886
+
+`A226536(n+1)+A185014(A261719(n))`
+-/
+
+namespace A099052.P2829496644533569886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A226536 (n + 1) + A185014 (A261719 n).toNat
+
+end
+
+end A099052.P2829496644533569886
+
+/-! ## A099052.P9467700350675039767
+
+`A226536(n+1)-A025442(A167001(n))`
+-/
+
+namespace A099052.P9467700350675039767
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A226536 (n + 1) - A025442 (A167001 n).toNat
+
+end
+
+end A099052.P9467700350675039767
+
+/-! ## A099052.P15863798084048759809
+
+`A010051(A089637(n))*A226536(n+1)`
+-/
+
+namespace A099052.P15863798084048759809
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A089637 n).toNat * A226536 (n + 1)
+
+end
+
+end A099052.P15863798084048759809
 
 /-!
 # A099053: a(n) is the smallest number of 1s and 2s that are needed to construct n using any number of +, -, *, ^ signs but not allowing concatenation of digits.

@@ -718,6 +718,87 @@ end
 end A196209.P8229165505618433455
 
 /-!
+# A196210: T(n,k)=Number of nXk 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 2,0,3,4,1 for x=0,1,2,3,4.
+
+The programs for A196210, there is no canonical definition to state claims against.
+-/
+
+/-! ## A196210.P2147620726956680500
+
+`A196477(n+1)%A138667(n+1)`
+-/
+
+namespace A196210.P2147620726956680500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A196477 (n + 1)) (A138667 (n + 1))
+
+end
+
+end A196210.P2147620726956680500
+
+/-! ## A196210.P17759929863873204532
+
+`A196477(n+1)+A000007(A207845(n+1))`
+-/
+
+namespace A196210.P17759929863873204532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196477 (n + 1) + A000007 (A207845 (n + 1)).toNat
+
+end
+
+end A196210.P17759929863873204532
+
+/-! ## A196210.P14986846484015438645
+
+`A196477(n+1)+A010815(A238057(n+1))`
+-/
+
+namespace A196210.P14986846484015438645
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196477 (n + 1) + A010815 (A238057 (n + 1)).toNat
+
+end
+
+end A196210.P14986846484015438645
+
+/-! ## A196210.P18178219844349902945
+
+`A196477(n+1)+A185284(A070678(n+1))`
+-/
+
+namespace A196210.P18178219844349902945
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196477 (n + 1) + A185284 (A070678 (n + 1)).toNat
+
+end
+
+end A196210.P18178219844349902945
+
+/-! ## A196210.P13098374595193327238
+
+`A196477(n+1)+A000007(A261352(n+1))`
+-/
+
+namespace A196210.P13098374595193327238
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196477 (n + 1) + A000007 (A261352 (n + 1)).toNat
+
+end
+
+end A196210.P13098374595193327238
+
+/-!
 # A196211: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 3,0,1,2,4 for x=0,1,2,3,4.
 
 The programs for A196211, there is no canonical definition to state claims against.
@@ -6396,6 +6477,105 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196286.P13068501163338782478
+
+/-!
+# A196287: T(n,k)=Number of nXk 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 2,0,3,1,4 for x=0,1,2,3,4.
+
+The programs for A196287, there is no canonical definition to state claims against.
+-/
+
+/-! ## A196287.P15630575056827247822
+
+`A196314(∑[∑[A151813(n)]])`
+-/
+
+namespace A196287.P15630575056827247822
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151813 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196314 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A196287.P15630575056827247822
+
+/-! ## A196287.P16142958935548717522
+
+`A196314(n+1)%∑[A174111(n)]`
+-/
+
+namespace A196287.P16142958935548717522
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174111 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A196314 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A196287.P16142958935548717522
+
+/-! ## A196287.P4136720075681296663
+
+`A196337(n+1)%∑[A174111(n)]`
+-/
+
+namespace A196287.P4136720075681296663
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174111 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A196337 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A196287.P4136720075681296663
+
+/-! ## A196287.P12646567702049442956
+
+`A196314(n+1)+A003285(9^∑{e}[n+1, #])`
+-/
+
+namespace A196287.P12646567702049442956
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196314 (n + 1) + A003285 (9 ^ (∑ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p))
+
+end
+
+end A196287.P12646567702049442956
+
+/-! ## A196287.P13760674746184495317
+
+`A196314(n+1)+A003285(∏{p}[n+1, 9^val(n+1, #)])`
+-/
+
+namespace A196287.P13760674746184495317
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196314 (n + 1) + A003285 (∏ p ∈ Nat.primeFactors (f1 n), 9 ^ SequenceMachineLib.valuation (n + 1) p)
+
+end
+
+end A196287.P13760674746184495317
 
 /-!
 # A196288: a(n) = n^8 + n.

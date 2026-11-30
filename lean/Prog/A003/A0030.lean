@@ -97,6 +97,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2983,6 +2984,42 @@ def P2826745040679316977.Spec : Prop :=
   ∀ n, P2826745040679316977.a n = A003031 n
 
 end A003031
+
+/-!
+# A003032: Smallest integer m such that the product of every 3 consecutive integers > m has a prime factor > prime(n).
+
+The programs for A003032, there is no canonical definition to state claims against.
+-/
+
+/-! ## A003032.P18273146746305175190
+
+`A004176(A193944(n+1))`
+-/
+
+namespace A003032.P18273146746305175190
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004176 (A193944 (n + 1)).toNat
+
+end
+
+end A003032.P18273146746305175190
+
+/-! ## A003032.P5492027361798389974
+
+`A193944(A024645(n+1))`
+-/
+
+namespace A003032.P5492027361798389974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193944 (A024645 (n + 1)).toNat
+
+end
+
+end A003032.P5492027361798389974
 
 /-!
 # A003033: Smallest integer m such that the product of every 4 consecutive integers > m has a prime factor > prime(n).

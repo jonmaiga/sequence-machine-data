@@ -862,6 +862,57 @@ end
 end A384319.P7279314088824735429
 
 /-!
+# A384320: Heinz numbers of integer partitions whose distinct parts are maximally refined.
+
+The programs for A384320, there is no canonical definition to state claims against.
+-/
+
+/-! ## A384320.P2855660663638175710
+
+`A384349(n+1)%(A384396(n)+1)`
+-/
+
+namespace A384320.P2855660663638175710
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A384349 (n + 1)) (A384396 n + 1)
+
+end
+
+end A384320.P2855660663638175710
+
+/-! ## A384320.P1429597464969198109
+
+`A384349(n+1)+A055672(A000578(n))`
+-/
+
+namespace A384320.P1429597464969198109
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384349 (n + 1) + A055672 (A000578 n).toNat
+
+end
+
+end A384320.P1429597464969198109
+
+/-! ## A384320.P1280717280092547323
+
+`A384349(n+1)+A129308(A100104(n))`
+-/
+
+namespace A384320.P1280717280092547323
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384349 (n + 1) + A129308 (A100104 n).toNat
+
+end
+
+end A384320.P1280717280092547323
+
+/-!
 # A384321: Numbers whose distinct prime indices are not maximally refined.
 
 The programs for A384321, there is no canonical definition to state claims against.
@@ -3587,6 +3638,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A384383.P17095049703997838547
+
+/-!
+# A384384: Length of shortest addition-multiplication-composition chain for n, starting with 1 and x.
+
+The programs for A384384, there is no canonical definition to state claims against.
+-/
+
+/-! ## A384384.P15781391915410314688
+
+`A230697(A246103(n+1))%A027892(2*n+1)`
+-/
+
+namespace A384384.P15781391915410314688
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A230697 (A246103 (n + 1)).toNat) (A027892 (2 * n + 1))
+
+end
+
+end A384384.P15781391915410314688
+
+/-! ## A384384.P5352657213611084323
+
+`A230697(A246103(n+1)%A110022(n+1))`
+-/
+
+namespace A384384.P5352657213611084323
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230697 (Int.tmod (A246103 (n + 1)) (A110022 (n + 1))).toNat
+
+end
+
+end A384384.P5352657213611084323
 
 /-!
 # A384389: Number of proper ways to choose disjoint strict integer partitions of each prime index of n.

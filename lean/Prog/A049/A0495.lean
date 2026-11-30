@@ -3067,6 +3067,60 @@ end
 end A049519.P11005137475567751502
 
 /-!
+# A049520: Starting index of a string of exactly 4 consecutive equal digits in decimal expansion of Pi.
+
+The programs for A049520, there is no canonical definition to state claims against.
+-/
+
+/-! ## A049520.P4191626741874256466
+
+`A049516(A074156(n+1)+3)`
+-/
+
+namespace A049520.P4191626741874256466
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049516 (A074156 (n + 1) + 3).toNat
+
+end
+
+end A049520.P4191626741874256466
+
+/-! ## A049520.P5359217415988874387
+
+`A049516(n+4)%A049521(3*n)`
+-/
+
+namespace A049520.P5359217415988874387
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A049516 (n + 4)) (A049521 (3 * n))
+
+end
+
+end A049520.P5359217415988874387
+
+/-! ## A049520.P8927875711598718689
+
+`A335462(∑[n+2]-1)+A049516(n+4)`
+-/
+
+namespace A049520.P8927875711598718689
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335462 (∑ j ∈ Finset.range (n + 1), f1 j - 1) + A049516 (n + 4)
+
+end
+
+end A049520.P8927875711598718689
+
+/-!
 # A049521: Starting index of a string of exactly 5 consecutive equal digits in decimal expansion of Pi.
 
 The programs for A049521, there is no canonical definition to state claims against.

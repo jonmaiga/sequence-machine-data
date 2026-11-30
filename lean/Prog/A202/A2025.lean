@@ -32,6 +32,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
@@ -86,12 +87,15 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -514,6 +518,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A202510.P17674001711437027089
+
+/-!
+# A202511: T(n,k)=Number of zero-sum -k..k arrays of n elements with first through third differences also in -k..k.
+
+The programs for A202511, there is no canonical definition to state claims against.
+-/
+
+/-! ## A202511.P8000627701427244556
+
+`A201439(n+1)%A258693(n)`
+-/
+
+namespace A202511.P8000627701427244556
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A201439 (n + 1)) (A258693 n)
+
+end
+
+end A202511.P8000627701427244556
+
+/-! ## A202511.P12699849654994893499
+
+`gcd(A144098(n+1), A201439(n+1))`
+-/
+
+namespace A202511.P12699849654994893499
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A144098 (n + 1)) (A201439 (n + 1))
+
+end
+
+end A202511.P12699849654994893499
+
+/-! ## A202511.P8284572915696184172
+
+`A201439(-xor(n, -1))%A364149(2*n+2)`
+-/
+
+namespace A202511.P8284572915696184172
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A201439 (-Int.xor (n : ℤ) (-1)).toNat) (A364149 (2 * n + 2))
+
+end
+
+end A202511.P8284572915696184172
+
+/-! ## A202511.P10891038221111850550
+
+`A335462(A214080(n))+A201439(n+1)`
+-/
+
+namespace A202511.P10891038221111850550
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335462 (A214080 n).toNat + A201439 (n + 1)
+
+end
+
+end A202511.P10891038221111850550
+
+/-! ## A202511.P10889707372923660768
+
+`A201439(n+1)+A000007(A000070(n+1))`
+-/
+
+namespace A202511.P10889707372923660768
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A201439 (n + 1) + A000007 (A000070 (n + 1)).toNat
+
+end
+
+end A202511.P10889707372923660768
 
 /-!
 # A202512: Number of zero-sum -n..n arrays of 4 elements with first through third differences also in -n..n.

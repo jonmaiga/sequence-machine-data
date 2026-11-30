@@ -3649,6 +3649,87 @@ end
 end A368546.P12263358075568045326
 
 /-!
+# A368548: Number of palindromic partitions of n.
+
+The programs for A368548, there is no canonical definition to state claims against.
+-/
+
+/-! ## A368548.P14745199366097254542
+
+`A006577(2^A375783(n+1))`
+-/
+
+namespace A368548.P14745199366097254542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006577 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A375783 (n + 1) : ℤ))).toNat
+
+end
+
+end A368548.P14745199366097254542
+
+/-! ## A368548.P238975249564853049
+
+`A056239(2^A375783(n+1))`
+-/
+
+namespace A368548.P238975249564853049
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056239 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A375783 (n + 1) : ℤ))).toNat
+
+end
+
+end A368548.P238975249564853049
+
+/-! ## A368548.P5604793471810551447
+
+`A375782(2^A375783(n+1))`
+-/
+
+namespace A368548.P5604793471810551447
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375782 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A375783 (n + 1) : ℤ))).toNat
+
+end
+
+end A368548.P5604793471810551447
+
+/-! ## A368548.P9560193226793673100
+
+`A375783(n+1)%A208734(n+2)`
+-/
+
+namespace A368548.P9560193226793673100
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A375783 (n + 1)) (A208734 (n + 2))
+
+end
+
+end A368548.P9560193226793673100
+
+/-! ## A368548.P3870317868931927187
+
+`A375783(n+1-A332643(3*(n+1))%2)`
+-/
+
+namespace A368548.P3870317868931927187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375783 ((n + 1 : ℤ) - Int.tmod (A332643 (3 * (n + 1))) 2).toNat
+
+end
+
+end A368548.P3870317868931927187
+
+/-!
 # A368550: Numbers such that the square root of the sum of each digit cubed is equal to the digital sum of the number.
 
 The programs for A368550, there is no canonical definition to state claims against.

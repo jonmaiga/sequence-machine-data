@@ -635,6 +635,72 @@ end
 end A295613.P16969680886212907932
 
 /-!
+# A295614: Solution of the complementary equation a(n) = 2*a(n-1) - a(n-3) + b(n-1), where a(0) = 1, a(1) = 3, a(2) = 5, b(0) = 2, b(1) = 4, b(2) = 6, and (a(n)) and (b(n)) are increasing complementary sequences.
+
+The programs for A295614, there is no canonical definition to state claims against.
+-/
+
+/-! ## A295614.P15571903993342118172
+
+`A115060(A305746(n)+n)`
+-/
+
+namespace A295614.P15571903993342118172
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115060 (A305746 n + (n : ℤ)).toNat
+
+end
+
+end A295614.P15571903993342118172
+
+/-! ## A295614.P40343586066211278
+
+`A305746(A004913(n+1))+n`
+-/
+
+namespace A295614.P40343586066211278
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305746 (A004913 (n + 1)).toNat + (n : ℤ)
+
+end
+
+end A295614.P40343586066211278
+
+/-! ## A295614.P1764707465756156180
+
+`A305746(n)%A198761(n+2)+n`
+-/
+
+namespace A295614.P1764707465756156180
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A305746 n) (A198761 (n + 2)) + (n : ℤ)
+
+end
+
+end A295614.P1764707465756156180
+
+/-! ## A295614.P4317241490987543283
+
+`A305746(A001222(A000351(n)))+n`
+-/
+
+namespace A295614.P4317241490987543283
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305746 (A001222 (A000351 n).toNat).toNat + (n : ℤ)
+
+end
+
+end A295614.P4317241490987543283
+
+/-!
 # A295615: Solution of the complementary equation a(n) = 2*a(n-1) - a(n-3) + b(n-1), where a(0) = 2, a(1) = 4, a(2) = 6, b(0) = 1, b(1) = 3, b(2) = 5, and (a(n)) and (b(n)) are increasing complementary sequences.
 
 The programs for A295615, there is no canonical definition to state claims against.
@@ -1249,6 +1315,27 @@ def P16734994241074813474.Spec : Prop :=
   ∀ n, P16734994241074813474.a n = A295619 n
 
 end A295619
+
+/-!
+# A295620: Solution of the complementary equation a(n) = a(n-1) + 3*a(n-2) -2*a(n-3) - 2*a(n-4) + b(n-4), where a(0) = 1, a(1) = 2, a(2) = 3, a(3) = 4, b(0) = 5, b(1) = 6, b(2) = 7, b(3) = 8, and (a(n)) and (b(n)) are increasing complementary sequences.
+
+The programs for A295620, there is no canonical definition to state claims against.
+-/
+
+/-! ## A295620.P4719166451531325322
+
+`A094759(A295621(n)-A005673(n))`
+-/
+
+namespace A295620.P4719166451531325322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094759 (A295621 n - A005673 n).toNat
+
+end
+
+end A295620.P4719166451531325322
 
 /-!
 # A295621: Solution of the complementary equation a(n) = a(n-1) + 3*a(n-2) -2*a(n-3) - 2*a(n-4) + b(n-3), where a(0) = 1, a(1) = 2, a(2) = 3, a(3) = 4, b(0) = 5, b(1) = 6, b(2) = 7, b(3) = 8, and (a(n)) and (b(n)) are increasing complementary sequences.

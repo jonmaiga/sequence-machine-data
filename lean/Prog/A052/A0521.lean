@@ -106,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -12181,6 +12182,49 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A052171.P10515408216082786544
+
+/-!
+# A052172: Pure 3-multicomplexes on infinite set of nodes with n 3-simplexes.
+
+The programs for A052172, there is no canonical definition to state claims against.
+-/
+
+/-! ## A052172.P10374048952888319052
+
+`A058783(∑{digits}[n, #])`
+-/
+
+namespace A052172.P10374048952888319052
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058783 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A052172.P10374048952888319052
+
+/-! ## A052172.P18197913287365450493
+
+`A058783(n)+char[9]`
+-/
+
+namespace A052172.P18197913287365450493
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  9
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058783 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A052172.P18197913287365450493
 
 /-!
 # A052173: Another version of the Catalan triangle A008315.

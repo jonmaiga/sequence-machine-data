@@ -30,6 +30,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
@@ -3678,6 +3679,72 @@ end
 end A280939.P9661035258152703373
 
 /-!
+# A280940: Irregular triangle read by rows: T(n,k) is the number of subparts in the k-th part of the symmetric representation of sigma(n).
+
+The programs for A280940, there is no canonical definition to state claims against.
+-/
+
+/-! ## A280940.P18435667392243562839
+
+`A384225(n+1)%5`
+-/
+
+namespace A280940.P18435667392243562839
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A384225 (n + 1)) 5
+
+end
+
+end A280940.P18435667392243562839
+
+/-! ## A280940.P14890420838991672100
+
+`A384225((n+1)*gcd(11, n))`
+-/
+
+namespace A280940.P14890420838991672100
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384225 ((n + 1) * Nat.gcd 11 n)
+
+end
+
+end A280940.P14890420838991672100
+
+/-! ## A280940.P13282534410642660021
+
+`A000015(A384225(n+1))`
+-/
+
+namespace A280940.P13282534410642660021
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000015 (A384225 (n + 1)).toNat
+
+end
+
+end A280940.P13282534410642660021
+
+/-! ## A280940.P9925554553750739273
+
+`A029447(A384225(1+n))`
+-/
+
+namespace A280940.P9925554553750739273
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029447 (A384225 (1 + n)).toNat
+
+end
+
+end A280940.P9925554553750739273
+
+/-!
 # A280944: Maximum sum of a set of different positive integers less than or equal to n whose pairwise sums are all different.
 
 The programs for A280944, there is no canonical definition to state claims against.
@@ -4050,6 +4117,87 @@ end
 end A280950.P10529631098752039756
 
 /-!
+# A280951: Expansion of Product_{k>=0} 1/(1 - x^(2*k*(k+1)+1)).
+
+The programs for A280951, there is no canonical definition to state claims against.
+-/
+
+/-! ## A280951.P16564352241435167285
+
+`A279041(A066096(n))+C(n, A341057(n+1))`
+-/
+
+namespace A280951.P16564352241435167285
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279041 (A066096 n).toNat + (Nat.choose n (A341057 (n + 1)).toNat : ℤ)
+
+end
+
+end A280951.P16564352241435167285
+
+/-! ## A280951.P16219213133741781865
+
+`A279041(A066096(n))+A000007(A218121(n+1))`
+-/
+
+namespace A280951.P16219213133741781865
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279041 (A066096 n).toNat + A000007 (A218121 (n + 1)).toNat
+
+end
+
+end A280951.P16219213133741781865
+
+/-! ## A280951.P13685598484279825081
+
+`A279041(A066096(n))*A296077(A053072(n+1))`
+-/
+
+namespace A280951.P13685598484279825081
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279041 (A066096 n).toNat * A296077 (A053072 (n + 1)).toNat
+
+end
+
+end A280951.P13685598484279825081
+
+/-! ## A280951.P7594663092548387410
+
+`A055396(A242658(n))*A279041(A066096(n))`
+-/
+
+namespace A280951.P7594663092548387410
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055396 (A242658 n).toNat * A279041 (A066096 n).toNat
+
+end
+
+end A280951.P7594663092548387410
+
+/-! ## A280951.P3562352643061620458
+
+`A279041(A066096(n))+A000038(A093919(n+1))`
+-/
+
+namespace A280951.P3562352643061620458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279041 (A066096 n).toNat + A000038 (A093919 (n + 1)).toNat
+
+end
+
+end A280951.P3562352643061620458
+
+/-!
 # A280952: Expansion of Product_{k>=0} 1/(1 - x^(5*k*(k+1)/2+1)).
 
 The programs for A280952, there is no canonical definition to state claims against.
@@ -4118,6 +4266,159 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A280952.P14586460600131435714
+
+/-!
+# A280953: Expansion of Product_{k>=0} 1/(1 - x^(3*k*(k+1)+1)).
+
+The programs for A280953, there is no canonical definition to state claims against.
+-/
+
+/-! ## A280953.P1549578051775271444
+
+`∑[A286935(n)]%A352136(3*n+5)`
+-/
+
+namespace A280953.P1549578051775271444
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286935 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A352136 (3 * n + 5))
+
+end
+
+end A280953.P1549578051775271444
+
+/-! ## A280953.P1495873800026595326
+
+`∑[A286935(n)%A335458(n+2)]`
+-/
+
+namespace A280953.P1495873800026595326
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A286935 n) (A335458 (n + 2))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A280953.P1495873800026595326
+
+/-! ## A280953.P15205696069807140417
+
+`∑[A286935(n)]+C(A360675(n), n+2)`
+-/
+
+namespace A280953.P15205696069807140417
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286935 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + (Nat.choose (A360675 n).toNat (n + 2) : ℤ)
+
+end
+
+end A280953.P15205696069807140417
+
+/-! ## A280953.P15133831784368103617
+
+`∑[A286935(n)]%∑[A225643(n)+3]`
+-/
+
+namespace A280953.P15133831784368103617
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286935 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225643 n + 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (∑ j ∈ Finset.range (n + 1), f2 j)
+
+end
+
+end A280953.P15133831784368103617
+
+/-! ## A280953.P11794445451249413306
+
+`∑[A286935(n)]+A000007(A225643(n)+1)`
+-/
+
+namespace A280953.P11794445451249413306
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286935 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + A000007 (A225643 n + 1).toNat
+
+end
+
+end A280953.P11794445451249413306
+
+/-! ## A280953.P10146849405945981502
+
+`∑[A286935(n)%A003358(A001844(n))]`
+-/
+
+namespace A280953.P10146849405945981502
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A286935 n) (A003358 (A001844 n).toNat)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A280953.P10146849405945981502
+
+/-! ## A280953.P17308614952285608425
+
+`A121373(A271634(n+1))+∑[A286935(n)]`
+-/
+
+namespace A280953.P17308614952285608425
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286935 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121373 (A271634 (n + 1)).toNat + ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A280953.P17308614952285608425
+
+/-! ## A280953.P8324189234037917240
+
+`∑[A286935(n)^A001844(n)]`
+-/
+
+namespace A280953.P8324189234037917240
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A286935 n : ℚ) ^ (A001844 n : ℤ)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A280953.P8324189234037917240
 
 /-!
 # A280954: Number of integer partitions of n using predecessors of prime numbers.
@@ -6631,6 +6932,132 @@ theorem P5609435097380809924.correct : P5609435097380809924.Spec := by
   simp only [A280989]
 
 end A280989
+
+/-!
+# A280990: Least prime p such that n divides phi(p*n).
+
+The programs for A280990, there is no canonical definition to state claims against.
+-/
+
+/-! ## A280990.P10286290349772817724
+
+`A164022(A109395(n+1))%(C(A004438(n+1), 2)+3)`
+-/
+
+namespace A280990.P10286290349772817724
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A164022 (A109395 (n + 1)).toNat) (Nat.choose (A004438 (n + 1)).toNat 2 + 3 : ℤ)
+
+end
+
+end A280990.P10286290349772817724
+
+/-! ## A280990.P6881425605975402757
+
+`A057427(A050167(n))*A164022(A109395(n+1))`
+-/
+
+namespace A280990.P6881425605975402757
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A050167 n).toNat * A164022 (A109395 (n + 1)).toNat
+
+end
+
+end A280990.P6881425605975402757
+
+/-! ## A280990.P11542331423783594504
+
+`A164022(A109395(n+1))+A000007(A004438(n+1))`
+-/
+
+namespace A280990.P11542331423783594504
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A164022 (A109395 (n + 1)).toNat + A000007 (A004438 (n + 1)).toNat
+
+end
+
+end A280990.P11542331423783594504
+
+/-! ## A280990.P9971335894013861561
+
+`A057427(A139875(n+1))*A164022(A109395(n+1))`
+-/
+
+namespace A280990.P9971335894013861561
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A139875 (n + 1)).toNat * A164022 (A109395 (n + 1)).toNat
+
+end
+
+end A280990.P9971335894013861561
+
+/-! ## A280990.P4349216782277108424
+
+`A054977(A226806(n+1))*A164022(A109395(n+1))`
+-/
+
+namespace A280990.P4349216782277108424
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A226806 (n + 1)).toNat * A164022 (A109395 (n + 1)).toNat
+
+end
+
+end A280990.P4349216782277108424
+
+/-! ## A280990.P8311829359803720811
+
+`A164022(A109395(n+1))%A062725(A139949(n+1))`
+-/
+
+namespace A280990.P8311829359803720811
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A164022 (A109395 (n + 1)).toNat) (A062725 (A139949 (n + 1)).toNat)
+
+end
+
+end A280990.P8311829359803720811
+
+/-! ## A280990.P6395808333803686841
+
+`A164022(A109395(n+1))+A000010(A004438(n+1)+2)%2`
+-/
+
+namespace A280990.P6395808333803686841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A164022 (A109395 (n + 1)).toNat + Int.tmod (A000010 (A004438 (n + 1) + 2).toNat) 2
+
+end
+
+end A280990.P6395808333803686841
+
+/-! ## A280990.P18354462656062264194
+
+`A164022(A109395(n+1))%A007535(A003114(n))`
+-/
+
+namespace A280990.P18354462656062264194
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A164022 (A109395 (n + 1)).toNat) (A007535 (A003114 n).toNat)
+
+end
+
+end A280990.P18354462656062264194
 
 /-!
 # A280991: Positive integers that can be expressed as the sum of four pairwise coprime squares.

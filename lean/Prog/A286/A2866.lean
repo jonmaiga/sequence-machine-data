@@ -2309,6 +2309,60 @@ end
 end A286616.P16389810667215524408
 
 /-!
+# A286617: Restricted growth sequence of A278217 (prime-signature of A075159(1+n)).
+
+The programs for A286617, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286617.P3081164016556859707
+
+`A213276(∑[n+2])+A101296(A278217(n))`
+-/
+
+namespace A286617.P3081164016556859707
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213276 (∑ j ∈ Finset.range (n + 1), f1 j) + A101296 (A278217 n).toNat
+
+end
+
+end A286617.P3081164016556859707
+
+/-! ## A286617.P2425993569356113121
+
+`A101296(A278217(n)%A055036(n+1))`
+-/
+
+namespace A286617.P2425993569356113121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101296 (Int.tmod (A278217 n) (A055036 (n + 1))).toNat
+
+end
+
+end A286617.P2425993569356113121
+
+/-! ## A286617.P4492076270999999121
+
+`A101296(A278217(n))%A358018(n+1)`
+-/
+
+namespace A286617.P4492076270999999121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A101296 (A278217 n).toNat) (A358018 (n + 1))
+
+end
+
+end A286617.P4492076270999999121
+
+/-!
 # A286618: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 662", based on the 5-celled von Neumann neighborhood.
 
 The programs for A286618, there is no canonical definition to state claims against.
@@ -4722,6 +4776,234 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A286640.P9619239402529877982
+
+/-!
+# A286641: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 193", based on the 5-celled von Neumann neighborhood.
+
+The programs for A286641, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286641.P3163101178758909483
+
+`A288360(n)%A117881(n)`
+-/
+
+namespace A286641.P3163101178758909483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A288360 n) (A117881 n)
+
+end
+
+end A286641.P3163101178758909483
+
+/-! ## A286641.P17318908401352071243
+
+`and(A288360(n), A383046(n+3))`
+-/
+
+namespace A286641.P17318908401352071243
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A288360 n) (A383046 (n + 3))
+
+end
+
+end A286641.P17318908401352071243
+
+/-! ## A286641.P5923852976569290523
+
+`gcd(A288351(3*n+2), A288360(n))`
+-/
+
+namespace A286641.P5923852976569290523
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A288351 (3 * n + 2)) (A288360 n)
+
+end
+
+end A286641.P5923852976569290523
+
+/-! ## A286641.P3900909312389276099
+
+`A288360(n)+A000007(A288338(n))`
+-/
+
+namespace A286641.P3900909312389276099
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288360 n + A000007 (A288338 n).toNat
+
+end
+
+end A286641.P3900909312389276099
+
+/-! ## A286641.P9592635880943996432
+
+`A288360(n)+A000007(A288496(n))`
+-/
+
+namespace A286641.P9592635880943996432
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288360 n + A000007 (A288496 n).toNat
+
+end
+
+end A286641.P9592635880943996432
+
+/-!
+# A286642: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 195", based on the 5-celled von Neumann neighborhood.
+
+The programs for A286642, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286642.P13502586973901866870
+
+`A290860(n)%C(A291776(n+2), n+2)`
+-/
+
+namespace A286642.P13502586973901866870
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A290860 n) (Nat.choose (A291776 (n + 2)).toNat (n + 2) : ℤ)
+
+end
+
+end A286642.P13502586973901866870
+
+/-! ## A286642.P16618872546210924215
+
+`or(A290825(A290830(n)), A290860(n))`
+-/
+
+namespace A286642.P16618872546210924215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A290825 (A290830 n).toNat) (A290860 n)
+
+end
+
+end A286642.P16618872546210924215
+
+/-! ## A286642.P11898115055122085980
+
+`A290860(A001222(2^n))`
+-/
+
+namespace A286642.P11898115055122085980
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290860 (A001222 (2 ^ n)).toNat
+
+end
+
+end A286642.P11898115055122085980
+
+/-! ## A286642.P13300231720756505620
+
+`lcm(A008683(A289370(n)), A290860(n))`
+-/
+
+namespace A286642.P13300231720756505620
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A008683 (A289370 n).toNat) (A290860 n)
+
+end
+
+end A286642.P13300231720756505620
+
+/-!
+# A286644: Decimal representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 195", based on the 5-celled von Neumann neighborhood.
+
+The programs for A286644, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286644.P13818366648848999068
+
+`A290862(n)%A093046(n+1)`
+-/
+
+namespace A286644.P13818366648848999068
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A290862 n) (A093046 (n + 1))
+
+end
+
+end A286644.P13818366648848999068
+
+/-! ## A286644.P182724501826967460
+
+`or(A001221(a(n-1)), A290862(n))` with `a(0)=1`
+-/
+
+namespace A286644.P182724501826967460
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  Int.lor (A001221 (a (n - 1)).toNat) (A290862 n)
+
+end
+
+end A286644.P182724501826967460
+
+/-! ## A286644.P1831698499429648700
+
+`or(A001222(a(n-1)), A290862(n))` with `a(0)=1`
+-/
+
+namespace A286644.P1831698499429648700
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  Int.lor (A001222 (a (n - 1)).toNat) (A290862 n)
+
+end
+
+end A286644.P1831698499429648700
+
+/-! ## A286644.P4559829100696110809
+
+`A290862(n)+A000007(A003242(n))`
+-/
+
+namespace A286644.P4559829100696110809
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290862 n + A000007 (A003242 n).toNat
+
+end
+
+end A286644.P4559829100696110809
+
+/-! ## A286644.P10337066319117426347
+
+`A290862(n)+A000007(A061777(n))`
+-/
+
+namespace A286644.P10337066319117426347
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290862 n + A000007 (A061777 n).toNat
+
+end
+
+end A286644.P10337066319117426347
 
 /-!
 # A286645: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 195", based on the 5-celled von Neumann neighborhood.

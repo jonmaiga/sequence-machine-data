@@ -15,14 +15,17 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
+import Seq.B001.C006
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
@@ -51,13 +54,97 @@ import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C013
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C023
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A095400: Largest value in trajectory when the following modified juggler map is iterated: n -> (1 - (n mod 2)) * floor(n^(3/4)) + (n mod 2) * floor(n^(4/3)); original exponents {1/2, 3/2} are replaced with {3/4, 4/3}.
+
+The programs for A095400, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095400.P16836228965554198583
+
+`A381246(n+1)%A074233(n+4)`
+-/
+
+namespace A095400.P16836228965554198583
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A381246 (n + 1)) (A074233 (n + 4))
+
+end
+
+end A095400.P16836228965554198583
+
+/-! ## A095400.P4378808996363917559
+
+`A381246(n+1)+A025426(A007283(n))`
+-/
+
+namespace A095400.P4378808996363917559
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381246 (n + 1) + A025426 (A007283 n).toNat
+
+end
+
+end A095400.P4378808996363917559
+
+/-! ## A095400.P9016120518855102746
+
+`A381246(n+1)+A048105(A034386(n))`
+-/
+
+namespace A095400.P9016120518855102746
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381246 (n + 1) + A048105 (A034386 n).toNat
+
+end
+
+end A095400.P9016120518855102746
+
+/-! ## A095400.P9344162563695052714
+
+`A381246(n+1)+A056594(A183155(n))`
+-/
+
+namespace A095400.P9344162563695052714
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A381246 (n + 1) + A056594 (A183155 n).toNat
+
+end
+
+end A095400.P9344162563695052714
+
+/-! ## A095400.P74605451580473100
+
+`A381246(n+1)^A264909(A385062(n))`
+-/
+
+namespace A095400.P74605451580473100
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A381246 (n + 1) : ℚ) ^ (A264909 (A385062 n).toNat : ℤ)
+
+end
+
+end A095400.P74605451580473100
 
 /-!
 # A095402: Sum of digits of all distinct prime factors of n.
@@ -3855,6 +3942,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A095485.P9815310090719553484
+
+/-!
+# A095487: a(n) = 47 written in base 11 - n.
+
+The programs for A095487, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095487.P16278227946495558822
+
+`A095485(n)%A095479(n)+1`
+-/
+
+namespace A095487.P16278227946495558822
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A095485 n) (A095479 n) + 1
+
+end
+
+end A095487.P16278227946495558822
+
+/-! ## A095487.P17625690187440275827
+
+`(A095485(n)+1)%A095501(n)`
+-/
+
+namespace A095487.P17625690187440275827
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A095485 n + 1) (A095501 n)
+
+end
+
+end A095487.P17625690187440275827
+
+/-! ## A095487.P17850370735898590633
+
+`A095485(lt[A054081(n+1), 8])+1`
+-/
+
+namespace A095487.P17850370735898590633
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054081 (n + 1)
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  8
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095485 (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n) + 1
+
+end
+
+end A095487.P17850370735898590633
+
+/-! ## A095487.P17277961277946556954
+
+`A095485(n)+gcd(A288033(n+1)+1, n+2)`
+-/
+
+namespace A095487.P17277961277946556954
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095485 n + (Int.gcd (A288033 (n + 1) + 1) (n + 2 : ℤ) : ℤ)
+
+end
+
+end A095487.P17277961277946556954
+
+/-! ## A095487.P15769929437903465706
+
+`A138618(A125053(n))+A095485(n)`
+-/
+
+namespace A095487.P15769929437903465706
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138618 (A125053 n).toNat + A095485 n
+
+end
+
+end A095487.P15769929437903465706
 
 /-!
 # A095491: a(n) = 49 written in base 12 - n.

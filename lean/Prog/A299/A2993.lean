@@ -761,6 +761,93 @@ end
 end A299313.P14322265263842133179
 
 /-!
+# A299314: T(n,k)=Number of nXk 0..1 arrays with every element equal to 1, 2, 4, 5, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A299314, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299314.P820113245809768047
+
+`A056926(A300115(n+1)²)`
+-/
+
+namespace A299314.P820113245809768047
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A300115 (n + 1) ^ 2).toNat
+
+end
+
+end A299314.P820113245809768047
+
+/-! ## A299314.P6954176437817609088
+
+`A262689(A300115(n+1)²)`
+-/
+
+namespace A299314.P6954176437817609088
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262689 (A300115 (n + 1) ^ 2).toNat
+
+end
+
+end A299314.P6954176437817609088
+
+/-! ## A299314.P16179503379168583641
+
+`A286297(A300115(n+1)²)`
+-/
+
+namespace A299314.P16179503379168583641
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286297 (A300115 (n + 1) ^ 2).toNat
+
+end
+
+end A299314.P16179503379168583641
+
+/-! ## A299314.P7869643568237508701
+
+`A300115(∑[2^A034555(n+1)])`
+-/
+
+namespace A299314.P7869643568237508701
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (A034555 (n + 1) : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300115 (SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A299314.P7869643568237508701
+
+/-! ## A299314.P13373975122077224396
+
+`A300115(n+1)%A167767(∑[n+1])`
+-/
+
+namespace A299314.P13373975122077224396
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300115 (n + 1)) (A167767 (∑ j ∈ Finset.range (n + 1), f1 j))
+
+end
+
+end A299314.P13373975122077224396
+
+/-!
 # A299315: Number of n X n 0..1 arrays with every element equal to 0, 3, 4, 5, 6 or 7 king-move adjacent elements, with upper left element zero.
 
 The programs for A299315, there is no canonical definition to state claims against.

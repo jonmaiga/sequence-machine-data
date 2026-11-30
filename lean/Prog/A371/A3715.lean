@@ -3095,6 +3095,27 @@ def P12385745304856805796.Spec : Prop :=
 end A371573
 
 /-!
+# A371574: G.f. satisfies A(x) = ( 1 + x*A(x)^(5/2) * (1 + x*A(x)) )^2.
+
+The programs for A371574, there is no canonical definition to state claims against.
+-/
+
+/-! ## A371574.P17655912091740562961
+
+`A004526(2*A371586(n))`
+-/
+
+namespace A371574.P17655912091740562961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (2 * A371586 n).toNat
+
+end
+
+end A371574.P17655912091740562961
+
+/-!
 # A371575: G.f. satisfies A(x) = ( 1 + x*A(x)^3 * (1 + x*A(x)) )^2.
 
 The programs for A371575, there is no canonical definition to state claims against.

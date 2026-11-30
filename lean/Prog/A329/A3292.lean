@@ -91,6 +91,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -3861,6 +3862,105 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A329265.P3237302797328744299
+
+/-!
+# A329266: a(n) is the number of solutions of the infinite Diophantine equation Sum_{j>0} j^r*(k_j)^2 = n with k_j integers and r = 4.
+
+The programs for A329266, there is no canonical definition to state claims against.
+-/
+
+/-! ## A329266.P4635522397538287562
+
+`A028629(4*n)%p?[A048305(n)]`
+-/
+
+namespace A329266.P4635522397538287562
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048305 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028629 (4 * n)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A329266.P4635522397538287562
+
+/-! ## A329266.P2038388469173760595
+
+`A028629(4*n)*A181370(A181386(n+1))`
+-/
+
+namespace A329266.P2038388469173760595
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028629 (4 * n) * A181370 (A181386 (n + 1)).toNat
+
+end
+
+end A329266.P2038388469173760595
+
+/-! ## A329266.P12989170787919702145
+
+`A028629(4*n)+A003982(A008578(n²+1))`
+-/
+
+namespace A329266.P12989170787919702145
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028629 (4 * n) + A003982 (A008578 (n ^ 2 + 1)).toNat
+
+end
+
+end A329266.P12989170787919702145
+
+/-! ## A329266.P12761972295116840060
+
+`A028629(A008586(n))^A348947(n+1)`
+-/
+
+namespace A329266.P12761972295116840060
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A028629 (A008586 n).toNat : ℚ) ^ (A348947 (n + 1) : ℤ)
+
+end
+
+end A329266.P12761972295116840060
+
+/-! ## A329266.P17937471431702837242
+
+`A028629(4*n)/A295920(A276625(n+1))`
+-/
+
+namespace A329266.P17937471431702837242
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A028629 (4 * n) : ℚ) / (A295920 (A276625 (n + 1)).toNat : ℚ)
+
+end
+
+end A329266.P17937471431702837242
+
+/-! ## A329266.P7913737788599482483
+
+`A028629(4*n)*A295316(A187809(n+2))`
+-/
+
+namespace A329266.P7913737788599482483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028629 (4 * n) * A295316 (A187809 (n + 2)).toNat
+
+end
+
+end A329266.P7913737788599482483
 
 /-!
 # A329268: Positions of 1 in A309797.

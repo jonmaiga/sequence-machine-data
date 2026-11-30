@@ -4006,6 +4006,87 @@ end
 end A181123.P7679145784102577312
 
 /-!
+# A181124: Difference of two positive 5th powers.
+
+The programs for A181124, there is no canonical definition to state claims against.
+-/
+
+/-! ## A181124.P18417949375290278222
+
+`A152045(A080036(n))+A037213(A054602(n))`
+-/
+
+namespace A181124.P18417949375290278222
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152045 (A080036 n).toNat + A037213 (A054602 n).toNat
+
+end
+
+end A181124.P18417949375290278222
+
+/-! ## A181124.P4849920480932970011
+
+`A000035(A110798(n))*A152045(A080036(n))`
+-/
+
+namespace A181124.P4849920480932970011
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A110798 n).toNat * A152045 (A080036 n).toNat
+
+end
+
+end A181124.P4849920480932970011
+
+/-! ## A181124.P15806403550617238840
+
+`A152045(A080036(n))^A062378(A061925(n))`
+-/
+
+namespace A181124.P15806403550617238840
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A152045 (A080036 n).toNat : ℚ) ^ (A062378 (A061925 n).toNat : ℤ)
+
+end
+
+end A181124.P15806403550617238840
+
+/-! ## A181124.P1462109203040984965
+
+`A152045(A080036(n)%A147858(2*(n+2)))`
+-/
+
+namespace A181124.P1462109203040984965
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152045 (Int.tmod (A080036 n) (A147858 (2 * (n + 2)))).toNat
+
+end
+
+end A181124.P1462109203040984965
+
+/-! ## A181124.P17828748377171909186
+
+`A152045(A080036(n))%A000040(A089574(n+1))`
+-/
+
+namespace A181124.P17828748377171909186
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A152045 (A080036 n).toNat) (A000040 (A089574 (n + 1)).toNat)
+
+end
+
+end A181124.P17828748377171909186
+
+/-!
 # A181125: Difference of two positive 6th powers.
 
 The programs for A181125, there is no canonical definition to state claims against.
@@ -12603,6 +12684,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A181195.P3687513583616025459
+
+/-!
+# A181196: T(n,k) = number of n X k matrices containing a permutation of 1..n*k in increasing order rowwise, columnwise, diagonally and (downwards) antidiagonally.
+
+The programs for A181196, there is no canonical definition to state claims against.
+-/
+
+/-! ## A181196.P16733010824047317424
+
+`A227578(n+1)%A036340(n)`
+-/
+
+namespace A181196.P16733010824047317424
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A227578 (n + 1)) (A036340 n)
+
+end
+
+end A181196.P16733010824047317424
+
+/-! ## A181196.P1207696762511088262
+
+`gcd(A008585(n)!, A227578(n+1))`
+-/
+
+namespace A181196.P1207696762511088262
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (Nat.factorial (A008585 n).toNat : ℤ) (A227578 (n + 1))
+
+end
+
+end A181196.P1207696762511088262
+
+/-! ## A181196.P15877189819116348027
+
+`A227578((n+1)*A336697(2*(n+1)))`
+-/
+
+namespace A181196.P15877189819116348027
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A227578 ((n + 1 : ℤ) * A336697 (2 * (n + 1))).toNat
+
+end
+
+end A181196.P15877189819116348027
 
 /-!
 # A181197: Number of 3 X n matrices containing a permutation of 1..3*n in increasing order rowwise, columnwise and (downwards) antidiagonally.

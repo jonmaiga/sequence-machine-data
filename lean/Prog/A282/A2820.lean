@@ -7103,6 +7103,45 @@ end
 end A282075.P8811158443057336949
 
 /-!
+# A282076: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 421", based on the 5-celled von Neumann neighborhood.
+
+The programs for A282076, there is no canonical definition to state claims against.
+-/
+
+/-! ## A282076.P10340816553223886434
+
+`A282553(n)%p?[2^n-1]`
+-/
+
+namespace A282076.P10340816553223886434
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A282553 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A282076.P10340816553223886434
+
+/-! ## A282076.P3778357032060322737
+
+`A282553(A004890(n+1))`
+-/
+
+namespace A282076.P3778357032060322737
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282553 (A004890 (n + 1)).toNat
+
+end
+
+end A282076.P3778357032060322737
+
+/-!
 # A282077: Number of 9-element subsets of [n+9] having an even sum.
 
 The programs for A282077, the canonical program `A282077.P9284249060585747580` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282077 has offset 0).

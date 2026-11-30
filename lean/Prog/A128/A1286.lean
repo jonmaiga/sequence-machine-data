@@ -88,7 +88,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -8967,6 +8966,48 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A128678.P9294682755002209591
+
+/-!
+# A128679: Numbers k such that k^3 divides 5^(k^2) + 1.
+
+The programs for A128679, there is no canonical definition to state claims against.
+-/
+
+/-! ## A128679.P17325194602928667123
+
+`A292331(((n+1)/∏{p}[n+1, #^val(n+1, #²)])^((n+1)/∏{p}[n+1, #]))`
+-/
+
+namespace A128679.P17325194602928667123
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292331 (SequenceMachineLib.roundAway (((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p ^ SequenceMachineLib.valuation (n + 1) (p ^ 2) : ℕ) : ℚ) : ℝ) ^ ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), p : ℕ) : ℚ) : ℝ))).toNat
+
+end
+
+end A128679.P17325194602928667123
+
+/-! ## A128679.P14030200923985385149
+
+`A000026(A292331(n+1))`
+-/
+
+namespace A128679.P14030200923985385149
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000026 (A292331 (n + 1)).toNat
+
+end
+
+end A128679.P14030200923985385149
 
 /-!
 # A128680: Numbers k such that k^3 divides 6^(k^2) + 1.

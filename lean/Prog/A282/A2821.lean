@@ -72,6 +72,7 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -7236,6 +7237,285 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A282193.P5292898318058203873
+
+/-!
+# A282194: a(n) = smallest positive k such that 2*n + 2^k + 1 is composite.
+
+The programs for A282194, there is no canonical definition to state claims against.
+-/
+
+/-! ## A282194.P475380517977481097
+
+`A196048(A282026(n))+A010884(90*n)`
+-/
+
+namespace A282194.P475380517977481097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + A010884 (90 * n)
+
+end
+
+end A282194.P475380517977481097
+
+/-! ## A282194.P13123084253064124221
+
+`A196048(A282026(n))+A033999(90*n)`
+-/
+
+namespace A282194.P13123084253064124221
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + A033999 (90 * n)
+
+end
+
+end A282194.P13123084253064124221
+
+/-! ## A282194.P9196618162310787915
+
+`A196048(A282026(n))+A132954(90*n)`
+-/
+
+namespace A282194.P9196618162310787915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + A132954 (90 * n)
+
+end
+
+end A282194.P9196618162310787915
+
+/-! ## A282194.P17154036914890564529
+
+`A196048(A282026(n))+A000035(90*n)+1`
+-/
+
+namespace A282194.P17154036914890564529
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + (A000035 (90 * n) + 1)
+
+end
+
+end A282194.P17154036914890564529
+
+/-! ## A282194.P6402366519447392553
+
+`A196048(A282026(n))+A001511(90*n+1)`
+-/
+
+namespace A282194.P6402366519447392553
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + A001511 (90 * n + 1)
+
+end
+
+end A282194.P6402366519447392553
+
+/-! ## A282194.P5047092370716551168
+
+`A196048(A282026(n))+A007954(90*n)+1`
+-/
+
+namespace A282194.P5047092370716551168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + (A007954 (90 * n) + 1)
+
+end
+
+end A282194.P5047092370716551168
+
+/-! ## A282194.P9103342628238923718
+
+`A196048(A282026(n))-A153881(90*n+2)`
+-/
+
+namespace A282194.P9103342628238923718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat - A153881 (90 * n + 2)
+
+end
+
+end A282194.P9103342628238923718
+
+/-! ## A282194.P18338387754125112821
+
+`A196048(A282026(n))+A040345(90*n+7)`
+-/
+
+namespace A282194.P18338387754125112821
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + A040345 (90 * n + 7)
+
+end
+
+end A282194.P18338387754125112821
+
+/-! ## A282194.P10782090117370511784
+
+`A196048(A282026(n))+A295665(90*n+1)²%3`
+-/
+
+namespace A282194.P10782090117370511784
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + Int.tmod (A295665 (90 * n + 1) ^ 2) 3
+
+end
+
+end A282194.P10782090117370511784
+
+/-! ## A282194.P14157452376512216647
+
+`A196048(A282026(n))+A309873(90*n+1)²^n`
+-/
+
+namespace A282194.P14157452376512216647
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + (A309873 (90 * n + 1) ^ 2) ^ n
+
+end
+
+end A282194.P14157452376512216647
+
+/-! ## A282194.P15002711572949517099
+
+`A196048(A282026(n))-A057428(A068639(90*n+1))`
+-/
+
+namespace A282194.P15002711572949517099
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat - A057428 (A068639 (90 * n + 1)).toNat
+
+end
+
+end A282194.P15002711572949517099
+
+/-! ## A282194.P17035000307737939164
+
+`A196048(A282026(n))+A281116(A061142(90*n+1)+1)+1`
+-/
+
+namespace A282194.P17035000307737939164
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + (A281116 (A061142 (90 * n + 1) + 1).toNat + 1)
+
+end
+
+end A282194.P17035000307737939164
+
+/-! ## A282194.P10859551983601518210
+
+`A196048(A282026(n))+Δ[A006503(90*n+1)]%2`
+-/
+
+namespace A282194.P10859551983601518210
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006503 (90 * n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + Int.tmod (f1 (n + 1) - f1 n) 2
+
+end
+
+end A282194.P10859551983601518210
+
+/-! ## A282194.P508439094291669488
+
+`A196048(A282026(n))+A131800(A273326(n)+3)`
+-/
+
+namespace A282194.P508439094291669488
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + A131800 (A273326 n + 3).toNat
+
+end
+
+end A282194.P508439094291669488
+
+/-! ## A282194.P553098637937494202
+
+`A196048(A282026(n))+A000007(A273326(n)+1)+1`
+-/
+
+namespace A282194.P553098637937494202
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + A000007 (A273326 n + 1).toNat + 1
+
+end
+
+end A282194.P553098637937494202
+
+/-! ## A282194.P8564222497921169576
+
+`A317837(A107009(2*(n+1)))+A196048(A282026(n))`
+-/
+
+namespace A282194.P8564222497921169576
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317837 (A107009 (2 * (n + 1))).toNat + A196048 (A282026 n).toNat
+
+end
+
+end A282194.P8564222497921169576
+
+/-! ## A282194.P14700204554142320240
+
+`A196048(A282026(n))+A014695(A044364(n+1))`
+-/
+
+namespace A282194.P14700204554142320240
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196048 (A282026 n).toNat + A014695 (A044364 (n + 1)).toNat
+
+end
+
+end A282194.P14700204554142320240
+
+/-! ## A282194.P18135665246471656451
+
+`A317837(A106995(n+1))+A196048(A282026(n))`
+-/
+
+namespace A282194.P18135665246471656451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317837 (A106995 (n + 1)).toNat + A196048 (A282026 n).toNat
+
+end
+
+end A282194.P18135665246471656451
 
 /-!
 # A282196: a(n) is the denominator of Sum_{m=0..n}(Sum_{k=0..m} ((k+1)/(m-k+1)^2) * (Catalan(k)/(2^(2*k)))^2)*(Sum_{k=0..n-m} ((k+1)/(n-m-k+1)^2) * (Catalan(k)/(2^(2*k)))^2).

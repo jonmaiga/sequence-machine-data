@@ -1745,6 +1745,87 @@ end
 end A328716.P6851708456549931288
 
 /-!
+# A328718: Square array T(n,k), n>=0, k>=0, read by antidiagonals, where T(n,k) is the constant term in the expansion of (1 + x_1 + x_2 + ... + x_n + 1/x_1 + 1/x_2 + ... + 1/x_n)^k.
+
+The programs for A328718, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328718.P18382060420294771746
+
+`A110180(n)%A093669(n+1)`
+-/
+
+namespace A328718.P18382060420294771746
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A110180 n) (A093669 (n + 1))
+
+end
+
+end A328718.P18382060420294771746
+
+/-! ## A328718.P17839397148463262261
+
+`A185213(A278657(n))+A110180(n)`
+-/
+
+namespace A328718.P17839397148463262261
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185213 (A278657 n).toNat + A110180 n
+
+end
+
+end A328718.P17839397148463262261
+
+/-! ## A328718.P13408494307240041747
+
+`A110180(n)*A249351(A008459(n))`
+-/
+
+namespace A328718.P13408494307240041747
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A110180 n * A249351 (A008459 n).toNat
+
+end
+
+end A328718.P13408494307240041747
+
+/-! ## A328718.P4491749995321142365
+
+`A110180(n)^A080305(A117821(n))`
+-/
+
+namespace A328718.P4491749995321142365
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A110180 n : ℚ) ^ (A080305 (A117821 n).toNat : ℤ)
+
+end
+
+end A328718.P4491749995321142365
+
+/-! ## A328718.P16572737208221197640
+
+`A110180(n)%A000125(A000141(n))`
+-/
+
+namespace A328718.P16572737208221197640
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A110180 n) (A000125 (A000141 n).toNat)
+
+end
+
+end A328718.P16572737208221197640
+
+/-!
 # A328719: Triangular array read by rows: row n consists of the numbers k from 1 to n sorted in ascending lexicographic order of their sequences of p-adic valuations.
 
 The programs for A328719, there is no canonical definition to state claims against.
@@ -4704,6 +4785,72 @@ end
 end A328746.P13878220762620541694
 
 /-!
+# A328747: Square array T(n,k), n >= 0, k >= 0, read by antidiagonals, where T(n,k) is Sum_{i=0..n} (-1)^(n-i)*binomial(n,i)*Sum_{j=0..i} binomial(i,j)^k.
+
+The programs for A328747, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328747.P1678304682446415748
+
+`A160160(A081718(n)%A161806(n))`
+-/
+
+namespace A328747.P1678304682446415748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160160 (Int.tmod (A081718 n) (A161806 n)).toNat
+
+end
+
+end A328747.P1678304682446415748
+
+/-! ## A328747.P16875912122771257524
+
+`A160160(A081718(n))^A000108(A333351(n))`
+-/
+
+namespace A328747.P16875912122771257524
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A160160 (A081718 n).toNat : ℚ) ^ (A000108 (A333351 n).toNat : ℤ)
+
+end
+
+end A328747.P16875912122771257524
+
+/-! ## A328747.P2457780254551617000
+
+`A160160(A290353(n))^A000108(A333351(n))`
+-/
+
+namespace A328747.P2457780254551617000
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A160160 (A290353 n).toNat : ℚ) ^ (A000108 (A333351 n).toNat : ℤ)
+
+end
+
+end A328747.P2457780254551617000
+
+/-! ## A328747.P14811190666082469523
+
+`A160160(A081718(n))%A200777(A328807(n))`
+-/
+
+namespace A328747.P14811190666082469523
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A160160 (A081718 n).toNat) (A200777 (A328807 n).toNat)
+
+end
+
+end A328747.P14811190666082469523
+
+/-!
 # A328748: Square array T(n,k), n >= 0, k >= 0, read by antidiagonals, where T(n,k) is Sum_{i=0..n} (-2)^(n-i)*binomial(n,i)*Sum_{j=0..i} binomial(i,j)^k.
 
 The programs for A328748, there is no canonical definition to state claims against.
@@ -5642,6 +5789,87 @@ def P1910738481601321539.Spec : Prop :=
   ∀ n, P1910738481601321539.a n = A328766 n
 
 end A328766
+
+/-!
+# A328768: The first primorial based variant of arithmetic derivative: a(prime(i)) = A002110(i-1), where prime(i) = A000040(i), a(u*v) = a(u)*v + u*a(v), with a(0) = a(1) = 0.
+
+The programs for A328768, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328768.P17397915402540069414
+
+`A374123(n)%A130969(n)`
+-/
+
+namespace A328768.P17397915402540069414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A374123 n) (A130969 n)
+
+end
+
+end A328768.P17397915402540069414
+
+/-! ## A328768.P10618797882679794980
+
+`A374123(n)+A000007(A003945(n))`
+-/
+
+namespace A328768.P10618797882679794980
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374123 n + A000007 (A003945 n).toNat
+
+end
+
+end A328768.P10618797882679794980
+
+/-! ## A328768.P1355682365669668315
+
+`A374123(n)+A000122(A048573(n))`
+-/
+
+namespace A328768.P1355682365669668315
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374123 n + A000122 (A048573 n).toNat
+
+end
+
+end A328768.P1355682365669668315
+
+/-! ## A328768.P16030085789477052351
+
+`A374123(n)+A000007(A056040(n))`
+-/
+
+namespace A328768.P16030085789477052351
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374123 n + A000007 (A056040 n).toNat
+
+end
+
+end A328768.P16030085789477052351
+
+/-! ## A328768.P17972601762870252783
+
+`A374123(n)+A000007(A118165(n))`
+-/
+
+namespace A328768.P17972601762870252783
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374123 n + A000007 (A118165 n).toNat
+
+end
+
+end A328768.P17972601762870252783
 
 /-!
 # A328769: The second primorial based variant of arithmetic derivative: a(p) = A034386(p) for p prime, a(u*v) = a(u)*v + u*a(v), with a(0) = a(1) = 0.

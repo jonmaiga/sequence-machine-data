@@ -37,6 +37,7 @@ import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -226,6 +227,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A393508.P4860625407471929325
+
+/-!
+# A393509: Number of partitions of n having three times as many even parts as odd.
+
+The programs for A393509, there is no canonical definition to state claims against.
+-/
+
+/-! ## A393509.P5859399537580171756
+
+`A393515(A055646(n))`
+-/
+
+namespace A393509.P5859399537580171756
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A393515 (A055646 n).toNat
+
+end
+
+end A393509.P5859399537580171756
+
+/-! ## A393509.P7255210648665023077
+
+`A001222(3^A393515(n))`
+-/
+
+namespace A393509.P7255210648665023077
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A393515 n : ℤ))).toNat
+
+end
+
+end A393509.P7255210648665023077
+
+/-! ## A393509.P15125717659790344520
+
+`A067029(3^A393515(n))`
+-/
+
+namespace A393509.P15125717659790344520
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067029 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A393515 n : ℤ))).toNat
+
+end
+
+end A393509.P15125717659790344520
+
+/-! ## A393509.P18189932118405278342
+
+`A393515(n)%A079873(n+1)`
+-/
+
+namespace A393509.P18189932118405278342
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A393515 n) (A079873 (n + 1))
+
+end
+
+end A393509.P18189932118405278342
 
 /-!
 # A393510: Number of partitions of n having four times as many even parts as odd.
@@ -808,6 +875,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A393523.P17515641248284630764
+
+/-!
+# A393524: Number of bicolored unordered increasing trees having n blue nodes and any number of red nodes, such that each red node has at least two children.
+
+The programs for A393524, there is no canonical definition to state claims against.
+-/
+
+/-! ## A393524.P5687713287942034906
+
+`A064895(A056324(n*2))`
+-/
+
+namespace A393524.P5687713287942034906
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064895 (A056324 (n * 2)).toNat
+
+end
+
+end A393524.P5687713287942034906
 
 /-!
 # A393525: Consider the following transformation of prime numbers: If b(n) == 1 (mod 4) then b(n+1) = (b(n) + 1)/2. If b(n) == 3 (mod 4) then b(n+1) = (b(n) - 1)/2. Continue this transformation until a nonprime is reached. a(n) is the least prime number such that exactly n primes appear in the chain of numbers created by this transformation.

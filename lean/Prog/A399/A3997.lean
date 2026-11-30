@@ -15,6 +15,7 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -22,6 +23,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C039
+import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
@@ -91,7 +93,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -104,6 +105,94 @@ import SequenceMachineLib.Triangle
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A399701: a(n) is the number of holes resulting from 1 circular grid with n vertical bars superimposed on another with n horizontal bars. See A399700 for details.
+
+The programs for A399701, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399701.P1903788741690371986
+
+`A216455(A124623(n+2))`
+-/
+
+namespace A399701.P1903788741690371986
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216455 (A124623 (n + 2)).toNat
+
+end
+
+end A399701.P1903788741690371986
+
+/-! ## A399701.P13910412136387429116
+
+`A124623(n+2)/A124625(A124621(n+1))`
+-/
+
+namespace A399701.P13910412136387429116
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A124623 (n + 2) : ℚ) / (A124625 (A124621 (n + 1)).toNat : ℚ)
+
+end
+
+end A399701.P13910412136387429116
+
+/-! ## A399701.P14147841069008302611
+
+`A124623(n+2)/A124625(A340425(n+2))`
+-/
+
+namespace A399701.P14147841069008302611
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A124623 (n + 2) : ℚ) / (A124625 (A340425 (n + 2)).toNat : ℚ)
+
+end
+
+end A399701.P14147841069008302611
+
+/-! ## A399701.P3859549900525473894
+
+`A124623(n+2)/A124625(A185896(3*n+1))`
+-/
+
+namespace A399701.P3859549900525473894
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A124623 (n + 2) : ℚ) / (A124625 (A185896 (3 * n + 1)).toNat : ℚ)
+
+end
+
+end A399701.P3859549900525473894
+
+/-! ## A399701.P986204729409794540
+
+`∩[A124623(n+1), A355890(n)]`
+-/
+
+namespace A399701.P986204729409794540
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124623 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355890 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A399701.P986204729409794540
 
 /-!
 # A399703: a(0) = 1; a(n) = Sum_{k=0..n-1} (-1)^(n-k-1) * binomial(n,k) * k^(k*(n-k)) * a(k).
@@ -2581,6 +2670,165 @@ def P11149450562587186046.Spec : Prop :=
   ∀ n, P11149450562587186046.a n = (A399739 (n + 1) : ℚ)
 
 end A399739
+
+/-!
+# A399740: The sum of the unitary divisors d of n such that n/d is a perfect power (A001597).
+
+The programs for A399740, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399740.P18001848570070195683
+
+`A399733(n+1)%A236640(n+1)`
+-/
+
+namespace A399740.P18001848570070195683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A399733 (n + 1)) (A236640 (n + 1))
+
+end
+
+end A399740.P18001848570070195683
+
+/-! ## A399740.P4390802654184184043
+
+`A399733(n+1)+A001842(A001844(n))`
+-/
+
+namespace A399740.P4390802654184184043
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399733 (n + 1) + A001842 (A001844 n).toNat
+
+end
+
+end A399740.P4390802654184184043
+
+/-! ## A399740.P17286977954082099
+
+`A399733(1+n)+A377131(A335465(n))`
+-/
+
+namespace A399740.P17286977954082099
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399733 (1 + n) + A377131 (A335465 n).toNat
+
+end
+
+end A399740.P17286977954082099
+
+/-! ## A399740.P15159554765533032340
+
+`A057427(A028657(n))*A399733(n+1)`
+-/
+
+namespace A399740.P15159554765533032340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A028657 n).toNat * A399733 (n + 1)
+
+end
+
+end A399740.P15159554765533032340
+
+/-! ## A399740.P8898218510726581460
+
+`A340785(A273384(n))*A399733(n+1)`
+-/
+
+namespace A399740.P8898218510726581460
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340785 (A273384 n).toNat * A399733 (n + 1)
+
+end
+
+end A399740.P8898218510726581460
+
+/-! ## A399740.P10956899339278749042
+
+`A399733(n+1)+A000007(A076349(n+1))`
+-/
+
+namespace A399740.P10956899339278749042
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399733 (n + 1) + A000007 (A076349 (n + 1)).toNat
+
+end
+
+end A399740.P10956899339278749042
+
+/-! ## A399740.P12318614347814715163
+
+`(A399732(n+1)*A399734(n+1)/A363289(n+1))%A191912(n+1)`
+-/
+
+namespace A399740.P12318614347814715163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway ((A399732 (n + 1) * A399734 (n + 1) : ℚ) / (A363289 (n + 1) : ℚ))) (A191912 (n + 1))
+
+end
+
+end A399740.P12318614347814715163
+
+/-! ## A399740.P17136241820620328756
+
+`A399733(∑[4*n+1])/A399733(2*n+1)`
+-/
+
+namespace A399740.P17136241820620328756
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  4 * n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A399733 (∑ j ∈ Finset.range (n + 1), f1 j) : ℚ) / (A399733 (2 * n + 1) : ℚ)
+
+end
+
+end A399740.P17136241820620328756
+
+/-! ## A399740.P4707200536828331268
+
+`A399733(n+1)%A033548(A094442(n))`
+-/
+
+namespace A399740.P4707200536828331268
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A399733 (n + 1)) (A033548 (A094442 n).toNat)
+
+end
+
+end A399740.P4707200536828331268
+
+/-! ## A399740.P7667998988787178554
+
+`A399733(n+1)-A000007(A318037(n+1))`
+-/
+
+namespace A399740.P7667998988787178554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399733 (n + 1) - A000007 (A318037 (n + 1)).toNat
+
+end
+
+end A399740.P7667998988787178554
 
 /-!
 # A399742: Table of B(n, m) read by antidiagonals: B(n, m) = Sum_{k=0..m-1} binomial(k+n, n) * 2^k and B(n, 0) = 0, for n >= 0, m >= 0.

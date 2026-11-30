@@ -7602,6 +7602,27 @@ def P15804243508003752729.Spec : Prop :=
 end A246172
 
 /-!
+# A246175: The hyper-Wiener index of the Fibonacci cube Gamma(n) (n>=1).
+
+The programs for A246175, there is no canonical definition to state claims against.
+-/
+
+/-! ## A246175.P5972976512266617699
+
+`A154470(A047923(n)-A093479(n))`
+-/
+
+namespace A246175.P5972976512266617699
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A047923 n - A093479 n).toNat
+
+end
+
+end A246175.P5972976512266617699
+
+/-!
 # A246177: Triangle read by rows: T(n,k) is the number of weighted lattice paths in B(n) such that the area between the x-axis and the path is k.
 
 The programs for A246177, there is no canonical definition to state claims against.

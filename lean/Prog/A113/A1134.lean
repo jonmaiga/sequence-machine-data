@@ -108,7 +108,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -12739,6 +12738,91 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A113460.P12698194247765393935
+
+/-!
+# A113461: Common differences of arithmetic progressions in A113460.
+
+The programs for A113461, there is no canonical definition to state claims against.
+-/
+
+/-! ## A113461.P14312876862152755241
+
+`A061558(char[12]+1+n)`
+-/
+
+namespace A113461.P14312876862152755241
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  12
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061558 ((if ∃ j, f1 j = n then 1 else 0) + 1 + n)
+
+end
+
+end A113461.P14312876862152755241
+
+/-! ## A113461.P5922554185118444773
+
+`A061558(n+1)+round(n/24)`
+-/
+
+namespace A113461.P5922554185118444773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061558 (n + 1) + SequenceMachineLib.roundAway ((n : ℚ) / 24)
+
+end
+
+end A113461.P5922554185118444773
+
+/-! ## A113461.P14202562193839479651
+
+`A086078(n)+A061558(n+1)`
+-/
+
+namespace A113461.P14202562193839479651
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086078 n + A061558 (n + 1)
+
+end
+
+end A113461.P14202562193839479651
+
+/-! ## A113461.P11147749803795651261
+
+`A086080(n)+A061558(n+1)`
+-/
+
+namespace A113461.P11147749803795651261
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086080 n + A061558 (n + 1)
+
+end
+
+end A113461.P11147749803795651261
+
+/-! ## A113461.P6776843265681664780
+
+`A108782(n)+A061558(n+1)`
+-/
+
+namespace A113461.P6776843265681664780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A108782 n + A061558 (n + 1)
+
+end
+
+end A113461.P6776843265681664780
 
 /-!
 # A113462: Least number that ends an arithmetic progression of n numbers with distinct prime signatures.

@@ -55,7 +55,6 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
-import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
@@ -116,6 +115,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A244602.P1375602524757478275
+
+/-!
+# A244603: Least number k such that n^k contains the digit n n times.
+
+The programs for A244603, there is no canonical definition to state claims against.
+-/
+
+/-! ## A244603.P12075199694802311656
+
+`abs(A377163(n+1))`
+-/
+
+namespace A244603.P12075199694802311656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |A377163 (n + 1)|
+
+end
+
+end A244603.P12075199694802311656
+
+/-! ## A244603.P12300912897799546612
+
+`A377163(∑{digits}[n+1, #])`
+-/
+
+namespace A244603.P12300912897799546612
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377163 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A244603.P12300912897799546612
 
 /-!
 # A244604: Least number k such that k^n contains the digit n n times.
@@ -1520,7 +1558,7 @@ end A244618.P6393963668342119500
 /-!
 # A244621: (First arithmetic derivative of primorials) read mod 12.
 
-The programs for A244621, the canonical program `A244621.P10991117742551691609` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244621 has offset 1).
+The programs for A244621, the canonical program `A244621.P10991117742551691609` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244621 has offset 1).
 
 The definition of A244621 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1529,7 +1567,7 @@ The definition of A244621 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A024451(n+1)%12`
 
-The canonical program, it is in `Seq.B003.C004`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A244621

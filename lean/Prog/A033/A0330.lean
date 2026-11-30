@@ -100,6 +100,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2959,6 +2960,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A033026.P18328185187722032560
+
+/-!
+# A033027: Numbers whose base-14 expansion has no run of digits with length < 2.
+
+The programs for A033027, there is no canonical definition to state claims against.
+-/
+
+/-! ## A033027.P289630489603624886
+
+`A048338(n+14)+A000038(A000930(n))`
+-/
+
+namespace A033027.P289630489603624886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048338 (n + 14) + A000038 (A000930 n).toNat
+
+end
+
+end A033027.P289630489603624886
+
+/-! ## A033027.P276388021908975467
+
+`A048338(n+14)+A010051(A017606(n))`
+-/
+
+namespace A033027.P276388021908975467
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048338 (n + 14) + A010051 (A017606 n).toNat
+
+end
+
+end A033027.P276388021908975467
+
+/-! ## A033027.P4598094105615203177
+
+`A048338(n+14)+A000007(A065077(n))`
+-/
+
+namespace A033027.P4598094105615203177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048338 (n + 14) + A000007 (A065077 n).toNat
+
+end
+
+end A033027.P4598094105615203177
+
+/-! ## A033027.P5672820063815562899
+
+`A011776(A036570(n+1))*A048338(n+14)`
+-/
+
+namespace A033027.P5672820063815562899
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A011776 (A036570 (n + 1)).toNat * A048338 (n + 14)
+
+end
+
+end A033027.P5672820063815562899
+
+/-! ## A033027.P10159460329882041790
+
+`A048338(n+14)+A037904(A010785(n+11))`
+-/
+
+namespace A033027.P10159460329882041790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048338 (n + 14) + A037904 (A010785 (n + 11)).toNat
+
+end
+
+end A033027.P10159460329882041790
 
 /-!
 # A033028: Numbers whose base-15 expansion has no run of digits with length < 2.

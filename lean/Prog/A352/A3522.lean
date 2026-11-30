@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -75,6 +76,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -104,10 +106,47 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A352200: a(0)=0, a(1)=1; thereafter, a(n) is the smallest number m not yet in the sequence such that the binary expansions of m and a(n-1) have a 1 in the same position, but the positions of the 1's in the binary expansions of m and a(n-2) are disjoint, except that the second condition is ignored if it would imply that no choice for m were possible.
+
+The programs for A352200, there is no canonical definition to state claims against.
+-/
+
+/-! ## A352200.P17976079891509459667
+
+`A248663(A100113(n+1)%A133788(n+1))`
+-/
+
+namespace A352200.P17976079891509459667
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248663 (Int.tmod (A100113 (n + 1)) (A133788 (n + 1))).toNat
+
+end
+
+end A352200.P17976079891509459667
+
+/-! ## A352200.P1249638382997642661
+
+`A248663(A100113(n+1))%A194265(3*n+5)`
+-/
+
+namespace A352200.P1249638382997642661
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A248663 (A100113 (n + 1)).toNat) (A194265 (3 * n + 5))
+
+end
+
+end A352200.P1249638382997642661
 
 /-!
 # A352201: a(n) = binary weight of A338833(n).
@@ -3530,6 +3569,165 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352258.P15421204270210717549
+
+/-!
+# A352259: Number of ways to write n as w^6 + x^2 + 2*y^2 + 3*z^2 + x*y*z, where w,x,y,z are nonnegative integers.
+
+The programs for A352259, there is no canonical definition to state claims against.
+-/
+
+/-! ## A352259.P12976668671815139491
+
+`A352286(n)%p?[3*n²+10]`
+-/
+
+namespace A352259.P12976668671815139491
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 * n ^ 2 + 10
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A352286 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A352259.P12976668671815139491
+
+/-! ## A352259.P1946594068284105537
+
+`A352286(n)%A201073(n+1)`
+-/
+
+namespace A352259.P1946594068284105537
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A352286 n) (A201073 (n + 1))
+
+end
+
+end A352259.P1946594068284105537
+
+/-! ## A352259.P13320605192971374482
+
+`A352286(n)+A000007(A008170(n))`
+-/
+
+namespace A352259.P13320605192971374482
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352286 n + A000007 (A008170 n).toNat
+
+end
+
+end A352259.P13320605192971374482
+
+/-! ## A352259.P5850118538105037881
+
+`A352286(n)+A256750(A016826(n))`
+-/
+
+namespace A352259.P5850118538105037881
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352286 n + A256750 (A016826 n).toNat
+
+end
+
+end A352259.P5850118538105037881
+
+/-! ## A352259.P2944084432439675691
+
+`A352286(n)%A000040(A256139(n))`
+-/
+
+namespace A352259.P2944084432439675691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A352286 n) (A000040 (A256139 n).toNat)
+
+end
+
+end A352259.P2944084432439675691
+
+/-! ## A352259.P17507213580613883699
+
+`lcm(A105812(A005475(n)), A352286(n))`
+-/
+
+namespace A352259.P17507213580613883699
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A105812 (A005475 n).toNat) (A352286 n)
+
+end
+
+end A352259.P17507213580613883699
+
+/-! ## A352259.P5805759730196768359
+
+`A352286(n)+A000007(A108917(n+1))`
+-/
+
+namespace A352259.P5805759730196768359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352286 n + A000007 (A108917 (n + 1)).toNat
+
+end
+
+end A352259.P5805759730196768359
+
+/-! ## A352259.P10456307504731222236
+
+`A001222(A138117(n+1))*A352286(n)`
+-/
+
+namespace A352259.P10456307504731222236
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A138117 (n + 1)).toNat * A352286 n
+
+end
+
+end A352259.P10456307504731222236
+
+/-! ## A352259.P9985646352040927778
+
+`gcd(A069517(A002378(2*n+1)), A352286(n))`
+-/
+
+namespace A352259.P9985646352040927778
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A069517 (A002378 (2 * n + 1)).toNat) (A352286 n)
+
+end
+
+end A352259.P9985646352040927778
+
+/-! ## A352259.P8240113136818729855
+
+`and(A002223(n+1), A352286(n))`
+-/
+
+namespace A352259.P8240113136818729855
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A002223 (n + 1)) (A352286 n)
+
+end
+
+end A352259.P8240113136818729855
 
 /-!
 # A352260: Integers that need 2 iterations of the map x->A352172(x) to reach 1.

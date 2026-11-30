@@ -76,6 +76,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -7459,6 +7460,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A095676.P13599007349562612423
+
+/-!
+# A095678: Minimal sequence such that all triples of consecutive numbers have no common divisor greater than 1, but all three pairs within the triples are not coprime.
+
+The programs for A095678, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095678.P3895051563998725708
+
+`A361606(A062399(n)+2)`
+-/
+
+namespace A095678.P3895051563998725708
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361606 (A062399 n + 2).toNat
+
+end
+
+end A095678.P3895051563998725708
+
+/-! ## A095678.P10518733556158245750
+
+`A097751(A361606(n+2))`
+-/
+
+namespace A095678.P10518733556158245750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097751 (A361606 (n + 2)).toNat
+
+end
+
+end A095678.P10518733556158245750
+
+/-! ## A095678.P17102317571034171586
+
+`A000194(A361606(n+2)²)`
+-/
+
+namespace A095678.P17102317571034171586
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A361606 (n + 2) ^ 2).toNat
+
+end
+
+end A095678.P17102317571034171586
+
+/-! ## A095678.P10341426563896479911
+
+`A033677(A361606(n+2)²)`
+-/
+
+namespace A095678.P10341426563896479911
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033677 (A361606 (n + 2) ^ 2).toNat
+
+end
+
+end A095678.P10341426563896479911
 
 /-!
 # A095679: Numbers k such that k^2 + largest digit of k is prime.

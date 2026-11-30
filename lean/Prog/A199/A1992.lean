@@ -109,6 +109,87 @@ end
 end A199200.P6438981748324392102
 
 /-!
+# A199201: T(n,k)=Number of nXk 0..3 arrays with values 0..3 introduced in row major order, the number of instances of each value within one of each other, and every element equal to zero or two horizontal or vertical neighbors.
+
+The programs for A199201, there is no canonical definition to state claims against.
+-/
+
+/-! ## A199201.P12910824378116370849
+
+`A004151(A199256(n+1))`
+-/
+
+namespace A199201.P12910824378116370849
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A199256 (n + 1)).toNat
+
+end
+
+end A199201.P12910824378116370849
+
+/-! ## A199201.P7483320119122574486
+
+`A023443(A199256(n+1)+1)`
+-/
+
+namespace A199201.P7483320119122574486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A199256 (n + 1) + 1).toNat
+
+end
+
+end A199201.P7483320119122574486
+
+/-! ## A199201.P17571133531848259376
+
+`A289207(A199256(n+1)+2)`
+-/
+
+namespace A199201.P17571133531848259376
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A199256 (n + 1) + 2).toNat
+
+end
+
+end A199201.P17571133531848259376
+
+/-! ## A199201.P138387760494624060
+
+`A001281(2*A199256(n+1))`
+-/
+
+namespace A199201.P138387760494624060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001281 (2 * A199256 (n + 1)).toNat
+
+end
+
+end A199201.P138387760494624060
+
+/-! ## A199201.P6070278268425865873
+
+`A004525(2*A199256(n+1))`
+-/
+
+namespace A199201.P6070278268425865873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004525 (2 * A199256 (n + 1)).toNat
+
+end
+
+end A199201.P6070278268425865873
+
+/-!
 # A199202: E.g.f. satisfies: A(x) = exp( x*(A(x) + 1/A(-x))/2 ).
 
 The programs for A199202, there is no canonical definition to state claims against.

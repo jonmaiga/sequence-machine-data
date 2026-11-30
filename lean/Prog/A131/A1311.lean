@@ -8833,6 +8833,42 @@ end
 end A131138.P4360499717906192532
 
 /-!
+# A131140: Counts 3-wild partitions. In general p-wild partitions of n are defined so that they are in bijection with geometric equivalence classes of degree n algebra extensions of the p-adic field Q_p. Here two algebra extensions are equivalent if they become isomorphic after tensoring with the maximal unramified extension of Q_p.
+
+The programs for A131140, there is no canonical definition to state claims against.
+-/
+
+/-! ## A131140.P9844619537349377168
+
+`A037314(A000041(n*A238352(n)))`
+-/
+
+namespace A131140.P9844619537349377168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037314 (A000041 ((n : ℤ) * A238352 n).toNat).toNat
+
+end
+
+end A131140.P9844619537349377168
+
+/-! ## A131140.P10808354301764332293
+
+`A037314(A000041(n))%A345397(n+1)`
+-/
+
+namespace A131140.P10808354301764332293
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A037314 (A000041 n).toNat) (A345397 (n + 1))
+
+end
+
+end A131140.P10808354301764332293
+
+/-!
 # A131141: Signature permutation of a Catalan automorphism: row 3 of A122285.
 
 The programs for A131141, there is no canonical definition to state claims against.

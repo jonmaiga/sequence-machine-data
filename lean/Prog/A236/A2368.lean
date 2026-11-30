@@ -1012,6 +1012,48 @@ end
 end A236827.P8313497681609692406
 
 /-!
+# A236829: Number T(n,k) of equivalence classes of ways of placing k 6 X 6 tiles in an n X n square under all symmetry operations of the square; irregular triangle T(n,k), n>=6, 0<=k<=floor(n/6)^2, read by rows.
+
+The programs for A236829, there is no canonical definition to state claims against.
+-/
+
+/-! ## A236829.P12428275661038504006
+
+`A236939(lcm(n, a(n-1)))` with `a(0)=1`
+-/
+
+namespace A236829.P12428275661038504006
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A236939 (Int.lcm (n : ℤ) (a (n - 1)) + 10)
+
+end
+
+end A236829.P12428275661038504006
+
+/-! ## A236829.P5392604490517859747
+
+`A236939(n)%p?[∏[gcd(2, n)]-1]`
+-/
+
+namespace A236829.P5392604490517859747
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.gcd 2 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∏ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A236939 (n + 10)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A236829.P5392604490517859747
+
+/-!
 # A236831: Number of ordered ways to write n = p + q with q > 0 such that p, p + 2 and p + prime(q) + 1 are all prime.
 
 The programs for A236831, there is no canonical definition to state claims against.

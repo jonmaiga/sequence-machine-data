@@ -5996,6 +5996,42 @@ end
 end A089046.P5546871535896319740
 
 /-!
+# A089047: Edge length of largest square dissectible into up to n squares in Mrs. Perkins's quilt problem.
+
+The programs for A089047, there is no canonical definition to state claims against.
+-/
+
+/-! ## A089047.P4528257685179155073
+
+`A334965(A000009(n*A043568(n)))`
+-/
+
+namespace A089047.P4528257685179155073
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A334965 (A000009 ((n : ℤ) * A043568 n).toNat).toNat
+
+end
+
+end A089047.P4528257685179155073
+
+/-! ## A089047.P2607933788333082187
+
+`A334965(A000009(n))%A325994(3*n+4)`
+-/
+
+namespace A089047.P2607933788333082187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A334965 (A000009 n).toNat) (A325994 (3 * n + 4))
+
+end
+
+end A089047.P2607933788333082187
+
+/-!
 # A089048: Number of ways of writing n as a sum of exactly 3 powers of 2.
 
 The programs for A089048, the canonical program `A089048.P16381130476308871988` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A089048 has offset 0).

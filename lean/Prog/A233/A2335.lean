@@ -6003,6 +6003,12 @@ namespace A233570
 def P18350981128566864332.Spec : Prop :=
   ∀ n, P18350981128566864332.a n = A233570 (n + 1)
 
+theorem P18350981128566864332.correct : P18350981128566864332.Spec := by
+  intro n
+  simp only [A233570, Nat.add_sub_cancel, A233570.P18350981128566864332.a, A233570.P7807505840808698047.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A032742, A032742.P14489579072839730134.a, A060681, A060681.P11747361826650309872.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A233570
 
 /-! ## A233570.P13741705248558841293

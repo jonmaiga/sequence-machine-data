@@ -105,6 +105,87 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A376300: Numbers whose digits can be rearranged to form a substring of 123456789012345678901234....
+
+The programs for A376300, there is no canonical definition to state claims against.
+-/
+
+/-! ## A376300.P4697306349000183566
+
+`A118759(A357142(n+1))`
+-/
+
+namespace A376300.P4697306349000183566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A357142 (n + 1)).toNat
+
+end
+
+end A376300.P4697306349000183566
+
+/-! ## A376300.P16057848659498191610
+
+`A226005(A357142(n+1)²+1)`
+-/
+
+namespace A376300.P16057848659498191610
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A226005 (A357142 (n + 1) ^ 2 + 1).toNat
+
+end
+
+end A376300.P16057848659498191610
+
+/-! ## A376300.P3988334799658002186
+
+`A357142(n+1)%A357129(n+5)`
+-/
+
+namespace A376300.P3988334799658002186
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A357142 (n + 1)) (A357129 (n + 5))
+
+end
+
+end A376300.P3988334799658002186
+
+/-! ## A376300.P1379184200721687346
+
+`A357142(n+1)^A284992(A359215(n))`
+-/
+
+namespace A376300.P1379184200721687346
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A357142 (n + 1) : ℚ) ^ (A284992 (A359215 n).toNat : ℤ)
+
+end
+
+end A376300.P1379184200721687346
+
+/-! ## A376300.P6735170432919381696
+
+`A357142(n+1)/A001222(A000043(n+1))`
+-/
+
+namespace A376300.P6735170432919381696
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A357142 (n + 1) : ℚ) / (A001222 (A000043 (n + 1)).toNat : ℚ)
+
+end
+
+end A376300.P6735170432919381696
+
+/-!
 # A376303: Numbers k such that no 7-smooth number ends in k.
 
 The programs for A376303, there is no canonical definition to state claims against.
@@ -3597,6 +3678,87 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A376347.P11512484858349828585
+
+/-!
+# A376348: a(n) is the number of multisets with n primes with which an n-gon with perimeter prime(n) can be formed.
+
+The programs for A376348, there is no canonical definition to state claims against.
+-/
+
+/-! ## A376348.P3135130792617683022
+
+`A057427(A323433(n))*A259254(n+3)`
+-/
+
+namespace A376348.P3135130792617683022
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A323433 n).toNat * A259254 (n + 3)
+
+end
+
+end A376348.P3135130792617683022
+
+/-! ## A376348.P13829450898451743004
+
+`A259254(n+3)%A210423(A088314(n))`
+-/
+
+namespace A376348.P13829450898451743004
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A259254 (n + 3)) (A210423 (A088314 n).toNat)
+
+end
+
+end A376348.P13829450898451743004
+
+/-! ## A376348.P7858337989424134380
+
+`A259254(n+3)+A088126(A320701(n+1))`
+-/
+
+namespace A376348.P7858337989424134380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A259254 (n + 3) + A088126 (A320701 (n + 1)).toNat
+
+end
+
+end A376348.P7858337989424134380
+
+/-! ## A376348.P14122610345475469842
+
+`A001221(A318751(n+1))*A259254(n+3)`
+-/
+
+namespace A376348.P14122610345475469842
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A318751 (n + 1)).toNat * A259254 (n + 3)
+
+end
+
+end A376348.P14122610345475469842
+
+/-! ## A376348.P7678480134730485855
+
+`A266342(A029974(n+4))+A259254(n+3)`
+-/
+
+namespace A376348.P7678480134730485855
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A266342 (A029974 (n + 4)).toNat + A259254 (n + 3)
+
+end
+
+end A376348.P7678480134730485855
 
 /-!
 # A376349: Number of isomorphism classes k of groups G of order p*2^n when G contains a unique Sylow p subgroup and the maximal 2^m dividing p-1 is such that 2^m >= 2^n.

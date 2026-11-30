@@ -33,9 +33,10 @@ import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -3625,6 +3626,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A119174.P14588600608017713393
+
+/-!
+# A119175: Numbers k such that the k-th triangular number contains only digits {2,6,8}.
+
+The programs for A119175, there is no canonical definition to state claims against.
+-/
+
+/-! ## A119175.P18341160451489434644
+
+`row(A119174(n+1))`
+-/
+
+namespace A119175.P18341160451489434644
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (A119174 (n + 1)).toNat
+
+end
+
+end A119175.P18341160451489434644
 
 /-!
 # A119176: Triangular numbers composed of digits {2,6,9}.

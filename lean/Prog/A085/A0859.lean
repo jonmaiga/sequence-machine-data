@@ -4689,6 +4689,91 @@ def P4727426386930058924.Spec : Prop :=
 end A085945
 
 /-!
+# A085947: a(1) = 1, a(2) = 2 and a(n) = smallest number not included earlier that divides the sum of the two previous terms.
+
+The programs for A085947, there is no canonical definition to state claims against.
+-/
+
+/-! ## A085947.P9382842139721485254
+
+`A328444(n+1)%121`
+-/
+
+namespace A085947.P9382842139721485254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A328444 (n + 1)) 121
+
+end
+
+end A085947.P9382842139721485254
+
+/-! ## A085947.P4576803154673883987
+
+`A332301(n+1)%121`
+-/
+
+namespace A085947.P4576803154673883987
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A332301 (n + 1)) 121
+
+end
+
+end A085947.P4576803154673883987
+
+/-! ## A085947.P8380749787770099005
+
+`A332301(comp[((2*n+1)²-a(n-1))*and(1, n)])` with `a(0)=49`
+-/
+
+namespace A085947.P8380749787770099005
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.rec [49] fun n f1 =>
+  (((2 * n + 1) ^ 2 : ℤ) - f1 (n - 1)) * (Nat.land 1 n : ℤ)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332301 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)
+
+end
+
+end A085947.P8380749787770099005
+
+/-! ## A085947.P3261736263562856918
+
+`A328444(A044923(n+1))`
+-/
+
+namespace A085947.P3261736263562856918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328444 (A044923 (n + 1)).toNat
+
+end
+
+end A085947.P3261736263562856918
+
+/-! ## A085947.P8954892454446293024
+
+`A089247(A328444(n+1))`
+-/
+
+namespace A085947.P8954892454446293024
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089247 (A328444 (n + 1)).toNat
+
+end
+
+end A085947.P8954892454446293024
+
+/-!
 # A085948: Total number of elements in all subsets of {1,2,..,n} with relatively prime elements.
 
 The programs for A085948, the canonical program `A085948.P15940841111812481499` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A085948 has offset 1).

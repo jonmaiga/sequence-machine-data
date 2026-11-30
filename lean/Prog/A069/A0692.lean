@@ -64,6 +64,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
@@ -11053,6 +11054,297 @@ end
 end A069272.P15005997842270210583
 
 /-!
+# A069273: 12-almost primes (generalization of semiprimes).
+
+The programs for A069273, there is no canonical definition to state claims against.
+-/
+
+/-! ## A069273.P11276690950530864978
+
+`A069274(n+1)/A000005(A005383(n+1))`
+-/
+
+namespace A069273.P11276690950530864978
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069274 (n + 1) : ℚ) / (A000005 (A005383 (n + 1)).toNat : ℚ)
+
+end
+
+end A069273.P11276690950530864978
+
+/-! ## A069273.P13849093899568984223
+
+`A069274(n+1)/A166469(A000040(3*n+4))`
+-/
+
+namespace A069273.P13849093899568984223
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069274 (n + 1) : ℚ) / (A166469 (A000040 (3 * n + 4)).toNat : ℚ)
+
+end
+
+end A069273.P13849093899568984223
+
+/-! ## A069273.P15026691164723803990
+
+`A069274(n+1)/A327527(A334096(n+1))`
+-/
+
+namespace A069273.P15026691164723803990
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069274 (n + 1) : ℚ) / (A327527 (A334096 (n + 1)).toNat : ℚ)
+
+end
+
+end A069273.P15026691164723803990
+
+/-! ## A069273.P2732681313500532434
+
+`A069274(n+1)/A001227(A258038(n+1))`
+-/
+
+namespace A069273.P2732681313500532434
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069274 (n + 1) : ℚ) / (A001227 (A258038 (n + 1)).toNat : ℚ)
+
+end
+
+end A069273.P2732681313500532434
+
+/-! ## A069273.P16154933988318546133
+
+`A069278(n+1)/A171440(A006005(2*n+3))`
+-/
+
+namespace A069273.P16154933988318546133
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069278 (n + 1) : ℚ) / (A171440 (A006005 (2 * n + 3)).toNat : ℚ)
+
+end
+
+end A069273.P16154933988318546133
+
+/-! ## A069273.P10987310934884476259
+
+`A069274(n+1)/A001227(A000040(2*(n+2)))`
+-/
+
+namespace A069273.P10987310934884476259
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069274 (n + 1) : ℚ) / (A001227 (A000040 (2 * (n + 2))).toNat : ℚ)
+
+end
+
+end A069273.P10987310934884476259
+
+/-! ## A069273.P4580194322993235284
+
+`A069274(n+1)/A001227(A191040(n+1))`
+-/
+
+namespace A069273.P4580194322993235284
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069274 (n + 1) : ℚ) / (A001227 (A191040 (n + 1)).toNat : ℚ)
+
+end
+
+end A069273.P4580194322993235284
+
+/-! ## A069273.P10534455292677962420
+
+`A069274(n+1)/A077982(A105184(n+1))`
+-/
+
+namespace A069273.P10534455292677962420
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069274 (n + 1) : ℚ) / (A077982 (A105184 (n + 1)).toNat : ℚ)
+
+end
+
+end A069273.P10534455292677962420
+
+/-! ## A069273.P2620023324480815262
+
+`A069276(n+1)/A001222(A110296(n+1))`
+-/
+
+namespace A069273.P2620023324480815262
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A001222 (A110296 (n + 1)).toNat : ℚ)
+
+end
+
+end A069273.P2620023324480815262
+
+/-! ## A069273.P2343881941043389236
+
+`A069272(n+1)*A284260(A017641(2*n+1))`
+-/
+
+namespace A069273.P2343881941043389236
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069272 (n + 1) * A284260 (A017641 (2 * n + 1)).toNat
+
+end
+
+end A069273.P2343881941043389236
+
+/-! ## A069273.P12992294427349036244
+
+`A000005(A109308(2*n+5))*A069272(n+1)`
+-/
+
+namespace A069273.P12992294427349036244
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A109308 (2 * n + 5)).toNat * A069272 (n + 1)
+
+end
+
+end A069273.P12992294427349036244
+
+/-! ## A069273.P17224816722428769147
+
+`A000005(A006512(3*n+4))*A069272(n+1)`
+-/
+
+namespace A069273.P17224816722428769147
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A006512 (3 * n + 4)).toNat * A069272 (n + 1)
+
+end
+
+end A069273.P17224816722428769147
+
+/-! ## A069273.P415080395077187883
+
+`A000005(A001359(3*n+5))*A069272(n+1)`
+-/
+
+namespace A069273.P415080395077187883
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A001359 (3 * n + 5)).toNat * A069272 (n + 1)
+
+end
+
+end A069273.P415080395077187883
+
+/-! ## A069273.P10875555753103836057
+
+`A000027(2*A069272(n+1))`
+-/
+
+namespace A069273.P10875555753103836057
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (2 * A069272 (n + 1)).toNat
+
+end
+
+end A069273.P10875555753103836057
+
+/-! ## A069273.P5428538106808022436
+
+`A069275(n+1)/A036453(A045802(n+1))²`
+-/
+
+namespace A069273.P5428538106808022436
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069275 (n + 1) : ℚ) / (A036453 (A045802 (n + 1)).toNat ^ 2 : ℚ)
+
+end
+
+end A069273.P5428538106808022436
+
+/-! ## A069273.P14649960667966859136
+
+`2*A069276(n+1)/A040056(A156040(n))`
+-/
+
+namespace A069273.P14649960667966859136
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  2 * ((A069276 (n + 1) : ℚ) / (A040056 (A156040 n).toNat : ℚ))
+
+end
+
+end A069273.P14649960667966859136
+
+/-! ## A069273.P14201934012560517168
+
+`A069275(n+1)/8*A000005(A134517(5*n+18))`
+-/
+
+namespace A069273.P14201934012560517168
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069275 (n + 1) : ℚ) / 8 * (A000005 (A134517 (5 * n + 18)).toNat : ℚ)
+
+end
+
+end A069273.P14201934012560517168
+
+/-! ## A069273.P2163545739761111572
+
+`A007913(2*(n+2)²)*A069272(n+1)`
+-/
+
+namespace A069273.P2163545739761111572
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007913 (2 * (n + 2) ^ 2) * A069272 (n + 1)
+
+end
+
+end A069273.P2163545739761111572
+
+/-! ## A069273.P8339460438716451285
+
+`2*A069275(n+1)/A000005(A046401(n+1))`
+-/
+
+namespace A069273.P8339460438716451285
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  2 * ((A069275 (n + 1) : ℚ) / (A000005 (A046401 (n + 1)).toNat : ℚ))
+
+end
+
+end A069273.P8339460438716451285
+
+/-!
 # A069274: 13-almost primes (generalization of semiprimes).
 
 The programs for A069274, there is no canonical definition to state claims against.
@@ -11075,6 +11367,312 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A069274.P2309970761214524350
+
+/-!
+# A069275: 14-almost primes (generalization of semiprimes).
+
+The programs for A069275, there is no canonical definition to state claims against.
+-/
+
+/-! ## A069275.P1900522756888695583
+
+`A069276(n+1)/A040000(A070292(n+1))`
+-/
+
+namespace A069275.P1900522756888695583
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A040000 (A070292 (n + 1)).toNat : ℚ)
+
+end
+
+end A069275.P1900522756888695583
+
+/-! ## A069275.P8242516012276726549
+
+`A069277(n+1)/A296078(A007522(n+1))²`
+-/
+
+namespace A069275.P8242516012276726549
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069277 (n + 1) : ℚ) / (A296078 (A007522 (n + 1)).toNat ^ 2 : ℚ)
+
+end
+
+end A069275.P8242516012276726549
+
+/-! ## A069275.P10163817963234731225
+
+`A069276(n+1)/A000005(A006567(n+1))`
+-/
+
+namespace A069275.P10163817963234731225
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A000005 (A006567 (n + 1)).toNat : ℚ)
+
+end
+
+end A069275.P10163817963234731225
+
+/-! ## A069275.P16138568019491600931
+
+`A069276(n+1)/A000005(A002145(3*n+2))`
+-/
+
+namespace A069275.P16138568019491600931
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A000005 (A002145 (3 * n + 2)).toNat : ℚ)
+
+end
+
+end A069275.P16138568019491600931
+
+/-! ## A069275.P17068868856323388772
+
+`A069276(n+1)/A040000(A208270(n+1))`
+-/
+
+namespace A069275.P17068868856323388772
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A040000 (A208270 (n + 1)).toNat : ℚ)
+
+end
+
+end A069275.P17068868856323388772
+
+/-! ## A069275.P17200412144169698837
+
+`A069276(n+1)/A000005(A235482(n+1))`
+-/
+
+namespace A069275.P17200412144169698837
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A000005 (A235482 (n + 1)).toNat : ℚ)
+
+end
+
+end A069275.P17200412144169698837
+
+/-! ## A069275.P12011208616090815663
+
+`A069278(n+1)/A001222(A046310(n+1))`
+-/
+
+namespace A069275.P12011208616090815663
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069278 (n + 1) : ℚ) / (A001222 (A046310 (n + 1)).toNat : ℚ)
+
+end
+
+end A069275.P12011208616090815663
+
+/-! ## A069275.P2958674126973480056
+
+`A069281(n+1)/A001222(A046310(n+1))²`
+-/
+
+namespace A069275.P2958674126973480056
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069281 (n + 1) : ℚ) / (A001222 (A046310 (n + 1)).toNat ^ 2 : ℚ)
+
+end
+
+end A069275.P2958674126973480056
+
+/-! ## A069275.P14733909337798693920
+
+`A069276(n+1)/A040000(A250120(3*n+4))`
+-/
+
+namespace A069275.P14733909337798693920
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A040000 (A250120 (3 * n + 4)).toNat : ℚ)
+
+end
+
+end A069275.P14733909337798693920
+
+/-! ## A069275.P3466834656020919586
+
+`A069276(n+1)/A010846(A000040(n+1))`
+-/
+
+namespace A069275.P3466834656020919586
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A010846 (A000040 (n + 1)).toNat : ℚ)
+
+end
+
+end A069275.P3466834656020919586
+
+/-! ## A069275.P12876153187202801604
+
+`A069276(n+1)/A000005(A077800(2*n+5))`
+-/
+
+namespace A069275.P12876153187202801604
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A000005 (A077800 (2 * n + 5)).toNat : ℚ)
+
+end
+
+end A069275.P12876153187202801604
+
+/-! ## A069275.P1781467427504746223
+
+`A069277(n+1)/A323168(A156658(n+1))²`
+-/
+
+namespace A069275.P1781467427504746223
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069277 (n + 1) : ℚ) / (A323168 (A156658 (n + 1)).toNat ^ 2 : ℚ)
+
+end
+
+end A069275.P1781467427504746223
+
+/-! ## A069275.P16316090810234360238
+
+`A069276(n+1)/A000005(A056983(n+1))`
+-/
+
+namespace A069275.P16316090810234360238
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A000005 (A056983 (n + 1)).toNat : ℚ)
+
+end
+
+end A069275.P16316090810234360238
+
+/-! ## A069275.P1498224117710209845
+
+`A069276(n+1)/A069230(A069232(n+1))`
+-/
+
+namespace A069275.P1498224117710209845
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A069230 (A069232 (n + 1)).toNat : ℚ)
+
+end
+
+end A069275.P1498224117710209845
+
+/-! ## A069275.P14884290924132750222
+
+`A069277(n+1)/A069230(A069232(n+1))²`
+-/
+
+namespace A069275.P14884290924132750222
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069277 (n + 1) : ℚ) / (A069230 (A069232 (n + 1)).toNat ^ 2 : ℚ)
+
+end
+
+end A069275.P14884290924132750222
+
+/-! ## A069275.P17033595372655656280
+
+`A069276(n+1)/A000005(A262275(n+1))`
+-/
+
+namespace A069275.P17033595372655656280
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A000005 (A262275 (n + 1)).toNat : ℚ)
+
+end
+
+end A069275.P17033595372655656280
+
+/-! ## A069275.P15154832653325128591
+
+`A069276(n+1)/A130130(A135641(2*(n+1)))`
+-/
+
+namespace A069275.P15154832653325128591
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A130130 (A135641 (2 * (n + 1))).toNat : ℚ)
+
+end
+
+end A069275.P15154832653325128591
+
+/-! ## A069275.P16778417573986529663
+
+`A069276(n+1)/A020639(A301722(3*n+4))`
+-/
+
+namespace A069275.P16778417573986529663
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A020639 (A301722 (3 * n + 4)).toNat : ℚ)
+
+end
+
+end A069275.P16778417573986529663
+
+/-! ## A069275.P4091766585698282911
+
+`A069276(n+1)/(A000005(A108605(n+1))-2)`
+-/
+
+namespace A069275.P4091766585698282911
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069276 (n + 1) : ℚ) / (A000005 (A108605 (n + 1)).toNat - 2 : ℚ)
+
+end
+
+end A069275.P4091766585698282911
+
+/-! ## A069275.P15643586792481505950
+
+`A001227(A002145(n+1))*A069274(n+1)`
+-/
+
+namespace A069275.P15643586792481505950
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001227 (A002145 (n + 1)).toNat * A069274 (n + 1)
+
+end
+
+end A069275.P15643586792481505950
 
 /-!
 # A069276: 15-almost primes (generalization of semiprimes).
@@ -11117,6 +11715,312 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A069277.P9719637705427678892
+
+/-!
+# A069278: 17-almost primes (generalization of semiprimes).
+
+The programs for A069278, there is no canonical definition to state claims against.
+-/
+
+/-! ## A069278.P5061437054303553770
+
+`A069279(n+1)/A000005(A164368(n+1))`
+-/
+
+namespace A069278.P5061437054303553770
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069279 (n + 1) : ℚ) / (A000005 (A164368 (n + 1)).toNat : ℚ)
+
+end
+
+end A069278.P5061437054303553770
+
+/-! ## A069278.P10185093949830556616
+
+`A069279(n+1)/A006928(A025505(n+1))`
+-/
+
+namespace A069278.P10185093949830556616
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069279 (n + 1) : ℚ) / (A006928 (A025505 (n + 1)).toNat : ℚ)
+
+end
+
+end A069278.P10185093949830556616
+
+/-! ## A069278.P10036993898340851784
+
+`A069279(n+1)/A053669(2*n+1)`
+-/
+
+namespace A069278.P10036993898340851784
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069279 (n + 1) : ℚ) / (A053669 (2 * n + 1) : ℚ)
+
+end
+
+end A069278.P10036993898340851784
+
+/-! ## A069278.P11099276166938709818
+
+`A069280(n+1)/A001358(A152271(2*n))`
+-/
+
+namespace A069278.P11099276166938709818
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069280 (n + 1) : ℚ) / (A001358 (A152271 (2 * n)).toNat : ℚ)
+
+end
+
+end A069278.P11099276166938709818
+
+/-! ## A069278.P15657537127368028854
+
+`A069279(n+1)/A040000(A026741(2*n+1))`
+-/
+
+namespace A069278.P15657537127368028854
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069279 (n + 1) : ℚ) / (A040000 (A026741 (2 * n + 1)).toNat : ℚ)
+
+end
+
+end A069278.P15657537127368028854
+
+/-! ## A069278.P15300340863024731945
+
+`A069280(n+1)/A046109(A097706(2*n+1))`
+-/
+
+namespace A069278.P15300340863024731945
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069280 (n + 1) : ℚ) / (A046109 (A097706 (2 * n + 1)).toNat : ℚ)
+
+end
+
+end A069278.P15300340863024731945
+
+/-! ## A069278.P10585097732365886385
+
+`A069279(n+1)/A040000(A004523(2*(n+1)))`
+-/
+
+namespace A069278.P10585097732365886385
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069279 (n + 1) : ℚ) / (A040000 (A004523 (2 * (n + 1))).toNat : ℚ)
+
+end
+
+end A069278.P10585097732365886385
+
+/-! ## A069278.P7374294282645669214
+
+`A069279(n+1)/A324347(A038573(2*(n+1)))`
+-/
+
+namespace A069278.P7374294282645669214
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069279 (n + 1) : ℚ) / (A324347 (A038573 (2 * (n + 1))).toNat : ℚ)
+
+end
+
+end A069278.P7374294282645669214
+
+/-! ## A069278.P6604653223629850367
+
+`A069280(n+1)/A001358(A122458(2*(n+2)))`
+-/
+
+namespace A069278.P6604653223629850367
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069280 (n + 1) : ℚ) / (A001358 (A122458 (2 * (n + 2))).toNat : ℚ)
+
+end
+
+end A069278.P6604653223629850367
+
+/-! ## A069278.P14957287912819207470
+
+`A069280(n+1)/A053806(A001511(2*n+5))`
+-/
+
+namespace A069278.P14957287912819207470
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069280 (n + 1) : ℚ) / (A053806 (A001511 (2 * n + 5)).toNat : ℚ)
+
+end
+
+end A069278.P14957287912819207470
+
+/-! ## A069278.P596111166555991127
+
+`A000005(A106856(n+1))*A069277(n+1)`
+-/
+
+namespace A069278.P596111166555991127
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A106856 (n + 1)).toNat * A069277 (n + 1)
+
+end
+
+end A069278.P596111166555991127
+
+/-! ## A069278.P177051074689283028
+
+`A069277(n+1)*A272565(A001615(n+3))`
+-/
+
+namespace A069278.P177051074689283028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069277 (n + 1) * A272565 (A001615 (n + 3)).toNat
+
+end
+
+end A069278.P177051074689283028
+
+/-! ## A069278.P211914062070174403
+
+`A069280(n+1)/A001222(A014613(3*n+1))`
+-/
+
+namespace A069278.P211914062070174403
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069280 (n + 1) : ℚ) / (A001222 (A014613 (3 * n + 1)).toNat : ℚ)
+
+end
+
+end A069278.P211914062070174403
+
+/-! ## A069278.P13318588663622725327
+
+`A069279(n+1)/A014963(A303809(3*n+2))`
+-/
+
+namespace A069278.P13318588663622725327
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069279 (n + 1) : ℚ) / (A014963 (A303809 (3 * n + 2)).toNat : ℚ)
+
+end
+
+end A069278.P13318588663622725327
+
+/-! ## A069278.P11546349686791211287
+
+`A000005(A000040(3*n+5))*A069277(n+1)`
+-/
+
+namespace A069278.P11546349686791211287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A000040 (3 * n + 5)).toNat * A069277 (n + 1)
+
+end
+
+end A069278.P11546349686791211287
+
+/-! ## A069278.P8145686578400248405
+
+`A000005(A077321(n+1))*A069277(n+1)`
+-/
+
+namespace A069278.P8145686578400248405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A077321 (n + 1)).toNat * A069277 (n + 1)
+
+end
+
+end A069278.P8145686578400248405
+
+/-! ## A069278.P5631206529793034586
+
+`A001222(A046310(n+1))*A069275(n+1)`
+-/
+
+namespace A069278.P5631206529793034586
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A046310 (n + 1)).toNat * A069275 (n + 1)
+
+end
+
+end A069278.P5631206529793034586
+
+/-! ## A069278.P15687946924567762535
+
+`A069281(n+1)/A001222(A046310(n+1))`
+-/
+
+namespace A069278.P15687946924567762535
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A069281 (n + 1) : ℚ) / (A001222 (A046310 (n + 1)).toNat : ℚ)
+
+end
+
+end A069278.P15687946924567762535
+
+/-! ## A069278.P10200401265421222100
+
+`A069277(n+1)*A117004(A000040(n+1))`
+-/
+
+namespace A069278.P10200401265421222100
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069277 (n + 1) * A117004 (A000040 (n + 1)).toNat
+
+end
+
+end A069278.P10200401265421222100
+
+/-! ## A069278.P1377603300761547599
+
+`A069230(A069232(n+1))*A069277(n+1)`
+-/
+
+namespace A069278.P1377603300761547599
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069230 (A069232 (n + 1)).toNat * A069277 (n + 1)
+
+end
+
+end A069278.P1377603300761547599
 
 /-!
 # A069279: Products of exactly 18 primes (generalization of semiprimes).

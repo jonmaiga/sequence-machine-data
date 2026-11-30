@@ -15,6 +15,7 @@ import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
@@ -81,7 +82,6 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
-import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -923,6 +923,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A365719.P206323761068288404
+
+/-!
+# A365720: Lexicographically earliest infinite sequence such that a(i) = a(j) => A365719(i) = A365719(j) for all i, j >= 0, where A365719(n) = A046523(A356867(1+n)).
+
+The programs for A365720, there is no canonical definition to state claims against.
+-/
+
+/-! ## A365720.P6444435945095951829
+
+`A181819(A365717(n)%A082182(n+1))`
+-/
+
+namespace A365720.P6444435945095951829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181819 (Int.tmod (A365717 n) (A082182 (n + 1))).toNat
+
+end
+
+end A365720.P6444435945095951829
+
+/-! ## A365720.P419703660650676627
+
+`A368105(A365717(n)²)%A082182(n+1)`
+-/
+
+namespace A365720.P419703660650676627
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A368105 (A365717 n ^ 2).toNat) (A082182 (n + 1))
+
+end
+
+end A365720.P419703660650676627
+
+/-! ## A365720.P8191988854088548579
+
+`A181819(A365717(n))%A103391(A158652(2*(n+1)))`
+-/
+
+namespace A365720.P8191988854088548579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A181819 (A365717 n).toNat) (A103391 (A158652 (2 * (n + 1))).toNat)
+
+end
+
+end A365720.P8191988854088548579
+
+/-! ## A365720.P13779113416216893993
+
+`A181819(A356867(n+1))%A103391(A158652(2*(n+1)))`
+-/
+
+namespace A365720.P13779113416216893993
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A181819 (A356867 (n + 1)).toNat) (A103391 (A158652 (2 * (n + 1))).toNat)
+
+end
+
+end A365720.P13779113416216893993
 
 /-!
 # A365721: The number of distinct prime factors in A356867(1+n), where A356867 is Sycamore's Doudna variant D(3).

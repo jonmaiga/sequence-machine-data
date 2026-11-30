@@ -84,6 +84,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -7275,6 +7276,90 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A292985.P1324531002263820547
+
+/-!
+# A292986: Bi-unitary weird numbers: bi-unitary abundant numbers (A292982) that are not bi-unitary pseudoperfect (A292985).
+
+The programs for A292986, there is no canonical definition to state claims against.
+-/
+
+/-! ## A292986.P17294023520266640135
+
+`A306984(n+1)%A186625(n+1)`
+-/
+
+namespace A292986.P17294023520266640135
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A306984 (n + 1)) (A186625 (n + 1))
+
+end
+
+end A292986.P17294023520266640135
+
+/-! ## A292986.P2321264431075049176
+
+`lcm(runs[A262611(3*(n+1))], A306984(n+1))`
+-/
+
+namespace A292986.P2321264431075049176
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262611 (3 * (n + 1))
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm ((SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) n : ℕ) : ℤ) (A306984 (n + 1))
+
+end
+
+end A292986.P2321264431075049176
+
+/-! ## A292986.P17619266235632377566
+
+`A306984(n+1)+A204904(2*n+5)%2`
+-/
+
+namespace A292986.P17619266235632377566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306984 (n + 1) + Int.tmod (A204904 (2 * n + 5)) 2
+
+end
+
+end A292986.P17619266235632377566
+
+/-! ## A292986.P6584513507963557019
+
+`A306984(n+1)+A185238(A136630(n))`
+-/
+
+namespace A292986.P6584513507963557019
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306984 (n + 1) + A185238 (A136630 n).toNat
+
+end
+
+end A292986.P6584513507963557019
+
+/-! ## A292986.P6369298942238733525
+
+`A306984(n+1)*A384914(A329002(n))`
+-/
+
+namespace A292986.P6369298942238733525
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306984 (n + 1) * A384914 (A329002 n).toNat
+
+end
+
+end A292986.P6369298942238733525
 
 /-!
 # A292987: Beatty sequence of the real root of x^5 - x^4 - x^2 - 1; complement of A292988.

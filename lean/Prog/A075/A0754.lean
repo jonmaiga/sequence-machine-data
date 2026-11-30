@@ -8371,6 +8371,27 @@ end
 end A075452.P1672625087994032894
 
 /-!
+# A075454: Integer averages of two successive perfect powers (pp(n) + pp(n+1))/2.
+
+The programs for A075454, there is no canonical definition to state claims against.
+-/
+
+/-! ## A075454.P12444849563763597081
+
+`A075456(C(n+1, lcm(24, n)/24))`
+-/
+
+namespace A075454.P12444849563763597081
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075456 (Nat.choose (n + 1) (SequenceMachineLib.roundAway ((Nat.lcm 24 n : ℚ) / 24)).toNat)
+
+end
+
+end A075454.P12444849563763597081
+
+/-!
 # A075455: Prime averages of two successive perfect powers (A001597(k) + A001597(k+1))/2.
 
 The programs for A075455, there is no canonical definition to state claims against.

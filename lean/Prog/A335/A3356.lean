@@ -101,6 +101,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -7656,6 +7657,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A335681.P2513599430091166843
+
+/-!
+# A335682: Array read by antidiagonals: T(m,n) (m>=1, n>=1) = number of simple interior vertices in figure formed by taking m equally spaced points on a line and n equally spaced points on a parallel line, and joining each of the m points to each of the n points by a line segment.
+
+The programs for A335682, there is no canonical definition to state claims against.
+-/
+
+/-! ## A335682.P3136573900443291520
+
+`A318283(A255256(n))%A112135(3*n+1)`
+-/
+
+namespace A335682.P3136573900443291520
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A318283 (A255256 n).toNat) (A112135 (3 * n + 1))
+
+end
+
+end A335682.P3136573900443291520
 
 /-!
 # A335683: Array read by antidiagonals: T(n,k) (n >= 1, k >= 1) = Sum_{i=1..n, j=1..k, gcd(i,j)=2} (n+1-i)*(k+1-j).

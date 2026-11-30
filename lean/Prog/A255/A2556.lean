@@ -17,9 +17,11 @@ import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
@@ -86,6 +88,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -9058,6 +9061,102 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A255691.P1293376985962379823
+
+/-!
+# A255692: Convert n to base 7, move the most significant digit to the least significant one and convert back to base 10.
+
+The programs for A255692, there is no canonical definition to state claims against.
+-/
+
+/-! ## A255692.P16393906523558458045
+
+`A106608(A255592(n))%A220500(n+1)`
+-/
+
+namespace A255692.P16393906523558458045
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A106608 (A255592 n).toNat) (A220500 (n + 1))
+
+end
+
+end A255692.P16393906523558458045
+
+/-! ## A255692.P10539302529752198493
+
+`A106608(A255592(n))+C(n+1, A129855(n+1))`
+-/
+
+namespace A255692.P10539302529752198493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106608 (A255592 n).toNat + (Nat.choose (n + 1) (A129855 (n + 1)).toNat : ℤ)
+
+end
+
+end A255692.P10539302529752198493
+
+/-! ## A255692.P5334286261565149717
+
+`A001222(A130903(n+1))*A106608(A255592(n))`
+-/
+
+namespace A255692.P5334286261565149717
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A130903 (n + 1)).toNat * A106608 (A255592 n).toNat
+
+end
+
+end A255692.P5334286261565149717
+
+/-! ## A255692.P12547587758442960527
+
+`A106608(A255592(n))*A329371(A142005(n+1))`
+-/
+
+namespace A255692.P12547587758442960527
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106608 (A255592 n).toNat * A329371 (A142005 (n + 1)).toNat
+
+end
+
+end A255692.P12547587758442960527
+
+/-! ## A255692.P15915982745691842815
+
+`A227625(A325700(n+4))+A106608(A255592(n))`
+-/
+
+namespace A255692.P15915982745691842815
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A227625 (A325700 (n + 4)).toNat + A106608 (A255592 n).toNat
+
+end
+
+end A255692.P15915982745691842815
+
+/-! ## A255692.P11592583563789110210
+
+`A106608(A255592(n)%A255603(n))`
+-/
+
+namespace A255692.P11592583563789110210
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106608 (Int.tmod (A255592 n) (A255603 n)).toNat
+
+end
+
+end A255692.P11592583563789110210
 
 /-!
 # A255693: Convert n to base 8, move the most significant digit to the least significant one and convert back to base 10.

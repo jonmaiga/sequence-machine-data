@@ -42,16 +42,17 @@ import Seq.Opaque.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
@@ -200,6 +201,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003801.P2590705071074591241
+
+/-!
+# A003802: Order of universal Chevalley group A_4(q), q = prime power.
+
+The programs for A003802, there is no canonical definition to state claims against.
+-/
+
+/-! ## A003802.P18369095322739470433
+
+`A003809(n+1)^A172605(A316622(n))`
+-/
+
+namespace A003802.P18369095322739470433
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A003809 (n + 1) : ℚ) ^ (A172605 (A316622 n).toNat : ℤ)
+
+end
+
+end A003802.P18369095322739470433
 
 /-!
 # A003804: Order of universal Chevalley group A_6(q), q = prime power.
@@ -4249,6 +4271,45 @@ end
 end A003866.P12898231517316106966
 
 /-!
+# A003867: Degrees of irreducible representations of alternating group A_12.
+
+The programs for A003867, there is no canonical definition to state claims against.
+-/
+
+/-! ## A003867.P3650718518798943740
+
+`A003876(record[A187469(n+1)])`
+-/
+
+namespace A003867.P3650718518798943740
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187469 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003876 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+
+end
+
+end A003867.P3650718518798943740
+
+/-! ## A003867.P4888737856259452748
+
+`A003876(2*n+2)+A000035(A393645(n+1))`
+-/
+
+namespace A003867.P4888737856259452748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003876 (2 * n + 2) + A000035 (A393645 (n + 1)).toNat
+
+end
+
+end A003867.P4888737856259452748
+
+/-!
 # A003868: Degrees of irreducible representations of alternating group A_13.
 
 The programs for A003868, there is no canonical definition to state claims against.
@@ -4403,6 +4464,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A003875.P16171185479140265335
+
+/-!
+# A003876: Degrees of irreducible representations of symmetric group S_12.
+
+The programs for A003876, there is no canonical definition to state claims against.
+-/
+
+/-! ## A003876.P8106225098701582497
+
+`lcm(A003867(A008619(n)), A124778(n))`
+-/
+
+namespace A003876.P8106225098701582497
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A003867 (A008619 n).toNat) (A124778 n)
+
+end
+
+end A003876.P8106225098701582497
+
+/-! ## A003876.P2959618686349190034
+
+`A003867(A008619(n)%A003913(2*n+3))`
+-/
+
+namespace A003876.P2959618686349190034
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003867 (Int.tmod (A008619 n) (A003913 (2 * n + 3))).toNat
+
+end
+
+end A003876.P2959618686349190034
+
+/-! ## A003876.P3626756926652244939
+
+`A003867(A008619(n))%A093790(A060240(n+30))`
+-/
+
+namespace A003876.P3626756926652244939
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A003867 (A008619 n).toNat) (A093790 (A060240 (n + 30)).toNat)
+
+end
+
+end A003876.P3626756926652244939
 
 /-!
 # A003877: Degrees of irreducible representations of symmetric group S_13.

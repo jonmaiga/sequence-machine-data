@@ -6891,6 +6891,27 @@ end
 end A089567.P18130388746403343199
 
 /-!
+# A089571: Primes arising in A089570.
+
+The programs for A089571, there is no canonical definition to state claims against.
+-/
+
+/-! ## A089571.P10130430056663933218
+
+`A053584(n+2)^A190877(n)`
+-/
+
+namespace A089571.P10130430056663933218
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A053584 (n + 2) : ℚ) ^ (A190877 n : ℤ)
+
+end
+
+end A089571.P10130430056663933218
+
+/-!
 # A089573: Primes arising in A089572.
 
 The programs for A089573, there is no canonical definition to state claims against.

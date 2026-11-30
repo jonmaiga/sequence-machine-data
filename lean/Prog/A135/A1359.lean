@@ -7700,6 +7700,87 @@ def P2816528411297683737.Spec : Prop :=
 end A135973
 
 /-!
+# A135974: a(n) = the smallest integer m > n such that d(m) > d(n), where d(n) = number of divisors of n.
+
+The programs for A135974, there is no canonical definition to state claims against.
+-/
+
+/-! ## A135974.P15790723875627279503
+
+`A048266(A153494(n+1))`
+-/
+
+namespace A135974.P15790723875627279503
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048266 (A153494 (n + 1)).toNat
+
+end
+
+end A135974.P15790723875627279503
+
+/-! ## A135974.P6123638940403911264
+
+`A153494(A331509(n)!+n)`
+-/
+
+namespace A135974.P6123638940403911264
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153494 (Nat.factorial (A331509 n).toNat + n)
+
+end
+
+end A135974.P6123638940403911264
+
+/-! ## A135974.P2121875398410066804
+
+`A031285(A153494(n+1)-1)`
+-/
+
+namespace A135974.P2121875398410066804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A031285 (A153494 (n + 1) - 1).toNat
+
+end
+
+end A135974.P2121875398410066804
+
+/-! ## A135974.P13987964389416721011
+
+`A340008(2*A153494(n+1))`
+-/
+
+namespace A135974.P13987964389416721011
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340008 (2 * A153494 (n + 1)).toNat
+
+end
+
+end A135974.P13987964389416721011
+
+/-! ## A135974.P16062501209901813993
+
+`A153494(n+1)%A159629(A159629(n+1))`
+-/
+
+namespace A135974.P16062501209901813993
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A153494 (n + 1)) (A159629 (A159629 (n + 1)).toNat)
+
+end
+
+end A135974.P16062501209901813993
+
+/-!
 # A135975: Number of prime factors (without multiplicity) in Mersenne composites A065341.
 
 The programs for A135975, the canonical program `A135975.P4555567231613636748` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A135975 has offset 1).

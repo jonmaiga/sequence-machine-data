@@ -10164,6 +10164,27 @@ def P17724564560872515377.Spec : Prop :=
 end A095775
 
 /-!
+# A095776: Expansion of (1-9x-27x^3)^(-1/3).
+
+The programs for A095776, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095776.P7685766087307696237
+
+`A028310(3^n*A005773(n))`
+-/
+
+namespace A095776.P7685766087307696237
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 ((3 ^ n : ℤ) * A005773 n).toNat
+
+end
+
+end A095776.P7685766087307696237
+
+/-!
 # A095778: Values of n for which A095777(n) is 9 (those terms which are expressible in decimal digits for bases 2 through 10, but not for base 11).
 
 The programs for A095778, the canonical program `A095778.P11204796704169368350` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A095778 has offset 1).
@@ -10882,6 +10903,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A095787.P18237078167141950016
+
+/-!
+# A095788: Table, read by antidiagonals, of iterated binomial transforms of A095148, which also forms the antidiagonal sums shift right.
+
+The programs for A095788, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095788.P11893040479941725737
+
+`A271025(A061579(n)%A265780(n+1))`
+-/
+
+namespace A095788.P11893040479941725737
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A271025 (Int.tmod (A061579 n) (A265780 (n + 1))).toNat
+
+end
+
+end A095788.P11893040479941725737
+
+/-! ## A095788.P9454399409167272021
+
+`A271025(A061579(n))%A104047(2*n+1)`
+-/
+
+namespace A095788.P9454399409167272021
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A271025 (A061579 n).toNat) (A104047 (2 * n + 1))
+
+end
+
+end A095788.P9454399409167272021
+
+/-! ## A095788.P14614201782319512785
+
+`A271025(A061579(n))+A000007(A000045(n+1))`
+-/
+
+namespace A095788.P14614201782319512785
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A271025 (A061579 n).toNat + A000007 (A000045 (n + 1)).toNat
+
+end
+
+end A095788.P14614201782319512785
+
+/-! ## A095788.P17352750237639695043
+
+`A002217(A104047(n+1))*A271025(A061579(n))`
+-/
+
+namespace A095788.P17352750237639695043
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002217 (A104047 (n + 1)).toNat * A271025 (A061579 n).toNat
+
+end
+
+end A095788.P17352750237639695043
+
+/-! ## A095788.P10687995045689136567
+
+`A046645(A201707(n+1))*A271025(A061579(n))`
+-/
+
+namespace A095788.P10687995045689136567
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046645 (A201707 (n + 1)).toNat * A271025 (A061579 n).toNat
+
+end
+
+end A095788.P10687995045689136567
 
 /-!
 # A095789: Main diagonal of table A095788 of iterated binomial transforms of A095148, which also forms the antidiagonal sums shift right.

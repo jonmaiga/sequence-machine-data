@@ -14640,6 +14640,27 @@ def P2636838841102294792.Spec : Prop :=
 end A059995
 
 /-!
+# A059996: Concatenate Catalan numbers (A000108).
+
+The programs for A059996, there is no canonical definition to state claims against.
+-/
+
+/-! ## A059996.P15199937969977282401
+
+`A000027(A132938(n)-A000332(n))`
+-/
+
+namespace A059996.P15199937969977282401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A132938 n - A000332 n).toNat
+
+end
+
+end A059996.P15199937969977282401
+
+/-!
 # A059997: a(n) = (n/2)*(n + 1)*(3*n + 11).
 
 The programs for A059997, the canonical program `A059997.P241555988046699629` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A059997 has offset 1).

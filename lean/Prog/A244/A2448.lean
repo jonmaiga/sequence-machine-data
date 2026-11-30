@@ -5986,6 +5986,162 @@ end
 end A244860.P4426284831122268427
 
 /-!
+# A244862: List of pairs of prime numbers (p,q) starting with (2, 3) such that p || q (where || denotes concatenation) is a prime number and the sequence is always extended with the smallest prime not yet present in the sequence.
+
+The programs for A244862, there is no canonical definition to state claims against.
+-/
+
+/-! ## A244862.P11687478257664822444
+
+`A373794(n+1)%A065557(A250120(n))`
+-/
+
+namespace A244862.P11687478257664822444
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A373794 (n + 1)) (A065557 (A250120 n).toNat)
+
+end
+
+end A244862.P11687478257664822444
+
+/-! ## A244862.P6485745504226034786
+
+`A373794(n+1)+A098108(A195024(n+1))`
+-/
+
+namespace A244862.P6485745504226034786
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373794 (n + 1) + A098108 (A195024 (n + 1)).toNat
+
+end
+
+end A244862.P6485745504226034786
+
+/-! ## A244862.P116010410848742290
+
+`A373794(1+n)+A099653(A084849(n+3))`
+-/
+
+namespace A244862.P116010410848742290
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373794 (1 + n) + A099653 (A084849 (n + 3)).toNat
+
+end
+
+end A244862.P116010410848742290
+
+/-! ## A244862.P10125468489436318652
+
+`A373794(n+1)+A007814(A188754(2*n+5))`
+-/
+
+namespace A244862.P10125468489436318652
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373794 (n + 1) + A007814 (A188754 (2 * n + 5)).toNat
+
+end
+
+end A244862.P10125468489436318652
+
+/-! ## A244862.P7864266016664058130
+
+`A373794(n+1)+A185017(A003586(n+1))`
+-/
+
+namespace A244862.P7864266016664058130
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373794 (n + 1) + A185017 (A003586 (n + 1)).toNat
+
+end
+
+end A244862.P7864266016664058130
+
+/-! ## A244862.P14687415676640083534
+
+`A373794(n+1)-A007814(A088213(n+1))`
+-/
+
+namespace A244862.P14687415676640083534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373794 (n + 1) - A007814 (A088213 (n + 1)).toNat
+
+end
+
+end A244862.P14687415676640083534
+
+/-! ## A244862.P11983492143268245462
+
+`A160338(A335235(n+1))*A373794(n+1)`
+-/
+
+namespace A244862.P11983492143268245462
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160338 (A335235 (n + 1)).toNat * A373794 (n + 1)
+
+end
+
+end A244862.P11983492143268245462
+
+/-! ## A244862.P9447677674423813251
+
+`A373794(n+1)+A185017(A036039(n+1))`
+-/
+
+namespace A244862.P9447677674423813251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373794 (n + 1) + A185017 (A036039 (n + 1)).toNat
+
+end
+
+end A244862.P9447677674423813251
+
+/-! ## A244862.P798424360778288272
+
+`A373794(n+1)+A185017(A250656(n+1))`
+-/
+
+namespace A244862.P798424360778288272
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373794 (n + 1) + A185017 (A250656 (n + 1)).toNat
+
+end
+
+end A244862.P798424360778288272
+
+/-! ## A244862.P12893297116272823493
+
+`A373794(n+1)%A052242(A033638(n))`
+-/
+
+namespace A244862.P12893297116272823493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A373794 (n + 1)) (A052242 (A033638 n).toNat)
+
+end
+
+end A244862.P12893297116272823493
+
+/-!
 # A244863: Semiprimes whose digit sum is a perfect square.
 
 The programs for A244863, the canonical program `A244863.P1603054009884730602` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244863 has offset 1).

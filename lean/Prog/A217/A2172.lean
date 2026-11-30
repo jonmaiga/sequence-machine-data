@@ -34,6 +34,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -4433,6 +4434,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A217250.P17232901521135132511
+
+/-!
+# A217251: E.g.f. satisfies: A(x) = Sum_{n>=0} x^n * exp(n*x*A(n*x)) / n!.
+
+The programs for A217251, there is no canonical definition to state claims against.
+-/
+
+/-! ## A217251.P7733870106425464266
+
+`A230323(and(n, p?[abs(1-3*6^n)]))`
+-/
+
+namespace A217251.P7733870106425464266
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  |1 - (3 * 6 ^ n : ℤ)|
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230323 (Int.land (n : ℤ) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
+
+end
+
+end A217251.P7733870106425464266
+
+/-! ## A217251.P11243862300888037555
+
+`A028310(A230323(n))`
+-/
+
+namespace A217251.P11243862300888037555
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A230323 n).toNat
+
+end
+
+end A217251.P11243862300888037555
 
 /-!
 # A217252: Lucky numbers whose digital reversal is another lucky number.

@@ -79,6 +79,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -147,6 +148,100 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A396104.P18060904367075622545
+
+/-!
+# A396105: Numbers k such that there are no solutions to A048050(x) + A048050(x+k) = k.
+
+The programs for A396105, there is no canonical definition to state claims against.
+-/
+
+/-! ## A396105.P9550580407373117912
+
+`∪[A191067(n+1), A191301(n+1)]%A128336(n+1)`
+-/
+
+namespace A396105.P9550580407373117912
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191067 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191301 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A128336 (n + 1))
+
+end
+
+end A396105.P9550580407373117912
+
+/-! ## A396105.P16481740168031126469
+
+`∪[A191067(n+1), A191301(2*n)]%A153588(3*n+2)`
+-/
+
+namespace A396105.P16481740168031126469
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191067 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191301 (2 * n)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A153588 (3 * n + 2))
+
+end
+
+end A396105.P16481740168031126469
+
+/-! ## A396105.P9498521678244498187
+
+`∪[A191067(n+1)%A128338(n+1), A191301(n+1)]`
+-/
+
+namespace A396105.P9498521678244498187
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A191067 (n + 1)) (A128338 (n + 1))
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191301 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A396105.P9498521678244498187
+
+/-! ## A396105.P2762811906732757856
+
+`∪[A191067(n+1), A191301(2*n)]%A127997(n+1)`
+-/
+
+namespace A396105.P2762811906732757856
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191067 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A191301 (2 * n)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A127997 (n + 1))
+
+end
+
+end A396105.P2762811906732757856
 
 /-!
 # A396106: n-th prime greater than 10^n.

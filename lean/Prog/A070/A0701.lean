@@ -8800,6 +8800,34 @@ end
 end A070183.P3445948396657517159
 
 /-!
+# A070184: Primes p such that x^8 = 2 has a solution mod p, but x^(8^2) = 2 has no solution mod p.
+
+The programs for A070184, there is no canonical definition to state claims against.
+-/
+
+/-! ## A070184.P468493783546628187
+
+`A081211(∪[A059287(n+1), A373468(n+1)])`
+-/
+
+namespace A070184.P468493783546628187
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059287 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373468 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A081211 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A070184.P468493783546628187
+
+/-!
 # A070186: Primes p such that x^10 = 2 has a solution mod p, but x^(10^2) = 2 has no solution mod p.
 
 The programs for A070186, there is no canonical definition to state claims against.
@@ -8819,6 +8847,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A070186.P1468281076075747666
+
+/-!
+# A070188: Primes p such that x^12 = 2 has a solution mod p, but x^(12^2) = 2 has no solution mod p.
+
+The programs for A070188, there is no canonical definition to state claims against.
+-/
+
+/-! ## A070188.P5227899463138370954
+
+`∑{p}[A059331(n+1)², #]`
+-/
+
+namespace A070188.P5227899463138370954
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059331 (n + 1) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A070188.P5227899463138370954
 
 /-!
 # A070190: Expansion of e.g.f. I_0(2*x)^5 + 2*Sum_{k>=1} I_k(2*x)^5, where I_n(z) are modified Bessel functions of order n.

@@ -35,6 +35,7 @@ import Seq.B000.C049
 import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
+import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
@@ -5482,6 +5483,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A387270.P6738119566692457098
+
+/-!
+# A387271: Positive integers whose ternary expansion has equal run-length multisets for digits 1 and 2.
+
+The programs for A387271, there is no canonical definition to state claims against.
+-/
+
+/-! ## A387271.P10889093733704812922
+
+`A039001(A000005(3^n)+1)`
+-/
+
+namespace A387271.P10889093733704812922
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A039001 (A000005 (3 ^ n) + 1).toNat
+
+end
+
+end A387271.P10889093733704812922
+
+/-! ## A387271.P10507182592330170803
+
+`A039001(n+2)%A065118(n)`
+-/
+
+namespace A387271.P10507182592330170803
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A039001 (n + 2)) (A065118 n)
+
+end
+
+end A387271.P10507182592330170803
 
 /-!
 # A387272: a(n) = Sum_{k=0..n} 2^(n-k) * binomial(n+2,k+2) * binomial(2*k+4,k+4).

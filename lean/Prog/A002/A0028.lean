@@ -7607,6 +7607,159 @@ end
 end A002854.P2235283873709152600
 
 /-!
+# A002855: {m + n: m in A002382, n in A002381}.
+
+The programs for A002855, there is no canonical definition to state claims against.
+-/
+
+/-! ## A002855.P4852078389787136392
+
+`eq[A125203(3*n+1), A282230(A038500(n+1))]`
+-/
+
+namespace A002855.P4852078389787136392
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125203 (3 * n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282230 (A038500 (n + 1)).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A002855.P4852078389787136392
+
+/-! ## A002855.P11378838096998410974
+
+`lt[A165031(A014574(2*n+5)), A031358(3*n+1)]`
+-/
+
+namespace A002855.P11378838096998410974
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A165031 (A014574 (2 * n + 5)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A031358 (3 * n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A002855.P11378838096998410974
+
+/-! ## A002855.P666700777734632324
+
+`eq[A000038(A288946(n+1)), A125203(3*n+1)]`
+-/
+
+namespace A002855.P666700777734632324
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A288946 (n + 1)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125203 (3 * n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A002855.P666700777734632324
+
+/-! ## A002855.P1831958350346770334
+
+`eq[A063667(A242539(n+1)), A125203(3*n+1)]`
+-/
+
+namespace A002855.P1831958350346770334
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063667 (A242539 (n + 1)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125203 (3 * n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A002855.P1831958350346770334
+
+/-! ## A002855.P12930015049311764485
+
+`lt[A059841(A195152(n)), A031358(3*n+1)]`
+-/
+
+namespace A002855.P12930015049311764485
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059841 (A195152 n).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A031358 (3 * n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A002855.P12930015049311764485
+
+/-! ## A002855.P12058165276716880233
+
+`eq[A000007(A034972(n+1)), A125203(3*n+1)]`
+-/
+
+namespace A002855.P12058165276716880233
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 (A034972 (n + 1)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125203 (3 * n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A002855.P12058165276716880233
+
+/-! ## A002855.P6979117606191229597
+
+`eq[A003982(A327514(n+1)), A125203(3*n+1)]`
+-/
+
+namespace A002855.P6979117606191229597
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003982 (A327514 (n + 1)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125203 (3 * n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n
+
+end
+
+end A002855.P6979117606191229597
+
+/-!
 # A002856: Number of polyhedra with n nodes and n faces.
 
 The programs for A002856, there is no canonical definition to state claims against.

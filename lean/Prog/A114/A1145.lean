@@ -4178,6 +4178,42 @@ end
 end A114527.P15991922977284676929
 
 /-!
+# A114528: Let S(n)=sigma(|n|)-3*n; sequence gives numbers n such that S(S(S(S(n))))=n. May be called {3,1}-Sociable number of orders 1 or 2 or 4.
+
+The programs for A114528, there is no canonical definition to state claims against.
+-/
+
+/-! ## A114528.P8884808423416406604
+
+`A000027(A069146(n+1))`
+-/
+
+namespace A114528.P8884808423416406604
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A069146 (n + 1)).toNat
+
+end
+
+end A114528.P8884808423416406604
+
+/-! ## A114528.P15059522964849977965
+
+`A069146(A153678(n+1))`
+-/
+
+namespace A114528.P15059522964849977965
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069146 (A153678 (n + 1)).toNat
+
+end
+
+end A114528.P15059522964849977965
+
+/-!
 # A114536: Let the height of a polynomial be the largest coefficient in absolute value. Then a(n) is the maximal height of a divisor of x^n-1 with integral coefficients.
 
 The programs for A114536, there is no canonical definition to state claims against.

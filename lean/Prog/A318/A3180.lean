@@ -51,6 +51,7 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
+import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B003.C005
@@ -846,6 +847,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318015.P4270906616157389041
+
+/-!
+# A318016: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 0, 1, 2 or 3 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.
+
+The programs for A318016, there is no canonical definition to state claims against.
+-/
+
+/-! ## A318016.P5689160585324067583
+
+`A320402(A084192(∑[n]))`
+-/
+
+namespace A318016.P5689160585324067583
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320402 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A318016.P5689160585324067583
+
+/-! ## A318016.P8937183002039880245
+
+`A118759(A320402(n+1))`
+-/
+
+namespace A318016.P8937183002039880245
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A320402 (n + 1)).toNat
+
+end
+
+end A318016.P8937183002039880245
 
 /-!
 # A318017: Number of nXn 0..1 arrays with every element unequal to 0, 1, 2 or 4 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.

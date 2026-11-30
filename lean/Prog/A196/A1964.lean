@@ -52,6 +52,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B003.C000
+import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C002
@@ -79,7 +80,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
@@ -5993,6 +5994,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196484.P1082384604029395403
+
+/-!
+# A196485: T(n,k)=Number of nXk 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 3,0,2,1,4 for x=0,1,2,3,4.
+
+The programs for A196485, there is no canonical definition to state claims against.
+-/
+
+/-! ## A196485.P10121802248426720048
+
+`A118759(A196718(n+1))`
+-/
+
+namespace A196485.P10121802248426720048
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A196718 (n + 1)).toNat
+
+end
+
+end A196485.P10121802248426720048
+
+/-! ## A196485.P6477511103397318531
+
+`A196718(A000005(2^n))`
+-/
+
+namespace A196485.P6477511103397318531
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196718 (A000005 (2 ^ n)).toNat
+
+end
+
+end A196485.P6477511103397318531
+
+/-! ## A196485.P17757314923473459206
+
+`A000188(A196718(n+1)²)`
+-/
+
+namespace A196485.P17757314923473459206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A196718 (n + 1) ^ 2).toNat
+
+end
+
+end A196485.P17757314923473459206
+
+/-! ## A196485.P5104552752438808976
+
+`A000194(A196718(n+1)²)`
+-/
+
+namespace A196485.P5104552752438808976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A196718 (n + 1) ^ 2).toNat
+
+end
+
+end A196485.P5104552752438808976
+
+/-! ## A196485.P15202899720501816275
+
+`A000196(A196718(n+1)²)`
+-/
+
+namespace A196485.P15202899720501816275
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A196718 (n + 1) ^ 2).toNat
+
+end
+
+end A196485.P15202899720501816275
 
 /-!
 # A196487: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 2,3,0,1,4 for x=0,1,2,3,4.

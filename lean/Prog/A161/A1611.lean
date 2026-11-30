@@ -16,6 +16,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -621,6 +622,153 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161110.P4246875600456149808
+
+/-!
+# A161111: Number of partitions of n into nonzero triangular numbers where every part appears at least 10 times.
+
+The programs for A161111, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161111.P11714407153869007399
+
+`A007095(A161072(n+1)%A176654(n+1))`
+-/
+
+namespace A161111.P11714407153869007399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007095 (Int.tmod (A161072 (n + 1)) (A176654 (n + 1))).toNat
+
+end
+
+end A161111.P11714407153869007399
+
+/-! ## A161111.P12608463021217768240
+
+`A007095(A161072(n+1))%A278619(n+1)`
+-/
+
+namespace A161111.P12608463021217768240
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A007095 (A161072 (n + 1)).toNat) (A278619 (n + 1))
+
+end
+
+end A161111.P12608463021217768240
+
+/-!
+# A161112: Number of partitions of n into nonzero triangular numbers where every part appears at least 11 times.
+
+The programs for A161112, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161112.P18251195429265744331
+
+`A065650(A161073(n+1))%A031133(n+1)`
+-/
+
+namespace A161112.P18251195429265744331
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A065650 (A161073 (n + 1)).toNat) (A031133 (n + 1))
+
+end
+
+end A161112.P18251195429265744331
+
+/-! ## A161112.P8832870104064479181
+
+`A065650(A161073(n+1))+A000038(A100082(n))`
+-/
+
+namespace A161112.P8832870104064479181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065650 (A161073 (n + 1)).toNat + A000038 (A100082 n).toNat
+
+end
+
+end A161112.P8832870104064479181
+
+/-! ## A161112.P3308849258548907511
+
+`A065650(A161073(n+1))*A093178(A009946(n))`
+-/
+
+namespace A161112.P3308849258548907511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065650 (A161073 (n + 1)).toNat * A093178 (A009946 n).toNat
+
+end
+
+end A161112.P3308849258548907511
+
+/-! ## A161112.P12453936598321484390
+
+`A065650(A161073(n+1))%A172306(A381466(n))`
+-/
+
+namespace A161112.P12453936598321484390
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A065650 (A161073 (n + 1)).toNat) (A172306 (A381466 n).toNat)
+
+end
+
+end A161112.P12453936598321484390
+
+/-! ## A161112.P9579237869300721487
+
+`A324902(A155024(n+1))+A065650(A161073(n+1))`
+-/
+
+namespace A161112.P9579237869300721487
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A324902 (A155024 (n + 1)).toNat + A065650 (A161073 (n + 1)).toNat
+
+end
+
+end A161112.P9579237869300721487
+
+/-! ## A161112.P18180733740038004710
+
+`A010051(A028871(n+1))*A065650(A161073(n+1))`
+-/
+
+namespace A161112.P18180733740038004710
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A028871 (n + 1)).toNat * A065650 (A161073 (n + 1)).toNat
+
+end
+
+end A161112.P18180733740038004710
+
+/-! ## A161112.P5309144161834602836
+
+`A014963(A343065(n+1))*A065650(A161073(n+1))`
+-/
+
+namespace A161112.P5309144161834602836
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A343065 (n + 1)).toNat * A065650 (A161073 (n + 1)).toNat
+
+end
+
+end A161112.P5309144161834602836
 
 /-!
 # A161116: a(n) is the number of nontrivial positive divisors of 2n+3.

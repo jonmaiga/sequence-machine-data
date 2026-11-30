@@ -7961,6 +7961,42 @@ end
 end A050972.P16057100076356588609
 
 /-!
+# A050973: Larger member of friendly pairs ordered by smallest maximal element.
+
+The programs for A050973, there is no canonical definition to state claims against.
+-/
+
+/-! ## A050973.P4250692485915698171
+
+`A095301(A062399(n+1))`
+-/
+
+namespace A050973.P4250692485915698171
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095301 (A062399 (n + 1)).toNat
+
+end
+
+end A050973.P4250692485915698171
+
+/-! ## A050973.P16442746789633958862
+
+`A175542(A095301(n+1))`
+-/
+
+namespace A050973.P16442746789633958862
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175542 (A095301 (n + 1)).toNat
+
+end
+
+end A050973.P16442746789633958862
+
+/-!
 # A050975: Haupt-exponents of 3 modulo integers relatively prime to 3.
 
 The programs for A050975, there is no canonical definition to state claims against.

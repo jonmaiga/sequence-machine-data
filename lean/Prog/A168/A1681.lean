@@ -28,6 +28,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -5930,6 +5931,27 @@ end
 end A168142.P17904607921798803430
 
 /-!
+# A168143: a(17)=37; for n>=17, a(n)=3n-14 if gcd(n,a(n-1))>1 and all prime divisors of n more than 17; a(n)=a(n-1)+1, otherwise.
+
+The programs for A168143, there is no canonical definition to state claims against.
+-/
+
+/-! ## A168143.P8587051931764686238
+
+`A185456(n+4)+A185438(A185447(2*(n+1)))`
+-/
+
+namespace A168143.P8587051931764686238
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185456 (n + 4) + A185438 (A185447 (2 * (n + 1))).toNat
+
+end
+
+end A168143.P8587051931764686238
+
+/-!
 # A168145: Numbers n such that to abs(phi(n) - pi(n)) = 1.
 
 The programs for A168145, there is no canonical definition to state claims against.
@@ -8758,6 +8780,33 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A168166.P13729485161420668415
+
+/-!
+# A168167: Numbers with d digits (d>0) which have at least 2d distinct primes as substrings.
+
+The programs for A168167, there is no canonical definition to state claims against.
+-/
+
+/-! ## A168167.P17616936469064734599
+
+`A179915(gcd(n+1, ∏{p}[n+1, (n+1)/#])*∏{p}[n+1, #])`
+-/
+
+namespace A168167.P17616936469064734599
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A179915 (Int.gcd (n + 1 : ℤ) (SequenceMachineLib.roundAway (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))) * (∏ p ∈ Nat.primeFactors (f2 n), p))
+
+end
+
+end A168167.P17616936469064734599
 
 /-!
 # A168171: Least prime p = 1 (mod n) which divides Fibonacci((p-1)/n).

@@ -39,10 +39,12 @@ import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
+import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
@@ -63,6 +65,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -597,6 +600,153 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A361316.P17164013277831704241
+
+/-!
+# A361317: Denominators of the harmonic means of the infinitary divisors of the positive integers.
+
+The programs for A361317, there is no canonical definition to state claims against.
+-/
+
+/-! ## A361317.P14844246861268115977
+
+`A361783(A187829(n+1))`
+-/
+
+namespace A361317.P14844246861268115977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361783 (A187829 (n + 1)).toNat
+
+end
+
+end A361317.P14844246861268115977
+
+/-! ## A361317.P17051626170714754172
+
+`A246337(A361783(n+1))`
+-/
+
+namespace A361317.P17051626170714754172
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246337 (A361783 (n + 1)).toNat
+
+end
+
+end A361317.P17051626170714754172
+
+/-! ## A361317.P13896165011328593656
+
+`A001222(2^A361783(n+1))`
+-/
+
+namespace A361317.P13896165011328593656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A361783 (n + 1) : ℤ))).toNat
+
+end
+
+end A361317.P13896165011328593656
+
+/-! ## A361317.P2648554305342430152
+
+`A051903(2^A361783(n+1))`
+-/
+
+namespace A361317.P2648554305342430152
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051903 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A361783 (n + 1) : ℤ))).toNat
+
+end
+
+end A361317.P2648554305342430152
+
+/-!
+# A361319: Indices of records in the sequence of infinitary harmonic means A361316(k)/A361317(k).
+
+The programs for A361319, there is no canonical definition to state claims against.
+-/
+
+/-! ## A361319.P16203650420488073069
+
+`A361785(A151764(n+1))`
+-/
+
+namespace A361319.P16203650420488073069
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361785 (A151764 (n + 1)).toNat
+
+end
+
+end A361319.P16203650420488073069
+
+/-! ## A361319.P8617041817016919366
+
+`A269394(A361785(n+1))`
+-/
+
+namespace A361319.P8617041817016919366
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A269394 (A361785 (n + 1)).toNat
+
+end
+
+end A361319.P8617041817016919366
+
+/-! ## A361319.P10137186057755594549
+
+`A361785(n+1)%A361799(n+1)`
+-/
+
+namespace A361319.P10137186057755594549
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A361785 (n + 1)) (A361799 (n + 1))
+
+end
+
+end A361319.P10137186057755594549
+
+/-! ## A361319.P4868574169157318165
+
+`A361785(n+1)/A361788(A361822(n+1))`
+-/
+
+namespace A361319.P4868574169157318165
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A361785 (n + 1) : ℚ) / (A361788 (A361822 (n + 1)).toNat : ℚ)
+
+end
+
+end A361319.P4868574169157318165
+
+/-! ## A361319.P4584770611809380449
+
+`gcd(A327634(A044002(n+1)), A361785(n+1))`
+-/
+
+namespace A361319.P4584770611809380449
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A327634 (A044002 (n + 1)).toNat) (A361785 (n + 1))
+
+end
+
+end A361319.P4584770611809380449
 
 /-!
 # A361321: Lexicographically earliest infinite sequence of distinct elements of A000469 such that, for n > 2, a(n) has a common factor with a(n-1) but not with a(n-2).
@@ -3609,6 +3759,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A361385.P2558568001776755698
+
+/-!
+# A361386: Infinitary arithmetic numbers: numbers for which the arithmetic mean of the infinitary divisors is an integer.
+
+The programs for A361386, there is no canonical definition to state claims against.
+-/
+
+/-! ## A361386.P17862298942701526044
+
+`A204123(8*(n+2)²)*A361786(n+1)`
+-/
+
+namespace A361386.P17862298942701526044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A204123 (8 * (n + 2) ^ 2) * A361786 (n + 1)
+
+end
+
+end A361386.P17862298942701526044
+
+/-! ## A361386.P6214816513584790189
+
+`A090182(A058348(n))*A361786(n+1)`
+-/
+
+namespace A361386.P6214816513584790189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090182 (A058348 n).toNat * A361786 (n + 1)
+
+end
+
+end A361386.P6214816513584790189
+
+/-! ## A361386.P13873364710065133291
+
+`A361786(n+1)%A236624(A027082(n))`
+-/
+
+namespace A361386.P13873364710065133291
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A361786 (n + 1)) (A236624 (A027082 n).toNat)
+
+end
+
+end A361386.P13873364710065133291
+
+/-! ## A361386.P9111265033062037365
+
+`or(A353557(A000070(n)), A361786(n+1))`
+-/
+
+namespace A361386.P9111265033062037365
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A353557 (A000070 n).toNat) (A361786 (n + 1))
+
+end
+
+end A361386.P9111265033062037365
+
+/-! ## A361386.P3906089225196404360
+
+`A361786(n+1)%A004805(A000041(n))`
+-/
+
+namespace A361386.P3906089225196404360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A361786 (n + 1)) (A004805 (A000041 n).toNat)
+
+end
+
+end A361386.P3906089225196404360
 
 /-!
 # A361387: Infinitary arithmetic numbers k whose mean infinitary divisor is an infinitary divisor of k.

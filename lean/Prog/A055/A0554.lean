@@ -42,6 +42,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C006
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
@@ -3790,6 +3791,87 @@ def P7843982526297901549.Spec : Prop :=
 end A055438
 
 /-!
+# A055440: Distribution of first digit of mantissa following Benford's law, using d'Hondt method.
+
+The programs for A055440, there is no canonical definition to state claims against.
+-/
+
+/-! ## A055440.P15269890434857475190
+
+`A395154(n+1)%A395162(2*(n+1))`
+-/
+
+namespace A055440.P15269890434857475190
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A395154 (n + 1)) (A395162 (2 * (n + 1)))
+
+end
+
+end A055440.P15269890434857475190
+
+/-! ## A055440.P2985359385360388020
+
+`A395154(n+1)^A131239(A008290(n))`
+-/
+
+namespace A055440.P2985359385360388020
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A395154 (n + 1) : ℚ) ^ (A131239 (A008290 n).toNat : ℤ)
+
+end
+
+end A055440.P2985359385360388020
+
+/-! ## A055440.P6403430490773109605
+
+`A395154(n+1)%A008443(A000032(n))`
+-/
+
+namespace A055440.P6403430490773109605
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A395154 (n + 1)) (A008443 (A000032 n).toNat)
+
+end
+
+end A055440.P6403430490773109605
+
+/-! ## A055440.P11253488153446957886
+
+`and(A004771(A000045(n)), A395154(n+1))`
+-/
+
+namespace A055440.P11253488153446957886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A004771 (A000045 n).toNat) (A395154 (n + 1))
+
+end
+
+end A055440.P11253488153446957886
+
+/-! ## A055440.P3235439316229923105
+
+`A395154(n+1)^A144150(A008313(n+4))`
+-/
+
+namespace A055440.P3235439316229923105
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A395154 (n + 1) : ℚ) ^ (A144150 (A008313 (n + 4)).toNat : ℤ)
+
+end
+
+end A055440.P3235439316229923105
+
+/-!
 # A055442: Distribution of first digit of mantissa following Benford's law, using largest remainder method with Droop quotas.
 
 The programs for A055442, there is no canonical definition to state claims against.
@@ -7404,6 +7486,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A055479.P2305857585795801782
+
+/-!
+# A055480: Energetic numbers.
+
+The programs for A055480, there is no canonical definition to state claims against.
+-/
+
+/-! ## A055480.P8867576221329999253
+
+`A072096(n+1)%A029813(n)`
+-/
+
+namespace A055480.P8867576221329999253
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A072096 (n + 1)) (A029813 n)
+
+end
+
+end A055480.P8867576221329999253
+
+/-! ## A055480.P16663695500614979086
+
+`A072096(n+1)^A007318(A185044(n))`
+-/
+
+namespace A055480.P16663695500614979086
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A072096 (n + 1) : ℚ) ^ (A007318 (A185044 n).toNat : ℤ)
+
+end
+
+end A055480.P16663695500614979086
+
+/-! ## A055480.P15954368579024692143
+
+`A072096(n+1)+A000007(A072098(n+1))`
+-/
+
+namespace A055480.P15954368579024692143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072096 (n + 1) + A000007 (A072098 (n + 1)).toNat
+
+end
+
+end A055480.P15954368579024692143
+
+/-! ## A055480.P2422913299250364484
+
+`A072096(n+1)+A000007(A128395(n+1))`
+-/
+
+namespace A055480.P2422913299250364484
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072096 (n + 1) + A000007 (A128395 (n + 1)).toNat
+
+end
+
+end A055480.P2422913299250364484
+
+/-! ## A055480.P2927833778927363057
+
+`A072096(n+1)+A010051(A208728(n+1))`
+-/
+
+namespace A055480.P2927833778927363057
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072096 (n + 1) + A010051 (A208728 (n + 1)).toNat
+
+end
+
+end A055480.P2927833778927363057
 
 /-!
 # A055482: There exists some k>0 such that n is the product of (k + digits of n).

@@ -7667,6 +7667,33 @@ def P15153084357056380610.Spec : Prop :=
 end A319588
 
 /-!
+# A319590: Number of binary rooted trees with n leaves spanning an initial interval of positive integers and all non-leaf nodes having out-degree 2.
+
+The programs for A319590, there is no canonical definition to state claims against.
+-/
+
+/-! ## A319590.P11659133236010846371
+
+`∏{p}[A122367(∑[n])+n, #-1]`
+-/
+
+namespace A319590.P11659133236010846371
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122367 (∑ j ∈ Finset.range (n + 1), f2 j) + (n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, ((p : ℤ) - 1)
+
+end
+
+end A319590.P11659133236010846371
+
+/-!
 # A319591: Number of nonnegative integer matrices with n columns and any number of nonzero distinct rows with every column summing to 3 up to permutation of rows.
 
 The programs for A319591, there is no canonical definition to state claims against.

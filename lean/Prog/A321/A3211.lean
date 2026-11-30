@@ -95,6 +95,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -4840,6 +4841,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321145.P10054236046523000330
+
+/-!
+# A321146: Exponential weird numbers: numbers that are exponential abundant (A129575) but not exponential pseudoperfect (A318100).
+
+The programs for A321146, there is no canonical definition to state claims against.
+-/
+
+/-! ## A321146.P1426591143379769748
+
+`A057427(A342528(n))*A339939(n+1)`
+-/
+
+namespace A321146.P1426591143379769748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A342528 n).toNat * A339939 (n + 1)
+
+end
+
+end A321146.P1426591143379769748
+
+/-! ## A321146.P985176917864113923
+
+`A376657(A000040(n+1))+A339939(n+1)`
+-/
+
+namespace A321146.P985176917864113923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376657 (A000040 (n + 1)).toNat + A339939 (n + 1)
+
+end
+
+end A321146.P985176917864113923
+
+/-! ## A321146.P17365835773190888186
+
+`A339939(n+1)+A181838(A296405(n+1))`
+-/
+
+namespace A321146.P17365835773190888186
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339939 (n + 1) + A181838 (A296405 (n + 1)).toNat
+
+end
+
+end A321146.P17365835773190888186
+
+/-! ## A321146.P14927734416481527735
+
+`A339939(n+1)*A355749(A006093(n+1))`
+-/
+
+namespace A321146.P14927734416481527735
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339939 (n + 1) * A355749 (A006093 (n + 1)).toNat
+
+end
+
+end A321146.P14927734416481527735
+
+/-! ## A321146.P7602949489396963323
+
+`A339939(n+1)+A010054(A081966(n+5))`
+-/
+
+namespace A321146.P7602949489396963323
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339939 (n + 1) + A010054 (A081966 (n + 5)).toNat
+
+end
+
+end A321146.P7602949489396963323
 
 /-!
 # A321147: Odd exponential abundant numbers: odd numbers k whose sum of exponential divisors A051377(k) > 2*k.

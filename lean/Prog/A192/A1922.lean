@@ -84,6 +84,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -94,6 +95,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -436,6 +438,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A192207.P6666683872410545103
+
+/-!
+# A192208: Number of n-step prudent self-avoiding walks on hexagonal [= triangular] lattice.
+
+The programs for A192208, there is no canonical definition to state claims against.
+-/
+
+/-! ## A192208.P1091813402743647823
+
+`A028310(A291111(n)+Δ[4^n-3^n])`
+-/
+
+namespace A192208.P1091813402743647823
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (4 ^ n : ℤ) - (3 ^ n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A291111 n + (f1 (n + 1) - f1 n)).toNat
+
+end
+
+end A192208.P1091813402743647823
 
 /-!
 # A192209: G.f. satisfies: A(x) = Sum_{n>=0} x^n*A(x)^(n^2)/(1 - x*A(x)^n)^n.

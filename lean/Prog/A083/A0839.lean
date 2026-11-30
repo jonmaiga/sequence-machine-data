@@ -10873,3 +10873,69 @@ end
 
 end A083989.P11123885947386182046
 
+/-!
+# A083991: Members of A083989 whose 10's complement is also a member of A083989.
+
+The programs for A083991, there is no canonical definition to state claims against.
+-/
+
+/-! ## A083991.P2898566240284414179
+
+`A060653(A372082(n+1))`
+-/
+
+namespace A083991.P2898566240284414179
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060653 (A372082 (n + 1)).toNat
+
+end
+
+end A083991.P2898566240284414179
+
+/-! ## A083991.P7688577988252883307
+
+`A372082(n+1)%A058324(3*(n+1))`
+-/
+
+namespace A083991.P7688577988252883307
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A372082 (n + 1)) (A058324 (3 * (n + 1)))
+
+end
+
+end A083991.P7688577988252883307
+
+/-! ## A083991.P15427104299213056497
+
+`A372082(n+1)+A024155(A121689(n+1))`
+-/
+
+namespace A083991.P15427104299213056497
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372082 (n + 1) + A024155 (A121689 (n + 1)).toNat
+
+end
+
+end A083991.P15427104299213056497
+
+/-! ## A083991.P1638613533243743573
+
+`A068822(A113466(n+1))*A372082(n+1)`
+-/
+
+namespace A083991.P1638613533243743573
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A068822 (A113466 (n + 1)).toNat * A372082 (n + 1)
+
+end
+
+end A083991.P1638613533243743573
+

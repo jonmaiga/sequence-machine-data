@@ -69,6 +69,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
+import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -2149,6 +2150,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303455.P10457173755745930157
+
+/-!
+# A303456: T(n,k)=Number of nXk 0..1 arrays with every element equal to 0, 1, 2, 3, 4 or 6 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.
+
+The programs for A303456, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303456.P1447580193158603670
+
+`A255408(A301443(n+1))`
+-/
+
+namespace A303456.P1447580193158603670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255408 (A301443 (n + 1)).toNat
+
+end
+
+end A303456.P1447580193158603670
+
+/-! ## A303456.P18223431025645363741
+
+`A301443((n+1)^A278657(n))`
+-/
+
+namespace A303456.P18223431025645363741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A301443 (SequenceMachineLib.roundAway ((n + 1 : ℚ) ^ (A278657 n : ℤ))).toNat
+
+end
+
+end A303456.P18223431025645363741
+
+/-! ## A303456.P3709635797789462204
+
+`A301443(n+1)%A128344(n+1)`
+-/
+
+namespace A303456.P3709635797789462204
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A301443 (n + 1)) (A128344 (n + 1))
+
+end
+
+end A303456.P3709635797789462204
+
+/-! ## A303456.P18427554281406338300
+
+`A301443(n+1)-A025466(A228900(n))`
+-/
+
+namespace A303456.P18427554281406338300
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A301443 (n + 1) - A025466 (A228900 n).toNat
+
+end
+
+end A303456.P18427554281406338300
 
 /-!
 # A303457: Number of 3Xn 0..1 arrays with every element equal to 0, 1, 2, 3, 4 or 6 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.

@@ -95,7 +95,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -1779,6 +1778,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A065110.P5712448360083793097
+
+/-!
+# A065112: Smallest prime whose decimal expansion ends (nontrivially) with the n-th prime; or 0 if no such prime exists.
+
+The programs for A065112, there is no canonical definition to state claims against.
+-/
+
+/-! ## A065112.P9512250537541357762
+
+`A256480(A000040(n+1))%A000040(A166136(2*n+5))`
+-/
+
+namespace A065112.P9512250537541357762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A256480 (A000040 (n + 1)).toNat) (A000040 (A166136 (2 * n + 5)).toNat)
+
+end
+
+end A065112.P9512250537541357762
+
+/-! ## A065112.P11689715379258952507
+
+`A256480(A000040(1+n)%A000413(n))`
+-/
+
+namespace A065112.P11689715379258952507
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A256480 (Int.tmod (A000040 (1 + n)) (A000413 n)).toNat
+
+end
+
+end A065112.P11689715379258952507
+
+/-! ## A065112.P8650120616160796159
+
+`A256480(A160656(n+1))`
+-/
+
+namespace A065112.P8650120616160796159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A256480 (A160656 (n + 1)).toNat
+
+end
+
+end A065112.P8650120616160796159
+
+/-! ## A065112.P2886611244969676480
+
+`A256480(A000040(n+1))%record[A250942(n+1)]`
+-/
+
+namespace A065112.P2886611244969676480
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250942 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A256480 (A000040 (n + 1)).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A065112.P2886611244969676480
+
+/-! ## A065112.P8644375616193106297
+
+`A256480(A000040(n+1))%A256472(n+3)`
+-/
+
+namespace A065112.P8644375616193106297
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A256480 (A000040 (n + 1)).toNat) (A256472 (n + 3))
+
+end
+
+end A065112.P8644375616193106297
 
 /-!
 # A065113: Sum of the squares of the a(n)-th and the (a(n)+1)st triangular numbers (A000217) is a perfect square.

@@ -10588,6 +10588,84 @@ end
 end A124383.P14197437516580420165
 
 /-!
+# A124384: O.g.f.: A(x) = Sum_{n>=0} x^n*Product_{k=0..n} (1 + 2^k*x).
+
+The programs for A124384, there is no canonical definition to state claims against.
+-/
+
+/-! ## A124384.P4796191696380648398
+
+`A004181(∑[A117574(n)])`
+-/
+
+namespace A124384.P4796191696380648398
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117574 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004181 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A124384.P4796191696380648398
+
+/-! ## A124384.P14741801752353523374
+
+`A028310(∑[A117574(n)])`
+-/
+
+namespace A124384.P14741801752353523374
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117574 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A124384.P14741801752353523374
+
+/-! ## A124384.P11021004360745579913
+
+`A249818(∑[A117574(n)])`
+-/
+
+namespace A124384.P11021004360745579913
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117574 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249818 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A124384.P11021004360745579913
+
+/-! ## A124384.P8385868193337819081
+
+`A279513(∑[A117574(n)])`
+-/
+
+namespace A124384.P8385868193337819081
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117574 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279513 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A124384.P8385868193337819081
+
+/-!
 # A124385: For all n >= 2, Sum_{2<=k<=n, gcd(k,n)>1} a(k) = 1. a(1)=1.
 
 The programs for A124385, there is no canonical definition to state claims against.

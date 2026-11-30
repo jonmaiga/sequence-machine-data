@@ -4183,6 +4183,42 @@ def P683410620948576834.Spec : Prop :=
 end A260077
 
 /-!
+# A260079: The smallest product of n distinct primes no larger than the (2n)-th to exceed the square root of the (2n)-th primorial.
+
+The programs for A260079, there is no canonical definition to state claims against.
+-/
+
+/-! ## A260079.P8477557869091549207
+
+`A060796(2*A292125(n+1))`
+-/
+
+namespace A260079.P8477557869091549207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060796 (2 * A292125 (n + 1)).toNat
+
+end
+
+end A260079.P8477557869091549207
+
+/-! ## A260079.P12258097788860673531
+
+`A060796(2*(n+1))^A000142(A327334(n))`
+-/
+
+namespace A260079.P12258097788860673531
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A060796 (2 * (n + 1)) : ℚ) ^ (A000142 (A327334 n).toNat : ℤ)
+
+end
+
+end A260079.P12258097788860673531
+
+/-!
 # A260080: Least positive integer k such that prime(k*n)^2 - 2 = prime(i*n)*prime(j*n) for some integers 0 < i < j.
 
 The programs for A260080, there is no canonical definition to state claims against.

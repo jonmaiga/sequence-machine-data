@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
+import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -4515,6 +4516,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A072137.P5072896136666362889
+
+/-!
+# A072138: Smallest k whose 'Reverse and Subtract' trajectory has a preperiodic part of length n.
+
+The programs for A072138, there is no canonical definition to state claims against.
+-/
+
+/-! ## A072138.P16805667928593986727
+
+`A004184(A109891(n))`
+-/
+
+namespace A072138.P16805667928593986727
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004184 (A109891 n).toNat
+
+end
+
+end A072138.P16805667928593986727
+
+/-! ## A072138.P16937501420810352640
+
+`A109891(A055647(n))`
+-/
+
+namespace A072138.P16937501420810352640
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109891 (A055647 n).toNat
+
+end
+
+end A072138.P16937501420810352640
+
+/-! ## A072138.P1735618942798955525
+
+`A023443(A109891(n)+1)`
+-/
+
+namespace A072138.P1735618942798955525
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A109891 n + 1).toNat
+
+end
+
+end A072138.P1735618942798955525
 
 /-!
 # A072140: The period length of the 'Reverse and Subtract' trajectory of n is greater than 1.

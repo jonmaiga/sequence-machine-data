@@ -4585,6 +4585,60 @@ end
 end A241242.P3602951092573047113
 
 /-!
+# A241244: Primes obtained by merging 4 successive digits in decimal expansion of sqrt(5).
+
+The programs for A241244, there is no canonical definition to state claims against.
+-/
+
+/-! ## A241244.P16078389423994469921
+
+`A241245(A084192(∑[n]))`
+-/
+
+namespace A241244.P16078389423994469921
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241245 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A241244.P16078389423994469921
+
+/-! ## A241244.P14031079457979882584
+
+`A241245(n+1)+A000038(A065953(n))`
+-/
+
+namespace A241244.P14031079457979882584
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241245 (n + 1) + A000038 (A065953 n).toNat
+
+end
+
+end A241244.P14031079457979882584
+
+/-! ## A241244.P13761259580015314046
+
+`or(A089975(A000217(n)), A241245(n+1))`
+-/
+
+namespace A241244.P13761259580015314046
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A089975 (A000217 n).toNat) (A241245 (n + 1))
+
+end
+
+end A241244.P13761259580015314046
+
+/-!
 # A241245: Primes obtained by merging 4 successive digits in decimal expansion of sqrt (5).
 
 The programs for A241245, there is no canonical definition to state claims against.

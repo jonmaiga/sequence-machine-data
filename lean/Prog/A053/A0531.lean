@@ -106,7 +106,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -17646,6 +17645,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A053159.P3835956010483389361
+
+/-!
+# A053160: Smallest prime associated with A053095(n), or zero if no such prime exists.
+
+The programs for A053160, there is no canonical definition to state claims against.
+-/
+
+/-! ## A053160.P16531296998638029977
+
+`A167416(n+1)%A167375(A167375(n))`
+-/
+
+namespace A053160.P16531296998638029977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A167416 (n + 1)) (A167375 (A167375 n).toNat)
+
+end
+
+end A053160.P16531296998638029977
+
+/-! ## A053160.P8291730574755474071
+
+`lcm(A167407(A167418(n)), A167416(n+1))`
+-/
+
+namespace A053160.P8291730574755474071
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A167407 (A167418 n).toNat) (A167416 (n + 1))
+
+end
+
+end A053160.P8291730574755474071
 
 /-!
 # A053162: Nonprimes n such that n+cototient(n) is a power of 2.

@@ -5678,6 +5678,87 @@ def P3663114239302981732.Spec : Prop :=
 end A277139
 
 /-!
+# A277142: Lexicographically least sequence of nonnegative integers that avoids 4/3-powers.
+
+The programs for A277142, there is no canonical definition to state claims against.
+-/
+
+/-! ## A277142.P14240511182139997898
+
+`A277164(A277218(n+3))+A277162(3*n)`
+-/
+
+namespace A277142.P14240511182139997898
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A277164 (A277218 (n + 3)).toNat + A277162 (3 * n)
+
+end
+
+end A277142.P14240511182139997898
+
+/-! ## A277142.P16406564560736904838
+
+`A277162(3*n)+A277148(A008327(3*n+1))`
+-/
+
+namespace A277142.P16406564560736904838
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A277162 (3 * n) + A277148 (A008327 (3 * n + 1)).toNat
+
+end
+
+end A277142.P16406564560736904838
+
+/-! ## A277142.P1395514743679619242
+
+`A277164(A277169(2*n+5))+A277162(3*n)`
+-/
+
+namespace A277142.P1395514743679619242
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A277164 (A277169 (2 * n + 5)).toNat + A277162 (3 * n)
+
+end
+
+end A277142.P1395514743679619242
+
+/-! ## A277142.P18061842092877746073
+
+`A005811(A277162(3*n)^A277109(n))`
+-/
+
+namespace A277142.P18061842092877746073
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005811 (SequenceMachineLib.roundAway ((A277162 (3 * n) : ℚ) ^ (A277109 n : ℤ))).toNat
+
+end
+
+end A277142.P18061842092877746073
+
+/-! ## A277142.P10271091877289251379
+
+`A090079(A277162(3*n)^A277109(n))`
+-/
+
+namespace A277142.P10271091877289251379
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090079 (SequenceMachineLib.roundAway ((A277162 (3 * n) : ℚ) ^ (A277109 n : ℤ))).toNat
+
+end
+
+end A277142.P10271091877289251379
+
+/-!
 # A277143: Lexicographically least sequence of nonnegative integers that avoids 5/3-powers.
 
 The programs for A277143, the canonical program `A277143.P4004033014844572220` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277143 has offset 0).

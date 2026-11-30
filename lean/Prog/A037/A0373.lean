@@ -11306,6 +11306,57 @@ end
 end A037393.P6155463725617756000
 
 /-!
+# A037394: Numbers k such that every base-5 digit of k is a base-7 digit of k.
+
+The programs for A037394, there is no canonical definition to state claims against.
+-/
+
+/-! ## A037394.P10236351094441048102
+
+`A085701(A037430(n+1))`
+-/
+
+namespace A037394.P10236351094441048102
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085701 (A037430 (n + 1)).toNat
+
+end
+
+end A037394.P10236351094441048102
+
+/-! ## A037394.P8162173602642290595
+
+`A037430(A000005(5^n))`
+-/
+
+namespace A037394.P8162173602642290595
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037430 (A000005 (5 ^ n)).toNat
+
+end
+
+end A037394.P8162173602642290595
+
+/-! ## A037394.P12861646491125516047
+
+`A056926(A037430(n+1)²)`
+-/
+
+namespace A037394.P12861646491125516047
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A037430 (n + 1) ^ 2).toNat
+
+end
+
+end A037394.P12861646491125516047
+
+/-!
 # A037397: Every base 5 digit of n is a base 10 digit of n.
 
 The programs for A037397, there is no canonical definition to state claims against.

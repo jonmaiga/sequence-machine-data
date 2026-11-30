@@ -4822,6 +4822,27 @@ end
 end A317276.P6814709857045050813
 
 /-!
+# A317277: a(n) = Sum_{k=0..n} binomial(n-1,k-1)*k^n*n!/k!; a(0) = 1.
+
+The programs for A317277, there is no canonical definition to state claims against.
+-/
+
+/-! ## A317277.P12049459214003578798
+
+`A004151(A193265(n))`
+-/
+
+namespace A317277.P12049459214003578798
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A193265 n).toNat
+
+end
+
+end A317277.P12049459214003578798
+
+/-!
 # A317278: a(n) = Sum_{k=0..n} (-1)^(n-k)*binomial(n-1,k-1)*k^n*n!/k!.
 
 The programs for A317278, there is no canonical definition to state claims against.

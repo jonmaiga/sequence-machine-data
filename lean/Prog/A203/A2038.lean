@@ -1,6 +1,7 @@
 import SequenceMachineLib
 import Mathlib.Tactic
 import Seq.B000.C000
+import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
@@ -208,6 +209,27 @@ def P3033363034610269399.Spec : Prop :=
   ∀ n, P3033363034610269399.a n = A203803 n
 
 end A203803
+
+/-!
+# A203804: G.f.: exp( Sum_{n>=1} A000204(n)^4 * x^n/n ) where A000204 is the Lucas numbers.
+
+The programs for A203804, there is no canonical definition to state claims against.
+-/
+
+/-! ## A203804.P11228280185945104261
+
+`A004525(2*A205797(n))`
+-/
+
+namespace A203804.P11228280185945104261
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004525 (2 * A205797 n).toNat
+
+end
+
+end A203804.P11228280185945104261
 
 /-!
 # A203811: Denominators of s(i) = s(i-1) - (1/i)*sign(s(i-1)) with s(1) = 1.

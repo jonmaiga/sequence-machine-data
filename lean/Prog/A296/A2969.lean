@@ -107,6 +107,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -133,6 +134,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296902.P13995525155815875105
+
+/-!
+# A296905: Numbers whose base-20 digits d(m), d(m-1), ..., d(0) have #(pits) < #(peaks); see Comments.
+
+The programs for A296905, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296905.P14812211005144094719
+
+`A296762(A040930(Δ[n^3])+n-3)`
+-/
+
+namespace A296905.P14812211005144094719
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A296762 (A040930 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat + (n : ℤ) - 3).toNat
+
+end
+
+end A296905.P14812211005144094719
+
+/-! ## A296905.P3860841581336182456
+
+`A296762(A327374(n+5)-1)`
+-/
+
+namespace A296905.P3860841581336182456
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A296762 (A327374 (n + 5) - 1).toNat
+
+end
+
+end A296905.P3860841581336182456
 
 /-!
 # A296909: Partial sums of A296368.

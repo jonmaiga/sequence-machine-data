@@ -79,6 +79,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -195,6 +196,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009202.P7001019400459759909
+
+/-!
+# A009204: Expansion of e.g.f. exp(sin(tanh(x))).
+
+The programs for A009204, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009204.P5358610832330658425
+
+`A009258(n)%p?[2^n-1]`
+-/
+
+namespace A009204.P5358610832330658425
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A009258 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A009204.P5358610832330658425
+
+/-! ## A009204.P2151453252886495735
+
+`A009258(A029574(n)+n)`
+-/
+
+namespace A009204.P2151453252886495735
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009258 (A029574 n + (n : ℤ)).toNat
+
+end
+
+end A009204.P2151453252886495735
 
 /-!
 # A009205: a(n) = gcd(d(n), sigma(n)).

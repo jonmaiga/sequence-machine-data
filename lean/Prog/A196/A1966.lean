@@ -65,6 +65,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -96,6 +97,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196600.P3388316764773166927
+
+/-!
+# A196601: T(n,k) = Number of n X k 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 1,2,4,0,3 for x=0,1,2,3,4.
+
+The programs for A196601, there is no canonical definition to state claims against.
+-/
+
+/-! ## A196601.P16212311041801736898
+
+`A002264(3*A196646(n+1))`
+-/
+
+namespace A196601.P16212311041801736898
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002264 (3 * A196646 (n + 1)).toNat
+
+end
+
+end A196601.P16212311041801736898
+
+/-! ## A196601.P5900738483764414370
+
+`A051176(3*A196646(n+1))`
+-/
+
+namespace A196601.P5900738483764414370
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051176 (3 * A196646 (n + 1)).toNat
+
+end
+
+end A196601.P5900738483764414370
+
+/-! ## A196601.P7466371060336364288
+
+`A289437(3*A196646(n+1))`
+-/
+
+namespace A196601.P7466371060336364288
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289437 (3 * A196646 (n + 1)).toNat
+
+end
+
+end A196601.P7466371060336364288
+
+/-! ## A196601.P8527143184505973445
+
+`A289438(3*A196646(n+1))`
+-/
+
+namespace A196601.P8527143184505973445
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289438 (3 * A196646 (n + 1)).toNat
+
+end
+
+end A196601.P8527143184505973445
+
+/-! ## A196601.P10164748671851010391
+
+`A196646(n+1)%A192087(n+1)`
+-/
+
+namespace A196601.P10164748671851010391
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A196646 (n + 1)) (A192087 (n + 1))
+
+end
+
+end A196601.P10164748671851010391
 
 /-!
 # A196629: Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 1,3,2,0,4 for x=0,1,2,3,4.

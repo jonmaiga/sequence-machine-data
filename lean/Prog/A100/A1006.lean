@@ -8474,6 +8474,78 @@ def P16993461103470497683.Spec : Prop :=
 end A100683
 
 /-!
+# A100684: Number of partitions of 2n free of multiples of 8 such that 4 occurs at most once. All odd parts occur with even multiplicities. There is no restriction on the other even parts.
+
+The programs for A100684, there is no canonical definition to state claims against.
+-/
+
+/-! ## A100684.P6124818088010125018
+
+`A118246(2*n+1)%A118213(n+1)`
+-/
+
+namespace A100684.P6124818088010125018
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A118246 (2 * n + 1)) (A118213 (n + 1))
+
+end
+
+end A100684.P6124818088010125018
+
+/-! ## A100684.P17814954080741460999
+
+`A118246(A005408(n))%p?[A015745(n)]`
+-/
+
+namespace A100684.P17814954080741460999
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015745 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A118246 (A005408 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A100684.P17814954080741460999
+
+/-! ## A100684.P1572386121090803474
+
+`A118246(A005408(n))*A247073(∑[n+1])`
+-/
+
+namespace A100684.P1572386121090803474
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118246 (A005408 n).toNat * A247073 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A100684.P1572386121090803474
+
+/-! ## A100684.P13910858368575022888
+
+`A118246(2*n+1)+A000038(A000045(n+1))`
+-/
+
+namespace A100684.P13910858368575022888
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118246 (2 * n + 1) + A000038 (A000045 (n + 1)).toNat
+
+end
+
+end A100684.P13910858368575022888
+
+/-!
 # A100685: Powers of factorials A000142.
 
 The programs for A100685, there is no canonical definition to state claims against.

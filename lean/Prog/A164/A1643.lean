@@ -107,6 +107,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -6880,6 +6881,45 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A164339.P18119071179278004240
+
+/-!
+# A164342: Row sums of table A164341.
+
+The programs for A164342, there is no canonical definition to state claims against.
+-/
+
+/-! ## A164342.P12377134843239545650
+
+`A214418(n+1)%p?[2^n-1]`
+-/
+
+namespace A164342.P12377134843239545650
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A214418 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A164342.P12377134843239545650
+
+/-! ## A164342.P10098740621778622838
+
+`A214418(A024648(n+1))`
+-/
+
+namespace A164342.P10098740621778622838
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A214418 (A024648 (n + 1)).toNat
+
+end
+
+end A164342.P10098740621778622838
 
 /-!
 # A164343: A positive integer is included if it is a square that contains the same number of 0's as 1's when represented in binary.

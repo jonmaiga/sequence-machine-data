@@ -76,6 +76,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -4828,6 +4829,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A337865.P917707731733039097
+
+/-!
+# A337866: Lexicographically earliest sequence of distinct positive integers such that a(n) + a(n+1) has at least one pair of identical adjacent digits.
+
+The programs for A337866, there is no canonical definition to state claims against.
+-/
+
+/-! ## A337866.P15070743887569726177
+
+`A171397(A299969(n))+A156072(∑[n])`
+-/
+
+namespace A337866.P15070743887569726177
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171397 (A299969 n).toNat + A156072 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A337866.P15070743887569726177
+
+/-! ## A337866.P9694394154399891671
+
+`A325813(A133579(n))+A171397(A299969(n))`
+-/
+
+namespace A337866.P9694394154399891671
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325813 (A133579 n).toNat + A171397 (A299969 n).toNat
+
+end
+
+end A337866.P9694394154399891671
+
+/-! ## A337866.P4626207147285422646
+
+`A325813(A257119(2*(n+1)))+A171397(A299969(n))`
+-/
+
+namespace A337866.P4626207147285422646
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325813 (A257119 (2 * (n + 1))).toNat + A171397 (A299969 n).toNat
+
+end
+
+end A337866.P4626207147285422646
+
+/-! ## A337866.P16501490416624135578
+
+`A325813(A228196(n+2)²)+A171397(A299969(n))`
+-/
+
+namespace A337866.P16501490416624135578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325813 (A228196 (n + 2) ^ 2).toNat + A171397 (A299969 n).toNat
+
+end
+
+end A337866.P16501490416624135578
+
+/-! ## A337866.P3092024641074087260
+
+`A171397(A299969(n))+A051731(A000217(3*(n+1)))`
+-/
+
+namespace A337866.P3092024641074087260
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171397 (A299969 n).toNat + A051731 (A000217 (3 * (n + 1))).toNat
+
+end
+
+end A337866.P3092024641074087260
 
 /-!
 # A337868: Number of distinct residues of x^r (mod n), x=0..n-1, r=2, ..., n.

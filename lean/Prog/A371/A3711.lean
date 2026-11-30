@@ -87,6 +87,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -269,6 +270,87 @@ end
 end A371107.P6744255270329462047
 
 /-!
+# A371108: Integers whose ternary representation consists of concatenated runs A(1)C(1)B(1)A(2)C(2)B(2)...A(k)C(k)B(k), where A(i) is a run of 1's, B(i) a run of 0's, and C(i) a run of 2's, for i = 1..k.
+
+The programs for A371108, there is no canonical definition to state claims against.
+-/
+
+/-! ## A371108.P4775861038539491148
+
+`A371050(n+1)%A125063(n+3)`
+-/
+
+namespace A371108.P4775861038539491148
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A371050 (n + 1)) (A125063 (n + 3))
+
+end
+
+end A371108.P4775861038539491148
+
+/-! ## A371108.P13513302129577136992
+
+`A371084(A000079(n))+A371050(n+1)`
+-/
+
+namespace A371108.P13513302129577136992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371084 (A000079 n).toNat + A371050 (n + 1)
+
+end
+
+end A371108.P13513302129577136992
+
+/-! ## A371108.P10594208971994243846
+
+`A371050(n+1)%A094377(A240078(n))`
+-/
+
+namespace A371108.P10594208971994243846
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A371050 (n + 1)) (A094377 (A240078 n).toNat)
+
+end
+
+end A371108.P10594208971994243846
+
+/-! ## A371108.P12697328190846032241
+
+`A371050(n+1)+A000122(A121039(n+1))`
+-/
+
+namespace A371108.P12697328190846032241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371050 (n + 1) + A000122 (A121039 (n + 1)).toNat
+
+end
+
+end A371108.P12697328190846032241
+
+/-! ## A371108.P13767982671822659151
+
+`A371050(n+1)+A007814(A202988(n+1))`
+-/
+
+namespace A371108.P13767982671822659151
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371050 (n + 1) + A007814 (A202988 (n + 1)).toNat
+
+end
+
+end A371108.P13767982671822659151
+
+/-!
 # A371109: Ternary numbers that are concatenated runs C(1)B(1)A(1)C(2)B(2)A(2)...C(k)B(k)A(k), where A(i) is a run of 1's, B(i) a run of 0's, and C(i) a run of 2's, for i = 1..k.
 
 The programs for A371109, there is no canonical definition to state claims against.
@@ -288,6 +370,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371109.P17158816611831904973
+
+/-!
+# A371110: Integers whose ternary representation consists of concatenated runs C(1)B(1)A(1)C(2)B(2)A(2)...C(k)B(k)A(k), where A(i) is a run of 1's, B(i) a run of 0's, and C(i) a run of 2's, for i = 1..k.
+
+The programs for A371110, there is no canonical definition to state claims against.
+-/
+
+/-! ## A371110.P3847688185301936087
+
+`A371056(A077168(n))`
+-/
+
+namespace A371110.P3847688185301936087
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371056 (A077168 n).toNat
+
+end
+
+end A371110.P3847688185301936087
+
+/-! ## A371110.P5760421634765146059
+
+`A371056(n+1)+A010815(A052548(n))`
+-/
+
+namespace A371110.P5760421634765146059
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371056 (n + 1) + A010815 (A052548 n).toNat
+
+end
+
+end A371110.P5760421634765146059
+
+/-! ## A371110.P9052287675331237153
+
+`A064989(A000079(n))*A371056(n+1)`
+-/
+
+namespace A371110.P9052287675331237153
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064989 (A000079 n).toNat * A371056 (n + 1)
+
+end
+
+end A371110.P9052287675331237153
+
+/-! ## A371110.P13022090378851120573
+
+`A371056(n+1)%A020231(A274861(n))`
+-/
+
+namespace A371110.P13022090378851120573
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A371056 (n + 1)) (A020231 (A274861 n).toNat)
+
+end
+
+end A371110.P13022090378851120573
 
 /-!
 # A371111: Ternary numbers that are concatenated runs C(1)A(1)B(1)C(2)A(2)B(2)...C(k)A(k)B(k), where A(i) is a run of 1's, B(i) a run of 0's, and C(i) a run of 2's, for i = 1..k.
@@ -324,6 +472,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371111.P10683985305306086403
+
+/-!
+# A371112: Integers whose ternary representation consists of concatenated runs C(1)A(1)B(1)C(2)A(2)B(2)...C(k)A(k)B(k), where A(i) is a run of 1's, B(i) a run of 0's, and C(i) a run of 2's, for i = 1..k.
+
+The programs for A371112, there is no canonical definition to state claims against.
+-/
+
+/-! ## A371112.P2929404694595845989
+
+`A371052(A062399(n)+1)`
+-/
+
+namespace A371112.P2929404694595845989
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371052 (A062399 n + 1).toNat
+
+end
+
+end A371112.P2929404694595845989
+
+/-! ## A371112.P10380220275667406195
+
+`A371052(n+1)%A326183(2*n+3)`
+-/
+
+namespace A371112.P10380220275667406195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A371052 (n + 1)) (A326183 (2 * n + 3))
+
+end
+
+end A371112.P10380220275667406195
+
+/-! ## A371112.P5991442836417788121
+
+`C(A371052(n+1), A342557(2*n+5)!)`
+-/
+
+namespace A371112.P5991442836417788121
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A371052 (n + 1)).toNat (Nat.factorial (A342557 (2 * n + 5)).toNat)
+
+end
+
+end A371112.P5991442836417788121
+
+/-! ## A371112.P5850009624543236512
+
+`A371052(n+1)+A194186(A011782(n))`
+-/
+
+namespace A371112.P5850009624543236512
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371052 (n + 1) + A194186 (A011782 n).toNat
+
+end
+
+end A371112.P5850009624543236512
 
 /-!
 # A371113: The sequence is a succession of triples of nonnegative integers. In each triple, the digits form a palindromic pattern. The sequence starts with a(0)=0 and is always extended with the smallest available integer not yet present in the sequence.
@@ -2362,6 +2576,42 @@ end
 end A371151.P14649052520101436303
 
 /-!
+# A371152: Array read by antidiagonals: row n lists numbers m >= 2 with A362333(m) = n.
+
+The programs for A371152, there is no canonical definition to state claims against.
+-/
+
+/-! ## A371152.P16666443229055447334
+
+`A362814(A055645(n)+1)`
+-/
+
+namespace A371152.P16666443229055447334
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362814 (A055645 n + 1).toNat
+
+end
+
+end A371152.P16666443229055447334
+
+/-! ## A371152.P1609217827442563253
+
+`A362814(n+1)%A059802(n+5)`
+-/
+
+namespace A371152.P1609217827442563253
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A362814 (n + 1)) (A059802 (n + 5))
+
+end
+
+end A371152.P1609217827442563253
+
+/-!
 # A371154: Maximum number of vertices for a given diameter n of a Cayley digraph on the cyclic group with generators s=1 and t>s.
 
 The programs for A371154, the canonical program `A371154.P10633725049606300987` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371154 has offset 0).
@@ -2879,6 +3129,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371159.P16080778834841778902
+
+/-!
+# A371160: Expansion of e.g.f. 1/(1 - x^3 - x^4)^x.
+
+The programs for A371160, there is no canonical definition to state claims against.
+-/
+
+/-! ## A371160.P6121882451136448905
+
+`A245092(A371200(n))`
+-/
+
+namespace A371160.P6121882451136448905
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A371200 n).toNat
+
+end
+
+end A371160.P6121882451136448905
+
+/-! ## A371160.P2755054970393770897
+
+`A001281(2*A371200(n))`
+-/
+
+namespace A371160.P2755054970393770897
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001281 (2 * A371200 n).toNat
+
+end
+
+end A371160.P2755054970393770897
+
+/-! ## A371160.P7391165364687261165
+
+`A004526(2*A371200(n))`
+-/
+
+namespace A371160.P7391165364687261165
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (2 * A371200 n).toNat
+
+end
+
+end A371160.P7391165364687261165
+
+/-! ## A371160.P12056723495289707568
+
+`A130472(2*A371200(n))`
+-/
+
+namespace A371160.P12056723495289707568
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130472 (2 * A371200 n).toNat
+
+end
+
+end A371160.P12056723495289707568
 
 /-!
 # A371161: Maximum number of unlabeled graphs with at most n nodes such that neither one is a subgraph of another.

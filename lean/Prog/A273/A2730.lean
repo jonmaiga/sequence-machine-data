@@ -107,6 +107,42 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A273001: Number of permutations of [n] whose cycle lengths are Fibonacci numbers.
+
+The programs for A273001, there is no canonical definition to state claims against.
+-/
+
+/-! ## A273001.P1279161995099835556
+
+`A028310(A057693(n)+A029572(n))`
+-/
+
+namespace A273001.P1279161995099835556
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A057693 n + A029572 n).toNat
+
+end
+
+end A273001.P1279161995099835556
+
+/-! ## A273001.P6754868401394394369
+
+`A117656(A057693(n)+A029572(n))`
+-/
+
+namespace A273001.P6754868401394394369
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117656 (A057693 n + A029572 n).toNat
+
+end
+
+end A273001.P6754868401394394369
+
+/-!
 # A273003: Arrange the base 10 digits of the n-th Fibonacci number in descending order.
 
 The programs for A273003, there is no canonical definition to state claims against.

@@ -43,6 +43,7 @@ import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -95,6 +96,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5103,6 +5105,316 @@ def P9597851347468309704.Spec : Prop :=
   ∀ n, P9597851347468309704.a n = A034275 (n + 1)
 
 end A034275
+
+/-!
+# A034287: Numbers whose product of divisors is larger than that of any smaller number.
+
+The programs for A034287, there is no canonical definition to state claims against.
+-/
+
+/-! ## A034287.P10703786871029449071
+
+`A067128(n+1)%(4*C(n, 2)+2)²`
+-/
+
+namespace A034287.P10703786871029449071
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A067128 (n + 1)) ((4 * Nat.choose n 2 + 2) ^ 2 : ℤ)
+
+end
+
+end A034287.P10703786871029449071
+
+/-! ## A034287.P16763722842804435951
+
+`A067128(n+1)%A017463(n)`
+-/
+
+namespace A034287.P16763722842804435951
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A067128 (n + 1)) (A017463 n)
+
+end
+
+end A034287.P16763722842804435951
+
+/-! ## A034287.P16673046802074027272
+
+`C(A067128(n+1), A011629(n)²)`
+-/
+
+namespace A034287.P16673046802074027272
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A067128 (n + 1)).toNat (A011629 n ^ 2).toNat
+
+end
+
+end A034287.P16673046802074027272
+
+/-! ## A034287.P18052566171039128492
+
+`A067128(char[Δ[A004009(n)]]+1+n)`
+-/
+
+namespace A034287.P18052566171039128492
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004009 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (n + 1) - f2 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067128 ((if ∃ j, f1 j = (n : ℤ) then 1 else 0) + 1 + n)
+
+end
+
+end A034287.P18052566171039128492
+
+/-! ## A034287.P12798760136325208314
+
+`lcm(A194591(n+1)!, A067128(n+1))`
+-/
+
+namespace A034287.P12798760136325208314
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (Nat.factorial (A194591 (n + 1)).toNat : ℤ) (A067128 (n + 1))
+
+end
+
+end A034287.P12798760136325208314
+
+/-! ## A034287.P7095386139595994491
+
+`A067128(n+1)+char[A145094(n+1)]`
+-/
+
+namespace A034287.P7095386139595994491
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145094 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067128 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A034287.P7095386139595994491
+
+/-! ## A034287.P163963801890034605
+
+`A067128(n+1)+char[A218038(n+1)]`
+-/
+
+namespace A034287.P163963801890034605
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A218038 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067128 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A034287.P163963801890034605
+
+/-! ## A034287.P16848170272896621006
+
+`A067128(n+1)+char[A230856(n+1)]`
+-/
+
+namespace A034287.P16848170272896621006
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A230856 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067128 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A034287.P16848170272896621006
+
+/-! ## A034287.P7540573851287647503
+
+`A067128(n+1)+char[A252777(n+1)]`
+-/
+
+namespace A034287.P7540573851287647503
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A252777 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067128 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A034287.P7540573851287647503
+
+/-! ## A034287.P6838104375909046383
+
+`A067128(n+1)+char[A196943(n+3)]`
+-/
+
+namespace A034287.P6838104375909046383
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196943 (n + 3)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067128 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A034287.P6838104375909046383
+
+/-! ## A034287.P13002938132571891334
+
+`∪[A067128(n+1), A081428(n+5)²]`
+-/
+
+namespace A034287.P13002938132571891334
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067128 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A081428 (n + 5) ^ 2
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A034287.P13002938132571891334
+
+/-! ## A034287.P18275376372065309403
+
+`A067128(2*n+1-n)%A095671(n)`
+-/
+
+namespace A034287.P18275376372065309403
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A067128 (2 * n + 1 - n)) (A095671 n)
+
+end
+
+end A034287.P18275376372065309403
+
+/-! ## A034287.P617465997201136757
+
+`A055642(A053735(n))*A067128(n+1)`
+-/
+
+namespace A034287.P617465997201136757
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055642 (A053735 n).toNat * A067128 (n + 1)
+
+end
+
+end A034287.P617465997201136757
+
+/-! ## A034287.P651755005672236774
+
+`A067128(n+1)*A075119(A328580(n))`
+-/
+
+namespace A034287.P651755005672236774
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067128 (n + 1) * A075119 (A328580 n).toNat
+
+end
+
+end A034287.P651755005672236774
+
+/-! ## A034287.P13610798375035088105
+
+`lcm(A067128(n+1), A305540(A012257(n)))`
+-/
+
+namespace A034287.P13610798375035088105
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A067128 (n + 1)) (A305540 (A012257 n).toNat)
+
+end
+
+end A034287.P13610798375035088105
+
+/-! ## A034287.P11353631818559947028
+
+`A105519(A055212(n+1))+A067128(n+1)`
+-/
+
+namespace A034287.P11353631818559947028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105519 (A055212 (n + 1)).toNat + A067128 (n + 1)
+
+end
+
+end A034287.P11353631818559947028
+
+/-! ## A034287.P9853915594069539971
+
+`A066799(A066799(n+1))*A067128(n+1)`
+-/
+
+namespace A034287.P9853915594069539971
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066799 (A066799 (n + 1)).toNat * A067128 (n + 1)
+
+end
+
+end A034287.P9853915594069539971
+
+/-! ## A034287.P8968665035723602537
+
+`A052307(A112329(n+1))*A067128(n+1)`
+-/
+
+namespace A034287.P8968665035723602537
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052307 (A112329 (n + 1)).toNat * A067128 (n + 1)
+
+end
+
+end A034287.P8968665035723602537
 
 /-!
 # A034288: Product of proper divisors is larger than for any smaller number.

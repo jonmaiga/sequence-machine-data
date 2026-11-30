@@ -82,6 +82,7 @@ import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C006
@@ -99,6 +100,8 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -22961,6 +22964,12 @@ namespace A192991
 def P16934828989061911512.Spec : Prop :=
   ∀ n, P16934828989061911512.a n = A192991 (n + 1)
 
+theorem P16934828989061911512.correct : P16934828989061911512.Spec := by
+  intro n
+  simp only [A192991, Nat.add_sub_cancel, A192991.P16934828989061911512.a, A192991.P6454324773504590281.f1, A192991.P6454324773504590281.f2, A192991.P6454324773504590281.a, A006530, A006530.P7497384957521200611.a, A087039, A087039.P14824364840686743514.a, A192992, A192992.P2079071965465918628.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A052126, A052126.P1944428405920482243.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A192991
 
 /-! ## A192991.P3253121285285030749
@@ -23252,6 +23261,27 @@ def P6548673979356990073.Spec : Prop :=
   ∀ n, (P6548673979356990073.a n : ℤ) = A192992 (n + 1)
 
 end A192992
+
+/-!
+# A192993: Numbers that are in more than one way the concatenation of the decimal representation of two nonzero squares.
+
+The programs for A192993, there is no canonical definition to state claims against.
+-/
+
+/-! ## A192993.P13485983122458725306
+
+`A038670(A387051(n))`
+-/
+
+namespace A192993.P13485983122458725306
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038670 (A387051 n).toNat
+
+end
+
+end A192993.P13485983122458725306
 
 /-!
 # A192995: Number of n X n symmetric 0..1 arrays with each element equal to at least two horizontal or vertical neighbors and with new values 0..1 introduced in lower triangular row major order.

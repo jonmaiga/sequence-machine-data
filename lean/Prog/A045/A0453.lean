@@ -4113,6 +4113,34 @@ end
 end A045315.P13480194799533960111
 
 /-!
+# A045316: Primes p such that x^8 = 2 has no solution mod p.
+
+The programs for A045316, there is no canonical definition to state claims against.
+-/
+
+/-! ## A045316.P9269856399215404583
+
+`∪[A014754(3*(n+1)), A040100(n+1)]%A325068(n+1)`
+-/
+
+namespace A045316.P9269856399215404583
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014754 (3 * (n + 1))
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040100 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A325068 (n + 1))
+
+end
+
+end A045316.P9269856399215404583
+
+/-!
 # A045318: Primes p such that x^8 = 3 has no solution mod p.
 
 The programs for A045318, there is no canonical definition to state claims against.

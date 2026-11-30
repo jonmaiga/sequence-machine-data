@@ -653,6 +653,42 @@ end
 end A009326.P8892159069198840203
 
 /-!
+# A009329: E.g.f. log(1+sin(tan(x))).
+
+The programs for A009329, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009329.P10809219146367436709
+
+`A009364(A159083(n)+n)`
+-/
+
+namespace A009329.P10809219146367436709
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009364 (A159083 n + (n : ℤ)).toNat
+
+end
+
+end A009329.P10809219146367436709
+
+/-! ## A009329.P9932674870268841102
+
+`A009364(n)^A010286(n)`
+-/
+
+namespace A009329.P9932674870268841102
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A009364 n : ℚ) ^ (A010286 n : ℤ)
+
+end
+
+end A009329.P9932674870268841102
+
+/-!
 # A009331: If a, b in sequence, so is ab+8.
 
 The programs for A009331, there is no canonical definition to state claims against.
@@ -1006,6 +1042,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009345.P18029772011527481634
+
+/-!
+# A009348: Expansion of e.g.f.: log(1+sinh(tan(x))).
+
+The programs for A009348, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009348.P15403169211645982471
+
+`A009365(A004901(n+1))`
+-/
+
+namespace A009348.P15403169211645982471
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009365 (A004901 (n + 1)).toNat
+
+end
+
+end A009348.P15403169211645982471
+
+/-! ## A009348.P14923995800045458416
+
+`A009365(n)^A010286(n)`
+-/
+
+namespace A009348.P14923995800045458416
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A009365 n : ℚ) ^ (A010286 n : ℤ)
+
+end
+
+end A009348.P14923995800045458416
 
 /-!
 # A009350: If x and y are terms, so is x*y + 9.

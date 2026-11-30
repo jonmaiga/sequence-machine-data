@@ -92,11 +92,11 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -4675,6 +4675,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A098636.P7665492109980785255
+
+/-!
+# A098637: Consider the family of multigraphs enriched by the species of odd sets. Sequence gives number of those multigraphs with n loops and edges.
+
+The programs for A098637, there is no canonical definition to state claims against.
+-/
+
+/-! ## A098637.P9521033262778174900
+
+`A028310(A122789(∑[n+3]-1))`
+-/
+
+namespace A098637.P9521033262778174900
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A122789 (∑ j ∈ Finset.range (n + 1), f1 j - 1)).toNat
+
+end
+
+end A098637.P9521033262778174900
+
+/-! ## A098637.P12742201903509955099
+
+`A122789(A292125(n+1)+A034856(n+1))`
+-/
+
+namespace A098637.P12742201903509955099
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122789 (A292125 (n + 1) + A034856 (n + 1)).toNat
+
+end
+
+end A098637.P12742201903509955099
 
 /-!
 # A098638: Consider the family of directed multigraphs enriched by the species of odd sets. Sequence gives number of those multigraphs with n labeled loops and arcs.

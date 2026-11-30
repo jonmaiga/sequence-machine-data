@@ -4250,6 +4250,72 @@ end
 end A256439.P7446700573106568563
 
 /-!
+# A256440: Regular triangle where the n-th row lists the integers k between 1 and n ordered by increasing value of sigma(k)/k where sigma is the sum of divisors, A000203.
+
+The programs for A256440, there is no canonical definition to state claims against.
+-/
+
+/-! ## A256440.P2823696782015165756
+
+`gcd(A036493(n), A307081(n+1))`
+-/
+
+namespace A256440.P2823696782015165756
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A036493 n) (A307081 (n + 1))
+
+end
+
+end A256440.P2823696782015165756
+
+/-! ## A256440.P6255379377151712816
+
+`A307081(or(n+1, A058348(n)))`
+-/
+
+namespace A256440.P6255379377151712816
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307081 (Int.lor (n + 1 : ℤ) (A058348 n)).toNat
+
+end
+
+end A256440.P6255379377151712816
+
+/-! ## A256440.P1753055580262713403
+
+`A307081(n+1)+A015161(3*n+1)`
+-/
+
+namespace A256440.P1753055580262713403
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307081 (n + 1) + A015161 (3 * n + 1)
+
+end
+
+end A256440.P1753055580262713403
+
+/-! ## A256440.P10130633180400770621
+
+`A308097(2*n+5)+A307081(n+1)`
+-/
+
+namespace A256440.P10130633180400770621
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A308097 (2 * n + 5) + A307081 (n + 1)
+
+end
+
+end A256440.P10130633180400770621
+
+/-!
 # A256441: Binary representation of base-(i-1) expansion of -n: replace i-1 with 2 in base-(i-1) expansion of -n.
 
 The programs for A256441, there is no canonical definition to state claims against.

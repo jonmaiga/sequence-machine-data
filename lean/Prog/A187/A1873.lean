@@ -18235,3 +18235,39 @@ end
 
 end A187397.P4504966880542874926
 
+/-!
+# A187398: Numbers divisible by at least three of their digits, all different and >1.
+
+The programs for A187398, there is no canonical definition to state claims against.
+-/
+
+/-! ## A187398.P2033637939874513856
+
+`A116960(A043320(n+1)+11)`
+-/
+
+namespace A187398.P2033637939874513856
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116960 (A043320 (n + 1) + 11).toNat
+
+end
+
+end A187398.P2033637939874513856
+
+/-! ## A187398.P2845056474932212016
+
+`A233583(A116960(n+12)+1)`
+-/
+
+namespace A187398.P2845056474932212016
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A233583 (A116960 (n + 12) + 1).toNat
+
+end
+
+end A187398.P2845056474932212016
+

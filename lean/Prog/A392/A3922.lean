@@ -88,6 +88,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -438,6 +439,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A392208.P14114016294817484463
+
+/-!
+# A392209: G.f. A(x) satisfies A( x*A(x)^3 + A(x)^5 ) = A(x)^4.
+
+The programs for A392209, there is no canonical definition to state claims against.
+-/
+
+/-! ## A392209.P5678867692882107981
+
+`ceil(1/A391496(n))*A063021(n+1)`
+-/
+
+namespace A392209.P5678867692882107981
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈1 / (A391496 n : ℚ)⌉ * A063021 (n + 1)
+
+end
+
+end A392209.P5678867692882107981
+
+/-! ## A392209.P12129554914700073896
+
+`A063021(n+1)+A007814(A006723(n))`
+-/
+
+namespace A392209.P12129554914700073896
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063021 (n + 1) + A007814 (A006723 n).toNat
+
+end
+
+end A392209.P12129554914700073896
+
+/-! ## A392209.P13292645068321504035
+
+`A063021(n+1)+A020987(A060818(n))`
+-/
+
+namespace A392209.P13292645068321504035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063021 (n + 1) + A020987 (A060818 n).toNat
+
+end
+
+end A392209.P13292645068321504035
+
+/-! ## A392209.P2831221236751685274
+
+`A079979(A104545(n))+A063021(n+1)`
+-/
+
+namespace A392209.P2831221236751685274
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079979 (A104545 n).toNat + A063021 (n + 1)
+
+end
+
+end A392209.P2831221236751685274
+
+/-! ## A392209.P2538196828914310579
+
+`A320841(A124777(n))+A063021(n+1)`
+-/
+
+namespace A392209.P2538196828914310579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320841 (A124777 n).toNat + A063021 (n + 1)
+
+end
+
+end A392209.P2538196828914310579
 
 /-!
 # A392210: G.f.: x + sq(x/(1-x) + sq(x/(1-2*x) + sq(x/(1-3*x) + sq(x/(1-4*x) + ...)))) where sq(x) = x^2, an infinitely nested square.

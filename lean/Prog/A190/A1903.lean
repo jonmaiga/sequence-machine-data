@@ -1825,6 +1825,27 @@ end
 end A190318.P742305459815325322
 
 /-!
+# A190319: Numbers with prime factorization pq^2r^2s^4.
+
+The programs for A190319, there is no canonical definition to state claims against.
+-/
+
+/-! ## A190319.P4959180575046773163
+
+`A391090(n+5)%A087716(n+1)²`
+-/
+
+namespace A190319.P4959180575046773163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A391090 (n + 5)) (A087716 (n + 1) ^ 2)
+
+end
+
+end A190319.P4959180575046773163
+
+/-!
 # A190321: Number of nonzero digits when writing n in base where place values are squares, cf. A007961.
 
 The programs for A190321, the canonical program `A190321.P11912397114291218012` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A190321 has offset 0).
@@ -8768,6 +8789,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A190385.P14658578229240204321
+
+/-!
+# A190388: Numbers with prime factorization pqrstu^4.
+
+The programs for A190388, there is no canonical definition to state claims against.
+-/
+
+/-! ## A190388.P12415232055207673859
+
+`A040056(A022811(n))*A046391(n+1)`
+-/
+
+namespace A190388.P12415232055207673859
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040056 (A022811 n).toNat * A046391 (n + 1)
+
+end
+
+end A190388.P12415232055207673859
+
+/-! ## A190388.P16642064536830027262
+
+`A040012(A022811(n))*A067885(n+1)`
+-/
+
+namespace A190388.P16642064536830027262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040012 (A022811 n).toNat * A067885 (n + 1)
+
+end
+
+end A190388.P16642064536830027262
+
+/-! ## A190388.P2305892263980090697
+
+`A034444(A046402(n+1))*A046391(n+1)`
+-/
+
+namespace A190388.P2305892263980090697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034444 (A046402 (n + 1)).toNat * A046391 (n + 1)
+
+end
+
+end A190388.P2305892263980090697
+
+/-! ## A190388.P9500385846095792623
+
+`A040056(A079906(n+1))*A046391(n+1)`
+-/
+
+namespace A190388.P9500385846095792623
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040056 (A079906 (n + 1)).toNat * A046391 (n + 1)
+
+end
+
+end A190388.P9500385846095792623
+
+/-! ## A190388.P16676517905025289001
+
+`A040056(A255660(n+1))*A046391(n+1)`
+-/
+
+namespace A190388.P16676517905025289001
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040056 (A255660 (n + 1)).toNat * A046391 (n + 1)
+
+end
+
+end A190388.P16676517905025289001
 
 /-!
 # A190389: Number of permutations of 0..(n-1) with equal numbers of bit changes for every bit in the binary representation of the permutation.

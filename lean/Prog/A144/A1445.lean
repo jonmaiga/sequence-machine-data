@@ -226,6 +226,72 @@ end
 end A144501.P4855322546465853568
 
 /-!
+# A144502: Square array read by antidiagonals upwards: T(n,k) is the number of scenarios for the gift exchange problem in which each gift can be stolen at most once, when there are n gifts in the pool and k gifts (not yet frozen) in peoples' hands.
+
+The programs for A144502, there is no canonical definition to state claims against.
+-/
+
+/-! ## A144502.P8857055247965186327
+
+`A005117(A104557(n)%A143835(n+1))`
+-/
+
+namespace A144502.P8857055247965186327
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005117 (Int.tmod (A104557 n) (A143835 (n + 1))).toNat
+
+end
+
+end A144502.P8857055247965186327
+
+/-! ## A144502.P439213877498462997
+
+`A005117(A104557(n))%A331040(2*n+3)`
+-/
+
+namespace A144502.P439213877498462997
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A005117 (A104557 n).toNat) (A331040 (2 * n + 3))
+
+end
+
+end A144502.P439213877498462997
+
+/-! ## A144502.P11243998178011906575
+
+`A005117(A104557(n))%A000040(A283877(n))`
+-/
+
+namespace A144502.P11243998178011906575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A005117 (A104557 n).toNat) (A000040 (A283877 n).toNat)
+
+end
+
+end A144502.P11243998178011906575
+
+/-! ## A144502.P13735714010026647232
+
+`A005117(A104557(n)^A028235(n+1))`
+-/
+
+namespace A144502.P13735714010026647232
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005117 (SequenceMachineLib.roundAway ((A104557 n : ℚ) ^ (A028235 (n + 1) : ℤ))).toNat
+
+end
+
+end A144502.P13735714010026647232
+
+/-!
 # A144503: Sum of n-th antidiagonal of array in A144502.
 
 The programs for A144503, the canonical program `A144503.P14199849930571569418` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144503 has offset 0).

@@ -467,6 +467,27 @@ end
 end A391505.P4987233061813121678
 
 /-!
+# A391506: Coreful-bi-unitary abundant numbers: numbers k for which A363334(k) > 2*k.
+
+The programs for A391506, there is no canonical definition to state claims against.
+-/
+
+/-! ## A391506.P14622940551346517226
+
+`A271727(A392000(3*n+1))*A381313(n+1)`
+-/
+
+namespace A391506.P14622940551346517226
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A271727 (A392000 (3 * n + 1)).toNat * A381313 (n + 1)
+
+end
+
+end A391506.P14622940551346517226
+
+/-!
 # A391507: Primitive coreful-bi-unitary abundant numbers: powerful numbers k for which A363334(k) > 2*k.
 
 The programs for A391507, there is no canonical definition to state claims against.

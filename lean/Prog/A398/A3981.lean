@@ -522,6 +522,87 @@ end
 end A398106.P14065777569232186838
 
 /-!
+# A398107: Array read by antidiagonals: T(n,k) is the number of k-ary mobiles (circular rooted trees) with n internal nodes, n >= 0, k >= 0.
+
+The programs for A398107, there is no canonical definition to state claims against.
+-/
+
+/-! ## A398107.P1869253838976040527
+
+`and(A038013(n), A398108(n))`
+-/
+
+namespace A398107.P1869253838976040527
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A038013 n) (A398108 n)
+
+end
+
+end A398107.P1869253838976040527
+
+/-! ## A398107.P17266145431615903387
+
+`and(A048465(n+1), A398108(n))`
+-/
+
+namespace A398107.P17266145431615903387
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A048465 (n + 1)) (A398108 n)
+
+end
+
+end A398107.P17266145431615903387
+
+/-! ## A398107.P15337801960978434323
+
+`and(A055624(n+1), A398108(n))`
+-/
+
+namespace A398107.P15337801960978434323
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A055624 (n + 1)) (A398108 n)
+
+end
+
+end A398107.P15337801960978434323
+
+/-! ## A398107.P9281621230967651843
+
+`and(A112674(n+1), A398108(n))`
+-/
+
+namespace A398107.P9281621230967651843
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A112674 (n + 1)) (A398108 n)
+
+end
+
+end A398107.P9281621230967651843
+
+/-! ## A398107.P14353778029870083152
+
+`A398108(n)^A019426(A000203(3*n+4))`
+-/
+
+namespace A398107.P14353778029870083152
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A398108 n : ℚ) ^ (A019426 (A000203 (3 * n + 4)).toNat : ℤ)
+
+end
+
+end A398107.P14353778029870083152
+
+/-!
 # A398108: Array read by antidiagonals: T(n,k) is the number of k-ary dyslexic mobiles with n internal nodes, n >= 0, k >= 0.
 
 The programs for A398108, there is no canonical definition to state claims against.

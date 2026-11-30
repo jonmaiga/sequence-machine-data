@@ -100,6 +100,27 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 /-!
+# A375900: E.g.f. satisfies A(x) = 1 / (1 + log(1 - x * A(x)^(1/3)))^3.
+
+The programs for A375900, there is no canonical definition to state claims against.
+-/
+
+/-! ## A375900.P2345509948339275138
+
+`A067535(A346555(n+1)+A057500(n+2))`
+-/
+
+namespace A375900.P2345509948339275138
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067535 (A346555 (n + 1) + A057500 (n + 2)).toNat
+
+end
+
+end A375900.P2345509948339275138
+
+/-!
 # A375904: E.g.f. satisfies A(x) = (1 - log(1 - x * A(x)^(1/2)))^2.
 
 The programs for A375904, there is no canonical definition to state claims against.

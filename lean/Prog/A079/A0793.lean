@@ -7114,6 +7114,46 @@ end
 end A079352.P9758000519235532378
 
 /-!
+# A079353: Numbers n such that the best rational approximation to H(n) with denominator <=n is an integer, where H(n) denotes the n-th harmonic number (A001008/A002805).
+
+The programs for A079353, there is no canonical definition to state claims against.
+-/
+
+/-! ## A079353.P8245400760855333910
+
+`A242654(n+1)+char[29]`
+-/
+
+namespace A079353.P8245400760855333910
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  29
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242654 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A079353.P8245400760855333910
+
+/-! ## A079353.P156135329172931763
+
+`A242654(A348553(n))`
+-/
+
+namespace A079353.P156135329172931763
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242654 (A348553 n).toNat
+
+end
+
+end A079353.P156135329172931763
+
+/-!
 # A079354: a(1)=1; a(n)=a(n-1)-1 if n is already in the sequence, a(n)=a(n-1)+3 otherwise.
 
 The programs for A079354, the canonical program `A079354.P7640885535873418121` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A079354 has offset 1).

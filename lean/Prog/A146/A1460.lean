@@ -2023,6 +2023,48 @@ end
 end A146038.P14021361142165899435
 
 /-!
+# A146039: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 2X4 tee 1,1 1,2 1,3 2,3 1,4 in any orientation.
+
+The programs for A146039, there is no canonical definition to state claims against.
+-/
+
+/-! ## A146039.P8820621895819984997
+
+`A146128(gcd((n+1)²/∏{p}[n+1, #], ∑[6*n]))`
+-/
+
+namespace A146039.P8820621895819984997
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  6 * n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146128 (Int.gcd (SequenceMachineLib.roundAway (((n + 1) ^ 2 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ))) ((∑ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ))
+
+end
+
+end A146039.P8820621895819984997
+
+/-! ## A146039.P5796534904495029729
+
+`A131152(A146128(n+1))`
+-/
+
+namespace A146039.P5796534904495029729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131152 (A146128 (n + 1)).toNat
+
+end
+
+end A146039.P5796534904495029729
+
+/-!
 # A146040: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all 1's connected only in a 2 X 4 tee 1,1 1,2 1,3 2,3 1,4 in any orientation.
 
 The programs for A146040, there is no canonical definition to state claims against.

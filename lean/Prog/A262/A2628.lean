@@ -63,6 +63,7 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -70,6 +71,7 @@ import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -7699,6 +7701,72 @@ end
 end A262876.P16617326879734577262
 
 /-!
+# A262877: Expansion of Product_{k>=1} 1/(1-x^(3*k-2))^k.
+
+The programs for A262877, there is no canonical definition to state claims against.
+-/
+
+/-! ## A262877.P18354916514450793464
+
+`A263137(A047201(n+1)%A118386(n+1))`
+-/
+
+namespace A262877.P18354916514450793464
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263137 (Int.tmod (A047201 (n + 1)) (A118386 (n + 1))).toNat
+
+end
+
+end A262877.P18354916514450793464
+
+/-! ## A262877.P4283675035950566621
+
+`A263137(A047201(n+1))%A259813(n+1)`
+-/
+
+namespace A262877.P4283675035950566621
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A263137 (A047201 (n + 1)).toNat) (A259813 (n + 1))
+
+end
+
+end A262877.P4283675035950566621
+
+/-! ## A262877.P5831081513199529569
+
+`A263137(A325457(n+1))%A259813(n+1)`
+-/
+
+namespace A262877.P5831081513199529569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A263137 (A325457 (n + 1)).toNat) (A259813 (n + 1))
+
+end
+
+end A262877.P5831081513199529569
+
+/-! ## A262877.P2167453447557683260
+
+`A263137(A325457(n+1))+A000007(A262923(n))`
+-/
+
+namespace A262877.P2167453447557683260
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263137 (A325457 (n + 1)).toNat + A000007 (A262923 n).toNat
+
+end
+
+end A262877.P2167453447557683260
+
+/-!
 # A262878: Expansion of Product_{k>=1} (1+x^(3*k-1))^k.
 
 The programs for A262878, there is no canonical definition to state claims against.
@@ -7733,6 +7801,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A262878.P266464437544971019
+
+/-!
+# A262879: Expansion of Product_{k>=1} (1+x^(3*k-2))^k.
+
+The programs for A262879, there is no canonical definition to state claims against.
+-/
+
+/-! ## A262879.P12778139301420665217
+
+`A263139(A140102(n)%A175931(n+4))`
+-/
+
+namespace A262879.P12778139301420665217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263139 (Int.tmod (A140102 n) (A175931 (n + 4))).toNat
+
+end
+
+end A262879.P12778139301420665217
+
+/-! ## A262879.P7987063398348594330
+
+`A263139(A140102(n))%A213895(3*n+5)`
+-/
+
+namespace A262879.P7987063398348594330
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A263139 (A140102 n).toNat) (A213895 (3 * n + 5))
+
+end
+
+end A262879.P7987063398348594330
+
+/-! ## A262879.P8038318942487266017
+
+`A263139(A140102(n))+A213358(A007670(n+1))`
+-/
+
+namespace A262879.P8038318942487266017
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263139 (A140102 n).toNat + A213358 (A007670 (n + 1)).toNat
+
+end
+
+end A262879.P8038318942487266017
+
+/-! ## A262879.P8549894021773728290
+
+`A263139(A140102(n))*A366833(A057829(n+1))`
+-/
+
+namespace A262879.P8549894021773728290
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263139 (A140102 n).toNat * A366833 (A057829 (n + 1)).toNat
+
+end
+
+end A262879.P8549894021773728290
+
+/-! ## A262879.P2675137394623915522
+
+`A263139(A140102(n))+A000007(A262877(3*n+2))`
+-/
+
+namespace A262879.P2675137394623915522
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263139 (A140102 n).toNat + A000007 (A262877 (3 * n + 2)).toNat
+
+end
+
+end A262879.P2675137394623915522
 
 /-!
 # A262880: Number of ordered ways to write n as w*(w+1)/2 + x^3 + y^3 + 2*z^3 with w > 0, 0 <= x <= y and z >= 0.

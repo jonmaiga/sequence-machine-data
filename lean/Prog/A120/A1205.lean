@@ -14178,6 +14178,30 @@ end
 end A120593.P10615386379210371591
 
 /-!
+# A120594: G.f. satisfies: 8*A(x) = 7 + 8*x + A(x)^4, starting with [1,2,6].
+
+The programs for A120594, there is no canonical definition to state claims against.
+-/
+
+/-! ## A120594.P7772912833843932811
+
+`row(∑{#}[A038180(n+1), #])`
+-/
+
+namespace A120594.P7772912833843932811
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038180 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A120594.P7772912833843932811
+
+/-!
 # A120595: G.f. satisfies: 13*A(x) = 12 + 27*x + A(x)^4, starting with [1,3,6].
 
 The programs for A120595, there is no canonical definition to state claims against.

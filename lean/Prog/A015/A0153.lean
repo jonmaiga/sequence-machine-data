@@ -7,6 +7,7 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
+import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C014
@@ -44,6 +45,7 @@ import Seq.B006.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -52,7 +54,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -610,6 +611,135 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015313.P1177040066343076425
+
+/-!
+# A015314: Inverse of 1305th cyclotomic polynomial.
+
+The programs for A015314, there is no canonical definition to state claims against.
+-/
+
+/-! ## A015314.P11108982226167549006
+
+`A015854(∑[A225654(1+n)])`
+-/
+
+namespace A015314.P11108982226167549006
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225654 (1 + n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015854 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A015314.P11108982226167549006
+
+/-! ## A015314.P7227052115776151106
+
+`A015854(n)^(A319000(n+1)+1)`
+-/
+
+namespace A015314.P7227052115776151106
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A015854 n : ℚ) ^ (A319000 (n + 1) + 1 : ℤ)
+
+end
+
+end A015314.P7227052115776151106
+
+/-! ## A015314.P1149105918254067479
+
+`A015854(n)^A051424(A053267(n))`
+-/
+
+namespace A015314.P1149105918254067479
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A015854 n : ℚ) ^ (A051424 (A053267 n).toNat : ℤ)
+
+end
+
+end A015314.P1149105918254067479
+
+/-! ## A015314.P8995605879689092098
+
+`A016124(n)^A051424(A053267(n))`
+-/
+
+namespace A015314.P8995605879689092098
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016124 n : ℚ) ^ (A051424 (A053267 n).toNat : ℤ)
+
+end
+
+end A015314.P8995605879689092098
+
+/-! ## A015314.P13493830832475914482
+
+`A015854(n)%A040000(A051424(n))`
+-/
+
+namespace A015314.P13493830832475914482
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A015854 n) (A040000 (A051424 n).toNat)
+
+end
+
+end A015314.P13493830832475914482
+
+/-! ## A015314.P4699823748928683248
+
+`A015944(n)^A015965(A015913(n+1))`
+-/
+
+namespace A015314.P4699823748928683248
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A015944 n : ℚ) ^ (A015965 (A015913 (n + 1)).toNat : ℤ)
+
+end
+
+end A015314.P4699823748928683248
+
+/-! ## A015314.P1612349528677941658
+
+`A015854(n)*A225654(n+2)`
+-/
+
+namespace A015314.P1612349528677941658
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015854 n * A225654 (n + 2)
+
+end
+
+end A015314.P1612349528677941658
+
+/-! ## A015314.P18082200062802074885
+
+`A016124(n)*A225654(n+2)`
+-/
+
+namespace A015314.P18082200062802074885
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016124 n * A225654 (n + 2)
+
+end
+
+end A015314.P18082200062802074885
 
 /-!
 # A015315: Gaussian binomial coefficient [ n,5 ] for q = -9.
@@ -3144,6 +3274,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A015358.P4898500279030016116
+
+/-!
+# A015362: Inverse of 1353rd cyclotomic polynomial.
+
+The programs for A015362, there is no canonical definition to state claims against.
+-/
+
+/-! ## A015362.P16603585539937691168
+
+`A015428(n)%A282535(n+4)`
+-/
+
+namespace A015362.P16603585539937691168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A015428 n) (A282535 (n + 4))
+
+end
+
+end A015362.P16603585539937691168
+
+/-! ## A015362.P503823788789396774
+
+`A015560(n)%A282535(n+4)`
+-/
+
+namespace A015362.P503823788789396774
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A015560 n) (A282535 (n + 4))
+
+end
+
+end A015362.P503823788789396774
+
+/-! ## A015362.P17247414873888276077
+
+`A015758(n)%A282535(n+4)`
+-/
+
+namespace A015362.P17247414873888276077
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A015758 n) (A282535 (n + 4))
+
+end
+
+end A015362.P17247414873888276077
+
+/-! ## A015362.P16881328248292236403
+
+`A015956(n)%A282535(n+4)`
+-/
+
+namespace A015362.P16881328248292236403
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A015956 n) (A282535 (n + 4))
+
+end
+
+end A015362.P16881328248292236403
+
+/-! ## A015362.P15206016027960576942
+
+`A016022(n)%A282535(n+4)`
+-/
+
+namespace A015362.P15206016027960576942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A016022 n) (A282535 (n + 4))
+
+end
+
+end A015362.P15206016027960576942
 
 /-!
 # A015363: Gaussian binomial coefficient [ n,8 ] for q=-7.

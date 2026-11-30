@@ -5808,6 +5808,162 @@ def P3877264144749508134.Spec : Prop :=
 end A298485
 
 /-!
+# A298486: Square array T(n, k), n >= 0, k >= 0, read by antidiagonals upwards: T(n, k) = the (k+1)-th nonnegative number m such that n + m can be computed with carry in decimal base.
+
+The programs for A298486, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298486.P4522404766990797976
+
+`A374448(n)+A000007(A038207(n))`
+-/
+
+namespace A298486.P4522404766990797976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374448 n + A000007 (A038207 n).toNat
+
+end
+
+end A298486.P4522404766990797976
+
+/-! ## A298486.P5665855507873347789
+
+`A374448(n)+A000007(A376944(n))`
+-/
+
+namespace A298486.P5665855507873347789
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374448 n + A000007 (A376944 n).toNat
+
+end
+
+end A298486.P5665855507873347789
+
+/-! ## A298486.P11711204164520466327
+
+`A374448(n)%A062335(A216765(n+1))`
+-/
+
+namespace A298486.P11711204164520466327
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A374448 n) (A062335 (A216765 (n + 1)).toNat)
+
+end
+
+end A298486.P11711204164520466327
+
+/-! ## A298486.P12755425422393305441
+
+`A374448(n)-A000007(A038207(n))*A016782(n)`
+-/
+
+namespace A298486.P12755425422393305441
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374448 n - A000007 (A038207 n).toNat * A016782 n
+
+end
+
+end A298486.P12755425422393305441
+
+/-! ## A298486.P13585893941701745449
+
+`A374448(n)-A000007(A038207(n))*A109449(n)`
+-/
+
+namespace A298486.P13585893941701745449
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374448 n - A000007 (A038207 n).toNat * A109449 n
+
+end
+
+end A298486.P13585893941701745449
+
+/-! ## A298486.P950853531246618826
+
+`A374448(n)-A000007(A376944(n))*A005843(n)`
+-/
+
+namespace A298486.P950853531246618826
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374448 n - A000007 (A376944 n).toNat * A005843 n
+
+end
+
+end A298486.P950853531246618826
+
+/-! ## A298486.P10628666368252862090
+
+`A374448(n)-A000007(A376944(n))*A010892(n)`
+-/
+
+namespace A298486.P10628666368252862090
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374448 n - A000007 (A376944 n).toNat * A010892 n
+
+end
+
+end A298486.P10628666368252862090
+
+/-! ## A298486.P14662726740290805608
+
+`A374448(n)-A000007(A376944(n))*A022088(n)`
+-/
+
+namespace A298486.P14662726740290805608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374448 n - A000007 (A376944 n).toNat * A022088 n
+
+end
+
+end A298486.P14662726740290805608
+
+/-! ## A298486.P9728801368604085234
+
+`A374448(n)-A000007(A376944(n))*A063834(n)`
+-/
+
+namespace A298486.P9728801368604085234
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374448 n - A000007 (A376944 n).toNat * A063834 n
+
+end
+
+end A298486.P9728801368604085234
+
+/-! ## A298486.P1856392453386116819
+
+`A374448(n)-A000007(A376944(n))*A072636(n)`
+-/
+
+namespace A298486.P1856392453386116819
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A374448 n - A000007 (A376944 n).toNat * A072636 n
+
+end
+
+end A298486.P1856392453386116819
+
+/-!
 # A298488: Number of n X n 0..1 arrays with every element equal to 0, 1, 2, 4 or 7 king-move adjacent elements, with upper left element zero.
 
 The programs for A298488, there is no canonical definition to state claims against.

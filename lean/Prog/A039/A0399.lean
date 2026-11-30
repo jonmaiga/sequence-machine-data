@@ -3487,6 +3487,87 @@ end
 end A039927.P4482659681455427885
 
 /-!
+# A039928: Sum of first n terms of A_n (using absolute values of terms).
+
+The programs for A039928, there is no canonical definition to state claims against.
+-/
+
+/-! ## A039928.P6975899621307986652
+
+`A100543(n+1)%(A012807(n)+3)²`
+-/
+
+namespace A039928.P6975899621307986652
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A100543 (n + 1)) ((A012807 n + 3) ^ 2)
+
+end
+
+end A039928.P6975899621307986652
+
+/-! ## A039928.P7341487040285551195
+
+`A100543(n+1)+A000007(A108441(n))`
+-/
+
+namespace A039928.P7341487040285551195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100543 (n + 1) + A000007 (A108441 n).toNat
+
+end
+
+end A039928.P7341487040285551195
+
+/-! ## A039928.P18356459531634393244
+
+`A100543(n+1)%A222444(A048058(n))`
+-/
+
+namespace A039928.P18356459531634393244
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A100543 (n + 1)) (A222444 (A048058 n).toNat)
+
+end
+
+end A039928.P18356459531634393244
+
+/-! ## A039928.P7798648695904225751
+
+`C(A100543(n+1), A156581(A029355(n)))`
+-/
+
+namespace A039928.P7798648695904225751
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A100543 (n + 1)).toNat (A156581 (A029355 n).toNat).toNat
+
+end
+
+end A039928.P7798648695904225751
+
+/-! ## A039928.P4467760901483020811
+
+`A100543(n+1)+A000007(A243660(n+1))`
+-/
+
+namespace A039928.P4467760901483020811
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100543 (n + 1) + A000007 (A243660 (n + 1)).toNat
+
+end
+
+end A039928.P4467760901483020811
+
+/-!
 # A039929: Second column of Fibonacci Jabotinsky-triangle A039692.
 
 The programs for A039929, there is no canonical definition to state claims against.

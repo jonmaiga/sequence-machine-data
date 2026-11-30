@@ -14,6 +14,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -2006,6 +2007,182 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A115939.P15015846271128717918
+
+/-!
+# A115940: Pandigital (meaning every digit appears exactly once) triangular numbers.
+
+The programs for A115940, there is no canonical definition to state claims against.
+-/
+
+/-! ## A115940.P1728156974823039436
+
+`lcm(3, A241812(n+1))`
+-/
+
+namespace A115940.P1728156974823039436
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm 3 (A241812 (n + 1))
+
+end
+
+end A115940.P1728156974823039436
+
+/-! ## A115940.P156998738111224662
+
+`A241812(A296885(n+1))`
+-/
+
+namespace A115940.P156998738111224662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241812 (A296885 (n + 1)).toNat
+
+end
+
+end A115940.P156998738111224662
+
+/-! ## A115940.P6784525241957368444
+
+`char[A079692(n)]*A241812(n+1)`
+-/
+
+namespace A115940.P6784525241957368444
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079692 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) * A241812 (n + 1)
+
+end
+
+end A115940.P6784525241957368444
+
+/-! ## A115940.P13757336978644353263
+
+`A241812(n+1)+col(A025443(n))`
+-/
+
+namespace A115940.P13757336978644353263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241812 (n + 1) + (SequenceMachineLib.triCol (A025443 n).toNat : ℤ)
+
+end
+
+end A115940.P13757336978644353263
+
+/-! ## A115940.P7665374574687986170
+
+`or(col(A086017(n)), A241812(n+1))`
+-/
+
+namespace A115940.P7665374574687986170
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (SequenceMachineLib.triCol (A086017 n).toNat : ℤ) (A241812 (n + 1))
+
+end
+
+end A115940.P7665374574687986170
+
+/-! ## A115940.P2177419434942683352
+
+`A037913(n+1)!*A241812(n+1)`
+-/
+
+namespace A115940.P2177419434942683352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A037913 (n + 1)).toNat : ℤ) * A241812 (n + 1)
+
+end
+
+end A115940.P2177419434942683352
+
+/-! ## A115940.P5664562806728193855
+
+`A241812(n+1)+char[A025408(n+1)]`
+-/
+
+namespace A115940.P5664562806728193855
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025408 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241812 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A115940.P5664562806728193855
+
+/-! ## A115940.P2197573821850171086
+
+`A241812(n+1)+char[A133650(n+1)]`
+-/
+
+namespace A115940.P2197573821850171086
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133650 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241812 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A115940.P2197573821850171086
+
+/-! ## A115940.P5935063793936419794
+
+`A241812(n+1)+char[A147978(n+1)]`
+-/
+
+namespace A115940.P5935063793936419794
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147978 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241812 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A115940.P5935063793936419794
+
+/-! ## A115940.P16745880674373494895
+
+`A241812(n+1)+char[A173594(n+1)]`
+-/
+
+namespace A115940.P16745880674373494895
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173594 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A241812 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A115940.P16745880674373494895
 
 /-!
 # A115944: Number of partitions of n into distinct factorials.

@@ -99,6 +99,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -12641,6 +12642,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A164061.P3581505115523552185
+
+/-!
+# A164066: Number of partitions of n into Sophie Germain primes.
+
+The programs for A164066, there is no canonical definition to state claims against.
+-/
+
+/-! ## A164066.P4567220563674339865
+
+`A153881(A337023(n+1))+A053265(n+3)`
+-/
+
+namespace A164066.P4567220563674339865
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153881 (A337023 (n + 1)).toNat + A053265 (n + 3)
+
+end
+
+end A164066.P4567220563674339865
+
+/-! ## A164066.P5826600426023978288
+
+`A141213(A053265(n+3))-4`
+-/
+
+namespace A164066.P5826600426023978288
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141213 (A053265 (n + 3)).toNat - 4
+
+end
+
+end A164066.P5826600426023978288
+
+/-! ## A164066.P9330234229635775558
+
+`A057428(A079122(n+3))+A053265(n+3)`
+-/
+
+namespace A164066.P9330234229635775558
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057428 (A079122 (n + 3)).toNat + A053265 (n + 3)
+
+end
+
+end A164066.P9330234229635775558
+
+/-! ## A164066.P15048851151914694199
+
+`A053265(n+3)-A057427(A195091(n+4))`
+-/
+
+namespace A164066.P15048851151914694199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053265 (n + 3) - A057427 (A195091 (n + 4)).toNat
+
+end
+
+end A164066.P15048851151914694199
+
+/-! ## A164066.P11892914110520487801
+
+`A272437(A053265(n+3)%A064358(2*n+5))`
+-/
+
+namespace A164066.P11892914110520487801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272437 (Int.tmod (A053265 (n + 3)) (A064358 (2 * n + 5))).toNat
+
+end
+
+end A164066.P11892914110520487801
 
 /-!
 # A164067: Number of partitions of n into distinct Sophie Germain primes.

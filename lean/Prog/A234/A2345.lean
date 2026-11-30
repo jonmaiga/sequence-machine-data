@@ -66,6 +66,7 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
@@ -607,6 +608,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A234502.P1632654302989858641
+
+/-!
+# A234503: Number of ways to write n = k + m with k > 0 and m > 0 such that 3^(phi(k)/2 + phi(m)/12) + 2 is prime, where phi(.) is Euler's totient function.
+
+The programs for A234503, there is no canonical definition to state claims against.
+-/
+
+/-! ## A234503.P13760981611123807659
+
+`A236325(n+1)%A109317(n)`
+-/
+
+namespace A234503.P13760981611123807659
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A236325 (n + 1)) (A109317 n)
+
+end
+
+end A234503.P13760981611123807659
+
+/-! ## A234503.P9350836028089588145
+
+`A236325(n+1)+A215060(3*n+1)`
+-/
+
+namespace A234503.P9350836028089588145
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236325 (n + 1) + A215060 (3 * n + 1)
+
+end
+
+end A234503.P9350836028089588145
+
+/-! ## A234503.P1290923081225575541
+
+`A319998(A022168(n))+A236325(n+1)`
+-/
+
+namespace A234503.P1290923081225575541
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319998 (A022168 n).toNat + A236325 (n + 1)
+
+end
+
+end A234503.P1290923081225575541
+
+/-! ## A234503.P11782306055055068906
+
+`A236313(A033574(n))*A236325(n+1)`
+-/
+
+namespace A234503.P11782306055055068906
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236313 (A033574 n).toNat * A236325 (n + 1)
+
+end
+
+end A234503.P11782306055055068906
+
+/-! ## A234503.P14259615306037209834
+
+`A236325(n+1)^A007318(A094587(n))`
+-/
+
+namespace A234503.P14259615306037209834
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A236325 (n + 1) : ℚ) ^ (A007318 (A094587 n).toNat : ℤ)
+
+end
+
+end A234503.P14259615306037209834
 
 /-!
 # A234505: a(n) = 2*binomial(9*n+2,n)/(9*n+2).

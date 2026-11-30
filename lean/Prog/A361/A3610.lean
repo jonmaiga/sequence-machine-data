@@ -6154,6 +6154,147 @@ end
 end A361074.P17379321952828884124
 
 /-!
+# A361075: Products of exactly 7 distinct odd primes.
+
+The programs for A361075, there is no canonical definition to state claims against.
+-/
+
+/-! ## A361075.P4952044577867588328
+
+`A123322(n+1)/A324291(A023204(n+1))`
+-/
+
+namespace A361075.P4952044577867588328
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123322 (n + 1) : ℚ) / (A324291 (A023204 (n + 1)).toNat : ℚ)
+
+end
+
+end A361075.P4952044577867588328
+
+/-! ## A361075.P12438919860321054718
+
+`A123322(n+1)/A286324(A225648(3*n+4))`
+-/
+
+namespace A361075.P12438919860321054718
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123322 (n + 1) : ℚ) / (A286324 (A225648 (3 * n + 4)).toNat : ℚ)
+
+end
+
+end A361075.P12438919860321054718
+
+/-! ## A361075.P11348400191744380035
+
+`A123322(n+1)/A068068(A000040(3*n+5))`
+-/
+
+namespace A361075.P11348400191744380035
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123322 (n + 1) : ℚ) / (A068068 (A000040 (3 * n + 5)).toNat : ℚ)
+
+end
+
+end A361075.P11348400191744380035
+
+/-! ## A361075.P18082350798070178060
+
+`A123322(n+1)/A286324(A068228(n+1))`
+-/
+
+namespace A361075.P18082350798070178060
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123322 (n + 1) : ℚ) / (A286324 (A068228 (n + 1)).toNat : ℚ)
+
+end
+
+end A361075.P18082350798070178060
+
+/-! ## A361075.P18318265498104854471
+
+`A123322(n+1)/A001227(A001359(n+1))`
+-/
+
+namespace A361075.P18318265498104854471
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123322 (n + 1) : ℚ) / (A001227 (A001359 (n + 1)).toNat : ℚ)
+
+end
+
+end A361075.P18318265498104854471
+
+/-! ## A361075.P12558159827893105512
+
+`A123322(n+1)/A020639(A062880(3*(n+1)))`
+-/
+
+namespace A361075.P12558159827893105512
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123322 (n + 1) : ℚ) / (A020639 (A062880 (3 * (n + 1))).toNat : ℚ)
+
+end
+
+end A361075.P12558159827893105512
+
+/-! ## A361075.P10512308018698267070
+
+`A123322(n+1)/A324291(A246547(n+1))`
+-/
+
+namespace A361075.P10512308018698267070
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123322 (n + 1) : ℚ) / (A324291 (A246547 (n + 1)).toNat : ℚ)
+
+end
+
+end A361075.P10512308018698267070
+
+/-! ## A361075.P11358878493665673030
+
+`A123322(n+1)/A324309(A324315(n+1))`
+-/
+
+namespace A361075.P11358878493665673030
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123322 (n + 1) : ℚ) / (A324309 (A324315 (n + 1)).toNat : ℚ)
+
+end
+
+end A361075.P11358878493665673030
+
+/-! ## A361075.P9323339094063589109
+
+`A123322(n+1)/A324309(A324295(n+5))`
+-/
+
+namespace A361075.P9323339094063589109
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123322 (n + 1) : ℚ) / (A324309 (A324295 (n + 5)).toNat : ℚ)
+
+end
+
+end A361075.P9323339094063589109
+
+/-!
 # A361076: Array, read by ascending antidiagonals, whose n-th row consists of the powers of 2, if n = 1; of the primes of the form (2*n-1)*2^k+1, if they exist and n > 1; and of zeros otherwise.
 
 The programs for A361076, there is no canonical definition to state claims against.

@@ -22,6 +22,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
@@ -5839,6 +5840,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A329875.P11310054009097590337
+
+/-!
+# A329878: Numbers k such that k and psi(k) have the same set of prime divisors, where psi is the Dedekind psi function (A001615).
+
+The programs for A329878, there is no canonical definition to state claims against.
+-/
+
+/-! ## A329878.P15830690233320355826
+
+`A008458(A083854(n))+A000007(A119311(n+1))`
+-/
+
+namespace A329878.P15830690233320355826
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008458 (A083854 n).toNat + A000007 (A119311 (n + 1)).toNat
+
+end
+
+end A329878.P15830690233320355826
+
+/-! ## A329878.P437556101111221396
+
+`A073424(A142563(n+1))+A008458(A083854(n))`
+-/
+
+namespace A329878.P437556101111221396
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073424 (A142563 (n + 1)).toNat + A008458 (A083854 n).toNat
+
+end
+
+end A329878.P437556101111221396
+
+/-! ## A329878.P12010431039344103741
+
+`A008458(n*A008458(A083854(n)))/A008458(n)`
+-/
+
+namespace A329878.P12010431039344103741
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A008458 ((n : ℤ) * A008458 (A083854 n).toNat).toNat : ℚ) / (A008458 n : ℚ)
+
+end
+
+end A329878.P12010431039344103741
 
 /-!
 # A329880: Numbers k such that the sums of unitary and nonunitary divisors of k have the same set of prime divisors.

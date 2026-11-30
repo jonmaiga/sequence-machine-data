@@ -5607,6 +5607,42 @@ end
 end A030048.P6608705485037337046
 
 /-!
+# A030051: Numbers from the 290-theorem.
+
+The programs for A030051, there is no canonical definition to state claims against.
+-/
+
+/-! ## A030051.P4016199274346103934
+
+`A005117(A187947(n+1)^A254730(n))`
+-/
+
+namespace A030051.P4016199274346103934
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005117 (SequenceMachineLib.roundAway ((A187947 (n + 1) : ℚ) ^ (A254730 n : ℤ))).toNat
+
+end
+
+end A030051.P4016199274346103934
+
+/-! ## A030051.P9641255811234977320
+
+`A348506(A187947(n+1)^A254730(n))`
+-/
+
+namespace A030051.P9641255811234977320
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A348506 (SequenceMachineLib.roundAway ((A187947 (n + 1) : ℚ) ^ (A254730 n : ℤ))).toNat
+
+end
+
+end A030051.P9641255811234977320
+
+/-!
 # A030052: Smallest number whose n-th power is a sum of distinct smaller positive n-th powers.
 
 The programs for A030052, there is no canonical definition to state claims against.
@@ -9105,6 +9141,27 @@ def P16862392423187651567.Spec : Prop :=
 end A030076
 
 /-!
+# A030077: Take n equally spaced points on circle, connect them by a path with n-1 line segments; sequence gives number of distinct path lengths.
+
+The programs for A030077, there is no canonical definition to state claims against.
+-/
+
+/-! ## A030077.P13281132902646741251
+
+`A352568(A043316(n+1))`
+-/
+
+namespace A030077.P13281132902646741251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352568 (A043316 (n + 1)).toNat
+
+end
+
+end A030077.P13281132902646741251
+
+/-!
 # A030078: Cubes of primes.
 
 The programs for A030078, the canonical program `A030078.P13819432151207990454` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A030078 has offset 1).
@@ -10920,6 +10977,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A030083.P4879491233314239867
+
+/-!
+# A030084: Primes p such that all digits of p^3 appear in p.
+
+The programs for A030084, there is no canonical definition to state claims against.
+-/
+
+/-! ## A030084.P4041068109514348478
+
+`A030092(A004914(n+2))`
+-/
+
+namespace A030084.P4041068109514348478
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030092 (A004914 (n + 2)).toNat
+
+end
+
+end A030084.P4041068109514348478
+
+/-! ## A030084.P557540586834488457
+
+`A030092(n+1)^A287022(n)`
+-/
+
+namespace A030084.P557540586834488457
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A030092 (n + 1) : ℚ) ^ (A287022 n : ℤ)
+
+end
+
+end A030084.P557540586834488457
 
 /-!
 # A030085: Primes p such that digits of p appear in p^2 and p^3.

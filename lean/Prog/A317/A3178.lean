@@ -3230,7 +3230,7 @@ end A317840
 /-!
 # A317841: Möbius transform of A284013 (= n - A002487(n)), where A002487 is Stern's Diatomic sequence.
 
-The programs for A317841, the canonical program `A317841.P1605425394467167167` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317841 has offset 1).
+The programs for A317841, the canonical program `A317841.P1605425394467167167` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317841 has offset 1).
 
 The definition of A317841 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3239,7 +3239,7 @@ The definition of A317841 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000010(n+1)-A317839(n+1)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A317841

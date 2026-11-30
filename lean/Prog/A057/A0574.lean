@@ -308,6 +308,45 @@ end
 end A057415.P3972225331786651152
 
 /-!
+# A057417: Number of staircase polygons of area n with any number of (staircase polygon) holes on square lattice (not allowing rotations).
+
+The programs for A057417, there is no canonical definition to state claims against.
+-/
+
+/-! ## A057417.P10597088708461475765
+
+`A130891(A007902(n+2))`
+-/
+
+namespace A057417.P10597088708461475765
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130891 (A007902 (n + 2)).toNat
+
+end
+
+end A057417.P10597088708461475765
+
+/-! ## A057417.P14600156428540014454
+
+`A007902(∑[A340219(n)!])`
+-/
+
+namespace A057417.P14600156428540014454
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (A340219 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007902 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A057417.P14600156428540014454
+
+/-!
 # A057418: Number of n-celled free polyominoes with 1 hole.
 
 The programs for A057418, there is no canonical definition to state claims against.

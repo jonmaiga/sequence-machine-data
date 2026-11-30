@@ -3838,6 +3838,87 @@ end
 end A097322.P11872334764201170089
 
 /-!
+# A097323: One sixth of the unitary sociable numbers.
+
+The programs for A097323, there is no canonical definition to state claims against.
+-/
+
+/-! ## A097323.P15515047767339393750
+
+`floor(A000173(n+1)/6)`
+-/
+
+namespace A097323.P15515047767339393750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(A000173 (n + 1) : ℚ) / 6⌋
+
+end
+
+end A097323.P15515047767339393750
+
+/-! ## A097323.P4110872050716634208
+
+`A000173(A044914(n+1))/6`
+-/
+
+namespace A097323.P4110872050716634208
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000173 (A044914 (n + 1)).toNat : ℚ) / 6
+
+end
+
+end A097323.P4110872050716634208
+
+/-! ## A097323.P6447166307808374475
+
+`A000173(n+1)/A010171(A158740(n))`
+-/
+
+namespace A097323.P6447166307808374475
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000173 (n + 1) : ℚ) / (A010171 (A158740 n).toNat : ℚ)
+
+end
+
+end A097323.P6447166307808374475
+
+/-! ## A097323.P1852044057346857117
+
+`ceil(A000173(n+1)/6)%A000041(A161680(n+9))`
+-/
+
+namespace A097323.P1852044057346857117
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod ⌈(A000173 (n + 1) : ℚ) / 6⌉ (A000041 (A161680 (n + 9)).toNat)
+
+end
+
+end A097323.P1852044057346857117
+
+/-! ## A097323.P9949068792307934080
+
+`A000173(A077741(n+1))/6`
+-/
+
+namespace A097323.P9949068792307934080
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000173 (A077741 (n + 1)).toNat : ℚ) / 6
+
+end
+
+end A097323.P9949068792307934080
+
+/-!
 # A097325: Period 6: repeat [0, 1, 1, 1, 1, 1].
 
 The programs for A097325, the canonical program `A097325.P5219676720361603019` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A097325 has offset 0).

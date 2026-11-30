@@ -69,6 +69,7 @@ import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
+import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
@@ -8653,6 +8654,42 @@ def P16748620478605815901.Spec : Prop :=
 end A045058
 
 /-!
+# A045059: Numbers whose base-4 representation contains exactly four 0's and two 2's.
+
+The programs for A045059, there is no canonical definition to state claims against.
+-/
+
+/-! ## A045059.P17582057879869230980
+
+`A163241(A163241(A163241(A045083(n+1))))`
+-/
+
+namespace A045059.P17582057879869230980
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A163241 (A163241 (A163241 (A045083 (n + 1)).toNat).toNat).toNat
+
+end
+
+end A045059.P17582057879869230980
+
+/-! ## A045059.P9086584262415589227
+
+`A163241(A045083(n+1)%A096518(3*n+5))`
+-/
+
+namespace A045059.P9086584262415589227
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A163241 (Int.tmod (A045083 (n + 1)) (A096518 (3 * n + 5))).toNat
+
+end
+
+end A045059.P9086584262415589227
+
+/-!
 # A045060: Numbers whose base-4 representation contains exactly four 0's and three 2's.
 
 The programs for A045060, there is no canonical definition to state claims against.
@@ -11789,6 +11826,27 @@ theorem P11121397618110216211.correct : P11121397618110216211.Spec := by
   simp only [A045082, Nat.add_sub_cancel]
 
 end A045082
+
+/-!
+# A045083: Numbers whose base-4 representation contains exactly four 0's and two 3's.
+
+The programs for A045083, there is no canonical definition to state claims against.
+-/
+
+/-! ## A045083.P17920657123244824384
+
+`A163241(A163241(A163241(A045059(n+1))))`
+-/
+
+namespace A045083.P17920657123244824384
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A163241 (A163241 (A163241 (A045059 (n + 1)).toNat).toNat).toNat
+
+end
+
+end A045083.P17920657123244824384
 
 /-!
 # A045084: Numbers whose base-4 representation contains exactly four 0's and three 3's.

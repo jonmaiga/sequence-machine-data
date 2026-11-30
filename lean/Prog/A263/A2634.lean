@@ -440,6 +440,72 @@ end
 end A263406.P5284277926059449767
 
 /-!
+# A263410: Triangle read by rows: T(n>=2, k>=0) is the number of standard tableaux of size n whose shape contains k inversions.
+
+The programs for A263410, there is no canonical definition to state claims against.
+-/
+
+/-! ## A263410.P18104353714898546008
+
+`A167203(A132033(n+1)+1)`
+-/
+
+namespace A263410.P18104353714898546008
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167203 (A132033 (n + 1) + 1).toNat
+
+end
+
+end A263410.P18104353714898546008
+
+/-! ## A263410.P2683400494279984832
+
+`A167203(n+2)%A241490(n+5)`
+-/
+
+namespace A263410.P2683400494279984832
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A167203 (n + 2)) (A241490 (n + 5))
+
+end
+
+end A263410.P2683400494279984832
+
+/-! ## A263410.P3607289460830150252
+
+`A167203(n+2)+A000007(A232623(n))`
+-/
+
+namespace A263410.P3607289460830150252
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A167203 (n + 2) + A000007 (A232623 n).toNat
+
+end
+
+end A263410.P3607289460830150252
+
+/-! ## A263410.P3440731215738089046
+
+`A167203(n+2)%A167178(A261370(n))`
+-/
+
+namespace A263410.P3440731215738089046
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A167203 (n + 2)) (A167178 (A261370 n).toNat)
+
+end
+
+end A263410.P3440731215738089046
+
+/-!
 # A263411: "Shuffled bisection" of positive even and odd numbers, type 1 (see "Comments" for rules generating the sequence).
 
 The programs for A263411, there is no canonical definition to state claims against.
@@ -504,6 +570,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263413.P9731921010025337594
+
+/-!
+# A263414: Expansion of Product_{k>=1} 1/(1-x^(3*k+4))^k.
+
+The programs for A263414, there is no canonical definition to state claims against.
+-/
+
+/-! ## A263414.P4926307485010501556
+
+`A127841(Δ[n²])^A014963(n+2)²`
+-/
+
+namespace A263414.P4926307485010501556
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A127841 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) ^ (A014963 (n + 2) ^ 2 : ℤ)
+
+end
+
+end A263414.P4926307485010501556
+
+/-! ## A263414.P17924033217105122430
+
+`A127841(2*n+1)%A348885(2*n+5)`
+-/
+
+namespace A263414.P17924033217105122430
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A127841 (2 * n + 1)) (A348885 (2 * n + 5))
+
+end
+
+end A263414.P17924033217105122430
+
+/-! ## A263414.P16377351963496635763
+
+`A008966(A034386(n))*A127841(2*n+1)`
+-/
+
+namespace A263414.P16377351963496635763
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008966 (A034386 n).toNat * A127841 (2 * n + 1)
+
+end
+
+end A263414.P16377351963496635763
+
+/-! ## A263414.P11426376481549077759
+
+`A127841(2*n+1)^A287378(A307149(n))`
+-/
+
+namespace A263414.P11426376481549077759
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A127841 (2 * n + 1) : ℚ) ^ (A287378 (A307149 n).toNat : ℤ)
+
+end
+
+end A263414.P11426376481549077759
 
 /-!
 # A263415: Expansion of Product_{k>=1} 1/(1-x^(3*k+5))^k.

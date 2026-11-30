@@ -82,7 +82,6 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -709,6 +708,123 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A050705.P13727246436558986058
+
+/-!
+# A050706: Composites c that reach a prime after 2 iterations of c-> c+sum of prime factors of c.
+
+The programs for A050706, there is no canonical definition to state claims against.
+-/
+
+/-! ## A050706.P15396433642910497966
+
+`A095191(A048645(n+1)%A057874(n))`
+-/
+
+namespace A050706.P15396433642910497966
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095191 (Int.tmod (A048645 (n + 1)) (A057874 n)).toNat
+
+end
+
+end A050706.P15396433642910497966
+
+/-! ## A050706.P12503526493169569500
+
+`A095191(A048645(n+1))%A216378(n+5)`
+-/
+
+namespace A050706.P12503526493169569500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A095191 (A048645 (n + 1)).toNat) (A216378 (n + 5))
+
+end
+
+end A050706.P12503526493169569500
+
+/-!
+# A050711: Inserting a digit '1' between adjacent digits of n makes a prime.
+
+The programs for A050711, there is no canonical definition to state claims against.
+-/
+
+/-! ## A050711.P17017387182304463706
+
+`A118759(A331116(n+1))`
+-/
+
+namespace A050711.P17017387182304463706
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A331116 (n + 1)).toNat
+
+end
+
+end A050711.P17017387182304463706
+
+/-! ## A050711.P6005974981615055372
+
+`A000188(A331116(n+1)²)`
+-/
+
+namespace A050711.P6005974981615055372
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A331116 (n + 1) ^ 2).toNat
+
+end
+
+end A050711.P6005974981615055372
+
+/-! ## A050711.P12394992489062146660
+
+`A000194(A331116(n+1)²)`
+-/
+
+namespace A050711.P12394992489062146660
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A331116 (n + 1) ^ 2).toNat
+
+end
+
+end A050711.P12394992489062146660
+
+/-! ## A050711.P6013256703618540124
+
+`A000196(A331116(n+1)²)`
+-/
+
+namespace A050711.P6013256703618540124
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A331116 (n + 1) ^ 2).toNat
+
+end
+
+end A050711.P6013256703618540124
+
+/-! ## A050711.P7819217382057533848
+
+`A019554(A331116(n+1)²)`
+-/
+
+namespace A050711.P7819217382057533848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019554 (A331116 (n + 1) ^ 2).toNat
+
+end
+
+end A050711.P7819217382057533848
 
 /-!
 # A050712: Inserting a digit '2' between adjacent digits of n makes a prime.

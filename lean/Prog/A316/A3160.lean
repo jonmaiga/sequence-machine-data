@@ -30,6 +30,7 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -4685,6 +4686,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316084.P12064303815702619817
+
+/-!
+# A316085: Product_{k>=1} 1/(1 - a(k)*x^k) = Sum_{k>=0} (k*x)^k.
+
+The programs for A316085, there is no canonical definition to state claims against.
+-/
+
+/-! ## A316085.P3637340690132175452
+
+`A028310(or(A052590(n), A215143(n)))`
+-/
+
+namespace A316085.P3637340690132175452
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (Int.lor (A052590 n) (A215143 n)).toNat
+
+end
+
+end A316085.P3637340690132175452
 
 /-!
 # A316087: Expansion of 1/(1 + Sum_{k>=1} k^2 * x^k).

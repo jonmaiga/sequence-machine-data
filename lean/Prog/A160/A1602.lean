@@ -64,7 +64,6 @@ import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
-import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
@@ -1410,6 +1409,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A160227.P17739127027689338777
+
+/-!
+# A160229: Write Pi-3 in binary and report the number of ones in the first 10^n decimal places.
+
+The programs for A160229, there is no canonical definition to state claims against.
+-/
+
+/-! ## A160229.P12061070500809150576
+
+`A000027(A011557(n+1)-A160228(n+1))`
+-/
+
+namespace A160229.P12061070500809150576
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A011557 (n + 1) - A160228 (n + 1)).toNat
+
+end
+
+end A160229.P12061070500809150576
 
 /-!
 # A160230: a(n) = A004760(n+1)-A160217(n), n>=1.

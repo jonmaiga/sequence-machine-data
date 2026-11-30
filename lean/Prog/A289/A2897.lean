@@ -66,6 +66,7 @@ import Seq.B005.C000
 import Seq.B007.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
@@ -86,6 +87,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2167,6 +2169,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A289739.P16645825761711336503
+
+/-!
+# A289740: Prime powers P for which the number of modulo P residues among sums of three sixth powers is less than P.
+
+The programs for A289740, there is no canonical definition to state claims against.
+-/
+
+/-! ## A289740.P11712997324433358435
+
+`A289631(n+2)^A115518(A239550(n))`
+-/
+
+namespace A289740.P11712997324433358435
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A289631 (n + 2) : ℚ) ^ (A115518 (A239550 n).toNat : ℤ)
+
+end
+
+end A289740.P11712997324433358435
+
+/-! ## A289740.P4948329244365071939
+
+`A289631(n+2)%A391977(A042937(n))`
+-/
+
+namespace A289740.P4948329244365071939
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A289631 (n + 2)) (A391977 (A042937 n).toNat)
+
+end
+
+end A289740.P4948329244365071939
+
+/-! ## A289740.P3891866733971206573
+
+`A182665(A079379(n+1))*A289631(n+2)`
+-/
+
+namespace A289740.P3891866733971206573
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182665 (A079379 (n + 1)).toNat * A289631 (n + 2)
+
+end
+
+end A289740.P3891866733971206573
 
 /-!
 # A289741: a(n) = Kronecker symbol (-20/n).

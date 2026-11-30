@@ -470,6 +470,42 @@ end
 end A221407.P1419097284844542949
 
 /-!
+# A221408: T(n,k)=Number of nXk arrays of occupancy after each element stays put or moves to some horizontal or vertical neighbor, with every occupancy equal to zero or two.
+
+The programs for A221408, there is no canonical definition to state claims against.
+-/
+
+/-! ## A221408.P14554917153311542572
+
+`A295214(A000005(2^n))`
+-/
+
+namespace A221408.P14554917153311542572
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295214 (A000005 (2 ^ n)).toNat
+
+end
+
+end A221408.P14554917153311542572
+
+/-! ## A221408.P11165892344927785181
+
+`A056926(A295214(n+1)²)`
+-/
+
+namespace A221408.P11165892344927785181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A295214 (n + 1) ^ 2).toNat
+
+end
+
+end A221408.P11165892344927785181
+
+/-!
 # A221409: O.g.f. satisfies: A(x) = Sum_{n>=0} (n-1)^n * x^n * A(n*x)^n/n! * exp(-(n-1)*A(n*x)).
 
 The programs for A221409, there is no canonical definition to state claims against.

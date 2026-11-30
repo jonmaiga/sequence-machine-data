@@ -788,6 +788,42 @@ end
 end A177812.P11715587872203754746
 
 /-!
+# A177813: Numbers k such that k^3 divides 13^(k^2) + 1.
+
+The programs for A177813, there is no canonical definition to state claims against.
+-/
+
+/-! ## A177813.P9586572436854857283
+
+`A292338(A100793(n))`
+-/
+
+namespace A177813.P9586572436854857283
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292338 (A100793 n).toNat
+
+end
+
+end A177813.P9586572436854857283
+
+/-! ## A177813.P14613614438764752195
+
+`A265890(A181131(n))*A292338(n+1)`
+-/
+
+namespace A177813.P14613614438764752195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A265890 (A181131 n).toNat * A292338 (n + 1)
+
+end
+
+end A177813.P14613614438764752195
+
+/-!
 # A177814: Numbers k such that k^3 divides 14^(k^2) + 1.
 
 The programs for A177814, there is no canonical definition to state claims against.

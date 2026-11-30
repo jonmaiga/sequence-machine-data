@@ -5419,6 +5419,45 @@ def P4297196296326259064.Spec : Prop :=
 end A147631
 
 /-!
+# A147634: Number of permutations of 1..n with each sum of three adjacent terms unique.
+
+The programs for A147634, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147634.P12433681361651069117
+
+`A147899(∑[A060361(n)])`
+-/
+
+namespace A147634.P12433681361651069117
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060361 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147899 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A147634.P12433681361651069117
+
+/-! ## A147634.P6842266844577036385
+
+`A028310(A147899(n+1))`
+-/
+
+namespace A147634.P6842266844577036385
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A147899 (n + 1)).toNat
+
+end
+
+end A147634.P6842266844577036385
+
+/-!
 # A147638: The numbers B associated with the search for records in the ABC conjecture constrained as described in A147639.
 
 The programs for A147638, there is no canonical definition to state claims against.

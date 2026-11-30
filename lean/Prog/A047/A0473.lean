@@ -46,7 +46,7 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C006
 import Seq.Opaque.C013
-import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle

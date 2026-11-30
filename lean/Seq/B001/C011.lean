@@ -59,6 +59,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A258160.P13022287917085844497
+
+`8*A000032(n)`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A258160.P13022287917085844497
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  8 * A000032 n
+
+end
+
+end A258160.P13022287917085844497
+
+noncomputable section
+
+/-- A258160: a(n) = 8*Lucas(n).
+
+Offset 0, canonical program `A258160.P13022287917085844497`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `8*A000032(n)` (program `A258160.P13022287917085844497`, by `A258160.P13022287917085844497.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A258160 (n : ℕ) : ℤ :=
+  A258160.P13022287917085844497.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `8*A000032(n)` (program `A258160.P13022287917085844497`, by `A258160.P13022287917085844497.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A258160.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A258321.P821464100748566626
 
 `A000045(n)+n*A000032(n)`
@@ -4764,36 +4794,6 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000032(4*n+3)` (program `A288913.P14968980618822799758`, by `A288913.P14968980618822799758.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A288913.provenance : SequenceMachineLib.Provenance := .verified
-
-/-! ## A289278.P8161021984334222138
-
-`A005259(n)%(2*n+1)²`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A289278.P8161021984334222138
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005259 n) ((2 * n + 1) ^ 2 : ℤ)
-
-end
-
-end A289278.P8161021984334222138
-
-noncomputable section
-
-/-- A289278: a(n) = A005259(n) mod (2*n+1)^2.
-
-Offset 0, canonical program `A289278.P8161021984334222138`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A005259(n)%(2*n+1)²` (program `A289278.P8161021984334222138`, by `A289278.P8161021984334222138.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
-def A289278 (n : ℕ) : ℤ :=
-  A289278.P8161021984334222138.a n
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A005259(n)%(2*n+1)²` (program `A289278.P8161021984334222138`, by `A289278.P8161021984334222138.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
-def A289278.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A258331.P18294051999321372289
 

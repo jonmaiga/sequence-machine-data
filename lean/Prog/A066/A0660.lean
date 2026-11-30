@@ -34,6 +34,7 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C043
+import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
@@ -1030,6 +1031,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A066015.P16759809042817667730
+
+/-!
+# A066016: Highest minimal Hamming distance of any Type 4^Z self-dual code of length n over Z/4Z.
+
+The programs for A066016, there is no canonical definition to state claims against.
+-/
+
+/-! ## A066016.P15511708307552346615
+
+`A098069(A143265(n+1))/2`
+-/
+
+namespace A066016.P15511708307552346615
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A098069 (A143265 (n + 1)).toNat : ℚ) / 2
+
+end
+
+end A066016.P15511708307552346615
+
+/-! ## A066016.P12331039089616756947
+
+`A098069(A249817(n+1))/2`
+-/
+
+namespace A066016.P12331039089616756947
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A098069 (A249817 (n + 1)).toNat : ℚ) / 2
+
+end
+
+end A066016.P12331039089616756947
+
+/-! ## A066016.P9382235935032190240
+
+`A098069(n+1)/A000005(A083185(n+1))`
+-/
+
+namespace A066016.P9382235935032190240
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A098069 (n + 1) : ℚ) / (A000005 (A083185 (n + 1)).toNat : ℚ)
+
+end
+
+end A066016.P9382235935032190240
+
+/-! ## A066016.P10406923506095563146
+
+`A098069(n+1)/A053669(A098062(n+1))`
+-/
+
+namespace A066016.P10406923506095563146
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A098069 (n + 1) : ℚ) / (A053669 (A098062 (n + 1)).toNat : ℚ)
+
+end
+
+end A066016.P10406923506095563146
+
+/-! ## A066016.P13004241077278301227
+
+`A098069(n+1)/A000034(A277643(n))`
+-/
+
+namespace A066016.P13004241077278301227
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A098069 (n + 1) : ℚ) / (A000034 (A277643 n).toNat : ℚ)
+
+end
+
+end A066016.P13004241077278301227
 
 /-!
 # A066017: Number of inequivalent codes attaining highest minimal Hamming distance of any Type 4^Z self-dual code of length n over Z/4Z.
@@ -4975,6 +5057,63 @@ def P15291380356342877683.Spec : Prop :=
 end A066043
 
 /-!
+# A066044: Numbers k that are repdigits in more bases (smaller than k) than any smaller number.
+
+The programs for A066044, there is no canonical definition to state claims against.
+-/
+
+/-! ## A066044.P8401410698846125912
+
+`A066460(A037474(n))%A329383(8*n+13)`
+-/
+
+namespace A066044.P8401410698846125912
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A066460 (A037474 n).toNat) (A329383 (8 * n + 13))
+
+end
+
+end A066044.P8401410698846125912
+
+/-! ## A066044.P12604745348050994000
+
+`A066460(lt[A308823(n), A144215(n+4)+1])`
+-/
+
+namespace A066044.P12604745348050994000
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A308823 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A144215 (n + 4) + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066460 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
+
+end
+
+end A066044.P12604745348050994000
+
+/-! ## A066044.P4672712369017346135
+
+`A066460(A029964(n+1))`
+-/
+
+namespace A066044.P4672712369017346135
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066460 (A029964 (n + 1)).toNat
+
+end
+
+end A066044.P4672712369017346135
+
+/-!
 # A066045: Triangle T(n,k) defined by Sum_{1<=k<=n} T(n,k)*u^k*t^n/n! = exp(((1-t)*(1-t^2)*(1-t^3)...)^(-u)-1).
 
 The programs for A066045, there is no canonical definition to state claims against.
@@ -6582,6 +6721,51 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A066050.P2813740285460637509
+
+/-!
+# A066051: Maximal degree of an irreducible representation of the group of n X n signed permutation matrices.
+
+The programs for A066051, there is no canonical definition to state claims against.
+-/
+
+/-! ## A066051.P1749713995978070344
+
+`A056971(n+2)%p?[∑[2^n]]`
+-/
+
+namespace A066051.P1749713995978070344
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 ^ n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A056971 (n + 2)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A066051.P1749713995978070344
+
+/-! ## A066051.P14856148085056098972
+
+`A056971(A059442(∑[n]))`
+-/
+
+namespace A066051.P14856148085056098972
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056971 (A059442 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A066051.P14856148085056098972
 
 /-!
 # A066052: Number of permutations in the symmetric group S_n with order >= 3.

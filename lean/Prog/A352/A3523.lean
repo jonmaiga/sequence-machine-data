@@ -1435,6 +1435,90 @@ end
 end A352328.P5732990219637539185
 
 /-!
+# A352329: Squares in A030299.
+
+The programs for A352329, there is no canonical definition to state claims against.
+-/
+
+/-! ## A352329.P3659431587299903777
+
+`A353025(n+1)%A323536(n+1)`
+-/
+
+namespace A352329.P3659431587299903777
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A353025 (n + 1)) (A323536 (n + 1))
+
+end
+
+end A352329.P3659431587299903777
+
+/-! ## A352329.P15430755827592614496
+
+`A353025(n+1)+A010051(A063810(n+4))`
+-/
+
+namespace A352329.P15430755827592614496
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353025 (n + 1) + A010051 (A063810 (n + 4)).toNat
+
+end
+
+end A352329.P15430755827592614496
+
+/-! ## A352329.P3469176286891485636
+
+`A353625(record[A239139(n+1)])+A353025(n+1)`
+-/
+
+namespace A352329.P3469176286891485636
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239139 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353625 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat + A353025 (n + 1)
+
+end
+
+end A352329.P3469176286891485636
+
+/-! ## A352329.P248467360476403391
+
+`A353025(n+1)+A000010(A363909(n+1)+2)%2`
+-/
+
+namespace A352329.P248467360476403391
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353025 (n + 1) + Int.tmod (A000010 (A363909 (n + 1) + 2).toNat) 2
+
+end
+
+end A352329.P248467360476403391
+
+/-! ## A352329.P2889586739620615796
+
+`A353025(n+1)+C(A000027(n+1), A323536(n+1))`
+-/
+
+namespace A352329.P2889586739620615796
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353025 (n + 1) + (Nat.choose (A000027 (n + 1)).toNat (A323536 (n + 1)).toNat : ℤ)
+
+end
+
+end A352329.P2889586739620615796
+
+/-!
 # A352333: a(1) = 1. For n >= 2, a(n) is the number whose base a(n-1) + 1 digit values, written in base 10, are the terms from a(1) through a(n-1).
 
 The programs for A352333, there is no canonical definition to state claims against.

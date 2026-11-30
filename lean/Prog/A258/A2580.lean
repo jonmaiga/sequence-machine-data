@@ -107,6 +107,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -397,6 +398,217 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A258003.P3768129973177439639
+
+/-!
+# A258004: Capless binary boundary codes for holeless strictly non-overlapping polyhexes, only the maximal representative from each equivalence class obtained by rotating.
+
+The programs for A258004, there is no canonical definition to state claims against.
+-/
+
+/-! ## A258004.P18438631576240163273
+
+`min(A258014(n), A258014(n+1))`
+-/
+
+namespace A258004.P18438631576240163273
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  min (A258014 n) (A258014 (n + 1))
+
+end
+
+end A258004.P18438631576240163273
+
+/-! ## A258004.P155714648887005141
+
+`gcd(A051699(A163998(n+1)), A258014(n))`
+-/
+
+namespace A258004.P155714648887005141
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A051699 (A163998 (n + 1)).toNat) (A258014 n)
+
+end
+
+end A258004.P155714648887005141
+
+/-! ## A258004.P8422091141510460302
+
+`A089723(A066284(n+1))*A258014(n)`
+-/
+
+namespace A258004.P8422091141510460302
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089723 (A066284 (n + 1)).toNat * A258014 n
+
+end
+
+end A258004.P8422091141510460302
+
+/-! ## A258004.P1772688848976764293
+
+`A304820(A081702(3*n+2))+A258014(n)`
+-/
+
+namespace A258004.P1772688848976764293
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304820 (A081702 (3 * n + 2)).toNat + A258014 n
+
+end
+
+end A258004.P1772688848976764293
+
+/-! ## A258004.P16039376417676028312
+
+`A001221(A054819(3*n+5))*A258014(n)`
+-/
+
+namespace A258004.P16039376417676028312
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A054819 (3 * n + 5)).toNat * A258014 n
+
+end
+
+end A258004.P16039376417676028312
+
+/-! ## A258004.P16680906514700404766
+
+`A001221(A258039(3*n+1))*A258014(n)`
+-/
+
+namespace A258004.P16680906514700404766
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A258039 (3 * n + 1)).toNat * A258014 n
+
+end
+
+end A258004.P16680906514700404766
+
+/-! ## A258004.P10169900782196328507
+
+`A258014(n)%A098808(n)`
+-/
+
+namespace A258004.P10169900782196328507
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A258014 n) (A098808 n)
+
+end
+
+end A258004.P10169900782196328507
+
+/-! ## A258004.P2352790666681525058
+
+`A258014(n)%A003539(n)`
+-/
+
+namespace A258004.P2352790666681525058
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A258014 n) (A003539 n)
+
+end
+
+end A258004.P2352790666681525058
+
+/-! ## A258004.P15509492626155794872
+
+`char[A272573(3*(n+1))]*A258014(n)`
+-/
+
+namespace A258004.P15509492626155794872
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272573 (3 * (n + 1))
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) * A258014 n
+
+end
+
+end A258004.P15509492626155794872
+
+/-! ## A258004.P10037108389698938810
+
+`min(A258014(n), A258015(n))`
+-/
+
+namespace A258004.P10037108389698938810
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  min (A258014 n) (A258015 n)
+
+end
+
+end A258004.P10037108389698938810
+
+/-!
+# A258005: Capped binary boundary codes for holeless strictly non-overlapping polyhexes with bilateral symmetry, only the maximal representative from each equivalence class obtained by rotating.
+
+The programs for A258005, there is no canonical definition to state claims against.
+-/
+
+/-! ## A258005.P7857652675430262750
+
+`A136043(A025474(3*n+2))*A258015(n)`
+-/
+
+namespace A258005.P7857652675430262750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A136043 (A025474 (3 * n + 2)).toNat * A258015 n
+
+end
+
+end A258005.P7857652675430262750
+
+/-! ## A258005.P2653426048235002449
+
+`A000740(A284761(3*n+4))*A258015(n)`
+-/
+
+namespace A258005.P2653426048235002449
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000740 (A284761 (3 * n + 4)).toNat * A258015 n
+
+end
+
+end A258005.P2653426048235002449
+
+/-! ## A258005.P14851887696066628032
+
+`lcm(A257990(A257998(2*(n+2))), A258015(n))`
+-/
+
+namespace A258005.P14851887696066628032
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A257990 (A257998 (2 * (n + 2))).toNat) (A258015 n)
+
+end
+
+end A258005.P14851887696066628032
 
 /-!
 # A258006: First differences of A258202.
@@ -10870,6 +11082,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A258090.P13956625900436557220
+
+/-!
+# A258091: Smallest prime factor of 1+78557*2^n, cf. A258073.
+
+The programs for A258091, there is no canonical definition to state claims against.
+-/
+
+/-! ## A258091.P6941255709302692586
+
+`A244609(A077168(n)+5)`
+-/
+
+namespace A258091.P6941255709302692586
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A244609 (A077168 n + 5).toNat
+
+end
+
+end A258091.P6941255709302692586
+
+/-! ## A258091.P11121581344743212457
+
+`A244609(n+6)%A244575(n+1)`
+-/
+
+namespace A258091.P11121581344743212457
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A244609 (n + 6)) (A244575 (n + 1))
+
+end
+
+end A258091.P11121581344743212457
 
 /-!
 # A258092: Expansion of f(x, x^2) / psi(x)^3 in powers of x where psi(), f(, ) are Ramanujan theta functions.

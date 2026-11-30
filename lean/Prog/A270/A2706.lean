@@ -5510,6 +5510,111 @@ end
 end A270668.P15555259918637908534
 
 /-!
+# A270669: E.g.f.: Product_{k>=1} (1 + sinh(k*x^k)).
+
+The programs for A270669, there is no canonical definition to state claims against.
+-/
+
+/-! ## A270669.P2417217940017833421
+
+`A004151(A270670(n))`
+-/
+
+namespace A270669.P2417217940017833421
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A270670 n).toNat
+
+end
+
+end A270669.P2417217940017833421
+
+/-! ## A270669.P7632665054493246751
+
+`A023443(A270670(n)+1)`
+-/
+
+namespace A270669.P7632665054493246751
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A270670 n + 1).toNat
+
+end
+
+end A270669.P7632665054493246751
+
+/-!
+# A270671: Every even-ranked term is bigger than the two terms that surround it AND every even-ranked digit is bigger than the two digits that surround it. This is the lexicographically first such infinite sequence.
+
+The programs for A270671, there is no canonical definition to state claims against.
+-/
+
+/-! ## A270671.P1263600108837008896
+
+`A282650(A062399(n+1)+1)`
+-/
+
+namespace A270671.P1263600108837008896
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282650 (A062399 (n + 1) + 1).toNat
+
+end
+
+end A270671.P1263600108837008896
+
+/-! ## A270671.P10787482647805911833
+
+`C(A282650(n+2), A182857(n-∑{digits}[n, #]))`
+-/
+
+namespace A270671.P10787482647805911833
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A282650 (n + 2)).toNat (A182857 (n - ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum)).toNat
+
+end
+
+end A270671.P10787482647805911833
+
+/-! ## A270671.P14818155681744119146
+
+`A282650(n+2)+A000007(A103293(n))`
+-/
+
+namespace A270671.P14818155681744119146
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282650 (n + 2) + A000007 (A103293 n).toNat
+
+end
+
+end A270671.P14818155681744119146
+
+/-! ## A270671.P9553655127739511685
+
+`A010051(A020450(n+1))*A282650(n+2)`
+-/
+
+namespace A270671.P9553655127739511685
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A020450 (n + 1)).toNat * A282650 (n + 2)
+
+end
+
+end A270671.P9553655127739511685
+
+/-!
 # A270672: Löschian numbers (A003136) that are multiples of 3.
 
 The programs for A270672, the canonical program `A270672.P13724061172493999452` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A270672 has offset 1).

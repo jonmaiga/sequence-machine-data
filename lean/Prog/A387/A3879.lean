@@ -100,6 +100,30 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A387900: E.g.f. A(x) satisfies A(x) = exp( x * (1-x^2) * A(x)^2 ).
+
+The programs for A387900, there is no canonical definition to state claims against.
+-/
+
+/-! ## A387900.P6553604783458237131
+
+`∏{p}[A390269(n)², #]`
+-/
+
+namespace A387900.P6553604783458237131
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390269 n ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A387900.P6553604783458237131
+
+/-!
 # A387901: Powerful numbers with a squarefree kernel that is a product of the smallest primes.
 
 The programs for A387901, there is no canonical definition to state claims against.

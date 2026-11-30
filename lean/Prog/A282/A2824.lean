@@ -79,6 +79,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -5420,6 +5421,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A282448.P874826241757364276
+
+/-!
+# A282449: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 473", based on the 5-celled von Neumann neighborhood.
+
+The programs for A282449, there is no canonical definition to state claims against.
+-/
+
+/-! ## A282449.P7034707552840544229
+
+`A282608(n)^C(n, 6)!`
+-/
+
+namespace A282449.P7034707552840544229
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282608 n ^ Nat.factorial (Nat.choose n 6)
+
+end
+
+end A282449.P7034707552840544229
+
+/-! ## A282449.P9706199114118910974
+
+`A282608(A004890(n+1))`
+-/
+
+namespace A282449.P9706199114118910974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282608 (A004890 (n + 1)).toNat
+
+end
+
+end A282449.P9706199114118910974
 
 /-!
 # A282450: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 473", based on the 5-celled von Neumann neighborhood.

@@ -4332,6 +4332,57 @@ end
 end A268168.P10437223387809991831
 
 /-!
+# A268169: T(n,k)=Number of nXk 0..3 arrays with every repeated value in every row and column one larger mod 4 than the previous repeated value, and upper left element zero.
+
+The programs for A268169, there is no canonical definition to state claims against.
+-/
+
+/-! ## A268169.P17536610202087222150
+
+`A002265(A267933(n+1))%A153138(n+1)`
+-/
+
+namespace A268169.P17536610202087222150
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A002265 (A267933 (n + 1)).toNat) (A153138 (n + 1))
+
+end
+
+end A268169.P17536610202087222150
+
+/-! ## A268169.P14564136619676418955
+
+`A002265(A267933(n+1)+A164555(n)^10)`
+-/
+
+namespace A268169.P14564136619676418955
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002265 (A267933 (n + 1) + A164555 n ^ 10).toNat
+
+end
+
+end A268169.P14564136619676418955
+
+/-! ## A268169.P7914341636744054833
+
+`A002265(A267933(n+1)^A103376(n+1))`
+-/
+
+namespace A268169.P7914341636744054833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002265 (SequenceMachineLib.roundAway ((A267933 (n + 1) : ℚ) ^ (A103376 (n + 1) : ℤ))).toNat
+
+end
+
+end A268169.P7914341636744054833
+
+/-!
 # A268170: E.g.f. A(x) satisfies: A(x) = exp( Integral B(x) dx ) such that B(x) = exp(1+x - exp(x)) * exp( Integral A(x) dx ), where the constant of integration is zero.
 
 The programs for A268170, there is no canonical definition to state claims against.

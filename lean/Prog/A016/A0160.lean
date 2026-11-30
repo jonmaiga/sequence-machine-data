@@ -10501,6 +10501,171 @@ def P4123641271632123219.Spec : Prop :=
 end A016075
 
 /-!
+# A016076: Inverse of 2067th cyclotomic polynomial.
+
+The programs for A016076, there is no canonical definition to state claims against.
+-/
+
+/-! ## A016076.P4261210419428024395
+
+`A016310(n)*A305008(A132710(n))`
+-/
+
+namespace A016076.P4261210419428024395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016310 n * A305008 (A132710 n).toNat
+
+end
+
+end A016076.P4261210419428024395
+
+/-! ## A016076.P17148043488583159806
+
+`A016310(n)+A000007(A246786(n+1))`
+-/
+
+namespace A016076.P17148043488583159806
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016310 n + A000007 (A246786 (n + 1)).toNat
+
+end
+
+end A016076.P17148043488583159806
+
+/-! ## A016076.P16237587673348282030
+
+`A016310(n)+A000007(A028263(2*(n+2)))`
+-/
+
+namespace A016076.P16237587673348282030
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016310 n + A000007 (A028263 (2 * (n + 2))).toNat
+
+end
+
+end A016076.P16237587673348282030
+
+/-! ## A016076.P3726511983558260341
+
+`A016310(n)^A006562(A136057(3*n+4))`
+-/
+
+namespace A016076.P3726511983558260341
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016310 n : ℚ) ^ (A006562 (A136057 (3 * n + 4)).toNat : ℤ)
+
+end
+
+end A016076.P3726511983558260341
+
+/-! ## A016076.P4455913904014800330
+
+`A016310(n)^A056610(∏{p}[A246786(n+1), #])`
+-/
+
+namespace A016076.P4455913904014800330
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246786 (n + 1)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016310 n : ℚ) ^ (A056610 (∏ p ∈ Nat.primeFactors (f1 n).natAbs, p) : ℤ)
+
+end
+
+end A016076.P4455913904014800330
+
+/-! ## A016076.P2463686299926428445
+
+`A016310(n)^A070858(ceil(A246786(n+1)/2)+1)`
+-/
+
+namespace A016076.P2463686299926428445
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016310 n : ℚ) ^ (A070858 (⌈(A246786 (n + 1) : ℚ) / 2⌉ + 1).toNat : ℤ)
+
+end
+
+end A016076.P2463686299926428445
+
+/-! ## A016076.P16249934764583087781
+
+`A016310(n)^∑[A246786(n+1)-A335294(n+1)]`
+-/
+
+namespace A016076.P16249934764583087781
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246786 (n + 1) - A335294 (n + 1)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016310 n : ℚ) ^ (∑ j ∈ Finset.range (n + 1), f1 j : ℤ)
+
+end
+
+end A016076.P16249934764583087781
+
+/-! ## A016076.P3111665698051120946
+
+`A016310(n)*A110112(A243830(n))`
+-/
+
+namespace A016076.P3111665698051120946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016310 n * A110112 (A243830 n).toNat
+
+end
+
+end A016076.P3111665698051120946
+
+/-! ## A016076.P5134450808737957441
+
+`A016310(n)^A224511(A179787(n+1))`
+-/
+
+namespace A016076.P5134450808737957441
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016310 n : ℚ) ^ (A224511 (A179787 (n + 1)).toNat : ℤ)
+
+end
+
+end A016076.P5134450808737957441
+
+/-! ## A016076.P4357407574850246484
+
+`A016310(n)*A025527(Δ[A246786(n+1)])`
+-/
+
+namespace A016076.P4357407574850246484
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246786 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016310 n * A025527 (f1 (n + 1) - f1 n).toNat
+
+end
+
+end A016076.P4357407574850246484
+
+/-!
 # A016077: Inverse of 2068th cyclotomic polynomial.
 
 The programs for A016077, there is no canonical definition to state claims against.

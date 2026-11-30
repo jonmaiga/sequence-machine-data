@@ -5249,6 +5249,27 @@ end
 end A172353.P6174793511392983237
 
 /-!
+# A172355: Triangle t(n,k) read by rows: generalized Padovan factorial ratios c(n)/(c(k)*c(n-k)) where c are partial products of a generalized Padovan sequence with multiplier m=5.
+
+The programs for A172355, there is no canonical definition to state claims against.
+-/
+
+/-! ## A172355.P6722184750856349307
+
+`A033042(A010048(n))%A274582(3*(n+1))`
+-/
+
+namespace A172355.P6722184750856349307
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A033042 (A010048 n).toNat) (A274582 (3 * (n + 1)))
+
+end
+
+end A172355.P6722184750856349307
+
+/-!
 # A172356: Triangle T(n, k) = round( c(n)/(c(k)*c(n-k)) ), where c(n) = Product_{j=1..n} A078012(j+3), read by rows.
 
 The programs for A172356, there is no canonical definition to state claims against.

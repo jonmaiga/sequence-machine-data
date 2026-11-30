@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
+import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -95,6 +96,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -5856,6 +5858,27 @@ def P12464380690289573104.Spec : Prop :=
 end A181543
 
 /-!
+# A181544: Triangle in which the g.f. for row n is [Sum_{k>=0} C(n+k-1,k)^3*x^k]*(1-x)^(3n+1), read by rows of k=0..2n terms.
+
+The programs for A181544, there is no canonical definition to state claims against.
+-/
+
+/-! ## A181544.P13428634355420954592
+
+`A089869(A034870(n)*A324960(n))`
+-/
+
+namespace A181544.P13428634355420954592
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089869 (A034870 n * A324960 n).toNat
+
+end
+
+end A181544.P13428634355420954592
+
+/-!
 # A181545: G.f.: A(x) = Sum_{n>=0} (3n)!/(n!)^3 * x^(3n)/(1-x-x^2)^(3n+1).
 
 The programs for A181545, the canonical program `A181545.P4729416051166107136` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181545 has offset 0).
@@ -11429,6 +11452,190 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A181588.P5920850748101848030
+
+/-!
+# A181590: Least value of n such that |P(n) - 1/e| < 10^(-i), i=1,2,3... . P(n)=floor(n!/e + 1/2)/n! is the probability of a random permutation on n objects be a derangement.
+
+The programs for A181590, there is no canonical definition to state claims against.
+-/
+
+/-! ## A181590.P3078406305000434485
+
+`A243293(n+1)%61`
+-/
+
+namespace A181590.P3078406305000434485
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A243293 (n + 1)) 61
+
+end
+
+end A181590.P3078406305000434485
+
+/-! ## A181590.P11506945061528034233
+
+`and(A127229(n+5), A243293(n+1))`
+-/
+
+namespace A181590.P11506945061528034233
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A127229 (n + 5)) (A243293 (n + 1))
+
+end
+
+end A181590.P11506945061528034233
+
+/-! ## A181590.P14239019097244075607
+
+`A243293(n+1)+char[A131573(n+1)]`
+-/
+
+namespace A181590.P14239019097244075607
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131573 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243293 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A181590.P14239019097244075607
+
+/-! ## A181590.P7777181329123244686
+
+`A243293(n+1)+char[A319042(n+2)]`
+-/
+
+namespace A181590.P7777181329123244686
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319042 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243293 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A181590.P7777181329123244686
+
+/-! ## A181590.P18084556601596992027
+
+`A243293(n+1)+char[A302088(n+4)]`
+-/
+
+namespace A181590.P18084556601596992027
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302088 (n + 4)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243293 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A181590.P18084556601596992027
+
+/-! ## A181590.P10734913432200792693
+
+`or(char[A016754(n+1)], A243293(n+1))`
+-/
+
+namespace A181590.P10734913432200792693
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016754 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A243293 (n + 1))
+
+end
+
+end A181590.P10734913432200792693
+
+/-! ## A181590.P15605076677984408306
+
+`A243293(n+1)+char[A024024(2*(n+2))]`
+-/
+
+namespace A181590.P15605076677984408306
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A024024 (2 * (n + 2))
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243293 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A181590.P15605076677984408306
+
+/-! ## A181590.P2417772481020159314
+
+`A243293(n+1)+char[A122736(3*n+4)]`
+-/
+
+namespace A181590.P2417772481020159314
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122736 (3 * n + 4)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243293 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A181590.P2417772481020159314
+
+/-! ## A181590.P2074722332410407636
+
+`or(char[A002378(3*n+4)], A243293(n+1))`
+-/
+
+namespace A181590.P2074722332410407636
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002378 (3 * n + 4)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A243293 (n + 1))
+
+end
+
+end A181590.P2074722332410407636
+
+/-! ## A181590.P4950681032557723146
+
+`A243293(n+1)+A026801(A243296(3*(n+1)))`
+-/
+
+namespace A181590.P4950681032557723146
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243293 (n + 1) + A026801 (A243296 (3 * (n + 1))).toNat
+
+end
+
+end A181590.P4950681032557723146
 
 /-!
 # A181591: a(n) = binomial(bigOmega(n),omega(n)), where omega = A001221 and bigOmega = A001222.

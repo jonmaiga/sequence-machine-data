@@ -99,7 +99,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -5187,6 +5186,67 @@ def P10733933100869683966.Spec : Prop :=
   ∀ n, (P10733933100869683966.a n : ℤ) = A049441 (n + 1)
 
 end A049441
+
+/-!
+# A049442: Numbers n such that sum of first n consecutive prime numbers is pandigital (includes all 10 digits exactly once).
+
+The programs for A049442, there is no canonical definition to state claims against.
+-/
+
+/-! ## A049442.P2612000270171017666
+
+`A228468(A005496(n))`
+-/
+
+namespace A049442.P2612000270171017666
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228468 (A005496 n).toNat
+
+end
+
+end A049442.P2612000270171017666
+
+/-!
+# A049443: Numbers n such that sum of consecutive primes to p is pandigital (includes all 10 digits exactly once).
+
+The programs for A049443, there is no canonical definition to state claims against.
+-/
+
+/-! ## A049443.P16580547237058436626
+
+`A228473(n+1)+char[17]`
+-/
+
+namespace A049443.P16580547237058436626
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  17
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228473 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A049443.P16580547237058436626
+
+/-! ## A049443.P11947949439980122616
+
+`A228473(A005496(n))`
+-/
+
+namespace A049443.P11947949439980122616
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228473 (A005496 n).toNat
+
+end
+
+end A049443.P11947949439980122616
 
 /-!
 # A049444: Generalized Stirling number triangle of first kind read by rows: T(n, k) = [x^k] Product_{m=1..n} (x - m - r), with r = 1.

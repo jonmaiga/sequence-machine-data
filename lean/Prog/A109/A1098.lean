@@ -7551,6 +7551,45 @@ end
 end A109878.P2593269625065499196
 
 /-!
+# A109879: Numbers n such that n and its digit reversal R(n) both are difference of positive cubes.
+
+The programs for A109879, there is no canonical definition to state claims against.
+-/
+
+/-! ## A109879.P7544639328365644024
+
+`∏{p}[A109880(n+2)², #]`
+-/
+
+namespace A109879.P7544639328365644024
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109880 (n + 2) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A109879.P7544639328365644024
+
+/-! ## A109879.P13139839825583035871
+
+`A109880(A100793(n)+1)`
+-/
+
+namespace A109879.P13139839825583035871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109880 (A100793 n + 1).toNat
+
+end
+
+end A109879.P13139839825583035871
+
+/-!
 # A109880: Numbers k such that k and its digit reversal both are difference of successive cubes.
 
 The programs for A109880, there is no canonical definition to state claims against.

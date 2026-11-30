@@ -5285,6 +5285,72 @@ end
 end A106442.P13806919100665518713
 
 /-!
+# A106443: Exponent-recursed cross-domain bijection from GF(2)[X] to N. Position of A106456(n) in A075166.
+
+The programs for A106443, there is no canonical definition to state claims against.
+-/
+
+/-! ## A106443.P17017822231100017635
+
+`A106445(n*A032548(n+1))`
+-/
+
+namespace A106443.P17017822231100017635
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106445 ((n : ℤ) * A032548 (n + 1)).toNat
+
+end
+
+end A106443.P17017822231100017635
+
+/-! ## A106443.P7537713891160330846
+
+`A106445(n)%A330070(n+1)`
+-/
+
+namespace A106443.P7537713891160330846
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A106445 n) (A330070 (n + 1))
+
+end
+
+end A106443.P7537713891160330846
+
+/-! ## A106443.P2634188534073483318
+
+`A106445(n)+val(A157429(n+1)+1, 2)`
+-/
+
+namespace A106443.P2634188534073483318
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106445 n + (SequenceMachineLib.valuation (A157429 (n + 1) + 1).toNat 2 : ℤ)
+
+end
+
+end A106443.P2634188534073483318
+
+/-! ## A106443.P8317877974977992608
+
+`A106445(n)+A000007(A055372(n))`
+-/
+
+namespace A106443.P8317877974977992608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106445 n + A000007 (A055372 n).toNat
+
+end
+
+end A106443.P8317877974977992608
+
+/-!
 # A106444: Exponent-recursed cross-domain bijection from N to GF(2)[X]. Variant of A091202 and A106442.
 
 The programs for A106444, there is no canonical definition to state claims against.

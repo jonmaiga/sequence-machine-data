@@ -15,6 +15,7 @@ import Seq.B000.C015
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C029
@@ -2239,6 +2240,156 @@ end
 end A368132.P3335408901670942767
 
 /-!
+# A368133: a(1,2,3) = 1,2,3; let j = a(n-1), M(n) = Product_{i = 1..n-2} { p a distinct prime: p | a(i), gcd(p, j) = 1 }. For n > 3, a(n) is the least novel multiple of M(n) if M(n) > 1; otherwise a(n) is the least novel multiple of A053669(j), the smallest prime which does not divide j.
+
+The programs for A368133, there is no canonical definition to state claims against.
+-/
+
+/-! ## A368133.P10496876499272517875
+
+`A362855(n+1)%(n+9)²`
+-/
+
+namespace A368133.P10496876499272517875
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A362855 (n + 1)) ((n + 9) ^ 2 : ℤ)
+
+end
+
+end A368133.P10496876499272517875
+
+/-! ## A368133.P8308997006526871483
+
+`A362855(A130446(n+1))`
+-/
+
+namespace A368133.P8308997006526871483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362855 (A130446 (n + 1)).toNat
+
+end
+
+end A368133.P8308997006526871483
+
+/-! ## A368133.P12793958787770560999
+
+`A362855(n+1)+char[A006960(n)]`
+-/
+
+namespace A368133.P12793958787770560999
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006960 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362855 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A368133.P12793958787770560999
+
+/-! ## A368133.P18436946568663977998
+
+`A362855(n+1)+char[A070797(n+1)]`
+-/
+
+namespace A368133.P18436946568663977998
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070797 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362855 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A368133.P18436946568663977998
+
+/-! ## A368133.P17605645339711507908
+
+`A362855(n+1)+char[A094612(n+1)]`
+-/
+
+namespace A368133.P17605645339711507908
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094612 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362855 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A368133.P17605645339711507908
+
+/-! ## A368133.P12259996105420657505
+
+`A362855(n+1)+char[A105992(n+1)]`
+-/
+
+namespace A368133.P12259996105420657505
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105992 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362855 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A368133.P12259996105420657505
+
+/-! ## A368133.P13788986464191130960
+
+`A362855(n+1)+char[A157120(n+1)]`
+-/
+
+namespace A368133.P13788986464191130960
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157120 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362855 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A368133.P13788986464191130960
+
+/-! ## A368133.P18221053393446012857
+
+`A362855(n+1)+char[A371558(n+2)]`
+-/
+
+namespace A368133.P18221053393446012857
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A371558 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362855 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A368133.P18221053393446012857
+
+/-!
 # A368134: Characteristic numbers of Markov triples in the binary tree A368546.
 
 The programs for A368134, there is no canonical definition to state claims against.
@@ -2826,6 +2977,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A368160.P5977531860416649383
+
+/-!
+# A368161: a(n) = least perfect power m that is the sum of n consecutive perfect powers, or -1 if m does not exist.
+
+The programs for A368161, there is no canonical definition to state claims against.
+-/
+
+/-! ## A368161.P256727984451152547
+
+`A115510((A115511(3*n+1)*A321648(3*n+4))²)`
+-/
+
+namespace A368161.P256727984451152547
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115510 ((A115511 (3 * n + 1) * A321648 (3 * n + 4)) ^ 2).toNat
+
+end
+
+end A368161.P256727984451152547
 
 /-!
 # A368164: Number of nondeterministic Dyck bridges of length 2*n.

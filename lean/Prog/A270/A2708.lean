@@ -87,6 +87,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -4017,6 +4018,75 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A270834.P5646511243383657988
+
+/-!
+# A270835: a(n) = smallest k such that A004431(n) +/ - k are both positive squares.
+
+The programs for A270835, there is no canonical definition to state claims against.
+-/
+
+/-! ## A270835.P10329911210043004991
+
+`A272063(A076084(n+1))`
+-/
+
+namespace A270835.P10329911210043004991
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272063 (A076084 (n + 1)).toNat
+
+end
+
+end A270835.P10329911210043004991
+
+/-! ## A270835.P4092646500360152141
+
+`A272063(n+1)%p?[A272087(n)]`
+-/
+
+namespace A270835.P4092646500360152141
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272087 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A272063 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A270835.P4092646500360152141
+
+/-! ## A270835.P4213812908597139193
+
+`A272063(n+1)+A000007(A000285(n))`
+-/
+
+namespace A270835.P4213812908597139193
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272063 (n + 1) + A000007 (A000285 n).toNat
+
+end
+
+end A270835.P4213812908597139193
+
+/-! ## A270835.P16353503806291227822
+
+`A001221(A272075(n+1))*A272063(n+1)`
+-/
+
+namespace A270835.P16353503806291227822
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A272075 (n + 1)).toNat * A272063 (n + 1)
+
+end
+
+end A270835.P16353503806291227822
 
 /-!
 # A270836: Numbers k such that sigma(k-1) - phi(k-1) = (3*k-5)/2.

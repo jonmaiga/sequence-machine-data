@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C004
 import Seq.B000.C005
+import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
@@ -72,6 +73,7 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -93,6 +95,60 @@ import Seq.Opaque.C023
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A147900: Number of permutations of floor(i*3/2), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147900, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147900.P16266509853934549419
+
+`A147908(n-∑{digits}[n, #]+n+1)`
+-/
+
+namespace A147900.P16266509853934549419
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147908 ((n : ℤ) - ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) + (n + 1 : ℤ)).toNat
+
+end
+
+end A147900.P16266509853934549419
+
+/-! ## A147900.P1080172032882446700
+
+`A000027(A147908(n+1))`
+-/
+
+namespace A147900.P1080172032882446700
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A147908 (n + 1)).toNat
+
+end
+
+end A147900.P1080172032882446700
+
+/-! ## A147900.P7405212110952750534
+
+`A147908(n+1)%A129220(n)²`
+-/
+
+namespace A147900.P7405212110952750534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A147908 (n + 1)) (A129220 n ^ 2)
+
+end
+
+end A147900.P7405212110952750534
 
 /-!
 # A147901: Number of permutations of floor(i*5/2), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
@@ -137,6 +193,138 @@ end
 end A147901.P14403578880407307107
 
 /-!
+# A147902: Number of permutations of floor(i*5/4), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147902, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147902.P5513334321847541230
+
+`A147910(n-∑{digits}[n, #]+n+1)`
+-/
+
+namespace A147902.P5513334321847541230
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147910 ((n : ℤ) - ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) + (n + 1 : ℤ)).toNat
+
+end
+
+end A147902.P5513334321847541230
+
+/-! ## A147902.P3429995239354209968
+
+`A000027(A147910(n+1))`
+-/
+
+namespace A147902.P3429995239354209968
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A147910 (n + 1)).toNat
+
+end
+
+end A147902.P3429995239354209968
+
+/-!
+# A147903: Number of permutations of floor(i*7/4), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147903, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147903.P3549597103941157813
+
+`A147912(n-∑{digits}[n, #]+n+1)`
+-/
+
+namespace A147903.P3549597103941157813
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147912 ((n : ℤ) - ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) + (n + 1 : ℤ)).toNat
+
+end
+
+end A147903.P3549597103941157813
+
+/-! ## A147903.P18444269901342607603
+
+`A147912(n+1)%A129220(n)²`
+-/
+
+namespace A147903.P18444269901342607603
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A147912 (n + 1)) (A129220 n ^ 2)
+
+end
+
+end A147903.P18444269901342607603
+
+/-!
+# A147904: Number of permutations of floor(i*7/6), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147904, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147904.P15945591825506670549
+
+`A147913(n-∑{digits}[n, #]+n+1)`
+-/
+
+namespace A147904.P15945591825506670549
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147913 ((n : ℤ) - ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) + (n + 1 : ℤ)).toNat
+
+end
+
+end A147904.P15945591825506670549
+
+/-! ## A147904.P7092690387028949767
+
+`A000027(A147913(n+1))`
+-/
+
+namespace A147904.P7092690387028949767
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A147913 (n + 1)).toNat
+
+end
+
+end A147904.P7092690387028949767
+
+/-! ## A147904.P2203883350113717924
+
+`A147913(n+1)%A129220(n)²`
+-/
+
+namespace A147904.P2203883350113717924
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A147913 (n + 1)) (A129220 n ^ 2)
+
+end
+
+end A147904.P2203883350113717924
+
+/-!
 # A147905: Number of permutations of floor(i*8/5), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
 
 The programs for A147905, there is no canonical definition to state claims against.
@@ -156,6 +344,105 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147905.P1686569115564858617
+
+/-!
+# A147906: Number of permutations of floor(i*9/5), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147906, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147906.P5680920500523305573
+
+`A147915(n+1)%p?[p?[n²+2]+n+1]`
+-/
+
+namespace A147906.P5680920500523305573
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2 + 2
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  f2 (SequenceMachineLib.nth (fun j => (f2 j).Prime) n) + (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A147915 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A147906.P5680920500523305573
+
+/-! ## A147906.P12634946814479087289
+
+`A000027(A147915(n+1))`
+-/
+
+namespace A147906.P12634946814479087289
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A147915 (n + 1)).toNat
+
+end
+
+end A147906.P12634946814479087289
+
+/-! ## A147906.P18446633699688403326
+
+`A147915(A002998(n)+1)`
+-/
+
+namespace A147906.P18446633699688403326
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147915 (A002998 n + 1).toNat
+
+end
+
+end A147906.P18446633699688403326
+
+/-!
+# A147907: Number of permutations of floor(i*9/8), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147907, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147907.P17628123364158393275
+
+`A147916(∑[n-∏{digits}[n, #]+1])`
+-/
+
+namespace A147907.P17628123364158393275
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - ((((SequenceMachineLib.digits10 (f2 n)).map fun (x : ℕ) => x).prod : ℕ) : ℤ) + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147916 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A147907.P17628123364158393275
+
+/-! ## A147907.P1541815792308038992
+
+`A000027(A147916(n+1))`
+-/
+
+namespace A147907.P1541815792308038992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A147916 (n + 1)).toNat
+
+end
+
+end A147907.P1541815792308038992
 
 /-!
 # A147917: Number of permutations of floor(i*4/3), i=0..n-1, with all sums of two adjacent terms unique.
@@ -356,6 +643,48 @@ end
 end A147925.P17819759431081591384
 
 /-!
+# A147926: Number of permutations of floor(i*5/3), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
+
+The programs for A147926, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147926.P15861196462180423857
+
+`A147944(((n+1)/∏{p}[n+1, #^val(n+1, #²)])^((n+1)/∏{p}[n+1, #]))`
+-/
+
+namespace A147926.P15861196462180423857
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147944 (SequenceMachineLib.roundAway (((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p ^ SequenceMachineLib.valuation (n + 1) (p ^ 2) : ℕ) : ℚ) : ℝ) ^ ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), p : ℕ) : ℚ) : ℝ))).toNat
+
+end
+
+end A147926.P15861196462180423857
+
+/-! ## A147926.P11409513476423535190
+
+`A028310(A147935(n+1))`
+-/
+
+namespace A147926.P11409513476423535190
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A147935 (n + 1)).toNat
+
+end
+
+end A147926.P11409513476423535190
+
+/-!
 # A147927: Number of permutations of floor(i*6/5), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
 
 The programs for A147927, there is no canonical definition to state claims against.
@@ -401,6 +730,99 @@ end
 end A147928.P15205397929191607553
 
 /-!
+# A147929: Number of permutations of floor(i*7/5), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
+
+The programs for A147929, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147929.P16636206999426796381
+
+`A147947(n+1)%p?[2^n-1]`
+-/
+
+namespace A147929.P16636206999426796381
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A147947 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A147929.P16636206999426796381
+
+/-! ## A147929.P5784303461386194960
+
+`A147938(A065639(n+1))`
+-/
+
+namespace A147929.P5784303461386194960
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147938 (A065639 (n + 1)).toNat
+
+end
+
+end A147929.P5784303461386194960
+
+/-! ## A147929.P190817511197014126
+
+`A236851(A147938(n+1))`
+-/
+
+namespace A147929.P190817511197014126
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236851 (A147938 (n + 1)).toNat
+
+end
+
+end A147929.P190817511197014126
+
+/-!
+# A147930: Number of permutations of floor(i*8/3), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
+
+The programs for A147930, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147930.P6862423698014057452
+
+`A147948(∑[(8^val(n+1, 8))²])`
+-/
+
+namespace A147930.P6862423698014057452
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (8 ^ SequenceMachineLib.valuation (n + 1) 8) ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147948 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A147930.P6862423698014057452
+
+/-! ## A147930.P6488308700645523256
+
+`A028310(A147939(n+1))`
+-/
+
+namespace A147930.P6488308700645523256
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A147939 (n + 1)).toNat
+
+end
+
+end A147930.P6488308700645523256
+
+/-!
 # A147931: Number of permutations of floor(i*8/7), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
 
 The programs for A147931, there is no canonical definition to state claims against.
@@ -443,6 +865,69 @@ end
 end A147931.P15522937599938454775
 
 /-!
+# A147932: Number of permutations of floor(i*9/4), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
+
+The programs for A147932, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147932.P4458313409760971105
+
+`A147941(n+1)%p?[∑[2^n]]`
+-/
+
+namespace A147932.P4458313409760971105
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 ^ n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A147941 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A147932.P4458313409760971105
+
+/-! ## A147932.P6783537119871912739
+
+`A147950(n+1)%p?[2^n-1]`
+-/
+
+namespace A147932.P6783537119871912739
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A147950 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A147932.P6783537119871912739
+
+/-! ## A147932.P1933573188780741972
+
+`A147941(C(2^n, ∑{digits}[n, floor(#/7)])+n)`
+-/
+
+namespace A147932.P1933573188780741972
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147941 (Nat.choose (2 ^ n) ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => ⌊(x : ℚ) / 7⌋).sum.toNat + n)
+
+end
+
+end A147932.P1933573188780741972
+
+/-!
 # A147933: Number of permutations of floor(i*9/7), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
 
 The programs for A147933, there is no canonical definition to state claims against.
@@ -467,6 +952,81 @@ end
 end A147933.P4860730838614246742
 
 /-!
+# A147934: Number of permutations of floor(i*4/3), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147934, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147934.P245127296904507317
+
+`A147943(Δ[n²]-dr(n))`
+-/
+
+namespace A147934.P245127296904507317
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147943 ((f1 (n + 1) : ℤ) - (f1 n : ℤ) - (SequenceMachineLib.digitalRoot (n : ℤ) : ℤ)).toNat
+
+end
+
+end A147934.P245127296904507317
+
+/-! ## A147934.P9604607892741542565
+
+`A000027(A147943(n+1))`
+-/
+
+namespace A147934.P9604607892741542565
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A147943 (n + 1)).toNat
+
+end
+
+end A147934.P9604607892741542565
+
+/-!
+# A147935: Number of permutations of floor(i*5/3), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147935, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147935.P9662744734214228440
+
+`A147944(A034710(n+1))`
+-/
+
+namespace A147935.P9662744734214228440
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147944 (A034710 (n + 1)).toNat
+
+end
+
+end A147935.P9662744734214228440
+
+/-! ## A147935.P6125327362043915903
+
+`A052410(A147944(n+1))`
+-/
+
+namespace A147935.P6125327362043915903
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052410 (A147944 (n + 1)).toNat
+
+end
+
+end A147935.P6125327362043915903
+
+/-!
 # A147936: Number of permutations of floor(i*6/5), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
 
 The programs for A147936, there is no canonical definition to state claims against.
@@ -489,6 +1049,102 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147936.P12140188086407908970
+
+/-!
+# A147937: Number of permutations of floor(i*7/3), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147937, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147937.P4176294250229254504
+
+`A147946(record[A048379(n)])`
+-/
+
+namespace A147937.P4176294250229254504
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048379 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147946 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+
+end
+
+end A147937.P4176294250229254504
+
+/-! ## A147937.P10532765132253307365
+
+`A000027(A147946(n+1))`
+-/
+
+namespace A147937.P10532765132253307365
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A147946 (n + 1)).toNat
+
+end
+
+end A147937.P10532765132253307365
+
+/-!
+# A147938: Number of permutations of floor(i*7/5), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147938, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147938.P4439174588400205605
+
+`A147947(Δ[n²]-dr(n))`
+-/
+
+namespace A147938.P4439174588400205605
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147947 ((f1 (n + 1) : ℤ) - (f1 n : ℤ) - (SequenceMachineLib.digitalRoot (n : ℤ) : ℤ)).toNat
+
+end
+
+end A147938.P4439174588400205605
+
+/-! ## A147938.P154556605861926553
+
+`A147947(n+1)%∑[n+2]!`
+-/
+
+namespace A147938.P154556605861926553
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A147947 (n + 1)) (Nat.factorial (∑ j ∈ Finset.range (n + 1), f1 j) : ℤ)
+
+end
+
+end A147938.P154556605861926553
+
+/-! ## A147938.P8409826459749512792
+
+`A000027(A147947(n+1))`
+-/
+
+namespace A147938.P8409826459749512792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A147947 (n + 1)).toNat
+
+end
+
+end A147938.P8409826459749512792
 
 /-!
 # A147939: Number of permutations of floor(i*8/3), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
@@ -534,6 +1190,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A147940.P11204861394170994014
+
+/-!
+# A147941: Number of permutations of floor(i*9/4), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
+
+The programs for A147941, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147941.P3924488206410087598
+
+`A147950(A199344(n))`
+-/
+
+namespace A147941.P3924488206410087598
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147950 (A199344 n).toNat
+
+end
+
+end A147941.P3924488206410087598
+
+/-! ## A147941.P11865642936095304550
+
+`A000027(A147950(n+1))`
+-/
+
+namespace A147941.P11865642936095304550
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A147950 (n + 1)).toNat
+
+end
+
+end A147941.P11865642936095304550
 
 /-!
 # A147942: Number of permutations of floor(i*9/7), i=0..n-1, with all sums of 2 through 4 adjacent terms respectively unique.
@@ -6764,6 +7456,42 @@ def P3688906005186738210.Spec : Prop :=
   ∀ n, P3688906005186738210.a n = A147993 (n + 1)
 
 end A147993
+
+/-!
+# A147994: Gray code base 4 applied to Hofstadter's(A005185 Hofstadter Q - sequence): a(n)=GrayCode[Hofstadter[n] - 1, 4].
+
+The programs for A147994, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147994.P11630908123556021169
+
+`A003188(A008683(A201848(n+1))+A005185(n+1))`
+-/
+
+namespace A147994.P11630908123556021169
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003188 (A008683 (A201848 (n + 1)).toNat + A005185 (n + 1)).toNat
+
+end
+
+end A147994.P11630908123556021169
+
+/-! ## A147994.P13628550018460638033
+
+`A003188(A008683(A100698(n+1))+A005185(n+1))`
+-/
+
+namespace A147994.P13628550018460638033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003188 (A008683 (A100698 (n + 1)).toNat + A005185 (n + 1)).toNat
+
+end
+
+end A147994.P13628550018460638033
 
 /-!
 # A147995: Array of N X N grid hopping "almost-walk", read by antidiagonals.

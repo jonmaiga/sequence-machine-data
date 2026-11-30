@@ -81,7 +81,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -4158,6 +4157,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A386772.P14790468576197565354
+
+/-!
+# A386776: Number of divisors d of n such that d^d == d^n (mod n).
+
+The programs for A386776, there is no canonical definition to state claims against.
+-/
+
+/-! ## A386776.P17553429451142646557
+
+`A237591(∏{e}[n+1, 2*#+1])%A078866(n+1)`
+-/
+
+namespace A386776.P17553429451142646557
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A237591 (∏ p ∈ Nat.primeFactors (f1 n), (2 * Nat.factorization (f1 n) p + 1))) (A078866 (n + 1))
+
+end
+
+end A386776.P17553429451142646557
+
+/-! ## A386776.P16283928605968576615
+
+`A237591(A048691(n+1))%A078866(n+1)`
+-/
+
+namespace A386776.P16283928605968576615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A237591 (A048691 (n + 1)).toNat) (A078866 (n + 1))
+
+end
+
+end A386776.P16283928605968576615
+
+/-! ## A386776.P4392867135654123376
+
+`A237591(A048691(n+1)%A229323(n+1))`
+-/
+
+namespace A386776.P4392867135654123376
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A237591 (Int.tmod (A048691 (n + 1)) (A229323 (n + 1))).toNat
+
+end
+
+end A386776.P4392867135654123376
+
+/-! ## A386776.P8472803099434744984
+
+`A265690(A285573(n+1)%A078866(n+1))`
+-/
+
+namespace A386776.P8472803099434744984
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A265690 (Int.tmod (A285573 (n + 1)) (A078866 (n + 1))).toNat
+
+end
+
+end A386776.P8472803099434744984
+
+/-! ## A386776.P14885260249301619001
+
+`A265690(A285573(n+1))%A229323(n+1)`
+-/
+
+namespace A386776.P14885260249301619001
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A265690 (A285573 (n + 1)).toNat) (A229323 (n + 1))
+
+end
+
+end A386776.P14885260249301619001
 
 /-!
 # A386777: a(n) = n^2*sigma_6(n).

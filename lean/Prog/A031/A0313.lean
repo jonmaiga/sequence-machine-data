@@ -92,11 +92,11 @@ import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -1424,6 +1424,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A031310.P9242508212805095543
+
+/-!
+# A031311: a(n)=least k such that base 10 representation of n begins at s(k), where s=A031310.
+
+The programs for A031311, there is no canonical definition to state claims against.
+-/
+
+/-! ## A031311.P4360327268868277379
+
+`A229186(A061601(n+1))%A235175(n+1)`
+-/
+
+namespace A031311.P4360327268868277379
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A229186 (A061601 (n + 1)).toNat) (A235175 (n + 1))
+
+end
+
+end A031311.P4360327268868277379
+
+/-! ## A031311.P15373935876701810639
+
+`A229186(A061601(n+1))%A064262(A003215(n))`
+-/
+
+namespace A031311.P15373935876701810639
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A229186 (A061601 (n + 1)).toNat) (A064262 (A003215 n).toNat)
+
+end
+
+end A031311.P15373935876701810639
+
+/-! ## A031311.P5515003745312451994
+
+`A359546(A077806(n+1))+A229186(A061601(n+1))`
+-/
+
+namespace A031311.P5515003745312451994
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359546 (A077806 (n + 1)).toNat + A229186 (A061601 (n + 1)).toNat
+
+end
+
+end A031311.P5515003745312451994
+
+/-! ## A031311.P8070911463923662928
+
+`A229186(A061601(n+1)%A185128(n+1))`
+-/
+
+namespace A031311.P8070911463923662928
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A229186 (Int.tmod (A061601 (n + 1)) (A185128 (n + 1))).toNat
+
+end
+
+end A031311.P8070911463923662928
+
+/-! ## A031311.P15130245289439423574
+
+`A229186(A061601(n+1))+A112526(A034708(3*(n+1)))`
+-/
+
+namespace A031311.P15130245289439423574
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A229186 (A061601 (n + 1)).toNat + A112526 (A034708 (3 * (n + 1))).toNat
+
+end
+
+end A031311.P15130245289439423574
 
 /-!
 # A031312: Successive digits of odd numbers.

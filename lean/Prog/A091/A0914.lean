@@ -93,6 +93,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -5177,6 +5178,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091450.P2880087407227026658
+
+/-!
+# A091451: Array T(n,k) read by antidiagonals: (row 0)=squares, (row 1)={numbers m for which the simple continued fraction (CF) of sqrt(m) has period length 1}; once (row n) is defined, let (row n+1) begin with the least positive integer not already in a row and let the rest of (row n+1) be the other m's for which CF(sqrt(m)) has the same period length.
+
+The programs for A091451, there is no canonical definition to state claims against.
+-/
+
+/-! ## A091451.P11823175831705472050
+
+`A091452(A243833(n)+A038722(n+1))`
+-/
+
+namespace A091451.P11823175831705472050
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A091452 (A243833 n + A038722 (n + 1)).toNat
+
+end
+
+end A091451.P11823175831705472050
+
+/-! ## A091451.P16066603888405019250
+
+`A091452(A038722(n+1))%A336262(n+1)`
+-/
+
+namespace A091451.P16066603888405019250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A091452 (A038722 (n + 1)).toNat) (A336262 (n + 1))
+
+end
+
+end A091451.P16066603888405019250
+
+/-! ## A091451.P13399651451946430659
+
+`A091452(A038722(n+1))%A219039(n+1)`
+-/
+
+namespace A091451.P13399651451946430659
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A091452 (A038722 (n + 1)).toNat) (A219039 (n + 1))
+
+end
+
+end A091451.P13399651451946430659
 
 /-!
 # A091452: Transpose of array in A091451 associated with period lengths of square roots of positive integers.

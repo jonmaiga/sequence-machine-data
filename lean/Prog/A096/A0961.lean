@@ -107,6 +107,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -305,6 +306,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A096104.P5960337350119962210
+
+/-!
+# A096106: Numbers such that every digit is a multiple of the digit to its right.
+
+The programs for A096106, there is no canonical definition to state claims against.
+-/
+
+/-! ## A096106.P8554257267427601189
+
+`A354081(n+1)%A352316(n+1)`
+-/
+
+namespace A096106.P8554257267427601189
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A354081 (n + 1)) (A352316 (n + 1))
+
+end
+
+end A096106.P8554257267427601189
+
+/-! ## A096106.P1272437314026606760
+
+`and(A117060(n+2), A354081(n+1))`
+-/
+
+namespace A096106.P1272437314026606760
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A117060 (n + 2)) (A354081 (n + 1))
+
+end
+
+end A096106.P1272437314026606760
+
+/-! ## A096106.P9854102196567410338
+
+`A354081(n+1)+A000007(A143632(n))`
+-/
+
+namespace A096106.P9854102196567410338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354081 (n + 1) + A000007 (A143632 n).toNat
+
+end
+
+end A096106.P9854102196567410338
+
+/-! ## A096106.P12547496032746272187
+
+`A354081(n+1)+A000007(A293724(n))`
+-/
+
+namespace A096106.P12547496032746272187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354081 (n + 1) + A000007 (A293724 n).toNat
+
+end
+
+end A096106.P12547496032746272187
+
+/-! ## A096106.P2242964400108869181
+
+`A057427(A217030(n+5))*A354081(n+1)`
+-/
+
+namespace A096106.P2242964400108869181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A217030 (n + 5)).toNat * A354081 (n + 1)
+
+end
+
+end A096106.P2242964400108869181
 
 /-!
 # A096107: Triangle read by rows: row n lists cubic residues modulo n.

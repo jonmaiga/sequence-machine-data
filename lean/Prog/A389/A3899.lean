@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7651,6 +7652,78 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A389986.P13434484276919639023
+
+/-!
+# A389987: E.g.f. A(x) satisfies A(x) = exp(x * (1+x^3)^2 * A(x)).
+
+The programs for A389987, there is no canonical definition to state claims against.
+-/
+
+/-! ## A389987.P6774568377230205217
+
+`A390184(A303164(n+1))`
+-/
+
+namespace A389987.P6774568377230205217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390184 (A303164 (n + 1)).toNat
+
+end
+
+end A389987.P6774568377230205217
+
+/-! ## A389987.P8653742116139889569
+
+`A390184(n)%A390200(n+2)`
+-/
+
+namespace A389987.P8653742116139889569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A390184 n) (A390200 (n + 2))
+
+end
+
+end A389987.P8653742116139889569
+
+/-!
+# A389988: E.g.f. A(x) satisfies A(x) = exp(x * (1+x^3)^3 * A(x)).
+
+The programs for A389988, there is no canonical definition to state claims against.
+-/
+
+/-! ## A389988.P8202648374616006177
+
+`A390185(n+A398438(n)*T(n-1,k+1))` with `a(0)=1`
+-/
+
+namespace A389988.P8202648374616006177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A390185 ((n : ℤ) + A398438 n * SequenceMachineLib.triUpRight a n).toNat
+
+end
+
+end A389988.P8202648374616006177
+
+/-! ## A389988.P2426515241526726506
+
+`A390185(n)+A010051(A002295(n))`
+-/
+
+namespace A389988.P2426515241526726506
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390185 n + A010051 (A002295 n).toNat
+
+end
+
+end A389988.P2426515241526726506
 
 /-!
 # A389989: a(n) = 3^n - 2^n - 2*n - 1, n > 1; a(0)=a(1)=0.

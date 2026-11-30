@@ -93,6 +93,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1727,6 +1728,45 @@ def P5180051984716993351.Spec : Prop :=
   ∀ n, P5180051984716993351.a n = A090532 (n + 1)
 
 end A090532
+
+/-!
+# A090534: Least n-digit prime in which every two-digit string is also a prime, or 0 if no such number exists. (n-1 two-digit string primes occur.)
+
+The programs for A090534, there is no canonical definition to state claims against.
+-/
+
+/-! ## A090534.P676972049179102393
+
+`∑{d}[A384873(n+1), #]-1`
+-/
+
+namespace A090534.P676972049179102393
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384873 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∑ d ∈ Nat.divisors (f1 n).natAbs, d : ℕ) : ℤ) - 1
+
+end
+
+end A090534.P676972049179102393
+
+/-! ## A090534.P4435176721287385787
+
+`A384873(A038106(n+1)+1)`
+-/
+
+namespace A090534.P4435176721287385787
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384873 (A038106 (n + 1) + 1).toNat
+
+end
+
+end A090534.P4435176721287385787
 
 /-!
 # A090535: Least n-digit prime using digit 7 once and rest all 1, or 0 if no such prime exists.

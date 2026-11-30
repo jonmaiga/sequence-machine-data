@@ -51,6 +51,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -58,12 +59,13 @@ import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2951,6 +2953,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197459.P17375849099421845991
+
+/-!
+# A197460: Number of one-sided poly-[3.6.3.6]-tiles (holes allowed) with n cells (division into rhombi is significant).
+
+The programs for A197460, there is no canonical definition to state claims against.
+-/
+
+/-! ## A197460.P5578708463583872800
+
+`A395867(A154701(n+1)+1)`
+-/
+
+namespace A197460.P5578708463583872800
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A395867 (A154701 (n + 1) + 1).toNat
+
+end
+
+end A197460.P5578708463583872800
+
+/-! ## A197460.P10396215798761934653
+
+`A395867(n+2)%A330579(3*n+2)`
+-/
+
+namespace A197460.P10396215798761934653
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A395867 (n + 2)) (A330579 (3 * n + 2))
+
+end
+
+end A197460.P10396215798761934653
 
 /-!
 # A197461: Number of fixed poly-[3.6.3.6]-tiles (holes allowed) with n cells (division into rhombi is significant).

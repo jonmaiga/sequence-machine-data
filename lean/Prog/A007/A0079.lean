@@ -21566,6 +21566,42 @@ end
 end A007991.P6525284403511459114
 
 /-!
+# A007992: Augmented amicable pairs (smaller member of each pair).
+
+The programs for A007992, there is no canonical definition to state claims against.
+-/
+
+/-! ## A007992.P2874198083635217842
+
+`A281265(A083964(n+1))`
+-/
+
+namespace A007992.P2874198083635217842
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281265 (A083964 (n + 1)).toNat
+
+end
+
+end A007992.P2874198083635217842
+
+/-! ## A007992.P755437167978766276
+
+`A281265(2*n+1)%A005276(A003503(n+1))`
+-/
+
+namespace A007992.P755437167978766276
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A281265 (2 * n + 1)) (A005276 (A003503 (n + 1)).toNat)
+
+end
+
+end A007992.P755437167978766276
+
+/-!
 # A007993: Poincaré series [or Poincare series] of Lie algebra associated with a certain braid group.
 
 The programs for A007993, the canonical program `A007993.P5200342048077932814` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A007993 has offset 1).

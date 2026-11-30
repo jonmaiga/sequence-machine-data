@@ -8,6 +8,7 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
+import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -99,6 +100,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -6012,6 +6014,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A272258.P3400781236121922040
+
+/-!
+# A272259: Irregular triangle read by rows: Row n >= 32 gives the smallest square loop, i.e., lexicographically earliest circular permutation of length n such that any two adjacent numbers sum to a perfect square.
+
+The programs for A272259, there is no canonical definition to state claims against.
+-/
+
+/-! ## A272259.P17267133723573774753
+
+`A112663(n)/A329314(A354777(2*(n+2)))`
+-/
+
+namespace A272259.P17267133723573774753
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A112663 n : ℚ) / (A329314 (A354777 (2 * (n + 2))).toNat : ℚ)
+
+end
+
+end A272259.P17267133723573774753
+
+/-! ## A272259.P8520492785122983662
+
+`A112663(n)%A040462(A348614(n+1))`
+-/
+
+namespace A272259.P8520492785122983662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A112663 n) (A040462 (A348614 (n + 1)).toNat)
+
+end
+
+end A272259.P8520492785122983662
+
+/-! ## A272259.P6240712363648818086
+
+`A109626(A000217(2*(n+2)))*A112663(n)`
+-/
+
+namespace A272259.P6240712363648818086
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109626 (A000217 (2 * (n + 2))).toNat * A112663 n
+
+end
+
+end A272259.P6240712363648818086
+
+/-! ## A272259.P8817698825144094488
+
+`lcm(A112663(n), A123271(n+2))`
+-/
+
+namespace A272259.P8817698825144094488
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A112663 n) (A123271 (n + 2))
+
+end
+
+end A272259.P8817698825144094488
+
+/-! ## A272259.P15651375044456809974
+
+`A038548(A133958(n+1))*A112663(n)`
+-/
+
+namespace A272259.P15651375044456809974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038548 (A133958 (n + 1)).toNat * A112663 n
+
+end
+
+end A272259.P15651375044456809974
 
 /-!
 # A272260: Numbers that cause an infinite loop in Conway's PRIMEGAME.

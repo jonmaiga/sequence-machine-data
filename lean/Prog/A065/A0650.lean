@@ -5738,6 +5738,12 @@ namespace A065043
 def P4384255585642996150.Spec : Prop :=
   ∀ n, P4384255585642996150.a n = A065043 (n + 1)
 
+theorem P4384255585642996150.correct : P4384255585642996150.Spec := by
+  intro n
+  simp only [A065043, Nat.add_sub_cancel, A065043.P4384255585642996150.a, A065043.P15027714353296076488.a, A007421, A007421.P6096517627125049268.a, A358750, A358750.P15552411444014869718.a, A358752, A358752.P5898709040952930086.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A353494, A353494.P1731275669607245434.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A369669, A369669.P5620005508573429478.a, A003415, A003415.P13310047267010681054.f1, A003415.P13310047267010681054.a, A068346, A068346.P16736836852944168196.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A065043
 
 /-! ## A065043.P18298074322552414777
@@ -12991,6 +12997,45 @@ def P1368683565078743488.Spec : Prop :=
   ∀ n, P1368683565078743488.a n = A065091 (n + 1)
 
 end A065091
+
+/-!
+# A065092: Primes with property that when written in base two complementing any single bit yields a composite number.
+
+The programs for A065092, there is no canonical definition to state claims against.
+-/
+
+/-! ## A065092.P13023519673770599947
+
+`A137985(∑[A186995(3*n+4)%3])`
+-/
+
+namespace A065092.P13023519673770599947
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A186995 (3 * n + 4)) 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137985 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A065092.P13023519673770599947
+
+/-! ## A065092.P5115535894745114530
+
+`A137985(A098572(n+1))%A274345(2*n+3)`
+-/
+
+namespace A065092.P5115535894745114530
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A137985 (A098572 (n + 1)).toNat) (A274345 (2 * n + 3))
+
+end
+
+end A065092.P5115535894745114530
 
 /-!
 # A065093: Convolution of A000010 with itself.

@@ -98,6 +98,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -7126,6 +7127,42 @@ def P7937481522397239259.Spec : Prop :=
 end A376562
 
 /-!
+# A376563: E.g.f. satisfies A(x) = exp( x*A(x) / (1 - x^3*A(x)^3) ).
+
+The programs for A376563, there is no canonical definition to state claims against.
+-/
+
+/-! ## A376563.P14112646967127286367
+
+`A000027(A376565(n))`
+-/
+
+namespace A376563.P14112646967127286367
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A376565 n).toNat
+
+end
+
+end A376563.P14112646967127286367
+
+/-! ## A376563.P4192430372894437524
+
+`A376565(A051903(6^n))`
+-/
+
+namespace A376563.P4192430372894437524
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376565 (A051903 (6 ^ n)).toNat
+
+end
+
+end A376563.P4192430372894437524
+
+/-!
 # A376564: E.g.f. satisfies A(x) = exp( x*A(x) * (1 + x^2*A(x)^2) ).
 
 The programs for A376564, there is no canonical definition to state claims against.
@@ -8083,6 +8120,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A376577.P2483512099220622755
+
+/-!
+# A376578: E.g.f. A(x) satisfies A(x) = exp(x*(1 + x^3)*A(x)).
+
+The programs for A376578, there is no canonical definition to state claims against.
+-/
+
+/-! ## A376578.P5737247375965459015
+
+`A000027(A376576(n)-A159083(n))`
+-/
+
+namespace A376578.P5737247375965459015
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A376576 n - A159083 n).toNat
+
+end
+
+end A376578.P5737247375965459015
 
 /-!
 # A376579: Least prime p such that p*n+1 is prime, or -1 if no such prime exists.

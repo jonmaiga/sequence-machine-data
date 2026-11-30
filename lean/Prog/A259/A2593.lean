@@ -97,9 +97,9 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -225,6 +225,87 @@ theorem P6945634562492229727.correct : P6945634562492229727.Spec := by
   simp only [A259301, Nat.add_sub_cancel]
 
 end A259301
+
+/-!
+# A259302: Numbers n such that there exists an x!=n that makes {n,n,x} an amicable multiset.
+
+The programs for A259302, there is no canonical definition to state claims against.
+-/
+
+/-! ## A259302.P15015109567172166444
+
+`A000027(A292365(n+3))`
+-/
+
+namespace A259302.P15015109567172166444
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A292365 (n + 3)).toNat
+
+end
+
+end A259302.P15015109567172166444
+
+/-! ## A259302.P1292825306823567904
+
+`A292365(n+3)%A333049(n+2)`
+-/
+
+namespace A259302.P1292825306823567904
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A292365 (n + 3)) (A333049 (n + 2))
+
+end
+
+end A259302.P1292825306823567904
+
+/-! ## A259302.P14570363589337830086
+
+`C(A292365(n+3), A033999((2-n)*(n-n²)))`
+-/
+
+namespace A259302.P14570363589337830086
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A292365 (n + 3)).toNat (A033999 ((2 - (n : ℤ)) * ((n : ℤ) - (n ^ 2 : ℤ))).toNat).toNat
+
+end
+
+end A259302.P14570363589337830086
+
+/-! ## A259302.P6317204749275203044
+
+`A292365(n+3)+A036987(A017438(n))`
+-/
+
+namespace A259302.P6317204749275203044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292365 (n + 3) + A036987 (A017438 n).toNat
+
+end
+
+end A259302.P6317204749275203044
+
+/-! ## A259302.P5637702094735399237
+
+`lcm(A040000(A000045(n)), A292365(n+3))`
+-/
+
+namespace A259302.P5637702094735399237
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A040000 (A000045 n).toNat) (A292365 (n + 3))
+
+end
+
+end A259302.P5637702094735399237
 
 /-!
 # A259306: Numbers n such that there exists an x!=n that makes {n,n,x,x} an amicable multiset.

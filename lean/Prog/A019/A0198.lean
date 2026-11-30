@@ -7,7 +7,6 @@ import Seq.B000.C008
 import Seq.B001.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C010
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C017
 

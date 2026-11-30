@@ -2455,6 +2455,90 @@ def P4691804834350554177.Spec : Prop :=
 end A303538
 
 /-!
+# A303540: Number of ways to write n as a^2 + b^2 + binomial(2*c,c) + binomial(2*d,d), where a,b,c,d are nonnegative integers with a <= b and c <= d.
+
+The programs for A303540, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303540.P4108932491020294390
+
+`and(A303539(n+1), A401020(n))`
+-/
+
+namespace A303540.P4108932491020294390
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A303539 (n + 1)) (A401020 n)
+
+end
+
+end A303540.P4108932491020294390
+
+/-! ## A303540.P6658102317387833207
+
+`A303539(n+1)%record[A032800(n)]`
+-/
+
+namespace A303540.P6658102317387833207
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032800 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A303539 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A303540.P6658102317387833207
+
+/-! ## A303540.P3034418917485582211
+
+`and(A152388(n+1), A303539(n+1))`
+-/
+
+namespace A303540.P3034418917485582211
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A152388 (n + 1)) (A303539 (n + 1))
+
+end
+
+end A303540.P3034418917485582211
+
+/-! ## A303540.P12902813379398314823
+
+`and(A186559(n+1), A303539(n+1))`
+-/
+
+namespace A303540.P12902813379398314823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A186559 (n + 1)) (A303539 (n + 1))
+
+end
+
+end A303540.P12902813379398314823
+
+/-! ## A303540.P6683068361001403273
+
+`and(A173294(A144459(n)), A303539(n+1))`
+-/
+
+namespace A303540.P6683068361001403273
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A173294 (A144459 n).toNat) (A303539 (n + 1))
+
+end
+
+end A303540.P6683068361001403273
+
+/-!
 # A303541: Numbers of the form k^2 + binomial(2*m,m) with k and m nonnegative integers.
 
 The programs for A303541, there is no canonical definition to state claims against.

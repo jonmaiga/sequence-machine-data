@@ -90,6 +90,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -6178,6 +6179,87 @@ def P4859823148646424326.Spec : Prop :=
   ∀ n, P4859823148646424326.a n = A392065 (n + 1)
 
 end A392065
+
+/-!
+# A392066: Irregular triangle read by rows: row n lists the primes with exponent > 1 in the prime factorization of n. If no such primes exist, row n = {0}.
+
+The programs for A392066, there is no canonical definition to state claims against.
+-/
+
+/-! ## A392066.P7349134521357323483
+
+`and(A346378(n), A392108(n+1))`
+-/
+
+namespace A392066.P7349134521357323483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A346378 n) (A392108 (n + 1))
+
+end
+
+end A392066.P7349134521357323483
+
+/-! ## A392066.P10595439628667190064
+
+`and(A392108(n+1), A397262(n))`
+-/
+
+namespace A392066.P10595439628667190064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A392108 (n + 1)) (A397262 n)
+
+end
+
+end A392066.P10595439628667190064
+
+/-! ## A392066.P11871541153848036855
+
+`and(A111671(n+1), A392108(n+1))`
+-/
+
+namespace A392066.P11871541153848036855
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A111671 (n + 1)) (A392108 (n + 1))
+
+end
+
+end A392066.P11871541153848036855
+
+/-! ## A392066.P9205141799591901064
+
+`and(A213215(n+1), A392108(n+1))`
+-/
+
+namespace A392066.P9205141799591901064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A213215 (n + 1)) (A392108 (n + 1))
+
+end
+
+end A392066.P9205141799591901064
+
+/-! ## A392066.P12295878393382525324
+
+`and(A214796(n+1), A392108(n+1))`
+-/
+
+namespace A392066.P12295878393382525324
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A214796 (n + 1)) (A392108 (n + 1))
+
+end
+
+end A392066.P12295878393382525324
 
 /-!
 # A392069: Powers k^m divisible by only 1 prime cube, with m > 1 and nonsquarefree weak k (in A332785).

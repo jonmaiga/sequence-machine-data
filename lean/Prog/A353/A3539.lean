@@ -515,6 +515,87 @@ theorem P3683655372274432835.correct : P3683655372274432835.Spec := by
 end A353909
 
 /-!
+# A353916: a(1) = 1, a(2) = 2. Let j = a(n-1) and let m = omega(gcd(j, k)) with gcd(j, k) > 1. For n > 2, a(n) = least k such that min(omega(j), omega(k)) = m and m < max(omega(j), omega(k)).
+
+The programs for A353916, there is no canonical definition to state claims against.
+-/
+
+/-! ## A353916.P5458111626946375845
+
+`A372975(n+1)%A372981(n+3)`
+-/
+
+namespace A353916.P5458111626946375845
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A372975 (n + 1)) (A372981 (n + 3))
+
+end
+
+end A353916.P5458111626946375845
+
+/-! ## A353916.P9198475773373900450
+
+`A372975(n+1)+A080116(A135896(n))`
+-/
+
+namespace A353916.P9198475773373900450
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372975 (n + 1) + A080116 (A135896 n).toNat
+
+end
+
+end A353916.P9198475773373900450
+
+/-! ## A353916.P341453009408665169
+
+`A372975(n+1)+A324679(A324690(n))`
+-/
+
+namespace A353916.P341453009408665169
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372975 (n + 1) + A324679 (A324690 n).toNat
+
+end
+
+end A353916.P341453009408665169
+
+/-! ## A353916.P16457020626875997967
+
+`A372975(n+1)%A001001(A000291(n))`
+-/
+
+namespace A353916.P16457020626875997967
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A372975 (n + 1)) (A001001 (A000291 n).toNat)
+
+end
+
+end A353916.P16457020626875997967
+
+/-! ## A353916.P12460877775004528133
+
+`A003415(A066408(n+1))*A372975(n+1)`
+-/
+
+namespace A353916.P12460877775004528133
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003415 (A066408 (n + 1)).toNat * A372975 (n + 1)
+
+end
+
+end A353916.P12460877775004528133
+
+/-!
 # A353918: a(n) is the number of ways to write n as a sum of distinct terms of A353889.
 
 The programs for A353918, there is no canonical definition to state claims against.

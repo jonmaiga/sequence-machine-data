@@ -18,6 +18,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C020
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -44,6 +45,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -55,6 +57,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C001
+import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
@@ -64,6 +67,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C002
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -89,6 +93,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -946,6 +951,162 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198254.P15275605254694328899
+
+/-!
+# A198255: Number of ways to write n as the sum of two coprime squarefree semiprimes.
+
+The programs for A198255, there is no canonical definition to state claims against.
+-/
+
+/-! ## A198255.P17628180097795865155
+
+`A145569(A197629(n+1)^A014963(n+2))`
+-/
+
+namespace A198255.P17628180097795865155
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145569 (SequenceMachineLib.roundAway ((A197629 (n + 1) : ℚ) ^ (A014963 (n + 2) : ℤ))).toNat
+
+end
+
+end A198255.P17628180097795865155
+
+/-! ## A198255.P16788356621271308039
+
+`A145569(A197629(n+1))%(A141701(n+1)+8)`
+-/
+
+namespace A198255.P16788356621271308039
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A145569 (A197629 (n + 1)).toNat) (A141701 (n + 1) + 8)
+
+end
+
+end A198255.P16788356621271308039
+
+/-! ## A198255.P10204411113335559137
+
+`A007733(A130321(n))*A145569(A197629(n+1))`
+-/
+
+namespace A198255.P10204411113335559137
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007733 (A130321 n).toNat * A145569 (A197629 (n + 1)).toNat
+
+end
+
+end A198255.P10204411113335559137
+
+/-! ## A198255.P4508191262155245762
+
+`A145569(A197629(n+1))*A281273(A141701(n+1))`
+-/
+
+namespace A198255.P4508191262155245762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145569 (A197629 (n + 1)).toNat * A281273 (A141701 (n + 1)).toNat
+
+end
+
+end A198255.P4508191262155245762
+
+/-! ## A198255.P14678406659472570883
+
+`A145569(A197629(n+1))+A025469(A175099(n))`
+-/
+
+namespace A198255.P14678406659472570883
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145569 (A197629 (n + 1)).toNat + A025469 (A175099 n).toNat
+
+end
+
+end A198255.P14678406659472570883
+
+/-! ## A198255.P2260771410953721839
+
+`A198954(A087475(n))+A145569(A197629(n+1))`
+-/
+
+namespace A198255.P2260771410953721839
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198954 (A087475 n).toNat + A145569 (A197629 (n + 1)).toNat
+
+end
+
+end A198255.P2260771410953721839
+
+/-! ## A198255.P7789909220169219901
+
+`A145569(A197629(n+1))*A338027(A000290(n))`
+-/
+
+namespace A198255.P7789909220169219901
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145569 (A197629 (n + 1)).toNat * A338027 (A000290 n).toNat
+
+end
+
+end A198255.P7789909220169219901
+
+/-! ## A198255.P2242230319163982974
+
+`A145569(A197629(n+1))+A000007(A160164(n+1))`
+-/
+
+namespace A198255.P2242230319163982974
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145569 (A197629 (n + 1)).toNat + A000007 (A160164 (n + 1)).toNat
+
+end
+
+end A198255.P2242230319163982974
+
+/-! ## A198255.P12593939950939875317
+
+`A145569(A197629(n+1))*A338027((n+1)²)`
+-/
+
+namespace A198255.P12593939950939875317
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145569 (A197629 (n + 1)).toNat * A338027 ((n + 1) ^ 2)
+
+end
+
+end A198255.P12593939950939875317
+
+/-! ## A198255.P17067696387352892142
+
+`A145569(A197629(n+1))+A000038(A078615(n+1))`
+-/
+
+namespace A198255.P17067696387352892142
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145569 (A197629 (n + 1)).toNat + A000038 (A078615 (n + 1)).toNat
+
+end
+
+end A198255.P17067696387352892142
 
 /-!
 # A198256: Row sums of A197653.

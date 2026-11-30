@@ -1996,6 +1996,42 @@ end
 end A084511.P2911879173489580667
 
 /-!
+# A084512: Successively larger 3-ball indecomposable ground-state site swaps of A084511 in concatenated decimal notation.
+
+The programs for A084512, there is no canonical definition to state claims against.
+-/
+
+/-! ## A084512.P11710671286051034913
+
+`A084522(A292125(n+1))`
+-/
+
+namespace A084512.P11710671286051034913
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A084522 (A292125 (n + 1)).toNat
+
+end
+
+end A084512.P11710671286051034913
+
+/-! ## A084512.P15973034572389646649
+
+`A084522(n+1)%A045345(2*n+5)`
+-/
+
+namespace A084512.P15973034572389646649
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A084522 (n + 1)) (A045345 (2 * n + 5))
+
+end
+
+end A084512.P15973034572389646649
+
+/-!
 # A084513: Juggling states associated with the juggling sequence A084511.
 
 The programs for A084513, there is no canonical definition to state claims against.
@@ -5474,6 +5510,72 @@ def P17439921038959067325.Spec : Prop :=
   ∀ n, (P17439921038959067325.a n : ℤ) = A084545 (n + 1)
 
 end A084545
+
+/-!
+# A084546: Triangle read by rows: T(n,k) = C( C(n,2), k) for n >= 0, 0 <= k <= C(n,2).
+
+The programs for A084546, there is no canonical definition to state claims against.
+-/
+
+/-! ## A084546.P10784462602608188798
+
+`A288266(n)%A071062(n+1)`
+-/
+
+namespace A084546.P10784462602608188798
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A288266 n) (A071062 (n + 1))
+
+end
+
+end A084546.P10784462602608188798
+
+/-! ## A084546.P13771998211704953211
+
+`A288266(n%A078866(n+1))`
+-/
+
+namespace A084546.P13771998211704953211
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288266 (Int.tmod (n : ℤ) (A078866 (n + 1))).toNat
+
+end
+
+end A084546.P13771998211704953211
+
+/-! ## A084546.P5746681953136436110
+
+`and(A152388(n+1), A288266(n))`
+-/
+
+namespace A084546.P5746681953136436110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A152388 (n + 1)) (A288266 n)
+
+end
+
+end A084546.P5746681953136436110
+
+/-! ## A084546.P5793810261413420532
+
+`A288266(n)^A175669(A269162(n))`
+-/
+
+namespace A084546.P5793810261413420532
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A288266 n : ℚ) ^ (A175669 (A269162 n).toNat : ℤ)
+
+end
+
+end A084546.P5793810261413420532
 
 /-!
 # A084549: Numbers k that have primitive roots less than k that are nonnegative perfect seventh powers.
@@ -11988,6 +12090,90 @@ def P5667871031430398799.Spec : Prop :=
   ∀ n, P5667871031430398799.a n = A084595 n
 
 end A084595
+
+/-!
+# A084597: Largest k such that there are exactly n primes between k^2 and (k+1)^2.
+
+The programs for A084597, there is no canonical definition to state claims against.
+-/
+
+/-! ## A084597.P1155705759989681364
+
+`A349998(∑[A052036(n)!])`
+-/
+
+namespace A084597.P1155705759989681364
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (A052036 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349998 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A084597.P1155705759989681364
+
+/-! ## A084597.P18019945377666470307
+
+`A349998(n+1)%A106182(2*n+3)`
+-/
+
+namespace A084597.P18019945377666470307
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A349998 (n + 1)) (A106182 (2 * n + 3))
+
+end
+
+end A084597.P18019945377666470307
+
+/-! ## A084597.P649944495520528502
+
+`A349998(n+1)+A000007(A001006(n))`
+-/
+
+namespace A084597.P649944495520528502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349998 (n + 1) + A000007 (A001006 n).toNat
+
+end
+
+end A084597.P649944495520528502
+
+/-! ## A084597.P8632527303256388535
+
+`A349998(n+1)+A000007(A006130(n))`
+-/
+
+namespace A084597.P8632527303256388535
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349998 (n + 1) + A000007 (A006130 n).toNat
+
+end
+
+end A084597.P8632527303256388535
+
+/-! ## A084597.P12893456814705298378
+
+`A349998(n+1)+A049084(A173033(n))`
+-/
+
+namespace A084597.P12893456814705298378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349998 (n + 1) + A049084 (A173033 n).toNat
+
+end
+
+end A084597.P12893456814705298378
 
 /-!
 # A084598: a(1) = 2, a(2) = 3; for n >= 2, a(n+1) is smallest prime factor of (Product_{k = 1..n} a(k)) - 1.

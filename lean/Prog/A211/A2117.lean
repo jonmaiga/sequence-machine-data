@@ -89,6 +89,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2029,6 +2030,48 @@ theorem P1723578806040799256.correct : P1723578806040799256.Spec := by
   simp only [A211724, Nat.add_sub_cancel]
 
 end A211724
+
+/-!
+# A211740: Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four, six or seven distinct values for every i,j,k<=n.
+
+The programs for A211740, there is no canonical definition to state claims against.
+-/
+
+/-! ## A211740.P1336367890365428187
+
+`A028310(A211741(n+1)-A174791(n))`
+-/
+
+namespace A211740.P1336367890365428187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A211741 (n + 1) - A174791 n).toNat
+
+end
+
+end A211740.P1336367890365428187
+
+/-!
+# A211741: Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having one, two, three, four, six or seven distinct values for every i,j,k<=n.
+
+The programs for A211741, there is no canonical definition to state claims against.
+-/
+
+/-! ## A211741.P13211494868715192941
+
+`A028310(A211740(n+1)+A174791(n))`
+-/
+
+namespace A211741.P13211494868715192941
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A211740 (n + 1) + A174791 n).toNat
+
+end
+
+end A211741.P13211494868715192941
 
 /-!
 # A211760: Number of -3..3 arrays x(i) of n+1 elements i=1..n+1 with set{t,u,v in 0,1}((x[i+t]+x[j+u]+x[k+v])*(-1)^(t+u+v)) having two, three, four, six, seven or eight distinct values for every i,j,k<=n.

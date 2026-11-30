@@ -6719,6 +6719,57 @@ end
 end A060946.P941329334385170189
 
 /-!
+# A060947: Intrinsic 10-palindromes: n is an intrinsic k-palindrome if it is a k-digit palindrome in some base.
+
+The programs for A060947, there is no canonical definition to state claims against.
+-/
+
+/-! ## A060947.P6394547384867943709
+
+`A145800(A006995(n+48))`
+-/
+
+namespace A060947.P6394547384867943709
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A145800 (A006995 (n + 48)).toNat
+
+end
+
+end A060947.P6394547384867943709
+
+/-! ## A060947.P2914576633046326195
+
+`A001221(A030078(n+1))*A006995(n+48)`
+-/
+
+namespace A060947.P2914576633046326195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A030078 (n + 1)).toNat * A006995 (n + 48)
+
+end
+
+end A060947.P2914576633046326195
+
+/-! ## A060947.P11124769654715980861
+
+`A006995(A062399(n)+48)`
+-/
+
+namespace A060947.P11124769654715980861
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006995 (A062399 n + 48).toNat
+
+end
+
+end A060947.P11124769654715980861
+
+/-!
 # A060948: Intrinsic 11-palindromes: n is an intrinsic k-palindrome if it is a k-digit palindrome in some base.
 
 The programs for A060948, there is no canonical definition to state claims against.
@@ -7364,6 +7415,12 @@ namespace A060954
 /-- `A076567(5*n+4)` -/
 def P10019180025686071565.Spec : Prop :=
   ∀ n, P10019180025686071565.a n = A060954 (n + 1)
+
+theorem P10019180025686071565.correct : P10019180025686071565.Spec := by
+  intro n
+  simp only [A060954, Nat.add_sub_cancel, A060954.P10019180025686071565.a, A060954.P1185278210260250434.a, A006530, A006530.P7497384957521200611.a, A076567, A076567.P1168870904317662066.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A076565, A076565.P14706420899526487685.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A060954
 

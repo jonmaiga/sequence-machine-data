@@ -97,6 +97,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1809,6 +1810,27 @@ def P17657727284690812401.Spec : Prop :=
   ∀ n, P17657727284690812401.a n = A349824 n
 
 end A349824
+
+/-!
+# A349826: Iterate x -> A349824(x) starting at n; if trajectory reaches a fixed point then that is a(n), if it ends in the loop (28,33) then a(n) = 28, otherwise a(n) = -1.
+
+The programs for A349826, there is no canonical definition to state claims against.
+-/
+
+/-! ## A349826.P8901187295114388981
+
+`A001414(A000792(A349824(A349824(A349827(n)))))`
+-/
+
+namespace A349826.P8901187295114388981
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001414 (A000792 (A349824 (A349824 (A349827 n).toNat).toNat).toNat).toNat
+
+end
+
+end A349826.P8901187295114388981
 
 /-!
 # A349828: List of disc sizes for chamber graph of a certain abstract polytope associated with the Mathieu group M_24.

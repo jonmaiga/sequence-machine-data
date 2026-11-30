@@ -5330,6 +5330,27 @@ def P13110974462211991183.Spec : Prop :=
 end A275580
 
 /-!
+# A275583: The multiples of 3 of the sequence appear in blocks. The successive sizes of these blocks are given by the sequence itself.
+
+The programs for A275583, there is no canonical definition to state claims against.
+-/
+
+/-! ## A275583.P17187602474805032487
+
+`A381627(A380184(n+1))%A375375(A374447(3*(n+1)))`
+-/
+
+namespace A275583.P17187602474805032487
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A381627 (A380184 (n + 1)).toNat) (A375375 (A374447 (3 * (n + 1))).toNat)
+
+end
+
+end A275583.P17187602474805032487
+
+/-!
 # A275584: Primes p such that S_e(p-1)/S_o(p-1) is an integer, where S_e(x) is the sum of the even numbers and S_o(x) is the sum of the odd numbers in the Collatz iteration of x.
 
 The programs for A275584, there is no canonical definition to state claims against.

@@ -80,6 +80,7 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -364,6 +365,30 @@ def P11468302537983594594.Spec : Prop :=
   ∀ n, P11468302537983594594.a n = A046902 n
 
 end A046902
+
+/-!
+# A046903: Largest odd number that can be represented in no more than n ways as p + 2*i^2 where p is 1 or a prime and i >= 0.
+
+The programs for A046903, there is no canonical definition to state claims against.
+-/
+
+/-! ## A046903.P125855820742828078
+
+`A007947(A055108(n-floor(n/∏{p}[n+1, #])))`
+-/
+
+namespace A046903.P125855820742828078
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007947 (A055108 ((n : ℤ) - ⌊(n : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ)⌋).toNat).toNat
+
+end
+
+end A046903.P125855820742828078
 
 /-!
 # A046904: Number of isomorphism classes of posets with n points with property that there is no nonsingleton proper subset T for which x not in T implies x<T or x>T or x incomparable with every element of T.
@@ -8557,6 +8582,169 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A046956.P2517508098525201314
+
+/-!
+# A046957: Numbers k where cos(k) decreases monotonically to 0.
+
+The programs for A046957, there is no canonical definition to state claims against.
+-/
+
+/-! ## A046957.P17020240826382076482
+
+`A004112(comp[2*(n+1)]+1)-A000007(A347180(n+1))`
+-/
+
+namespace A046957.P17020240826382076482
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004112 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n + 1) - A000007 (A347180 (n + 1)).toNat
+
+end
+
+end A046957.P17020240826382076482
+
+/-! ## A046957.P12774787247567878929
+
+`A000007(A305371((n+1)²))+A004112(A004277(n))`
+-/
+
+namespace A046957.P12774787247567878929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 (A305371 ((n + 1) ^ 2)).toNat + A004112 (A004277 n).toNat
+
+end
+
+end A046957.P12774787247567878929
+
+/-! ## A046957.P13564769448274153874
+
+`A292377(A070647(n+1)²)+A004112(A004277(n))`
+-/
+
+namespace A046957.P13564769448274153874
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292377 (A070647 (n + 1) ^ 2).toNat + A004112 (A004277 n).toNat
+
+end
+
+end A046957.P13564769448274153874
+
+/-! ## A046957.P10402198344395177975
+
+`A000007((n+1)*A332565(2*(n+1)))+A004112(A004277(n))`
+-/
+
+namespace A046957.P10402198344395177975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 ((n + 1 : ℤ) * A332565 (2 * (n + 1))).toNat + A004112 (A004277 n).toNat
+
+end
+
+end A046957.P10402198344395177975
+
+/-! ## A046957.P10242767703793739858
+
+`A000007(2*A352359(n+1))+A004112(A004277(n))`
+-/
+
+namespace A046957.P10242767703793739858
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 (2 * A352359 (n + 1)).toNat + A004112 (A004277 n).toNat
+
+end
+
+end A046957.P10242767703793739858
+
+/-! ## A046957.P10521398316881167608
+
+`A000007(A297403(n+1)*(n+1))+A004112(A004277(n))`
+-/
+
+namespace A046957.P10521398316881167608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 (A297403 (n + 1) * (n + 1 : ℤ)).toNat + A004112 (A004277 n).toNat
+
+end
+
+end A046957.P10521398316881167608
+
+/-! ## A046957.P2503416913622296333
+
+`A004112(A004277(n))+A000007(A347179(n+1))`
+-/
+
+namespace A046957.P2503416913622296333
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004112 (A004277 n).toNat + A000007 (A347179 (n + 1)).toNat
+
+end
+
+end A046957.P2503416913622296333
+
+/-! ## A046957.P11734947247269932975
+
+`A000007(2*A353954(n))+A004112(A004277(n))`
+-/
+
+namespace A046957.P11734947247269932975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 (2 * A353954 n).toNat + A004112 (A004277 n).toNat
+
+end
+
+end A046957.P11734947247269932975
+
+/-! ## A046957.P17152673702480938384
+
+`A000007(2*A079579(n+1))+A004112(A004277(n))`
+-/
+
+namespace A046957.P17152673702480938384
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 (2 * A079579 (n + 1)).toNat + A004112 (A004277 n).toNat
+
+end
+
+end A046957.P17152673702480938384
+
+/-! ## A046957.P11449722114586463136
+
+`A055029(∑[4*n])+A004112(A004277(n))`
+-/
+
+namespace A046957.P11449722114586463136
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  4 * n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A055029 (∑ j ∈ Finset.range (n + 1), f1 j) + A004112 (A004277 n).toNat
+
+end
+
+end A046957.P11449722114586463136
 
 /-!
 # A046959: Numbers k where sin(k) increases monotonically to 1 (or cosec(k) decreases).

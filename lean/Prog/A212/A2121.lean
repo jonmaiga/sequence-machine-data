@@ -48,6 +48,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
@@ -86,6 +87,7 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
+import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -2337,6 +2339,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A212124.P12134517488736147724
+
+/-!
+# A212125: Largest part of n-th partition of the table of partitions of A211999.
+
+The programs for A212125, there is no canonical definition to state claims against.
+-/
+
+/-! ## A212125.P4840228827868918085
+
+`Δ[A331827(n+1)]%p?[A007318(n)]`
+-/
+
+namespace A212125.P4840228827868918085
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331827 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (n + 1) - f1 n) (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n))
+
+end
+
+end A212125.P4840228827868918085
+
+/-! ## A212125.P12980392509443450259
+
+`Δ[A331827(n+1)%A083636(n+1)]`
+-/
+
+namespace A212125.P12980392509443450259
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A331827 (n + 1)) (A083636 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A212125.P12980392509443450259
 
 /-!
 # A212126: Period 13: repeat (0,0,1,0,0,1,0,1,0,0,1,0,1).
@@ -8351,6 +8398,174 @@ def P17470738311171192507.Spec : Prop :=
 end A212161
 
 /-!
+# A212162: Triangle T(n,k), n>=1, 0<=k<=n^2, read by rows: row n gives the coefficients of the chromatic polynomial of the rhombic hexagonal square grid graph RH_(n,n), highest powers first.
+
+The programs for A212162, there is no canonical definition to state claims against.
+-/
+
+/-! ## A212162.P14305699059168907617
+
+`A212194(n+1)%Δ[A006851(n)]`
+-/
+
+namespace A212162.P14305699059168907617
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006851 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A212194 (n + 1)) (f1 (n + 1) - f1 n)
+
+end
+
+end A212162.P14305699059168907617
+
+/-! ## A212162.P3158286514484023954
+
+`A322389(2*(n+1))+A212194(n+1)`
+-/
+
+namespace A212162.P3158286514484023954
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322389 (2 * (n + 1)) + A212194 (n + 1)
+
+end
+
+end A212162.P3158286514484023954
+
+/-! ## A212162.P13418036261749805419
+
+`A212194(n+1)*A322026((6*n+1)²)`
+-/
+
+namespace A212162.P13418036261749805419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212194 (n + 1) * A322026 ((6 * n + 1) ^ 2)
+
+end
+
+end A212162.P13418036261749805419
+
+/-! ## A212162.P6715732596625685505
+
+`A212194(n+1)+A045833(A022268(n))`
+-/
+
+namespace A212162.P6715732596625685505
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212194 (n + 1) + A045833 (A022268 n).toNat
+
+end
+
+end A212162.P6715732596625685505
+
+/-! ## A212162.P18201069177775142506
+
+`A212194(n+1)^A144112(A000118(n))`
+-/
+
+namespace A212162.P18201069177775142506
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A212194 (n + 1) : ℚ) ^ (A144112 (A000118 n).toNat : ℤ)
+
+end
+
+end A212162.P18201069177775142506
+
+/-!
+# A212163: Square array A(n,k), n>=1, k>=1, read by antidiagonals: A(n,k) is the number of n-colorings of the rhombic hexagonal square grid graph RH_(k,k).
+
+The programs for A212163, there is no canonical definition to state claims against.
+-/
+
+/-! ## A212163.P4094588441220413470
+
+`A212195(A048266(n+1))`
+-/
+
+namespace A212163.P4094588441220413470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212195 (A048266 (n + 1)).toNat
+
+end
+
+end A212163.P4094588441220413470
+
+/-! ## A212163.P8048578505868234511
+
+`A014682(2*A212195(n+1))`
+-/
+
+namespace A212163.P8048578505868234511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014682 (2 * A212195 (n + 1)).toNat
+
+end
+
+end A212163.P8048578505868234511
+
+/-! ## A212163.P16158248130508236316
+
+`A273943(2*A212195(n+1))`
+-/
+
+namespace A212163.P16158248130508236316
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273943 (2 * A212195 (n + 1)).toNat
+
+end
+
+end A212163.P16158248130508236316
+
+/-! ## A212163.P2824824812191196097
+
+`A212195(n+1)%record[A213300(n)]`
+-/
+
+namespace A212163.P2824824812191196097
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213300 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A212195 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A212163.P2824824812191196097
+
+/-! ## A212163.P11380513157542267976
+
+`and(A140330(n+1), A212195(n+1))`
+-/
+
+namespace A212163.P11380513157542267976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A140330 (n + 1)) (A212195 (n + 1))
+
+end
+
+end A212163.P11380513157542267976
+
+/-!
 # A212164: Numbers k such that the maximum exponent in its prime factorization is greater than the number of positive exponents (A051903(k) > A001221(k)).
 
 The programs for A212164, the canonical program `A212164.P17151163733821615941` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212164 has offset 1).
@@ -10138,6 +10353,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A212174.P2190094583726188303
+
+/-!
+# A212176: Row n of table lists exponents in canonical prime factorization of A181800(n) (n-th powerful number that is the first integer of its prime signature), in nonincreasing order.
+
+The programs for A212176, there is no canonical definition to state claims against.
+-/
+
+/-! ## A212176.P14818678767809462083
+
+`(A176210(n+3)-1)%A212010(3*n+5)`
+-/
+
+namespace A212176.P14818678767809462083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A176210 (n + 3) - 1) (A212010 (3 * n + 5))
+
+end
+
+end A212176.P14818678767809462083
+
+/-! ## A212176.P16505825224729080985
+
+`A176210(n+3)+A057428(A001371(n))`
+-/
+
+namespace A212176.P16505825224729080985
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A176210 (n + 3) + A057428 (A001371 n).toNat
+
+end
+
+end A212176.P16505825224729080985
+
+/-! ## A212176.P12921105991753711254
+
+`A176210(n+3)+A057428(A036615(n))`
+-/
+
+namespace A212176.P12921105991753711254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A176210 (n + 3) + A057428 (A036615 n).toNat
+
+end
+
+end A212176.P12921105991753711254
+
+/-! ## A212176.P4736341064312242578
+
+`A176210(n+3)-A060576(A022086(n))`
+-/
+
+namespace A212176.P4736341064312242578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A176210 (n + 3) - A060576 (A022086 n).toNat
+
+end
+
+end A212176.P4736341064312242578
+
+/-! ## A212176.P792077482574542042
+
+`A176210(n+3)-A168185(A214825(n))`
+-/
+
+namespace A212176.P792077482574542042
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A176210 (n + 3) - A168185 (A214825 n).toNat
+
+end
+
+end A212176.P792077482574542042
 
 /-!
 # A212177: Number of exponents >= 2 in the canonical prime factorization of the n-th nonsquarefree number (A013929(n)).

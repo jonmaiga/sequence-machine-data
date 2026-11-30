@@ -3925,6 +3925,132 @@ def P3170916629668108179.Spec : Prop :=
 end A364949
 
 /-!
+# A364950: Lexicographically earliest infinite sequence such that a(i) = a(j) => A025480(i) = A025480(j) and A348717(i) = A348717(j) for all i, j >= 1.
+
+The programs for A364950, there is no canonical definition to state claims against.
+-/
+
+/-! ## A364950.P17861869282427736519
+
+`A364951(n+1)%A095648(n+1)`
+-/
+
+namespace A364950.P17861869282427736519
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A364951 (n + 1)) (A095648 (n + 1))
+
+end
+
+end A364950.P17861869282427736519
+
+/-! ## A364950.P10727764039409658304
+
+`A373371(A112770(n+1))+A364951(n+1)`
+-/
+
+namespace A364950.P10727764039409658304
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A373371 (A112770 (n + 1)).toNat + A364951 (n + 1)
+
+end
+
+end A364950.P10727764039409658304
+
+/-! ## A364950.P13671888099468644558
+
+`A001221(A048059(2*n+3))*A364951(n+1)`
+-/
+
+namespace A364950.P13671888099468644558
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A048059 (2 * n + 3)).toNat * A364951 (n + 1)
+
+end
+
+end A364950.P13671888099468644558
+
+/-! ## A364950.P17154075211027252246
+
+`A364951(n+1)+A000122(A205533(n+1))`
+-/
+
+namespace A364950.P17154075211027252246
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364951 (n + 1) + A000122 (A205533 (n + 1)).toNat
+
+end
+
+end A364950.P17154075211027252246
+
+/-! ## A364950.P17816830620204410566
+
+`A364951(n+1)+A000035(A337666(n+1))`
+-/
+
+namespace A364950.P17816830620204410566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364951 (n + 1) + A000035 (A337666 (n + 1)).toNat
+
+end
+
+end A364950.P17816830620204410566
+
+/-! ## A364950.P5859848879163366424
+
+`A364951(n+1)+A098725(A000040(n+2)²)-1`
+-/
+
+namespace A364950.P5859848879163366424
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364951 (n + 1) + (A098725 (A000040 (n + 2) ^ 2).toNat - 1)
+
+end
+
+end A364950.P5859848879163366424
+
+/-! ## A364950.P8981653347761794973
+
+`A364951(n+1)+A000007(A191612(n+1))`
+-/
+
+namespace A364950.P8981653347761794973
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364951 (n + 1) + A000007 (A191612 (n + 1)).toNat
+
+end
+
+end A364950.P8981653347761794973
+
+/-! ## A364950.P8060702680382612029
+
+`A364951(n+1)+A325780(n+2)%2`
+-/
+
+namespace A364950.P8060702680382612029
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364951 (n + 1) + Int.tmod (A325780 (n + 2)) 2
+
+end
+
+end A364950.P8060702680382612029
+
+/-!
 # A364952: Dirichlet inverse of A364557, which is Möbius transform of A005941.
 
 The programs for A364952, there is no canonical definition to state claims against.

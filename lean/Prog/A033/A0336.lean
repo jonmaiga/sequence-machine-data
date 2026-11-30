@@ -491,6 +491,93 @@ end
 end A033608.P14161748911847839249
 
 /-!
+# A033609: Coordination sequence T2 for Zeolite Code SBS.
+
+The programs for A033609, there is no canonical definition to state claims against.
+-/
+
+/-! ## A033609.P11207627844209252369
+
+`record[A033614(A106486(n))]`
+-/
+
+namespace A033609.P11207627844209252369
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033614 (A106486 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A033609.P11207627844209252369
+
+/-! ## A033609.P1172172024980718393
+
+`A033614(and(n, A174944(n+2)))`
+-/
+
+namespace A033609.P1172172024980718393
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033614 (Int.land (n : ℤ) (A174944 (n + 2))).toNat
+
+end
+
+end A033609.P1172172024980718393
+
+/-! ## A033609.P3673345076598706856
+
+`A033614(n)%Δ[A143702(2*(n+1))]`
+-/
+
+namespace A033609.P3673345076598706856
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143702 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A033614 n) (f1 (n + 1) - f1 n)
+
+end
+
+end A033609.P3673345076598706856
+
+/-! ## A033609.P3573834224294905690
+
+`A033614(n)+A000007(A001006(n))`
+-/
+
+namespace A033609.P3573834224294905690
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033614 n + A000007 (A001006 n).toNat
+
+end
+
+end A033609.P3573834224294905690
+
+/-! ## A033609.P10968589241237825477
+
+`A122840(A230797(n))+A033614(n)`
+-/
+
+namespace A033609.P10968589241237825477
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122840 (A230797 n).toNat + A033614 n
+
+end
+
+end A033609.P10968589241237825477
+
+/-!
 # A033610: Coordination sequence T3 for Zeolite Code SBS.
 
 The programs for A033610, there is no canonical definition to state claims against.

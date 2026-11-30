@@ -6799,6 +6799,66 @@ end
 end A136856.P12494685809093221693
 
 /-!
+# A136857: Numbers k such that k and k^2 use only the digits 0, 1, 4, 5 and 8.
+
+The programs for A136857, there is no canonical definition to state claims against.
+-/
+
+/-! ## A136857.P10921105660293974232
+
+`A136866(n+1)%p?[2^n-1]`
+-/
+
+namespace A136857.P10921105660293974232
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A136866 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A136857.P10921105660293974232
+
+/-! ## A136857.P10441560500580600814
+
+`A136866(((n+1)/∏{p}[n+1, #^val(n+1, #²)])^((n+1)/∏{p}[n+1, #]))`
+-/
+
+namespace A136857.P10441560500580600814
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A136866 (SequenceMachineLib.roundAway (((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p ^ SequenceMachineLib.valuation (n + 1) (p ^ 2) : ℕ) : ℚ) : ℝ) ^ ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f2 n), p : ℕ) : ℚ) : ℝ))).toNat
+
+end
+
+end A136857.P10441560500580600814
+
+/-! ## A136857.P13283710191552281716
+
+`A004182(A136866(n+1))`
+-/
+
+namespace A136857.P13283710191552281716
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004182 (A136866 (n + 1)).toNat
+
+end
+
+end A136857.P13283710191552281716
+
+/-!
 # A136858: Numbers k such that k and k^2 use only the digits 0, 1, 4, 5 and 9.
 
 The programs for A136858, there is no canonical definition to state claims against.

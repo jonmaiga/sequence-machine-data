@@ -25,6 +25,7 @@ import Seq.B001.C004
 import Seq.B001.C009
 import Seq.B001.C012
 import Seq.B002.C000
+import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B005.C001
@@ -50,7 +51,47 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+
+/-!
+# A012700: Expansion of e.g.f. tan(arctanh(x) * log(x+1)).
+
+The programs for A012700, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012700.P8674355257693408469
+
+`A012705(n)^(n-∑{digits}[n, #])!`
+-/
+
+namespace A012700.P8674355257693408469
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A012705 n ^ Nat.factorial ((n : ℤ) - ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ)).toNat
+
+end
+
+end A012700.P8674355257693408469
+
+/-! ## A012700.P393149635543620928
+
+`A012705(lcm(n, n-3*floor(n/10)))`
+-/
+
+namespace A012700.P393149635543620928
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A012705 (Int.lcm (n : ℤ) ((n : ℤ) - 3 * ⌊(n : ℚ) / 10⌋))
+
+end
+
+end A012700.P393149635543620928
 
 /-!
 # A012701: arctan(arctanh(x)*log(x+1))=2/2!*x^2-3/3!*x^3+16/4!*x^4-50/5!*x^5...
@@ -941,6 +982,27 @@ end
 end A012751.P14164919726481028870
 
 /-!
+# A012753: tan(arctanh(x)*arcsinh(x))=2/2!*x^2+4/4!*x^4+398/6!*x^6+10344/8!*x^8...
+
+The programs for A012753, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012753.P12034404270996680178
+
+`A245092(abs(A012440(n)))`
+-/
+
+namespace A012753.P12034404270996680178
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 |A012440 n|.toNat
+
+end
+
+end A012753.P12034404270996680178
+
+/-!
 # A012754: exp(arctanh(x)*tanh(x)) = 1+2/2!*x^2+12/4!*x^4+280/6!*x^6+13328/8!*x^8...
 
 The programs for A012754, there is no canonical definition to state claims against.
@@ -1131,6 +1193,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012761.P18259860187523801982
+
+/-!
+# A012762: Expansion of e.g.f.: sec(cosh(x)*log(x+1))=1+1/2!*x^2-3/3!*x^3+28/4!*x^4-160/5!*x^5...
+
+The programs for A012762, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012762.P3541126058221776943
+
+`A012778(A004911(1+n))`
+-/
+
+namespace A012762.P3541126058221776943
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A012778 (A004911 (1 + n)).toNat
+
+end
+
+end A012762.P3541126058221776943
+
+/-! ## A012762.P16839638581739164565
+
+`A012778(n)^A010256(n)`
+-/
+
+namespace A012762.P16839638581739164565
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A012778 n : ℚ) ^ (A010256 n : ℤ)
+
+end
+
+end A012762.P16839638581739164565
 
 /-!
 # A012765: exp(cosh(x)*arcsin(x))=1+x+1/2!*x^2+5/3!*x^3+17/4!*x^4+65/5!*x^5...

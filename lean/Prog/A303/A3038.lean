@@ -4945,6 +4945,87 @@ end
 end A303840.P6991995979315600694
 
 /-!
+# A303841: Triangle read by rows: T(s,n) (s>=1 and 1<=n<=s) = number of weighted trees with n nodes and positive integer node labels with label sum s.
+
+The programs for A303841, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303841.P7536305125592574287
+
+`A048266(A390932(n+1))`
+-/
+
+namespace A303841.P7536305125592574287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048266 (A390932 (n + 1)).toNat
+
+end
+
+end A303841.P7536305125592574287
+
+/-! ## A303841.P16674473998223585441
+
+`gcd(A362989(n), A390932(n+1))`
+-/
+
+namespace A303841.P16674473998223585441
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A362989 n) (A390932 (n + 1))
+
+end
+
+end A303841.P16674473998223585441
+
+/-! ## A303841.P16163754667459672870
+
+`A390932(n+1)%A179612(n+1)`
+-/
+
+namespace A303841.P16163754667459672870
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A390932 (n + 1)) (A179612 (n + 1))
+
+end
+
+end A303841.P16163754667459672870
+
+/-! ## A303841.P10612732350699447886
+
+`A390932(n+1)*A057521(A286865(n))`
+-/
+
+namespace A303841.P10612732350699447886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390932 (n + 1) * A057521 (A286865 n).toNat
+
+end
+
+end A303841.P10612732350699447886
+
+/-! ## A303841.P3293079270488737548
+
+`A390932(n+1)+A390920(A097283(3*(n+1)))`
+-/
+
+namespace A303841.P3293079270488737548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390932 (n + 1) + A390920 (A097283 (3 * (n + 1))).toNat
+
+end
+
+end A303841.P3293079270488737548
+
+/-!
 # A303842: Triangle read by rows: T(s,n) (s>=1 and 2<=n<=s+1) = number of trees with n nodes and positive integer edge labels with label sum s.
 
 The programs for A303842, there is no canonical definition to state claims against.
@@ -7225,6 +7306,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303887.P8092772673741727282
+
+/-!
+# A303888: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 0, 2, 3 or 4 king-move adjacent elements, with upper left element zero.
+
+The programs for A303888, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303888.P2889223476783487447
+
+`A305281(A010894(n)!+n)`
+-/
+
+namespace A303888.P2889223476783487447
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305281 (Nat.factorial (A010894 (n + 21)).toNat + n)
+
+end
+
+end A303888.P2889223476783487447
+
+/-! ## A303888.P2681721788749833644
+
+`A305281(n+1)%A213321(n+1)`
+-/
+
+namespace A303888.P2681721788749833644
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A305281 (n + 1)) (A213321 (n + 1))
+
+end
+
+end A303888.P2681721788749833644
+
+/-! ## A303888.P2921479448402077721
+
+`A305281(n+1)^runs[A059656(2*(n+1))]`
+-/
+
+namespace A303888.P2921479448402077721
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059656 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305281 (n + 1) ^ (SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) n)
+
+end
+
+end A303888.P2921479448402077721
 
 /-!
 # A303889: Number of n X n 0..1 arrays with every element unequal to 1, 2, 3 or 4 king-move adjacent elements, with upper left element zero.

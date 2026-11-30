@@ -54,6 +54,7 @@ import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
+import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B006.C001
@@ -3007,6 +3008,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358460.P13907834509594087144
+
+/-!
+# A358463: a(n) is the first average of a twin prime pair that is the sum of two distinct averages of twin prime pairs in exactly n ways.
+
+The programs for A358463, there is no canonical definition to state claims against.
+-/
+
+/-! ## A358463.P9997951644706408857
+
+`A014574(A181132(3*n+2)%A005820(n+1))`
+-/
+
+namespace A358463.P9997951644706408857
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014574 (Int.tmod (A181132 (3 * n + 2)) (A005820 (n + 1))).toNat
+
+end
+
+end A358463.P9997951644706408857
+
+/-! ## A358463.P4440691158693277356
+
+`A014574(A181132(3*n+2))%A350739(2*(n+2))`
+-/
+
+namespace A358463.P4440691158693277356
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A014574 (A181132 (3 * n + 2)).toNat) (A350739 (2 * (n + 2)))
+
+end
+
+end A358463.P4440691158693277356
 
 /-!
 # A358464: a(n) is the greatest m such that Sum_{k = 1..m} 1/(1 + n*k) <= 1.

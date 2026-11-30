@@ -1218,6 +1218,87 @@ end
 end A375126.P4470992084153000260
 
 /-!
+# A375127: The anti-run-leader transformation for standard compositions.
+
+The programs for A375127, there is no canonical definition to state claims against.
+-/
+
+/-! ## A375127.P1032407959409933922
+
+`A375125(A375126(n))%A018884(n+3)`
+-/
+
+namespace A375127.P1032407959409933922
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A375125 (A375126 n).toNat) (A018884 (n + 3))
+
+end
+
+end A375127.P1032407959409933922
+
+/-! ## A375127.P6798183734667791371
+
+`A375125(A375126(n)%A374638(3*(n+1)))`
+-/
+
+namespace A375127.P6798183734667791371
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375125 (Int.tmod (A375126 n) (A374638 (3 * (n + 1)))).toNat
+
+end
+
+end A375127.P6798183734667791371
+
+/-! ## A375127.P12028664473633513272
+
+`A375125(A375126(n)%A001771(n+1))`
+-/
+
+namespace A375127.P12028664473633513272
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375125 (Int.tmod (A375126 n) (A001771 (n + 1))).toNat
+
+end
+
+end A375127.P12028664473633513272
+
+/-! ## A375127.P12274264703596126724
+
+`A375125(A375126(n)%A327265(n))`
+-/
+
+namespace A375127.P12274264703596126724
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375125 (Int.tmod (A375126 n) (A327265 n)).toNat
+
+end
+
+end A375127.P12274264703596126724
+
+/-! ## A375127.P11897416721229508023
+
+`A375125(A375126(n)+A348800(n))`
+-/
+
+namespace A375127.P11897416721229508023
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375125 (A375126 n + A348800 n).toNat
+
+end
+
+end A375127.P11897416721229508023
+
+/-!
 # A375128: Irregular triangle read by rows where row n lists the minima of maximal strictly increasing runs in the weakly increasing prime indices of n.
 
 The programs for A375128, there is no canonical definition to state claims against.

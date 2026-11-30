@@ -76,6 +76,8 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -2260,6 +2262,87 @@ end
 end A065209.P8164151982313489538
 
 /-!
+# A065210: Numbers which need five 'Reverse and Add' steps to reach a palindrome.
+
+The programs for A065210, there is no canonical definition to state claims against.
+-/
+
+/-! ## A065210.P12901649448384630668
+
+`A015982(n+1)+A000007(A015128(n))`
+-/
+
+namespace A065210.P12901649448384630668
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015982 (n + 1) + A000007 (A015128 n).toNat
+
+end
+
+end A065210.P12901649448384630668
+
+/-! ## A065210.P12165913486441303392
+
+`A184945(A184945(n))+A015982(n+1)`
+-/
+
+namespace A065210.P12165913486441303392
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184945 (A184945 n).toNat + A015982 (n + 1)
+
+end
+
+end A065210.P12165913486441303392
+
+/-! ## A065210.P7247069548615462978
+
+`A015982(n+1)*A333254(A071568(n))`
+-/
+
+namespace A065210.P7247069548615462978
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015982 (n + 1) * A333254 (A071568 n).toNat
+
+end
+
+end A065210.P7247069548615462978
+
+/-! ## A065210.P5053622764057620174
+
+`A015982(n+1)-A015989(A000290(2*(n+1)))`
+-/
+
+namespace A065210.P5053622764057620174
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015982 (n + 1) - A015989 (A000290 (2 * (n + 1))).toNat
+
+end
+
+end A065210.P5053622764057620174
+
+/-! ## A065210.P4302751644207465298
+
+`A015982(n+1)+A000007(A199915(3*n+4))`
+-/
+
+namespace A065210.P4302751644207465298
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015982 (n + 1) + A000007 (A199915 (3 * n + 4)).toNat
+
+end
+
+end A065210.P4302751644207465298
+
+/-!
 # A065212: Numbers which need seven 'Reverse and Add' steps to reach a palindrome.
 
 The programs for A065212, there is no canonical definition to state claims against.
@@ -2357,6 +2440,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A065213.P12448870518557154778
+
+/-!
+# A065214: Numbers which need nine 'Reverse and Add' steps to reach a palindrome.
+
+The programs for A065214, there is no canonical definition to state claims against.
+-/
+
+/-! ## A065214.P12087462527193305622
+
+`A015990(n+1)+A015985(A000041(n))`
+-/
+
+namespace A065214.P12087462527193305622
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015990 (n + 1) + A015985 (A000041 n).toNat
+
+end
+
+end A065214.P12087462527193305622
+
+/-! ## A065214.P4340966669877559541
+
+`A015990(n+1)^A287216(A287641(n))`
+-/
+
+namespace A065214.P4340966669877559541
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A015990 (n + 1) : ℚ) ^ (A287216 (A287641 n).toNat : ℤ)
+
+end
+
+end A065214.P4340966669877559541
+
+/-! ## A065214.P5739167648661124656
+
+`A015990(n+1)%A133967(A103297(n))`
+-/
+
+namespace A065214.P5739167648661124656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A015990 (n + 1)) (A133967 (A103297 n).toNat)
+
+end
+
+end A065214.P5739167648661124656
+
+/-! ## A065214.P5865843934288895529
+
+`A292241(A025618(n+1))+A015990(n+1)`
+-/
+
+namespace A065214.P5865843934288895529
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292241 (A025618 (n + 1)).toNat + A015990 (n + 1)
+
+end
+
+end A065214.P5865843934288895529
+
+/-! ## A065214.P5793584212571061953
+
+`A213370(A143095(n+1))+A015990(n+1)`
+-/
+
+namespace A065214.P5793584212571061953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213370 (A143095 (n + 1)).toNat + A015990 (n + 1)
+
+end
+
+end A065214.P5793584212571061953
 
 /-!
 # A065215: Numbers which need ten 'Reverse and Add' steps to reach a palindrome.
@@ -2494,6 +2658,195 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A065216.P14751761780531530210
+
+/-!
+# A065217: Numbers which need 12 'Reverse and Add' steps to reach a palindrome.
+
+The programs for A065217, there is no canonical definition to state claims against.
+-/
+
+/-! ## A065217.P4882937571438858401
+
+`A254379(A141977(2*(n+2)))+A015993(n+1)`
+-/
+
+namespace A065217.P4882937571438858401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254379 (A141977 (2 * (n + 2))).toNat + A015993 (n + 1)
+
+end
+
+end A065217.P4882937571438858401
+
+/-! ## A065217.P9294208012876337994
+
+`A001221(A112859(3*n+5))*A015993(n+1)`
+-/
+
+namespace A065217.P9294208012876337994
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A112859 (3 * n + 5)).toNat * A015993 (n + 1)
+
+end
+
+end A065217.P9294208012876337994
+
+/-! ## A065217.P13654489864917417814
+
+`A254379(∑[10*n+8]+1)+A015993(n+1)`
+-/
+
+namespace A065217.P13654489864917417814
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  10 * n + 8
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254379 (∑ j ∈ Finset.range (n + 1), f1 j + 1) + A015993 (n + 1)
+
+end
+
+end A065217.P13654489864917417814
+
+/-! ## A065217.P8205251007753570797
+
+`A001222(A002385(n+1))*A015993(n+1)`
+-/
+
+namespace A065217.P8205251007753570797
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A002385 (n + 1)).toNat * A015993 (n + 1)
+
+end
+
+end A065217.P8205251007753570797
+
+/-! ## A065217.P3710406806457006856
+
+`A337101(A088175(3*n+5))+A015993(n+1)`
+-/
+
+namespace A065217.P3710406806457006856
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A337101 (A088175 (3 * n + 5)).toNat + A015993 (n + 1)
+
+end
+
+end A065217.P3710406806457006856
+
+/-! ## A065217.P17334980767141784588
+
+`A015993(n+1)%A163630(A124317(3*n+5))`
+-/
+
+namespace A065217.P17334980767141784588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A015993 (n + 1)) (A163630 (A124317 (3 * n + 5)).toNat)
+
+end
+
+end A065217.P17334980767141784588
+
+/-! ## A065217.P17260414950440036489
+
+`A015993(n+1)^A000578(A348039(2*n+3))`
+-/
+
+namespace A065217.P17260414950440036489
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A015993 (n + 1) : ℚ) ^ (A000578 (A348039 (2 * n + 3)).toNat : ℤ)
+
+end
+
+end A065217.P17260414950440036489
+
+/-! ## A065217.P13339959236547206390
+
+`A004151(A015993(n+1))`
+-/
+
+namespace A065217.P13339959236547206390
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A015993 (n + 1)).toNat
+
+end
+
+end A065217.P13339959236547206390
+
+/-! ## A065217.P14496628660255464483
+
+`A015993(A136522(A015993(n+1))+n+1)`
+-/
+
+namespace A065217.P14496628660255464483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015993 (A136522 (A015993 (n + 1)).toNat + (n + 1 : ℤ)).toNat
+
+end
+
+end A065217.P14496628660255464483
+
+/-! ## A065217.P2662690452381392886
+
+`A015993(n+1)%A038816(A029950(n+1))`
+-/
+
+namespace A065217.P2662690452381392886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A015993 (n + 1)) (A038816 (A029950 (n + 1)).toNat)
+
+end
+
+end A065217.P2662690452381392886
+
+/-! ## A065217.P12598064007360078931
+
+`A063667(A216165(n+1))+A015993(n+1)`
+-/
+
+namespace A065217.P12598064007360078931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063667 (A216165 (n + 1)).toNat + A015993 (n + 1)
+
+end
+
+end A065217.P12598064007360078931
+
+/-! ## A065217.P10656506502391001597
+
+`A010690(A079212(n+1))*A015993(n+1)`
+-/
+
+namespace A065217.P10656506502391001597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010690 (A079212 (n + 1)).toNat * A015993 (n + 1)
+
+end
+
+end A065217.P10656506502391001597
 
 /-!
 # A065218: Consider the subsets of proper divisors of a number that sum to the number. These are numbers that set a record number of such subsets.

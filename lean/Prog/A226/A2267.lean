@@ -3837,6 +3837,42 @@ def P13482336209587352328.Spec : Prop :=
 end A226744
 
 /-!
+# A226745: Least number k such that 9^(2^i) + k is prime for i = 0,1,..,n-1.
+
+The programs for A226745, there is no canonical definition to state claims against.
+-/
+
+/-! ## A226745.P6786223924576870619
+
+`A226281(floor(n/3)^3+1+n)`
+-/
+
+namespace A226745.P6786223924576870619
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A226281 (⌊(n : ℚ) / 3⌋ ^ 3 + 1 + (n : ℤ)).toNat
+
+end
+
+end A226745.P6786223924576870619
+
+/-! ## A226745.P13316510312988832813
+
+`A226281(n+2)%A129614(n+3)`
+-/
+
+namespace A226745.P13316510312988832813
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A226281 (n + 2)) (A129614 (n + 3))
+
+end
+
+end A226745.P13316510312988832813
+
+/-!
 # A226746: Numbers n such that x^2 = 1 has more than two solutions in the Gaussian integers modulo n.
 
 The programs for A226746, there is no canonical definition to state claims against.

@@ -88,6 +88,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -3489,6 +3490,27 @@ def P1037975452622743819.Spec : Prop :=
   ∀ n, P1037975452622743819.a n = (A376257 (n + 1) : ℚ)
 
 end A376257
+
+/-!
+# A376259: Numbers k not ending with zero such that R(k)/k is of the form (m + 1)/m, where R(k) is the digital reversal of k.
+
+The programs for A376259, there is no canonical definition to state claims against.
+-/
+
+/-! ## A376259.P3367291571408493176
+
+`A087993(A004525(3*(n+1)))^A306347(A000296(n))`
+-/
+
+namespace A376259.P3367291571408493176
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A087993 (A004525 (3 * (n + 1))).toNat : ℚ) ^ (A306347 (A000296 n).toNat : ℤ)
+
+end
+
+end A376259.P3367291571408493176
 
 /-!
 # A376264: Run-sums of first differences (A078147) of nonsquarefree numbers (A013929).

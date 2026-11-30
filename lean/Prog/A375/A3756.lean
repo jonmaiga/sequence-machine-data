@@ -4645,6 +4645,45 @@ end
 end A375687.P1265363977989290991
 
 /-!
+# A375689: Expansion of e.g.f. 1 / (1 + 3 * x * log(1 - x))^(2/3).
+
+The programs for A375689, there is no canonical definition to state claims against.
+-/
+
+/-! ## A375689.P13947175697858029276
+
+`row(∑{#}[A377438(n), #])`
+-/
+
+namespace A375689.P13947175697858029276
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377438 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A375689.P13947175697858029276
+
+/-! ## A375689.P11813172567194540436
+
+`A377438(n+C(n, 6)*720)`
+-/
+
+namespace A375689.P11813172567194540436
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377438 (n + Nat.choose n 6 * 720)
+
+end
+
+end A375689.P11813172567194540436
+
+/-!
 # A375691: G.f. A(x) satisfies A(x) = 1 + x^4*(1+x)*A(x)^3.
 
 The programs for A375691, the canonical program `A375691.P9820986616808482315` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A375691 has offset 0).
@@ -4832,4 +4871,40 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A375694.P14453472925657641968
+
+/-!
+# A375697: Expansion of e.g.f. 1 / (1 - 3 * x * (exp(x) - 1))^(2/3).
+
+The programs for A375697, there is no canonical definition to state claims against.
+-/
+
+/-! ## A375697.P14920351494487275110
+
+`A338840(A377719(n)+1)`
+-/
+
+namespace A375697.P14920351494487275110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338840 (A377719 n + 1).toNat
+
+end
+
+end A375697.P14920351494487275110
+
+/-! ## A375697.P16972647997547051651
+
+`A023444(A377719(n)+2)`
+-/
+
+namespace A375697.P16972647997547051651
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023444 (A377719 n + 2).toNat
+
+end
+
+end A375697.P16972647997547051651
 

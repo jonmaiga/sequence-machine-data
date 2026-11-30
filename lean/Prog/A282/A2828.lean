@@ -84,6 +84,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -94,7 +95,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
@@ -8489,6 +8489,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A282865.P5252513894014315091
+
+/-!
+# A282866: Expansion of Product_{k>=1} (1 + k^2*x^(k^2)).
+
+The programs for A282866, there is no canonical definition to state claims against.
+-/
+
+/-! ## A282866.P5237244149952553970
+
+`A118759(A285244(n)²)`
+-/
+
+namespace A282866.P5237244149952553970
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A285244 n ^ 2).toNat
+
+end
+
+end A282866.P5237244149952553970
+
+/-! ## A282866.P16617812412804693681
+
+`A000196(A285244(n)²²)`
+-/
+
+namespace A282866.P16617812412804693681
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 ((A285244 n ^ 2) ^ 2).toNat
+
+end
+
+end A282866.P16617812412804693681
+
+/-! ## A282866.P3642907398782118803
+
+`A037213(A285244(n)²²)`
+-/
+
+namespace A282866.P3642907398782118803
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037213 ((A285244 n ^ 2) ^ 2).toNat
+
+end
+
+end A282866.P3642907398782118803
+
+/-! ## A282866.P6528402472697496069
+
+`A285244(n)^A040480(A351017(n))`
+-/
+
+namespace A282866.P6528402472697496069
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A285244 n : ℚ) ^ (A040480 (A351017 n).toNat : ℤ)
+
+end
+
+end A282866.P6528402472697496069
+
+/-! ## A282866.P6643146268563611098
+
+`(A285244(n)%A219828(3*n+4))²`
+-/
+
+namespace A282866.P6643146268563611098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A285244 n) (A219828 (3 * n + 4)) ^ 2
+
+end
+
+end A282866.P6643146268563611098
 
 /-!
 # A282867: Primes of the form x^2 + y^2 with x > y such that x^2 - y^2 is a square and x^4 + y^4 is a prime.

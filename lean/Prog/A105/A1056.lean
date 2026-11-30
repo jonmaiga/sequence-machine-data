@@ -2027,6 +2027,30 @@ end
 end A105617.P17710183389530347559
 
 /-!
+# A105618: Row sums of triangle A105615.
+
+The programs for A105618, there is no canonical definition to state claims against.
+-/
+
+/-! ## A105618.P13429064014504563478
+
+`∏{p}[A120732(1+n)², #]`
+-/
+
+namespace A105618.P13429064014504563478
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120732 (1 + n) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A105618.P13429064014504563478
+
+/-!
 # A105621: Column 2 of triangle A105620.
 
 The programs for A105621, there is no canonical definition to state claims against.

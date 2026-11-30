@@ -72,7 +72,7 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
-import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -7297,26 +7297,29 @@ end A038935.P5541412975529503193
 /-!
 # A038936: Primes p such that 57 is not a square mod p.
 
-The programs for A038936, there is no canonical definition to state claims against.
+The programs for A038936, the canonical program `A038936.P8125062723505700244` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A038936 has offset 1).
+
+The definition of A038936 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 618 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A038936.P8125062723505700244
 
 `p?[n*A011585(n)*A257075(n)]`
+
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
-namespace A038936.P8125062723505700244
-noncomputable section
+namespace A038936
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * (A011585 n * A257075 n)
+/-- `p?[n*A011585(n)*A257075(n)]` -/
+def P8125062723505700244.Spec : Prop :=
+  ∀ n, P8125062723505700244.a n = A038936 (n + 1)
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+theorem P8125062723505700244.correct : P8125062723505700244.Spec := by
+  intro n
+  simp only [A038936, Nat.add_sub_cancel]
 
-end
-
-end A038936.P8125062723505700244
+end A038936
 
 /-! ## A038936.P11659505933760922616
 
@@ -7342,6 +7345,14 @@ end
 
 end A038936.P11659505933760922616
 
+namespace A038936
+
+/-- `p?[eq[n%3, A002448(A028641(n)²)]]` -/
+def P11659505933760922616.Spec : Prop :=
+  ∀ n, (P11659505933760922616.a n : ℤ) = A038936 (n + 1)
+
+end A038936
+
 /-! ## A038936.P7392313071412743575
 
 `eq[A011585(n)*A072721(n), A257075(n)]`
@@ -7362,6 +7373,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A038936.P7392313071412743575
+
+namespace A038936
+
+/-- `eq[A011585(n)*A072721(n), A257075(n)]` -/
+def P7392313071412743575.Spec : Prop :=
+  ∀ n, (P7392313071412743575.a n : ℤ) = A038936 (n + 1)
+
+end A038936
 
 /-! ## A038936.P5941653871670327196
 
@@ -7384,6 +7403,14 @@ end
 
 end A038936.P5941653871670327196
 
+namespace A038936
+
+/-- `eq[A011585(n)*A057078(n+1), A072721(n)]` -/
+def P5941653871670327196.Spec : Prop :=
+  ∀ n, (P5941653871670327196.a n : ℤ) = A038936 (n + 1)
+
+end A038936
+
 /-! ## A038936.P6204549335636300801
 
 `eq[A011585(n)*A057078(n+1), A210442(n)]`
@@ -7405,6 +7432,14 @@ end
 
 end A038936.P6204549335636300801
 
+namespace A038936
+
+/-- `eq[A011585(n)*A057078(n+1), A210442(n)]` -/
+def P6204549335636300801.Spec : Prop :=
+  ∀ n, (P6204549335636300801.a n : ℤ) = A038936 (n + 1)
+
+end A038936
+
 /-! ## A038936.P3627777695585478898
 
 `eq[n*A257075(n)*A011585(n), A051698(n+1)]`
@@ -7425,6 +7460,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A038936.P3627777695585478898
+
+namespace A038936
+
+/-- `eq[n*A257075(n)*A011585(n), A051698(n+1)]` -/
+def P3627777695585478898.Spec : Prop :=
+  ∀ n, (P3627777695585478898.a n : ℤ) = A038936 (n + 1)
+
+end A038936
 
 /-!
 # A038937: Primes p such that 58 is a square mod p.

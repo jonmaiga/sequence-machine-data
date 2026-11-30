@@ -105,6 +105,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -2006,6 +2007,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A339218.P2125954723838879858
+
+/-!
+# A339219: Number of partitions of n into nonprime parts where every part appears at least 2 times.
+
+The programs for A339219, there is no canonical definition to state claims against.
+-/
+
+/-! ## A339219.P3302960613904144558
+
+`A216658(A052938(n+1))%A078943(n+3)`
+-/
+
+namespace A339219.P3302960613904144558
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A216658 (A052938 (n + 1)).toNat) (A078943 (n + 3))
+
+end
+
+end A339219.P3302960613904144558
+
+/-! ## A339219.P14896635782014237790
+
+`A006466(30*30*(n+1))*A216658(A052938(n+1))`
+-/
+
+namespace A339219.P14896635782014237790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006466 (30 * (30 * (n + 1))) * A216658 (A052938 (n + 1)).toNat
+
+end
+
+end A339219.P14896635782014237790
+
+/-! ## A339219.P4821184345624881538
+
+`A216658(A052938(n+1))^A014963(A325246(n))`
+-/
+
+namespace A339219.P4821184345624881538
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A216658 (A052938 (n + 1)).toNat : ℚ) ^ (A014963 (A325246 n).toNat : ℤ)
+
+end
+
+end A339219.P4821184345624881538
 
 /-!
 # A339220: Number of partitions of n into squarefree parts where every part appears at least 2 times.

@@ -100,7 +100,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -15861,6 +15860,72 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A060878.P10225486840053140583
+
+/-!
+# A060879: Intrinsic 9-palindromes: n is an intrinsic k-palindrome if it is a k-digit palindrome in some base.
+
+The programs for A060879, there is no canonical definition to state claims against.
+-/
+
+/-! ## A060879.P18026697237409757755
+
+`A030101(16*A048700(n+16))`
+-/
+
+namespace A060879.P18026697237409757755
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030101 (16 * A048700 (n + 16)).toNat
+
+end
+
+end A060879.P18026697237409757755
+
+/-! ## A060879.P2539883855691440928
+
+`A003602(16*A048700(n+16)-8)`
+-/
+
+namespace A060879.P2539883855691440928
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003602 (16 * A048700 (n + 16) - 8).toNat
+
+end
+
+end A060879.P2539883855691440928
+
+/-! ## A060879.P15966966848515995839
+
+`A000265(8*16*A048700(n+16))`
+-/
+
+namespace A060879.P15966966848515995839
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (8 * (16 * A048700 (n + 16))).toNat
+
+end
+
+end A060879.P15966966848515995839
+
+/-! ## A060879.P5552568353310986157
+
+`A004525(16*A048700(n+16))/8`
+-/
+
+namespace A060879.P5552568353310986157
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A004525 (16 * A048700 (n + 16)).toNat : ℚ) / 8
+
+end
+
+end A060879.P5552568353310986157
 
 /-!
 # A060880: Compositorial numbers (A036691) - 1.

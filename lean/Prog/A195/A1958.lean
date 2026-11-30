@@ -20,6 +20,7 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C023
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -28,6 +29,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B001.C000
@@ -45,6 +47,7 @@ import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C002
@@ -2749,6 +2752,156 @@ end
 end A195841.P1176676907151203513
 
 /-!
+# A195842: Triangle read by rows which arises from A195832, in the same way as A175003 arises from A195310. Column k starts at row A195162(k).
+
+The programs for A195842, there is no canonical definition to state claims against.
+-/
+
+/-! ## A195842.P16029485258843627613
+
+`A195843(n+2)%A213300(n)`
+-/
+
+namespace A195842.P16029485258843627613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A195843 (n + 2)) (A213300 n)
+
+end
+
+end A195842.P16029485258843627613
+
+/-! ## A195842.P4981225299544898021
+
+`A210954(n+3)%A092859(2*n+1)`
+-/
+
+namespace A195842.P4981225299544898021
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A210954 (n + 3)) (A092859 (2 * n + 1))
+
+end
+
+end A195842.P4981225299544898021
+
+/-! ## A195842.P17353230525166326159
+
+`A195843(n+2)+val(A250240(n+2), 9)`
+-/
+
+namespace A195842.P17353230525166326159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A195843 (n + 2) + (SequenceMachineLib.valuation (A250240 (n + 2)).toNat 9 : ℤ)
+
+end
+
+end A195842.P17353230525166326159
+
+/-! ## A195842.P15987312846941968478
+
+`A210954((n+2)%A353847(2*(n+1))+1)`
+-/
+
+namespace A195842.P15987312846941968478
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210954 (Int.tmod (n + 2 : ℤ) (A353847 (2 * (n + 1))) + 1).toNat
+
+end
+
+end A195842.P15987312846941968478
+
+/-! ## A195842.P12860713168166155530
+
+`A210954(n+3)+A000007(A000041(n))`
+-/
+
+namespace A195842.P12860713168166155530
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210954 (n + 3) + A000007 (A000041 n).toNat
+
+end
+
+end A195842.P12860713168166155530
+
+/-!
+# A195843: Triangle read by rows which arises from A195833, in the same way as A175003 arises from A195310. Column k starts at row A195313(k).
+
+The programs for A195843, there is no canonical definition to state claims against.
+-/
+
+/-! ## A195843.P16011073393827562926
+
+`A210954(n+2)%∑[A051994(2*n+3)]`
+-/
+
+namespace A195843.P16011073393827562926
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051994 (2 * n + 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A210954 (n + 2)) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A195843.P16011073393827562926
+
+/-! ## A195843.P16628047937077890754
+
+`A210954(n+2)^A161618(A161618(n+2)^3+1)`
+-/
+
+namespace A195843.P16628047937077890754
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A210954 (n + 2) : ℚ) ^ (A161618 (A161618 (n + 2) ^ 3 + 1).toNat : ℤ)
+
+end
+
+end A195843.P16628047937077890754
+
+/-! ## A195843.P12529309224547284347
+
+`A161618(A161618(A161618(n+5)+1)+1)*A210954(n+2)`
+-/
+
+namespace A195843.P12529309224547284347
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161618 (A161618 (A161618 (n + 5) + 1).toNat + 1).toNat * A210954 (n + 2)
+
+end
+
+end A195843.P12529309224547284347
+
+/-! ## A195843.P5355310229201827195
+
+`A210954(n+2)+A010815(A007434(3*(n+1)))`
+-/
+
+namespace A195843.P5355310229201827195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A210954 (n + 2) + A010815 (A007434 (3 * (n + 1))).toNat
+
+end
+
+end A195843.P5355310229201827195
+
+/-!
 # A195844: Leaders in the race of digits of e.
 
 The programs for A195844, there is no canonical definition to state claims against.
@@ -3748,6 +3901,255 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A195867.P2908016821278421922
+
+/-!
+# A195868: Positive integers a for which there is a primitive 1-Pythagorean triple (a,b,c) satisfying a<=b.
+
+The programs for A195868, there is no canonical definition to state claims against.
+-/
+
+/-! ## A195868.P16707919728969218971
+
+`A264827(3*n+1)%p?[A335034(n+1)]`
+-/
+
+namespace A195868.P16707919728969218971
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335034 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A264827 (3 * n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A195868.P16707919728969218971
+
+/-! ## A195868.P16087782878610617805
+
+`A264827(3*n+1)+A000007(A264872(n))`
+-/
+
+namespace A195868.P16087782878610617805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264827 (3 * n + 1) + A000007 (A264872 n).toNat
+
+end
+
+end A195868.P16087782878610617805
+
+/-! ## A195868.P35864744462242879
+
+`A323186((n+2)²-1)+A264827(A016777(n))`
+-/
+
+namespace A195868.P35864744462242879
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323186 ((n + 2) ^ 2 - 1) + A264827 (A016777 n).toNat
+
+end
+
+end A195868.P35864744462242879
+
+/-! ## A195868.P9126904638172963551
+
+`A020500(A147296(n+4))*A264827(3*n+1)`
+-/
+
+namespace A195868.P9126904638172963551
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020500 (A147296 (n + 4)).toNat * A264827 (3 * n + 1)
+
+end
+
+end A195868.P9126904638172963551
+
+/-! ## A195868.P6942309335355480849
+
+`A264827(A016777(n))+A264739(A194608(2*(n+2)))`
+-/
+
+namespace A195868.P6942309335355480849
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264827 (A016777 n).toNat + A264739 (A194608 (2 * (n + 2))).toNat
+
+end
+
+end A195868.P6942309335355480849
+
+/-!
+# A195869: Positive integers b for which there is a primitive 1-Pythagorean triple (a,b,c) satisfying a<=b.
+
+The programs for A195869, there is no canonical definition to state claims against.
+-/
+
+/-! ## A195869.P18369332103878431308
+
+`A264827(3*n+2)%∑[A196177(2*(n+1))]`
+-/
+
+namespace A195869.P18369332103878431308
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196177 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A264827 (3 * n + 2)) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A195869.P18369332103878431308
+
+/-! ## A195869.P18314356651444941399
+
+`A264827(3*n+2)+A000007(A264872(n))`
+-/
+
+namespace A195869.P18314356651444941399
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264827 (3 * n + 2) + A000007 (A264872 n).toNat
+
+end
+
+end A195869.P18314356651444941399
+
+/-! ## A195869.P1751088300153138484
+
+`A264827(3*n+2)+A000007(A005520(n+1))`
+-/
+
+namespace A195869.P1751088300153138484
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264827 (3 * n + 2) + A000007 (A005520 (n + 1)).toNat
+
+end
+
+end A195869.P1751088300153138484
+
+/-! ## A195869.P15137999300131147560
+
+`A264827(3*n+2)+A010057(A022279(n+1))`
+-/
+
+namespace A195869.P15137999300131147560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264827 (3 * n + 2) + A010057 (A022279 (n + 1)).toNat
+
+end
+
+end A195869.P15137999300131147560
+
+/-! ## A195869.P3292041332878209961
+
+`A079978(A152759(n+2))*A264827(3*n+2)`
+-/
+
+namespace A195869.P3292041332878209961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079978 (A152759 (n + 2)).toNat * A264827 (3 * n + 2)
+
+end
+
+end A195869.P3292041332878209961
+
+/-!
+# A195870: Positive integers c for which there is a primitive 1-Pythagorean triple (a,b,c) satisfying a<=b.
+
+The programs for A195870, there is no canonical definition to state claims against.
+-/
+
+/-! ## A195870.P7692797314299531408
+
+`A264827(3*n+3)+A000007(A264872(n))`
+-/
+
+namespace A195870.P7692797314299531408
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264827 (3 * n + 3) + A000007 (A264872 n).toNat
+
+end
+
+end A195870.P7692797314299531408
+
+/-! ## A195870.P8627778129371456557
+
+`A264827(3*(n+1))%A264821(A264872(n))`
+-/
+
+namespace A195870.P8627778129371456557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A264827 (3 * (n + 1))) (A264821 (A264872 n).toNat)
+
+end
+
+end A195870.P8627778129371456557
+
+/-! ## A195870.P1777994961536477107
+
+`A264827(3*n+3)+A000007(A005520(n+1))`
+-/
+
+namespace A195870.P1777994961536477107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264827 (3 * n + 3) + A000007 (A005520 (n + 1)).toNat
+
+end
+
+end A195870.P1777994961536477107
+
+/-! ## A195870.P17564277801607807063
+
+`A264827(3*n+3)+A000007(A022279(n+1))`
+-/
+
+namespace A195870.P17564277801607807063
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A264827 (3 * n + 3) + A000007 (A022279 (n + 1)).toNat
+
+end
+
+end A195870.P17564277801607807063
+
+/-! ## A195870.P13517307131348564780
+
+`or(A090172(A285030(n+1)), A264827(3*(n+1)))`
+-/
+
+namespace A195870.P13517307131348564780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A090172 (A285030 (n + 1)).toNat) (A264827 (3 * (n + 1)))
+
+end
+
+end A195870.P13517307131348564780
 
 /-!
 # A195871: a(n) is the smallest prime(m) such that the interval (prime(m)*n, prime(m+1)*n) contains exactly one prime.

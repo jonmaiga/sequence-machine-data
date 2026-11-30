@@ -3526,6 +3526,27 @@ end
 end A125375.P3018677150244456819
 
 /-!
+# A125376: Number of base 13 circular n-digit numbers with adjacent digits differing by 5 or less.
+
+The programs for A125376, there is no canonical definition to state claims against.
+-/
+
+/-! ## A125376.P3376212749202261583
+
+`A000265(2*A125384(n)-A125392(n))`
+-/
+
+namespace A125376.P3376212749202261583
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (2 * A125384 n - A125392 n).toNat
+
+end
+
+end A125376.P3376212749202261583
+
+/-!
 # A125377: Number of base 14 circular n-digit numbers with adjacent digits differing by 5 or less.
 
 The programs for A125377, there is no canonical definition to state claims against.
@@ -3617,6 +3638,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A125379.P9106014535972539198
+
+/-!
+# A125380: Number of base 17 circular n-digit numbers with adjacent digits differing by 5 or less.
+
+The programs for A125380, there is no canonical definition to state claims against.
+-/
+
+/-! ## A125380.P5025510860013754642
+
+`A000265((A125382(n)+A125378(n))/2)`
+-/
+
+namespace A125380.P5025510860013754642
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (SequenceMachineLib.roundAway ((A125382 n + A125378 n : ℚ) / 2)).toNat
+
+end
+
+end A125380.P5025510860013754642
 
 /-!
 # A125381: Number of base 18 circular n-digit numbers with adjacent digits differing by 5 or less.

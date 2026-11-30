@@ -1247,6 +1247,72 @@ end
 end A216819.P11947731744944644343
 
 /-!
+# A216820: Number of polyominoes of site-perimeter n with 8-holes allowed.
+
+The programs for A216820, there is no canonical definition to state claims against.
+-/
+
+/-! ## A216820.P6399016354594665283
+
+`A216819(A004914(n+1)+4)`
+-/
+
+namespace A216820.P6399016354594665283
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216819 (A004914 (n + 1) + 4).toNat
+
+end
+
+end A216820.P6399016354594665283
+
+/-! ## A216820.P12746171268192130034
+
+`A216819(n+4)%A229542(n+1)`
+-/
+
+namespace A216820.P12746171268192130034
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A216819 (n + 4)) (A229542 (n + 1))
+
+end
+
+end A216820.P12746171268192130034
+
+/-! ## A216820.P15291658042612601656
+
+`A216819(n+4)+A000038(A017928(n))`
+-/
+
+namespace A216820.P15291658042612601656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216819 (n + 4) + A000038 (A017928 n).toNat
+
+end
+
+end A216820.P15291658042612601656
+
+/-! ## A216820.P9310056496528257707
+
+`A216819(n+4)+A073490(A000142(n))`
+-/
+
+namespace A216820.P9310056496528257707
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216819 (n + 4) + A073490 (A000142 n).toNat
+
+end
+
+end A216820.P9310056496528257707
+
+/-!
 # A216821: Number of standardized 4-connected side polyominoes of inner site-perimeter n.
 
 The programs for A216821, there is no canonical definition to state claims against.

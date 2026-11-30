@@ -11396,6 +11396,93 @@ theorem P308518469657070908.correct : P308518469657070908.Spec := by
 end A173557
 
 /-!
+# A173558: a(n) is the smallest number whose factorial has 10^n trailing zeros.
+
+The programs for A173558, there is no canonical definition to state claims against.
+-/
+
+/-! ## A173558.P5127883665905825520
+
+`A173292(n*∏{p}[(n+1)/gcd(n+1, ∏{p}[n+1, #]^3), #]²²)`
+-/
+
+namespace A173558.P5127883665905825520
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℚ) / (Nat.gcd (n + 1) ((∏ p ∈ Nat.primeFactors (f2 n), p) ^ 3) : ℚ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173292 (n * ((∏ p ∈ Nat.primeFactors (SequenceMachineLib.roundAway (f1 n)).natAbs, p) ^ 2) ^ 2)
+
+end
+
+end A173558.P5127883665905825520
+
+/-! ## A173558.P11035704527591396466
+
+`A173292(n)+A000007(A011782(n))`
+-/
+
+namespace A173558.P11035704527591396466
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173292 n + A000007 (A011782 n).toNat
+
+end
+
+end A173558.P11035704527591396466
+
+/-! ## A173558.P8486116843920916578
+
+`A173292(n)+A079067(A000079(n))`
+-/
+
+namespace A173558.P8486116843920916578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173292 n + A079067 (A000079 n).toNat
+
+end
+
+end A173558.P8486116843920916578
+
+/-! ## A173558.P14628934639407998608
+
+`A173292(n)+A000007(A153643(n))`
+-/
+
+namespace A173558.P14628934639407998608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173292 n + A000007 (A153643 n).toNat
+
+end
+
+end A173558.P14628934639407998608
+
+/-! ## A173558.P12716858794478642230
+
+`A173292(n)+A137579(A094587(n))`
+-/
+
+namespace A173558.P12716858794478642230
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A173292 n + A137579 (A094587 n).toNat
+
+end
+
+end A173558.P12716858794478642230
+
+/-!
 # A173559: a(n)= +2*a(n-2) +4*a(n-3), n>3.
 
 The programs for A173559, the canonical program `A173559.P15309856753454165683` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173559 has offset 0).

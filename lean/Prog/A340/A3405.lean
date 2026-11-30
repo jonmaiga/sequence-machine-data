@@ -9717,6 +9717,87 @@ end
 end A340592.P2106595221479558177
 
 /-!
+# A340593: a(0) = 0; for n > 0, if n appears in the sequence then a(n) = a(n-1) - lastindex(n) if nonnegative and not already in the sequence, otherwise a(n) = a(n-1) + lastindex(n), where lastindex(n) is the index of the last appearance of n. Otherwise a(n) = a(n-1) - n if nonnegative and not already in the sequence, otherwise a(n) = a(n-1) + n.
+
+The programs for A340593, there is no canonical definition to state claims against.
+-/
+
+/-! ## A340593.P7568535056739866741
+
+`A369829(and(n, A356877(n)))`
+-/
+
+namespace A340593.P7568535056739866741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369829 (Int.land (n : ℤ) (A356877 n)).toNat
+
+end
+
+end A340593.P7568535056739866741
+
+/-! ## A340593.P10916115883536414312
+
+`and(A359085(n+1), A369829(n))`
+-/
+
+namespace A340593.P10916115883536414312
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A359085 (n + 1)) (A369829 n)
+
+end
+
+end A340593.P10916115883536414312
+
+/-! ## A340593.P15088594670700966454
+
+`A369829(n)%A368100(2*n+5)`
+-/
+
+namespace A340593.P15088594670700966454
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A369829 n) (A368100 (2 * n + 5))
+
+end
+
+end A340593.P15088594670700966454
+
+/-! ## A340593.P4428911160648953181
+
+`A369829(n)%A019334(A217104(n))`
+-/
+
+namespace A340593.P4428911160648953181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A369829 n) (A019334 (A217104 n).toNat)
+
+end
+
+end A340593.P4428911160648953181
+
+/-! ## A340593.P5542414408123323446
+
+`A326815(A007996(n+1))*A369829(n)`
+-/
+
+namespace A340593.P5542414408123323446
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326815 (A007996 (n + 1)).toNat * A369829 n
+
+end
+
+end A340593.P5542414408123323446
+
+/-!
 # A340594: a(n) is the number of iterations of A340592 starting from n, until 0, 1 or a prime is reached.
 
 The programs for A340594, there is no canonical definition to state claims against.

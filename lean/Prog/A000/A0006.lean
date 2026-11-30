@@ -2875,6 +2875,102 @@ end
 end A000623.P5271538628070284006
 
 /-!
+# A000624: Number of monosubstituted alkanes C(n)H(2n+1)-X of the form shown in the Comments lines that are not stereoisomers.
+
+The programs for A000624, there is no canonical definition to state claims against.
+-/
+
+/-! ## A000624.P11072925727170866745
+
+`∑[A240607(A120126(n))]`
+-/
+
+namespace A000624.P11072925727170866745
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240607 (A120126 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A000624.P11072925727170866745
+
+/-! ## A000624.P717283582226171892
+
+`A123719(∑[A240607(n)])`
+-/
+
+namespace A000624.P717283582226171892
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240607 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A123719 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A000624.P717283582226171892
+
+/-! ## A000624.P15381712425817234891
+
+`∑[A007966(A240607(n)²)]`
+-/
+
+namespace A000624.P15381712425817234891
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007966 (A240607 n ^ 2).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A000624.P15381712425817234891
+
+/-! ## A000624.P10053995134395649682
+
+`∑[A001222(2^A240607(n))]`
+-/
+
+namespace A000624.P10053995134395649682
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A240607 n : ℤ))).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A000624.P10053995134395649682
+
+/-! ## A000624.P15032816671981505714
+
+`∑[A240607(n)%A319558(n)]`
+-/
+
+namespace A000624.P15032816671981505714
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A240607 n) (A319558 n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A000624.P15032816671981505714
+
+/-!
 # A000625: Number of n-node steric rooted ternary trees; number of n carbon alkyl radicals C(n)H(2n+1) taking stereoisomers into account.
 
 The programs for A000625, there is no canonical definition to state claims against.

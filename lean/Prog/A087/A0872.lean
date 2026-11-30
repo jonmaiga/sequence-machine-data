@@ -37,6 +37,7 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -6051,6 +6052,78 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A087240.P7434382165433991615
+
+/-!
+# A087241: Consecutive min and max-terms of solution-clusters of A057809, i,e, least and largest solutions to n=x/A000720[x].
+
+The programs for A087241, there is no canonical definition to state claims against.
+-/
+
+/-! ## A087241.P6560478528356047784
+
+`∪[A038625(n+2), A087235(n+2)]%A038625(3*n+4)`
+-/
+
+namespace A087241.P6560478528356047784
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038625 (n + 2)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087235 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A038625 (3 * n + 4))
+
+end
+
+end A087241.P6560478528356047784
+
+/-! ## A087241.P5347028144917521507
+
+`A028310(∪[A038625(n+2), A087235(n+2)])`
+-/
+
+namespace A087241.P5347028144917521507
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038625 (n + 2)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087235 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A087241.P5347028144917521507
+
+/-! ## A087241.P16511270785561014645
+
+`A254667(∪[A038625(n+2), A087235(n+2)])`
+-/
+
+namespace A087241.P16511270785561014645
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038625 (n + 2)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087235 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254667 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A087241.P16511270785561014645
 
 /-!
 # A087242: Smallest prime number p such that n+p = q is also a prime, or 0 if no such prime number exists.

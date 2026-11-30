@@ -6838,6 +6838,87 @@ def P4332950689966425690.Spec : Prop :=
 end A323167
 
 /-!
+# A323168: Lexicographically earliest sequence such that for all i, j, a(i) = a(j) => f(i) = f(j), where f(n) = [A322867(n), A323174(n)] for n > 1, and f(1) = 0.
+
+The programs for A323168, there is no canonical definition to state claims against.
+-/
+
+/-! ## A323168.P11586214361934241267
+
+`A115871(A305800(n+1))^A161618(A161618(2*n+5))`
+-/
+
+namespace A323168.P11586214361934241267
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A115871 (A305800 (n + 1)).toNat : ℚ) ^ (A161618 (A161618 (2 * n + 5)).toNat : ℤ)
+
+end
+
+end A323168.P11586214361934241267
+
+/-! ## A323168.P10991873460552184883
+
+`A115871(A305800(n+1))%A369466(A276086(3*n+2))`
+-/
+
+namespace A323168.P10991873460552184883
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A115871 (A305800 (n + 1)).toNat) (A369466 (A276086 (3 * n + 2)).toNat)
+
+end
+
+end A323168.P10991873460552184883
+
+/-! ## A323168.P3853721992935961560
+
+`A239261(A331927(3*n+2))+A115871(A305800(n+1))`
+-/
+
+namespace A323168.P3853721992935961560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239261 (A331927 (3 * n + 2)).toNat + A115871 (A305800 (n + 1)).toNat
+
+end
+
+end A323168.P3853721992935961560
+
+/-! ## A323168.P17019157580582755578
+
+`A115871(A305800(n+1))*A290106(A022169(n))`
+-/
+
+namespace A323168.P17019157580582755578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115871 (A305800 (n + 1)).toNat * A290106 (A022169 n).toNat
+
+end
+
+end A323168.P17019157580582755578
+
+/-! ## A323168.P404099347327387152
+
+`A115871(A344025(n+1))*A268032(A068228(n+1))`
+-/
+
+namespace A323168.P404099347327387152
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115871 (A344025 (n + 1)).toNat * A268032 (A068228 (n + 1)).toNat
+
+end
+
+end A323168.P404099347327387152
+
+/-!
 # A323169: Greatest common divisor of the set of solutions to phi(x) = n, or 0 if n is not a totient.
 
 The programs for A323169, there is no canonical definition to state claims against.

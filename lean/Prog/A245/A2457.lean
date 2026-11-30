@@ -22,6 +22,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
@@ -101,6 +102,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -7676,6 +7678,207 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A245775.P5542141187799048966
+
+/-!
+# A245777: Denominator of (n / tau(n) - sigma(n) / n).
+
+The programs for A245777, there is no canonical definition to state claims against.
+-/
+
+/-! ## A245777.P11072596908758147134
+
+`A245785(n+1)+A121373(A141170(n+1))`
+-/
+
+namespace A245777.P11072596908758147134
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245785 (n + 1) + A121373 (A141170 (n + 1)).toNat
+
+end
+
+end A245777.P11072596908758147134
+
+/-! ## A245777.P290124116307481777
+
+`A245785(n+1)%A089528(A001358(n+1))`
+-/
+
+namespace A245777.P290124116307481777
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A245785 (n + 1)) (A089528 (A001358 (n + 1)).toNat)
+
+end
+
+end A245777.P290124116307481777
+
+/-! ## A245777.P1662940710440292655
+
+`A245785(and(1, A107955(n))+n)`
+-/
+
+namespace A245777.P1662940710440292655
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245785 (Int.land 1 (A107955 n) + (n : ℤ)).toNat
+
+end
+
+end A245777.P1662940710440292655
+
+/-! ## A245777.P10327645295458185554
+
+`A245785(n+1)%A014008(n)`
+-/
+
+namespace A245777.P10327645295458185554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A245785 (n + 1)) (A014008 n)
+
+end
+
+end A245777.P10327645295458185554
+
+/-! ## A245777.P2158465598586321195
+
+`A074206(A293394(n+1))*A245785(n+1)`
+-/
+
+namespace A245777.P2158465598586321195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074206 (A293394 (n + 1)).toNat * A245785 (n + 1)
+
+end
+
+end A245777.P2158465598586321195
+
+/-! ## A245777.P9520609306173499251
+
+`A245785(n+1)%A010912(n)`
+-/
+
+namespace A245777.P9520609306173499251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A245785 (n + 1)) (A010912 n)
+
+end
+
+end A245777.P9520609306173499251
+
+/-! ## A245777.P6386836267281485609
+
+`A245785(n+1)+A238525(A062044(3*n+1))`
+-/
+
+namespace A245777.P6386836267281485609
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245785 (n + 1) + A238525 (A062044 (3 * n + 1)).toNat
+
+end
+
+end A245777.P6386836267281485609
+
+/-! ## A245777.P12938203344480101858
+
+`A245785(n+1)%A005248(n)`
+-/
+
+namespace A245777.P12938203344480101858
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A245785 (n + 1)) (A005248 n)
+
+end
+
+end A245777.P12938203344480101858
+
+/-! ## A245777.P1295976529625386050
+
+`gcd(A245785(n+1), A392539(n))`
+-/
+
+namespace A245777.P1295976529625386050
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A245785 (n + 1)) (A392539 n)
+
+end
+
+end A245777.P1295976529625386050
+
+/-! ## A245777.P9285315295231970521
+
+`A245785(n+1)%A001550(n)`
+-/
+
+namespace A245777.P9285315295231970521
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A245785 (n + 1)) (A001550 n)
+
+end
+
+end A245777.P9285315295231970521
+
+/-! ## A245777.P7443244042506391658
+
+`gcd(A219247(n), A245785(n+1))`
+-/
+
+namespace A245777.P7443244042506391658
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A219247 n) (A245785 (n + 1))
+
+end
+
+end A245777.P7443244042506391658
+
+/-! ## A245777.P5247115718900201143
+
+`A245785(gcd(n+1, A224094(n)))`
+-/
+
+namespace A245777.P5247115718900201143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245785 (Int.gcd (n + 1 : ℤ) (A224094 n))
+
+end
+
+end A245777.P5247115718900201143
+
+/-! ## A245777.P7276566430773059122
+
+`A245785(n+1)%A000980(n)`
+-/
+
+namespace A245777.P7276566430773059122
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A245785 (n + 1)) (A000980 n)
+
+end
+
+end A245777.P7276566430773059122
 
 /-!
 # A245782: Refactorable multiply-perfect numbers.

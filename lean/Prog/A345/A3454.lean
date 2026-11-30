@@ -7020,6 +7020,33 @@ end
 end A345480.P9770823980893821618
 
 /-!
+# A345481: Numbers that are the sum of seven squares in four or more ways.
+
+The programs for A345481, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345481.P16479262375931886227
+
+`lt[A049076(A049078(1+n)), A025431(n)]`
+-/
+
+namespace A345481.P16479262375931886227
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049076 (A049078 (1 + n)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025431 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A345481.P16479262375931886227
+
+/-!
 # A345482: Numbers that are the sum of seven squares in five or more ways.
 
 The programs for A345482, the canonical program `A345482.P14643321222233673048` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A345482 has offset 1).

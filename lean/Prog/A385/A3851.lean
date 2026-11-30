@@ -242,6 +242,135 @@ end
 end A385104.P11919155048008635184
 
 /-!
+# A385105: Harshad root of integer n: the largest integer produced by repeatedly dividing n by its digit sum until it fails to produce another integer or it reaches a power of 10.
+
+The programs for A385105, there is no canonical definition to state claims against.
+-/
+
+/-! ## A385105.P854393054772292926
+
+`A235600(A235600(n+1))/A226873(∑[n])`
+-/
+
+namespace A385105.P854393054772292926
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A235600 (A235600 (n + 1)).toNat : ℚ) / (A226873 (∑ j ∈ Finset.range (n + 1), f1 j) : ℚ)
+
+end
+
+end A385105.P854393054772292926
+
+/-! ## A385105.P5707182127521794970
+
+`A235600(A235600(n+1)%A124411(n+1))`
+-/
+
+namespace A385105.P5707182127521794970
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235600 (Int.tmod (A235600 (n + 1)) (A124411 (n + 1))).toNat
+
+end
+
+end A385105.P5707182127521794970
+
+/-! ## A385105.P13235661302065887009
+
+`A235600(A235600(n+1))%A331765(n+1)`
+-/
+
+namespace A385105.P13235661302065887009
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A235600 (A235600 (n + 1)).toNat) (A331765 (n + 1))
+
+end
+
+end A385105.P13235661302065887009
+
+/-! ## A385105.P6375905917157262531
+
+`A235600(A235600(n+1))+A000007(A332861(n+1))`
+-/
+
+namespace A385105.P6375905917157262531
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235600 (A235600 (n + 1)).toNat + A000007 (A332861 (n + 1)).toNat
+
+end
+
+end A385105.P6375905917157262531
+
+/-! ## A385105.P7761979529855158897
+
+`A235600(A235600(n+1)%A099632(n+1))`
+-/
+
+namespace A385105.P7761979529855158897
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235600 (Int.tmod (A235600 (n + 1)) (A099632 (n + 1))).toNat
+
+end
+
+end A385105.P7761979529855158897
+
+/-! ## A385105.P3632225475960555268
+
+`A235600(A235600(n+1))+A000007(A400679(n+1))`
+-/
+
+namespace A385105.P3632225475960555268
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235600 (A235600 (n + 1)).toNat + A000007 (A400679 (n + 1)).toNat
+
+end
+
+end A385105.P3632225475960555268
+
+/-! ## A385105.P15778883237252169766
+
+`A235600(A235600(n+1))%A181056(n+1)`
+-/
+
+namespace A385105.P15778883237252169766
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A235600 (A235600 (n + 1)).toNat) (A181056 (n + 1))
+
+end
+
+end A385105.P15778883237252169766
+
+/-! ## A385105.P16896005316800392811
+
+`A235600(A235600(n+1)%A052333(n+1))`
+-/
+
+namespace A385105.P16896005316800392811
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235600 (Int.tmod (A235600 (n + 1)) (A052333 (n + 1))).toNat
+
+end
+
+end A385105.P16896005316800392811
+
+/-!
 # A385106: a(n) = 3*a(n-1) - 3*a(n-2) + a(n-3) + a(n-4) with a(1) = 1, a(2) = 2, a(3) = 4, and a(4) = 7.
 
 The programs for A385106, the canonical program `A385106.P9784392135801434795` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A385106 has offset 1).
@@ -7031,6 +7160,27 @@ end
 end A385179.P15369105594234097978
 
 /-!
+# A385180: Primes p == 3 (mod 4) such that (p+1) * ord(5,p) / ord(2+-i,p) is divisible by 4. Here ord(a,m) is the multiplicative order of a modulo m.
+
+The programs for A385180, there is no canonical definition to state claims against.
+-/
+
+/-! ## A385180.P2579112124560658902
+
+`A112417(A385169(n+1))`
+-/
+
+namespace A385180.P2579112124560658902
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112417 (A385169 (n + 1)).toNat
+
+end
+
+end A385180.P2579112124560658902
+
+/-!
 # A385181: Number of disconnected cubic symmetric graphs on 2n vertices.
 
 The programs for A385181, there is no canonical definition to state claims against.
@@ -7532,6 +7682,87 @@ def P422051211200173738.Spec : Prop :=
   ∀ n, P422051211200173738.a n = A385183 (n + 1)
 
 end A385183
+
+/-!
+# A385184: The w sequence in quartets (1,u,v,w); see A385182.
+
+The programs for A385184, there is no canonical definition to state claims against.
+-/
+
+/-! ## A385184.P3423303928820846364
+
+`(A386630(n+1)-1)%A098566(n+4)`
+-/
+
+namespace A385184.P3423303928820846364
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A386630 (n + 1) - 1) (A098566 (n + 4))
+
+end
+
+end A385184.P3423303928820846364
+
+/-! ## A385184.P6459156540061332630
+
+`A386630(n+1)-gcd(2, A383925(2*(n+1)))`
+-/
+
+namespace A385184.P6459156540061332630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386630 (n + 1) - (Int.gcd 2 (A383925 (2 * (n + 1))) : ℤ)
+
+end
+
+end A385184.P6459156540061332630
+
+/-! ## A385184.P8747214078838302686
+
+`A386630(n+1)-gcd(4, A109927(2*(n+1)))`
+-/
+
+namespace A385184.P8747214078838302686
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386630 (n + 1) - (Int.gcd 4 (A109927 (2 * (n + 1))) : ℤ)
+
+end
+
+end A385184.P8747214078838302686
+
+/-! ## A385184.P12850870264170003612
+
+`A386630(n+1)-A054977(A163893(n))`
+-/
+
+namespace A385184.P12850870264170003612
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386630 (n + 1) - A054977 (A163893 n).toNat
+
+end
+
+end A385184.P12850870264170003612
+
+/-! ## A385184.P5844861002113542827
+
+`A386630(n+1)+A008683(A076201(n+1))`
+-/
+
+namespace A385184.P5844861002113542827
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386630 (n + 1) + A008683 (A076201 (n + 1)).toNat
+
+end
+
+end A385184.P5844861002113542827
 
 /-!
 # A385185: Number of permutations of 0..n-1 which are binary Gray codes.

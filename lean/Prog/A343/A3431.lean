@@ -367,6 +367,27 @@ end
 end A343105.P9166427822797835155
 
 /-!
+# A343106: Smallest number having exactly n divisors of the form 8*k + 5.
+
+The programs for A343106, there is no canonical definition to state claims against.
+-/
+
+/-! ## A343106.P12681712893414586149
+
+`A343136((n+1)^gcd(7, n))`
+-/
+
+namespace A343106.P12681712893414586149
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343136 ((n + 1) ^ Nat.gcd 7 n)
+
+end
+
+end A343106.P12681712893414586149
+
+/-!
 # A343107: Numbers having exactly 1 divisor of the form 8*k + 1, that is, numbers with no divisor of the form 8*k + 1 other than 1.
 
 The programs for A343107, the canonical program `A343107.P11258438630768098342` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A343107 has offset 1).

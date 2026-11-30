@@ -4075,6 +4075,57 @@ end
 end A030882.P640528566287827016
 
 /-!
+# A030883: [ exp(1/18)*n! ].
+
+The programs for A030883, there is no canonical definition to state claims against.
+-/
+
+/-! ## A030883.P8688202606809142651
+
+`A028310(A030958(n+1)-floor(exp(5/17)*(n+1)!))`
+-/
+
+namespace A030883.P8688202606809142651
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A030958 (n + 1) - ⌊Real.exp ((5 : ℚ) / 17 : ℝ) * (Nat.factorial (n + 1) : ℝ)⌋).toNat
+
+end
+
+end A030883.P8688202606809142651
+
+/-! ## A030883.P4102953654133740285
+
+`A030958(A037442(n+1))-floor(exp(5/17)*(n+1)!)`
+-/
+
+namespace A030883.P4102953654133740285
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030958 (A037442 (n + 1)).toNat - ⌊Real.exp ((5 : ℚ) / 17 : ℝ) * (Nat.factorial (n + 1) : ℝ)⌋
+
+end
+
+end A030883.P4102953654133740285
+
+/-! ## A030883.P17459872710569971633
+
+`A214392(A030958(n+1)-floor(exp(5/17)*(n+1)!))`
+-/
+
+namespace A030883.P17459872710569971633
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A214392 (A030958 (n + 1) - ⌊Real.exp ((5 : ℚ) / 17 : ℝ) * (Nat.factorial (n + 1) : ℝ)⌋).toNat
+
+end
+
+end A030883.P17459872710569971633
+
+/-!
 # A030884: [ exp(16/17)*n! ].
 
 The programs for A030884, there is no canonical definition to state claims against.

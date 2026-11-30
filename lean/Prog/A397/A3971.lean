@@ -34,6 +34,7 @@ import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
@@ -4250,6 +4251,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A397150.P13765234999736579064
+
+/-!
+# A397151: Number of compositions (c_1,...,c_k) of n with c_i >= 3*k - 2*i.
+
+The programs for A397151, there is no canonical definition to state claims against.
+-/
+
+/-! ## A397151.P7069271001720048909
+
+`A322856(n+3)+A185284(∑[A110855(n)])`
+-/
+
+namespace A397151.P7069271001720048909
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A110855 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322856 (n + 3) + A185284 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A397151.P7069271001720048909
+
+/-! ## A397151.P8330917588642582230
+
+`A353558(A368430(n+1))+A005711(n+2)`
+-/
+
+namespace A397151.P8330917588642582230
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353558 (A368430 (n + 1)).toNat + A005711 (n + 2)
+
+end
+
+end A397151.P8330917588642582230
+
+/-! ## A397151.P5127431789213977653
+
+`A005711(n+2)^A005711(A278657(n))`
+-/
+
+namespace A397151.P5127431789213977653
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A005711 (n + 2) : ℚ) ^ (A005711 (A278657 n).toNat : ℤ)
+
+end
+
+end A397151.P5127431789213977653
+
+/-! ## A397151.P14394686418786749810
+
+`A005711(n+2)%A031588(A005711(n))`
+-/
+
+namespace A397151.P14394686418786749810
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A005711 (n + 2)) (A031588 (A005711 n).toNat)
+
+end
+
+end A397151.P14394686418786749810
+
+/-! ## A397151.P10597554360399077908
+
+`A086299(A059762(n+1))+A005711(n+2)`
+-/
+
+namespace A397151.P10597554360399077908
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A086299 (A059762 (n + 1)).toNat + A005711 (n + 2)
+
+end
+
+end A397151.P10597554360399077908
 
 /-!
 # A397152: Number of partitions of {1,...,3*n} into 3-element subsets {x,y,z} satisfying x+y=3*z.

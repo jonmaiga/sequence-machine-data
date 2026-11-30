@@ -2362,6 +2362,42 @@ end
 end A370343.P14516863553345892855
 
 /-!
+# A370345: Expansion of g.f. A(x) satisfying 1 - 2*Sum_{n>=1} Product_{k=1..n} (x^(2*k-1) - 2*A(x)) = Product_{k>=1} (1 - x^(2*k)) * (1 + x^k - 2*A(x))^2 / (1 + x^(2*k) - 2*A(x))^2.
+
+The programs for A370345, there is no canonical definition to state claims against.
+-/
+
+/-! ## A370345.P11748859502745222881
+
+`A028310(A389435(n))`
+-/
+
+namespace A370345.P11748859502745222881
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A389435 n).toNat
+
+end
+
+end A370345.P11748859502745222881
+
+/-! ## A370345.P10057420173330790761
+
+`A389435(A038106(n+1))`
+-/
+
+namespace A370345.P10057420173330790761
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389435 (A038106 (n + 1)).toNat
+
+end
+
+end A370345.P10057420173330790761
+
+/-!
 # A370346: Expansion of g.f. A(x) satisfying 1 - Sum_{n>=1} Product_{k=1..n} (x^(2*k-1) - 3*A(x)) = Product_{k>=1} (1 - x^(2*k)) * (1 + x^k - 3*A(x))^2 / (1 + x^(2*k) - 3*A(x))^2.
 
 The programs for A370346, there is no canonical definition to state claims against.

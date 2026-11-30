@@ -15,6 +15,7 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C022
+import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -55,6 +56,7 @@ import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
+import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -68,8 +70,9 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C018
+import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1198,6 +1201,48 @@ end
 end A209022.P1197828077760432395
 
 /-!
+# A209023: T(n,k)=Number of nXk 1..5 arrays with every element value z a city block distance of exactly z from another element value z.
+
+The programs for A209023, there is no canonical definition to state claims against.
+-/
+
+/-! ## A209023.P4565712569457312212
+
+`A209058(A132263(n+1))`
+-/
+
+namespace A209023.P4565712569457312212
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209058 (A132263 (n + 1)).toNat
+
+end
+
+end A209023.P4565712569457312212
+
+/-! ## A209023.P4872871989736295619
+
+`A209215(∑[∑[A151722(n)]])`
+-/
+
+namespace A209023.P4872871989736295619
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151722 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209215 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A209023.P4872871989736295619
+
+/-!
 # A209024: Number of n-bead necklaces labeled with numbers -n..n allowing reversal, with sum zero and first differences in -n..n.
 
 The programs for A209024, there is no canonical definition to state claims against.
@@ -2258,6 +2303,97 @@ end
 end A209053.P7916526039659101807
 
 /-!
+# A209054: T(n,k)=Number of nXk 0..6 arrays with every element value z a city block distance of exactly z from another element value z.
+
+The programs for A209054, there is no canonical definition to state claims against.
+-/
+
+/-! ## A209054.P17728897873302197536
+
+`A209218(∑[char[∑[n]]]²-n)`
+-/
+
+namespace A209054.P17728897873302197536
+noncomputable section
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f3 j
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f2 j = n then 1 else 0
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209218 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2 - n)
+
+end
+
+end A209054.P17728897873302197536
+
+/-! ## A209054.P517587261933898566
+
+`A209218(n+1)%A152957(n+1)`
+-/
+
+namespace A209054.P517587261933898566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A209218 (n + 1)) (A152957 (n + 1))
+
+end
+
+end A209054.P517587261933898566
+
+/-! ## A209054.P2953426154152337537
+
+`A292274(2^floor(n/2))+A209218(n+1)`
+-/
+
+namespace A209054.P2953426154152337537
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292274 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ))).toNat + A209218 (n + 1)
+
+end
+
+end A209054.P2953426154152337537
+
+/-! ## A209054.P4378123499674257011
+
+`A209218(n+1)^A007733(2^floor(n/2))`
+-/
+
+namespace A209054.P4378123499674257011
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A209218 (n + 1) : ℚ) ^ (A007733 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ))).toNat : ℤ)
+
+end
+
+end A209054.P4378123499674257011
+
+/-! ## A209054.P17303784856239088258
+
+`A209218(n+1)+A000007(A098151(n))`
+-/
+
+namespace A209054.P17303784856239088258
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209218 (n + 1) + A000007 (A098151 n).toNat
+
+end
+
+end A209054.P17303784856239088258
+
+/-!
 # A209056: Number of nX2 1..6 arrays with every element value z a city block distance of exactly z from another element value z.
 
 The programs for A209056, there is no canonical definition to state claims against.
@@ -2343,6 +2479,100 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A209057.P9158292691172123024
+
+/-!
+# A209058: T(n,k)=Number of nXk 1..6 arrays with every element value z a city block distance of exactly z from another element value z.
+
+The programs for A209058, there is no canonical definition to state claims against.
+-/
+
+/-! ## A209058.P16868344520838172753
+
+`A209215(∑[char[∑[n]]]²-n)`
+-/
+
+namespace A209058.P16868344520838172753
+noncomputable section
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f3 j
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f2 j = n then 1 else 0
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209215 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2 - n)
+
+end
+
+end A209058.P16868344520838172753
+
+/-! ## A209058.P15896782089519205996
+
+`A209215(n+1)^A185255(n+2)!`
+-/
+
+namespace A209058.P15896782089519205996
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209215 (n + 1) ^ Nat.factorial (A185255 (n + 2)).toNat
+
+end
+
+end A209058.P15896782089519205996
+
+/-! ## A209058.P2000534908659589342
+
+`A209215(n+1)%∑[A209054(n+3)]`
+-/
+
+namespace A209058.P2000534908659589342
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209054 (n + 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A209215 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A209058.P2000534908659589342
+
+/-! ## A209058.P108255908087446110
+
+`A296364(2^floor(n/2))+A209215(n+1)`
+-/
+
+namespace A209058.P108255908087446110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A296364 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ))).toNat + A209215 (n + 1)
+
+end
+
+end A209058.P108255908087446110
+
+/-! ## A209058.P11231284995039633731
+
+`A057427(2^floor(n/2))*A209215(n+1)`
+-/
+
+namespace A209058.P11231284995039633731
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (⌊(n : ℚ) / 2⌋ : ℤ))).toNat * A209215 (n + 1)
+
+end
+
+end A209058.P11231284995039633731
 
 /-!
 # A209061: Exponentially squarefree numbers.

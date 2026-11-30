@@ -14,6 +14,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
@@ -7386,6 +7387,120 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A158284.P6265984514118894139
+
+/-!
+# A158287: Composite RMS numbers: composite numbers c such that root mean square of divisors of c is an integer.
+
+The programs for A158287, there is no canonical definition to state claims against.
+-/
+
+/-! ## A158287.P16200979689392084511
+
+`A327055(A000038(∑[4*n+1])+n+5)`
+-/
+
+namespace A158287.P16200979689392084511
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  4 * n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327055 (A000038 (∑ j ∈ Finset.range (n + 1), f1 j) + (n : ℤ) + 5).toNat
+
+end
+
+end A158287.P16200979689392084511
+
+/-! ## A158287.P8718790787817382798
+
+`A327055(n+5)+A000038(A000132(n))`
+-/
+
+namespace A158287.P8718790787817382798
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327055 (n + 5) + A000038 (A000132 n).toNat
+
+end
+
+end A158287.P8718790787817382798
+
+/-! ## A158287.P3573602269324428664
+
+`A057427(A111125(n))*A140480(n+5)`
+-/
+
+namespace A158287.P3573602269324428664
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A111125 n).toNat * A140480 (n + 5)
+
+end
+
+end A158287.P3573602269324428664
+
+/-! ## A158287.P11120526169025256109
+
+`A140480(n+5)%A158392(A008440(n))`
+-/
+
+namespace A158287.P11120526169025256109
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A140480 (n + 5)) (A158392 (A008440 n).toNat)
+
+end
+
+end A158287.P11120526169025256109
+
+/-! ## A158287.P4742093897247687996
+
+`or(A047999(A126316(n)), A140480(n+5))`
+-/
+
+namespace A158287.P4742093897247687996
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A047999 (A126316 n).toNat) (A140480 (n + 5))
+
+end
+
+end A158287.P4742093897247687996
+
+/-! ## A158287.P4849793446743970805
+
+`A140480(n+5)+A000007(A128305(n+1))`
+-/
+
+namespace A158287.P4849793446743970805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140480 (n + 5) + A000007 (A128305 (n + 1)).toNat
+
+end
+
+end A158287.P4849793446743970805
+
+/-! ## A158287.P2116739351850488931
+
+`A327055(n+5)%A342429(A087057(n+1))`
+-/
+
+namespace A158287.P2116739351850488931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A327055 (n + 5)) (A342429 (A087057 (n + 1)).toNat)
+
+end
+
+end A158287.P2116739351850488931
 
 /-!
 # A158289: Period 18 zigzag sequence: repeat [0,1,2,3,4,5,6,7,8,9,8,7,6,5,4,3,2,1].

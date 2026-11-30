@@ -4333,6 +4333,63 @@ end
 end A299667.P15875345031582720022
 
 /-!
+# A299668: T(n,k)=Number of nXk 0..1 arrays with every element equal to 0, 1, 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A299668, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299668.P16011966182703923755
+
+`A300259(Δ[A325692(∑[n])])`
+-/
+
+namespace A299668.P16011966182703923755
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325692 (∑ j ∈ Finset.range (n + 1), f2 j)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300259 (f1 (n + 1) - f1 n).toNat
+
+end
+
+end A299668.P16011966182703923755
+
+/-! ## A299668.P162004663947262394
+
+`A300259(n+1)%A046300(n)²`
+-/
+
+namespace A299668.P162004663947262394
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300259 (n + 1)) (A046300 n ^ 2)
+
+end
+
+end A299668.P162004663947262394
+
+/-! ## A299668.P2723147308654367501
+
+`A300259(n+1)^A010894(n)!`
+-/
+
+namespace A299668.P2723147308654367501
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300259 (n + 1) ^ Nat.factorial (A010894 (n + 21)).toNat
+
+end
+
+end A299668.P2723147308654367501
+
+/-!
 # A299669: Number of n X n 0..1 arrays with every element equal to 0, 1, 2, 3, 5, 6 or 7 king-move adjacent elements, with upper left element zero.
 
 The programs for A299669, there is no canonical definition to state claims against.

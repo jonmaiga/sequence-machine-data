@@ -21,6 +21,7 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
@@ -1275,6 +1276,72 @@ end
 end A200736.P10074042536392884352
 
 /-!
+# A200737: Table of numbers of the form v*w + w*u + u*v with 1 <= u <= v <= w <= n, with repetitions.
+
+The programs for A200737, there is no canonical definition to state claims against.
+-/
+
+/-! ## A200737.P14357776579377390392
+
+`A200741(n+1)%A159234(n+1)`
+-/
+
+namespace A200737.P14357776579377390392
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A200741 (n + 1)) (A159234 (n + 1))
+
+end
+
+end A200737.P14357776579377390392
+
+/-! ## A200737.P4641463389416898219
+
+`A000034(6*n²)*A200741(n+1)`
+-/
+
+namespace A200737.P4641463389416898219
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (6 * n ^ 2) * A200741 (n + 1)
+
+end
+
+end A200737.P4641463389416898219
+
+/-! ## A200737.P7839032065726444315
+
+`A200741(n+1)^A034435(n+1)!`
+-/
+
+namespace A200737.P7839032065726444315
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A200741 (n + 1) ^ Nat.factorial (A034435 (n + 1)).toNat
+
+end
+
+end A200737.P7839032065726444315
+
+/-! ## A200737.P6166900389731974594
+
+`A200741(n+1)+A175676(A005897(n))`
+-/
+
+namespace A200737.P6166900389731974594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A200741 (n + 1) + A175676 (A005897 n).toNat
+
+end
+
+end A200737.P6166900389731974594
+
+/-!
 # A200738: Greatest number such that in the triangle A200737 the first terms in row n coincide with row n+1.
 
 The programs for A200738, there is no canonical definition to state claims against.
@@ -2067,6 +2134,12 @@ namespace A200746
 /-- `(A349126(n+1)-A349125(n+1))*(n+1)` -/
 def P9310229557147069496.Spec : Prop :=
   ∀ n, P9310229557147069496.a n = A200746 (n + 1)
+
+theorem P9310229557147069496.correct : P9310229557147069496.Spec := by
+  intro n
+  simp only [A200746, Nat.add_sub_cancel, A200746.P9310229557147069496.a, A200746.P16661720704137132554.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A349125, A349125.P4936637679341869880.a, A349126, A349126.P8045301494363547831.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A200746
 

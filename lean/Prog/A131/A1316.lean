@@ -9412,3 +9412,72 @@ end
 
 end A131698.P4910203733800662550
 
+/-!
+# A131699: Smallest number whose n-th power begins with precisely n identical digits (in base ten).
+
+The programs for A131699, there is no canonical definition to state claims against.
+-/
+
+/-! ## A131699.P2705954012503751148
+
+`A132392(n+1)^gcd(13, n)`
+-/
+
+namespace A131699.P2705954012503751148
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132392 (n + 1) ^ Nat.gcd 13 n
+
+end
+
+end A131699.P2705954012503751148
+
+/-! ## A131699.P7394830212373251399
+
+`A132392(A172119(∑[n])+n)`
+-/
+
+namespace A131699.P7394830212373251399
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132392 (A172119 (∑ j ∈ Finset.range (n + 1), f1 j) + (n : ℤ)).toNat
+
+end
+
+end A131699.P7394830212373251399
+
+/-! ## A131699.P11271238290558382753
+
+`A132392(n+1)^A320606(n+1)!`
+-/
+
+namespace A131699.P11271238290558382753
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132392 (n + 1) ^ Nat.factorial (A320606 (n + 1)).toNat
+
+end
+
+end A131699.P11271238290558382753
+
+/-! ## A131699.P5892961525251864085
+
+`A192062(A000217(n))+A132392(n+1)`
+-/
+
+namespace A131699.P5892961525251864085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A192062 (A000217 n).toNat + A132392 (n + 1)
+
+end
+
+end A131699.P5892961525251864085
+

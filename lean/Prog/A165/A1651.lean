@@ -6008,6 +6008,34 @@ end
 end A165158.P5664885636909736463
 
 /-!
+# A165160: Short legs in primitive Pythagorean triangles with three side lengths of composite integers.
+
+The programs for A165160, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165160.P10641742742325735459
+
+`∪[A103246(n+1), A103248(n+1)]%A103248(n+5)`
+-/
+
+namespace A165160.P10641742742325735459
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103246 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103248 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n : ℤ) (A103248 (n + 5))
+
+end
+
+end A165160.P10641742742325735459
+
+/-!
 # A165161: Numerator of the n-th term in the first differences of the binomial transform of the "original" Bernoulli numbers.
 
 The programs for A165161, there is no canonical definition to state claims against.
@@ -9265,6 +9293,27 @@ def P12430614162117767711.Spec : Prop :=
   ∀ n, P12430614162117767711.a n = A165192 n
 
 end A165192
+
+/-!
+# A165193: Eigensequence of triangle A038208.
+
+The programs for A165193, there is no canonical definition to state claims against.
+-/
+
+/-! ## A165193.P8873656801466566003
+
+`A245092(A004207(n)*A355109(n))`
+-/
+
+namespace A165193.P8873656801466566003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A004207 n * A355109 n).toNat
+
+end
+
+end A165193.P8873656801466566003
 
 /-!
 # A165194: Triangle of 2^(n-1) terms by rows, left half of (n+1)-th row = row n; right half = "reverse and increment" row n; using terms in A000110.

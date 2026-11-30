@@ -1095,6 +1095,87 @@ end
 end A345008.P13407612801016581222
 
 /-!
+# A345009: a(0) = 1; a(5*n) = a(n) - a(n-1), a(5*n+1) = a(5*n+2) = a(5*n+3) = a(5*n+4) = a(n).
+
+The programs for A345009, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345009.P16646809841289755719
+
+`A000122(A085986(n+1))-A277873(n)`
+-/
+
+namespace A345009.P16646809841289755719
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000122 (A085986 (n + 1)).toNat - A277873 n
+
+end
+
+end A345009.P16646809841289755719
+
+/-! ## A345009.P14497786262475787748
+
+`A040000(A037276(n+2))-A277873(n)`
+-/
+
+namespace A345009.P14497786262475787748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040000 (A037276 (n + 2)).toNat - A277873 n
+
+end
+
+end A345009.P14497786262475787748
+
+/-! ## A345009.P10673515881277682873
+
+`A096737(A067363(2*(n+1)))-A277873(n)`
+-/
+
+namespace A345009.P10673515881277682873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A096737 (A067363 (2 * (n + 1))).toNat - A277873 n
+
+end
+
+end A345009.P10673515881277682873
+
+/-! ## A345009.P15932886480342497586
+
+`A020639(A285052(3*(n+1)))-A277873(n)`
+-/
+
+namespace A345009.P15932886480342497586
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (A285052 (3 * (n + 1))).toNat - A277873 n
+
+end
+
+end A345009.P15932886480342497586
+
+/-! ## A345009.P10489480968562845511
+
+`A000005(A027867(n+1))-A277873(n)`
+-/
+
+namespace A345009.P10489480968562845511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A027867 (n + 1)).toNat - A277873 n
+
+end
+
+end A345009.P10489480968562845511
+
+/-!
 # A345013: Triangle read by rows, related to clusters of type D.
 
 The programs for A345013, there is no canonical definition to state claims against.

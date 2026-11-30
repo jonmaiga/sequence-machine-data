@@ -59,6 +59,7 @@ import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B003.C006
 import Seq.B004.C000
+import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
@@ -92,12 +93,161 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A240102: Numbers with primitive root -18.
+
+The programs for A240102, there is no canonical definition to state claims against.
+-/
+
+/-! ## A240102.P8849671760258773557
+
+`A143265(A105890(n+1))`
+-/
+
+namespace A240102.P8849671760258773557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A143265 (A105890 (n + 1)).toNat
+
+end
+
+end A240102.P8849671760258773557
+
+/-! ## A240102.P5111581560087861173
+
+`A105890(n+1)+A000007(A208856(n))`
+-/
+
+namespace A240102.P5111581560087861173
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105890 (n + 1) + A000007 (A208856 n).toNat
+
+end
+
+end A240102.P5111581560087861173
+
+/-! ## A240102.P9768634730100286340
+
+`A006530(A105890(n+1)*A134930(n+1))`
+-/
+
+namespace A240102.P9768634730100286340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (A105890 (n + 1) * A134930 (n + 1)).toNat
+
+end
+
+end A240102.P9768634730100286340
+
+/-! ## A240102.P8505302845752437631
+
+`A105890(n+1)+A008966(A240104(n+1)²)`
+-/
+
+namespace A240102.P8505302845752437631
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105890 (n + 1) + A008966 (A240104 (n + 1) ^ 2).toNat
+
+end
+
+end A240102.P8505302845752437631
+
+/-!
+# A240103: Numbers with primitive root 18.
+
+The programs for A240103, there is no canonical definition to state claims against.
+-/
+
+/-! ## A240103.P13448443065950182993
+
+`A019345(n+1)%A138597(n+4)`
+-/
+
+namespace A240103.P13448443065950182993
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A019345 (n + 1)) (A138597 (n + 4))
+
+end
+
+end A240103.P13448443065950182993
+
+/-! ## A240103.P4965661110603541192
+
+`A019345(n+1)^(A028240(n+2)+1)`
+-/
+
+namespace A240103.P4965661110603541192
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A019345 (n + 1) : ℚ) ^ (A028240 (n + 2) + 1 : ℤ)
+
+end
+
+end A240103.P4965661110603541192
+
+/-! ## A240103.P8903741228111428219
+
+`A019345(n+1)+C(2, A073350(3*n+2))`
+-/
+
+namespace A240103.P8903741228111428219
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019345 (n + 1) + (Nat.choose 2 (A073350 (3 * n + 2)).toNat : ℤ)
+
+end
+
+end A240103.P8903741228111428219
+
+/-! ## A240103.P16960496163181686352
+
+`A006530(A015128(n)*A019345(n+1))`
+-/
+
+namespace A240103.P16960496163181686352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (A015128 n * A019345 (n + 1)).toNat
+
+end
+
+end A240103.P16960496163181686352
+
+/-! ## A240103.P9351377916961607644
+
+`A019345(n+1)%A205581(A267167(n))`
+-/
+
+namespace A240103.P9351377916961607644
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A019345 (n + 1)) (A205581 (A267167 n).toNat)
+
+end
+
+end A240103.P9351377916961607644
 
 /-!
 # A240107: Numbers with primitive root -20.

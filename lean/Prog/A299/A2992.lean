@@ -85,7 +85,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -940,6 +939,75 @@ end
 end A299220.P2549129794972602478
 
 /-!
+# A299221: T(n,k) = Number of n X k 0..1 arrays with every element equal to 0, 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A299221, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299221.P17954394876260306944
+
+`C(A300035(n+1), gcd(53, floor(n*ϕ²)+2))`
+-/
+
+namespace A299221.P17954394876260306944
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A300035 (n + 1)).toNat (Int.gcd 53 (⌊(n : ℝ) * Real.goldenRatio ^ 2⌋ + 2))
+
+end
+
+end A299221.P17954394876260306944
+
+/-! ## A299221.P896166345834262697
+
+`A300035(A010894(n)!+n)`
+-/
+
+namespace A299221.P896166345834262697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300035 (Nat.factorial (A010894 (n + 21)).toNat + n)
+
+end
+
+end A299221.P896166345834262697
+
+/-! ## A299221.P18159663060902823571
+
+`A004443(xor(2, A300035(n+1)))`
+-/
+
+namespace A299221.P18159663060902823571
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004443 (Int.xor 2 (A300035 (n + 1))).toNat
+
+end
+
+end A299221.P18159663060902823571
+
+/-! ## A299221.P16163353972212384158
+
+`A300035(n+1)%∑{d}[A357640(n)+1, #]`
+-/
+
+namespace A299221.P16163353972212384158
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357640 n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300035 (n + 1)) ((∑ d ∈ Nat.divisors (f1 n).natAbs, d : ℕ) : ℤ)
+
+end
+
+end A299221.P16163353972212384158
+
+/-!
 # A299222: Number of n X n 0..1 arrays with every element equal to 1, 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
 
 The programs for A299222, there is no canonical definition to state claims against.
@@ -1193,6 +1261,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299227.P4415081965429315215
+
+/-!
+# A299228: T(n,k)=Number of nXk 0..1 arrays with every element equal to 1, 2, 3, 4, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A299228, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299228.P2525999754220161827
+
+`A300040(A010894(n)!+n)`
+-/
+
+namespace A299228.P2525999754220161827
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300040 (Nat.factorial (A010894 (n + 21)).toNat + n)
+
+end
+
+end A299228.P2525999754220161827
+
+/-! ## A299228.P14061151984575557762
+
+`A300040(n+1)%A007825(n)`
+-/
+
+namespace A299228.P14061151984575557762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300040 (n + 1)) (A007825 n)
+
+end
+
+end A299228.P14061151984575557762
+
+/-! ## A299228.P16852550333068866626
+
+`A000027(A300040(n+1)+1)-1`
+-/
+
+namespace A299228.P16852550333068866626
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A300040 (n + 1) + 1).toNat - 1
+
+end
+
+end A299228.P16852550333068866626
+
+/-! ## A299228.P16359173685834191210
+
+`A300040(n+1)+C(2, A341531(n+4))`
+-/
+
+namespace A299228.P16359173685834191210
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300040 (n + 1) + (Nat.choose 2 (A341531 (n + 4)).toNat : ℤ)
+
+end
+
+end A299228.P16359173685834191210
 
 /-!
 # A299229: {2,3}-power towers in increasing order, concatenated; see Comments.

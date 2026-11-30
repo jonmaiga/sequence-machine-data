@@ -12,6 +12,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -588,6 +589,87 @@ def P17413922619763202523.Spec : Prop :=
 end A383405
 
 /-!
+# A383406: Number of king permutations on n elements avoiding the mesh pattern (12, {(0,0),(0,1),(1,0),(1,2),(2,1),(2,2)}).
+
+The programs for A383406, there is no canonical definition to state claims against.
+-/
+
+/-! ## A383406.P10279786729655583773
+
+`A065599(A383408(n))`
+-/
+
+namespace A383406.P10279786729655583773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065599 (A383408 n).toNat
+
+end
+
+end A383406.P10279786729655583773
+
+/-! ## A383406.P2792707777989210918
+
+`A023443(A383408(n)+1)`
+-/
+
+namespace A383406.P2792707777989210918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A383408 n + 1).toNat
+
+end
+
+end A383406.P2792707777989210918
+
+/-! ## A383406.P11498668223685965820
+
+`A383408(n^A167661(n))`
+-/
+
+namespace A383406.P11498668223685965820
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A383408 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A167661 n : ℤ))).toNat
+
+end
+
+end A383406.P11498668223685965820
+
+/-! ## A383406.P1350123103609747374
+
+`C(A383408(n), abs(A299432(n)))`
+-/
+
+namespace A383406.P1350123103609747374
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A383408 n).toNat |A299432 n|.toNat
+
+end
+
+end A383406.P1350123103609747374
+
+/-! ## A383406.P14183270260970687632
+
+`A383408(n)%A364076(n+1)`
+-/
+
+namespace A383406.P14183270260970687632
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A383408 n) (A364076 (n + 1))
+
+end
+
+end A383406.P14183270260970687632
+
+/-!
 # A383409: Expansion of e.g.f. (exp(x)-1)*(exp(x)-x)*(exp(x)-x^2/2)*(exp(x)-x^3/6).
 
 The programs for A383409, there is no canonical definition to state claims against.
@@ -898,6 +980,72 @@ def P12817820825828316960.Spec : Prop :=
   ∀ n, P12817820825828316960.a n = A383415 n
 
 end A383415
+
+/-!
+# A383416: Population of elementary triangular automaton rule 186 at generation n, starting from a lone 1 cell at generation 0.
+
+The programs for A383416, there is no canonical definition to state claims against.
+-/
+
+/-! ## A383416.P4420352836234745293
+
+`A100115(A384188(n))`
+-/
+
+namespace A383416.P4420352836234745293
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100115 (A384188 n).toNat
+
+end
+
+end A383416.P4420352836234745293
+
+/-! ## A383416.P205379347879101332
+
+`A384188(A227549(n+1))`
+-/
+
+namespace A383416.P205379347879101332
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384188 (A227549 (n + 1)).toNat
+
+end
+
+end A383416.P205379347879101332
+
+/-! ## A383416.P9902937884252974760
+
+`A384188(n)%A362099(2*n+1)`
+-/
+
+namespace A383416.P9902937884252974760
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A384188 n) (A362099 (2 * n + 1))
+
+end
+
+end A383416.P9902937884252974760
+
+/-! ## A383416.P17008647787234552025
+
+`A384188(n)/A129947(2*n+1)!`
+-/
+
+namespace A383416.P17008647787234552025
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A384188 n : ℚ) / (Nat.factorial (A129947 (2 * n + 1)).toNat : ℚ)
+
+end
+
+end A383416.P17008647787234552025
 
 /-!
 # A383418: Third center column of elementary triangular automaton rule 2, starting from a lone 1 cell.

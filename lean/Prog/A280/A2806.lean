@@ -87,6 +87,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -382,6 +383,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A280604.P14232074503918063880
+
+/-!
+# A280605: Expansion of 1/(1 - Sum_{p prime, k>=2} x^(p^k)).
+
+The programs for A280605, there is no canonical definition to state claims against.
+-/
+
+/-! ## A280605.P4581651610388193683
+
+`A118759(A362427(n))`
+-/
+
+namespace A280605.P4581651610388193683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A362427 n).toNat
+
+end
+
+end A280605.P4581651610388193683
+
+/-! ## A280605.P14421815731938751119
+
+`A362427(n)%A002764(n)`
+-/
+
+namespace A280605.P14421815731938751119
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A362427 n) (A002764 n)
+
+end
+
+end A280605.P14421815731938751119
+
+/-! ## A280605.P15554677179286309236
+
+`and(A359082(n+1), A362427(n))`
+-/
+
+namespace A280605.P15554677179286309236
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A359082 (n + 1)) (A362427 n)
+
+end
+
+end A280605.P15554677179286309236
+
+/-! ## A280605.P5898279643307411372
+
+`A362427(n)+A000038(A218512(n))`
+-/
+
+namespace A280605.P5898279643307411372
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362427 n + A000038 (A218512 n).toNat
+
+end
+
+end A280605.P5898279643307411372
+
+/-! ## A280605.P5532252406814257876
+
+`A362427(n)+A362425(A200520(n))`
+-/
+
+namespace A280605.P5532252406814257876
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362427 n + A362425 (A200520 n).toNat
+
+end
+
+end A280605.P5532252406814257876
 
 /-!
 # A280606: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 294", based on the 5-celled von Neumann neighborhood.

@@ -7361,6 +7361,27 @@ end
 end A062734.P8304330382804588823
 
 /-!
+# A062735: Triangular array T(n,k) giving number of weakly connected digraphs with n labeled nodes and k arcs (n >= 1, 0 <= k <= n(n-1)).
+
+The programs for A062735, there is no canonical definition to state claims against.
+-/
+
+/-! ## A062735.P10921485547851275065
+
+`A057272(A077168(n))`
+-/
+
+namespace A062735.P10921485547851275065
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057272 (A077168 n).toNat
+
+end
+
+end A062735.P10921485547851275065
+
+/-!
 # A062736: Primes of form Sum_{k=1..n} (prime(k)+1).
 
 The programs for A062736, the canonical program `A062736.P495047314603251771` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A062736 has offset 1).

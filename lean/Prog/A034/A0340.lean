@@ -12294,6 +12294,57 @@ end
 end A034065.P8003546929423617768
 
 /-!
+# A034066: Decimal part of a(n)^(1/11) starts with n (11th powers excluded).
+
+The programs for A034066, there is no canonical definition to state claims against.
+-/
+
+/-! ## A034066.P10389835060415339319
+
+`A034076(A061816(n))`
+-/
+
+namespace A034066.P10389835060415339319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034076 (A061816 n).toNat
+
+end
+
+end A034066.P10389835060415339319
+
+/-! ## A034066.P5686233775914614755
+
+`A034076(A004086(n))%A224063(n+1)`
+-/
+
+namespace A034066.P5686233775914614755
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A034076 (A004086 n).toNat) (A224063 (n + 1))
+
+end
+
+end A034066.P5686233775914614755
+
+/-! ## A034066.P9178221722563081970
+
+`A034076(A002998(n))`
+-/
+
+namespace A034066.P9178221722563081970
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034076 (A002998 n).toNat
+
+end
+
+end A034066.P9178221722563081970
+
+/-!
 # A034069: Decimal part of a(n)^(1/4) starts with n so that a(n)<a(n+1).
 
 The programs for A034069, there is no canonical definition to state claims against.
@@ -12319,6 +12370,90 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A034069.P17151478142916352084
+
+/-!
+# A034076: a(0)=2; a(n) is the smallest k > a(n-1) such that the fractional part of k^(1/11) starts with n.
+
+The programs for A034076, there is no canonical definition to state claims against.
+-/
+
+/-! ## A034076.P8560482815502224833
+
+`A034066(A008592(n))%A034085(n+5)`
+-/
+
+namespace A034076.P8560482815502224833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A034066 (A008592 n).toNat) (A034085 (n + 5))
+
+end
+
+end A034076.P8560482815502224833
+
+/-! ## A034076.P11936447886404641841
+
+`A034066(10*n)%record[A034086(n+2)]`
+-/
+
+namespace A034076.P11936447886404641841
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034086 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A034066 (10 * n)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A034076.P11936447886404641841
+
+/-! ## A034076.P3763729683016712473
+
+`A034066(A008592(n))%A339535(n+1)`
+-/
+
+namespace A034076.P3763729683016712473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A034066 (A008592 n).toNat) (A339535 (n + 1))
+
+end
+
+end A034076.P3763729683016712473
+
+/-! ## A034076.P12282311066552493008
+
+`A007913(A017438(n))*A034066(A008592(n))`
+-/
+
+namespace A034076.P12282311066552493008
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007913 (A017438 n).toNat * A034066 (A008592 n).toNat
+
+end
+
+end A034076.P12282311066552493008
+
+/-! ## A034076.P531817504585209560
+
+`A034066(A008592(n))%A052353(A060829(n))`
+-/
+
+namespace A034076.P531817504585209560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A034066 (A008592 n).toNat) (A052353 (A060829 n).toNat)
+
+end
+
+end A034076.P531817504585209560
 
 /-!
 # A034077: Decimal part of n-th root of a(n) starts with digit 0.

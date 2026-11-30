@@ -6697,6 +6697,57 @@ end
 end A287874.P9568360078006840481
 
 /-!
+# A287875: Iterate the map x -> A230625(x) starting at n; sequence gives the first prime (or 1) that is reached, written in base 2, or -1 if no prime is ever reached.
+
+The programs for A287875, there is no canonical definition to state claims against.
+-/
+
+/-! ## A287875.P6797083962877037401
+
+`A000027(A064795(n+1))`
+-/
+
+namespace A287875.P6797083962877037401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A064795 (n + 1)).toNat
+
+end
+
+end A287875.P6797083962877037401
+
+/-! ## A287875.P9123515235760730083
+
+`A070088(A366452(n))+A064795(n+1)`
+-/
+
+namespace A287875.P9123515235760730083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070088 (A366452 n).toNat + A064795 (n + 1)
+
+end
+
+end A287875.P9123515235760730083
+
+/-! ## A287875.P464251732538926824
+
+`A064795(n+1)+A010894(A037276(n+1))`
+-/
+
+namespace A287875.P464251732538926824
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064795 (n + 1) + A010894 ((A037276 (n + 1)).toNat + 21)
+
+end
+
+end A287875.P464251732538926824
+
+/-!
 # A287876: Numbers in Hebrew that do not contain the letter "Ayin".
 
 The programs for A287876, there is no canonical definition to state claims against.

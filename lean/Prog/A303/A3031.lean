@@ -80,6 +80,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 /-!
 # A303100: Number of n X 6 0..1 arrays with every element equal to 1, 2, 3, 4 or 6 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.
@@ -2133,6 +2134,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303161.P17607287569575275133
+
+/-!
+# A303163: Lexicographically earliest sequence of distinct terms such that the successive quantities of digits between two successive 5s are given by the succession of the sequence's digits itself.
+
+The programs for A303163, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303163.P16777969789988833927
+
+`A273470(A181735(n+1)!+n)`
+-/
+
+namespace A303163.P16777969789988833927
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273470 (Nat.factorial (A181735 (n + 1)).toNat + n)
+
+end
+
+end A303163.P16777969789988833927
+
+/-! ## A303163.P14588758623982930599
+
+`A278940(A181735(n+1)!+n)`
+-/
+
+namespace A303163.P14588758623982930599
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278940 (Nat.factorial (A181735 (n + 1)).toNat + n)
+
+end
+
+end A303163.P14588758623982930599
+
+/-! ## A303163.P8900268294548722385
+
+`A273470(n+1)+C(A185294(n), 21)`
+-/
+
+namespace A303163.P8900268294548722385
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273470 (n + 1) + (Nat.choose (A185294 n).toNat 21 : ℤ)
+
+end
+
+end A303163.P8900268294548722385
 
 /-!
 # A303164: Lexicographically earliest sequence of distinct terms such that the successive quantities of digits between two successive 6s are given by the succession of the sequence's digits itself.

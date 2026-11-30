@@ -73,7 +73,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -5646,6 +5645,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299792.P7374863196547078450
+
+/-!
+# A299794: Number of ways to write n^2 as x^2 + y^2 + z^2 + w^2 with x >= y >= 0 <= z <= w such that x or 2*y is a power of 4 (including 4^0 = 1) and x + 15*y is also a power of 4.
+
+The programs for A299794, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299794.P2047812189549849861
+
+`A015052(A300396(2*(n+1))^5)`
+-/
+
+namespace A299794.P2047812189549849861
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015052 (A300396 (2 * (n + 1)) ^ 5).toNat
+
+end
+
+end A299794.P2047812189549849861
+
+/-! ## A299794.P4011754850497470357
+
+`A323902(5^A300360(2*(n+1)))`
+-/
+
+namespace A299794.P4011754850497470357
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323902 (SequenceMachineLib.roundAway ((5 : ℚ) ^ (A300360 (2 * (n + 1)) : ℤ))).toNat
+
+end
+
+end A299794.P4011754850497470357
+
+/-! ## A299794.P11631318207744703682
+
+`A300356(2*(n+1))%A054760(n)`
+-/
+
+namespace A299794.P11631318207744703682
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300356 (2 * (n + 1))) (A054760 n)
+
+end
+
+end A299794.P11631318207744703682
+
+/-! ## A299794.P9226756687823668569
+
+`A300360(2*(n+1))%A054760(n)`
+-/
+
+namespace A299794.P9226756687823668569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300360 (2 * (n + 1))) (A054760 n)
+
+end
+
+end A299794.P9226756687823668569
+
+/-! ## A299794.P1564212508136720163
+
+`A300396(2*(n+1))%A217932(n+1)`
+-/
+
+namespace A299794.P1564212508136720163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300396 (2 * (n + 1))) (A217932 (n + 1))
+
+end
+
+end A299794.P1564212508136720163
 
 /-!
 # A299795: Numbers of the form p*2^(p-1) where p is prime.

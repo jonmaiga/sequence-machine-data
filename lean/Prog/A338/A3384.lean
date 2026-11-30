@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -94,6 +95,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5016,6 +5018,138 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A338476.P18279627562458424436
+
+/-!
+# A338477: Numbers k such that 398*k^2 - 1 is prime.
+
+The programs for A338477, there is no canonical definition to state claims against.
+-/
+
+/-! ## A338477.P14760125096799875838
+
+`ceil(sqrt(A338476(n+1))/20)%A002189(n)`
+-/
+
+namespace A338477.P14760125096799875838
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod ⌈Real.sqrt (A338476 (n + 1) : ℝ) / 20⌉ (A002189 n)
+
+end
+
+end A338477.P14760125096799875838
+
+/-! ## A338477.P17127846392800982250
+
+`A000196(round(sqrt(A338476(n+1))/20)²)`
+-/
+
+namespace A338477.P17127846392800982250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (SequenceMachineLib.roundAway (Real.sqrt (A338476 (n + 1) : ℝ) / 20) ^ 2).toNat
+
+end
+
+end A338477.P17127846392800982250
+
+/-! ## A338477.P16463847430566483440
+
+`A003983(2*round(sqrt(A338476(n+1))/20)²+1)`
+-/
+
+namespace A338477.P16463847430566483440
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003983 (2 * SequenceMachineLib.roundAway (Real.sqrt (A338476 (n + 1) : ℝ) / 20) ^ 2 + 1).toNat
+
+end
+
+end A338477.P16463847430566483440
+
+/-! ## A338477.P3205584845633914179
+
+`round(sqrt(A338476(n+1))/20)%A161807(n)`
+-/
+
+namespace A338477.P3205584845633914179
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A338476 (n + 1) : ℝ) / 20)) (A161807 n)
+
+end
+
+end A338477.P3205584845633914179
+
+/-!
+# A338479: Least number of hexagonal numbers needed to represent n.
+
+The programs for A338479, there is no canonical definition to state claims against.
+-/
+
+/-! ## A338479.P17565959632198514062
+
+`A193106(A090106(n+1)+1)`
+-/
+
+namespace A338479.P17565959632198514062
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193106 (A090106 (n + 1) + 1).toNat
+
+end
+
+end A338479.P17565959632198514062
+
+/-! ## A338479.P5741104958522524590
+
+`gcd(A134856(n+2), A193106(n+2))`
+-/
+
+namespace A338479.P5741104958522524590
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A134856 (n + 2)) (A193106 (n + 2))
+
+end
+
+end A338479.P5741104958522524590
+
+/-! ## A338479.P7920915599298342054
+
+`A193106(n+2)+A169675(A016116(n+1))`
+-/
+
+namespace A338479.P7920915599298342054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193106 (n + 2) + A169675 (A016116 (n + 1)).toNat
+
+end
+
+end A338479.P7920915599298342054
+
+/-! ## A338479.P16289119495581346925
+
+`A193106(n+2)+A193095(A193094(n+1))`
+-/
+
+namespace A338479.P16289119495581346925
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193106 (n + 2) + A193095 (A193094 (n + 1)).toNat
+
+end
+
+end A338479.P16289119495581346925
 
 /-!
 # A338482: Least number of centered triangular numbers that sum to n.

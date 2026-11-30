@@ -84,7 +84,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -2319,6 +2318,87 @@ theorem P7937175657564781787.correct : P7937175657564781787.Spec := by
   simp only [A360618]
 
 end A360618
+
+/-!
+# A360620: Number of basic cyclotomic generating functions of degree n.
+
+The programs for A360620, there is no canonical definition to state claims against.
+-/
+
+/-! ## A360620.P4124221066246617727
+
+`A362553(n)%A179793(2*(n+1))`
+-/
+
+namespace A360620.P4124221066246617727
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A362553 n) (A179793 (2 * (n + 1)))
+
+end
+
+end A360620.P4124221066246617727
+
+/-! ## A360620.P10581039559679425784
+
+`A362553(n)+A097806(A083575(n))`
+-/
+
+namespace A360620.P10581039559679425784
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362553 n + A097806 (A083575 n).toNat
+
+end
+
+end A360620.P10581039559679425784
+
+/-! ## A360620.P3368014240090021177
+
+`A362553(n)+A362519(A324436(n))`
+-/
+
+namespace A360620.P3368014240090021177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362553 n + A362519 (A324436 n).toNat
+
+end
+
+end A360620.P3368014240090021177
+
+/-! ## A360620.P14213817687970766350
+
+`A362553(n)%A006889(A006456(n))`
+-/
+
+namespace A360620.P14213817687970766350
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A362553 n) (A006889 (A006456 n).toNat)
+
+end
+
+end A360620.P14213817687970766350
+
+/-! ## A360620.P4755879929514817167
+
+`lcm(A008683(A362525(n)), A362553(n))`
+-/
+
+namespace A360620.P4755879929514817167
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A008683 (A362525 n).toNat) (A362553 n)
+
+end
+
+end A360620.P4755879929514817167
 
 /-!
 # A360621: Number of basic unimodal cyclotomic generating functions of degree n.

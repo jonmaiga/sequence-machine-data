@@ -102,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -3104,6 +3105,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A305823.P2304121811670454086
+
+/-!
+# A305824: Number of endofunctions on [n] whose cycle lengths are triangular numbers.
+
+The programs for A305824, there is no canonical definition to state claims against.
+-/
+
+/-! ## A305824.P1678376668079493973
+
+`A246523(A001096(n))`
+-/
+
+namespace A305824.P1678376668079493973
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246523 (A001096 n).toNat
+
+end
+
+end A305824.P1678376668079493973
+
+/-! ## A305824.P5587471365555421131
+
+`A028310(A246523(n))`
+-/
+
+namespace A305824.P5587471365555421131
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A246523 n).toNat
+
+end
+
+end A305824.P5587471365555421131
 
 /-!
 # A305825: Number of different ways that a number between two members of a twin prime pair can be expressed as a sum of two smaller such numbers.
@@ -8789,6 +8826,12 @@ namespace A305897
 def P8568996900825782984.Spec : Prop :=
   ∀ n, P8568996900825782984.a n = A305897 (n + 1)
 
+theorem P8568996900825782984.correct : P8568996900825782984.Spec := by
+  intro n
+  simp only [A305897, Nat.add_sub_cancel, A305897.P8568996900825782984.a, A305897.P5485760769053305634.a, A246277, A246277.P3450750564944014413.a, A348717, A348717.P703712104273003584.a, A122111, A122111.P18124015185857335041.a, A243074, A243074.P6910029884229255604.a, A006530, A006530.P7497384957521200611.a, A051119, A051119.P33126866714900772.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A105560, A105560.P10934841406439867276.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A008578, A008578.P3639467937083264764.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A053585, A053585.P10057542052652531507.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A305897
 
 /-! ## A305897.P5627695042252258201
@@ -9292,4 +9335,160 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A305898.P5444101141893988043
+
+/-!
+# A305899: Filter sequence related to factorization ("prime") signatures of Stern polynomials when factored over Z.
+
+The programs for A305899, there is no canonical definition to state claims against.
+-/
+
+/-! ## A305899.P14132416026317830249
+
+`A101296(A284011(n+1))%A206073(A305790(n+1))`
+-/
+
+namespace A305899.P14132416026317830249
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A101296 (A284011 (n + 1)).toNat) (A206073 (A305790 (n + 1)).toNat)
+
+end
+
+end A305899.P14132416026317830249
+
+/-! ## A305899.P18267812156274542267
+
+`A085089(A284011(n+1))%A364293(A088567(n))`
+-/
+
+namespace A305899.P18267812156274542267
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A085089 (A284011 (n + 1)).toNat) (A364293 (A088567 n).toNat)
+
+end
+
+end A305899.P18267812156274542267
+
+/-! ## A305899.P16706188181820528044
+
+`A085089(A284011(n+1))+A069517(A054804(2*n+1))`
+-/
+
+namespace A305899.P16706188181820528044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085089 (A284011 (n + 1)).toNat + A069517 (A054804 (2 * n + 1)).toNat
+
+end
+
+end A305899.P16706188181820528044
+
+/-! ## A305899.P9661721783947130716
+
+`A101296(A137735(A284011(n+1)²))`
+-/
+
+namespace A305899.P9661721783947130716
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101296 (A137735 (A284011 (n + 1) ^ 2).toNat).toNat
+
+end
+
+end A305899.P9661721783947130716
+
+/-! ## A305899.P1972246303161132365
+
+`A085089(A284011(n+1))+A010815(A164294(n+1))`
+-/
+
+namespace A305899.P1972246303161132365
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085089 (A284011 (n + 1)).toNat + A010815 (A164294 (n + 1)).toNat
+
+end
+
+end A305899.P1972246303161132365
+
+/-! ## A305899.P7623314619747738752
+
+`A001511(A070183(n+1))*A085089(A284011(n+1))`
+-/
+
+namespace A305899.P7623314619747738752
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001511 (A070183 (n + 1)).toNat * A085089 (A284011 (n + 1)).toNat
+
+end
+
+end A305899.P7623314619747738752
+
+/-! ## A305899.P1375159158845988944
+
+`A171919(A159791(n+5))+A085089(A284011(n+1))`
+-/
+
+namespace A305899.P1375159158845988944
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171919 (A159791 (n + 5)).toNat + A085089 (A284011 (n + 1)).toNat
+
+end
+
+end A305899.P1375159158845988944
+
+/-! ## A305899.P9456783054146320206
+
+`A101296(A284011(n+1))*A267936(n²)`
+-/
+
+namespace A305899.P9456783054146320206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101296 (A284011 (n + 1)).toNat * A267936 (n ^ 2)
+
+end
+
+end A305899.P9456783054146320206
+
+/-! ## A305899.P13752840409599073344
+
+`A085089(A284011(n+1))*A133823(n²)`
+-/
+
+namespace A305899.P13752840409599073344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085089 (A284011 (n + 1)).toNat * A133823 (n ^ 2)
+
+end
+
+end A305899.P13752840409599073344
+
+/-! ## A305899.P10618099415051605880
+
+`A085089(A284011(n+1)/A133823(n²))`
+-/
+
+namespace A305899.P10618099415051605880
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085089 (SequenceMachineLib.roundAway ((A284011 (n + 1) : ℚ) / (A133823 (n ^ 2) : ℚ))).toNat
+
+end
+
+end A305899.P10618099415051605880
 

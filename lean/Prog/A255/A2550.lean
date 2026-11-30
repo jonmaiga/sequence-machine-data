@@ -91,6 +91,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -643,6 +644,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A255003.P13950271494638459253
+
+/-!
+# A255004: Lexicographically earliest permutation of positive integers such that a(a(n)+a(n+1)) is prime for all n.
+
+The programs for A255004, there is no canonical definition to state claims against.
+-/
+
+/-! ## A255004.P10295508180945263579
+
+`A394857(n+1)%A061955(n+3)`
+-/
+
+namespace A255004.P10295508180945263579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394857 (n + 1)) (A061955 (n + 3))
+
+end
+
+end A255004.P10295508180945263579
+
+/-! ## A255004.P11384217809092618110
+
+`A394857(n+1)+A000007(A000383(n))`
+-/
+
+namespace A255004.P11384217809092618110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394857 (n + 1) + A000007 (A000383 n).toNat
+
+end
+
+end A255004.P11384217809092618110
+
+/-! ## A255004.P15823275974262630252
+
+`A050142(A269129(n))*A394857(n+1)`
+-/
+
+namespace A255004.P15823275974262630252
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050142 (A269129 n).toNat * A394857 (n + 1)
+
+end
+
+end A255004.P15823275974262630252
+
+/-! ## A255004.P389149459538988532
+
+`A394857(n+1)%A022843(A160786(n))`
+-/
+
+namespace A255004.P389149459538988532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394857 (n + 1)) (A022843 (A160786 n).toNat)
+
+end
+
+end A255004.P389149459538988532
+
+/-! ## A255004.P7624845781283046380
+
+`A394857(n+1)+A330735(A006794(n+1))`
+-/
+
+namespace A255004.P7624845781283046380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394857 (n + 1) + A330735 (A006794 (n + 1)).toNat
+
+end
+
+end A255004.P7624845781283046380
 
 /-!
 # A255005: a(n) = the digit sum of prime(n) + the digit product of prime(n).

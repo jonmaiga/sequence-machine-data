@@ -48,8 +48,10 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -58,6 +60,7 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -1710,6 +1713,246 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320114.P17125473944354807238
+
+/-!
+# A320115: Filter sequence for counting the residue classes mod 4 of divisors of n.
+
+The programs for A320115, there is no canonical definition to state claims against.
+-/
+
+/-! ## A320115.P16527735854893260919
+
+`A342001(2^A319994(n+1))`
+-/
+
+namespace A320115.P16527735854893260919
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342001 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A319994 (n + 1) : ℤ))).toNat
+
+end
+
+end A320115.P16527735854893260919
+
+/-! ## A320115.P17920535175381527211
+
+`A319994(n+1)%record[A339859(n+1)]`
+-/
+
+namespace A320115.P17920535175381527211
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339859 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A319994 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A320115.P17920535175381527211
+
+/-! ## A320115.P15877958825794955211
+
+`A319994(n+1)+A000007(A014217(n))`
+-/
+
+namespace A320115.P15877958825794955211
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319994 (n + 1) + A000007 (A014217 n).toNat
+
+end
+
+end A320115.P15877958825794955211
+
+/-! ## A320115.P1977344598527214976
+
+`A319994(n+1)+A025443(A161421(n))`
+-/
+
+namespace A320115.P1977344598527214976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319994 (n + 1) + A025443 (A161421 n).toNat
+
+end
+
+end A320115.P1977344598527214976
+
+/-! ## A320115.P17377326903871938148
+
+`A319994(n+1)+A000007(A225391(n))`
+-/
+
+namespace A320115.P17377326903871938148
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319994 (n + 1) + A000007 (A225391 n).toNat
+
+end
+
+end A320115.P17377326903871938148
+
+/-!
+# A320117: Filter sequence for counting the residue classes mod 6 of divisors of n.
+
+The programs for A320117, there is no canonical definition to state claims against.
+-/
+
+/-! ## A320117.P17709628872441580805
+
+`A319996(n+1)%A127820(n+1)`
+-/
+
+namespace A320117.P17709628872441580805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A319996 (n + 1)) (A127820 (n + 1))
+
+end
+
+end A320117.P17709628872441580805
+
+/-! ## A320117.P8768820306811963636
+
+`A319996(1+n)%A001358(A098859(n))`
+-/
+
+namespace A320117.P8768820306811963636
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A319996 (1 + n)) (A001358 (A098859 n).toNat)
+
+end
+
+end A320117.P8768820306811963636
+
+/-! ## A320117.P13780165699177342395
+
+`A319996(n+1)+A000007(A261536(n+1))`
+-/
+
+namespace A320117.P13780165699177342395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319996 (n + 1) + A000007 (A261536 (n + 1)).toNat
+
+end
+
+end A320117.P13780165699177342395
+
+/-! ## A320117.P10019197575952254044
+
+`A319996(n+1)+A000007(A291275(n+1))`
+-/
+
+namespace A320117.P10019197575952254044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319996 (n + 1) + A000007 (A291275 (n + 1)).toNat
+
+end
+
+end A320117.P10019197575952254044
+
+/-! ## A320117.P192907760803263036
+
+`A319996(n+1)+A000007(A338910(n+1))`
+-/
+
+namespace A320117.P192907760803263036
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319996 (n + 1) + A000007 (A338910 (n + 1)).toNat
+
+end
+
+end A320117.P192907760803263036
+
+/-! ## A320117.P16285654730552758395
+
+`A353348(A001248(n+1))+A319996(n+1)`
+-/
+
+namespace A320117.P16285654730552758395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353348 (A001248 (n + 1)).toNat + A319996 (n + 1)
+
+end
+
+end A320117.P16285654730552758395
+
+/-! ## A320117.P7403284655619775950
+
+`A320003(A320030(n+5))+A319996(n+1)`
+-/
+
+namespace A320117.P7403284655619775950
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320003 (A320030 (n + 5)).toNat + A319996 (n + 1)
+
+end
+
+end A320117.P7403284655619775950
+
+/-! ## A320117.P6784970410395884215
+
+`A319996(n+1)+A010051(A003388(2*(n+2)))`
+-/
+
+namespace A320117.P6784970410395884215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319996 (n + 1) + A010051 (A003388 (2 * (n + 2))).toNat
+
+end
+
+end A320117.P6784970410395884215
+
+/-! ## A320117.P10390302430043970734
+
+`A319996(n+1)+A319988(A179896(3*(n+1)))`
+-/
+
+namespace A320117.P10390302430043970734
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319996 (n + 1) + A319988 (A179896 (3 * (n + 1))).toNat
+
+end
+
+end A320117.P10390302430043970734
+
+/-! ## A320117.P14629357708356794508
+
+`A319996(n+1)+A319988(A319983(3*n+1))`
+-/
+
+namespace A320117.P14629357708356794508
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319996 (n + 1) + A319988 (A319983 (3 * n + 1)).toNat
+
+end
+
+end A320117.P14629357708356794508
 
 /-!
 # A320118: a(1) = a(2) = 1; for n > 2, a(n) = A181819(n) * a(A181819(n)).
@@ -3798,6 +4041,57 @@ end
 end A320153.P10364581051835797140
 
 /-!
+# A320154: Number of series-reduced balanced rooted trees whose leaves form a set partition of {1,...,n}.
+
+The programs for A320154, there is no canonical definition to state claims against.
+-/
+
+/-! ## A320154.P4919321769495158594
+
+`A004719(A347340(n+1)+1)`
+-/
+
+namespace A320154.P4919321769495158594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004719 (A347340 (n + 1) + 1).toNat
+
+end
+
+end A320154.P4919321769495158594
+
+/-! ## A320154.P8702548186491284249
+
+`A028310(A347340(n+1)+1)`
+-/
+
+namespace A320154.P8702548186491284249
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A347340 (n + 1) + 1).toNat
+
+end
+
+end A320154.P8702548186491284249
+
+/-! ## A320154.P1885154600856116489
+
+`A130747(2*A347340(n+1)+1)`
+-/
+
+namespace A320154.P1885154600856116489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130747 (2 * A347340 (n + 1) + 1).toNat
+
+end
+
+end A320154.P1885154600856116489
+
+/-!
 # A320155: Number of series-reduced balanced rooted trees with n labeled leaves.
 
 The programs for A320155, there is no canonical definition to state claims against.
@@ -5383,4 +5677,85 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A320198.P3460263686926908252
+
+/-!
+# A320199: Number of integer solutions to a^2 + 2*b^2 + 4*c^2 + 11*d^2 = n.
+
+The programs for A320199, there is no canonical definition to state claims against.
+-/
+
+/-! ## A320199.P14938381270800889056
+
+`A090106(A033756(n))`
+-/
+
+namespace A320199.P14938381270800889056
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090106 (A033756 n).toNat
+
+end
+
+end A320199.P14938381270800889056
+
+/-! ## A320199.P5787323699625811243
+
+`A033756(n)%A084482(n+1)`
+-/
+
+namespace A320199.P5787323699625811243
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A033756 n) (A084482 (n + 1))
+
+end
+
+end A320199.P5787323699625811243
+
+/-! ## A320199.P910106429530823237
+
+`A124761(A184945(n))+A033756(n)`
+-/
+
+namespace A320199.P910106429530823237
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124761 (A184945 n).toNat + A033756 n
+
+end
+
+end A320199.P910106429530823237
+
+/-! ## A320199.P15184994982256318987
+
+`A033756(n)%A007522(A007542(n))`
+-/
+
+namespace A320199.P15184994982256318987
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A033756 n) (A007522 (A007542 n).toNat)
+
+end
+
+end A320199.P15184994982256318987
+
+/-! ## A320199.P16928206635317207135
+
+`A033756(n)-A124761(A184945(n)²)`
+-/
+
+namespace A320199.P16928206635317207135
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033756 n - A124761 (A184945 n ^ 2).toNat
+
+end
+
+end A320199.P16928206635317207135
 

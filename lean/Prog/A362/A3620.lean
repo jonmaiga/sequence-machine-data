@@ -86,6 +86,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -98,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1140,6 +1142,87 @@ def P16555581973262695829.Spec : Prop :=
   ∀ n, P16555581973262695829.a n = A362021 (n + 1)
 
 end A362021
+
+/-!
+# A362023: a(n) is the least positive integer whose decimal expansion is the concatenation of the decimal expansions of two numbers whose product is n.
+
+The programs for A362023, there is no canonical definition to state claims against.
+-/
+
+/-! ## A362023.P13139816035452575259
+
+`A347471(n+1)%A176084(n+5)`
+-/
+
+namespace A362023.P13139816035452575259
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A347471 (n + 1)) (A176084 (n + 5))
+
+end
+
+end A362023.P13139816035452575259
+
+/-! ## A362023.P8602004806945579778
+
+`A249351(A236932(n))*A347471(n+1)`
+-/
+
+namespace A362023.P8602004806945579778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249351 (A236932 n).toNat * A347471 (n + 1)
+
+end
+
+end A362023.P8602004806945579778
+
+/-! ## A362023.P5696193868227455485
+
+`A347471(n+1)^A386504(A003056(n))`
+-/
+
+namespace A362023.P5696193868227455485
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A347471 (n + 1) : ℚ) ^ (A386504 (A003056 n).toNat : ℤ)
+
+end
+
+end A362023.P5696193868227455485
+
+/-! ## A362023.P4066909906499260431
+
+`A347471(n+1)+A010051(A025634(n+1))`
+-/
+
+namespace A362023.P4066909906499260431
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347471 (n + 1) + A010051 (A025634 (n + 1)).toNat
+
+end
+
+end A362023.P4066909906499260431
+
+/-! ## A362023.P6545644986634036855
+
+`A347442(A022170(n+2))*A347471(n+1)`
+-/
+
+namespace A362023.P6545644986634036855
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A347442 (A022170 (n + 2)).toNat * A347471 (n + 1)
+
+end
+
+end A362023.P6545644986634036855
 
 /-!
 # A362024: The number of iterations of the infinitary totient function iphi (A064380) required to reach from n to 1.

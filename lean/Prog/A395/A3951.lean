@@ -22,6 +22,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
@@ -87,6 +88,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -2954,6 +2956,105 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A395151.P17865561934503298115
+
+/-!
+# A395155: Number of simple double-toroidal graphs on n nodes.
+
+The programs for A395155, there is no canonical definition to state claims against.
+-/
+
+/-! ## A395155.P7331532303964908455
+
+`∑[A397840(record[A000700(n)])]`
+-/
+
+namespace A395155.P7331532303964908455
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000700 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A397840 (f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A395155.P7331532303964908455
+
+/-! ## A395155.P755005140598990685
+
+`∑[A397840(A052382(n+1))]`
+-/
+
+namespace A395155.P755005140598990685
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A397840 (A052382 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A395155.P755005140598990685
+
+/-! ## A395155.P1546335796864769012
+
+`∑[A397840(A061013(n+1))]`
+-/
+
+namespace A395155.P1546335796864769012
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A397840 (A061013 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A395155.P1546335796864769012
+
+/-! ## A395155.P1019659745492541896
+
+`A142149(∑[A397840(n+1)])`
+-/
+
+namespace A395155.P1019659745492541896
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A397840 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A142149 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A395155.P1019659745492541896
+
+/-! ## A395155.P2702731719150607259
+
+`∑[A397840(n+1)%A326904(n)]`
+-/
+
+namespace A395155.P2702731719150607259
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A397840 (n + 1)) (A326904 n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A395155.P2702731719150607259
 
 /-!
 # A395156: Square array read by antidiagonals upwards: T(n,k) is the n-th number j with the property that the symmetric representation of sigma(j) has 2*k parts and two parts meet at the center of the Dyck paths, n >= 1, k >= 1, j >= 1.

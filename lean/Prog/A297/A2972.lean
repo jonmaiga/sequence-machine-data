@@ -230,6 +230,42 @@ end
 end A297202.P15777870166172748615
 
 /-!
+# A297203: Related to label-increasing forests with branching bounded by 4.
+
+The programs for A297203, there is no canonical definition to state claims against.
+-/
+
+/-! ## A297203.P11874569838785434250
+
+`A132739(A377395(n))`
+-/
+
+namespace A297203.P11874569838785434250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132739 (A377395 n).toNat
+
+end
+
+end A297203.P11874569838785434250
+
+/-! ## A297203.P7092009442371798937
+
+`A377395(A062937(n+1))`
+-/
+
+namespace A297203.P7092009442371798937
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377395 (A062937 (n + 1)).toNat
+
+end
+
+end A297203.P7092009442371798937
+
+/-!
 # A297204: Number of label-increasing forests with branching bounded by 5.
 
 The programs for A297204, there is no canonical definition to state claims against.
@@ -9288,6 +9324,177 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A297279.P11061964821712999948
+
+/-!
+# A297280: Numbers whose base-13 digits have equal down-variation and up-variation; see Comments.
+
+The programs for A297280, there is no canonical definition to state claims against.
+-/
+
+/-! ## A297280.P3098769915250930658
+
+`∑[A111615(Δ[A029958(1+n)])]`
+-/
+
+namespace A297280.P3098769915250930658
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029958 (1 + n)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111615 (f2 (n + 1) - f2 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A297280.P3098769915250930658
+
+/-! ## A297280.P14380167343654737495
+
+`∑[A120951(Δ[A029958(1+n)])]`
+-/
+
+namespace A297280.P14380167343654737495
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029958 (1 + n)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120951 (f2 (n + 1) - f2 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A297280.P14380167343654737495
+
+/-! ## A297280.P16452101326571134896
+
+`A029958(2+n%∑[A326472(n)+2])`
+-/
+
+namespace A297280.P16452101326571134896
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326472 n + 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029958 (2 + Int.tmod (n : ℤ) (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A297280.P16452101326571134896
+
+/-! ## A297280.P2954841010636149536
+
+`A029958(2+n)%A000040(A005728(n))`
+-/
+
+namespace A297280.P2954841010636149536
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A029958 (2 + n)) (A000040 (A005728 n).toNat)
+
+end
+
+end A297280.P2954841010636149536
+
+/-! ## A297280.P4394020779997355482
+
+`A029958(n+2)-A057427(A005728(n)+1)+1`
+-/
+
+namespace A297280.P4394020779997355482
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029958 (n + 2) - A057427 (A005728 n + 1).toNat + 1
+
+end
+
+end A297280.P4394020779997355482
+
+/-! ## A297280.P9548512315697392730
+
+`A340717(A340718(A029958(n+2)))`
+-/
+
+namespace A297280.P9548512315697392730
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340717 (A340718 (A029958 (n + 2)).toNat).toNat
+
+end
+
+end A297280.P9548512315697392730
+
+/-! ## A297280.P9874739508227413745
+
+`A239968(A054819(n+1))+A029958(n+2)`
+-/
+
+namespace A297280.P9874739508227413745
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239968 (A054819 (n + 1)).toNat + A029958 (n + 2)
+
+end
+
+end A297280.P9874739508227413745
+
+/-! ## A297280.P1340516147216330742
+
+`A029958(n+2)*A285572(A376500(n+1))`
+-/
+
+namespace A297280.P1340516147216330742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029958 (n + 2) * A285572 (A376500 (n + 1)).toNat
+
+end
+
+end A297280.P1340516147216330742
+
+/-! ## A297280.P9928627619222901945
+
+`A029958(n+2)+A010054(A106856(3*n+5))`
+-/
+
+namespace A297280.P9928627619222901945
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029958 (n + 2) + A010054 (A106856 (3 * n + 5)).toNat
+
+end
+
+end A297280.P9928627619222901945
+
+/-! ## A297280.P8187143679432901798
+
+`A079998(A029952(2*(n+1)))+A029958(n+2)`
+-/
+
+namespace A297280.P8187143679432901798
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079998 (A029952 (2 * (n + 1))).toNat + A029958 (n + 2)
+
+end
+
+end A297280.P8187143679432901798
 
 /-!
 # A297281: Numbers whose base-13 digits have greater up-variation than down-variation; see Comments.

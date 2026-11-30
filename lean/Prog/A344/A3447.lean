@@ -101,7 +101,9 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2711,6 +2713,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A344737.P4440354480918539290
+
+/-!
+# A344738: Numbers that are the sum of three fourth powers in exactly eight ways.
+
+The programs for A344738, there is no canonical definition to state claims against.
+-/
+
+/-! ## A344738.P17708539781197110156
+
+`A344737(A122526(n+1)%A008716(n))`
+-/
+
+namespace A344738.P17708539781197110156
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344737 (Int.tmod (A122526 (n + 1)) (A008716 n)).toNat
+
+end
+
+end A344738.P17708539781197110156
+
+/-! ## A344738.P6681824505482121565
+
+`A344737(A122526(n+1))%A344750(2*n+5)`
+-/
+
+namespace A344738.P6681824505482121565
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A344737 (A122526 (n + 1)).toNat) (A344750 (2 * n + 5))
+
+end
+
+end A344738.P6681824505482121565
+
+/-! ## A344738.P4272246213241925459
+
+`A344737(A298534(n+1))%A344750(2*n+5)`
+-/
+
+namespace A344738.P4272246213241925459
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A344737 (A298534 (n + 1)).toNat) (A344750 (2 * n + 5))
+
+end
+
+end A344738.P4272246213241925459
 
 /-!
 # A344739: Triangle read by rows where T(n,k) is the number of strict integer partitions of n with reverse-alternating sum k, with k ranging from -n to n in steps of 2.
@@ -7736,6 +7789,60 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A344794.P3152460555391270987
+
+/-!
+# A344795: Numbers that are the sum of five squares in two or more ways.
+
+The programs for A344795, there is no canonical definition to state claims against.
+-/
+
+/-! ## A344795.P3145743668785893969
+
+`lt[A000001(A000040(2*n+1)), A025429(n)]`
+-/
+
+namespace A344795.P3145743668785893969
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000001 (A000040 (2 * n + 1)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025429 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A344795.P3145743668785893969
+
+/-!
+# A344796: Numbers that are the sum of five squares in three or more ways.
+
+The programs for A344796, there is no canonical definition to state claims against.
+-/
+
+/-! ## A344796.P13424774550167784523
+
+`lt[A037445(A023234(n+1)), A025429(n)]`
+-/
+
+namespace A344796.P13424774550167784523
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037445 (A023234 (n + 1)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025429 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A344796.P13424774550167784523
 
 /-!
 # A344797: Numbers that are the sum of five squares in four or more ways.

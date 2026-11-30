@@ -10163,6 +10163,212 @@ end
 end A333289.P12349725461083100519
 
 /-!
+# A333290: Irregular triangle read by rows: coefficients b_{r,j} (r>=1, j>=0) arising from an expansion of the partition function.
+
+The programs for A333290, there is no canonical definition to state claims against.
+-/
+
+/-! ## A333290.P7757962820561681958
+
+`A231599(n)%3`
+-/
+
+namespace A333290.P7757962820561681958
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A231599 n) 3
+
+end
+
+end A333290.P7757962820561681958
+
+/-! ## A333290.P10914495367469717706
+
+`A231599(xor(n, char[n!-1]))`
+-/
+
+namespace A333290.P10914495367469717706
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial n : ℤ) - 1
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A231599 (Nat.xor n (if ∃ j, f1 j = (n : ℤ) then 1 else 0))
+
+end
+
+end A333290.P10914495367469717706
+
+/-! ## A333290.P6010119356080346837
+
+`A231599(n)^A178334(n)`
+-/
+
+namespace A333290.P6010119356080346837
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A231599 n : ℚ) ^ (A178334 n : ℤ)
+
+end
+
+end A333290.P6010119356080346837
+
+/-! ## A333290.P14318575270444281325
+
+`or(char[A000108(n)], A231599(n))`
+-/
+
+namespace A333290.P14318575270444281325
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000108 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A231599 n)
+
+end
+
+end A333290.P14318575270444281325
+
+/-! ## A333290.P13143594295999882949
+
+`or(char[A000142(n)], A231599(n))`
+-/
+
+namespace A333290.P13143594295999882949
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000142 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A231599 n)
+
+end
+
+end A333290.P13143594295999882949
+
+/-! ## A333290.P9776425348022513946
+
+`or(char[A000230(n)], A231599(n))`
+-/
+
+namespace A333290.P9776425348022513946
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000230 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A231599 n)
+
+end
+
+end A333290.P9776425348022513946
+
+/-! ## A333290.P15199736782583644019
+
+`or(char[A000244(n)], A231599(n))`
+-/
+
+namespace A333290.P15199736782583644019
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000244 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A231599 n)
+
+end
+
+end A333290.P15199736782583644019
+
+/-! ## A333290.P12331249607872215062
+
+`or(char[A000295(n)], A231599(n))`
+-/
+
+namespace A333290.P12331249607872215062
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000295 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A231599 n)
+
+end
+
+end A333290.P12331249607872215062
+
+/-! ## A333290.P12647841376700563019
+
+`or(char[A000326(n)], A231599(n))`
+-/
+
+namespace A333290.P12647841376700563019
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000326 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A231599 n)
+
+end
+
+end A333290.P12647841376700563019
+
+/-! ## A333290.P9128568623470395753
+
+`or(char[A000578(n)], A231599(n))`
+-/
+
+namespace A333290.P9128568623470395753
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000578 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A231599 n)
+
+end
+
+end A333290.P9128568623470395753
+
+/-! ## A333290.P13798723656725391729
+
+`A007318(∑{p}[n+1, gcd(n, #)])*A231599(n)`
+-/
+
+namespace A333290.P13798723656725391729
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 (∑ p ∈ Nat.primeFactors (f1 n), Nat.gcd n p) * A231599 n
+
+end
+
+end A333290.P13798723656725391729
+
+/-!
 # A333291: a(n) = Sum_{i=1..n, gcd(i,n)=1} i*phi(i) where phi is Euler's totient function A000010.
 
 The programs for A333291, there is no canonical definition to state claims against.

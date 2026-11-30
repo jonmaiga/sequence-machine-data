@@ -4448,6 +4448,42 @@ end
 end A392789.P5701312606926643325
 
 /-!
+# A392790: Expansion of e.g.f. (1/x) * Series_Reversion( x + (1 - exp(x^4))/x^2 ).
+
+The programs for A392790, there is no canonical definition to state claims against.
+-/
+
+/-! ## A392790.P7374260675531381424
+
+`A392785(A029965(n+1))`
+-/
+
+namespace A392790.P7374260675531381424
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392785 (A029965 (n + 1)).toNat
+
+end
+
+end A392790.P7374260675531381424
+
+/-! ## A392790.P5530713354612886712
+
+`A392785(n)+A079979(A007483(n))`
+-/
+
+namespace A392790.P5530713354612886712
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392785 n + A079979 (A007483 n).toNat
+
+end
+
+end A392790.P5530713354612886712
+
+/-!
 # A392794: Expansion of e.g.f. (1/x) * Series_Reversion( x - (exp(x^2) - 1)^2 ).
 
 The programs for A392794, there is no canonical definition to state claims against.
@@ -4518,6 +4554,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A392795.P8783738321929954131
+
+/-!
+# A392796: Expansion of e.g.f. (1/x) * Series_Reversion( x - (exp(x^4) - 1)^2/x^2 ).
+
+The programs for A392796, there is no canonical definition to state claims against.
+-/
+
+/-! ## A392796.P14206591680348960205
+
+`A392793(A089839(∑[n]))`
+-/
+
+namespace A392796.P14206591680348960205
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392793 (A089839 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A392796.P14206591680348960205
+
+/-! ## A392796.P14590562063801959899
+
+`A392793(n)%A397707(n+1)`
+-/
+
+namespace A392796.P14590562063801959899
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A392793 n) (A397707 (n + 1))
+
+end
+
+end A392796.P14590562063801959899
 
 /-!
 # A392797: Number of alpha-labelings of trees on n vertices.

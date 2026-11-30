@@ -5632,6 +5632,42 @@ end
 end A090286.P12006566050749243819
 
 /-!
+# A090287: Smallest prime obtained by sandwiching n between a number with identical digits, or 0 if no such prime exists. Primes of the form k n k where all the digits of k are identical.
+
+The programs for A090287, there is no canonical definition to state claims against.
+-/
+
+/-! ## A090287.P8859180776772593136
+
+`A205406(A252942(n))`
+-/
+
+namespace A090287.P8859180776772593136
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A205406 (A252942 n).toNat
+
+end
+
+end A090287.P8859180776772593136
+
+/-! ## A090287.P544157050905039532
+
+`A252942(n^A290298(n))`
+-/
+
+namespace A090287.P544157050905039532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A252942 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A290298 n : ℤ))).toNat
+
+end
+
+end A090287.P544157050905039532
+
+/-!
 # A090288: a(n) = 2*n^2 + 6*n + 2.
 
 The programs for A090288, the canonical program `A090288.P18129157653264208824` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090288 has offset 0).

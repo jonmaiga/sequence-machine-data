@@ -2359,6 +2359,42 @@ end
 end A108721.P4484946088284916226
 
 /-!
+# A108722: a(1)=11, If a(n-1)=abcde..., where a,b,c,d,e... are the digits, then a(n)=abcde...+a*bcde...+ab*cde...+abc*de...+abcd*e...+....
+
+The programs for A108722, there is no canonical definition to state claims against.
+-/
+
+/-! ## A108722.P3122415149382809281
+
+`A232487(A032555(n+1)+2)`
+-/
+
+namespace A108722.P3122415149382809281
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A232487 (A032555 (n + 1) + 2).toNat
+
+end
+
+end A108722.P3122415149382809281
+
+/-! ## A108722.P14628740802772897720
+
+`A232487(n+3)%A096355(n+2)`
+-/
+
+namespace A108722.P14628740802772897720
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A232487 (n + 3)) (A096355 (n + 2))
+
+end
+
+end A108722.P14628740802772897720
+
+/-!
 # A108723: Triangle read by rows: T(n,k) is number of permutations of [n] with ascending runs consisting of consecutive integers and having k fixed points.
 
 The programs for A108723, there is no canonical definition to state claims against.
@@ -12486,6 +12522,106 @@ def P9509481764294115862.Spec : Prop :=
   ∀ n, P9509481764294115862.a n = A108784 (n + 1)
 
 end A108784
+
+/-!
+# A108786: Yet another version of the Catalan triangle A008315.
+
+The programs for A108786, there is no canonical definition to state claims against.
+-/
+
+/-! ## A108786.P2683082660422905228
+
+`lcm(17, A008315(n))/17`
+-/
+
+namespace A108786.P2683082660422905228
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Int.lcm 17 (A008315 n) : ℚ) / 17
+
+end
+
+end A108786.P2683082660422905228
+
+/-! ## A108786.P7365349111677570382
+
+`A008315(ceil(n*tanh(3)))`
+-/
+
+namespace A108786.P7365349111677570382
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008315 ⌈(n : ℝ) * Real.tanh (3 : ℝ)⌉.toNat
+
+end
+
+end A108786.P7365349111677570382
+
+/-! ## A108786.P17044242967817277901
+
+`A008315(n)%A027444(n+1)`
+-/
+
+namespace A108786.P17044242967817277901
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A008315 n) (A027444 (n + 1))
+
+end
+
+end A108786.P17044242967817277901
+
+/-! ## A108786.P11354920824517737037
+
+`A008315(n)+char[A000045(n+13)]`
+-/
+
+namespace A108786.P11354920824517737037
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000045 (n + 13)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008315 n + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A108786.P11354920824517737037
+
+/-! ## A108786.P11904720650770045145
+
+`xor(floor(A302141(n)/120), A008315(n))`
+-/
+
+namespace A108786.P11904720650770045145
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.xor ⌊(A302141 n : ℚ) / 120⌋ (A008315 n)
+
+end
+
+end A108786.P11904720650770045145
+
+/-! ## A108786.P13691527095808656005
+
+`A008315(n)+4%a(A001222(n))` with `a(0)=1`
+-/
+
+namespace A108786.P13691527095808656005
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A008315 n + Int.tmod 4 (a (A001222 n).toNat)
+
+end
+
+end A108786.P13691527095808656005
 
 /-!
 # A108787: Binary numbers such that the first differences give the same sequence written as a string of individual digits.

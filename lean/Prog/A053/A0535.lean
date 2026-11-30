@@ -1320,6 +1320,57 @@ end
 end A053520.P5429529519817691710
 
 /-!
+# A053521: a(n) = floor(A*a(n-1) + B*a(n-2) + C)/p^r, where p^r is the highest power of p dividing floor(A*a(n-1) + B*a(n-2) + C), A=1.0001, B=1.0001, C=1, p=2.
+
+The programs for A053521, there is no canonical definition to state claims against.
+-/
+
+/-! ## A053521.P1167037455688429549
+
+`A026741(ceil(A001595(n)/A184348(n+1)))`
+-/
+
+namespace A053521.P1167037455688429549
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 ⌈(A001595 n : ℚ) / (A184348 (n + 1) : ℚ)⌉.toNat
+
+end
+
+end A053521.P1167037455688429549
+
+/-! ## A053521.P16408859446580450152
+
+`A040026(ceil(A001595(n)/A184348(n+1)))`
+-/
+
+namespace A053521.P16408859446580450152
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040026 ⌈(A001595 n : ℚ) / (A184348 (n + 1) : ℚ)⌉.toNat
+
+end
+
+end A053521.P16408859446580450152
+
+/-! ## A053521.P6456926376827913283
+
+`A106609(ceil(A001595(n)/A184348(n+1)))`
+-/
+
+namespace A053521.P6456926376827913283
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106609 ⌈(A001595 n : ℚ) / (A184348 (n + 1) : ℚ)⌉.toNat
+
+end
+
+end A053521.P6456926376827913283
+
+/-!
 # A053522: a(n)=[A*a(n-1)+B*a(n-2)+C]/p^r, where p^r is the highest power of p dividing [A*a(n-1)+B*a(n-2)+C], A=1.0001, B=1.0001, C=1.5, p=2.
 
 The programs for A053522, there is no canonical definition to state claims against.
@@ -10968,6 +11019,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A053583.P16388433811072664646
+
+/-!
+# A053584: a(n+1) is the smallest prime ending with a(n), where a(1)=7.
+
+The programs for A053584, there is no canonical definition to state claims against.
+-/
+
+/-! ## A053584.P5615802721850536940
+
+`A077715(A002998(n)+1)`
+-/
+
+namespace A053584.P5615802721850536940
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077715 (A002998 n + 1).toNat
+
+end
+
+end A053584.P5615802721850536940
+
+/-! ## A053584.P3078589404674831150
+
+`A077715(n+1)%(A220582(n+1)+7)`
+-/
+
+namespace A053584.P3078589404674831150
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A077715 (n + 1)) (A220582 (n + 1) + 7)
+
+end
+
+end A053584.P3078589404674831150
 
 /-!
 # A053585: If n = p_1^e_1 * ... * p_k^e_k, p_1 < ... < p_k primes, then a(n) = p_k^e_k.

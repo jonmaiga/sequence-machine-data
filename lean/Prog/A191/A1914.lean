@@ -4646,6 +4646,57 @@ end
 end A191444.P1710060870737349731
 
 /-!
+# A191446: Dispersion of [n*sqrt(5)], where [ ]=floor, by antidiagonals.
+
+The programs for A191446, there is no canonical definition to state claims against.
+-/
+
+/-! ## A191446.P769109997258057227
+
+`A048266(A004746(A288870(n)))`
+-/
+
+namespace A191446.P769109997258057227
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048266 (A004746 (A288870 n).toNat).toNat
+
+end
+
+end A191446.P769109997258057227
+
+/-! ## A191446.P1435434532049167508
+
+`A004746(A288870(n)^A008835(n+1))`
+-/
+
+namespace A191446.P1435434532049167508
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004746 (SequenceMachineLib.roundAway ((A288870 n : ℚ) ^ (A008835 (n + 1) : ℤ))).toNat
+
+end
+
+end A191446.P1435434532049167508
+
+/-! ## A191446.P3126730602177163722
+
+`A004746(A288870(n))+(3*A060439(n+1))%3`
+-/
+
+namespace A191446.P3126730602177163722
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004746 (A288870 n).toNat + Int.tmod (3 * A060439 (n + 1)) 3
+
+end
+
+end A191446.P3126730602177163722
+
+/-!
 # A191448: Dispersion of the odd integers greater than 1, by antidiagonals.
 
 The programs for A191448, the canonical program `A191448.P16279896436225871061` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191448 has offset 1).

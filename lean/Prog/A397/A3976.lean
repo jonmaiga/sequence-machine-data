@@ -15,6 +15,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C032
@@ -67,17 +68,19 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
+import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C011
-import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -2217,6 +2220,87 @@ def P6259915216980069872.Spec : Prop :=
 end A397628
 
 /-!
+# A397629: Numbers m such that m mod floor(log_3(m)) = 0.
+
+The programs for A397629, there is no canonical definition to state claims against.
+-/
+
+/-! ## A397629.P9909517561588138913
+
+`A079645(n+3)%A340386(2*n+5)`
+-/
+
+namespace A397629.P9909517561588138913
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A079645 (n + 3)) (A340386 (2 * n + 5))
+
+end
+
+end A397629.P9909517561588138913
+
+/-! ## A397629.P18418697114637449776
+
+`A079645(n+3)%A263106(A112033(n))`
+-/
+
+namespace A397629.P18418697114637449776
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A079645 (n + 3)) (A263106 (A112033 n).toNat)
+
+end
+
+end A397629.P18418697114637449776
+
+/-! ## A397629.P6286564501812187168
+
+`A079645(n+3)+A033326(A272404(n+1))`
+-/
+
+namespace A397629.P6286564501812187168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079645 (n + 3) + A033326 (A272404 (n + 1)).toNat
+
+end
+
+end A397629.P6286564501812187168
+
+/-! ## A397629.P13362222897575208788
+
+`A056170(A001248(n+1))*A079645(n+3)`
+-/
+
+namespace A397629.P13362222897575208788
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056170 (A001248 (n + 1)).toNat * A079645 (n + 3)
+
+end
+
+end A397629.P13362222897575208788
+
+/-! ## A397629.P70884916180396118
+
+`A079645(n+3)%A017281(A098504(n))`
+-/
+
+namespace A397629.P70884916180396118
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A079645 (n + 3)) (A017281 (A098504 n).toNat)
+
+end
+
+end A397629.P70884916180396118
+
+/-!
 # A397639: a(n) = 2-adic valuation of n! minus the 2-adic valuation of the permanent of the n X n matrix with entries gcd(i,j).
 
 The programs for A397639, there is no canonical definition to state claims against.
@@ -4200,6 +4284,87 @@ def P12799756334316103349.Spec : Prop :=
   ∀ n, P12799756334316103349.a n = A397691 (n + 1)
 
 end A397691
+
+/-!
+# A397694: Residues of decimal digits mod 3, with 0 represented by 3.
+
+The programs for A397694, there is no canonical definition to state claims against.
+-/
+
+/-! ## A397694.P15869611163010645112
+
+`A397695(n)%A397703(n+6)`
+-/
+
+namespace A397694.P15869611163010645112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A397695 n) (A397703 (n + 6))
+
+end
+
+end A397694.P15869611163010645112
+
+/-! ## A397694.P12785473598302968610
+
+`A397695(n)+A010051(A296796(n))`
+-/
+
+namespace A397694.P12785473598302968610
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A397695 n + A010051 (A296796 n).toNat
+
+end
+
+end A397694.P12785473598302968610
+
+/-! ## A397694.P16950597733124219414
+
+`A397695(n)%A345114(A073201(n))`
+-/
+
+namespace A397694.P16950597733124219414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A397695 n) (A345114 (A073201 n).toNat)
+
+end
+
+end A397694.P16950597733124219414
+
+/-! ## A397694.P5577025346846427181
+
+`A397695(n)/A345164(A073102(n+3))`
+-/
+
+namespace A397694.P5577025346846427181
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A397695 n : ℚ) / (A345164 (A073102 (n + 3)).toNat : ℚ)
+
+end
+
+end A397694.P5577025346846427181
+
+/-! ## A397694.P4112963193012111394
+
+`A063994(A309858(3*n))*A397695(n)`
+-/
+
+namespace A397694.P4112963193012111394
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063994 (A309858 (3 * n)).toNat * A397695 n
+
+end
+
+end A397694.P4112963193012111394
 
 /-!
 # A397695: Residue class of the decimal digits of n taken mod 3, with 0 represented by 3, and in nondecreasing order.

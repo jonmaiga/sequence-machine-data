@@ -9151,6 +9151,57 @@ theorem P2669425483821427750.correct : P2669425483821427750.Spec := by
 end A059460
 
 /-!
+# A059469: Numbers that are the products of distinct substrings of themselves.
+
+The programs for A059469, there is no canonical definition to state claims against.
+-/
+
+/-! ## A059469.P1759141378771715092
+
+`A162305(A117954(n+1)+3)`
+-/
+
+namespace A059469.P1759141378771715092
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162305 (A117954 (n + 1) + 3).toNat
+
+end
+
+end A059469.P1759141378771715092
+
+/-! ## A059469.P9730604581003853350
+
+`A162305(n+4)+A162289(A162269(n))`
+-/
+
+namespace A059469.P9730604581003853350
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162305 (n + 4) + A162289 (A162269 n).toNat
+
+end
+
+end A059469.P9730604581003853350
+
+/-! ## A059469.P6711962641863918980
+
+`A162305(n+4)*A294336(A195261(n))`
+-/
+
+namespace A059469.P6711962641863918980
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162305 (n + 4) * A294336 (A195261 n).toNat
+
+end
+
+end A059469.P6711962641863918980
+
+/-!
 # A059470: Numbers that are the products of distinct substrings (>1) of themselves and do not end in 0.
 
 The programs for A059470, there is no canonical definition to state claims against.
@@ -9191,6 +9242,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A059470.P8481924388040444276
+
+/-!
+# A059471: a(1) = 2; a(n+1) is obtained by trying to change just one digit of a(n), starting with the least significant digit, until a new prime is reached.
+
+The programs for A059471, there is no canonical definition to state claims against.
+-/
+
+/-! ## A059471.P16899897163681093316
+
+`A059496(n+1)%A128941(n)`
+-/
+
+namespace A059471.P16899897163681093316
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A059496 (n + 1)) (A128941 n)
+
+end
+
+end A059471.P16899897163681093316
+
+/-! ## A059471.P17635610083620083184
+
+`A059496(n+1)+A000007(A007368(n))`
+-/
+
+namespace A059471.P17635610083620083184
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059496 (n + 1) + A000007 (A007368 n).toNat
+
+end
+
+end A059471.P17635610083620083184
+
+/-! ## A059471.P17982609784426964380
+
+`A185284(A125781(n))+A059496(n+1)`
+-/
+
+namespace A059471.P17982609784426964380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185284 (A125781 n).toNat + A059496 (n + 1)
+
+end
+
+end A059471.P17982609784426964380
+
+/-! ## A059471.P1471448758868328306
+
+`A185284(A238279(n))+A059496(n+1)`
+-/
+
+namespace A059471.P1471448758868328306
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185284 (A238279 n).toNat + A059496 (n + 1)
+
+end
+
+end A059471.P1471448758868328306
+
+/-! ## A059471.P14741508120626009625
+
+`A057237(A027423(n))*A059496(n+1)`
+-/
+
+namespace A059471.P14741508120626009625
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057237 (A027423 n).toNat * A059496 (n + 1)
+
+end
+
+end A059471.P14741508120626009625
 
 /-!
 # A059472: Primes omitted from A059471.

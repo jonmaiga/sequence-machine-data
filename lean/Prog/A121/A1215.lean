@@ -108,7 +108,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -276,6 +276,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A121500.P16609849095865891168
+
+/-!
+# A121501: Positions n of A121500 where the minimal relative error associated with the polygon problem described there decreases.
+
+The programs for A121501, there is no canonical definition to state claims against.
+-/
+
+/-! ## A121501.P1450357396985805934
+
+`A121506(A121502(n+1)%A121477(n+3))`
+-/
+
+namespace A121501.P1450357396985805934
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121506 (Int.tmod (A121502 (n + 1)) (A121477 (n + 3))).toNat
+
+end
+
+end A121501.P1450357396985805934
+
+/-! ## A121501.P16478567747481128141
+
+`A121506(A121502(n+1))%A121507(3*(n+1))`
+-/
+
+namespace A121501.P16478567747481128141
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A121506 (A121502 (n + 1)).toNat) (A121507 (3 * (n + 1)))
+
+end
+
+end A121501.P16478567747481128141
 
 /-!
 # A121502: Companion sequence for A121501 used in a unit circle area approximation problem.
@@ -7687,6 +7723,93 @@ def P2224895124592871570.Spec : Prop :=
   ∀ n, P2224895124592871570.a n = A121555 (n + 1)
 
 end A121555
+
+/-!
+# A121556: Numbers such that sigma(n)^2 is divisible by UnitarySigma(n)*UnitaryPhi(n).
+
+The programs for A121556, there is no canonical definition to state claims against.
+-/
+
+/-! ## A121556.P7581489815294449804
+
+`∏{e}[2^(n+1), A258077(#)]`
+-/
+
+namespace A121556.P7581489815294449804
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 ^ (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n), A258077 (Nat.factorization (f1 n) p)
+
+end
+
+end A121556.P7581489815294449804
+
+/-! ## A121556.P3172611498972575446
+
+`∑{e}[A000079(n+1), A258077(#)]`
+-/
+
+namespace A121556.P3172611498972575446
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000079 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, A258077 (Nat.factorization (f1 n).natAbs p)
+
+end
+
+end A121556.P3172611498972575446
+
+/-! ## A121556.P8063705996047952123
+
+`A258077(n+1)%A078769(n)²`
+-/
+
+namespace A121556.P8063705996047952123
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A258077 (n + 1)) (A078769 n ^ 2)
+
+end
+
+end A121556.P8063705996047952123
+
+/-! ## A121556.P10236461013963939512
+
+`A258077(n+1)+A000007(A022568(n))`
+-/
+
+namespace A121556.P10236461013963939512
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258077 (n + 1) + A000007 (A022568 n).toNat
+
+end
+
+end A121556.P10236461013963939512
+
+/-! ## A121556.P9503865323485778575
+
+`A258077(n+1)+A193095(A000048(n))`
+-/
+
+namespace A121556.P9503865323485778575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258077 (n + 1) + A193095 (A000048 n).toNat
+
+end
+
+end A121556.P9503865323485778575
 
 /-!
 # A121557: Numbers n such that n + partition number of n is prime.

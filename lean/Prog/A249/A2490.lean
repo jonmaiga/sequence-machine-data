@@ -107,7 +107,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -418,6 +418,96 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249008.P14995243914512984722
+
+/-!
+# A249009: a(n+1) gives the number of occurrences of the first digit of a(n) so far, up to and including a(n), with a(0)=0.
+
+The programs for A249009, there is no canonical definition to state claims against.
+-/
+
+/-! ## A249009.P13538681661705345793
+
+`A358851(n)%record[A288776(n)]`
+-/
+
+namespace A249009.P13538681661705345793
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288776 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A358851 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A249009.P13538681661705345793
+
+/-! ## A249009.P9085731127145471557
+
+`A358851(n)^exp(A123565(n+1))`
+-/
+
+namespace A249009.P9085731127145471557
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A358851 n : ℝ) ^ (Real.exp (A123565 (n + 1) : ℝ))
+
+end
+
+end A249009.P9085731127145471557
+
+/-! ## A249009.P8037252654416386919
+
+`A358851(C(n, A330749(3*n+4)))`
+-/
+
+namespace A249009.P8037252654416386919
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358851 (Nat.choose n (A330749 (3 * n + 4)).toNat)
+
+end
+
+end A249009.P8037252654416386919
+
+/-! ## A249009.P4292420922395584034
+
+`A358851(n)^A004111(ceil((n+1)/∏{p}[n+1, (n+1)/#]))`
+-/
+
+namespace A249009.P4292420922395584034
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A358851 n : ℚ) ^ (A004111 ⌈(n + 1 : ℚ) / (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))⌉.toNat : ℤ)
+
+end
+
+end A249009.P4292420922395584034
+
+/-! ## A249009.P7741310680966109184
+
+`A358851(n)^A052709(ceil((n+1)/∏{p}[n+1, (n+1)/#]))`
+-/
+
+namespace A249009.P7741310680966109184
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A358851 n : ℚ) ^ (A052709 ⌈(n + 1 : ℚ) / (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))⌉.toNat : ℤ)
+
+end
+
+end A249009.P7741310680966109184
 
 /-!
 # A249011: Smallest prime(i) such that the constellation of the n following prime gaps is the same constellation as the gaps following prime(i+n).
@@ -8237,6 +8327,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249068.P1359616589475196032
+
+/-!
+# A249069: a(n+1) gives the number of occurrences of the first digit of a(n) in factorial base (i.e., A099563(a(n))) so far amongst the factorial base representations of all the terms up to and including a(n), with a(0)=0.
+
+The programs for A249069, there is no canonical definition to state claims against.
+-/
+
+/-! ## A249069.P13136040927807223101
+
+`A151713(n)!*A249070(n)`
+-/
+
+namespace A249069.P13136040927807223101
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A151713 n).toNat : ℤ) * A249070 n
+
+end
+
+end A249069.P13136040927807223101
+
+/-! ## A249069.P13941636242700329613
+
+`A249070(n)%A002982(n+1)`
+-/
+
+namespace A249069.P13941636242700329613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A249070 n) (A002982 (n + 1))
+
+end
+
+end A249069.P13941636242700329613
+
+/-! ## A249069.P817352795396056872
+
+`A249070(n)+val(A324698(2*n+5), 17)`
+-/
+
+namespace A249069.P817352795396056872
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249070 n + (SequenceMachineLib.valuation (A324698 (2 * n + 5)).toNat 17 : ℤ)
+
+end
+
+end A249069.P817352795396056872
+
+/-! ## A249069.P5736376120757131775
+
+`A249070(n)+A000035(A062293(n))`
+-/
+
+namespace A249069.P5736376120757131775
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249070 n + A000035 (A062293 n).toNat
+
+end
+
+end A249069.P5736376120757131775
+
+/-! ## A249069.P7161134599111140145
+
+`A335446(A129593(n))+A249070(n)`
+-/
+
+namespace A249069.P7161134599111140145
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335446 (A129593 n).toNat + A249070 n
+
+end
+
+end A249069.P7161134599111140145
 
 /-!
 # A249070: a(n+1) gives the number of occurrences of the maximum digit of a(n) in factorial base (i.e., A246359(a(n))) so far amongst the factorial base representations of all the terms up to and including a(n), with a(0)=0.

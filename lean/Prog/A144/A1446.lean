@@ -100,7 +100,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -5243,6 +5242,49 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A144641.P4075732577253936489
+
+/-!
+# A144642: Positive numbers that are not the sum of a triangular number, a square and a Fibonacci number.
+
+The programs for A144642, there is no canonical definition to state claims against.
+-/
+
+/-! ## A144642.P1257024642112107491
+
+`A115171(3%comp[∑[n]]+n)%A273936(n+1)`
+-/
+
+namespace A144642.P1257024642112107491
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A115171 (3 % SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n + n)) (A273936 (n + 1))
+
+end
+
+end A144642.P1257024642112107491
+
+/-! ## A144642.P6050576439683362552
+
+`A115171(gcd(A000142(2*(n+1)), A033014(n+3)))`
+-/
+
+namespace A144642.P6050576439683362552
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115171 (Int.gcd (A000142 (2 * (n + 1))) (A033014 (n + 3)))
+
+end
+
+end A144642.P6050576439683362552
 
 /-!
 # A144644: Triangle in A144643 read by columns downwards.

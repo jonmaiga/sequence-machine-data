@@ -105,7 +105,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -4810,6 +4810,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A140223.P12241039696760392900
+
+/-!
+# A140224: Triangle: T(n,m) is number of m's among (d(1),d(2),...,d(n)), where d(n) = A000005(n).
+
+The programs for A140224, there is no canonical definition to state claims against.
+-/
+
+/-! ## A140224.P9044562656468659087
+
+`A075993(A028310(n))^A260340(n)`
+-/
+
+namespace A140224.P9044562656468659087
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A075993 (A028310 n).toNat : ℚ) ^ (A260340 n : ℤ)
+
+end
+
+end A140224.P9044562656468659087
+
+/-! ## A140224.P8380484805378189714
+
+`A075993(A028310(n))^A288972(n)`
+-/
+
+namespace A140224.P8380484805378189714
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A075993 (A028310 n).toNat : ℚ) ^ (A288972 n : ℤ)
+
+end
+
+end A140224.P8380484805378189714
+
+/-! ## A140224.P4335767341132061385
+
+`A075993(A028310(n))^A004248(n)²`
+-/
+
+namespace A140224.P4335767341132061385
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A075993 (A028310 n).toNat : ℚ) ^ (A004248 n ^ 2 : ℤ)
+
+end
+
+end A140224.P4335767341132061385
+
+/-! ## A140224.P13946223735367618082
+
+`A075993(A028310(n))^A010176(n)²`
+-/
+
+namespace A140224.P13946223735367618082
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A075993 (A028310 n).toNat : ℚ) ^ (A010176 n ^ 2 : ℤ)
+
+end
+
+end A140224.P13946223735367618082
+
+/-! ## A140224.P5005167448339978172
+
+`A075993(A151878(3*n+1)+A028310(n))`
+-/
+
+namespace A140224.P5005167448339978172
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075993 (A151878 (3 * n + 1) + A028310 n).toNat
+
+end
+
+end A140224.P5005167448339978172
 
 /-!
 # A140225: a(n) = number of m's among (d(1),d(2),...,d(n)), where m is the maximum value of (d(1),d(2),...,d(n)) and d(n) is the number of divisors of n.

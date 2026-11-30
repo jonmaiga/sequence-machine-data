@@ -90,7 +90,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -3565,6 +3565,177 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302045.P7738620910178573785
+
+/-!
+# A302046: A filter sequence analogous to A101296 for nonstandard factorization based on the sieve of Eratosthenes (A083221).
+
+The programs for A302046, there is no canonical definition to state claims against.
+-/
+
+/-! ## A302046.P18214538565097821552
+
+`A085089(A278524(1+n))+A000007(A025706(n))`
+-/
+
+namespace A302046.P18214538565097821552
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085089 (A278524 (1 + n)).toNat + A000007 (A025706 n).toNat
+
+end
+
+end A302046.P18214538565097821552
+
+/-! ## A302046.P17048061070365297125
+
+`A085089(A278524(1+n))+A000007(A163511(n))`
+-/
+
+namespace A302046.P17048061070365297125
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085089 (A278524 (1 + n)).toNat + A000007 (A163511 n).toNat
+
+end
+
+end A302046.P17048061070365297125
+
+/-! ## A302046.P15879581335774995086
+
+`A101296(A250250(n+1))%A000040(A025706(n))`
+-/
+
+namespace A302046.P15879581335774995086
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A101296 (A250250 (n + 1)).toNat) (A000040 (A025706 n).toNat)
+
+end
+
+end A302046.P15879581335774995086
+
+/-! ## A302046.P17792177509188522741
+
+`A085089(A278524(n+1))%A327516(A000040(n+2))`
+-/
+
+namespace A302046.P17792177509188522741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A085089 (A278524 (n + 1)).toNat) (A327516 (A000040 (n + 2)).toNat)
+
+end
+
+end A302046.P17792177509188522741
+
+/-! ## A302046.P11319484536472926153
+
+`A101296(A250250(n+1))+A023533(A056000(n+6)+2)`
+-/
+
+namespace A302046.P11319484536472926153
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101296 (A250250 (n + 1)).toNat + A023533 (A056000 (n + 6) + 2).toNat
+
+end
+
+end A302046.P11319484536472926153
+
+/-! ## A302046.P7209625324276467357
+
+`A101296(A250246(n+1))%A198277(A224212(n))`
+-/
+
+namespace A302046.P7209625324276467357
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A101296 (A250246 (n + 1)).toNat) (A198277 (A224212 n).toNat)
+
+end
+
+end A302046.P7209625324276467357
+
+/-! ## A302046.P14685042908011241028
+
+`A085089(A278524(n+1))*A211095(A278231(n+1))`
+-/
+
+namespace A302046.P14685042908011241028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085089 (A278524 (n + 1)).toNat * A211095 (A278231 (n + 1)).toNat
+
+end
+
+end A302046.P14685042908011241028
+
+/-! ## A302046.P1952935962803531127
+
+`A101296(A250246(n+1)%A217521(n+2))`
+-/
+
+namespace A302046.P1952935962803531127
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101296 (Int.tmod (A250246 (n + 1)) (A217521 (n + 2))).toNat
+
+end
+
+end A302046.P1952935962803531127
+
+/-! ## A302046.P6330387885887260204
+
+`A085089(A278524(n+1))*A211095(A278263(n+1))`
+-/
+
+namespace A302046.P6330387885887260204
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085089 (A278524 (n + 1)).toNat * A211095 (A278263 (n + 1)).toNat
+
+end
+
+end A302046.P6330387885887260204
+
+/-! ## A302046.P14704752401618944161
+
+`A085089(A278524(n+1))*A211095(A348717(n+1))`
+-/
+
+namespace A302046.P14704752401618944161
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085089 (A278524 (n + 1)).toNat * A211095 (A348717 (n + 1)).toNat
+
+end
+
+end A302046.P14704752401618944161
+
+/-! ## A302046.P1177691202403940251
+
+`A101296(A000196(A278524(n+1)²))`
+-/
+
+namespace A302046.P1177691202403940251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101296 (A000196 (A278524 (n + 1) ^ 2).toNat).toNat
+
+end
+
+end A302046.P1177691202403940251
 
 /-!
 # A302047: a(n) = 1 if n = prime(k)*prime(2+k) for some k, otherwise 0.

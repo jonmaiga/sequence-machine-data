@@ -2570,6 +2570,72 @@ end
 end A250040.P11589240066229968160
 
 /-!
+# A250041: Numbers n such that m = floor(n/10) is not coprime to n and, if nonzero, m is also a term of the sequence.
+
+The programs for A250041, there is no canonical definition to state claims against.
+-/
+
+/-! ## A250041.P1025554832527725935
+
+`A216455(A248500(n+1))`
+-/
+
+namespace A250041.P1025554832527725935
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216455 (A248500 (n + 1)).toNat
+
+end
+
+end A250041.P1025554832527725935
+
+/-! ## A250041.P15549009921982274776
+
+`A053615(A248500(n+1)^2)`
+-/
+
+namespace A250041.P15549009921982274776
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053615 (A248500 (n + 1) ^ 2).toNat
+
+end
+
+end A250041.P15549009921982274776
+
+/-! ## A250041.P9884860228599953713
+
+`A248500(n+1)%A171584(n+1)`
+-/
+
+namespace A250041.P9884860228599953713
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A248500 (n + 1)) (A171584 (n + 1))
+
+end
+
+end A250041.P9884860228599953713
+
+/-! ## A250041.P4145964709248927447
+
+`A242718(A382255(n))*A248500(n+1)`
+-/
+
+namespace A250041.P4145964709248927447
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242718 (A382255 n).toNat * A248500 (n + 1)
+
+end
+
+end A250041.P4145964709248927447
+
+/-!
 # A250042: Numbers n such that m = floor(n/9) is coprime to n and, if nonzero, m is also a term of the sequence.
 
 The programs for A250042, there is no canonical definition to state claims against.

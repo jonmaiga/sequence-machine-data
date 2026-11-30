@@ -102,6 +102,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -158,6 +159,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A088600.P955142434735103174
+
+/-!
+# A088601: Number of steps to reach 0 when iterating A261424(x) = x - (the largest palindrome less than x), starting at n.
+
+The programs for A088601, there is no canonical definition to state claims against.
+-/
+
+/-! ## A088601.P11013987986871644582
+
+`A096825(A048519(n+1))*A261675(n+1)`
+-/
+
+namespace A088601.P11013987986871644582
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A096825 (A048519 (n + 1)).toNat * A261675 (n + 1)
+
+end
+
+end A088601.P11013987986871644582
 
 /-!
 # A088603: a(n) = smallest prime in which n substrings containing the most significant digit are primes.
@@ -2854,6 +2876,132 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A088642.P2431588073904644078
+
+/-!
+# A088643: Triangle read by rows: row n >= 1 is obtained as follows. Start with n, next term is always largest number m with 1 <= m < n which has not yet appeared in that row and such that m + previous term in the row is a prime. Stop when no further m can be found.
+
+The programs for A088643, there is no canonical definition to state claims against.
+-/
+
+/-! ## A088643.P16774717112212244701
+
+`A051237(A038722(n+1))%A062395(n)²`
+-/
+
+namespace A088643.P16774717112212244701
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A051237 (A038722 (n + 1)).toNat) (A062395 n ^ 2)
+
+end
+
+end A088643.P16774717112212244701
+
+/-! ## A088643.P11533177795563593867
+
+`A051237(A038722(n+1)%A088614(n+1))`
+-/
+
+namespace A088643.P11533177795563593867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051237 (Int.tmod (A038722 (n + 1)) (A088614 (n + 1))).toNat
+
+end
+
+end A088643.P11533177795563593867
+
+/-! ## A088643.P11010444573598618473
+
+`A051237(A038722(n+1))+val(A318401(n+1), 25)`
+-/
+
+namespace A088643.P11010444573598618473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051237 (A038722 (n + 1)).toNat + (SequenceMachineLib.valuation (A318401 (n + 1)).toNat 25 : ℤ)
+
+end
+
+end A088643.P11010444573598618473
+
+/-! ## A088643.P15724119083610665672
+
+`A014963(A107982(n+1))*A051237(A038722(n+1))`
+-/
+
+namespace A088643.P15724119083610665672
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A107982 (n + 1)).toNat * A051237 (A038722 (n + 1)).toNat
+
+end
+
+end A088643.P15724119083610665672
+
+/-! ## A088643.P5615075925402701363
+
+`A051237(A038722(n+1))*A057427(A125228(n+1))`
+-/
+
+namespace A088643.P5615075925402701363
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051237 (A038722 (n + 1)).toNat * A057427 (A125228 (n + 1)).toNat
+
+end
+
+end A088643.P5615075925402701363
+
+/-! ## A088643.P17864349681539190058
+
+`A001222(A249077(n+1))*A051237(A038722(n+1))`
+-/
+
+namespace A088643.P17864349681539190058
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A249077 (n + 1)).toNat * A051237 (A038722 (n + 1)).toNat
+
+end
+
+end A088643.P17864349681539190058
+
+/-! ## A088643.P6331072731111187644
+
+`A014963(A118904(n+1))*A051237(A038722(n+1))`
+-/
+
+namespace A088643.P6331072731111187644
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A118904 (n + 1)).toNat * A051237 (A038722 (n + 1)).toNat
+
+end
+
+end A088643.P6331072731111187644
+
+/-! ## A088643.P13391452178413384757
+
+`A001222(A145993(n+1))*A051237(A038722(n+1))`
+-/
+
+namespace A088643.P13391452178413384757
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A145993 (n + 1)).toNat * A051237 (A038722 (n + 1)).toNat
+
+end
+
+end A088643.P13391452178413384757
 
 /-!
 # A088644: Smallest n-digit number divisible by n!.

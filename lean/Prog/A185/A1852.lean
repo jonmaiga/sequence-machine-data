@@ -197,6 +197,30 @@ end
 end A185200.P8462815057221648903
 
 /-!
+# A185202: G.f. A(x) satisfies: x = Sum_{n>=0} -(-A(x))^A000069(n), where A000069 is the odious numbers.
+
+The programs for A185202, there is no canonical definition to state claims against.
+-/
+
+/-! ## A185202.P560856504532929380
+
+`A340891(∑[A290544(n)])`
+-/
+
+namespace A185202.P560856504532929380
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290544 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340891 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A185202.P560856504532929380
+
+/-!
 # A185204: Triangular array D(n,k) counting disconnected k-regular simple graphs on n vertices with girth at least 4.
 
 The programs for A185204, there is no canonical definition to state claims against.

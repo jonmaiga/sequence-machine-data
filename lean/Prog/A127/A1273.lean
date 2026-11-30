@@ -71,6 +71,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
@@ -14144,6 +14145,117 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A127387.P15921569930667499676
+
+/-!
+# A127388: Signature-permutation of a Catalan automorphism, a self-inverse variant of A127379.
+
+The programs for A127388, there is no canonical definition to state claims against.
+-/
+
+/-! ## A127388.P9513843069265517838
+
+`A127379(A089869(n)%A179679(n+1))`
+-/
+
+namespace A127388.P9513843069265517838
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127379 (Int.tmod (A089869 n) (A179679 (n + 1))).toNat
+
+end
+
+end A127388.P9513843069265517838
+
+/-! ## A127388.P17274772752700874843
+
+`A127379(A089869(n))%A185545(n+1)`
+-/
+
+namespace A127388.P17274772752700874843
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A127379 (A089869 n).toNat) (A185545 (n + 1))
+
+end
+
+end A127388.P17274772752700874843
+
+/-! ## A127388.P17708672511323513624
+
+`A127379(A089870(n))%A185545(n+1)`
+-/
+
+namespace A127388.P17708672511323513624
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A127379 (A089870 n).toNat) (A185545 (n + 1))
+
+end
+
+end A127388.P17708672511323513624
+
+/-! ## A127388.P13721214158646918529
+
+`A033999(A048243(n+1))*A127379(A089869(n))`
+-/
+
+namespace A127388.P13721214158646918529
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033999 (A048243 (n + 1)).toNat * A127379 (A089869 n).toNat
+
+end
+
+end A127388.P13721214158646918529
+
+/-! ## A127388.P5139544237503826448
+
+`A033999(A048243(n+1))*A127379(A089870(n))`
+-/
+
+namespace A127388.P5139544237503826448
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033999 (A048243 (n + 1)).toNat * A127379 (A089870 n).toNat
+
+end
+
+end A127388.P5139544237503826448
+
+/-! ## A127388.P6111130403431541324
+
+`A127379(A089870(n))^A192015(A080663(n+1))`
+-/
+
+namespace A127388.P6111130403431541324
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A127379 (A089870 n).toNat : ℚ) ^ (A192015 (A080663 (n + 1)).toNat : ℤ)
+
+end
+
+end A127388.P6111130403431541324
+
+/-! ## A127388.P10802649723999318261
+
+`A001221(A161681(n+1))*A127379(A089870(n))`
+-/
+
+namespace A127388.P10802649723999318261
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A161681 (n + 1)).toNat * A127379 (A089870 n).toNat
+
+end
+
+end A127388.P10802649723999318261
 
 /-!
 # A127389: Number of fixed points in range [A014137(n-1)..A014138(n-1)] of permutations A127377/A127378 and A127387.

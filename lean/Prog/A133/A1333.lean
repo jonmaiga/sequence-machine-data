@@ -71,7 +71,9 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
+import Seq.B007.C000
 import Seq.B008.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -3245,6 +3247,207 @@ def P15224999272020465493.Spec : Prop :=
   ∀ n, P15224999272020465493.a n = A133331 n
 
 end A133331
+
+/-!
+# A133334: Signature sequence of e^(1/e) - the solution (the y value) to Steiner's problem: find the max value attained by y=x^(1/x).
+
+The programs for A133334, there is no canonical definition to state claims against.
+-/
+
+/-! ## A133334.P2946669626811131449
+
+`A022336(n+1)%(10^n-n²)+1`
+-/
+
+namespace A133334.P2946669626811131449
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A022336 (n + 1)) ((10 ^ n : ℤ) - (n ^ 2 : ℤ)) + 1
+
+end
+
+end A133334.P2946669626811131449
+
+/-! ## A133334.P7748030840985416520
+
+`A022336(1+n)+A010052(n²)`
+-/
+
+namespace A133334.P7748030840985416520
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022336 (1 + n) + A010052 (n ^ 2)
+
+end
+
+end A133334.P7748030840985416520
+
+/-! ## A133334.P14250112979867728940
+
+`A022336(1+n)+A014709(n²)`
+-/
+
+namespace A133334.P14250112979867728940
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022336 (1 + n) + A014709 (n ^ 2)
+
+end
+
+end A133334.P14250112979867728940
+
+/-! ## A133334.P3336345086942912969
+
+`A266974(n²)+A022336(n+1)`
+-/
+
+namespace A133334.P3336345086942912969
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A266974 (n ^ 2) + A022336 (n + 1)
+
+end
+
+end A133334.P3336345086942912969
+
+/-! ## A133334.P2413327322917125923
+
+`A267687(n²)+A022336(n+1)`
+-/
+
+namespace A133334.P2413327322917125923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A267687 (n ^ 2) + A022336 (n + 1)
+
+end
+
+end A133334.P2413327322917125923
+
+/-! ## A133334.P5119692714620495895
+
+`A052409(2^val(A033849(n+1), 3))`
+-/
+
+namespace A133334.P5119692714620495895
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052409 (2 ^ SequenceMachineLib.valuation (A033849 (n + 1)).toNat 3)
+
+end
+
+end A133334.P5119692714620495895
+
+/-! ## A133334.P359161517214576710
+
+`A022336(n+1)+A001511(A002061(n))`
+-/
+
+namespace A133334.P359161517214576710
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022336 (n + 1) + A001511 (A002061 n).toNat
+
+end
+
+end A133334.P359161517214576710
+
+/-! ## A133334.P14839982020622416776
+
+`A093178(A051890(n))+A022336(n+1)`
+-/
+
+namespace A133334.P14839982020622416776
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093178 (A051890 n).toNat + A022336 (n + 1)
+
+end
+
+end A133334.P14839982020622416776
+
+/-! ## A133334.P3135621031389360303
+
+`A056594(A104768(n))+A022336(n+1)`
+-/
+
+namespace A133334.P3135621031389360303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056594 (A104768 n).toNat + A022336 (n + 1)
+
+end
+
+end A133334.P3135621031389360303
+
+/-! ## A133334.P17468837985102055118
+
+`A022336(n+1)+A000108(A180160(n)^n)`
+-/
+
+namespace A133334.P17468837985102055118
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022336 (n + 1) + A000108 (A180160 n ^ n).toNat
+
+end
+
+end A133334.P17468837985102055118
+
+/-! ## A133334.P9646109656149270465
+
+`A022336(n+1)+A007318(A180160(n)^n)`
+-/
+
+namespace A133334.P9646109656149270465
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022336 (n + 1) + A007318 (A180160 n ^ n).toNat
+
+end
+
+end A133334.P9646109656149270465
+
+/-! ## A133334.P7707270611379713937
+
+`A022336(n+1)+A001222(A178623(n+1))!`
+-/
+
+namespace A133334.P7707270611379713937
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022336 (n + 1) + (Nat.factorial (A001222 (A178623 (n + 1)).toNat).toNat : ℤ)
+
+end
+
+end A133334.P7707270611379713937
+
+/-! ## A133334.P6140970064941371072
+
+`A022336(n+1)+A010166(A001844(n))`
+-/
+
+namespace A133334.P6140970064941371072
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022336 (n + 1) + A010166 (A001844 n).toNat
+
+end
+
+end A133334.P6140970064941371072
 
 /-!
 # A133335: a(3*n) = 3*a(3*n-1)-3*a(3*n-2)+2*a(3*n-3), a(3*n+1) = 3*a(3*n)-3*a(3*n-1)+2*a(3*n-2), a(3*n+2) = 3*a(3*n+1)-3*a(3*n) with a(0)=1, a(1)=2, a(2)=3.

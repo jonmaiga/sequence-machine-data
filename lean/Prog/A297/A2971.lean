@@ -54,6 +54,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -2269,6 +2270,12 @@ namespace A297112
 def P2841737900370084639.Spec : Prop :=
   ∀ n, P2841737900370084639.a n = A297112 (n + 1)
 
+theorem P2841737900370084639.correct : P2841737900370084639.Spec := by
+  intro n
+  simp only [A297112, Nat.add_sub_cancel, A297112.P2841737900370084639.a, A297112.P11559940049491738029.f1, A297112.P11559940049491738029.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A156552, A156552.P8999755264744801691.a, A297168, A297168.P17205494295370266601.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A052126, A052126.P1944428405920482243.a, A061395, A061395.P8431317036300486107.a, A006530, A006530.P7497384957521200611.a, A029837, A029837.P1050578713049589.a, A087207, A087207.P11502774318173954539.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A055396, A055396.P17826085050628259744.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A297112
 
 /-! ## A297112.P1732422078736677410
@@ -2575,6 +2582,12 @@ namespace A297113
 def P8540029206980627972.Spec : Prop :=
   ∀ n, P8540029206980627972.a n = A297113 (n + 1)
 
+theorem P8540029206980627972.correct : P8540029206980627972.Spec := by
+  intro n
+  simp only [A297113, Nat.add_sub_cancel, A297113.P8540029206980627972.a, A297113.P441289280190658386.a, A046660, A046660.P3614759855976580945.a, A061395, A061395.P8431317036300486107.a, A252464, A252464.P3254356038760733171.a, A297155, A297155.P1611206963555320167.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A029837, A029837.P1050578713049589.a, A087207, A087207.P11502774318173954539.a, A252463, A252463.P9404790189412916411.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A055396, A055396.P17826085050628259744.a, A152271, A152271.P6659965972248271911.a, A243502, A243502.P11791647281875328885.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A049084, A049084.P10934933317972537770.a, A064216, A064216.P5935432423843156478.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A297113
 
 /-! ## A297113.P17851128515061354542
@@ -2836,6 +2849,12 @@ namespace A297113
 /-- `A056239(n+1)-A325166(n+1)` -/
 def P16531821219318789807.Spec : Prop :=
   ∀ n, P16531821219318789807.a n = A297113 (n + 1)
+
+theorem P16531821219318789807.correct : P16531821219318789807.Spec := by
+  intro n
+  simp only [A297113, Nat.add_sub_cancel, A297113.P16531821219318789807.a, A297113.P441289280190658386.a, A046660, A046660.P3614759855976580945.a, A056239, A056239.P13287054745083951466.a, A061395, A061395.P8431317036300486107.a, A325166, A325166.P2969046862009635167.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A029837, A029837.P1050578713049589.a, A087207, A087207.P11502774318173954539.a, A108951, A108951.P1294613322156543690.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A055396, A055396.P17826085050628259744.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A049084, A049084.P10934933317972537770.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A297113
 
@@ -5006,6 +5025,138 @@ end
 end A297134.P13343371577088023102
 
 /-!
+# A297135: Numbers having a down-first zigzag pattern in base 6; see Comments.
+
+The programs for A297135, there is no canonical definition to state claims against.
+-/
+
+/-! ## A297135.P1733739577838581438
+
+`A032861(n+7)%A258694(n)`
+-/
+
+namespace A297135.P1733739577838581438
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032861 (n + 7)) (A258694 n)
+
+end
+
+end A297135.P1733739577838581438
+
+/-! ## A297135.P16344997543418737163
+
+`A032861(n+7)+and(1, A294961(n+1))`
+-/
+
+namespace A297135.P16344997543418737163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032861 (n + 7) + Int.land 1 (A294961 (n + 1))
+
+end
+
+end A297135.P16344997543418737163
+
+/-! ## A297135.P11475175689635865038
+
+`A032861(n+7)+A000007(A136625(n))`
+-/
+
+namespace A297135.P11475175689635865038
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032861 (n + 7) + A000007 (A136625 n).toNat
+
+end
+
+end A297135.P11475175689635865038
+
+/-! ## A297135.P5084293271513443206
+
+`A032861(n+7)+A000038(A000043(n+1))`
+-/
+
+namespace A297135.P5084293271513443206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032861 (n + 7) + A000038 (A000043 (n + 1)).toNat
+
+end
+
+end A297135.P5084293271513443206
+
+/-!
+# A297137: Numbers having an up-first zigzag pattern in base 7; see Comments.
+
+The programs for A297137, there is no canonical definition to state claims against.
+-/
+
+/-! ## A297137.P7362971225092127171
+
+`A032845(n+7)%A054987(2*n+1)`
+-/
+
+namespace A297137.P7362971225092127171
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032845 (n + 7)) (A054987 (2 * n + 1))
+
+end
+
+end A297137.P7362971225092127171
+
+/-! ## A297137.P1768078758895404192
+
+`A000265(A000079(n))*A032845(n+7)`
+-/
+
+namespace A297137.P1768078758895404192
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A000079 n).toNat * A032845 (n + 7)
+
+end
+
+end A297137.P1768078758895404192
+
+/-! ## A297137.P13489671095500772439
+
+`A032845(n+7)%A000096(A001513(n))`
+-/
+
+namespace A297137.P13489671095500772439
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032845 (n + 7)) (A000096 (A001513 n).toNat)
+
+end
+
+end A297137.P13489671095500772439
+
+/-! ## A297137.P9232786513087696773
+
+`A032845(n+7)^A007318(A001263(n+1))`
+-/
+
+namespace A297137.P9232786513087696773
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A032845 (n + 7) : ℚ) ^ (A007318 (A001263 (n + 1)).toNat : ℤ)
+
+end
+
+end A297137.P9232786513087696773
+
+/-!
 # A297138: Numbers having a down-first zigzag pattern in base 7; see Comments.
 
 The programs for A297138, there is no canonical definition to state claims against.
@@ -5058,6 +5209,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A297139.P14140188722607959010
+
+/-!
+# A297140: Numbers having an up-first zigzag pattern in base 8; see Comments.
+
+The programs for A297140, there is no canonical definition to state claims against.
+-/
+
+/-! ## A297140.P12953928654344924087
+
+`A000041(A111332(n))*A032846(n+8)`
+-/
+
+namespace A297140.P12953928654344924087
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (A111332 n).toNat * A032846 (n + 8)
+
+end
+
+end A297140.P12953928654344924087
+
+/-! ## A297140.P193416645147350336
+
+`A318721(A000040(n+1))+A032846(n+8)`
+-/
+
+namespace A297140.P193416645147350336
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318721 (A000040 (n + 1)).toNat + A032846 (n + 8)
+
+end
+
+end A297140.P193416645147350336
 
 /-!
 # A297141: Numbers having a down-first zigzag pattern in base 8; see Comments.
@@ -5154,6 +5341,156 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A297142.P7532647625577378973
+
+/-!
+# A297143: Numbers having an up-first zigzag pattern in base 9; see Comments.
+
+The programs for A297143, there is no canonical definition to state claims against.
+-/
+
+/-! ## A297143.P6020766597733723035
+
+`A000196(A032847(n+9)²)`
+-/
+
+namespace A297143.P6020766597733723035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A032847 (n + 9) ^ 2).toNat
+
+end
+
+end A297143.P6020766597733723035
+
+/-! ## A297143.P9946748584223965691
+
+`A032847(n+9)%p?[A047732(n)]`
+-/
+
+namespace A297143.P9946748584223965691
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047732 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032847 (n + 9)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A297143.P9946748584223965691
+
+/-! ## A297143.P10581126514178592560
+
+`A131242(A328081(n))!*A032847(n+9)`
+-/
+
+namespace A297143.P10581126514178592560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A131242 (A328081 n).toNat).toNat : ℤ) * A032847 (n + 9)
+
+end
+
+end A297143.P10581126514178592560
+
+/-! ## A297143.P14759352151674045569
+
+`A003557(A139668(n+1))*A032847(n+9)`
+-/
+
+namespace A297143.P14759352151674045569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003557 (A139668 (n + 1)).toNat * A032847 (n + 9)
+
+end
+
+end A297143.P14759352151674045569
+
+/-!
+# A297144: Numbers having a down-first zigzag pattern in base 9; see Comments.
+
+The programs for A297144, there is no canonical definition to state claims against.
+-/
+
+/-! ## A297144.P6051254655999341330
+
+`A032864(n+10)*A337135(A001275(n+1))`
+-/
+
+namespace A297144.P6051254655999341330
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032864 (n + 10) * A337135 (A001275 (n + 1)).toNat
+
+end
+
+end A297144.P6051254655999341330
+
+/-! ## A297144.P7433989641523063803
+
+`A032864(n+10)*A054977(A348433(n+1))`
+-/
+
+namespace A297144.P7433989641523063803
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032864 (n + 10) * A054977 (A348433 (n + 1)).toNat
+
+end
+
+end A297144.P7433989641523063803
+
+/-! ## A297144.P11807289780117312780
+
+`A032864(n+10)*A329379(A176983(n+4))`
+-/
+
+namespace A297144.P11807289780117312780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032864 (n + 10) * A329379 (A176983 (n + 4)).toNat
+
+end
+
+end A297144.P11807289780117312780
+
+/-! ## A297144.P9834644280524380490
+
+`A032864(n+10)*A305936(A076078(2*n+1))`
+-/
+
+namespace A297144.P9834644280524380490
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032864 (n + 10) * A305936 (A076078 (2 * n + 1)).toNat
+
+end
+
+end A297144.P9834644280524380490
+
+/-! ## A297144.P14967020744174616628
+
+`A032864(n+10)/A329379(A176983(n+5))`
+-/
+
+namespace A297144.P14967020744174616628
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A032864 (n + 10) : ℚ) / (A329379 (A176983 (n + 5)).toNat : ℚ)
+
+end
+
+end A297144.P14967020744174616628
 
 /-!
 # A297146: Numbers having an up-first zigzag pattern in base 10; see Comments.
@@ -8357,6 +8694,12 @@ namespace A297167
 def P13520329089804175840.Spec : Prop :=
   ∀ n, P13520329089804175840.a n = A297167 (n + 1)
 
+theorem P13520329089804175840.correct : P13520329089804175840.Spec := by
+  intro n
+  simp only [A297167, Nat.add_sub_cancel, A297167.P13520329089804175840.a, A297167.P13113550866660970867.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A083399, A083399.P16148020281325742632.a, A252464, A252464.P3254356038760733171.a, A325134, A325134.P8946370293622767949.a, A000005, A000005.P16091521709108585461.a, A055212, A055212.P14412881054625885538.a, A252463, A252463.P9404790189412916411.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A033273, A033273.P18420659424697249895.a, A152271, A152271.P6659965972248271911.a, A243502, A243502.P11791647281875328885.a, A051731, A051731.P11318043630102858095.a, A064216, A064216.P5935432423843156478.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A297167
 
 /-! ## A297167.P12211238335180633326
@@ -8475,6 +8818,12 @@ namespace A297167
 def P15820665200427813994.Spec : Prop :=
   ∀ n, P15820665200427813994.a n = A297167 (n + 1)
 
+theorem P15820665200427813994.correct : P15820665200427813994.Spec := by
+  intro n
+  simp only [A297167, Nat.add_sub_cancel, A297167.P15820665200427813994.a, A297167.P13113550866660970867.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A171157, A171157.P8672816315949041848.a, A171182, A171182.P3095861321190241851.a, A252464, A252464.P3254356038760733171.a, A252463, A252463.P9404790189412916411.a, A152271, A152271.P6659965972248271911.a, A243502, A243502.P11791647281875328885.a, A064216, A064216.P5935432423843156478.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A297167
 
 /-! ## A297167.P959827662580257413
@@ -8498,6 +8847,12 @@ namespace A297167
 def P959827662580257413.Spec : Prop :=
   ∀ n, P959827662580257413.a n = A297167 (n + 1)
 
+theorem P959827662580257413.correct : P959827662580257413.Spec := by
+  intro n
+  simp only [A297167, Nat.add_sub_cancel, A297167.P959827662580257413.a, A297167.P13113550866660970867.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A252464, A252464.P3254356038760733171.a, A297113, A297113.P441289280190658386.a, A297155, A297155.P1611206963555320167.a, A046660, A046660.P3614759855976580945.a, A061395, A061395.P8431317036300486107.a, A252463, A252463.P9404790189412916411.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A029837, A029837.P1050578713049589.a, A087207, A087207.P11502774318173954539.a, A152271, A152271.P6659965972248271911.a, A243502, A243502.P11791647281875328885.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A055396, A055396.P17826085050628259744.a, A064216, A064216.P5935432423843156478.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A297167
 
 /-! ## A297167.P15206075311714921657
@@ -8520,6 +8875,12 @@ namespace A297167
 /-- `A066911(n+1)+A252464(n+1)-A349555(n+1)` -/
 def P15206075311714921657.Spec : Prop :=
   ∀ n, P15206075311714921657.a n = A297167 (n + 1)
+
+theorem P15206075311714921657.correct : P15206075311714921657.Spec := by
+  intro n
+  simp only [A297167, Nat.add_sub_cancel, A297167.P15206075311714921657.a, A297167.P13113550866660970867.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A066911, A066911.P6571933624612694988.f2, A066911.P6571933624612694988.f1, A066911.P6571933624612694988.a, A252464, A252464.P3254356038760733171.a, A349555, A349555.P9568767328218763309.a, A105221, A105221.P17719623874901943766.a, A252463, A252463.P9404790189412916411.a, A008472, A008472.P6567490011312877583.f1, A008472.P6567490011312877583.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A152271, A152271.P6659965972248271911.a, A243502, A243502.P11791647281875328885.a, A064216, A064216.P5935432423843156478.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A297167
 
@@ -8663,6 +9024,12 @@ namespace A297168
 def P4359078720824265377.Spec : Prop :=
   ∀ n, P4359078720824265377.a n = A297168 (n + 1)
 
+theorem P4359078720824265377.correct : P4359078720824265377.Spec := by
+  intro n
+  simp only [A297168, Nat.add_sub_cancel, A297168.P4359078720824265377.a, A297168.P17205494295370266601.a, A005941, A005941.P17275936780034543328.a, A156552, A156552.P8999755264744801691.a, A297112, A297112.P11559940049491738029.f1, A297112.P11559940049491738029.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A052126, A052126.P1944428405920482243.a, A061395, A061395.P8431317036300486107.a, A006530, A006530.P7497384957521200611.a, A029837, A029837.P1050578713049589.a, A087207, A087207.P11502774318173954539.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A055396, A055396.P17826085050628259744.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A297168
 
 /-! ## A297168.P15103108180662667986
@@ -8783,6 +9150,12 @@ namespace A297168
 /-- `A048675(n+1)+A323905(n+1)-A297112(n+1)` -/
 def P17112507303853563432.Spec : Prop :=
   ∀ n, P17112507303853563432.a n = A297168 (n + 1)
+
+theorem P17112507303853563432.correct : P17112507303853563432.Spec := by
+  intro n
+  simp only [A297168, Nat.add_sub_cancel, A297168.P17112507303853563432.a, A297168.P17205494295370266601.a, A048675, A048675.P14660327672949980217.a, A156552, A156552.P8999755264744801691.a, A297112, A297112.P11559940049491738029.f1, A297112.P11559940049491738029.a, A323905, A323905.P339970777162455812.a, A000079, A000079.P10855139691139572931.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A032742, A032742.P14489579072839730134.a, A052126, A052126.P1944428405920482243.a, A055396, A055396.P17826085050628259744.a, A061395, A061395.P8431317036300486107.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A029837, A029837.P1050578713049589.a, A049084, A049084.P10934933317972537770.a, A087207, A087207.P11502774318173954539.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A297168
 

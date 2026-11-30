@@ -19806,6 +19806,37 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A134870.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A134896.P9421466722066182485
+
+`A134897(n+1)+A004736(record[C(n, 2)-n]+1)`
+-/
+
+namespace A134896.P9421466722066182485
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose n 2 : ℤ) - (n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134897 (n + 1) + A004736 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n) + 1).toNat
+
+end
+
+end A134896.P9421466722066182485
+
+noncomputable section
+
+/-- A134896: Ceiling(n*exp(cot n)).
+
+Offset 1, canonical program `A134896.P9421466722066182485`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 140 terms. -/
+def A134896 (n : ℕ) : ℤ :=
+  A134896.P9421466722066182485.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 140 terms. -/
+def A134896.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A135076.P11264756244026486480
 
 `p?[A001370(n)]`
@@ -24256,34 +24287,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2497 terms. -/
 def A142948.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A142971.P11295584291541300663
-
-`-(A051731(n+1)*A061397(A054531(n+1)))`
--/
-
-namespace A142971.P11295584291541300663
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -(A051731 (n + 1) * A061397 (A054531 (n + 1)).toNat)
-
-end
-
-end A142971.P11295584291541300663
-
-noncomputable section
-
-/-- A142971: Triangle read by rows: A061397 with negative signs interleaved with (k-1) zeros.
-
-Offset 1, canonical program `A142971.P11295584291541300663`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 117 terms. -/
-def A142971 (n : ℕ) : ℤ :=
-  A142971.P11295584291541300663.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 117 terms. -/
-def A142971.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A111141.P7448936264222878557
 

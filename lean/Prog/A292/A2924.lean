@@ -101,6 +101,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4427,6 +4428,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A292448.P11893472903449549802
+
+/-!
+# A292449: Numbers where 9 outnumbers any other digit.
+
+The programs for A292449, there is no canonical definition to state claims against.
+-/
+
+/-! ## A292449.P15577639728244096939
+
+`A075617(A292739(n+1))`
+-/
+
+namespace A292449.P15577639728244096939
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075617 (A292739 (n + 1)).toNat
+
+end
+
+end A292449.P15577639728244096939
+
+/-! ## A292449.P17508965401918283206
+
+`record[A292739(A199538(n+1))]`
+-/
+
+namespace A292449.P17508965401918283206
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292739 (A199538 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A292449.P17508965401918283206
+
+/-! ## A292449.P17377463658116592260
+
+`record[A292739(A358106(n+2))]`
+-/
+
+namespace A292449.P17377463658116592260
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292739 (A358106 (n + 2)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A292449.P17377463658116592260
+
+/-! ## A292449.P16466089427213662647
+
+`A233583(A292739(n+1)+1)`
+-/
+
+namespace A292449.P16466089427213662647
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A233583 (A292739 (n + 1) + 1).toNat
+
+end
+
+end A292449.P16466089427213662647
+
+/-! ## A292449.P1235494678927932036
+
+`A008615(6*A292739(n+1))`
+-/
+
+namespace A292449.P1235494678927932036
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008615 (6 * A292739 (n + 1)).toNat
+
+end
+
+end A292449.P1235494678927932036
 
 /-!
 # A292451: Numbers where 1 outnumbers any other digit.

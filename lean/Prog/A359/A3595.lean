@@ -53,6 +53,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -76,6 +77,7 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
@@ -840,7 +842,7 @@ end A359507
 /-!
 # A359508: a(n) = log_2(A359507(n) - 1).
 
-The programs for A359508, the canonical program `A359508.P10292830697766331420` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359508 has offset 1).
+The programs for A359508, the canonical program `A359508.P10292830697766331420` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359508 has offset 1).
 
 The definition of A359508 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A378218, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -849,7 +851,7 @@ The definition of A359508 is `conditional`: the Lean definition is an OEIS formu
 
 `abs(A378218(n+2))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359508
@@ -4913,7 +4915,7 @@ end A359547.P2394489577020297559
 /-!
 # A359548: Dirichlet inverse of A053866, where A053866(n) gives the parity of sigma(n).
 
-The programs for A359548, the canonical program `A359548.P8998178660707063399` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359548 has offset 1).
+The programs for A359548, the canonical program `A359548.P8998178660707063399` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359548 has offset 1).
 
 The definition of A359548 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A323239, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4945,7 +4947,7 @@ end A359548
 
 `∑{d}[n+1, A008683((n+1)/#)*A323239(#)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359548
@@ -7835,6 +7837,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A359575.P6345313026068550985
+
+/-!
+# A359576: Array read by antidiagonals: T(m,n) is the number of m X n binary arrays with a path of adjacent 1's from top row to bottom row.
+
+The programs for A359576, there is no canonical definition to state claims against.
+-/
+
+/-! ## A359576.P17933235682222640064
+
+`A369892(A048266(n+1))`
+-/
+
+namespace A359576.P17933235682222640064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369892 (A048266 (n + 1)).toNat
+
+end
+
+end A359576.P17933235682222640064
+
+/-! ## A359576.P10291232803017390767
+
+`A369892(n+1)+A000035(A126271(n))`
+-/
+
+namespace A359576.P10291232803017390767
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369892 (n + 1) + A000035 (A126271 n).toNat
+
+end
+
+end A359576.P10291232803017390767
+
+/-! ## A359576.P4314639685790887286
+
+`A369892(n+1)%A272186(A098859(n))`
+-/
+
+namespace A359576.P4314639685790887286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A369892 (n + 1)) (A272186 (A098859 n).toNat)
+
+end
+
+end A359576.P4314639685790887286
+
+/-! ## A359576.P407548294298918538
+
+`A369892(n+1)+A000122(A072895(n+1))`
+-/
+
+namespace A359576.P407548294298918538
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369892 (n + 1) + A000122 (A072895 (n + 1)).toNat
+
+end
+
+end A359576.P407548294298918538
+
+/-! ## A359576.P9305094446928260594
+
+`A369892(n+1)+A000122(A285227(n+1))`
+-/
+
+namespace A359576.P9305094446928260594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369892 (n + 1) + A000122 (A285227 (n + 1)).toNat
+
+end
+
+end A359576.P9305094446928260594
 
 /-!
 # A359577: Dirichlet inverse of A085731, where A085731 is the greatest common divisor of n and the arithmetic derivative of n.

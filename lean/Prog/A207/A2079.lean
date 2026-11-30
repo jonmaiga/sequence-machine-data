@@ -68,7 +68,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -1681,6 +1680,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207927.P12573314360670537716
+
+/-!
+# A207928: T(n,k)=Number of nXk 0..1 arrays avoiding 0 0 0 and 0 1 0 horizontally and 0 0 0 and 1 1 1 vertically.
+
+The programs for A207928, there is no canonical definition to state claims against.
+-/
+
+/-! ## A207928.P11050495934261738304
+
+`A207858(A084192(∑[n]))`
+-/
+
+namespace A207928.P11050495934261738304
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207858 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A207928.P11050495934261738304
+
+/-! ## A207928.P17453763144560167501
+
+`A097751(A207858(n+1))`
+-/
+
+namespace A207928.P17453763144560167501
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097751 (A207858 (n + 1)).toNat
+
+end
+
+end A207928.P17453763144560167501
 
 /-!
 # A207929: Number of 3 X n 0..1 arrays avoiding 0 0 0 and 0 1 0 horizontally and 0 0 0 and 1 1 1 vertically.

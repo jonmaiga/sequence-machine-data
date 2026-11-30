@@ -96,6 +96,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -108,6 +109,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5380,6 +5382,87 @@ end
 end A091856.P13860062874217150270
 
 /-!
+# A091857: Beginning with 1, (a(2n-1),a(2n)) = 1, (a(2n),a(2n+1))>1; a(n) is smallest value not yet used that makes this true.
+
+The programs for A091857, there is no canonical definition to state claims against.
+-/
+
+/-! ## A091857.P16879996811503021892
+
+`A399681(n+1)%A015880(A381467(n))`
+-/
+
+namespace A091857.P16879996811503021892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A399681 (n + 1)) (A015880 (A381467 n).toNat)
+
+end
+
+end A091857.P16879996811503021892
+
+/-! ## A091857.P7316379272955887379
+
+`and(A152388(A268669(n+1)), A399681(n+1))`
+-/
+
+namespace A091857.P7316379272955887379
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A152388 (A268669 (n + 1)).toNat) (A399681 (n + 1))
+
+end
+
+end A091857.P7316379272955887379
+
+/-! ## A091857.P8533436757486396923
+
+`A399681(n+1)+A349797(A289506(2*(n+2)))`
+-/
+
+namespace A091857.P8533436757486396923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399681 (n + 1) + A349797 (A289506 (2 * (n + 2))).toNat
+
+end
+
+end A091857.P8533436757486396923
+
+/-! ## A091857.P17443030250475565177
+
+`A266843(A104125(3*n+1))*A399681(n+1)`
+-/
+
+namespace A091857.P17443030250475565177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A266843 (A104125 (3 * n + 1)).toNat * A399681 (n + 1)
+
+end
+
+end A091857.P17443030250475565177
+
+/-! ## A091857.P5481916891454447282
+
+`A399654(A243753(3*n+2))*A399681(n+1)`
+-/
+
+namespace A091857.P5481916891454447282
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399654 (A243753 (3 * n + 2)).toNat * A399681 (n + 1)
+
+end
+
+end A091857.P5481916891454447282
+
+/-!
 # A091858: a(n) = n! mod prime(n).
 
 The programs for A091858, the canonical program `A091858.P10548465090446974965` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091858 has offset 1).
@@ -9613,4 +9696,55 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A091896.P16053248373560149277
+
+/-!
+# A091898: Numbers that change from composite to prime or vice versa for at least one permutation of their digits.
+
+The programs for A091898, there is no canonical definition to state claims against.
+-/
+
+/-! ## A091898.P6906830725012280468
+
+`A118759(A061365(n+1))`
+-/
+
+namespace A091898.P6906830725012280468
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A061365 (n + 1)).toNat
+
+end
+
+end A091898.P6906830725012280468
+
+/-! ## A091898.P13481764168415778316
+
+`A137735(A061365(n+1)²)`
+-/
+
+namespace A091898.P13481764168415778316
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137735 (A061365 (n + 1) ^ 2).toNat
+
+end
+
+end A091898.P13481764168415778316
+
+/-! ## A091898.P6723534059297029100
+
+`A327822(n+1)+A324192(A121281(n))`
+-/
+
+namespace A091898.P6723534059297029100
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327822 (n + 1) + A324192 (A121281 n).toNat
+
+end
+
+end A091898.P6723534059297029100
 

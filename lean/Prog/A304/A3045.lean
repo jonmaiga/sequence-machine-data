@@ -7417,6 +7417,72 @@ end
 end A304550.P14989062126012644588
 
 /-!
+# A304551: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 0, 2, 3, 4 or 6 king-move adjacent elements, with upper left element zero.
+
+The programs for A304551, there is no canonical definition to state claims against.
+-/
+
+/-! ## A304551.P2007570964126401701
+
+`A325402(A316376(n+1))`
+-/
+
+namespace A304551.P2007570964126401701
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325402 (A316376 (n + 1)).toNat
+
+end
+
+end A304551.P2007570964126401701
+
+/-! ## A304551.P3636659044538235999
+
+`A316376(A023933(n)+1+n)`
+-/
+
+namespace A304551.P3636659044538235999
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316376 (A023933 n + 1 + (n : ℤ)).toNat
+
+end
+
+end A304551.P3636659044538235999
+
+/-! ## A304551.P6630112115093360897
+
+`A316376(n+1)^A010894(n)!`
+-/
+
+namespace A304551.P6630112115093360897
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316376 (n + 1) ^ Nat.factorial (A010894 (n + 21)).toNat
+
+end
+
+end A304551.P6630112115093360897
+
+/-! ## A304551.P6862285428844596192
+
+`A316376(n+1)+A122841(A241987(n))`
+-/
+
+namespace A304551.P6862285428844596192
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316376 (n + 1) + A122841 (A241987 n).toNat
+
+end
+
+end A304551.P6862285428844596192
+
+/-!
 # A304552: Number of total dominating sets in the n-triangular honeycomb acute knight graph.
 
 The programs for A304552, there is no canonical definition to state claims against.

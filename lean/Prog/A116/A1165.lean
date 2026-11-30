@@ -166,6 +166,72 @@ end
 end A116502.P3068258974019408408
 
 /-!
+# A116504: Number of distinct prime divisors of the concatenation of n,...,1.
+
+The programs for A116504, there is no canonical definition to state claims against.
+-/
+
+/-! ## A116504.P16375571406630471205
+
+`A001222(A110757(n+1))%A022163(n)`
+-/
+
+namespace A116504.P16375571406630471205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A001222 (A110757 (n + 1)).toNat) (A022163 n)
+
+end
+
+end A116504.P16375571406630471205
+
+/-! ## A116504.P14460149756199413074
+
+`A109129(A110757(n+1))%A110740(n+1)`
+-/
+
+namespace A116504.P14460149756199413074
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A109129 (A110757 (n + 1)).toNat) (A110740 (n + 1))
+
+end
+
+end A116504.P14460149756199413074
+
+/-! ## A116504.P1632728522561112157
+
+`A033265(A110757(n+1))%A219022(n+1)`
+-/
+
+namespace A116504.P1632728522561112157
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A033265 (A110757 (n + 1)).toNat) (A219022 (n + 1))
+
+end
+
+end A116504.P1632728522561112157
+
+/-! ## A116504.P13694628408609631443
+
+`A196067(A110757(n+1))`
+-/
+
+namespace A116504.P13694628408609631443
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196067 (A110757 (n + 1)).toNat
+
+end
+
+end A116504.P13694628408609631443
+
+/-!
 # A116506: Number of singular n X n rational {0,1}-matrices with no zero rows.
 
 The programs for A116506, there is no canonical definition to state claims against.

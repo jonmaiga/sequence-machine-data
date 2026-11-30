@@ -2787,6 +2787,132 @@ end
 end A329126.P7924068132020883687
 
 /-!
+# A329127: Lexicographically earliest sequence of distinct positive integers such that the concatenation of the odd-indexed terms equals the concatenation of the even-indexed terms.
+
+The programs for A329127, there is no canonical definition to state claims against.
+-/
+
+/-! ## A329127.P12399627424025557917
+
+`A000194(A342076(n+1)²)`
+-/
+
+namespace A329127.P12399627424025557917
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A342076 (n + 1) ^ 2).toNat
+
+end
+
+end A329127.P12399627424025557917
+
+/-! ## A329127.P16560348078640490220
+
+`A053615(A342076(1+n)²)`
+-/
+
+namespace A329127.P16560348078640490220
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053615 (A342076 (1 + n) ^ 2).toNat
+
+end
+
+end A329127.P16560348078640490220
+
+/-! ## A329127.P10924762546958130793
+
+`A342076(A243835(n)+n+1)`
+-/
+
+namespace A329127.P10924762546958130793
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342076 (A243835 n + (n + 1 : ℤ)).toNat
+
+end
+
+end A329127.P10924762546958130793
+
+/-! ## A329127.P3052124547303190686
+
+`A000196(A342076(n+1)²+1)`
+-/
+
+namespace A329127.P3052124547303190686
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A342076 (n + 1) ^ 2 + 1).toNat
+
+end
+
+end A329127.P3052124547303190686
+
+/-! ## A329127.P6454831376633533500
+
+`A342076(n+1)%A091531(n+1)`
+-/
+
+namespace A329127.P6454831376633533500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A342076 (n + 1)) (A091531 (n + 1))
+
+end
+
+end A329127.P6454831376633533500
+
+/-! ## A329127.P6604571334310890535
+
+`A001222(A090689(n+1))*A342076(n+1)`
+-/
+
+namespace A329127.P6604571334310890535
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A090689 (n + 1)).toNat * A342076 (n + 1)
+
+end
+
+end A329127.P6604571334310890535
+
+/-! ## A329127.P16494071712849914836
+
+`A001222(A193507(n+1))*A342076(n+1)`
+-/
+
+namespace A329127.P16494071712849914836
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A193507 (n + 1)).toNat * A342076 (n + 1)
+
+end
+
+end A329127.P16494071712849914836
+
+/-! ## A329127.P3864081945568989257
+
+`A342076(n+1)+A036987(A000040(n+1)²)`
+-/
+
+namespace A329127.P3864081945568989257
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342076 (n + 1) + A036987 (A000040 (n + 1) ^ 2).toNat
+
+end
+
+end A329127.P3864081945568989257
+
+/-!
 # A329129: Squares visited by a knight moving on a board with squares numbered with the minimum number of steps for a knight to reach the square when starting from the origin. The knight moves to the smallest numbered unvisited square; the minimum distance from the origin is used if the square numbers are equal; the smallest spiral number ordering is used if the distances are equal.
 
 The programs for A329129, there is no canonical definition to state claims against.
@@ -6450,6 +6576,150 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A329170.P7150743664301952754
+
+/-!
+# A329171: Successive squares visited by a knight on the single-digit square spiral, with ties resolved by choosing the point to the left of the line from the knight's current position to the 0-squared origin.
+
+The programs for A329171, there is no canonical definition to state claims against.
+-/
+
+/-! ## A329171.P9874083119324468532
+
+`A326918(n)%7`
+-/
+
+namespace A329171.P9874083119324468532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A326918 n) 7
+
+end
+
+end A329171.P9874083119324468532
+
+/-! ## A329171.P16893504418474608502
+
+`A326918(n*ceil(n/98))`
+-/
+
+namespace A329171.P16893504418474608502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326918 ((n : ℤ) * ⌈(n : ℚ) / 98⌉).toNat
+
+end
+
+end A329171.P16893504418474608502
+
+/-! ## A329171.P12325614543191213262
+
+`A007376(A326916(n))%7`
+-/
+
+namespace A329171.P12325614543191213262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A007376 (A326916 n).toNat) 7
+
+end
+
+end A329171.P12325614543191213262
+
+/-! ## A329171.P3023655199243889480
+
+`A178334(n)*A326918(n)`
+-/
+
+namespace A329171.P3023655199243889480
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178334 n * A326918 n
+
+end
+
+end A329171.P3023655199243889480
+
+/-! ## A329171.P5448857725537001557
+
+`A326918(n)*A361338(n)`
+-/
+
+namespace A329171.P5448857725537001557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326918 n * A361338 n
+
+end
+
+end A329171.P5448857725537001557
+
+/-! ## A329171.P17060884158347804818
+
+`and(A088704(n), A326918(n))`
+-/
+
+namespace A329171.P17060884158347804818
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A088704 n) (A326918 n)
+
+end
+
+end A329171.P17060884158347804818
+
+/-! ## A329171.P17922904358000044930
+
+`A102683(n)!*A326918(n)`
+-/
+
+namespace A329171.P17922904358000044930
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A102683 n).toNat : ℤ) * A326918 n
+
+end
+
+end A329171.P17922904358000044930
+
+/-! ## A329171.P16189320418884013608
+
+`and(A119859(n+1), A326918(n))`
+-/
+
+namespace A329171.P16189320418884013608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A119859 (n + 1)) (A326918 n)
+
+end
+
+end A329171.P16189320418884013608
+
+/-! ## A329171.P10755095658139322682
+
+`∑{d}[n+1, A088157(#-1)*A326918((n+1)/#-1)]`
+-/
+
+namespace A329171.P10755095658139322682
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A088157 (d - 1) * A326918 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ) - 1)).toNat
+
+end
+
+end A329171.P10755095658139322682
 
 /-!
 # A329172: a(n) is the least positive exponent k such that the decimal expansion of 5^k contains n consecutive zeros.

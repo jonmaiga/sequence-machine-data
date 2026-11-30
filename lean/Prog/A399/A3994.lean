@@ -13,6 +13,7 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
+import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
@@ -48,6 +49,7 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -168,6 +170,162 @@ theorem P16569053505981937419.correct : P16569053505981937419.Spec := by
 end A399405
 
 /-!
+# A399410: Order array, U, of the array W given by w(n, k) = k*(n + sqrt(1/2)), for n >= 1, k >= 1, a rectangular array, read by descending antidiagonals; see Comments.
+
+The programs for A399410, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399410.P9622368811192717321
+
+`A399417(n+1)%(2^A134841(n))`
+-/
+
+namespace A399410.P9622368811192717321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A399417 (n + 1)) (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A134841 n : ℤ)))
+
+end
+
+end A399410.P9622368811192717321
+
+/-! ## A399410.P5068367467646250007
+
+`A399417(n+1)+A000007(A134841(n))`
+-/
+
+namespace A399410.P5068367467646250007
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399417 (n + 1) + A000007 (A134841 n).toNat
+
+end
+
+end A399410.P5068367467646250007
+
+/-! ## A399410.P4386251891655202651
+
+`A318982(A134841(n)²)*A399417(n+1)`
+-/
+
+namespace A399410.P4386251891655202651
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318982 (A134841 n ^ 2).toNat * A399417 (n + 1)
+
+end
+
+end A399410.P4386251891655202651
+
+/-! ## A399410.P4390251241202942053
+
+`A399417(n+1)+A000007(A022004(n+1))`
+-/
+
+namespace A399410.P4390251241202942053
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399417 (n + 1) + A000007 (A022004 (n + 1)).toNat
+
+end
+
+end A399410.P4390251241202942053
+
+/-! ## A399410.P5466315549478061150
+
+`A089026(A235289(n+1))*A399417(n+1)`
+-/
+
+namespace A399410.P5466315549478061150
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089026 (A235289 (n + 1)).toNat * A399417 (n + 1)
+
+end
+
+end A399410.P5466315549478061150
+
+/-! ## A399410.P17242137031467037988
+
+`A060680(A001013(n+4))*A399417(n+1)`
+-/
+
+namespace A399410.P17242137031467037988
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060680 (A001013 (n + 4)).toNat * A399417 (n + 1)
+
+end
+
+end A399410.P17242137031467037988
+
+/-! ## A399410.P6907220239166204069
+
+`gcd(A022004(n+1), A134841(n))*A399417(n+1)`
+-/
+
+namespace A399410.P6907220239166204069
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Int.gcd (A022004 (n + 1)) (A134841 n) : ℤ) * A399417 (n + 1)
+
+end
+
+end A399410.P6907220239166204069
+
+/-! ## A399410.P1632492376037249871
+
+`A399417(n+1)+C(A134841(n), A006512(n+1))`
+-/
+
+namespace A399410.P1632492376037249871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399417 (n + 1) + (Nat.choose (A134841 n).toNat (A006512 (n + 1)).toNat : ℤ)
+
+end
+
+end A399410.P1632492376037249871
+
+/-! ## A399410.P1421478227619087735
+
+`A399417(n+1)+C(A134841(n), A050266(n+1))`
+-/
+
+namespace A399410.P1421478227619087735
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399417 (n + 1) + (Nat.choose (A134841 n).toNat (A050266 (n + 1)).toNat : ℤ)
+
+end
+
+end A399410.P1421478227619087735
+
+/-! ## A399410.P9173105440964255052
+
+`A399417(n+1)+C(A134841(n), A072141(n+1))`
+-/
+
+namespace A399410.P9173105440964255052
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399417 (n + 1) + (Nat.choose (A134841 n).toNat (A072141 (n + 1)).toNat : ℤ)
+
+end
+
+end A399410.P9173105440964255052
+
+/-!
 # A399411: Order array, U, of the array W given by w(n, k) = k*(n + sqrt(1/3)), for n >= 1, k >= 1, a rectangular array, read by descending antidiagonals; see Comments.
 
 The programs for A399411, there is no canonical definition to state claims against.
@@ -187,6 +345,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399411.P2454620245070643130
+
+/-!
+# A399412: Order array, U, of the array W given by w(n, k) = k*(n + sqrt(2) + sqrt(3)), for n >= 1, k >= 1, a rectangular array, read by descending antidiagonals; see Comments.
+
+The programs for A399412, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399412.P15953043246342330100
+
+`A399416(n+1)%A134960(A262947(n))`
+-/
+
+namespace A399412.P15953043246342330100
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A399416 (n + 1)) (A134960 (A262947 n).toNat)
+
+end
+
+end A399412.P15953043246342330100
+
+/-! ## A399412.P4006526077686396841
+
+`A399416(n+1)+A000007(A131050(n+1))`
+-/
+
+namespace A399412.P4006526077686396841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399416 (n + 1) + A000007 (A131050 (n + 1)).toNat
+
+end
+
+end A399412.P4006526077686396841
+
+/-! ## A399412.P12590736699665116891
+
+`A399416(n+1)+A332671(A200920(n+1))`
+-/
+
+namespace A399412.P12590736699665116891
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399416 (n + 1) + A332671 (A200920 (n + 1)).toNat
+
+end
+
+end A399412.P12590736699665116891
+
+/-! ## A399412.P2439159995106616268
+
+`A380467(A000043(n+1))*A399416(n+1)`
+-/
+
+namespace A399412.P2439159995106616268
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380467 (A000043 (n + 1)).toNat * A399416 (n + 1)
+
+end
+
+end A399412.P2439159995106616268
+
+/-! ## A399412.P801165759397991729
+
+`A399374(A002407(n+1))*A399416(n+1)`
+-/
+
+namespace A399412.P801165759397991729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A399374 (A002407 (n + 1)).toNat * A399416 (n + 1)
+
+end
+
+end A399412.P801165759397991729
 
 /-!
 # A399419: Number of nonisomorphic simple hypergraphs with n vertices and trivial automorphism group, allowing isolated vertices and excluding the empty edge.

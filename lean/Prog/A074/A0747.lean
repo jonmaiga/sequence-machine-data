@@ -7775,6 +7775,42 @@ end
 end A074771.P14137591526800377975
 
 /-!
+# A074772: Numbers k such that tau(k) < tau(k+1) and phi(k) < phi(k+1).
+
+The programs for A074772, there is no canonical definition to state claims against.
+-/
+
+/-! ## A074772.P14136039535289747518
+
+`A138172(A002183(n+1)%A350142(n+1))`
+-/
+
+namespace A074772.P14136039535289747518
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138172 (Int.tmod (A002183 (n + 1)) (A350142 (n + 1))).toNat
+
+end
+
+end A074772.P14136039535289747518
+
+/-! ## A074772.P12482613501339363451
+
+`A138172(A002183(n+1))%A352225(3*n+4)`
+-/
+
+namespace A074772.P12482613501339363451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A138172 (A002183 (n + 1)).toNat) (A352225 (3 * n + 4))
+
+end
+
+end A074772.P12482613501339363451
+
+/-!
 # A074775: Numbers n such that tau(n) < tau(n+1) where tau(x)=A000005(x).
 
 The programs for A074775, the canonical program `A074775.P4617323649837205606` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A074775 has offset 1).

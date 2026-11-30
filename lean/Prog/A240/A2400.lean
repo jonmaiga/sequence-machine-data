@@ -80,6 +80,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -5070,6 +5071,48 @@ end
 end A240065.P11914949849475797549
 
 /-!
+# A240066: Twice prime nonnegative octonion integers shown as 8-vectors sorted by norm and then real and 7 imaginary components.
+
+The programs for A240066, there is no canonical definition to state claims against.
+-/
+
+/-! ## A240066.P7212475774289235046
+
+`A240067(∑[∑[A151622(n)]])`
+-/
+
+namespace A240066.P7212475774289235046
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151622 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A240067 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A240066.P7212475774289235046
+
+/-! ## A240066.P11137400426449616259
+
+`and(A240067(n+1), A270123(n+1))`
+-/
+
+namespace A240066.P11137400426449616259
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A240067 (n + 1)) (A270123 (n + 1))
+
+end
+
+end A240066.P11137400426449616259
+
+/-!
 # A240067: Twice prime octonion integers shown as 8-vectors sorted by norm and then real and 7 imaginary components.
 
 The programs for A240067, there is no canonical definition to state claims against.
@@ -7816,6 +7859,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A240092.P11591196520690170460
+
+/-!
+# A240095: Numbers with primitive root -14.
+
+The programs for A240095, there is no canonical definition to state claims against.
+-/
+
+/-! ## A240095.P4343641225309011952
+
+`A105886(n+1)+A024326(A376662(n))`
+-/
+
+namespace A240095.P4343641225309011952
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105886 (n + 1) + A024326 (A376662 n).toNat
+
+end
+
+end A240095.P4343641225309011952
+
+/-! ## A240095.P5406397533224668300
+
+`A105886(n+1)/A105899(A105915(n))`
+-/
+
+namespace A240095.P5406397533224668300
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A105886 (n + 1) : ℚ) / (A105899 (A105915 n).toNat : ℚ)
+
+end
+
+end A240095.P5406397533224668300
+
+/-! ## A240095.P12094460941764785378
+
+`A105886(n+1)%A347253(A314328(n))`
+-/
+
+namespace A240095.P12094460941764785378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A105886 (n + 1)) (A347253 (A314328 n).toNat)
+
+end
+
+end A240095.P12094460941764785378
+
+/-! ## A240095.P3597304608182751070
+
+`or(A008966(A102356(n)), A105886(n+1))`
+-/
+
+namespace A240095.P3597304608182751070
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A008966 (A102356 n).toNat) (A105886 (n + 1))
+
+end
+
+end A240095.P3597304608182751070
+
+/-! ## A240095.P16809841929082784244
+
+`A325965(A105886(n+1)*A105886(n+1))`
+-/
+
+namespace A240095.P16809841929082784244
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325965 (A105886 (n + 1) * A105886 (n + 1)).toNat
+
+end
+
+end A240095.P16809841929082784244
 
 /-!
 # A240098: Product of the greatest common divisors of n and k! over k=0..n-1.

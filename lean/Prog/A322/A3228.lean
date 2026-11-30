@@ -1546,6 +1546,72 @@ def P6072878441885550504.Spec : Prop :=
 end A322813
 
 /-!
+# A322814: Lexicographically earliest such sequence a that a(i) = a(j) => f(i) = f(j) for all i, j, where f(2) = -1, f(n) = 0 if n is an odd prime, and f(n) = A278221(n) for all other numbers.
+
+The programs for A322814, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322814.P6061022779188638342
+
+`A324399(A077168(n))`
+-/
+
+namespace A322814.P6061022779188638342
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A324399 (A077168 n).toNat
+
+end
+
+end A322814.P6061022779188638342
+
+/-! ## A322814.P15988335466582280665
+
+`A032741(3^A324399(n+1))`
+-/
+
+namespace A322814.P15988335466582280665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032741 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A324399 (n + 1) : ℤ))).toNat
+
+end
+
+end A322814.P15988335466582280665
+
+/-! ## A322814.P16089569128337361991
+
+`A063647(3^A324399(n+1))`
+-/
+
+namespace A322814.P16089569128337361991
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063647 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A324399 (n + 1) : ℤ))).toNat
+
+end
+
+end A322814.P16089569128337361991
+
+/-! ## A322814.P18041914933993019063
+
+`A071178(3^A324399(n+1))`
+-/
+
+namespace A322814.P18041914933993019063
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071178 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A324399 (n + 1) : ℤ))).toNat
+
+end
+
+end A322814.P18041914933993019063
+
+/-!
 # A322815: Lexicographically earliest such sequence a that a(i) = a(j) => A048675(i) = A048675(j) for all i, j.
 
 The programs for A322815, there is no canonical definition to state claims against.
@@ -2319,6 +2385,12 @@ namespace A322820
 /-- `(1-A171462(n+1)+n)*A006530(1-A171462(n+1)+n)` -/
 def P11075943098818882534.Spec : Prop :=
   ∀ n, P11075943098818882534.a n = A322820 (n + 1)
+
+theorem P11075943098818882534.correct : P11075943098818882534.Spec := by
+  intro n
+  simp only [A322820, Nat.add_sub_cancel, A322820.P11075943098818882534.a, A322820.P17890614107073658229.a, A006530, A006530.P7497384957521200611.a, A052126, A052126.P1944428405920482243.a, A171462, A171462.P186066025836437895.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A322820
 
@@ -6437,6 +6509,87 @@ def P13478584459786333897.Spec : Prop :=
   ∀ n, P13478584459786333897.a n = (A322844 n : ℚ)
 
 end A322844
+
+/-!
+# A322845: Lexicographically earliest sequence of distinct positive terms such that the sum of two consecutive terms has distinct digits in factorial base.
+
+The programs for A322845, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322845.P15641832108308220431
+
+`A000523(2^A336478(n+1))`
+-/
+
+namespace A322845.P15641832108308220431
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000523 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A336478 (n + 1) : ℤ))).toNat
+
+end
+
+end A322845.P15641832108308220431
+
+/-! ## A322845.P16600693062835060713
+
+`A003434(2^A336478(n+1))`
+-/
+
+namespace A322845.P16600693062835060713
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003434 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A336478 (n + 1) : ℤ))).toNat
+
+end
+
+end A322845.P16600693062835060713
+
+/-! ## A322845.P7629207330385739119
+
+`A336478(n+1)+A000122(A048581(n))`
+-/
+
+namespace A322845.P7629207330385739119
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336478 (n + 1) + A000122 (A048581 n).toNat
+
+end
+
+end A322845.P7629207330385739119
+
+/-! ## A322845.P14294878329520650966
+
+`A336478(n+1)+A151622(A063007(n))`
+-/
+
+namespace A322845.P14294878329520650966
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336478 (n + 1) + A151622 (A063007 n).toNat
+
+end
+
+end A322845.P14294878329520650966
+
+/-! ## A322845.P122004105297995757
+
+`A336478(n+1)+A335462(A336435(n))`
+-/
+
+namespace A322845.P122004105297995757
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336478 (n + 1) + A335462 (A336435 n).toNat
+
+end
+
+end A322845.P122004105297995757
 
 /-!
 # A322846: Squarefree numbers whose prime indices have no equivalent primes.

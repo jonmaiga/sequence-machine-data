@@ -105,6 +105,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -13683,6 +13684,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286084.P697919826814688962
+
+/-!
+# A286085: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 149", based on the 5-celled von Neumann neighborhood.
+
+The programs for A286085, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286085.P453179794757068446
+
+`A286119(A046469(n))`
+-/
+
+namespace A286085.P453179794757068446
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286119 (A046469 n).toNat
+
+end
+
+end A286085.P453179794757068446
+
+/-! ## A286085.P9160600700787996741
+
+`A286119(n)%A358887(n+1)`
+-/
+
+namespace A286085.P9160600700787996741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A286119 n) (A358887 (n + 1))
+
+end
+
+end A286085.P9160600700787996741
 
 /-!
 # A286086: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 150", based on the 5-celled von Neumann neighborhood.

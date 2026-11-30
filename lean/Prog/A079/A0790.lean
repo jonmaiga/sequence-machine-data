@@ -32,6 +32,7 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -1546,6 +1547,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A079009.P5958803265393831566
+
+/-!
+# A079015: Primes introducing consecutive prime 6-tuple of primes or 5-tuple corresponding consecutive p-difference pattern as follows: {d, 2*d, 4*d, 8*d, 16*d}.
+
+The programs for A079015, there is no canonical definition to state claims against.
+-/
+
+/-! ## A079015.P4684415260727643936
+
+`A372085(n+1)+A000007(A032308(n))`
+-/
+
+namespace A079015.P4684415260727643936
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372085 (n + 1) + A000007 (A032308 n).toNat
+
+end
+
+end A079015.P4684415260727643936
+
+/-! ## A079015.P5238678006299916871
+
+`A372085(n+1)+A000007(A318915(n))`
+-/
+
+namespace A079015.P5238678006299916871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372085 (n + 1) + A000007 (A318915 n).toNat
+
+end
+
+end A079015.P5238678006299916871
+
+/-! ## A079015.P11443721367722587352
+
+`or(A221150(A027383(n)), A372085(n+1))`
+-/
+
+namespace A079015.P11443721367722587352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A221150 (A027383 n).toNat) (A372085 (n + 1))
+
+end
+
+end A079015.P11443721367722587352
+
+/-! ## A079015.P2573402180791553413
+
+`A372085(n+1)+A264739(A039914(n+2))`
+-/
+
+namespace A079015.P2573402180791553413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372085 (n + 1) + A264739 (A039914 (n + 2)).toNat
+
+end
+
+end A079015.P2573402180791553413
+
+/-! ## A079015.P3931792781038132153
+
+`A132199(A287055(n+1))*A372085(n+1)`
+-/
+
+namespace A079015.P3931792781038132153
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132199 (A287055 (n + 1)).toNat * A372085 (n + 1)
+
+end
+
+end A079015.P3931792781038132153
 
 /-!
 # A079017: Suppose p and q = p+14 are primes. Define the difference pattern of (p,q) to be the successive differences of the primes in the range p to q. There are 15 possible difference patterns, namely [14], [2,12], [6,8], [8,6], [12,2], [2,4,8], [2,6,6], [2,10,2], [6,2,6], [6,6,2], [8,4,2], [2,4,6,2], [2,6,4,2], [2,2,4,2,4], [2,4,2,4,2]. Sequence gives smallest value of p for each difference pattern, sorted by magnitude.

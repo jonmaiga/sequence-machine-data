@@ -593,6 +593,57 @@ end
 end A378004.P8736574290220986698
 
 /-!
+# A378005: Number of permutations (p(1),p(2),...,p(n)) of (1,2,...,n) such that p(i)-i is in {-2,4,5} for all i=1,...,n.
+
+The programs for A378005, there is no canonical definition to state claims against.
+-/
+
+/-! ## A378005.P5037993564245990340
+
+`A000217(A017847(n)%A129151(n))`
+-/
+
+namespace A378005.P5037993564245990340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000217 (Int.tmod (A017847 n) (A129151 n)).toNat
+
+end
+
+end A378005.P5037993564245990340
+
+/-! ## A378005.P3451201636486874762
+
+`A000217(A017847(n))%A345005(n+1)`
+-/
+
+namespace A378005.P3451201636486874762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000217 (A017847 n).toNat) (A345005 (n + 1))
+
+end
+
+end A378005.P3451201636486874762
+
+/-! ## A378005.P15368303726225416592
+
+`A000217(A017847(n))%A004816(A000930(n))`
+-/
+
+namespace A378005.P15368303726225416592
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000217 (A017847 n).toNat) (A004816 (A000930 n).toNat)
+
+end
+
+end A378005.P15368303726225416592
+
+/-!
 # A378006: Square table read by descending antidiagonals: the k-th column has Dirichlet g.f. Product_{chi} L(chi,s), where chi runs through all Dirichlet characters modulo k.
 
 The programs for A378006, there is no canonical definition to state claims against.

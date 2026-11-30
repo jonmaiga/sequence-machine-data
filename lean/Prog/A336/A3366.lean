@@ -2649,6 +2649,87 @@ end
 end A336639.P12601152308077299929
 
 /-!
+# A336640: a(n) is the minimal value of Sum x_i when Sum binomial(x_i, 2) = n.
+
+The programs for A336640, there is no canonical definition to state claims against.
+-/
+
+/-! ## A336640.P3861286748618357305
+
+`A056239(A359681(n)%A229241(n+1))`
+-/
+
+namespace A336640.P3861286748618357305
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056239 (Int.tmod (A359681 n) (A229241 (n + 1))).toNat
+
+end
+
+end A336640.P3861286748618357305
+
+/-! ## A336640.P8510950685077419807
+
+`A056239(A359681(n))%A229862(n+1)`
+-/
+
+namespace A336640.P8510950685077419807
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A056239 (A359681 n).toNat) (A229862 (n + 1))
+
+end
+
+end A336640.P8510950685077419807
+
+/-! ## A336640.P7436303526041948705
+
+`A056239(A359681(n)%A117458(n+1))`
+-/
+
+namespace A336640.P7436303526041948705
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056239 (Int.tmod (A359681 n) (A117458 (n + 1))).toNat
+
+end
+
+end A336640.P7436303526041948705
+
+/-! ## A336640.P10023235623321284079
+
+`A196050(A359681(n))%A274770(n+1)`
+-/
+
+namespace A336640.P10023235623321284079
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A196050 (A359681 n).toNat) (A274770 (n + 1))
+
+end
+
+end A336640.P10023235623321284079
+
+/-! ## A336640.P7228962456308267800
+
+`A137813(A359681(n))`
+-/
+
+namespace A336640.P7228962456308267800
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137813 (A359681 n).toNat
+
+end
+
+end A336640.P7228962456308267800
+
+/-!
 # A336642: One less than the largest square dividing n: a(n) = A008833(n)-1.
 
 The programs for A336642, the canonical program `A336642.P17825345798901579858` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A336642 has offset 1).

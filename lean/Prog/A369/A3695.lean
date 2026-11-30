@@ -131,6 +131,27 @@ def P4436609612107463599.Spec : Prop :=
 end A369502
 
 /-!
+# A369503: Expansion of (1/x) * Series_Reversion( x / ((1+x)^2+x^2)^2 ).
+
+The programs for A369503, there is no canonical definition to state claims against.
+-/
+
+/-! ## A369503.P1200961265063408650
+
+`A212277(n+2)^A046988(n)`
+-/
+
+namespace A369503.P1200961265063408650
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A212277 (n + 2) : ℚ) ^ (A046988 n : ℤ)
+
+end
+
+end A369503.P1200961265063408650
+
+/-!
 # A369504: Expansion of (1/x) * Series_Reversion( x / ((1+x)^2+x^3)^2 ).
 
 The programs for A369504, there is no canonical definition to state claims against.
@@ -1227,6 +1248,27 @@ end
 end A369536.P12030625445388861123
 
 /-!
+# A369537: Expansion of g.f. A(x) satisfying A(x) = 1 + 4*x * AGM(A(x)^2, A(x)^4).
+
+The programs for A369537, there is no canonical definition to state claims against.
+-/
+
+/-! ## A369537.P17981863677116629296
+
+`A245092(A371658(n))`
+-/
+
+namespace A369537.P17981863677116629296
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A371658 n).toNat
+
+end
+
+end A369537.P17981863677116629296
+
+/-!
 # A369538: Expansion of g.f. A(x) satisfying A(x) = 1 + 8*x * AGM(A(x), A(x)^2).
 
 The programs for A369538, there is no canonical definition to state claims against.
@@ -1246,6 +1288,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369538.P12268967738301269128
+
+/-!
+# A369539: Expansion of g.f. A(x) satisfying A(x) = 1 + 8*x * AGM(A(x)^2, A(x)^3).
+
+The programs for A369539, there is no canonical definition to state claims against.
+-/
+
+/-! ## A369539.P13904884412845291168
+
+`A000027(A000079(n)*A371676(n))`
+-/
+
+namespace A369539.P13904884412845291168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A000079 n * A371676 n).toNat
+
+end
+
+end A369539.P13904884412845291168
 
 /-!
 # A369540: Numbers k neither squarefree nor prime powers such that A119288(k) <= k/A007947(k) < A053669(k) and A007947(k) is a primorial P(i) = A002110(i) for some i.

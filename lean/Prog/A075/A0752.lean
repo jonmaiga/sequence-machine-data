@@ -16,6 +16,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
@@ -27,6 +28,7 @@ import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C044
+import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B001.C000
 import Seq.B001.C001
@@ -37,6 +39,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -80,6 +83,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -2947,6 +2951,318 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A075245.P12512528136628415961
+
+/-!
+# A075246: y-value of the solution (x,y,z) to 4/n = 1/x + 1/y + 1/z satisfying 0 < x < y < z and having the largest z-value. The x and z components are in A075245 and A075247.
+
+The programs for A075246, there is no canonical definition to state claims against.
+-/
+
+/-! ## A075246.P13334237345322011441
+
+`A257840(n+3)+A000007(A329315(n+1))`
+-/
+
+namespace A075246.P13334237345322011441
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257840 (n + 3) + A000007 (A329315 (n + 1)).toNat
+
+end
+
+end A075246.P13334237345322011441
+
+/-! ## A075246.P4438280475842020620
+
+`A257840(n+3)%A130434(A003144(n+4))`
+-/
+
+namespace A075246.P4438280475842020620
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A257840 (n + 3)) (A130434 (A003144 (n + 4)).toNat)
+
+end
+
+end A075246.P4438280475842020620
+
+/-! ## A075246.P9288529681199933004
+
+`A294937(A103806(2*(n+1)))+A257840(n+3)`
+-/
+
+namespace A075246.P9288529681199933004
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294937 (A103806 (2 * (n + 1))).toNat + A257840 (n + 3)
+
+end
+
+end A075246.P9288529681199933004
+
+/-! ## A075246.P16317644333116485929
+
+`A257840(n+3)+A070140(A033209(2*n+3))`
+-/
+
+namespace A075246.P16317644333116485929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257840 (n + 3) + A070140 (A033209 (2 * n + 3)).toNat
+
+end
+
+end A075246.P16317644333116485929
+
+/-! ## A075246.P17579520612926852338
+
+`A257840(n+3)+A063524(A261077(n+5))`
+-/
+
+namespace A075246.P17579520612926852338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257840 (n + 3) + A063524 (A261077 (n + 5)).toNat
+
+end
+
+end A075246.P17579520612926852338
+
+/-! ## A075246.P15895072483480354042
+
+`A257840(n+3)/A054977(A293635(n+1))`
+-/
+
+namespace A075246.P15895072483480354042
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A257840 (n + 3) : ℚ) / (A054977 (A293635 (n + 1)).toNat : ℚ)
+
+end
+
+end A075246.P15895072483480354042
+
+/-! ## A075246.P11194699779722916317
+
+`A051903(A050265(n+5))*A257840(n+3)`
+-/
+
+namespace A075246.P11194699779722916317
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051903 (A050265 (n + 5)).toNat * A257840 (n + 3)
+
+end
+
+end A075246.P11194699779722916317
+
+/-! ## A075246.P1290230013592754715
+
+`A257840(n+3)*A325313(A246045(3*(n+1)))`
+-/
+
+namespace A075246.P1290230013592754715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257840 (n + 3) * A325313 (A246045 (3 * (n + 1))).toNat
+
+end
+
+end A075246.P1290230013592754715
+
+/-! ## A075246.P12609230675355312328
+
+`A257840(n+3)+C(A111125(n), A339115(n+6))`
+-/
+
+namespace A075246.P12609230675355312328
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257840 (n + 3) + (Nat.choose (A111125 n).toNat (A339115 (n + 6)).toNat : ℤ)
+
+end
+
+end A075246.P12609230675355312328
+
+/-! ## A075246.P6567653575587978938
+
+`A257840(n+3)+A000007(2*A043068(n+1))`
+-/
+
+namespace A075246.P6567653575587978938
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257840 (n + 3) + A000007 (2 * A043068 (n + 1)).toNat
+
+end
+
+end A075246.P6567653575587978938
+
+/-!
+# A075247: Largest possible z-value of an integer solution (x,y,z) to 4/n = 1/x + 1/y + 1/z satisfying 0 < x < y < z. The x and y components are in A075245 and A075246.
+
+The programs for A075247, there is no canonical definition to state claims against.
+-/
+
+/-! ## A075247.P13317009505248969702
+
+`A257841(n+3)+A010051(A257851(n))`
+-/
+
+namespace A075247.P13317009505248969702
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257841 (n + 3) + A010051 (A257851 n).toNat
+
+end
+
+end A075247.P13317009505248969702
+
+/-! ## A075247.P11387247215532830539
+
+`A257841(n+3)+A010815(A067889(n+5))`
+-/
+
+namespace A075247.P11387247215532830539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257841 (n + 3) + A010815 (A067889 (n + 5)).toNat
+
+end
+
+end A075247.P11387247215532830539
+
+/-! ## A075247.P17603963898189294423
+
+`A257841(n+3)%A257841(A301682(2*n+1))`
+-/
+
+namespace A075247.P17603963898189294423
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A257841 (n + 3)) (A257841 (A301682 (2 * n + 1)).toNat)
+
+end
+
+end A075247.P17603963898189294423
+
+/-! ## A075247.P9797207707171208193
+
+`lcm(A257857(n+1)!, A257841(n+3))`
+-/
+
+namespace A075247.P9797207707171208193
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (Nat.factorial (A257857 (n + 1)).toNat : ℤ) (A257841 (n + 3))
+
+end
+
+end A075247.P9797207707171208193
+
+/-! ## A075247.P15364509739779570289
+
+`A257841(n+3)%A257841(A003627(n+5))`
+-/
+
+namespace A075247.P15364509739779570289
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A257841 (n + 3)) (A257841 (A003627 (n + 5)).toNat)
+
+end
+
+end A075247.P15364509739779570289
+
+/-! ## A075247.P9421757492575398463
+
+`A007814(A262406(2*n+5))!*A257841(n+3)`
+-/
+
+namespace A075247.P9421757492575398463
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A007814 (A262406 (2 * n + 5)).toNat).toNat : ℤ) * A257841 (n + 3)
+
+end
+
+end A075247.P9421757492575398463
+
+/-! ## A075247.P3432477804795332976
+
+`A257857(A006530(n+1)+1)!*A257841(n+3)`
+-/
+
+namespace A075247.P3432477804795332976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A257857 (A006530 (n + 1) + 1).toNat).toNat : ℤ) * A257841 (n + 3)
+
+end
+
+end A075247.P3432477804795332976
+
+/-! ## A075247.P6909219444808556990
+
+`A257841(n+3)%A128375(A320466(n))`
+-/
+
+namespace A075247.P6909219444808556990
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A257841 (n + 3)) (A128375 (A320466 n).toNat)
+
+end
+
+end A075247.P6909219444808556990
+
+/-! ## A075247.P12143364969425519715
+
+`A341620(A327481(n+1))+A257841(n+3)`
+-/
+
+namespace A075247.P12143364969425519715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341620 (A327481 (n + 1)).toNat + A257841 (n + 3)
+
+end
+
+end A075247.P12143364969425519715
+
+/-! ## A075247.P2056556731343818476
+
+`A257841(n+3)/C(A215461(n), n)!`
+-/
+
+namespace A075247.P2056556731343818476
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A257841 (n + 3) : ℚ) / (Nat.factorial (Nat.choose (A215461 n).toNat n) : ℚ)
+
+end
+
+end A075247.P2056556731343818476
 
 /-!
 # A075248: Number of solutions (x,y,z) to 5/n = 1/x + 1/y + 1/z satisfying 0 < x < y < z.

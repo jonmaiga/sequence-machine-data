@@ -8936,6 +8936,87 @@ end
 end A280594.P17846301903844700223
 
 /-!
+# A280595: Nonnegative numbers whose digits can be formed by typing adjacent keys on a 123-456-789-00X keypad without repeating a digit.
+
+The programs for A280595, there is no canonical definition to state claims against.
+-/
+
+/-! ## A280595.P3462589522719374674
+
+`A281942(n+1)%A127581(n)`
+-/
+
+namespace A280595.P3462589522719374674
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A281942 (n + 1)) (A127581 n)
+
+end
+
+end A280595.P3462589522719374674
+
+/-! ## A280595.P925615778208572046
+
+`A281942(n+1)+A000007(A120986(n))`
+-/
+
+namespace A280595.P925615778208572046
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281942 (n + 1) + A000007 (A120986 n).toNat
+
+end
+
+end A280595.P925615778208572046
+
+/-! ## A280595.P14506611786552257545
+
+`A066086(A016116(n))*A281942(n+1)`
+-/
+
+namespace A280595.P14506611786552257545
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066086 (A016116 n).toNat * A281942 (n + 1)
+
+end
+
+end A280595.P14506611786552257545
+
+/-! ## A280595.P8050806830910834751
+
+`A281942(n+1)+A000035(A284634(n+1))`
+-/
+
+namespace A280595.P8050806830910834751
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281942 (n + 1) + A000035 (A284634 (n + 1)).toNat
+
+end
+
+end A280595.P8050806830910834751
+
+/-! ## A280595.P4834374165524224135
+
+`A323077(A016041(n+1))+A281942(n+1)`
+-/
+
+namespace A280595.P4834374165524224135
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323077 (A016041 (n + 1)).toNat + A281942 (n + 1)
+
+end
+
+end A280595.P4834374165524224135
+
+/-!
 # A280596: Expansion of Product_{p prime, k>=2} (1 + x^(p^k)).
 
 The programs for A280596, there is no canonical definition to state claims against.

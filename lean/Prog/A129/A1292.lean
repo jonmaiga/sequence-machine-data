@@ -95,7 +95,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -105,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1766,6 +1766,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A129224.P4713049228110645481
+
+/-!
+# A129227: a(n) is that prime number, p, less than n*Pi such that n*Pi/p has the smallest fractional part.
+
+The programs for A129227, there is no canonical definition to state claims against.
+-/
+
+/-! ## A129227.P657749878837005338
+
+`A000040(A274457(2*(n+2))%A274449(3*n+4))`
+-/
+
+namespace A129227.P657749878837005338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000040 (Int.tmod (A274457 (2 * (n + 2))) (A274449 (3 * n + 4))).toNat
+
+end
+
+end A129227.P657749878837005338
+
+/-! ## A129227.P1054662655101216196
+
+`A121373(A265806(n+4))+A000040(A088444(2*n+4))`
+-/
+
+namespace A129227.P1054662655101216196
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A121373 (A265806 (n + 4)).toNat + A000040 (A088444 (2 * n + 4)).toNat
+
+end
+
+end A129227.P1054662655101216196
 
 /-!
 # A129229: a(n) = floor(n*r)-a(n-1), where r is the golden mean, (1+sqrt(5))/2.

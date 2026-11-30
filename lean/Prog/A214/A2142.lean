@@ -103,8 +103,8 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
@@ -4037,6 +4037,72 @@ end
 end A214248.P12051568048974326071
 
 /-!
+# A214249: Number A(n,k) of compositions of n where differences between neighboring parts are in {-k,...,k} \ {0}; square array A(n,k), n>=0, k>=0, read by antidiagonals.
+
+The programs for A214249, there is no canonical definition to state claims against.
+-/
+
+/-! ## A214249.P7776624315603424467
+
+`A214268(n%A064230(n))`
+-/
+
+namespace A214249.P7776624315603424467
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A214268 (Int.tmod (n : ℤ) (A064230 n)).toNat
+
+end
+
+end A214249.P7776624315603424467
+
+/-! ## A214249.P15230847995391216862
+
+`gcd(A036493(n), A214268(n))`
+-/
+
+namespace A214249.P15230847995391216862
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A036493 n) (A214268 n)
+
+end
+
+end A214249.P15230847995391216862
+
+/-! ## A214249.P15737451230744259670
+
+`and(A025587(n), A214268(n))`
+-/
+
+namespace A214249.P15737451230744259670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A025587 n) (A214268 n)
+
+end
+
+end A214249.P15737451230744259670
+
+/-! ## A214249.P2780782233731875229
+
+`A214268(n)%A036971(n+1)`
+-/
+
+namespace A214249.P2780782233731875229
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A214268 n) (A036971 (n + 1))
+
+end
+
+end A214249.P2780782233731875229
+
+/-!
 # A214253: Number of compositions of n where differences between neighboring parts are in {-2,0,2}.
 
 The programs for A214253, there is no canonical definition to state claims against.
@@ -4191,6 +4257,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A214256.P9207044821223850851
+
+/-!
+# A214257: Number A(n,k) of compositions of n where the difference between largest and smallest parts is <= k; square array A(n,k), n>=0, k>=0, read by antidiagonals.
+
+The programs for A214257, there is no canonical definition to state claims against.
+-/
+
+/-! ## A214257.P13848000943099128026
+
+`A222246(A214248(n))%A139811(n+1)`
+-/
+
+namespace A214257.P13848000943099128026
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A222246 (A214248 n).toNat) (A139811 (n + 1))
+
+end
+
+end A214257.P13848000943099128026
+
+/-! ## A214257.P8239273256127533717
+
+`A222246(gcd(A137660(n+1), A214248(n)))`
+-/
+
+namespace A214257.P8239273256127533717
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222246 (Int.gcd (A137660 (n + 1)) (A214248 n))
+
+end
+
+end A214257.P8239273256127533717
+
+/-! ## A214257.P9038988022786379669
+
+`A222246(A214248(n))+A137660(A000265(n+1))`
+-/
+
+namespace A214257.P9038988022786379669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222246 (A214248 n).toNat + A137660 (A000265 (n + 1)).toNat
+
+end
+
+end A214257.P9038988022786379669
+
+/-! ## A214257.P5893292272881033491
+
+`A222246(A214248(n))+A000038(A305674(n+1))`
+-/
+
+namespace A214257.P5893292272881033491
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222246 (A214248 n).toNat + A000038 (A305674 (n + 1)).toNat
+
+end
+
+end A214257.P5893292272881033491
 
 /-!
 # A214259: Number of compositions of n where the difference between largest and smallest parts equals one.

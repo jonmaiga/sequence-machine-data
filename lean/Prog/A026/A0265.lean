@@ -99,6 +99,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -495,6 +496,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A026505.P11363270969473520279
+
+/-!
+# A026506: a(n) = least positive integer > a(n-1) and not a(j)*a(k) + a(k)*a(i) + a(i)*a(j) for 1<=i<=j<=k<=n.
+
+The programs for A026506, there is no canonical definition to state claims against.
+-/
+
+/-! ## A026506.P3214593243005342054
+
+`A026426(n+1)-A057427(A001523(n))`
+-/
+
+namespace A026506.P3214593243005342054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026426 (n + 1) - A057427 (A001523 n).toNat
+
+end
+
+end A026506.P3214593243005342054
+
+/-! ## A026506.P11089078390544981062
+
+`A026426(n+1)-A001065(A002385(n+1))`
+-/
+
+namespace A026506.P11089078390544981062
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026426 (n + 1) - A001065 (A002385 (n + 1)).toNat
+
+end
+
+end A026506.P11089078390544981062
+
+/-! ## A026506.P17111300505580762533
+
+`A026426(n+1)-A001065(A084755(n+1))`
+-/
+
+namespace A026506.P17111300505580762533
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026426 (n + 1) - A001065 (A084755 (n + 1)).toNat
+
+end
+
+end A026506.P17111300505580762533
+
+/-! ## A026506.P11586901342926237797
+
+`A026426(n+1)-A032741(A056210(n+1))`
+-/
+
+namespace A026506.P11586901342926237797
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026426 (n + 1) - A032741 (A056210 (n + 1)).toNat
+
+end
+
+end A026506.P11586901342926237797
+
+/-! ## A026506.P14804482098050170817
+
+`A057428(A206806(n+2))+A026426(n+1)`
+-/
+
+namespace A026506.P14804482098050170817
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057428 (A206806 (n + 2)).toNat + A026426 (n + 1)
+
+end
+
+end A026506.P14804482098050170817
 
 /-!
 # A026508: a(n) = least positive integer > a(n-1) and not (a(i)+a(j))^2 - a(k)^2 for 1<=i<=j<=k<=n.

@@ -1383,6 +1383,87 @@ def P5299524404000624462.Spec : Prop :=
 end A126211
 
 /-!
+# A126212: a(n) = sum of the divisors of n which equal any d(k) for 1<=k<=n, where d(k) is the number of positive divisors of k.
+
+The programs for A126212, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126212.P3603973208257571058
+
+`A367628(A328617(n+1))`
+-/
+
+namespace A126212.P3603973208257571058
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367628 (A328617 (n + 1)).toNat
+
+end
+
+end A126212.P3603973208257571058
+
+/-! ## A126212.P13888149258741305624
+
+`A367628(n+1)%(A295072(2*(n+2))+1)`
+-/
+
+namespace A126212.P13888149258741305624
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A367628 (n + 1)) (A295072 (2 * (n + 2)) + 1)
+
+end
+
+end A126212.P13888149258741305624
+
+/-! ## A126212.P5181871888805209168
+
+`A367628(n+1)%A229907(A016789(n))`
+-/
+
+namespace A126212.P5181871888805209168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A367628 (n + 1)) (A229907 (A016789 n).toNat)
+
+end
+
+end A126212.P5181871888805209168
+
+/-! ## A126212.P3062988790346712938
+
+`A003415(A081091(n+1))*A367628(n+1)`
+-/
+
+namespace A126212.P3062988790346712938
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003415 (A081091 (n + 1)).toNat * A367628 (n + 1)
+
+end
+
+end A126212.P3062988790346712938
+
+/-! ## A126212.P17835487765861739681
+
+`A367628(n+1)+A185709(A324580(n+3))`
+-/
+
+namespace A126212.P17835487765861739681
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367628 (n + 1) + A185709 (A324580 (n + 3)).toNat
+
+end
+
+end A126212.P17835487765861739681
+
+/-!
 # A126214: a(1)=1. a(n) = number of earlier terms, a(k) (for 1<=k<=n-1), where every integer coprime to a(k) and <= a(k) is also coprime to n.
 
 The programs for A126214, there is no canonical definition to state claims against.
@@ -5461,6 +5542,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A126239.P4771002010220547755
+
+/-!
+# A126240: Primes p such that p = prime(n+3)=(prime(n+6)+prime(n))/2.
+
+The programs for A126240, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126240.P8089017187166519741
+
+`A038872(A014224(n+1)^A001676(n+1))`
+-/
+
+namespace A126240.P8089017187166519741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038872 (SequenceMachineLib.roundAway ((A014224 (n + 1) : ℚ) ^ (A001676 (n + 1) : ℤ))).toNat
+
+end
+
+end A126240.P8089017187166519741
+
+/-! ## A126240.P6440368257124814652
+
+`A322829(A000225(2*(n+1)))+A038872(A014224(n+1))`
+-/
+
+namespace A126240.P6440368257124814652
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322829 (A000225 (2 * (n + 1))).toNat + A038872 (A014224 (n + 1)).toNat
+
+end
+
+end A126240.P6440368257124814652
 
 /-!
 # A126241: Dropping time of n in the 3n+1 problem (or the Collatz problem). Let T(n):=n/2 if n is even, (3n+1)/2 otherwise (A014682). Let a(n) be the smallest integer k such that T^(k)(n)<n, where T^(k) is the k-th iterate, or infinity otherwise; a(n) is called the dropping time of n.
@@ -12265,6 +12382,12 @@ namespace A126288
 def P1757289711153009965.Spec : Prop :=
   ∀ n, P1757289711153009965.a n = A126288 (n + 1)
 
+theorem P1757289711153009965.correct : P1757289711153009965.Spec := by
+  intro n
+  simp only [A126288, Nat.add_sub_cancel, A126288.P1757289711153009965.a, A126288.P6496446595798080403.a, A006530, A006530.P7497384957521200611.a, A052126, A052126.P1944428405920482243.a, A253560, A253560.P6679352984908299498.a, A269304, A269304.P13577493983909923936.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A126288
 
 /-! ## A126288.P7848931786467576493
@@ -12517,6 +12640,12 @@ namespace A126289
 /-- `A006530(A028310(n))*A052126(n+1)` -/
 def P11157866859817348813.Spec : Prop :=
   ∀ n, P11157866859817348813.a n = A126289 (n + 1)
+
+theorem P11157866859817348813.correct : P11157866859817348813.Spec := by
+  intro n
+  simp only [A126289, Nat.add_sub_cancel, A126289.P11157866859817348813.a, A126289.P2545217101425683168.a, A006530, A006530.P7497384957521200611.a, A028310, A028310.P18130301328277559831.a, A052126, A052126.P1944428405920482243.a, A171462, A171462.P186066025836437895.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A126289
 

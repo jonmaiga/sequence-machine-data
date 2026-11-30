@@ -31,6 +31,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C046
 import Seq.B000.C047
@@ -2535,6 +2536,33 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A326715.P4154539437981977249
+
+/-!
+# A326716: 3-term arithmetic progressions of primes whose indices are also primes in arithmetic progression.
+
+The programs for A326716, there is no canonical definition to state claims against.
+-/
+
+/-! ## A326716.P3867015291038254048
+
+`∏{p}[A000040(p?[A265059(n)])², #]`
+-/
+
+namespace A326716.P3867015291038254048
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A265059 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000040 (f2 (SequenceMachineLib.nth (fun j => (f2 j).toNat.Prime) n)).toNat ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A326716.P3867015291038254048
 
 /-!
 # A326717: Coefficients of polynomials related to ordered set partitions. Triangle read by rows, T_{m}(n, k) for m = 5 and 0 <= k <= n.

@@ -16,6 +16,7 @@ import Seq.B001.C004
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
+import Seq.B002.C005
 import Seq.B003.C004
 import Seq.B006.C000
 import Seq.Opaque.C000
@@ -26,7 +27,6 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -39,6 +39,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -1040,6 +1041,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012570.P5453473503964861800
+
+/-!
+# A012571: Expansion of arcsin(sinh(x)*sinh(x)).
+
+The programs for A012571, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012571.P6850289095810642988
+
+`A245092(abs(A009596(n)))`
+-/
+
+namespace A012571.P6850289095810642988
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 |A009596 n|.toNat
+
+end
+
+end A012571.P6850289095810642988
 
 /-!
 # A012572: exp(arcsinh(x)*log(x+1))=1+2/2!*x^2-3/3!*x^3+16/4!*x^4-80/5!*x^5...

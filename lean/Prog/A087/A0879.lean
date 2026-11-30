@@ -90,7 +90,6 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -10830,6 +10829,12 @@ namespace A087990
 def P8426607735279891919.Spec : Prop :=
   ∀ n, P8426607735279891919.a n = A087990 (n + 1)
 
+theorem P8426607735279891919.correct : P8426607735279891919.Spec := by
+  intro n
+  simp only [A087990, Nat.add_sub_cancel, A087990.P8426607735279891919.a, A087990.P14350482491640168482.f1, A087990.P14350482491640168482.a, A087991, A087991.P13150876921512890942.a, A136522, A136522.P293824584817535998.f1, A136522.P293824584817535998.a, A353361, A353361.P837842629900726463.f1, A353361.P837842629900726463.a, A353362, A353362.P16534089322779185243.a, A000005, A000005.P16091521709108585461.a, A262037, A262037.P5725581086224179713.a, A353269, A353269.P15395321201713666301.a, A000030, A000030.P4990867543733972260.a, A010879, A010879.P10561743211919002802.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051022, A051022.P12829567687202286752.a, A332814, A332814.P5107622216486189293.a, A051731, A051731.P11318043630102858095.a, A102283, A102283.P18218274576938374007.a, A156552, A156552.P8999755264744801691.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A087990
 
 /-! ## A087990.P3573029847183401187
@@ -11119,6 +11124,12 @@ namespace A087991
 /-- `A353361(n+1)+A353362(n+1)-A087990(n+1)` -/
 def P1150868624499967046.Spec : Prop :=
   ∀ n, P1150868624499967046.a n = A087991 (n + 1)
+
+theorem P1150868624499967046.correct : P1150868624499967046.Spec := by
+  intro n
+  simp only [A087991, Nat.add_sub_cancel, A087991.P1150868624499967046.a, A087991.P13150876921512890942.a, A000005, A000005.P16091521709108585461.a, A087990, A087990.P14350482491640168482.f1, A087990.P14350482491640168482.a, A353361, A353361.P837842629900726463.f1, A353361.P837842629900726463.a, A353362, A353362.P16534089322779185243.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A136522, A136522.P293824584817535998.f1, A136522.P293824584817535998.a, A353269, A353269.P15395321201713666301.a, A051731, A051731.P11318043630102858095.a, A262037, A262037.P5725581086224179713.a, A332814, A332814.P5107622216486189293.a, A000007, A000007.P6599383543502402472.a, A000030, A000030.P4990867543733972260.a, A010879, A010879.P10561743211919002802.a, A048158, A048158.P1757030368331788429.a, A051022, A051022.P12829567687202286752.a, A102283, A102283.P18218274576938374007.a, A156552, A156552.P8999755264744801691.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A087991
 
@@ -11546,6 +11557,57 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A087997.P3241715484171895867
+
+/-!
+# A087998: a(n) = smallest number x such that sigma(x) = 2x + 2n.
+
+The programs for A087998, there is no canonical definition to state claims against.
+-/
+
+/-! ## A087998.P4497676752521012513
+
+`A113523(A082731(n+n))`
+-/
+
+namespace A087998.P4497676752521012513
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113523 (A082731 (n + n)).toNat
+
+end
+
+end A087998.P4497676752521012513
+
+/-! ## A087998.P11093973150718542150
+
+`A001065(A082731(2*n))-2*n`
+-/
+
+namespace A087998.P11093973150718542150
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001065 (A082731 (2 * n)).toNat - (2 * n : ℤ)
+
+end
+
+end A087998.P11093973150718542150
+
+/-! ## A087998.P9897751194002743424
+
+`A082731(A033880(A082731(2*n)))`
+-/
+
+namespace A087998.P9897751194002743424
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082731 (A033880 (A082731 (2 * n)).toNat).toNat
+
+end
+
+end A087998.P9897751194002743424
 
 /-!
 # A087999: a(n) is the LCM of palindromic divisors of n.

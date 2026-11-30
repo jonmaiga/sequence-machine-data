@@ -3092,6 +3092,72 @@ end
 end A384740.P9206659509560601122
 
 /-!
+# A384741: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where column k is the expansion of e.g.f. B(x)^k, where B(x) is the e.g.f. of A384739.
+
+The programs for A384741, there is no canonical definition to state claims against.
+-/
+
+/-! ## A384741.P15897297337492286768
+
+`A118759(A384804(n))`
+-/
+
+namespace A384741.P15897297337492286768
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A384804 n).toNat
+
+end
+
+end A384741.P15897297337492286768
+
+/-! ## A384741.P14127547639992587454
+
+`A053615(A384804(n)²)`
+-/
+
+namespace A384741.P14127547639992587454
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053615 (A384804 n ^ 2).toNat
+
+end
+
+end A384741.P14127547639992587454
+
+/-! ## A384741.P16359390987746731688
+
+`A384804(n)%A095714(n+1)`
+-/
+
+namespace A384741.P16359390987746731688
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A384804 n) (A095714 (n + 1))
+
+end
+
+end A384741.P16359390987746731688
+
+/-! ## A384741.P5316605684842683017
+
+`A124778(A081422(n))*A384804(n)`
+-/
+
+namespace A384741.P5316605684842683017
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124778 (A081422 n).toNat * A384804 n
+
+end
+
+end A384741.P5316605684842683017
+
+/-!
 # A384742: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where column k is the expansion of e.g.f. B(x)^k, where B(x) is the e.g.f. of A384740.
 
 The programs for A384742, there is no canonical definition to state claims against.
@@ -4032,6 +4098,90 @@ def P993738312938498778.Spec : Prop :=
   ∀ n, P993738312938498778.a n = (A384763 (n + 1) : ℚ)
 
 end A384763
+
+/-!
+# A384764: Number of uniquely solvable n X m nonograms (hanjie), read by antidiagonals.
+
+The programs for A384764, there is no canonical definition to state claims against.
+-/
+
+/-! ## A384764.P11142702816645782891
+
+`A109680(A385862(n))`
+-/
+
+namespace A384764.P11142702816645782891
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109680 (A385862 n).toNat
+
+end
+
+end A384764.P11142702816645782891
+
+/-! ## A384764.P10005227208654032703
+
+`A385862(A328617(n+1)-1)`
+-/
+
+namespace A384764.P10005227208654032703
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385862 (A328617 (n + 1) - 1).toNat
+
+end
+
+end A384764.P10005227208654032703
+
+/-! ## A384764.P6491568330443853295
+
+`A385862(n)%∑[A201393(3*n+1)]`
+-/
+
+namespace A384764.P6491568330443853295
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A201393 (3 * n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A385862 n) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A384764.P6491568330443853295
+
+/-! ## A384764.P17649249239076297625
+
+`A385862(n)%A007504(A026007(n))`
+-/
+
+namespace A384764.P17649249239076297625
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A385862 n) (A007504 (A026007 n).toNat)
+
+end
+
+end A384764.P17649249239076297625
+
+/-! ## A384764.P17746340718523892655
+
+`gcd(A000122(A129012(n)), A385862(n))`
+-/
+
+namespace A384764.P17746340718523892655
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A000122 (A129012 n).toNat) (A385862 n)
+
+end
+
+end A384764.P17746340718523892655
 
 /-!
 # A384765: a(n) is the rad(n)-th cyclotomic polynomial evaluated at x = -1.

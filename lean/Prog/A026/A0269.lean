@@ -89,7 +89,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -7544,6 +7543,30 @@ def P15341671753863435812.Spec : Prop :=
 end A026956
 
 /-!
+# A026957: a(n) = Sum_{k=0..n-1} T(n,k) * T(n,k+1), with T given by A026615.
+
+The programs for A026957, there is no canonical definition to state claims against.
+-/
+
+/-! ## A026957.P11579592470712843650
+
+`∏{p}[A026987(n+1)², #]`
+-/
+
+namespace A026957.P11579592470712843650
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026987 (n + 1) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A026957.P11579592470712843650
+
+/-!
 # A026960: a(n) = Sum_{k=0..n} (k+1) * A026615(n,k).
 
 The programs for A026960, the canonical program `A026960.P5400671589596375653` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A026960 has offset 0).
@@ -7923,6 +7946,117 @@ def P12817157253843616205.Spec : Prop :=
   ∀ n, P12817157253843616205.a n = A026965 n
 
 end A026965
+
+/-!
+# A026966: Self-convolution of array T given by A026637.
+
+The programs for A026966, there is no canonical definition to state claims against.
+-/
+
+/-! ## A026966.P5272525767453266345
+
+`A026976(n)%p?[2^n-1]`
+-/
+
+namespace A026966.P5272525767453266345
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A026976 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A026966.P5272525767453266345
+
+/-! ## A026966.P4887171973169603622
+
+`A026976(A073788(n))`
+-/
+
+namespace A026966.P4887171973169603622
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026976 (A073788 n).toNat
+
+end
+
+end A026966.P4887171973169603622
+
+/-! ## A026966.P14443050604459661022
+
+`A127287(A026976(n))`
+-/
+
+namespace A026966.P14443050604459661022
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127287 (A026976 n).toNat
+
+end
+
+end A026966.P14443050604459661022
+
+/-!
+# A026967: a(n) = Sum_{k=0..n-1} T(n,k) * T(n,k+1), with T given by A026637.
+
+The programs for A026967, there is no canonical definition to state claims against.
+-/
+
+/-! ## A026967.P7048733086687982686
+
+`A026977(A001096(n)+1)`
+-/
+
+namespace A026967.P7048733086687982686
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026977 (A001096 n + 1).toNat
+
+end
+
+end A026967.P7048733086687982686
+
+/-! ## A026967.P6887524595913538320
+
+`A004525(2*A026977(n+1))`
+-/
+
+namespace A026967.P6887524595913538320
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004525 (2 * A026977 (n + 1)).toNat
+
+end
+
+end A026967.P6887524595913538320
+
+/-!
+# A026968: a(n) = Sum_{k=0..n-2} T(n,k) * T(n,k+2), with T given by A026637.
+
+The programs for A026968, there is no canonical definition to state claims against.
+-/
+
+/-! ## A026968.P5526780354149163385
+
+`A250250(A026978(n+2))`
+-/
+
+namespace A026968.P5526780354149163385
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250250 (A026978 (n + 2)).toNat
+
+end
+
+end A026968.P5526780354149163385
 
 /-!
 # A026969: a(n) = Sum_{k=0..n-3} T(n,k) * T(n,k+3), with T given by A026637.

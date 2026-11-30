@@ -74,7 +74,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
@@ -1199,6 +1198,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009523.P15833596946888527348
+
+/-!
+# A009524: Expansion of e.g.f.: sin(tanh(x))*exp(x).
+
+The programs for A009524, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009524.P3844785395601724704
+
+`A009794(n)%p?[floor(C(n, 5)/5)]`
+-/
+
+namespace A009524.P3844785395601724704
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(Nat.choose n 5 : ℚ) / 5⌋
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A009794 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A009524.P3844785395601724704
+
+/-! ## A009524.P9252639149869488270
+
+`A009794(A004868(n+1))`
+-/
+
+namespace A009524.P9252639149869488270
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009794 (A004868 (n + 1)).toNat
+
+end
+
+end A009524.P9252639149869488270
 
 /-!
 # A009525: Expansion of sin(tanh(x))*x.

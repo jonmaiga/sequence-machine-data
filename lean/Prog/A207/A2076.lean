@@ -67,6 +67,7 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
@@ -77,6 +78,7 @@ import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
+import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C006
@@ -5218,6 +5220,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207660.P15035413216789349311
+
+/-!
+# A207661: T(n,k)=Number of nXk 0..1 arrays avoiding 0 0 0 and 1 1 1 horizontally and 0 0 1 and 1 0 0 vertically.
+
+The programs for A207661, there is no canonical definition to state claims against.
+-/
+
+/-! ## A207661.P5546324456240786602
+
+`A207774(A242474(n+2)-1)`
+-/
+
+namespace A207661.P5546324456240786602
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207774 (A242474 (n + 2) - 1).toNat
+
+end
+
+end A207661.P5546324456240786602
+
+/-! ## A207661.P9273992594180633825
+
+`A207774(n+1)%A048255(n+1)`
+-/
+
+namespace A207661.P9273992594180633825
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A207774 (n + 1)) (A048255 (n + 1))
+
+end
+
+end A207661.P9273992594180633825
+
+/-! ## A207661.P3397651325121698680
+
+`A207774(n+1)^Δ[A242474(n+1)]`
+-/
+
+namespace A207661.P3397651325121698680
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242474 (n + 1)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A207774 (n + 1) : ℚ) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A207661.P3397651325121698680
+
+/-! ## A207661.P2295734781700287783
+
+`A207774(n+1)*A351564(ceil(2^(n-1)))`
+-/
+
+namespace A207661.P2295734781700287783
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207774 (n + 1) * A351564 ⌈(2 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌉.toNat
+
+end
+
+end A207661.P2295734781700287783
 
 /-!
 # A207662: Number of 4Xn 0..1 arrays avoiding 0 0 0 and 1 1 1 horizontally and 0 0 1 and 1 0 0 vertically.

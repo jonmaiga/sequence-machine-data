@@ -641,6 +641,91 @@ end
 end A162004.P2735655716233353669
 
 /-!
+# A162005: The EG1 triangle.
+
+The programs for A162005, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162005.P8034087904380213097
+
+`A325220(n)+char[32]`
+-/
+
+namespace A162005.P8034087904380213097
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  32
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325220 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A162005.P8034087904380213097
+
+/-! ## A162005.P263153785646693153
+
+`A325220(n*floor(n^(1/5)))`
+-/
+
+namespace A162005.P263153785646693153
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325220 ((n : ℤ) * ⌊(n : ℝ) ^ ((1 : ℚ) / 5 : ℝ)⌋).toNat
+
+end
+
+end A162005.P263153785646693153
+
+/-! ## A162005.P16308652070116473626
+
+`A015526(n)*A325220(n)`
+-/
+
+namespace A162005.P16308652070116473626
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015526 n * A325220 n
+
+end
+
+end A162005.P16308652070116473626
+
+/-! ## A162005.P2889662005311030750
+
+`A015600(n)*A325220(n)`
+-/
+
+namespace A162005.P2889662005311030750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015600 n * A325220 n
+
+end
+
+end A162005.P2889662005311030750
+
+/-! ## A162005.P235122799497622720
+
+`A015748(n)*A325220(n)`
+-/
+
+namespace A162005.P235122799497622720
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015748 n * A325220 n
+
+end
+
+end A162005.P235122799497622720
+
+/-!
 # A162006: Second left hand column of the EG1 triangle A162005.
 
 The programs for A162006, there is no canonical definition to state claims against.
@@ -3743,6 +3828,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A162096.P10429534618786711687
+
+/-!
+# A162097: Number of n X n symmetric binary arrays with rows, considered as binary numbers, in strictly increasing order, and no more than 7 ones in any row.
+
+The programs for A162097, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162097.P1288781979247366000
+
+`A000027(A162098(n+1))`
+-/
+
+namespace A162097.P1288781979247366000
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A162098 (n + 1)).toNat
+
+end
+
+end A162097.P1288781979247366000
+
+/-! ## A162097.P5539781467342938956
+
+`A162099(∑[A286833(n+1)])`
+-/
+
+namespace A162097.P5539781467342938956
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286833 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A162099 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A162097.P5539781467342938956
 
 /-!
 # A162098: Number of n X n symmetric binary arrays with rows, considered as binary numbers, in strictly increasing order, and no more than 8 ones in any row.

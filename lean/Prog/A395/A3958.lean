@@ -2150,6 +2150,87 @@ end
 end A395851.P18143945037541811162
 
 /-!
+# A395852: Divisors of the order of the Tits group, |T| = 17971200.
+
+The programs for A395852, there is no canonical definition to state claims against.
+-/
+
+/-! ## A395852.P819613487864988668
+
+`A068095(n+1)%A002764(n)`
+-/
+
+namespace A395852.P819613487864988668
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A068095 (n + 1)) (A002764 n)
+
+end
+
+end A395852.P819613487864988668
+
+/-! ## A395852.P1374048361765123121
+
+`and(A068095(n+1), A359082(n+1))`
+-/
+
+namespace A395852.P1374048361765123121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A068095 (n + 1)) (A359082 (n + 1))
+
+end
+
+end A395852.P1374048361765123121
+
+/-! ## A395852.P12917040508469167346
+
+`A068095(n+1)+A000007(A329469(n+1))`
+-/
+
+namespace A395852.P12917040508469167346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A068095 (n + 1) + A000007 (A329469 (n + 1)).toNat
+
+end
+
+end A395852.P12917040508469167346
+
+/-! ## A395852.P4168641327400805168
+
+`and(A068095(n+1), A117060(n+1))`
+-/
+
+namespace A395852.P4168641327400805168
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A068095 (n + 1)) (A117060 (n + 1))
+
+end
+
+end A395852.P4168641327400805168
+
+/-! ## A395852.P8481040432578097143
+
+`and(A068095(n+1), A145038(n+1))`
+-/
+
+namespace A395852.P8481040432578097143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A068095 (n + 1)) (A145038 (n + 1))
+
+end
+
+end A395852.P8481040432578097143
+
+/-!
 # A395853: Numbers that can be written as the sum of a Fibonacci number and the square of a Fibonacci number.
 
 The programs for A395853, the canonical program `A395853.P3335866657025949553` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395853 has offset 1).
@@ -2961,6 +3042,51 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A395886.P13466438822176951265
+
+/-!
+# A395887: Number of oriented polyominoes in the {7,7} tessellation of the hyperbolic plane.
+
+The programs for A395887, there is no canonical definition to state claims against.
+-/
+
+/-! ## A395887.P2608300479116779227
+
+`A389561(C(lt[∑{e}[n, n^#], (2*n)²], n))`
+-/
+
+namespace A395887.P2608300479116779227
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f2 n), n ^ Nat.factorization (f2 n) p
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (2 * n) ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389561 (Nat.choose (SequenceMachineLib.nth (fun j => f1 j < f3 j) n) n)
+
+end
+
+end A395887.P2608300479116779227
+
+/-! ## A395887.P11499252634687204829
+
+`A052410(A389561(n+1))`
+-/
+
+namespace A395887.P11499252634687204829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052410 (A389561 (n + 1)).toNat
+
+end
+
+end A395887.P11499252634687204829
 
 /-!
 # A395888: Number of oriented polyominoes in the {7,8} tessellation of the hyperbolic plane.

@@ -15090,6 +15090,42 @@ theorem P16819638574034465158.correct : P16819638574034465158.Spec := by
 end A071279
 
 /-!
+# A071280: Numbers which are nontrivial multiples of 3 palindromes (need not be distinct).
+
+The programs for A071280, there is no canonical definition to state claims against.
+-/
+
+/-! ## A071280.P4473849596207933266
+
+`A294905(A331490(3*n+4))+A160258(n+1)`
+-/
+
+namespace A071280.P4473849596207933266
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294905 (A331490 (3 * n + 4)).toNat + A160258 (n + 1)
+
+end
+
+end A071280.P4473849596207933266
+
+/-! ## A071280.P5911325036704368470
+
+`A160258(A043320(n+1))`
+-/
+
+namespace A071280.P5911325036704368470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160258 (A043320 (n + 1)).toNat
+
+end
+
+end A071280.P5911325036704368470
+
+/-!
 # A071281: Numerators of Peirce sequence of order 3.
 
 The programs for A071281, the canonical program `A071281.P6424107787387498205` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A071281 has offset 0).

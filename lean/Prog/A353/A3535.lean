@@ -102,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2962,6 +2963,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353522.P9897984880839737040
+
+/-!
+# A353523: Lexicographically earliest infinite sequence such that a(i) = a(j) => A349905(i) = A349905(j) and A003557(i) = A003557(j), for all i, j >= 1.
+
+The programs for A353523, there is no canonical definition to state claims against.
+-/
+
+/-! ## A353523.P17462206748450780458
+
+`A295880(A351030(n+1))%A046412(A295880(2*n+3))`
+-/
+
+namespace A353523.P17462206748450780458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A295880 (A351030 (n + 1)).toNat) (A046412 (A295880 (2 * n + 3)).toNat)
+
+end
+
+end A353523.P17462206748450780458
+
+/-! ## A353523.P14161550775357648326
+
+`A295300(A351030(n+1))-A210709(A350388(n+1))`
+-/
+
+namespace A353523.P14161550775357648326
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295300 (A351030 (n + 1)).toNat - A210709 (A350388 (n + 1)).toNat
+
+end
+
+end A353523.P14161550775357648326
+
+/-! ## A353523.P9305527008419420179
+
+`A295300(A300835(n+1)%A316888(n+2))`
+-/
+
+namespace A353523.P9305527008419420179
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295300 (Int.tmod (A300835 (n + 1)) (A316888 (n + 2))).toNat
+
+end
+
+end A353523.P9305527008419420179
+
+/-! ## A353523.P4180800643763155117
+
+`A295300(A300835(n+1)%A293893(n+1))`
+-/
+
+namespace A353523.P4180800643763155117
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295300 (Int.tmod (A300835 (n + 1)) (A293893 (n + 1))).toNat
+
+end
+
+end A353523.P4180800643763155117
+
+/-! ## A353523.P7000032172058790989
+
+`A295880(A305800(n+1)%A293893(n+1))`
+-/
+
+namespace A353523.P7000032172058790989
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295880 (Int.tmod (A305800 (n + 1)) (A293893 (n + 1))).toNat
+
+end
+
+end A353523.P7000032172058790989
 
 /-!
 # A353524: A003557 applied to the prime shadow of primorial base exp-function: a(n) = A003557(A181819(A276086(n))).
@@ -8268,6 +8350,54 @@ def P16692388957957426727.Spec : Prop :=
   ∀ n, P16692388957957426727.a n = A353563 (n + 1)
 
 end A353563
+
+/-!
+# A353564: Product_{d|n, d<n} A276086(phi(d)), where A276086 is primorial base exp-function, and phi is Euler totient function.
+
+The programs for A353564, there is no canonical definition to state claims against.
+-/
+
+/-! ## A353564.P2875338762068305975
+
+`A068911((1-(n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1]+n)%A128394(n+1))`
+-/
+
+namespace A353564.P2875338762068305975
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A068911 (Int.tmod (SequenceMachineLib.roundAway (1 - (n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ) + (n : ℚ))) (A128394 (n + 1))).toNat
+
+end
+
+end A353564.P2875338762068305975
+
+/-! ## A353564.P5244528962211431173
+
+`A068911(1-(n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1]+n)%A128944(n+2)`
+-/
+
+namespace A353564.P5244528962211431173
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A068911 (SequenceMachineLib.roundAway (1 - (n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ) + (n : ℚ))).toNat) (A128944 (n + 2))
+
+end
+
+end A353564.P5244528962211431173
 
 /-!
 # A353565: Lexicographically earliest infinite sequence such that a(i) = a(j) => A353564(i) = A353564(j), where A353564(n) = Product_{d|n, d<n} A276086(phi(d)).

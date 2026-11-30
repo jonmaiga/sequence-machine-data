@@ -5066,6 +5066,192 @@ theorem P4037298411033951044.correct : P4037298411033951044.Spec := by
 end A374587
 
 /-!
+# A374589: Numbers whose maximum exponent in their prime factorization is a powerful number larger than 1.
+
+The programs for A374589, there is no canonical definition to state claims against.
+-/
+
+/-! ## A374589.P16185471765603738178
+
+`A392279(n+1)^A046645(A215417(n+1))`
+-/
+
+namespace A374589.P16185471765603738178
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A392279 (n + 1) : ℚ) ^ (A046645 (A215417 (n + 1)).toNat : ℤ)
+
+end
+
+end A374589.P16185471765603738178
+
+/-! ## A374589.P4171404038359357586
+
+`A392279(n+1)%A302253(A110289(n+1))`
+-/
+
+namespace A374589.P4171404038359357586
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A392279 (n + 1)) (A302253 (A110289 (n + 1)).toNat)
+
+end
+
+end A374589.P4171404038359357586
+
+/-! ## A374589.P12587804954848746373
+
+`A392279(n+1)%A392263(A127301(n))`
+-/
+
+namespace A374589.P12587804954848746373
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A392279 (n + 1)) (A392263 (A127301 n).toNat)
+
+end
+
+end A374589.P12587804954848746373
+
+/-! ## A374589.P15267862911047918159
+
+`A057521(A005385(n+1))*A392279(n+1)`
+-/
+
+namespace A374589.P15267862911047918159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057521 (A005385 (n + 1)).toNat * A392279 (n + 1)
+
+end
+
+end A374589.P15267862911047918159
+
+/-! ## A374589.P3763253592469451232
+
+`A392279(n+1)+A392277(A007693(2*(n+1)))`
+-/
+
+namespace A374589.P3763253592469451232
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392279 (n + 1) + A392277 (A007693 (2 * (n + 1))).toNat
+
+end
+
+end A374589.P3763253592469451232
+
+/-! ## A374589.P16284243199045260369
+
+`A392279(n+1)%A319983(n+1)²`
+-/
+
+namespace A374589.P16284243199045260369
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A392279 (n + 1)) (A319983 (n + 1) ^ 2)
+
+end
+
+end A374589.P16284243199045260369
+
+/-! ## A374589.P10993009387225478768
+
+`A057521(A258029(n+1))*A392279(n+1)`
+-/
+
+namespace A374589.P10993009387225478768
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057521 (A258029 (n + 1)).toNat * A392279 (n + 1)
+
+end
+
+end A374589.P10993009387225478768
+
+/-! ## A374589.P9615294461190008149
+
+`A392279(1+n)%A392294(A093645(n))`
+-/
+
+namespace A374589.P9615294461190008149
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A392279 (1 + n)) (A392294 (A093645 n).toNat)
+
+end
+
+end A374589.P9615294461190008149
+
+/-! ## A374589.P8101175004243452939
+
+`A392279(n+1)%A033447(A281352(n))`
+-/
+
+namespace A374589.P8101175004243452939
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A392279 (n + 1)) (A033447 (A281352 n).toNat)
+
+end
+
+end A374589.P8101175004243452939
+
+/-! ## A374589.P5793525157688498522
+
+`A392279(n+1)+A061397(A392279(3*n+4))`
+-/
+
+namespace A374589.P5793525157688498522
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392279 (n + 1) + A061397 (A392279 (3 * n + 4)).toNat
+
+end
+
+end A374589.P5793525157688498522
+
+/-! ## A374589.P5835389377653002451
+
+`A103447(A000217(n))*A392279(n+1)`
+-/
+
+namespace A374589.P5835389377653002451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103447 (A000217 n).toNat * A392279 (n + 1)
+
+end
+
+end A374589.P5835389377653002451
+
+/-! ## A374589.P16144834541056321561
+
+`A392279(n+1)%A063990(A006137(n))`
+-/
+
+namespace A374589.P16144834541056321561
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A392279 (n + 1)) (A063990 (A006137 n).toNat)
+
+end
+
+end A374589.P16144834541056321561
+
+/-!
 # A374590: Numbers whose maximum exponent in their prime factorization is an evil number (A001969).
 
 The programs for A374590, there is no canonical definition to state claims against.

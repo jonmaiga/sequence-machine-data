@@ -63,6 +63,7 @@ import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -3143,6 +3144,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A196745.P13365783930422337834
+
+/-!
+# A196746: T(n,k)=Number of nXk 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 2,3,1,0,4 for x=0,1,2,3,4.
+
+The programs for A196746, there is no canonical definition to state claims against.
+-/
+
+/-! ## A196746.P17606455087785232397
+
+`A097448(A196904(n+1))`
+-/
+
+namespace A196746.P17606455087785232397
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097448 (A196904 (n + 1)).toNat
+
+end
+
+end A196746.P17606455087785232397
+
+/-! ## A196746.P11370987436517986858
+
+`A000188(A196904(n+1)²)`
+-/
+
+namespace A196746.P11370987436517986858
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A196904 (n + 1) ^ 2).toNat
+
+end
+
+end A196746.P11370987436517986858
+
+/-! ## A196746.P15744032760294299060
+
+`A000196(A196904(n+1)²)`
+-/
+
+namespace A196746.P15744032760294299060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A196904 (n + 1) ^ 2).toNat
+
+end
+
+end A196746.P15744032760294299060
+
+/-! ## A196746.P3601653366567926579
+
+`A003059(A196904(n+1)²)`
+-/
+
+namespace A196746.P3601653366567926579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003059 (A196904 (n + 1) ^ 2).toNat
+
+end
+
+end A196746.P3601653366567926579
+
+/-! ## A196746.P17529351598690113268
+
+`A033676(A196904(n+1)²)`
+-/
+
+namespace A196746.P17529351598690113268
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033676 (A196904 (n + 1) ^ 2).toNat
+
+end
+
+end A196746.P17529351598690113268
 
 /-!
 # A196747: Numbers n such that 3 does not divide swing(n) = A056040(n).

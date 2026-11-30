@@ -4086,6 +4086,90 @@ def P12498653656623504168.Spec : Prop :=
 end A381255
 
 /-!
+# A381259: Numbers obtained by concatenating powers of 2, sorted into increasing order.
+
+The programs for A381259, there is no canonical definition to state claims against.
+-/
+
+/-! ## A381259.P14342682290739744362
+
+`A385289(n+1)%record[A175483(2*n+3)]`
+-/
+
+namespace A381259.P14342682290739744362
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175483 (2 * n + 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A385289 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A381259.P14342682290739744362
+
+/-! ## A381259.P12467843999836505476
+
+`A385289(n+1)%A054838(A000079(n))`
+-/
+
+namespace A381259.P12467843999836505476
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A385289 (n + 1)) (A054838 (A000079 n).toNat)
+
+end
+
+end A381259.P12467843999836505476
+
+/-! ## A381259.P2643083849686402871
+
+`A175851(A127874(n+1))*A385289(n+1)`
+-/
+
+namespace A381259.P2643083849686402871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175851 (A127874 (n + 1)).toNat * A385289 (n + 1)
+
+end
+
+end A381259.P2643083849686402871
+
+/-! ## A381259.P3221660344684146666
+
+`A385289(n+1)+A000007(A280673(n+5))`
+-/
+
+namespace A381259.P3221660344684146666
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385289 (n + 1) + A000007 (A280673 (n + 5)).toNat
+
+end
+
+end A381259.P3221660344684146666
+
+/-! ## A381259.P645094585317183937
+
+`A385289(n+1)+A358680(A385254(n+5))`
+-/
+
+namespace A381259.P645094585317183937
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385289 (n + 1) + A358680 (A385254 (n + 5)).toNat
+
+end
+
+end A381259.P645094585317183937
+
+/-!
 # A381260: Expansion of e.g.f. exp( -LambertW(-2 * x * cosh(x)) / 2 ).
 
 The programs for A381260, there is no canonical definition to state claims against.

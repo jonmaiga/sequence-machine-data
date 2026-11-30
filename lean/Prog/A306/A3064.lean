@@ -7001,6 +7001,55 @@ end
 end A306488.P601822480771937943
 
 /-!
+# A306489: Square array A(n,k), n >= 0, k >= 1, read by antidiagonals, where column k is the expansion of 1/(1 - Sum_{d|k} x^d).
+
+The programs for A306489, there is no canonical definition to state claims against.
+-/
+
+/-! ## A306489.P6135878558726607196
+
+`A220122(lt[n, A111840(n)²])`
+-/
+
+namespace A306489.P6135878558726607196
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111840 n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220122 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n)
+
+end
+
+end A306489.P6135878558726607196
+
+/-! ## A306489.P9426489414501005183
+
+`A220122(comp[∑[n-1]])%A308415(2*(n+1))`
+-/
+
+namespace A306489.P9426489414501005183
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A220122 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)) (A308415 (2 * (n + 1)))
+
+end
+
+end A306489.P9426489414501005183
+
+/-!
 # A306490: Numbers k such that sigma(k) - k - 2 is prime.
 
 The programs for A306490, there is no canonical definition to state claims against.

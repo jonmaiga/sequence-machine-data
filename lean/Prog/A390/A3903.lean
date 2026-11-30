@@ -115,6 +115,27 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A390304: E.g.f. A(x) satisfies A(x) = exp( x/(1-x^2)^3 * A(x)^2 ).
+
+The programs for A390304, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390304.P17641106463330033903
+
+`A028310(A390061(n))`
+-/
+
+namespace A390304.P17641106463330033903
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A390061 n).toNat
+
+end
+
+end A390304.P17641106463330033903
+
+/-!
 # A390305: Numbers > 0 whose binary indices have strictly increasing first differences.
 
 The programs for A390305, there is no canonical definition to state claims against.

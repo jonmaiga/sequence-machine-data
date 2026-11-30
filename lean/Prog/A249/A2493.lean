@@ -108,7 +108,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -7065,6 +7064,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249358.P2600745914578943656
+
+/-!
+# A249359: T(n,k)=Number of length n+6 0..k arrays with every seven consecutive terms having six times some element equal to the sum of the remaining six.
+
+The programs for A249359, there is no canonical definition to state claims against.
+-/
+
+/-! ## A249359.P14581609927407455481
+
+`A249360(A004736(n+1)^A322356(n+1))`
+-/
+
+namespace A249359.P14581609927407455481
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249360 (SequenceMachineLib.roundAway ((A004736 (n + 1) : ℚ) ^ (A322356 (n + 1) : ℤ))).toNat
+
+end
+
+end A249359.P14581609927407455481
+
+/-! ## A249359.P9649233225506785105
+
+`A249360(A004736(n+1))%A156117(n+1)`
+-/
+
+namespace A249359.P9649233225506785105
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A249360 (A004736 (n + 1)).toNat) (A156117 (n + 1))
+
+end
+
+end A249359.P9649233225506785105
+
+/-! ## A249359.P7866324985164946975
+
+`A249360(A004736(n+1))+A000007(A144885(n+1))`
+-/
+
+namespace A249359.P7866324985164946975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249360 (A004736 (n + 1)).toNat + A000007 (A144885 (n + 1)).toNat
+
+end
+
+end A249359.P7866324985164946975
+
+/-! ## A249359.P1195570057724687018
+
+`A249360(A004736(n+1))^A003557(A051227(n+1))`
+-/
+
+namespace A249359.P1195570057724687018
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A249360 (A004736 (n + 1)).toNat : ℚ) ^ (A003557 (A051227 (n + 1)).toNat : ℤ)
+
+end
+
+end A249359.P1195570057724687018
 
 /-!
 # A249360: Number of length 1+6 0..n arrays with every seven consecutive terms having six times some element equal to the sum of the remaining six.

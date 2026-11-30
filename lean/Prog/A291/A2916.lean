@@ -87,7 +87,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -3767,6 +3766,66 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A291653.P7211206156451012207
+
+/-!
+# A291655: Expansion of Product_{k>=1} 1/(1-x^(k^2))^(k^2).
+
+The programs for A291655, there is no canonical definition to state claims against.
+-/
+
+/-! ## A291655.P12214448156449434385
+
+`∑[A285132(n)%A046691(A005902(n))]`
+-/
+
+namespace A291655.P12214448156449434385
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A285132 n) (A046691 (A005902 n).toNat)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A291655.P12214448156449434385
+
+/-! ## A291655.P12542999116932386978
+
+`A000038(A002417(n+1))+∑[A285132(n)]`
+-/
+
+namespace A291655.P12542999116932386978
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285132 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A002417 (n + 1)).toNat + ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A291655.P12542999116932386978
+
+/-! ## A291655.P9586103899580309874
+
+`A089868(∑[A285132(n)])`
+-/
+
+namespace A291655.P9586103899580309874
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285132 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089868 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A291655.P9586103899580309874
 
 /-!
 # A291657: Primes p such that p is a primitive root modulo prime(p).

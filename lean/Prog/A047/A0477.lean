@@ -83,6 +83,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -3121,6 +3122,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A047724.P17386446612577110659
+
+/-!
+# A047725: Sum of 14 nonzero fourth powers.
+
+The programs for A047725, there is no canonical definition to state claims against.
+-/
+
+/-! ## A047725.P17957167164124961176
+
+`(A047724(n+1)+1)%A075929(n)`
+-/
+
+namespace A047725.P17957167164124961176
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A047724 (n + 1) + 1) (A075929 n)
+
+end
+
+end A047725.P17957167164124961176
+
+/-! ## A047725.P11777132721777579408
+
+`A047724(n+1)^(A217565(n+1)%2)+1`
+-/
+
+namespace A047725.P11777132721777579408
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A047724 (n + 1) : ℚ) ^ (Int.tmod (A217565 (n + 1)) 2 : ℤ) + 1
+
+end
+
+end A047725.P11777132721777579408
+
+/-! ## A047725.P14339464543119358751
+
+`A047724(n+1)+A006466(A038013(n))`
+-/
+
+namespace A047725.P14339464543119358751
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047724 (n + 1) + A006466 (A038013 n).toNat
+
+end
+
+end A047725.P14339464543119358751
+
+/-! ## A047725.P5786289876722404841
+
+`A057427(A274112(n))+A047724(n+1)`
+-/
+
+namespace A047725.P5786289876722404841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A274112 n).toNat + A047724 (n + 1)
+
+end
+
+end A047725.P5786289876722404841
+
+/-! ## A047725.P16291185471167857182
+
+`A047724(n+1)-A057428(A060546(n))`
+-/
+
+namespace A047725.P16291185471167857182
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047724 (n + 1) - A057428 (A060546 n).toNat
+
+end
+
+end A047725.P16291185471167857182
 
 /-!
 # A047726: Number of different numbers that are formed by permuting digits of n.

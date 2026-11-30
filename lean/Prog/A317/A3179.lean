@@ -95,6 +95,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -2668,6 +2669,306 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A317924.P5019164414198715434
+
+/-!
+# A317926: Denominators of rational valued sequence whose Dirichlet convolution with itself yields Euler's phi (A000010).
+
+The programs for A317926, there is no canonical definition to state claims against.
+-/
+
+/-! ## A317926.P9866765253327008085
+
+`A318318(A172471(∑[1+n]))`
+-/
+
+namespace A317926.P9866765253327008085
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1 + n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318318 (A172471 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A317926.P9866765253327008085
+
+/-! ## A317926.P12737144659325112089
+
+`A318318(n+1)%Δ[A041378(n)]`
+-/
+
+namespace A317926.P12737144659325112089
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A041378 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A318318 (n + 1)) (f1 (n + 1) - f1 n)
+
+end
+
+end A317926.P12737144659325112089
+
+/-! ## A317926.P3534801016002812452
+
+`A058281(A000096(n))*A318318(n+1)`
+-/
+
+namespace A317926.P3534801016002812452
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058281 (A000096 n).toNat * A318318 (n + 1)
+
+end
+
+end A317926.P3534801016002812452
+
+/-! ## A317926.P4191041038047205778
+
+`A001222(A123856(n+1))*A318318(n+1)`
+-/
+
+namespace A317926.P4191041038047205778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A123856 (n + 1)).toNat * A318318 (n + 1)
+
+end
+
+end A317926.P4191041038047205778
+
+/-! ## A317926.P339362985443304905
+
+`A093178(A183575(n+1))*A318318(n+1)`
+-/
+
+namespace A317926.P339362985443304905
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A093178 (A183575 (n + 1)).toNat * A318318 (n + 1)
+
+end
+
+end A317926.P339362985443304905
+
+/-! ## A317926.P3924250120653166073
+
+`gcd(A073121(A087811(n+1)), A318318(n+1))`
+-/
+
+namespace A317926.P3924250120653166073
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A073121 (A087811 (n + 1)).toNat) (A318318 (n + 1))
+
+end
+
+end A317926.P3924250120653166073
+
+/-! ## A317926.P7077442559888395555
+
+`A001222(A123856(Δ[n²]-n))+A318318(n+1)-1`
+-/
+
+namespace A317926.P7077442559888395555
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A123856 ((f1 (n + 1) : ℤ) - (f1 n : ℤ) - (n : ℤ)).toNat).toNat + (A318318 (n + 1) - 1)
+
+end
+
+end A317926.P7077442559888395555
+
+/-! ## A317926.P12637192132627091607
+
+`A071028(A008619(n)²)*A318318(n+1)`
+-/
+
+namespace A317926.P12637192132627091607
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071028 (A008619 n ^ 2).toNat * A318318 (n + 1)
+
+end
+
+end A317926.P12637192132627091607
+
+/-! ## A317926.P8610668730904446686
+
+`A318318(n+1)+A065333(A145485(n+1))`
+-/
+
+namespace A317926.P8610668730904446686
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318318 (n + 1) + A065333 (A145485 (n + 1)).toNat
+
+end
+
+end A317926.P8610668730904446686
+
+/-! ## A317926.P18187188952131932379
+
+`A318318(n+1)%A006497(n)`
+-/
+
+namespace A317926.P18187188952131932379
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A318318 (n + 1)) (A006497 n)
+
+end
+
+end A317926.P18187188952131932379
+
+/-! ## A317926.P17516598084946810630
+
+`A295657(A086006(n+1))*A318318(n+1)`
+-/
+
+namespace A317926.P17516598084946810630
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295657 (A086006 (n + 1)).toNat * A318318 (n + 1)
+
+end
+
+end A317926.P17516598084946810630
+
+/-! ## A317926.P10347737111504372260
+
+`gcd(A007070(n), A318318(n+1))`
+-/
+
+namespace A317926.P10347737111504372260
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A007070 n) (A318318 (n + 1))
+
+end
+
+end A317926.P10347737111504372260
+
+/-! ## A317926.P18039731300106444858
+
+`gcd(A001898(n), A318318(n+1))`
+-/
+
+namespace A317926.P18039731300106444858
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A001898 n) (A318318 (n + 1))
+
+end
+
+end A317926.P18039731300106444858
+
+/-! ## A317926.P9010411817988238615
+
+`A001222(A217062(n+1))*A318318(n+1)`
+-/
+
+namespace A317926.P9010411817988238615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A217062 (n + 1)).toNat * A318318 (n + 1)
+
+end
+
+end A317926.P9010411817988238615
+
+/-! ## A317926.P4176750031588616959
+
+`A318318(n+1)%A002317(n)`
+-/
+
+namespace A317926.P4176750031588616959
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A318318 (n + 1)) (A002317 n)
+
+end
+
+end A317926.P4176750031588616959
+
+/-! ## A317926.P13491498043096807975
+
+`A318318(n+1)%A000980(n)`
+-/
+
+namespace A317926.P13491498043096807975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A318318 (n + 1)) (A000980 n)
+
+end
+
+end A317926.P13491498043096807975
+
+/-! ## A317926.P10413110180221422291
+
+`A317832(A152468(3*(n+1)))*A318318(n+1)`
+-/
+
+namespace A317926.P10413110180221422291
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317832 (A152468 (3 * (n + 1))).toNat * A318318 (n + 1)
+
+end
+
+end A317926.P10413110180221422291
+
+/-! ## A317926.P14385906469537855671
+
+`A000593(A317832(3*n+5))*A318318(n+1)`
+-/
+
+namespace A317926.P14385906469537855671
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000593 (A317832 (3 * n + 5)).toNat * A318318 (n + 1)
+
+end
+
+end A317926.P14385906469537855671
+
+/-! ## A317926.P12992106245201211808
+
+`and(A267527(n), A318318(n+1))`
+-/
+
+namespace A317926.P12992106245201211808
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A267527 n) (A318318 (n + 1))
+
+end
+
+end A317926.P12992106245201211808
 
 /-!
 # A317928: Denominators of rational valued sequence whose Dirichlet convolution with itself yields A005187.

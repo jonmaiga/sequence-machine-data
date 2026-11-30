@@ -4457,6 +4457,42 @@ def P16186095749565953688.Spec : Prop :=
 end A210236
 
 /-!
+# A210237: Triangle of distinct values M(n) of multinomial coefficients for partitions of n in increasing order of n and M(n).
+
+The programs for A210237, there is no canonical definition to state claims against.
+-/
+
+/-! ## A210237.P6370086402797698450
+
+`A036038(A178772(n+1)%A129470(n+1))`
+-/
+
+namespace A210237.P6370086402797698450
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036038 (Int.tmod (A178772 (n + 1)) (A129470 (n + 1))).toNat
+
+end
+
+end A210237.P6370086402797698450
+
+/-! ## A210237.P1080721481338435449
+
+`A036038(A178772(n+1))%A129471(n+1)`
+-/
+
+namespace A210237.P1080721481338435449
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A036038 (A178772 (n + 1)).toNat) (A129471 (n + 1))
+
+end
+
+end A210237.P1080721481338435449
+
+/-!
 # A210238: Triangle of multiplicities D(n) of multinomial coefficients corresponding to sequence A210237.
 
 The programs for A210238, there is no canonical definition to state claims against.

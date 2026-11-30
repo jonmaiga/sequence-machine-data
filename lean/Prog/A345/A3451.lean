@@ -5136,6 +5136,42 @@ end
 end A345185.P1279412495435805237
 
 /-!
+# A345187: Numbers that are the sum of five third powers in ten or more ways.
+
+The programs for A345187, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345187.P14876546354259498962
+
+`A075054(A345188(n+1))`
+-/
+
+namespace A345187.P14876546354259498962
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075054 (A345188 (n + 1)).toNat
+
+end
+
+end A345187.P14876546354259498962
+
+/-! ## A345187.P9152577969247078404
+
+`A345188(A032551(n+2))`
+-/
+
+namespace A345187.P9152577969247078404
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345188 (A032551 (n + 2)).toNat
+
+end
+
+end A345187.P9152577969247078404
+
+/-!
 # A345188: Numbers that are the sum of five third powers in exactly ten ways.
 
 The programs for A345188, there is no canonical definition to state claims against.

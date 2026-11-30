@@ -20,6 +20,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -41,6 +42,7 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -3892,6 +3894,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A124650.P4738008982439964259
+
+/-!
+# A124653: a(1)=1. a(2)=2. a(n) = smallest positive integer not occurring earlier in the sequence such that every positive integer <= and coprime to (a(n-1)+a(n-2)) is also coprime to a(n).
+
+The programs for A124653, there is no canonical definition to state claims against.
+-/
+
+/-! ## A124653.P1117319755845195362
+
+`A085736(A365642(n+1))`
+-/
+
+namespace A124653.P1117319755845195362
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085736 (A365642 (n + 1)).toNat
+
+end
+
+end A124653.P1117319755845195362
+
+/-! ## A124653.P16140967833485187010
+
+`A365642(n+1)+A047754(A365674(n))`
+-/
+
+namespace A124653.P16140967833485187010
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A365642 (n + 1) + A047754 (A365674 n).toNat
+
+end
+
+end A124653.P16140967833485187010
+
+/-! ## A124653.P5019583703586381591
+
+`A076498(A365671(n))*A365642(n+1)`
+-/
+
+namespace A124653.P5019583703586381591
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076498 (A365671 n).toNat * A365642 (n + 1)
+
+end
+
+end A124653.P5019583703586381591
+
+/-! ## A124653.P7658575870810140198
+
+`A365632(A365672(n))*A365642(n+1)`
+-/
+
+namespace A124653.P7658575870810140198
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A365632 (A365672 n).toNat * A365642 (n + 1)
+
+end
+
+end A124653.P7658575870810140198
+
+/-! ## A124653.P4552185009028743885
+
+`A365642(n+1)+A113048(A362198(n+1))`
+-/
+
+namespace A124653.P4552185009028743885
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A365642 (n + 1) + A113048 (A362198 (n + 1)).toNat
+
+end
+
+end A124653.P4552185009028743885
 
 /-!
 # A124656: Abundant odious numbers. (Abundant numbers that have an odd number of ones in their binary representation.)

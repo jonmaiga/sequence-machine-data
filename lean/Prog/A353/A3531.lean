@@ -33,6 +33,7 @@ import Seq.B000.C043
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -1088,6 +1089,63 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A353124.P678052010767035141
+
+/-!
+# A353128: Antidiagonal sums of A353109.
+
+The programs for A353128, there is no canonical definition to state claims against.
+-/
+
+/-! ## A353128.P9813556844963395566
+
+`A362072(A062399(n))`
+-/
+
+namespace A353128.P9813556844963395566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362072 (A062399 n).toNat
+
+end
+
+end A353128.P9813556844963395566
+
+/-! ## A353128.P10880327569879939732
+
+`A362072(n)*A375577(∑[n])`
+-/
+
+namespace A353128.P10880327569879939732
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362072 n * A375577 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A353128.P10880327569879939732
+
+/-! ## A353128.P6388347188127308564
+
+`A362072(n)%record[A362114(n)]`
+-/
+
+namespace A353128.P6388347188127308564
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362114 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A362072 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A353128.P6388347188127308564
 
 /-!
 # A353129: Expansion of sqrt(Pi) in base Pi.

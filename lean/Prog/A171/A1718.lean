@@ -9797,6 +9797,63 @@ end
 end A171882.P5661726103950017619
 
 /-!
+# A171884: Lexicographically earliest injective nonnegative sequence a(n) satisfying |a(n+1) - a(n)| = n for all n.
+
+The programs for A171884, there is no canonical definition to state claims against.
+-/
+
+/-! ## A171884.P7164639247218775690
+
+`A339192(lt[A309764(n), 49])`
+-/
+
+namespace A171884.P7164639247218775690
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309764 n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  49
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339192 (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n)
+
+end
+
+end A171884.P7164639247218775690
+
+/-! ## A171884.P14919931300898160199
+
+`A339192(n)%A127498(n)`
+-/
+
+namespace A171884.P14919931300898160199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A339192 n) (A127498 n)
+
+end
+
+end A171884.P14919931300898160199
+
+/-! ## A171884.P7382629582729244795
+
+`A339192(n)+A019590(A256833(n))`
+-/
+
+namespace A171884.P7382629582729244795
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339192 n + A019590 (A256833 n).toNat
+
+end
+
+end A171884.P7382629582729244795
+
+/-!
 # A171885: Representation of n in D. E. Knuth's second prefix-unambiguous, order-preserving binary string system.
 
 The programs for A171885, the canonical program `A171885.P16728377187125056907` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A171885 has offset 0).

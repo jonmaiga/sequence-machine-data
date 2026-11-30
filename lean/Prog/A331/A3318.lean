@@ -332,6 +332,87 @@ end
 end A331804.P2765769643854784207
 
 /-!
+# A331806: a(n) is the least prime p > n which is palindromic in base n.
+
+The programs for A331806, there is no canonical definition to state claims against.
+-/
+
+/-! ## A331806.P17362001450990229314
+
+`A331807(A227549(n+1)+2)`
+-/
+
+namespace A331806.P17362001450990229314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331807 (A227549 (n + 1) + 2).toNat
+
+end
+
+end A331806.P17362001450990229314
+
+/-! ## A331806.P9571033375749721002
+
+`A331807(n+2)%A061745(n)`
+-/
+
+namespace A331806.P9571033375749721002
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A331807 (n + 2)) (A061745 n)
+
+end
+
+end A331806.P9571033375749721002
+
+/-! ## A331806.P17860508416119162761
+
+`A006530(lcm(6, (n+1)^3)/6*A331807(n+2))`
+-/
+
+namespace A331806.P17860508416119162761
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (SequenceMachineLib.roundAway ((Nat.lcm 6 ((n + 1) ^ 3) : ℚ) / 6 * (A331807 (n + 2) : ℚ))).toNat
+
+end
+
+end A331806.P17860508416119162761
+
+/-! ## A331806.P8224543637270581942
+
+`A331807(n+2)+A000007(A035244(n))`
+-/
+
+namespace A331806.P8224543637270581942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331807 (n + 2) + A000007 (A035244 n).toNat
+
+end
+
+end A331806.P8224543637270581942
+
+/-! ## A331806.P475243906423759719
+
+`A331807(n+2)+A000007(A056323(n))`
+-/
+
+namespace A331806.P475243906423759719
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331807 (n + 2) + A000007 (A056323 n).toNat
+
+end
+
+end A331806.P475243906423759719
+
+/-!
 # A331808: Composite numbers of the form 2*p + q, where p, q are consecutive prime numbers.
 
 The programs for A331808, the canonical program `A331808.P17444050409530667231` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A331808 has offset 1).
@@ -5144,6 +5225,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A331879.P13103266221305542365
+
+/-!
+# A331880: Lexicographically earliest sequence of distinct positive integers such that (last digit of a(n)) > (first digit of a(n+1)).
+
+The programs for A331880, there is no canonical definition to state claims against.
+-/
+
+/-! ## A331880.P14689737166531876539
+
+`A294069(A187829(n+1)+5)`
+-/
+
+namespace A331880.P14689737166531876539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294069 (A187829 (n + 1) + 5).toNat
+
+end
+
+end A331880.P14689737166531876539
+
+/-! ## A331880.P18361668592975224495
+
+`∑{e}[A000079(A294069(n+6)), #]`
+-/
+
+namespace A331880.P18361668592975224495
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000079 (A294069 (n + 6)).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p
+
+end
+
+end A331880.P18361668592975224495
+
+/-! ## A331880.P16081493653997912638
+
+`A294069(n+6)%A237639(n+2)`
+-/
+
+namespace A331880.P16081493653997912638
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A294069 (n + 6)) (A237639 (n + 2))
+
+end
+
+end A331880.P16081493653997912638
+
+/-! ## A331880.P6639018558567465949
+
+`A294069(n+6)+A083928(A000124(n))`
+-/
+
+namespace A331880.P6639018558567465949
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294069 (n + 6) + A083928 (A000124 n).toNat
+
+end
+
+end A331880.P6639018558567465949
+
+/-! ## A331880.P13050557395975243254
+
+`A294069(n+6)^A331570(n)!`
+-/
+
+namespace A331880.P13050557395975243254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294069 (n + 6) ^ Nat.factorial (A331570 n).toNat
+
+end
+
+end A331880.P13050557395975243254
 
 /-!
 # A331883: The number of permutations in the symmetric group S_n in which it is possible to find two disjoint increasing subsequences each with length equal to the length of the longest increasing subsequence of the permutation.

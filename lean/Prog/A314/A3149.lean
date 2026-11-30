@@ -2658,6 +2658,93 @@ end
 end A314918.P11868553036725275532
 
 /-!
+# A314919: Coordination sequence Gal.5.275.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A314919, there is no canonical definition to state claims against.
+-/
+
+/-! ## A314919.P14507869794462012467
+
+`A314920(n)%p?[A336256(n)]`
+-/
+
+namespace A314919.P14507869794462012467
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336256 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A314920 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A314919.P14507869794462012467
+
+/-! ## A314919.P1968422439413997498
+
+`record[A314920(n)]%A108777(n+1)`
+-/
+
+namespace A314919.P1968422439413997498
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A314920 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A108777 (n + 1))
+
+end
+
+end A314919.P1968422439413997498
+
+/-! ## A314919.P7908882925666707934
+
+`A314920(n)+C(6, A082182(2*n+5))`
+-/
+
+namespace A314919.P7908882925666707934
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A314920 n + (Nat.choose 6 (A082182 (2 * n + 5)).toNat : ℤ)
+
+end
+
+end A314919.P7908882925666707934
+
+/-! ## A314919.P9017446493722864059
+
+`A314920(n)+A000007(A000110(n))`
+-/
+
+namespace A314919.P9017446493722864059
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A314920 n + A000007 (A000110 n).toNat
+
+end
+
+end A314919.P9017446493722864059
+
+/-! ## A314919.P7627907072663734677
+
+`A314920(n)+A000007(A034472(n))`
+-/
+
+namespace A314919.P7627907072663734677
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A314920 n + A000007 (A034472 n).toNat
+
+end
+
+end A314919.P7627907072663734677
+
+/-!
 # A314920: Coordination sequence Gal.6.588.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
 The programs for A314920, there is no canonical definition to state claims against.

@@ -99,6 +99,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2588,6 +2589,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A330419.P11211754559083816221
+
+/-!
+# A330422: Running totals in A330403.
+
+The programs for A330422, there is no canonical definition to state claims against.
+-/
+
+/-! ## A330422.P10898948341491870343
+
+`A325149(A100035(n+1))%A377041(3*(n+1))`
+-/
+
+namespace A330422.P10898948341491870343
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A325149 (A100035 (n + 1)).toNat) (A377041 (3 * (n + 1)))
+
+end
+
+end A330422.P10898948341491870343
 
 /-!
 # A330426: Primes P where the distance to the nearest prime is greater than 2*log(P).

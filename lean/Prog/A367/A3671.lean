@@ -42,6 +42,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C013
@@ -99,6 +100,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2562,6 +2564,168 @@ end
 end A367149.P2068165483324161906
 
 /-!
+# A367150: Results of the strip bijection as described in A307110 with subsequent reassignment of the pair connections at all locations, in which 4 points of a unit square in one grid are mapped to a unit square in the other (rotated by Pi/4) grid in such a way that the maximum distance of the two points in the 4 assigned pairs is minimized.
+
+The programs for A367150, there is no canonical definition to state claims against.
+-/
+
+/-! ## A367150.P4017002483190691401
+
+`A368121(n)%Δ[A278981(n+2)]`
+-/
+
+namespace A367150.P4017002483190691401
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278981 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A368121 n) (f1 (n + 1) - f1 n)
+
+end
+
+end A367150.P4017002483190691401
+
+/-! ## A367150.P6966756085282376842
+
+`A368121(n)%Δ[A160664(A014105(n))]`
+-/
+
+namespace A367150.P6966756085282376842
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160664 (A014105 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A368121 n) (f1 (n + 1) - f1 n)
+
+end
+
+end A367150.P6966756085282376842
+
+/-! ## A367150.P11814671220105538857
+
+`A368121(n)+A049084(A020137(n+1))`
+-/
+
+namespace A367150.P11814671220105538857
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368121 n + A049084 (A020137 (n + 1)).toNat
+
+end
+
+end A367150.P11814671220105538857
+
+/-! ## A367150.P7923015784013305012
+
+`A368121(n)+A063524(A002717(n+3))`
+-/
+
+namespace A367150.P7923015784013305012
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368121 n + A063524 (A002717 (n + 3)).toNat
+
+end
+
+end A367150.P7923015784013305012
+
+/-! ## A367150.P163770677582322583
+
+`A368121(n)/A000034(A054000(n+1))`
+-/
+
+namespace A367150.P163770677582322583
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A368121 n : ℚ) / (A000034 (A054000 (n + 1)).toNat : ℚ)
+
+end
+
+end A367150.P163770677582322583
+
+/-! ## A367150.P6402536102367105637
+
+`A368121(n)+A000007(A000217(2*(n+1)))`
+-/
+
+namespace A367150.P6402536102367105637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368121 n + A000007 (A000217 (2 * (n + 1))).toNat
+
+end
+
+end A367150.P6402536102367105637
+
+/-! ## A367150.P8022265770218484683
+
+`A368121(n)+A351254(A328137(2*n+5))`
+-/
+
+namespace A367150.P8022265770218484683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368121 n + A351254 (A328137 (2 * n + 5)).toNat
+
+end
+
+end A367150.P8022265770218484683
+
+/-! ## A367150.P6117921580390772813
+
+`A368121(n)^A003983(A000217(2*n+1))`
+-/
+
+namespace A367150.P6117921580390772813
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A368121 n : ℚ) ^ (A003983 (A000217 (2 * n + 1)).toNat : ℤ)
+
+end
+
+end A367150.P6117921580390772813
+
+/-! ## A367150.P9765030236909132210
+
+`A368126(n)%A135412(n+1)`
+-/
+
+namespace A367150.P9765030236909132210
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A368126 n) (A135412 (n + 1))
+
+end
+
+end A367150.P9765030236909132210
+
+/-! ## A367150.P982853167672123784
+
+`A368126(n)+A007814(A117089(n+1))`
+-/
+
+namespace A367150.P982853167672123784
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A368126 n + A007814 (A117089 (n + 1)).toNat
+
+end
+
+end A367150.P982853167672123784
+
+/-!
 # A367151: Primes whose reversals are triprimes.
 
 The programs for A367151, there is no canonical definition to state claims against.
@@ -2626,6 +2790,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A367154.P15430517973981972916
+
+/-!
+# A367155: E.g.f. satisfies A(x) = 1 + A(x)^3 * log(1 + x).
+
+The programs for A367155, there is no canonical definition to state claims against.
+-/
+
+/-! ## A367155.P16730627923893433903
+
+`A028310(A395840(n))`
+-/
+
+namespace A367155.P16730627923893433903
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A395840 n).toNat
+
+end
+
+end A367155.P16730627923893433903
 
 /-!
 # A367156: E.g.f. satisfies A(x) = 1 + A(x)^2 * log(1 + x*A(x)).

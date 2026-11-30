@@ -83,6 +83,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -6573,6 +6574,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A379881.P1160981799785239809
+
+/-!
+# A379882: a(n) is the length of the n-th maximal run of consecutive terms of A377091 with the same sign.
+
+The programs for A379882, there is no canonical definition to state claims against.
+-/
+
+/-! ## A379882.P11118194670872323032
+
+`A380588(n+1)+A057427(A015723(n+1))`
+-/
+
+namespace A379882.P11118194670872323032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380588 (n + 1) + A057427 (A015723 (n + 1)).toNat
+
+end
+
+end A379882.P11118194670872323032
+
+/-! ## A379882.P10342960338026249064
+
+`A380588(n+1)+A001221(A089527(n+1))`
+-/
+
+namespace A379882.P10342960338026249064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380588 (n + 1) + A001221 (A089527 (n + 1)).toNat
+
+end
+
+end A379882.P10342960338026249064
+
+/-! ## A379882.P9225510288291279743
+
+`A380588(n+1)+A035316(A133959(n+1))`
+-/
+
+namespace A379882.P9225510288291279743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380588 (n + 1) + A035316 (A133959 (n + 1)).toNat
+
+end
+
+end A379882.P9225510288291279743
+
+/-! ## A379882.P14189111137105110613
+
+`A380588(n+1)+A057427(A373815(n+1))`
+-/
+
+namespace A379882.P14189111137105110613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380588 (n + 1) + A057427 (A373815 (n + 1)).toNat
+
+end
+
+end A379882.P14189111137105110613
+
+/-! ## A379882.P17033928563964430176
+
+`A380588(n+1)+A057427(A264120(2*n+3))`
+-/
+
+namespace A379882.P17033928563964430176
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A380588 (n + 1) + A057427 (A264120 (2 * n + 3)).toNat
+
+end
+
+end A379882.P17033928563964430176
 
 /-!
 # A379883: a(1) = 1. Let j = a(n-1) and r = A046144(j). Then for n > 1, if j is novel and r > 0, a(n) = r. If j is novel and r = 0 then a(n) = 1. If j has occurred k (>1) times already then a(n) = k*j.

@@ -3356,6 +3356,42 @@ def P15902300938694253812.Spec : Prop :=
 end A178129
 
 /-!
+# A178130: Numbers whose fifth power is the sum of a positive square and cube: n^5 = x^2 + y^3 with x, y > 0.
+
+The programs for A178130, there is no canonical definition to state claims against.
+-/
+
+/-! ## A178130.P11256687137797113984
+
+`A227029(A077342(n+1))`
+-/
+
+namespace A178130.P11256687137797113984
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A227029 (A077342 (n + 1)).toNat
+
+end
+
+end A178130.P11256687137797113984
+
+/-! ## A178130.P5357296662441397453
+
+`A227029(n+1)%A325042(A001358(n+1))`
+-/
+
+namespace A178130.P5357296662441397453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A227029 (n + 1)) (A325042 (A001358 (n + 1)).toNat)
+
+end
+
+end A178130.P5357296662441397453
+
+/-!
 # A178132: Partial sums of A003995.
 
 The programs for A178132, there is no canonical definition to state claims against.

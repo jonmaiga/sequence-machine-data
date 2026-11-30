@@ -98,6 +98,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -5015,6 +5016,72 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A123130.P869541321256094741
+
+/-!
+# A123131: Largest order of permutations of n elements with no fixed points.
+
+The programs for A123131, there is no canonical definition to state claims against.
+-/
+
+/-! ## A123131.P13930356827722215121
+
+`A340267(A242474(n+1)+1)`
+-/
+
+namespace A123131.P13930356827722215121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340267 (A242474 (n + 1) + 1).toNat
+
+end
+
+end A123131.P13930356827722215121
+
+/-! ## A123131.P7061830638666982685
+
+`A340267(n+2)%(A220120(n+1)+1)`
+-/
+
+namespace A123131.P7061830638666982685
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A340267 (n + 2)) (A220120 (n + 1) + 1)
+
+end
+
+end A123131.P7061830638666982685
+
+/-! ## A123131.P946364316950155984
+
+`A340267(n+2)+A000007(A013915(n))`
+-/
+
+namespace A123131.P946364316950155984
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340267 (n + 2) + A000007 (A013915 n).toNat
+
+end
+
+end A123131.P946364316950155984
+
+/-! ## A123131.P3849586926161064925
+
+`A340267(n+2)%A252574(A074103(n))`
+-/
+
+namespace A123131.P3849586926161064925
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A340267 (n + 2)) (A252574 (A074103 n).toNat)
+
+end
+
+end A123131.P3849586926161064925
 
 /-!
 # A123134: a(n) = prime(n)*(prime(n+1) + 1).

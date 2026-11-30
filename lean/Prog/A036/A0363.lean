@@ -20,6 +20,7 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
@@ -1048,6 +1049,86 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A036315.P4931904151880500069
+
+/-!
+# A036316: Composite numbers whose prime factors contain no digits other than 3 and 7.
+
+The programs for A036316, there is no canonical definition to state claims against.
+-/
+
+/-! ## A036316.P9443320985234365540
+
+`A057493(n+4)%A133027(n+5)`
+-/
+
+namespace A036316.P9443320985234365540
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A057493 (n + 4)) (A133027 (n + 5))
+
+end
+
+end A036316.P9443320985234365540
+
+/-! ## A036316.P13457944198252404676
+
+`∩[A057493(n+1), A209799(n+1)]`
+-/
+
+namespace A036316.P13457944198252404676
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057493 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209799 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A036316.P13457944198252404676
+
+/-! ## A036316.P11334486221287509191
+
+`∩[A057493(n+1), A355431(n+1)]`
+-/
+
+namespace A036316.P11334486221287509191
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057493 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355431 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A036316.P11334486221287509191
+
+/-! ## A036316.P7973966723343077890
+
+`A185012(A001353(n))+A057493(n+4)`
+-/
+
+namespace A036316.P7973966723343077890
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185012 (A001353 n).toNat + A057493 (n + 4)
+
+end
+
+end A036316.P7973966723343077890
 
 /-!
 # A036317: Composite numbers whose prime factors contain no digits other than 3 and 8.

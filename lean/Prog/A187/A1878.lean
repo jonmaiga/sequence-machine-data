@@ -31,6 +31,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B001.C000
@@ -83,7 +84,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -1866,6 +1866,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A187820.P14334441826107191349
+
+/-!
+# A187821: Number of non-squashing partitions of n into odd parts.
+
+The programs for A187821, there is no canonical definition to state claims against.
+-/
+
+/-! ## A187821.P10318118562146542763
+
+`A330936(A038616(n+1))+A112193(A285869(n))`
+-/
+
+namespace A187821.P10318118562146542763
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330936 (A038616 (n + 1)).toNat + A112193 (A285869 n).toNat
+
+end
+
+end A187821.P10318118562146542763
+
+/-! ## A187821.P4798232107894814181
+
+`A112193(A285869(n))+A036987(A234346(n+3))`
+-/
+
+namespace A187821.P4798232107894814181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112193 (A285869 n).toNat + A036987 (A234346 (n + 3)).toNat
+
+end
+
+end A187821.P4798232107894814181
+
+/-! ## A187821.P14231969534616652636
+
+`A112193(A285869(n))+A036987((12*n+7)²)`
+-/
+
+namespace A187821.P14231969534616652636
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112193 (A285869 n).toNat + A036987 ((12 * n + 7) ^ 2)
+
+end
+
+end A187821.P14231969534616652636
+
+/-! ## A187821.P8124885026663181792
+
+`A112193(A285869(n))%A000010(4*A000032(n+1))`
+-/
+
+namespace A187821.P8124885026663181792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A112193 (A285869 n).toNat) (A000010 (4 * A000032 (n + 1)).toNat)
+
+end
+
+end A187821.P8124885026663181792
+
+/-! ## A187821.P11598593538305609765
+
+`A112193(A285869(n))%A006530(A022117(n))`
+-/
+
+namespace A187821.P11598593538305609765
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A112193 (A285869 n).toNat) (A006530 (A022117 n).toNat)
+
+end
+
+end A187821.P11598593538305609765
 
 /-!
 # A187822: Smallest k such that the partial sums of the divisors of k (taken in increasing order) contain exactly n primes.
@@ -4799,6 +4880,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A187867.P17804606923306322573
+
+/-!
+# A187869: a(n) is the concatenation of the numbers appearing in row n of the lexicographically earliest prime pyramid (A051237).
+
+The programs for A187869, there is no canonical definition to state claims against.
+-/
+
+/-! ## A187869.P15612672057776692502
+
+`A000027(A187871(n+1))`
+-/
+
+namespace A187869.P15612672057776692502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A187871 (n + 1)).toNat
+
+end
+
+end A187869.P15612672057776692502
+
+/-! ## A187869.P16587449871293025414
+
+`A187871(C(A018350(n+1), n))`
+-/
+
+namespace A187869.P16587449871293025414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187871 (Nat.choose (A018350 (n + 1)).toNat n)
+
+end
+
+end A187869.P16587449871293025414
 
 /-!
 # A187870: Numerator of the coefficient of x^(2n) in the expansion of 1/x^4 - 1/(3*x^2) - 1/(x^3*arctanh(x)).

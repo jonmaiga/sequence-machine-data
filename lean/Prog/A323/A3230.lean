@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -97,6 +98,10 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A323000: Digits of the 2-adic integer 3^(1/3).
@@ -5050,6 +5055,12 @@ namespace A323077
 /-- `A064097(n+1)-A334202(n+1)` -/
 def P15207342295022626131.Spec : Prop :=
   ∀ n, P15207342295022626131.a n = A323077 (n + 1)
+
+theorem P15207342295022626131.correct : P15207342295022626131.Spec := by
+  intro n
+  simp only [A323077, Nat.add_sub_cancel, A323077.P15207342295022626131.a, A323077.P1062725111045104431.a, A052126, A052126.P1944428405920482243.a, A064097, A064097.P7596357096388061613.a, A334202, A334202.P7627444287747604241.a, A006530, A006530.P7497384957521200611.a, A060681, A060681.P11747361826650309872.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A032742, A032742.P14489579072839730134.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A323077
 

@@ -3776,6 +3776,57 @@ theorem P4121062866806671964.correct : P4121062866806671964.Spec := by
 end A257164
 
 /-!
+# A257165: a(n+1) = a(n) + smallest nonzero (and unused) integer embedded in a(n) as a contiguous subchain.
+
+The programs for A257165, there is no canonical definition to state claims against.
+-/
+
+/-! ## A257165.P234259347722951261
+
+`A257350(A351870(n)+1)`
+-/
+
+namespace A257165.P234259347722951261
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257350 (A351870 n + 1).toNat
+
+end
+
+end A257165.P234259347722951261
+
+/-! ## A257165.P7923474222036569718
+
+`A109488(n)!*A257350(n+1)`
+-/
+
+namespace A257165.P7923474222036569718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A109488 n).toNat : ℤ) * A257350 (n + 1)
+
+end
+
+end A257165.P7923474222036569718
+
+/-! ## A257165.P71936768215825191
+
+`A257350(n+1)^A339629(n)!`
+-/
+
+namespace A257165.P71936768215825191
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A257350 (n + 1) ^ Nat.factorial (A339629 n).toNat
+
+end
+
+end A257165.P71936768215825191
+
+/-!
 # A257170: Expansion of (1 + x) * (1 + x^3) / (1 + x^4) in powers of x.
 
 The programs for A257170, the canonical program `A257170.P4485062065731616265` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257170 has offset 0).

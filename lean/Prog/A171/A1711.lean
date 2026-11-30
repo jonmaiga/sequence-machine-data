@@ -108,13 +108,93 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A171101: Values of c from triples in A171100.
+
+The programs for A171101, there is no canonical definition to state claims against.
+-/
+
+/-! ## A171101.P6038461956797713374
+
+`A171100(3*(n+1))%A160677(floor((n+1)*sqrt(5)))`
+-/
+
+namespace A171101.P6038461956797713374
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A171100 (3 * (n + 1))) (A160677 ⌊(n + 1 : ℝ) * Real.sqrt (5 : ℝ)⌋.toNat)
+
+end
+
+end A171101.P6038461956797713374
+
+/-! ## A171101.P9140614270150602072
+
+`A171100(3*n+3)+A010054(A263241(n+1))`
+-/
+
+namespace A171101.P9140614270150602072
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171100 (3 * n + 3) + A010054 (A263241 (n + 1)).toNat
+
+end
+
+end A171101.P9140614270150602072
+
+/-! ## A171101.P17986716547423571525
+
+`or(A171099(A171084(3*n+4)), A171100(3*(n+1)))`
+-/
+
+namespace A171101.P17986716547423571525
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A171099 (A171084 (3 * n + 4)).toNat) (A171100 (3 * (n + 1)))
+
+end
+
+end A171101.P17986716547423571525
+
+/-! ## A171101.P11970870616796985589
+
+`A001221(A299760(3*n+2))*A171100(3*(n+1))`
+-/
+
+namespace A171101.P11970870616796985589
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A299760 (3 * n + 2)).toNat * A171100 (3 * (n + 1))
+
+end
+
+end A171101.P11970870616796985589
+
+/-! ## A171101.P13756121063140030719
+
+`A171100(3*n+3)*A171157(A056213(n+1))`
+-/
+
+namespace A171101.P13756121063140030719
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171100 (3 * n + 3) * A171157 (A056213 (n + 1)).toNat
+
+end
+
+end A171101.P13756121063140030719
 
 /-!
 # A171106: Number of irreducible rational curves maximally tangent to a line.
@@ -2724,6 +2804,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A171131.P18275354366857396209
+
+/-!
+# A171132: The smallest exponent k such that the digit n appears at two adjacent places in the decimal representation of 2^k.
+
+The programs for A171132, there is no canonical definition to state claims against.
+-/
+
+/-! ## A171132.P3133002113595374300
+
+`A259091(n)%57`
+-/
+
+namespace A171132.P3133002113595374300
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A259091 n) 57
+
+end
+
+end A171132.P3133002113595374300
+
+/-! ## A171132.P16644954774501238122
+
+`A259091(∑{digits}[n, #])`
+-/
+
+namespace A171132.P16644954774501238122
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A259091 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A171132.P16644954774501238122
+
+/-! ## A171132.P17952799828677197693
+
+`A004182(A259091(n))`
+-/
+
+namespace A171132.P17952799828677197693
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004182 (A259091 n).toNat
+
+end
+
+end A171132.P17952799828677197693
 
 /-!
 # A171133: Primes in lunar arithmetic in base 6 written in base 6.

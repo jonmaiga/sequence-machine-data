@@ -6,6 +6,6036 @@ import SequenceMachineLib.Basic
 Sequences without a canonical program (provenance `undefined`), they can be referenced but not evaluated.
 -/
 
+/-- A312929: Coordination sequence Gal.6.550.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312929 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312929.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312934: Coordination sequence Gal.4.118.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312934 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312934.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312936: Coordination sequence Gal.6.386.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312936 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312936.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312937: Coordination sequence Gal.6.375.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312937 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312937.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312939: Coordination sequence Gal.6.315.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312939 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312939.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312940: Coordination sequence Gal.4.119.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312940 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312940.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312942: Coordination sequence Gal.6.544.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312942 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312942.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312945: Coordination sequence Gal.6.537.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312945 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312945.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312946: Coordination sequence Gal.6.536.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312946 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312946.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312947: Coordination sequence Gal.6.444.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312947 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312947.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312949: Coordination sequence Gal.6.443.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312949 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312949.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312951: Coordination sequence Gal.5.154.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312951 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312951.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312952: Coordination sequence Gal.5.196.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312952 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312952.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312953: Coordination sequence Gal.5.149.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312953 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312953.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312954: Coordination sequence Gal.6.365.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312954 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312954.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312955: Coordination sequence Gal.5.92.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312955 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312955.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312957: Coordination sequence Gal.6.501.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312957 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312957.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312958: Coordination sequence Gal.6.266.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312958 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312958.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312959: Coordination sequence Gal.6.465.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312959 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312959.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312962: Coordination sequence Gal.5.152.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312962 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312962.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312964: Coordination sequence Gal.6.73.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312964 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312964.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312965: Coordination sequence Gal.6.373.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312965 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312965.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312966: Coordination sequence Gal.6.392.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312966 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312966.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312967: Coordination sequence Gal.6.316.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312967 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312967.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312968: Coordination sequence Gal.6.315.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312968 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312968.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312970: Coordination sequence Gal.5.15.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312970 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312970.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312971: Coordination sequence Gal.4.84.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312971 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312971.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312972: Coordination sequence Gal.6.308.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312972 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312972.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312973: Coordination sequence Gal.6.307.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312973 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312973.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312977: Coordination sequence Gal.6.384.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312977 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312977.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312978: Coordination sequence Gal.6.381.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312978 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312978.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312984: Coordination sequence Gal.6.35.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312984 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312984.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312985: Coordination sequence Gal.6.566.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312985 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312985.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312986: Coordination sequence Gal.6.36.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312986 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312986.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312988: Coordination sequence Gal.5.158.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312988 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312988.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312989: Coordination sequence Gal.5.148.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312989 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312989.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312990: Coordination sequence Gal.5.263.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312990 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312990.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312991: Coordination sequence Gal.6.306.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312991 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312991.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312992: Coordination sequence Gal.6.29.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312992 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312992.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312996: Coordination sequence Gal.6.468.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312996 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312996.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312997: Coordination sequence Gal.6.497.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312997 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312997.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A312999: Coordination sequence Gal.6.22.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A312999 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A312999.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313000: Coordination sequence Gal.6.392.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313000 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313000.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313001: Coordination sequence Gal.6.553.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313001 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313001.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313002: Coordination sequence Gal.6.553.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313002 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313002.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313003: Coordination sequence Gal.6.392.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313003 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313003.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313004: Coordination sequence Gal.6.213.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313004 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313004.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313005: Coordination sequence Gal.5.252.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313005 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313005.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313006: Coordination sequence Gal.6.388.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313006 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313006.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313007: Coordination sequence Gal.6.458.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313007 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313007.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313008: Coordination sequence Gal.5.234.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313008 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313008.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313009: Coordination sequence Gal.6.30.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313009 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313009.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313010: Coordination sequence Gal.6.476.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313010 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313010.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313011: Coordination sequence Gal.6.465.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313011 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313011.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313012: Coordination sequence Gal.6.315.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313012 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313012.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313013: Coordination sequence Gal.6.301.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313013 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313013.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313014: Coordination sequence Gal.6.358.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313014 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313014.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313015: Coordination sequence Gal.6.365.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313015 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313015.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313016: Coordination sequence Gal.5.189.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313016 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313016.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313017: Coordination sequence Gal.5.192.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313017 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313017.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313018: Coordination sequence Gal.5.288.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313018 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313018.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313019: Coordination sequence Gal.6.445.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313019 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313019.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313020: Coordination sequence Gal.5.146.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313020 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313020.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313021: Coordination sequence Gal.6.386.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313021 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313021.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313022: Coordination sequence Gal.6.375.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313022 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313022.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313027: Coordination sequence Gal.6.311.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313027 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313027.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313028: Coordination sequence Gal.6.417.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313028 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313028.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313029: Coordination sequence Gal.6.416.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313029 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313029.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313030: Coordination sequence Gal.6.266.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313030 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313030.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313032: Coordination sequence Gal.5.248.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313032 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313032.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313034: Coordination sequence Gal.4.102.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313034 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313034.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313035: Coordination sequence Gal.6.583.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313035 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313035.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313036: Coordination sequence Gal.5.187.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313036 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313036.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313037: Coordination sequence Gal.6.446.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313037 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313037.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313038: Coordination sequence Gal.6.485.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313038 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313038.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313039: Coordination sequence Gal.5.216.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313039 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313039.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313041: Coordination sequence Gal.6.377.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313041 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313041.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313042: Coordination sequence Gal.5.194.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313042 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313042.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313043: Coordination sequence Gal.5.195.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313043 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313043.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313044: Coordination sequence Gal.6.257.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313044 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313044.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313047: Coordination sequence Gal.6.477.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313047 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313047.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313048: Coordination sequence Gal.6.485.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313048 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313048.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313049: Coordination sequence Gal.6.538.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313049 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313049.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313050: Coordination sequence Gal.6.213.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313050 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313050.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313052: Coordination sequence Gal.6.469.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313052 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313052.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313054: Coordination sequence Gal.6.318.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313054 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313054.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313055: Coordination sequence Gal.5.128.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313055 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313055.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313056: Coordination sequence Gal.6.466.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313056 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313056.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313058: Coordination sequence Gal.6.381.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313058 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313058.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313060: Coordination sequence Gal.6.458.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313060 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313060.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313061: Coordination sequence Gal.5.177.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313061 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313061.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313063: Coordination sequence Gal.6.488.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313063 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313063.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313065: Coordination sequence Gal.6.592.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313065 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313065.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313066: Coordination sequence Gal.6.591.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313066 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313066.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313067: Coordination sequence Gal.6.391.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313067 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313067.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313068: Coordination sequence Gal.5.262.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313068 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313068.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313069: Coordination sequence Gal.6.544.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313069 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313069.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313071: Coordination sequence Gal.5.205.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313071 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313071.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313073: Coordination sequence Gal.5.199.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313073 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313073.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313074: Coordination sequence Gal.5.152.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313074 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313074.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313075: Coordination sequence Gal.6.456.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313075 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313075.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313079: Coordination sequence Gal.6.380.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313079 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313079.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313080: Coordination sequence Gal.6.368.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313080 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313080.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313081: Coordination sequence Gal.6.267.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313081 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313081.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313082: Coordination sequence Gal.5.250.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313082 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313082.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313083: Coordination sequence Gal.6.309.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313083 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313083.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313084: Coordination sequence Gal.6.545.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313084 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313084.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313085: Coordination sequence Gal.6.554.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313085 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313085.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313086: Coordination sequence Gal.6.478.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313086 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313086.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313087: Coordination sequence Gal.6.310.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313087 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313087.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313091: Coordination sequence Gal.6.312.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313091 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313091.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313092: Coordination sequence Gal.5.125.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313092 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313092.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313093: Coordination sequence Gal.5.124.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313093 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313093.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313094: Coordination sequence Gal.6.313.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313094 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313094.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313095: Coordination sequence Gal.6.400.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313095 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313095.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313096: Coordination sequence Gal.6.399.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313096 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313096.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313098: Coordination sequence Gal.5.194.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313098 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313098.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313101: Coordination sequence Gal.3.34.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313101 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313101.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313102: Coordination sequence Gal.5.273.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313102 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313102.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313104: Coordination sequence Gal.3.24.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313104 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313104.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313105: Coordination sequence Gal.6.554.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313105 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313105.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313106: Coordination sequence Gal.5.261.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313106 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313106.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313107: Coordination sequence Gal.5.152.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313107 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313107.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313108: Coordination sequence Gal.5.246.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313108 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313108.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313109: Coordination sequence Gal.6.357.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313109 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313109.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313111: Coordination sequence Gal.6.448.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313111 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313111.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313112: Coordination sequence Gal.6.447.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313112 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313112.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313114: Coordination sequence Gal.4.110.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313114 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313114.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313120: Coordination sequence Gal.5.267.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313120 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313120.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313122: Coordination sequence Gal.6.314.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313122 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313122.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313123: Coordination sequence Gal.6.368.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313123 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313123.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313131: Coordination sequence Gal.5.93.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313131 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313131.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313132: Coordination sequence Gal.5.276.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313132 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313132.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313133: Coordination sequence Gal.4.125.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313133 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313133.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313134: Coordination sequence Gal.6.590.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313134 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313134.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313135: Coordination sequence Gal.6.368.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313135 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313135.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313138: Coordination sequence Gal.5.185.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313138 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313138.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313139: Coordination sequence Gal.5.184.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313139 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313139.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313140: Coordination sequence Gal.6.372.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313140 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313140.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313141: Coordination sequence Gal.5.266.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313141 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313141.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313142: Coordination sequence Gal.6.615.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313142 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313142.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313143: Coordination sequence Gal.5.128.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313143 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313143.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313146: Coordination sequence Gal.6.373.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313146 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313146.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313149: Coordination sequence Gal.6.570.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313149 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313149.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313150: Coordination sequence Gal.6.382.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313150 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313150.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313151: Coordination sequence Gal.6.382.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313151 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313151.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313156: Coordination sequence Gal.6.437.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313156 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313156.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313157: Coordination sequence Gal.4.91.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313157 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313157.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313158: Coordination sequence Gal.5.251.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313158 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313158.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313159: Coordination sequence Gal.6.295.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313159 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313159.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313161: Coordination sequence Gal.5.237.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313161 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313161.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313162: Coordination sequence Gal.4.120.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313162 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313162.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313164: Coordination sequence Gal.6.359.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313164 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313164.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313165: Coordination sequence Gal.6.190.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313165 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313165.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313166: Coordination sequence Gal.5.171.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313166 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313166.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313167: Coordination sequence Gal.6.418.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313167 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313167.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313168: Coordination sequence Gal.6.174.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313168 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313168.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313170: Coordination sequence Gal.5.125.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313170 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313170.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313171: Coordination sequence Gal.6.281.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313171 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313171.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313175: Coordination sequence Gal.6.280.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313175 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313175.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313176: Coordination sequence Gal.6.569.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313176 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313176.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313177: Coordination sequence Gal.6.510.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313177 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313177.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313178: Coordination sequence Gal.6.543.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313178 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313178.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313179: Coordination sequence Gal.3.38.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313179 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313179.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313180: Coordination sequence Gal.6.314.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313180 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313180.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313182: Coordination sequence Gal.5.221.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313182 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313182.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313183: Coordination sequence Gal.5.168.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313183 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313183.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313184: Coordination sequence Gal.6.28.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313184 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313184.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313185: Coordination sequence Gal.5.167.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313185 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313185.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313186: Coordination sequence Gal.6.426.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313186 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313186.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313187: Coordination sequence Gal.6.425.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313187 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313187.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313188: Coordination sequence Gal.6.285.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313188 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313188.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313189: Coordination sequence Gal.6.180.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313189 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313189.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313190: Coordination sequence Gal.6.164.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313190 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313190.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313191: Coordination sequence Gal.6.271.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313191 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313191.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313192: Coordination sequence Gal.6.449.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313192 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313192.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313194: Coordination sequence Gal.5.160.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313194 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313194.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313195: Coordination sequence Gal.6.401.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313195 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313195.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313196: Coordination sequence Gal.6.464.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313196 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313196.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313197: Coordination sequence Gal.6.455.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313197 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313197.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313198: Coordination sequence Gal.6.469.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313198 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313198.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313199: Coordination sequence Gal.6.541.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313199 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313199.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313200: Coordination sequence Gal.6.581.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313200 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313200.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313203: Coordination sequence Gal.5.188.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313203 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313203.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313204: Coordination sequence Gal.6.450.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313204 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313204.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313205: Coordination sequence Gal.6.384.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313205 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313205.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313206: Coordination sequence Gal.6.539.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313206 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313206.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313207: Coordination sequence Gal.5.202.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313207 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313207.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313208: Coordination sequence Gal.6.212.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313208 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313208.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313209: Coordination sequence Gal.6.211.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313209 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313209.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313210: Coordination sequence Gal.6.580.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313210 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313210.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313211: Coordination sequence Gal.6.77.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313211 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313211.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313214: Coordination sequence Gal.6.381.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313214 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313214.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313215: Coordination sequence Gal.6.558.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313215 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313215.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313217: Coordination sequence Gal.6.382.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313217 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313217.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313218: Coordination sequence Gal.6.573.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313218 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313218.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313219: Coordination sequence Gal.6.572.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313219 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313219.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313220: Coordination sequence Gal.6.428.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313220 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313220.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313221: Coordination sequence Gal.6.427.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313221 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313221.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313222: Coordination sequence Gal.6.456.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313222 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313222.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313223: Coordination sequence Gal.5.275.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313223 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313223.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313224: Coordination sequence Gal.5.228.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313224 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313224.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313225: Coordination sequence Gal.6.474.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313225 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313225.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313227: Coordination sequence Gal.5.201.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313227 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313227.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313230: Coordination sequence Gal.5.219.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313230 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313230.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313231: Coordination sequence Gal.5.224.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313231 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313231.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313233: Coordination sequence Gal.6.484.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313233 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313233.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313234: Coordination sequence Gal.6.495.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313234 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313234.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313235: Coordination sequence Gal.4.92.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313235 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313235.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313236: Coordination sequence Gal.5.186.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313236 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313236.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313238: Coordination sequence Gal.5.198.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313238 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313238.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313239: Coordination sequence Gal.6.467.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313239 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313239.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313240: Coordination sequence Gal.5.220.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313240 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313240.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313242: Coordination sequence Gal.4.107.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313242 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313242.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313243: Coordination sequence Gal.5.221.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313243 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313243.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313244: Coordination sequence Gal.6.361.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313244 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313244.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313245: Coordination sequence Gal.5.227.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313245 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313245.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313248: Coordination sequence Gal.6.494.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313248 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313248.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313249: Coordination sequence Gal.6.462.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313249 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313249.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313250: Coordination sequence Gal.6.367.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313250 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313250.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313252: Coordination sequence Gal.5.210.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313252 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313252.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313253: Coordination sequence Gal.5.212.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313253 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313253.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313254: Coordination sequence Gal.6.495.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313254 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313254.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313256: Coordination sequence Gal.6.319.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313256 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313256.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313260: Coordination sequence Gal.6.496.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313260 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313260.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313261: Coordination sequence Gal.6.482.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313261 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313261.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313263: Coordination sequence Gal.6.488.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313263 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313263.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313264: Coordination sequence Gal.5.216.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313264 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313264.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313266: Coordination sequence Gal.5.222.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313266 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313266.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313267: Coordination sequence Gal.6.496.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313267 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313267.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313269: Coordination sequence Gal.5.200.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313269 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313269.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313270: Coordination sequence Gal.6.440.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313270 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313270.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313271: Coordination sequence Gal.6.439.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313271 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313271.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313272: Coordination sequence Gal.6.503.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313272 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313272.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313274: Coordination sequence Gal.5.269.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313274 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313274.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313275: Coordination sequence Gal.6.559.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313275 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313275.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313277: Coordination sequence Gal.5.218.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313277 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313277.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313278: Coordination sequence Gal.6.319.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313278 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313278.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313279: Coordination sequence Gal.5.229.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313279 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313279.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313282: Coordination sequence Gal.6.491.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313282 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313282.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313285: Coordination sequence Gal.6.473.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313285 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313285.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313286: Coordination sequence Gal.6.463.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313286 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313286.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313287: Coordination sequence Gal.6.442.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313287 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313287.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313288: Coordination sequence Gal.6.441.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313288 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313288.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313291: Coordination sequence Gal.4.101.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313291 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313291.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313294: Coordination sequence Gal.6.483.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313294 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313294.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313298: Coordination sequence Gal.6.499.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313298 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313298.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313299: Coordination sequence Gal.6.500.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313299 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313299.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313301: Coordination sequence Gal.5.80.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313301 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313301.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313302: Coordination sequence Gal.6.244.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313302 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313302.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313303: Coordination sequence Gal.6.148.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313303 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313303.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313304: Coordination sequence Gal.6.141.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313304 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313304.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313305: Coordination sequence Gal.6.239.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313305 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313305.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313306: Coordination sequence Gal.6.521.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313306 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313306.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313308: Coordination sequence Gal.5.120.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313308 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313308.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313312: Coordination sequence Gal.6.574.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313312 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313312.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313314: Coordination sequence Gal.6.585.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313314 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313314.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313315: Coordination sequence Gal.5.272.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313315 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313315.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313319: Coordination sequence Gal.6.424.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313319 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313319.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313320: Coordination sequence Gal.6.407.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313320 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313320.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313323: Coordination sequence Gal.6.409.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313323 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313323.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313324: Coordination sequence Gal.6.408.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313324 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313324.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313325: Coordination sequence Gal.5.228.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313325 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313325.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313326: Coordination sequence Gal.6.540.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313326 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313326.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313329: Coordination sequence Gal.6.410.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313329 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313329.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313330: Coordination sequence Gal.5.225.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313330 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313330.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313332: Coordination sequence Gal.6.268.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313332 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313332.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313333: Coordination sequence Gal.6.452.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313333 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313333.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313334: Coordination sequence Gal.6.453.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313334 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313334.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313336: Coordination sequence Gal.6.557.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313336 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313336.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313337: Coordination sequence Gal.6.571.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313337 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313337.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313338: Coordination sequence Gal.6.75.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313338 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313338.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313339: Coordination sequence Gal.6.451.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313339 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313339.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313340: Coordination sequence Gal.4.97.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313340 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313340.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313341: Coordination sequence Gal.6.576.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313341 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313341.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313342: Coordination sequence Gal.6.575.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313342 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313342.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313343: Coordination sequence Gal.6.500.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313343 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313343.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313345: Coordination sequence Gal.5.226.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313345 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313345.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313346: Coordination sequence Gal.6.470.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313346 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313346.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313347: Coordination sequence Gal.6.578.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313347 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313347.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313348: Coordination sequence Gal.6.489.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313348 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313348.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313349: Coordination sequence Gal.6.577.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313349 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313349.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313350: Coordination sequence Gal.5.209.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313350 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313350.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313351: Coordination sequence Gal.6.490.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313351 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313351.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313353: Coordination sequence Gal.6.451.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313353 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313353.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313354: Coordination sequence Gal.6.586.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313354 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313354.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313356: Coordination sequence Gal.6.453.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313356 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313356.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313358: Coordination sequence Gal.5.274.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313358 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313358.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313360: Coordination sequence Gal.6.612.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313360 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313360.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313361: Coordination sequence Gal.6.613.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313361 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313361.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313362: Coordination sequence Gal.6.82.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313362 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313362.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313363: Coordination sequence Gal.6.89.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313363 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313363.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313364: Coordination sequence Gal.6.614.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313364 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313364.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313365: Coordination sequence Gal.4.131.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313365 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313365.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313367: Coordination sequence Gal.6.54.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313367 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313367.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313369: Coordination sequence Gal.6.29.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313369 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313369.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313371: Coordination sequence Gal.6.21.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313371 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313371.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313372: Coordination sequence Gal.6.541.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313372 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313372.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313373: Coordination sequence Gal.5.154.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313373 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313373.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313377: Coordination sequence Gal.6.113.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313377 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313377.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313378: Coordination sequence Gal.6.89.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313378 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313378.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313380: Coordination sequence Gal.6.68.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313380 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313380.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313381: Coordination sequence Gal.5.211.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313381 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313381.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313382: Coordination sequence Gal.4.130.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313382 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313382.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313383: Coordination sequence Gal.6.85.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313383 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313383.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313384: Coordination sequence Gal.6.18.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313384 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313384.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313385: Coordination sequence Gal.6.498.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313385 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313385.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313386: Coordination sequence Gal.6.17.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313386 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313386.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313387: Coordination sequence Gal.6.443.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313387 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313387.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313388: Coordination sequence Gal.6.55.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313388 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313388.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313389: Coordination sequence Gal.6.497.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313389 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313389.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313390: Coordination sequence Gal.6.416.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313390 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313390.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313391: Coordination sequence Gal.6.399.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313391 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313391.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313392: Coordination sequence Gal.6.447.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313392 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313392.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313393: Coordination sequence Gal.5.184.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313393 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313393.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313394: Coordination sequence Gal.6.30.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313394 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313394.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313395: Coordination sequence Gal.6.56.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313395 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313395.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313396: Coordination sequence Gal.6.559.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313396 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313396.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313397: Coordination sequence Gal.6.517.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313397 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313397.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313398: Coordination sequence Gal.6.532.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313398 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313398.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313399: Coordination sequence Gal.6.444.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313399 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313399.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313400: Coordination sequence Gal.5.245.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313400 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313400.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313401: Coordination sequence Gal.6.533.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313401 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313401.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313403: Coordination sequence Gal.6.421.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313403 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313403.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313404: Coordination sequence Gal.6.535.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313404 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313404.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313405: Coordination sequence Gal.6.404.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313405 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313405.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313407: Coordination sequence Gal.6.448.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313407 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313407.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313408: Coordination sequence Gal.6.400.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313408 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313408.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313409: Coordination sequence Gal.5.185.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313409 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313409.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313410: Coordination sequence Gal.6.73.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313410 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313410.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313411: Coordination sequence Gal.6.539.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313411 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313411.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313412: Coordination sequence Gal.4.115.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313412 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313412.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313413: Coordination sequence Gal.5.242.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313413 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313413.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313414: Coordination sequence Gal.6.543.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313414 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313414.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313415: Coordination sequence Gal.6.469.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313415 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313415.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313418: Coordination sequence Gal.6.485.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313418 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313418.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313419: Coordination sequence Gal.6.488.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313419 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313419.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313420: Coordination sequence Gal.6.30.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313420 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313420.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313423: Coordination sequence Gal.6.611.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313423 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313423.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313424: Coordination sequence Gal.6.610.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313424 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313424.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313425: Coordination sequence Gal.5.224.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313425 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313425.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313426: Coordination sequence Gal.5.220.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313426 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313426.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313427: Coordination sequence Gal.6.212.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313427 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313427.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313428: Coordination sequence Gal.6.211.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313428 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313428.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313431: Coordination sequence Gal.6.478.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313431 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313431.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313432: Coordination sequence Gal.5.168.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313432 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313432.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313433: Coordination sequence Gal.6.295.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313433 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313433.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313434: Coordination sequence Gal.6.281.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313434 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313434.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313435: Coordination sequence Gal.6.190.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313435 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313435.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313436: Coordination sequence Gal.6.174.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313436 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313436.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313437: Coordination sequence Gal.6.565.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313437 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313437.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313438: Coordination sequence Gal.5.229.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313438 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313438.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313439: Coordination sequence Gal.4.110.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313439 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313439.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313440: Coordination sequence Gal.5.259.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313440 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313440.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313441: Coordination sequence Gal.6.452.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313441 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313441.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313443: Coordination sequence Gal.6.381.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313443 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313443.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313445: Coordination sequence Gal.6.559.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313445 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313445.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313446: Coordination sequence Gal.5.204.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313446 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313446.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313447: Coordination sequence Gal.4.127.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313447 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313447.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313449: Coordination sequence Gal.6.319.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313449 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313449.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313452: Coordination sequence Gal.6.17.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313452 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313452.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313453: Coordination sequence Gal.6.55.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313453 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313453.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313454: Coordination sequence Gal.6.371.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313454 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313454.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313455: Coordination sequence Gal.5.285.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313455 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313455.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313456: Coordination sequence Gal.6.307.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313456 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313456.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313457: Coordination sequence Gal.6.445.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313457 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313457.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313458: Coordination sequence Gal.6.444.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313458 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313458.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313459: Coordination sequence Gal.6.19.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313459 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313459.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313460: Coordination sequence Gal.5.187.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313460 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313460.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313461: Coordination sequence Gal.6.446.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313461 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313461.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313462: Coordination sequence Gal.6.308.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313462 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313462.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313463: Coordination sequence Gal.6.448.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313463 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313463.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313465: Coordination sequence Gal.6.400.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313465 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313465.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313466: Coordination sequence Gal.5.185.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313466 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313466.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313467: Coordination sequence Gal.5.224.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313467 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313467.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313469: Coordination sequence Gal.6.85.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313469 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313469.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313470: Coordination sequence Gal.6.311.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313470 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313470.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313471: Coordination sequence Gal.5.286.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313471 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313471.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313472: Coordination sequence Gal.6.308.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313472 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313472.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313473: Coordination sequence Gal.6.460.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313473 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313473.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313478: Coordination sequence Gal.6.531.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313478 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313478.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313479: Coordination sequence Gal.6.309.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313479 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313479.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313481: Coordination sequence Gal.6.257.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313481 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313481.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313482: Coordination sequence Gal.6.443.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313482 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313482.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313483: Coordination sequence Gal.5.171.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313483 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313483.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313484: Coordination sequence Gal.6.418.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313484 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313484.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313486: Coordination sequence Gal.6.310.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313486 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313486.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313488: Coordination sequence Gal.6.312.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313488 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313488.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313489: Coordination sequence Gal.6.609.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313489 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313489.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313490: Coordination sequence Gal.5.124.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313490 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313490.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313491: Coordination sequence Gal.6.313.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313491 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313491.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313492: Coordination sequence Gal.6.307.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313492 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313492.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313493: Coordination sequence Gal.6.454.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313493 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313493.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313495: Coordination sequence Gal.5.240.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313495 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313495.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313496: Coordination sequence Gal.6.437.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313496 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313496.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313497: Coordination sequence Gal.6.285.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313497 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313497.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313499: Coordination sequence Gal.6.449.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313499 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313499.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313500: Coordination sequence Gal.6.455.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313500 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313500.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313501: Coordination sequence Gal.4.91.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313501 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313501.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313502: Coordination sequence Gal.6.447.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313502 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313502.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313503: Coordination sequence Gal.5.178.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313503 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313503.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313504: Coordination sequence Gal.6.180.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313504 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313504.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313505: Coordination sequence Gal.6.164.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313505 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313505.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313507: Coordination sequence Gal.6.271.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313507 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313507.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313508: Coordination sequence Gal.5.160.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313508 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313508.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313509: Coordination sequence Gal.6.401.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313509 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313509.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313511: Coordination sequence Gal.5.188.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313511 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313511.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313512: Coordination sequence Gal.6.450.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313512 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313512.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313513: Coordination sequence Gal.6.28.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313513 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313513.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313516: Coordination sequence Gal.6.416.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313516 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313516.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313517: Coordination sequence Gal.6.479.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313517 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313517.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313518: Coordination sequence Gal.6.399.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313518 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313518.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313520: Coordination sequence Gal.6.57.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313520 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313520.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313521: Coordination sequence Gal.4.102.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313521 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313521.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313522: Coordination sequence Gal.5.184.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313522 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313522.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313523: Coordination sequence Gal.6.502.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313523 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313523.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313526: Coordination sequence Gal.6.268.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313526 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313526.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313527: Coordination sequence Gal.4.92.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313527 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313527.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313528: Coordination sequence Gal.5.186.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313528 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313528.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313529: Coordination sequence Gal.5.218.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313529 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313529.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313530: Coordination sequence Gal.6.455.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313530 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313530.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313531: Coordination sequence Gal.6.521.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313531 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313531.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313532: Coordination sequence Gal.6.479.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313532 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313532.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313535: Coordination sequence Gal.5.123.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313535 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313535.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313536: Coordination sequence Gal.6.296.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313536 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313536.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313539: Coordination sequence Gal.6.580.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313539 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313539.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313541: Coordination sequence Gal.6.476.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313541 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313541.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313542: Coordination sequence Gal.6.574.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313542 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313542.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313544: Coordination sequence Gal.5.272.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313544 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313544.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313547: Coordination sequence Gal.6.473.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313547 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313547.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313548: Coordination sequence Gal.5.269.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313548 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313548.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313549: Coordination sequence Gal.5.80.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313549 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313549.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313550: Coordination sequence Gal.6.191.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313550 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313550.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313551: Coordination sequence Gal.6.424.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313551 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313551.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313552: Coordination sequence Gal.6.244.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313552 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313552.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313553: Coordination sequence Gal.6.148.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313553 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313553.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313554: Coordination sequence Gal.6.141.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313554 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313554.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313555: Coordination sequence Gal.6.239.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313555 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313555.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313557: Coordination sequence Gal.5.75.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313557 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313557.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313558: Coordination sequence Gal.6.175.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313558 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313558.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313559: Coordination sequence Gal.6.433.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313559 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313559.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313562: Coordination sequence Gal.5.120.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313562 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313562.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313563: Coordination sequence Gal.6.282.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313563 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313563.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313564: Coordination sequence Gal.6.407.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313564 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313564.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313566: Coordination sequence Gal.6.561.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313566 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313566.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313567: Coordination sequence Gal.4.96.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313567 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313567.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313570: Coordination sequence Gal.4.88.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313570 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313570.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313571: Coordination sequence Gal.5.169.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313571 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313571.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313573: Coordination sequence Gal.4.97.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313573 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313573.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313574: Coordination sequence Gal.6.495.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313574 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313574.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313576: Coordination sequence Gal.6.451.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313576 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313576.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313577: Coordination sequence Gal.4.97.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313577 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313577.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313578: Coordination sequence Gal.5.210.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313578 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313578.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313579: Coordination sequence Gal.6.494.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313579 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313579.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313581: Coordination sequence Gal.4.57.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313581 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313581.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313582: Coordination sequence Gal.4.107.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313582 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313582.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313584: Coordination sequence Gal.6.491.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313584 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313584.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313585: Coordination sequence Gal.4.124.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313585 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313585.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313586: Coordination sequence Gal.6.484.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313586 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313586.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313587: Coordination sequence Gal.6.484.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313587 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313587.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313588: Coordination sequence Gal.5.271.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313588 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313588.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313590: Coordination sequence Gal.6.493.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313590 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313590.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313593: Coordination sequence Gal.6.564.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313593 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313593.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313594: Coordination sequence Gal.6.467.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313594 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313594.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313596: Coordination sequence Gal.5.216.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313596 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313596.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313597: Coordination sequence Gal.6.523.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313597 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313597.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313598: Coordination sequence Gal.6.522.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313598 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313598.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313599: Coordination sequence Gal.5.258.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313599 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313599.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313600: Coordination sequence Gal.6.472.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313600 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313600.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313601: Coordination sequence Gal.5.225.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313601 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313601.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313602: Coordination sequence Gal.5.323.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313602 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313602.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313603: Coordination sequence Gal.5.176.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313603 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313603.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313604: Coordination sequence Gal.5.167.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313604 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313604.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313605: Coordination sequence Gal.5.200.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313605 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313605.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313606: Coordination sequence Gal.6.294.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313606 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313606.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313607: Coordination sequence Gal.6.280.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313607 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313607.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313608: Coordination sequence Gal.6.189.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313608 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313608.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313609: Coordination sequence Gal.6.173.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313609 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313609.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313612: Coordination sequence Gal.6.268.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313612 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313612.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313616: Coordination sequence Gal.4.57.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313616 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313616.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313617: Coordination sequence Gal.6.573.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313617 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313617.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313618: Coordination sequence Gal.5.152.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313618 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313618.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313621: Coordination sequence Gal.6.482.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313621 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313621.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313624: Coordination sequence Gal.6.382.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313624 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313624.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313625: Coordination sequence Gal.6.373.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313625 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313625.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313626: Coordination sequence Gal.6.486.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313626 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313626.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313627: Coordination sequence Gal.6.336.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313627 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313627.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313628: Coordination sequence Gal.6.335.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313628 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313628.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313629: Coordination sequence Gal.6.75.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313629 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313629.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313630: Coordination sequence Gal.5.201.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313630 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313630.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313631: Coordination sequence Gal.5.221.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313631 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313631.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313632: Coordination sequence Gal.5.212.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313632 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313632.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313633: Coordination sequence Gal.6.488.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313633 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313633.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313634: Coordination sequence Gal.6.587.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313634 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313634.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313636: Coordination sequence Gal.6.382.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313636 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313636.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313637: Coordination sequence Gal.6.495.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313637 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313637.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313638: Coordination sequence Gal.4.79.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313638 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313638.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313640: Coordination sequence Gal.6.496.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313640 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313640.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313641: Coordination sequence Gal.3.56.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313641 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313641.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313642: Coordination sequence Gal.6.440.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313642 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313642.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313643: Coordination sequence Gal.6.439.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313643 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313643.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313644: Coordination sequence Gal.6.451.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313644 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313644.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313645: Coordination sequence Gal.6.482.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313645 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313645.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313647: Coordination sequence Gal.5.222.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313647 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313647.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313648: Coordination sequence Gal.6.496.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313648 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313648.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313649: Coordination sequence Gal.5.222.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313649 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313649.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313650: Coordination sequence Gal.4.107.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313650 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313650.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313651: Coordination sequence Gal.6.486.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313651 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313651.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313652: Coordination sequence Gal.6.374.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313652 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313652.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313653: Coordination sequence Gal.6.601.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313653 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313653.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313656: Coordination sequence Gal.6.503.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313656 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313656.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313657: Coordination sequence Gal.6.601.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313657 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313657.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313659: Coordination sequence Gal.6.493.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313659 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313659.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313661: Coordination sequence Gal.6.602.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313661 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313661.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313662: Coordination sequence Gal.5.202.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313662 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313662.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313663: Coordination sequence Gal.5.296.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313663 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313663.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313664: Coordination sequence Gal.4.151.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313664 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313664.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313669: Coordination sequence Gal.5.285.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313669 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313669.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313670: Coordination sequence Gal.6.611.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313670 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313670.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313671: Coordination sequence Gal.6.615.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313671 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313671.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313672: Coordination sequence Gal.6.499.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313672 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313672.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313673: Coordination sequence Gal.6.526.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313673 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313673.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313675: Coordination sequence Gal.6.526.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313675 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313675.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313678: Coordination sequence Gal.6.610.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313678 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313678.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313679: Coordination sequence Gal.5.210.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313679 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313679.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313686: Coordination sequence Gal.6.314.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313686 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313686.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313690: Coordination sequence Gal.6.426.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313690 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313690.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313691: Coordination sequence Gal.6.425.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313691 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313691.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313695: Coordination sequence Gal.5.198.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313695 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313695.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313699: Coordination sequence Gal.5.212.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313699 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313699.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313700: Coordination sequence Gal.6.573.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313700 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313700.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313701: Coordination sequence Gal.5.203.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313701 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313701.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313705: Coordination sequence Gal.6.452.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313705 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313705.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313706: Coordination sequence Gal.6.607.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313706 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313706.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313708: Coordination sequence Gal.6.608.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313708 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313708.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313709: Coordination sequence Gal.6.453.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313709 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313709.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313710: Coordination sequence Gal.5.145.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313710 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313710.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313713: Coordination sequence Gal.6.608.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313713 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313713.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313714: Coordination sequence Gal.6.607.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313714 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313714.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313716: Coordination sequence Gal.5.128.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313716 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313716.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313723: Coordination sequence Gal.6.462.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313723 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313723.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313724: Coordination sequence Gal.6.472.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313724 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313724.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313725: Coordination sequence Gal.6.484.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313725 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313725.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313727: Coordination sequence Gal.6.525.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313727 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313727.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313728: Coordination sequence Gal.6.524.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313728 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313728.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313731: Coordination sequence Gal.6.409.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313731 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313731.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313732: Coordination sequence Gal.6.408.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313732 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313732.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313733: Coordination sequence Gal.5.221.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313733 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313733.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313734: Coordination sequence Gal.6.362.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313734 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313734.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313735: Coordination sequence Gal.6.646.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313735 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313735.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313741: Coordination sequence Gal.6.495.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313741 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313741.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313742: Coordination sequence Gal.6.496.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313742 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313742.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313743: Coordination sequence Gal.6.587.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313743 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313743.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313748: Coordination sequence Gal.5.226.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313748 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313748.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313749: Coordination sequence Gal.5.222.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313749 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313749.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313750: Coordination sequence Gal.5.260.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313750 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313750.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313751: Coordination sequence Gal.6.496.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313751 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313751.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313755: Coordination sequence Gal.3.37.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313755 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313755.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313756: Coordination sequence Gal.6.603.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313756 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313756.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313757: Coordination sequence Gal.5.332.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313757 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313757.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313758: Coordination sequence Gal.6.602.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313758 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313758.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313759: Coordination sequence Gal.6.576.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313759 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313759.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313760: Coordination sequence Gal.6.575.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313760 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313760.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313761: Coordination sequence Gal.6.495.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313761 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313761.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313762: Coordination sequence Gal.6.571.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313762 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313762.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313763: Coordination sequence Gal.5.281.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313763 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313763.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313765: Coordination sequence Gal.6.594.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313765 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313765.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313766: Coordination sequence Gal.6.470.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313766 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313766.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313767: Coordination sequence Gal.5.324.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313767 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313767.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313771: Coordination sequence Gal.6.604.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313771 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313771.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313775: Coordination sequence Gal.5.329.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313775 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313775.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313777: Coordination sequence Gal.6.441.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313777 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313777.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313783: Coordination sequence Gal.6.500.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313783 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313783.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313784: Coordination sequence Gal.6.594.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313784 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313784.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313785: Coordination sequence Gal.6.604.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313785 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313785.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313787: Coordination sequence Gal.6.369.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313787 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313787.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313790: Coordination sequence Gal.4.101.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313790 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313790.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313792: Coordination sequence Gal.6.369.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313792 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313792.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313797: Coordination sequence Gal.4.103.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313797 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313797.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313798: Coordination sequence Gal.5.209.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313798 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313798.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313800: Coordination sequence Gal.6.483.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313800 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313800.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313804: Coordination sequence Gal.5.214.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313804 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313804.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313805: Coordination sequence Gal.6.487.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313805 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313805.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313806: Coordination sequence Gal.5.296.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313806 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313806.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313807: Coordination sequence Gal.4.151.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313807 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313807.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313808: Coordination sequence Gal.6.584.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313808 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313808.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313809: Coordination sequence Gal.6.595.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313809 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313809.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313810: Coordination sequence Gal.6.660.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313810 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313810.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313813: Coordination sequence Gal.5.309.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313813 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313813.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313815: Coordination sequence Gal.5.144.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313815 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313815.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313816: Coordination sequence Gal.6.663.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313816 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313816.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313817: Coordination sequence Gal.5.215.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313817 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313817.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313818: Coordination sequence Gal.6.579.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313818 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313818.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313819: Coordination sequence Gal.6.571.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313819 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313819.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313820: Coordination sequence Gal.6.500.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313820 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313820.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313821: Coordination sequence Gal.6.579.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313821 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313821.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313822: Coordination sequence Gal.6.428.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313822 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313822.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313823: Coordination sequence Gal.6.427.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313823 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313823.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313828: Coordination sequence Gal.6.482.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313828 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313828.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313830: Coordination sequence Gal.4.79.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313830 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313830.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313832: Coordination sequence Gal.5.215.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313832 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313832.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313838: Coordination sequence Gal.6.649.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313838 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313838.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313839: Coordination sequence Gal.6.670.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313839 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313839.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313840: Coordination sequence Gal.6.646.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313840 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313840.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313841: Coordination sequence Gal.5.314.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313841 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313841.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313843: Coordination sequence Gal.5.330.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313843 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313843.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313844: Coordination sequence Gal.5.296.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313844 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313844.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313847: Coordination sequence Gal.6.648.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313847 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313847.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313848: Coordination sequence Gal.6.584.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313848 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313848.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313850: Coordination sequence Gal.6.411.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313850 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313850.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313851: Coordination sequence Gal.6.410.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313851 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313851.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313852: Coordination sequence Gal.6.463.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313852 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313852.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313856: Coordination sequence Gal.6.482.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313856 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313856.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313857: Coordination sequence Gal.6.212.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313857 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313857.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313858: Coordination sequence Gal.6.211.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313858 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313858.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313861: Coordination sequence Gal.6.486.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313861 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313861.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313863: Coordination sequence Gal.5.209.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313863 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313863.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313864: Coordination sequence Gal.5.332.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313864 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313864.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313865: Coordination sequence Gal.6.598.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313865 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313865.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313866: Coordination sequence Gal.6.578.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313866 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313866.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313867: Coordination sequence Gal.6.577.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313867 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313867.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313868: Coordination sequence Gal.4.150.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313868 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313868.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313870: Coordination sequence Gal.6.336.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313870 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313870.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313871: Coordination sequence Gal.6.335.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313871 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313871.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313877: Coordination sequence Gal.6.646.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313877 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313877.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313880: Coordination sequence Gal.5.296.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313880 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313880.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313881: Coordination sequence Gal.3.56.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313881 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313881.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313882: Coordination sequence Gal.5.331.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313882 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313882.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313883: Coordination sequence Gal.6.490.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313883 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313883.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313896: Coordination sequence Gal.6.364.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313896 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313896.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313897: Coordination sequence Gal.4.104.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313897 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313897.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313901: Coordination sequence Gal.6.362.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313901 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313901.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313902: Coordination sequence Gal.5.144.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313902 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313902.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313903: Coordination sequence Gal.5.274.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313903 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313903.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313904: Coordination sequence Gal.5.323.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313904 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313904.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313910: Coordination sequence Gal.5.278.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313910 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313910.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313911: Coordination sequence Gal.5.277.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313911 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313911.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313914: Coordination sequence Gal.6.364.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313914 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313914.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313917: Coordination sequence Gal.5.145.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313917 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313917.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313919: Coordination sequence Gal.6.630.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313919 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313919.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313920: Coordination sequence Gal.6.656.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313920 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313920.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313925: Coordination sequence Gal.6.630.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313925 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313925.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313931: Coordination sequence Gal.6.629.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313931 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313931.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313934: Coordination sequence Gal.5.307.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313934 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313934.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313936: Coordination sequence Gal.6.668.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313936 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313936.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313941: Coordination sequence Gal.4.151.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313941 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313941.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313942: Coordination sequence Gal.5.324.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313942 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313942.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313943: Coordination sequence Gal.5.330.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313943 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313943.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313944: Coordination sequence Gal.4.150.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313944 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313944.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313945: Coordination sequence Gal.5.329.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313945 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313945.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313946: Coordination sequence Gal.5.283.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313946 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313946.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313947: Coordination sequence Gal.5.284.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313947 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313947.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313948: Coordination sequence Gal.5.326.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313948 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313948.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313949: Coordination sequence Gal.6.490.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313949 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313949.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313950: Coordination sequence Gal.6.656.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313950 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313950.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313953: Coordination sequence Gal.6.486.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313953 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313953.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313958: Coordination sequence Gal.6.657.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313958 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313958.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313959: Coordination sequence Gal.5.311.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313959 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313959.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313960: Coordination sequence Gal.6.660.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313960 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313960.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313963: Coordination sequence Gal.3.56.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313963 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313963.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313964: Coordination sequence Gal.6.672.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313964 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313964.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313968: Coordination sequence Gal.5.283.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313968 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313968.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313970: Coordination sequence Gal.5.318.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313970 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313970.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313971: Coordination sequence Gal.6.663.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313971 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313971.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313972: Coordination sequence Gal.6.664.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313972 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313972.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313973: Coordination sequence Gal.6.671.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313973 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313973.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313974: Coordination sequence Gal.6.370.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313974 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313974.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313976: Coordination sequence Gal.6.663.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313976 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313976.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313977: Coordination sequence Gal.5.328.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313977 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313977.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313980: Coordination sequence Gal.6.655.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313980 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313980.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313983: Coordination sequence Gal.5.280.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313983 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313983.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313984: Coordination sequence Gal.5.279.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313984 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313984.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313985: Coordination sequence Gal.6.655.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313985 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313985.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313987: Coordination sequence Gal.6.593.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313987 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313987.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313988: Coordination sequence Gal.5.327.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313988 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313988.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313989: Coordination sequence Gal.5.331.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313989 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313989.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313991: Coordination sequence Gal.6.671.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313991 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313991.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313994: Coordination sequence Gal.6.557.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313994 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313994.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313995: Coordination sequence Gal.6.470.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313995 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313995.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313996: Coordination sequence Gal.5.198.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313996 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313996.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313997: Coordination sequence Gal.5.220.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313997 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313997.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313998: Coordination sequence Gal.6.75.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313998 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313998.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A313999: Coordination sequence Gal.5.274.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A313999 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A313999.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314000: Coordination sequence Gal.6.670.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314000 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314000.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314001: Coordination sequence Gal.5.330.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314001 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314001.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314002: Coordination sequence Gal.5.286.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314002 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314002.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314003: Coordination sequence Gal.6.611.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314003 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314003.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314004: Coordination sequence Gal.6.609.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314004 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314004.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314005: Coordination sequence Gal.6.610.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314005 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314005.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314006: Coordination sequence Gal.6.523.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314006 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314006.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314007: Coordination sequence Gal.6.522.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314007 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314007.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314008: Coordination sequence Gal.6.576.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314008 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314008.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314009: Coordination sequence Gal.6.575.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314009 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314009.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314010: Coordination sequence Gal.6.426.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314010 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314010.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314011: Coordination sequence Gal.6.425.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314011 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314011.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314012: Coordination sequence Gal.6.409.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314012 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314012.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314013: Coordination sequence Gal.6.408.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314013 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314013.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314014: Coordination sequence Gal.6.462.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314014 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314014.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314016: Coordination sequence Gal.6.595.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314016 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314016.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314017: Coordination sequence Gal.5.278.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314017 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314017.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314018: Coordination sequence Gal.5.277.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314018 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314018.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314023: Coordination sequence Gal.6.463.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314023 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314023.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314030: Coordination sequence Gal.4.104.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314030 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314030.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314033: Coordination sequence Gal.6.494.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314033 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314033.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314035: Coordination sequence Gal.6.499.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314035 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314035.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314036: Coordination sequence Gal.4.103.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314036 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314036.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314037: Coordination sequence Gal.5.209.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314037 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314037.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314041: Coordination sequence Gal.6.646.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314041 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314041.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314042: Coordination sequence Gal.6.649.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314042 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314042.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314045: Coordination sequence Gal.6.648.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314045 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314045.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314046: Coordination sequence Gal.5.309.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314046 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314046.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314050: Coordination sequence Gal.6.500.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314050 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314050.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314053: Coordination sequence Gal.5.311.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314053 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314053.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314058: Coordination sequence Gal.6.648.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314058 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314058.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314062: Coordination sequence Gal.5.331.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314062 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314062.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314063: Coordination sequence Gal.6.672.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314063 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314063.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314064: Coordination sequence Gal.6.673.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314064 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314064.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314073: Coordination sequence Gal.6.489.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314073 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314073.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314075: Coordination sequence Gal.5.315.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314075 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314075.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314076: Coordination sequence Gal.5.324.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314076 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314076.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314077: Coordination sequence Gal.6.630.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314077 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314077.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314079: Coordination sequence Gal.6.659.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314079 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314079.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314081: Coordination sequence Gal.6.463.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314081 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314081.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314082: Coordination sequence Gal.6.440.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314082 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314082.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314083: Coordination sequence Gal.6.439.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314083 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314083.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314084: Coordination sequence Gal.6.491.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314084 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314084.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314101: Coordination sequence Gal.4.101.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314101 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314101.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314102: Coordination sequence Gal.5.214.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314102 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314102.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314103: Coordination sequence Gal.5.212.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314103 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314103.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314104: Coordination sequence Gal.5.297.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314104 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314104.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314105: Coordination sequence Gal.6.369.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314105 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314105.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314113: Coordination sequence Gal.6.369.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314113 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314113.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314114: Coordination sequence Gal.6.648.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314114 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314114.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314119: Coordination sequence Gal.6.489.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314119 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314119.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314122: Coordination sequence Gal.5.311.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314122 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314122.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314126: Coordination sequence Gal.5.315.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314126 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314126.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314128: Coordination sequence Gal.5.315.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314128 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314128.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314131: Coordination sequence Gal.6.483.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314131 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314131.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314132: Coordination sequence Gal.6.660.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314132 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314132.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314136: Coordination sequence Gal.5.325.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314136 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314136.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314137: Coordination sequence Gal.5.314.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314137 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314137.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314138: Coordination sequence Gal.6.663.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314138 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314138.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314139: Coordination sequence Gal.6.671.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314139 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314139.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314143: Coordination sequence Gal.6.490.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314143 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314143.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314147: Coordination sequence Gal.6.651.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314147 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314147.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314150: Coordination sequence Gal.3.58.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314150 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314150.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314152: Coordination sequence Gal.6.645.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314152 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314152.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314153: Coordination sequence Gal.6.487.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314153 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314153.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314154: Coordination sequence Gal.6.673.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314154 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314154.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314155: Coordination sequence Gal.6.660.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314155 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314155.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314158: Coordination sequence Gal.5.297.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314158 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314158.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314162: Coordination sequence Gal.5.298.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314162 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314162.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314166: Coordination sequence Gal.6.629.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314166 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314166.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314170: Coordination sequence Gal.6.632.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314170 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314170.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314171: Coordination sequence Gal.6.664.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314171 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314171.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314173: Coordination sequence Gal.5.319.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314173 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314173.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314174: Coordination sequence Gal.6.662.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314174 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314174.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314175: Coordination sequence Gal.4.147.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314175 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314175.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314177: Coordination sequence Gal.5.317.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314177 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314177.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314178: Coordination sequence Gal.6.653.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314178 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314178.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314180: Coordination sequence Gal.6.645.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314180 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314180.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314181: Coordination sequence Gal.5.328.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314181 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314181.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314183: Coordination sequence Gal.6.664.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314183 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314183.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314184: Coordination sequence Gal.5.318.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314184 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314184.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314187: Coordination sequence Gal.6.487.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314187 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314187.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314195: Coordination sequence Gal.6.645.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314195 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314195.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314196: Coordination sequence Gal.5.298.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314196 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314196.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314197: Coordination sequence Gal.5.307.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314197 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314197.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314199: Coordination sequence Gal.5.327.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314199 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314199.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314200: Coordination sequence Gal.4.147.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314200 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314200.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314206: Coordination sequence Gal.6.483.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314206 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314206.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314207: Coordination sequence Gal.5.325.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314207 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314207.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314212: Coordination sequence Gal.6.664.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314212 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314212.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314213: Coordination sequence Gal.6.630.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314213 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314213.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314214: Coordination sequence Gal.6.629.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314214 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314214.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314215: Coordination sequence Gal.6.656.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314215 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314215.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314217: Coordination sequence Gal.6.645.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314217 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314217.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314223: Coordination sequence Gal.6.632.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314223 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314223.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314224: Coordination sequence Gal.5.317.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314224 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314224.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314229: Coordination sequence Gal.6.655.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314229 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314229.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314232: Coordination sequence Gal.6.669.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314232 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314232.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314237: Coordination sequence Gal.5.298.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314237 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314237.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314238: Coordination sequence Gal.6.667.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314238 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314238.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314241: Coordination sequence Gal.6.631.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314241 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314241.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314243: Coordination sequence Gal.6.659.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314243 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314243.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314246: Coordination sequence Gal.5.297.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314246 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314246.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314248: Coordination sequence Gal.6.631.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314248 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314248.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314255: Coordination sequence Gal.6.656.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314255 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314255.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314257: Coordination sequence Gal.4.148.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314257 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314257.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314261: Coordination sequence Gal.4.149.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314261 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314261.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314265: Coordination sequence Gal.6.658.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314265 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314265.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314266: Coordination sequence Gal.5.321.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314266 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314266.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314267: Coordination sequence Gal.6.658.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314267 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314267.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314268: Coordination sequence Gal.5.320.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314268 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314268.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314269: Coordination sequence Gal.5.322.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314269 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314269.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314270: Coordination sequence Gal.6.665.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314270 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314270.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314271: Coordination sequence Gal.6.632.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314271 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314271.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314272: Coordination sequence Gal.6.666.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314272 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314272.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314274: Coordination sequence Gal.6.493.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314274 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314274.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314278: Coordination sequence Gal.5.215.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314278 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314278.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314279: Coordination sequence Gal.6.490.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314279 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314279.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314280: Coordination sequence Gal.6.655.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314280 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314280.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314281: Coordination sequence Gal.6.664.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314281 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314281.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314282: Coordination sequence Gal.6.656.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314282 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314282.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314285: Coordination sequence Gal.6.653.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314285 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314285.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314286: Coordination sequence Gal.3.57.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314286 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314286.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314288: Coordination sequence Gal.6.662.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314288 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314288.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314289: Coordination sequence Gal.6.630.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314289 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314289.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314290: Coordination sequence Gal.6.659.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314290 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314290.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314293: Coordination sequence Gal.6.492.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314293 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314293.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314294: Coordination sequence Gal.6.43.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314294 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314294.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314295: Coordination sequence Gal.5.5.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314295 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314295.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314296: Coordination sequence Gal.4.16.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314296 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314296.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314298: Coordination sequence Gal.6.70.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314298 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314298.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314300: Coordination sequence Gal.6.317.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314300 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314300.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314301: Coordination sequence Gal.6.69.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314301 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314301.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314302: Coordination sequence Gal.6.51.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314302 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314302.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314303: Coordination sequence Gal.6.44.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314303 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314303.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314306: Coordination sequence Gal.5.13.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314306 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314306.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314307: Coordination sequence Gal.6.9.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314307 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314307.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314308: Coordination sequence Gal.6.66.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314308 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314308.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314309: Coordination sequence Gal.6.71.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314309 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314309.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314310: Coordination sequence Gal.5.27.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314310 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314310.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314312: Coordination sequence Gal.4.23.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314312 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314312.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314313: Coordination sequence Gal.6.44.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314313 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314313.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314315: Coordination sequence Gal.5.31.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314315 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314315.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314316: Coordination sequence Gal.6.518.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314316 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314316.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314317: Coordination sequence Gal.6.64.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314317 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314317.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314318: Coordination sequence Gal.6.79.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314318 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314318.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314319: Coordination sequence Gal.6.14.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314319 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314319.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314320: Coordination sequence Gal.5.26.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314320 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314320.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314321: Coordination sequence Gal.6.78.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314321 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314321.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314322: Coordination sequence Gal.6.53.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314322 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314322.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314323: Coordination sequence Gal.5.248.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314323 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314323.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314325: Coordination sequence Gal.5.247.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314325 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314325.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314328: Coordination sequence Gal.6.506.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314328 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314328.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314332: Coordination sequence Gal.6.13.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314332 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314332.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314333: Coordination sequence Gal.6.33.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314333 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314333.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314334: Coordination sequence Gal.6.60.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314334 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314334.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314335: Coordination sequence Gal.5.243.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314335 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314335.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314336: Coordination sequence Gal.4.121.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314336 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314336.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314337: Coordination sequence Gal.6.59.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314337 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314337.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314338: Coordination sequence Gal.6.52.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314338 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314338.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314339: Coordination sequence Gal.6.546.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314339 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314339.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314340: Coordination sequence Gal.6.546.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314340 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314340.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314341: Coordination sequence Gal.5.233.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314341 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314341.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314342: Coordination sequence Gal.6.549.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314342 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314342.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314343: Coordination sequence Gal.6.513.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314343 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314343.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314346: Coordination sequence Gal.4.118.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314346 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314346.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314348: Coordination sequence Gal.4.119.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314348 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314348.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314349: Coordination sequence Gal.5.250.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314349 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314349.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314350: Coordination sequence Gal.5.264.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314350 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314350.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314351: Coordination sequence Gal.5.265.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314351 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314351.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314352: Coordination sequence Gal.6.566.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314352 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314352.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314353: Coordination sequence Gal.6.567.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314353 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314353.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314354: Coordination sequence Gal.5.8.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314354 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314354.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314356: Coordination sequence Gal.6.23.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314356 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314356.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314358: Coordination sequence Gal.6.553.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314358 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314358.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314359: Coordination sequence Gal.5.235.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314359 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314359.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314361: Coordination sequence Gal.5.156.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314361 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314361.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314362: Coordination sequence Gal.4.112.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314362 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314362.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314363: Coordination sequence Gal.5.155.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314363 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314363.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314367: Coordination sequence Gal.6.511.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314367 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314367.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314370: Coordination sequence Gal.6.514.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314370 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314370.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314371: Coordination sequence Gal.5.43.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314371 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314371.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314372: Coordination sequence Gal.6.96.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314372 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314372.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314373: Coordination sequence Gal.6.86.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314373 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314373.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314375: Coordination sequence Gal.6.91.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314375 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314375.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314376: Coordination sequence Gal.6.84.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314376 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314376.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314380: Coordination sequence Gal.6.102.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314380 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314380.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314382: Coordination sequence Gal.3.35.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314382 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314382.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314383: Coordination sequence Gal.5.94.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314383 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314383.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314385: Coordination sequence Gal.4.108.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314385 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314385.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314387: Coordination sequence Gal.6.11.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314387 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314387.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314388: Coordination sequence Gal.5.20.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314388 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314388.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314389: Coordination sequence Gal.4.12.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314389 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314389.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314390: Coordination sequence Gal.5.217.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314390 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314390.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314392: Coordination sequence Gal.5.94.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314392 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314392.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314393: Coordination sequence Gal.6.34.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314393 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314393.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314395: Coordination sequence Gal.6.5.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314395 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314395.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314397: Coordination sequence Gal.5.7.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314397 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314397.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314398: Coordination sequence Gal.5.23.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314398 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314398.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314399: Coordination sequence Gal.6.68.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314399 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314399.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314400: Coordination sequence Gal.6.392.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314400 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314400.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314401: Coordination sequence Gal.4.109.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314401 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314401.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314402: Coordination sequence Gal.6.614.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314402 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314402.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314403: Coordination sequence Gal.4.26.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314403 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314403.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314404: Coordination sequence Gal.6.1.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314404 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314404.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314405: Coordination sequence Gal.6.37.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314405 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314405.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314406: Coordination sequence Gal.5.1.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314406 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314406.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314407: Coordination sequence Gal.5.16.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314407 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314407.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314408: Coordination sequence Gal.6.7.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314408 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314408.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314409: Coordination sequence Gal.4.3.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314409 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314409.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314411: Coordination sequence Gal.5.223.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314411 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314411.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314412: Coordination sequence Gal.5.231.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314412 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314412.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314413: Coordination sequence Gal.5.236.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314413 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314413.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314414: Coordination sequence Gal.6.553.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314414 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314414.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314415: Coordination sequence Gal.6.512.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314415 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314415.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314416: Coordination sequence Gal.6.515.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314416 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314416.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314417: Coordination sequence Gal.6.465.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314417 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314417.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314418: Coordination sequence Gal.6.73.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314418 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314418.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314419: Coordination sequence Gal.6.501.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314419 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314419.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314420: Coordination sequence Gal.4.10.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314420 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314420.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314421: Coordination sequence Gal.6.551.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314421 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314421.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314422: Coordination sequence Gal.6.552.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314422 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314422.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314423: Coordination sequence Gal.5.255.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314423 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314423.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314424: Coordination sequence Gal.4.116.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314424 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314424.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314426: Coordination sequence Gal.6.527.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314426 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314426.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314427: Coordination sequence Gal.5.253.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314427 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314427.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314429: Coordination sequence Gal.5.206.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314429 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314429.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314430: Coordination sequence Gal.6.429.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314430 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314430.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314431: Coordination sequence Gal.6.74.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314431 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314431.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314432: Coordination sequence Gal.5.190.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314432 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314432.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314433: Coordination sequence Gal.6.553.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314433 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314433.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314434: Coordination sequence Gal.6.22.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314434 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314434.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314435: Coordination sequence Gal.6.34.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314435 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314435.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314436: Coordination sequence Gal.5.264.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314436 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314436.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314437: Coordination sequence Gal.6.74.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314437 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314437.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314438: Coordination sequence Gal.5.92.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314438 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314438.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314439: Coordination sequence Gal.5.127.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314439 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314439.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314440: Coordination sequence Gal.6.392.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314440 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314440.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314441: Coordination sequence Gal.6.315.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314441 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314441.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314442: Coordination sequence Gal.6.392.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314442 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314442.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314443: Coordination sequence Gal.6.316.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314443 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314443.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314444: Coordination sequence Gal.6.76.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314444 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314444.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314445: Coordination sequence Gal.3.33.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314445 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314445.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314446: Coordination sequence Gal.6.469.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314446 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314446.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314447: Coordination sequence Gal.4.24.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314447 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314447.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314448: Coordination sequence Gal.5.205.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314448 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314448.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314449: Coordination sequence Gal.5.261.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314449 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314449.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314450: Coordination sequence Gal.6.466.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314450 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314450.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314451: Coordination sequence Gal.6.590.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314451 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314451.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314452: Coordination sequence Gal.6.267.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314452 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314452.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314453: Coordination sequence Gal.6.381.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314453 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314453.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314454: Coordination sequence Gal.6.365.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314454 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314454.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314456: Coordination sequence Gal.5.199.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314456 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314456.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314457: Coordination sequence Gal.6.554.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314457 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314457.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314459: Coordination sequence Gal.6.510.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314459 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314459.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314461: Coordination sequence Gal.6.568.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314461 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314461.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314462: Coordination sequence Gal.5.282.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314462 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314462.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314463: Coordination sequence Gal.5.152.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314463 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314463.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314465: Coordination sequence Gal.6.466.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314465 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314465.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314466: Coordination sequence Gal.5.205.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314466 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314466.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314468: Coordination sequence Gal.4.129.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314468 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314468.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314469: Coordination sequence Gal.6.561.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314469 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314469.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314470: Coordination sequence Gal.5.10.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314470 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314470.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314471: Coordination sequence Gal.6.550.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314471 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314471.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314472: Coordination sequence Gal.6.15.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314472 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314472.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314473: Coordination sequence Gal.6.63.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314473 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314473.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314474: Coordination sequence Gal.6.549.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314474 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314474.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314475: Coordination sequence Gal.6.550.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314475 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314475.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314476: Coordination sequence Gal.5.191.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314476 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314476.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314477: Coordination sequence Gal.5.193.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314477 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314477.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314478: Coordination sequence Gal.6.360.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314478 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314478.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314479: Coordination sequence Gal.6.54.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314479 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314479.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314480: Coordination sequence Gal.6.539.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314480 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314480.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314481: Coordination sequence Gal.6.543.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314481 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314481.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314482: Coordination sequence Gal.6.541.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314482 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314482.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314483: Coordination sequence Gal.5.262.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314483 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314483.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314484: Coordination sequence Gal.6.306.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314484 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314484.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314485: Coordination sequence Gal.6.358.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314485 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314485.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314486: Coordination sequence Gal.5.249.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314486 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314486.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314487: Coordination sequence Gal.6.512.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314487 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314487.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314488: Coordination sequence Gal.6.545.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314488 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314488.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314489: Coordination sequence Gal.6.301.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314489 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314489.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314490: Coordination sequence Gal.6.591.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314490 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314490.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314491: Coordination sequence Gal.6.592.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314491 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314491.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314492: Coordination sequence Gal.5.251.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314492 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314492.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314493: Coordination sequence Gal.6.515.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314493 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314493.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314494: Coordination sequence Gal.5.263.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314494 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314494.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314495: Coordination sequence Gal.6.359.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314495 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314495.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314496: Coordination sequence Gal.5.192.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314496 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314496.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314497: Coordination sequence Gal.5.189.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314497 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314497.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314498: Coordination sequence Gal.6.361.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314498 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314498.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314500: Coordination sequence Gal.6.366.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314500 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314500.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314501: Coordination sequence Gal.6.478.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314501 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314501.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314502: Coordination sequence Gal.4.125.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314502 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314502.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314503: Coordination sequence Gal.5.276.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314503 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314503.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314504: Coordination sequence Gal.5.92.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314504 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314504.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314505: Coordination sequence Gal.6.315.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314505 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314505.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314506: Coordination sequence Gal.5.249.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314506 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314506.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314507: Coordination sequence Gal.6.538.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314507 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314507.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314508: Coordination sequence Gal.3.25.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314508 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314508.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314509: Coordination sequence Gal.6.76.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314509 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314509.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314510: Coordination sequence Gal.5.267.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314510 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314510.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314511: Coordination sequence Gal.6.368.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314511 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314511.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314512: Coordination sequence Gal.5.128.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314512 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314512.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314513: Coordination sequence Gal.5.143.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314513 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314513.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314515: Coordination sequence Gal.5.147.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314515 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314515.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314516: Coordination sequence Gal.5.157.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314516 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314516.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314517: Coordination sequence Gal.3.27.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314517 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314517.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314518: Coordination sequence Gal.6.560.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314518 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314518.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314519: Coordination sequence Gal.6.373.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314519 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314519.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314520: Coordination sequence Gal.6.585.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314520 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314520.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314521: Coordination sequence Gal.6.372.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314521 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314521.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314522: Coordination sequence Gal.6.382.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314522 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314522.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314523: Coordination sequence Gal.6.388.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314523 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314523.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314524: Coordination sequence Gal.5.150.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314524 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314524.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314526: Coordination sequence Gal.6.390.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314526 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314526.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314529: Coordination sequence Gal.4.120.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314529 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314529.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314531: Coordination sequence Gal.5.251.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314531 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314531.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314532: Coordination sequence Gal.6.506.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314532 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314532.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314533: Coordination sequence Gal.5.231.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314533 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314533.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314534: Coordination sequence Gal.5.250.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314534 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314534.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314535: Coordination sequence Gal.6.537.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314535 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314535.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A314536: Coordination sequence Gal.6.536.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
 opaque A314536 : ℕ → ℤ
 
@@ -1619,6 +7649,12 @@ opaque A314918 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A314918.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A314919: Coordination sequence Gal.5.275.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A314919 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A314919.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A314920: Coordination sequence Gal.6.588.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
 opaque A314920 : ℕ → ℤ
@@ -3714,17 +9750,47 @@ opaque A315600 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A315600.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A315602: Coordination sequence Gal.6.525.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A315602 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A315602.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A315603: Coordination sequence Gal.6.524.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A315603 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A315603.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A315604: Coordination sequence Gal.6.578.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
 opaque A315604 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A315604.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A315606: Coordination sequence Gal.6.428.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A315606 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A315606.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A315607: Coordination sequence Gal.6.427.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
 opaque A315607 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A315607.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A315608: Coordination sequence Gal.6.411.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A315608 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A315608.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A315609: Coordination sequence Gal.6.410.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A315609 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A315609.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A315611: Coordination sequence Gal.5.280.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
 opaque A315611 : ℕ → ℤ
@@ -4002,6 +10068,12 @@ opaque A315778 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A315778.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A315779: Coordination sequence Gal.6.50.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A315779 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A315779.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A315780: Coordination sequence Gal.4.1.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
 opaque A315780 : ℕ → ℤ
 
@@ -4037,6 +10109,18 @@ opaque A315786 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A315786.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A315789: Coordination sequence Gal.5.197.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A315789 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A315789.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A315790: Coordination sequence Gal.5.246.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
+opaque A315790 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A315790.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A315791: Coordination sequence Gal.6.514.6 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings. -/
 opaque A315791 : ℕ → ℤ
@@ -5099,6 +11183,12 @@ opaque A316084 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A316084.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A316085: Product_{k>=1} 1/(1 - a(k)*x^k) = Sum_{k>=0} (k*x)^k. -/
+opaque A316085 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A316085.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A316089: Number of ordered (k_1, k_2, ..., k_r) such that (Z/nZ)* is isomorphic to C_{k_1} X C_{k_2} X ... X C_{k_r}. Here (Z/nZ)* is the multiplicative group of integers modulo n, r = rank((Z/nZ)*). -/
 opaque A316089 : ℕ → ℤ
@@ -7536,6 +13626,12 @@ opaque A316593 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A316593.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A316594: a(n) equals the coefficient of x^n in Sum_{m>=0} (x^m + 4 + 1/x^m)^m for n >= 1. -/
+opaque A316594 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A316594.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A316595: a(n) equals the coefficient of x^n in Sum_{m>=0} (x^m + 5 + 1/x^m)^m for n >= 1. -/
 opaque A316595 : ℕ → ℤ
 
@@ -8238,6 +14334,12 @@ opaque A316757 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A316757.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A316758: A self-"read and extend" sequence built following the rules visible in the Comments section. -/
+opaque A316758 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A316758.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A316759: Number of nXn 0..1 arrays with every element unequal to 2, 3, 4, 6, 7 or 8 king-move adjacent elements, with upper left element zero. -/
 opaque A316759 : ℕ → ℤ
 
@@ -8735,6 +14837,18 @@ opaque A316857 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A316857.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A316858: Triangle read by rows constructed from A090368 as sum of least prime factors. -/
+opaque A316858 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A316858.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A316859: Triangle read by rows constructed from A076565 as sum of greatest prime factors. -/
+opaque A316859 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A316859.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A316860: Integers k that do not divide A053818(k). -/
 opaque A316860 : ℕ → ℤ
@@ -12173,12 +18287,6 @@ opaque A317590 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A317590.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A317592: Lexicographically first sequence of different terms such that erasing the last two digits of a(n+1) and adding this new reshaped integer to a(n) gives back a(n+1). -/
-opaque A317592 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A317592.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A317594: Lexicographically first sequence of different terms such that erasing the last three digits of a(n+1) and adding this new reshaped integer to a(n) gives back a(n+1). -/
 opaque A317594 : ℕ → ℤ
@@ -15774,6 +21882,12 @@ opaque A318439 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A318439.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A318443: Numerators of the sequence whose Dirichlet convolution with itself yields A018804, Pillai's arithmetical function: Sum_{k=1..n} gcd(k, n). -/
+opaque A318443 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A318443.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A318444: Numerators of the sequence whose Dirichlet convolution with itself yields A057660(n) = Sum_{k=1..n} n/gcd(n,k). -/
 opaque A318444 : ℕ → ℤ
 
@@ -16482,6 +22596,12 @@ opaque A318635 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A318635.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A318640: G.f. A(x) satisfies: Sum_{n>=0} n * (x + (-1)^n*A(x))^n = 0. -/
+opaque A318640 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A318640.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A318641: G.f. B(x) satisfies: Sum_{n>=0} (-1)^n * n * (B(x) - (-1)^n*B(-x))^n = 0. -/
 opaque A318641 : ℕ → ℤ
 
@@ -16728,6 +22848,12 @@ opaque A318708 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A318708.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A318711: Denominator of the coefficient of z^(-2*n) in the Stirling-like asymptotic expansion of G(z+1), where G(z) is Barnes G-function. -/
+opaque A318711 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A318711.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A318712: Numbers k for which a riffle shuffle permutation with two or more packets permutes all except the first and the last of the k cards. -/
 opaque A318712 : ℕ → ℤ
 
@@ -16889,6 +23015,12 @@ opaque A318749 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A318749.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A318751: Prime-indexed primes q such that prime(q)-q-1 is a prime indexed prime. -/
+opaque A318751 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A318751.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A318752: Prime-indexed primes q such that prime(q) + q + 1 and prime(q) - q - 1 are both prime-indexed primes. -/
 opaque A318752 : ℕ → ℤ
@@ -17747,6 +23879,12 @@ opaque A318932 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A318932.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A318933: For the n-th number k = A318932(n) such that the Diophantine equation y^2 - k = x^3 has a solution, a(n) gives the number of solutions. -/
+opaque A318933 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A318933.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A318938: If n=0 then 1 otherwise 16*(1+22*A318935(n))*(sum of cubes of odd divisors of n). -/
 opaque A318938 : ℕ → ℤ
@@ -20532,6 +26670,12 @@ opaque A319585 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A319585.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A319590: Number of binary rooted trees with n leaves spanning an initial interval of positive integers and all non-leaf nodes having out-degree 2. -/
+opaque A319590 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A319590.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A319591: Number of nonnegative integer matrices with n columns and any number of nonzero distinct rows with every column summing to 3 up to permutation of rows. -/
 opaque A319591 : ℕ → ℤ
 
@@ -20861,6 +27005,12 @@ opaque A319670 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A319670.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A319671: a(n) = [x^n] Product_{k>=2} (1 + x^k)^n. -/
+opaque A319671 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A319671.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A319672: a(n) = [x^n] Product_{k>=2} ((1 + x^k)/(1 - x^k))^n. -/
 opaque A319672 : ℕ → ℤ
@@ -22110,6 +28260,12 @@ opaque A319994 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A319994.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A319996: Let g = A006530(n), the largest prime factor of n. This filter sequence combines (g mod 6), n/g (A052126), and a single bit A319988(n) telling whether the largest prime factor is unitary. -/
+opaque A319996 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A319996.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A320000: Square array A(n, k) read by descending antidiagonals: A(1, 1) = 2, A(1, k) = 1 for k > 1, and for n > 1, A(n, k) = Sum_{d|n, d>=k} A010051(1+d)*[Sum_{i=0..valuation(n,1+d)} A((n/d)/((1+d)^i), 1+d)]. -/
 opaque A320000 : ℕ → ℤ
 
@@ -22709,6 +28865,12 @@ opaque A320153 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A320153.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A320154: Number of series-reduced balanced rooted trees whose leaves form a set partition of {1,...,n}. -/
+opaque A320154 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A320154.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A320155: Number of series-reduced balanced rooted trees with n labeled leaves. -/
 opaque A320155 : ℕ → ℤ
@@ -28710,6 +34872,12 @@ opaque A321496 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A321496.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A321497: Numbers k such that both k and k+1 have at least 7 distinct prime factors and at least one has more than 7 distinct prime factors. -/
+opaque A321497 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A321497.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A321498: Numbers which can be written in at least two ways in the form (x-y)*(x^2-y^2) with x > y > 0. -/
 opaque A321498 : ℕ → ℤ
 
@@ -28739,6 +34907,12 @@ opaque A321505 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A321505.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A321506: Numbers m such that m and m+1 each have at least 6 distinct prime factors. -/
+opaque A321506 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A321506.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A321507: Expansion of Product_{k>=1} 1/(1 - x^(k*(k+1)/2))^A072964(k). -/
 opaque A321507 : ℕ → ℤ
@@ -28895,6 +35069,12 @@ opaque A321567 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A321567.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A321568: Least prime p such that p plus the sum of its digits is the n-th prime after p. -/
+opaque A321568 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A321568.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A321570: Least prime p such that p minus the multiplication of its digits is the n-th prime before p. -/
 opaque A321570 : ℕ → ℤ
@@ -33546,6 +39726,12 @@ opaque A322688 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A322688.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A322689: Three-column table read by rows: Primitive distinct triples that have the same value of phi, sigma, and tau. -/
+opaque A322689 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A322689.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A322690: Four-column table read by rows: Primitive distinct quadruples that have the same value of phi, sigma, and tau. -/
 opaque A322690 : ℕ → ℤ
 
@@ -36156,6 +42342,12 @@ opaque A323369 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A323369.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A323370: Lexicographically earliest sequence such that for all i, j, a(i) = a(j) => f(i) = f(j) where f(n) = [A000035(n), A003557(n), A023900(n)] for all other numbers, except f(n) = 0 for odd primes. -/
+opaque A323370 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A323370.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A323371: Lexicographically earliest sequence such that for all i, j, a(i) = a(j) => f(i) = f(j) where f(n) = A295886(n) for all other numbers, except f(n) = 0 for odd primes. -/
 opaque A323371 : ℕ → ℤ
 
@@ -36803,6 +42995,12 @@ opaque A323533 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A323533.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A323536: Primes p such that p - k and p + k have the same number of prime factors (with multiplicity), for k = 1..7. -/
+opaque A323536 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A323536.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A323539: Number of distinct sets of lengths of squares that are prefixes of a length-n binary word. -/
 opaque A323539 : ℕ → ℤ
@@ -39912,6 +46110,12 @@ opaque A324305 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A324305.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A324309: Smallest number m such that m is not a multiple of 10 and m^n has two or more identical adjacent decimal digits. -/
+opaque A324309 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A324309.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A324311: Expansion of the unique formal power series R(t) with constant term 0 satisfying t = Sum_{n>=0} (1/(n+1))*binomial(2n,n)^2/*R(t)^(n+1). -/
 opaque A324311 : ℕ → ℤ
 
@@ -40535,12 +46739,6 @@ opaque A324464 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A324464.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A324472: a(n) = 1000 mod n. -/
-opaque A324472 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A324472.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A324473: k appears A278045(k)+1 times. -/
 opaque A324473 : ℕ → ℤ
@@ -43140,6 +49338,12 @@ opaque A325088 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A325088.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A325089: Prime numbers congruent to 49 or 121 modulo 240 representable by x^2 + 150*y^2. -/
+opaque A325089 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A325089.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A325090: Prime numbers congruent to 49 or 121 modulo 240 representable by x^2 + 960*y^2. -/
 opaque A325090 : ℕ → ℤ
 
@@ -44171,6 +50375,12 @@ opaque A325304 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A325304.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A325305: Irregular triangular array, read by rows: T(n,k) is the sum of the products of distinct multinomial coefficients (n_1 + n_2 + n_3 + ...)!/(n_1! * n_2! * n_3! * ...) taken k at a time, where (n_1, n_2, n_3, ...) runs over all integer partitions of n (n >= 0, 0 <= k <= A070289(n)). -/
+opaque A325305 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A325305.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A325306: Numbers which are represented by more than one partition of the same integer. -/
 opaque A325306 : ℕ → ℤ
@@ -46326,6 +52536,12 @@ opaque A325778 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A325778.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A325779: Heinz numbers of integer partitions for which every restriction to a subinterval has a different sum. -/
+opaque A325779 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A325779.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A325780: Heinz numbers of perfect integer partitions. -/
 opaque A325780 : ℕ → ℤ
 
@@ -48042,6 +54258,12 @@ opaque A326182 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A326182.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A326183: Numbers n for which A003961(n) <= A064989(sigma(A003961(n))), but which are not squares. -/
+opaque A326183 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A326183.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A326189: Number of distinct nonnegative integers that are reachable from n with some nonempty combination of transitions x -> A032742(x) and x -> A302042(x). -/
 opaque A326189 : ℕ → ℤ
 
@@ -48390,6 +54612,12 @@ opaque A326256 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A326256.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A326257: MM-numbers of weakly nesting multiset partitions. -/
+opaque A326257 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A326257.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A326258: MM-numbers of unsortable multiset partitions (with empty parts allowed). -/
 opaque A326258 : ℕ → ℤ
 
@@ -48629,6 +54857,12 @@ opaque A326317 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A326317.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A326319: Numbers that cannot be written as a difference of 11-smooth numbers. -/
+opaque A326319 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A326319.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A326321: Sum of the n-th powers of multinomials M(n; mu), where mu ranges over all compositions of n. -/
 opaque A326321 : ℕ → ℤ
@@ -50430,6 +56664,12 @@ opaque A326715 : ℕ → ℤ
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A326715.provenance : SequenceMachineLib.Provenance := .undefined
 
+/-- A326716: 3-term arithmetic progressions of primes whose indices are also primes in arithmetic progression. -/
+opaque A326716 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A326716.provenance : SequenceMachineLib.Provenance := .undefined
+
 /-- A326717: Coefficients of polynomials related to ordered set partitions. Triangle read by rows, T_{m}(n, k) for m = 5 and 0 <= k <= n. -/
 opaque A326717 : ℕ → ℤ
 
@@ -52091,6 +58331,12 @@ opaque A327055 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A327055.provenance : SequenceMachineLib.Provenance := .undefined
+
+/-- A327056: RMS numbers (A140480) that are not arithmetic (A003601). -/
+opaque A327056 : ℕ → ℤ
+
+/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
+def A327056.provenance : SequenceMachineLib.Provenance := .undefined
 
 /-- A327057: Number of antichains covering a subset of {1..n} where every two covered vertices appear together in some edge (cointersecting). -/
 opaque A327057 : ℕ → ℤ
@@ -53759,6250 +60005,4 @@ opaque A327467 : ℕ → ℤ
 
 /-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
 def A327467.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327468: Numbers m that divide 8^m + 7. -/
-opaque A327468 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327468.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327469: Number of nonempty subsets of [1..n] which are geometric progressions of length >= 3 with rational ratio and are locally maximal. -/
-opaque A327469 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327469.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327470: Maximum valency of the central line in a certain smooth 2D-polarized K3-surface in P^{n+1}. -/
-opaque A327470 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327470.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327472: Number of integer partitions of n not containing their mean. -/
-opaque A327472 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327472.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327473: Heinz numbers of integer partitions whose mean A326567/A326568 is a part. -/
-opaque A327473 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327473.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327476: Heinz numbers of integer partitions whose mean A326567/A326568 is not a part. -/
-opaque A327476 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327476.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327478: Numbers whose average binary index is also a binary index. -/
-opaque A327478 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327478.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327481: Triangle read by rows where T(n,k) is the number of nonempty subsets of {1..n} with mean k. -/
-opaque A327481 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327481.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327482: Irregular triangle read by rows where T(n,k) is the number of integer partitions of n with mean d = A027750(n, k). -/
-opaque A327482 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327482.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327483: Triangle read by rows where T(n,k) is the number of integer partitions of 2^n with mean 2^k, 0 <= k <= n. -/
-opaque A327483 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327483.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327484: Number of integer partitions of 2^n whose mean is a power of 2. -/
-opaque A327484 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327484.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327487: T(n, k) are the summands given by the generating function of A327420(n), triangle read by rows, T(n,k) for 0 <= k <= n. -/
-opaque A327487 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327487.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327488: T(n, k) = 1 + NAND(k - 1, n - k), where NAND is the Sheffer stroke operating bitwise on the inputs, triangle read by rows, T(n, k) for n >= 1, 1 <= k <= n. -/
-opaque A327488 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327488.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327489: T(n, k) = 1 + NOR(k - 1, n - k), where NOR is the Peirce arrow operating bitwise on the inputs, triangle read by rows, T(n, k) for n >= 1, 1 <= k <= n. -/
-opaque A327489 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327489.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327490: T(n, k) = 1 + IFF(k - 1, n - k), where IFF is Boolean equality evaluated bitwise on the inputs, triangle read by rows, T(n, k) for n >= 1, 1 <= k <= n. -/
-opaque A327490 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327490.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327497: a(n) = Numerator([x^n] (4*sinh(sqrt(x)/2)^2*cosh(sqrt(x)))/x). -/
-opaque A327497 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327497.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327498: Maximum divisor of n whose prime multiplicities are distinct (A130091). -/
-opaque A327498 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327498.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327499: Quotient of n over the maximum divisor of n whose prime multiplicities are distinct. -/
-opaque A327499 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327499.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327500: Number of steps to reach a fixed point starting with n and repeatedly taking the quotient by the maximum divisor whose prime multiplicities are distinct (A327498, A327499). -/
-opaque A327500 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327500.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327501: Maximum divisor of n that is 1 or not a perfect power. -/
-opaque A327501 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327501.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327502: a(n) = n/A327501(n), where A327501(n) is the maximum divisor of n that is 1 or not a perfect power. -/
-opaque A327502 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327502.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327503: Number of steps to reach a fixed point starting with n and repeatedly taking the quotient by the maximum divisor that is 1 or not a perfect power (A327501, A327502). -/
-opaque A327503 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327503.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327504: Number of set partitions of [n] where each subset is again partitioned into three nonempty subsets. -/
-opaque A327504 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327504.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327505: Number of set partitions of [n] where each subset is again partitioned into four nonempty subsets. -/
-opaque A327505 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327505.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327506: Number of set partitions of [n] where each subset is again partitioned into five nonempty subsets. -/
-opaque A327506 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327506.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327507: Number of set partitions of [n] where each subset is again partitioned into six nonempty subsets. -/
-opaque A327507 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327507.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327508: Number of set partitions of [n] where each subset is again partitioned into seven nonempty subsets. -/
-opaque A327508 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327508.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327509: Number of set partitions of [n] where each subset is again partitioned into eight nonempty subsets. -/
-opaque A327509 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327509.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327510: Number of set partitions of [n] where each subset is again partitioned into nine nonempty subsets. -/
-opaque A327510 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327510.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327511: Number of set partitions of [n] where each subset is again partitioned into ten nonempty subsets. -/
-opaque A327511 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327511.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327512: Maximum divisor of n that is 1, 2, or a nonprime number whose prime indices are pairwise coprime. -/
-opaque A327512 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327512.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327513: Number of divisors of n that are 1, 2, or a nonprime number whose prime indices are pairwise coprime. -/
-opaque A327513 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327513.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327514: Quotient of n over the maximum divisor of n that is 1, 2, or a nonprime number whose prime indices are pairwise coprime. -/
-opaque A327514 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327514.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327515: Number of steps to reach a fixed point starting with n and repeatedly taking the quotient by the maximum divisor that is 1, 2, or a nonprime number whose prime indices are pairwise coprime (A327512, A327514). -/
-opaque A327515 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327515.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327516: Number of integer partitions of n that are empty, (1), or have at least two parts and these parts are pairwise coprime. -/
-opaque A327516 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327516.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327517: Number of factorizations of n that are empty or have at least two factors, all of which are > 1 and pairwise coprime. -/
-opaque A327517 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327517.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327518: Number of factorizations of A302696(n), the n-th number that is 1, 2, or a nonprime number with pairwise coprime prime indices, into factors > 1 satisfying the same conditions. -/
-opaque A327518 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327518.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327519: Number of factorizations of A305078(n - 1), the n-th connected number, into connected numbers > 1. -/
-opaque A327519 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327519.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327520: Number of factorizations of the n-th stable number A316476(n) into stable numbers > 1. -/
-opaque A327520 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327520.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327522: Number of factorizations of the n-th prime power A000961(n) into prime powers > 1. -/
-opaque A327522 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327522.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327523: Number of factorizations of the n-th number with distinct prime multiplicities A130091(n) into numbers > 1 with distinct prime multiplicities. -/
-opaque A327523 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327523.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327524: Number of factorizations of the n-th uniform number A072774(n) into uniform numbers > 1. -/
-opaque A327524 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327524.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327525: Number of factorizations of A302569(n), the n-th number that is 1, prime, or whose prime indices are pairwise coprime. -/
-opaque A327525 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327525.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327526: Maximum uniform divisor of n. -/
-opaque A327526 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327526.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327528: Quotient of n over the maximum uniform divisor of n. -/
-opaque A327528 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327528.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327529: Maximum divisor of n that is 1 or whose prime indices are relatively prime. -/
-opaque A327529 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327529.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327530: Number of divisors of n that are 1 or whose prime indices are relatively prime. -/
-opaque A327530 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327530.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327531: a(n) = 1 if the prime indices of n are relatively prime, otherwise a(n) = n. -/
-opaque A327531 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327531.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327532: Indicator function for numbers whose prime indices are relatively prime (A289509). -/
-opaque A327532 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327532.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327533: Number of factorizations of the n-th number that is 1 or whose prime indices are relatively prime A289509(n - 1) into numbers > 1 satisfying the same conditions. -/
-opaque A327533 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327533.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327534: Numbers that are 1, prime, or whose prime indices are relatively prime. -/
-opaque A327534 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327534.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327535: Maximum divisor of n that is 1, prime, or whose prime indices are relatively prime. -/
-opaque A327535 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327535.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327536: Number of divisors of n that are 1, prime, or whose prime indices are relatively prime. -/
-opaque A327536 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327536.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327537: Quotient of n over the maximum divisor of n that is 1, prime, or whose prime indices are relatively prime. -/
-opaque A327537 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327537.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327538: Number of steps to reach a fixed point starting with n and repeatedly taking the quotient by the maximum divisor that is 1, prime, or whose prime indices are relatively prime (A327535, A327537). -/
-opaque A327538 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327538.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327539: Starting from n: as long as the decimal representation starts with a positive even number, divide the largest such prefix by 2; a(n) corresponds to the final value. -/
-opaque A327539 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327539.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327540: Number of factorizations of A327534(n), the n-th number that is 1, prime, or whose prime indices are relatively prime, into numbers > 1 satisfying the same conditions. -/
-opaque A327540 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327540.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327543: Indices n of Gram points g(n) for successive positive maxima of the Riemann zeta function on critical line. -/
-opaque A327543 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327543.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327545: Triangle T(n,k) read by rows giving the number of zeroless polydivisible numbers in base n that have k distinct digits with 1 <= k <= n-1. -/
-opaque A327545 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327545.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327547: Triangular array read by rows: T(n,k) is the number of ordered pairs of n-permutations that generate a group with exactly k orbits, 0 <= k <= n, n >= 0. -/
-opaque A327547 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327547.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327548: Total number of compositions in the compositions of partitions of n. -/
-opaque A327548 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327548.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327549: Number T(n,k) of compositions of partitions of n with exactly k compositions; triangle T(n,k), n>=0, 0<=k<=n, read by rows. -/
-opaque A327549 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327549.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327550: Number of compositions of partitions of 2n with exactly n compositions. -/
-opaque A327550 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327550.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327551: Number of cycles in the perfect shuffle permutation mapping (1,2,...,2n) to (1,n+1,2,n+2,...,n,2n). -/
-opaque A327551 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327551.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327552: Number of partitions in all twice partitions of n where the first partition is strict. -/
-opaque A327552 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327552.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327553: Number of partitions in all twice partitions of n where both partitions are strict. -/
-opaque A327553 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327553.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327554: Number of partitions in all twice partitions of n where the second partition is strict. -/
-opaque A327554 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327554.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327555: Decimal expansion of number with continued fraction expansion [1; 2, 1, 4, 1, 6, 1, 8, 1, 10, 1, ...]. -/
-opaque A327555 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327555.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327556: Number of colored integer partitions of 2n using all colors of an n-set such that all parts have different color patterns and a pattern for part i has i colors in (weakly) increasing order. -/
-opaque A327556 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327556.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327557: Total number of colors in all colored integer partitions of n using all colors of an initial interval of the color palette such that all parts have different color patterns and a pattern for part i has i colors in (weakly) increasing order. -/
-opaque A327557 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327557.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327558: Decimal expansion of Sum_{k>=1} 1/F(k)! where F(k) = A000045(k). -/
-opaque A327558 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327558.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327559: Twice the median of {Stirling2(n, k), k = 0..n}. -/
-opaque A327559 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327559.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327560: The number of integers m in the range 0 < m < 10^n which are divisible by one or more of their own digits (A038770). -/
-opaque A327560 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327560.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327561: The number of integers m in the range 0 < m < 10^n which are not divisible by any of their own digits (A038772). -/
-opaque A327561 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327561.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327563: Row sums of A119687. -/
-opaque A327563 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327563.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327566: Partial sums of the infinitary divisors sum function: a(n) = Sum_{k=1..n} isigma(k), where isigma is A049417. -/
-opaque A327566 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327566.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327568: Exponent of the group GL(2, Z_n). -/
-opaque A327568 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327568.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327569: Exponent of the group SL(2, Z_n). -/
-opaque A327569 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327569.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327571: Triangle T(n,k) read by rows giving the number of zeroless polydivisible numbers in base n that contains only "k" in the digits with 1 <= k <= n-1. -/
-opaque A327571 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327571.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327572: Partial sums of an infinitary analog of Euler's phi function: a(n) = Sum_{k=1..n} iphi(k), where iphi is A091732. -/
-opaque A327572 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327572.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327576: Decimal expansion of the constant that appears in the asymptotic formula for average order of the number of infinitary divisors function (A037445). -/
-opaque A327576 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327576.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327577: Numbers of zeroless polydivisible numbers with all digits the same in base n. -/
-opaque A327577 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327577.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327580: Triangle read by rows: T(n,k) = Sum_{1<=j*k<=n} cos(Pi*(j*k-1)/2). -/
-opaque A327580 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327580.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327584: Number T(n,k) of colored compositions of n using all colors of a k-set such that all parts have different color patterns and the patterns for parts i have i distinct colors in increasing order; triangle T(n,k), k>=0, k<=n<=k*2^(k-1), read by columns. -/
-opaque A327584 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327584.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327588: Total number of colors in all colored compositions of n using all colors of an initial interval of the color palette such that all parts have different color patterns and the patterns for parts i have i colors in (weakly) increasing order. -/
-opaque A327588 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327588.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327589: Number of colored compositions of 2n using all colors of an n-set such that all parts have different color patterns and the patterns for parts i have i colors in (weakly) increasing order. -/
-opaque A327589 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327589.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327590: Number of partitions in all twice partitions of n. -/
-opaque A327590 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327590.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327591: Number of subsets of {1..n} containing no quotients of pairs of distinct elements. -/
-opaque A327591 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327591.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327592: Smallest prime (p) of six consecutive primes (p,q,r,u,v,w) for which the conic section discriminant (Delta) is a perfect square. -/
-opaque A327592 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327592.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327593: Numbers m where an integer b that is a power of two > 2 with 1 < b < m exists such that m is a base-b repdigit. -/
-opaque A327593 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327593.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327594: Number of parts in all twice partitions of n. -/
-opaque A327594 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327594.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327595: Total number of colors in all colored compositions of n using all colors of an initial interval of the color palette such that all parts have different color patterns and the patterns for parts i are sorted and have i colors in (weakly) increasing order. -/
-opaque A327595 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327595.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327596: Number of colored compositions of 2n using all colors of an n-set such that all parts have different color patterns and the patterns for parts i are sorted and have i colors in (weakly) increasing order. -/
-opaque A327596 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327596.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327598: Number of colored integer partitions of n using all colors of a 2-set such that all parts have different color patterns and a pattern for part i has i colors in (weakly) increasing order. -/
-opaque A327598 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327598.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327599: Odd numbers k that have a divisor d such that sigma(d)*d is equal to k. -/
-opaque A327599 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327599.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327600: a(n) is the largest k such that the sum of k consecutive reciprocals 1/p_n + ... + 1/p_(n+k-1) does not exceed 1 (where p_n = n-th prime). -/
-opaque A327600 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327600.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327601: Expansion of e.g.f. exp(x) * Product_{k>=1} 1/(1 - (1 - exp(x))^k). -/
-opaque A327601 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327601.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327603: Number of digits in (n^n)^(n^n). -/
-opaque A327603 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327603.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327604: Number of connected 2n-regular loopless multigraphs on nine unlabeled nodes. -/
-opaque A327604 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327604.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327605: Number of parts in all twice partitions of n where both partitions are strict. -/
-opaque A327605 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327605.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327607: Number of parts in all twice partitions of n where the first partition is strict. -/
-opaque A327607 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327607.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327609: Numbers expressible as a^b + c^d with b&d > 1 and a&c >= 0. -/
-opaque A327609 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327609.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327612: Number of length n reversible string structures that are not palindromic using any number of colors. -/
-opaque A327612 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327612.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327613: Number of transfers of marbles between three sets until the first repetition. -/
-opaque A327613 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327613.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327615: Irregular triangle read by rows: T(n,k) is the number of unlabeled multigraphs with loops allowed and n edges covering k vertices, n >= 1, 1 <= k <= 2*n. -/
-opaque A327615 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327615.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327616: Irregular table read by rows; the first row contains a single 1; for any n > 1, row n+1 corresponds to the ordinal transform of the terms in rows 1..n. -/
-opaque A327616 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327616.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327618: Number A(n,k) of parts in all k-times partitions of n; square array A(n,k), n>=0, k>=0, read by antidiagonals. -/
-opaque A327618 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327618.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327619: Number of parts in all n-times partitions of n. -/
-opaque A327619 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327619.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327620: Decimal expansion of the Hausdorff dimension of the boundary of the tame twin-dragon curve. -/
-opaque A327620 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327620.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327621: Sums of distinct powers of 3 and powers of 4 (greater than 1). -/
-opaque A327621 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327621.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327622: Number A(n,k) of parts in all k-times partitions of n into distinct parts; square array A(n,k), n>=0, k>=0, read by antidiagonals. -/
-opaque A327622 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327622.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327623: Number of parts in all n-times partitions of n into distinct parts. -/
-opaque A327623 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327623.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327624: Numbers m such that sigma(m)*phi(m) is a square but sigma(m)/phi(m) is not an integer. -/
-opaque A327624 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327624.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327627: Number of parts in all thrice partitions of n. -/
-opaque A327627 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327627.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327628: Number of parts in all thrice partitions of n into distinct parts. -/
-opaque A327628 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327628.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327630: a(n) is the least integer k such that sigma(sigma(k)) >= n*k where sigma is A000203, the sum of divisors. -/
-opaque A327630 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327630.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327631: Number T(n,k) of parts in all proper k-times partitions of n; triangle T(n,k), n >= 1, 0 <= k <= n-1, read by rows. -/
-opaque A327631 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327631.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327634: Infinitary highly abundant numbers: numbers m such that isigma(m) > isigma(k) for all k < m, where isigma(k) is the sum of infinitary divisors of n (A049417). -/
-opaque A327634 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327634.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327635: Numbers k such that both k and k+1 are infinitary abundant numbers (A129656). -/
-opaque A327635 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327635.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327638: a(0)=1, a(1)=5; for n >= 2, a(n) is the smallest odd number j not divisible by 3 such that (3*j+1)/2^k = a(n-1) for some k. -/
-opaque A327638 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327638.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327639: Number T(n,k) of proper k-times partitions of n; triangle T(n,k), n >= 0, 0 <= k <= max(0,n-1), read by rows. -/
-opaque A327639 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327639.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327640: Number of partitions of n into divisors d of n such that n/d is odd. -/
-opaque A327640 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327640.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327641: Number of partitions of n into divisors d of n such that n/d is squarefree. -/
-opaque A327641 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327641.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327642: Number of partitions of n into divisors of n that are at most sqrt(n). -/
-opaque A327642 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327642.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327643: Number of refinement sequences n -> ... -> {1}^n, where in each step one part is replaced by a partition of itself into two smaller parts (in weakly decreasing order). -/
-opaque A327643 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327643.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327644: Number of proper many times partitions of n. -/
-opaque A327644 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327644.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327645: Number of proper n-times partitions of 2n. -/
-opaque A327645 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327645.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327646: Total number of steps in all proper many times partitions of n. -/
-opaque A327646 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327646.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327647: Number of parts in all proper many times partitions of n into distinct parts. -/
-opaque A327647 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327647.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327648: Number of parts in all proper many times partitions of n. -/
-opaque A327648 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327648.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327649: Maximum value of powers of 2 mod n. -/
-opaque A327649 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327649.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327650: Maximum value of powers of 3 mod n. -/
-opaque A327650 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327650.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327651: Composite numbers k coprime to 8 such that k divides Pell(k - Kronecker(8,k)), Pell = A000129. -/
-opaque A327651 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327651.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327652: Intersection of A099011 and A327651. -/
-opaque A327652 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327652.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327653: Composite numbers k coprime to 13 such that k divides A006190(k-Kronecker(13,k)). -/
-opaque A327653 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327653.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327654: Composite numbers k coprime to 13 such that k divides A006190(k) - Kronecker(13,k). -/
-opaque A327654 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327654.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327655: Intersection of A327653 and A327654. -/
-opaque A327655 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327655.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327656: Maximum divisor of n that is 1 or whose prime indices have a common divisor > 1. -/
-opaque A327656 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327656.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327657: Number of divisors of n that are 1 or whose prime indices have a common divisor > 1. -/
-opaque A327657 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327657.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327658: Number of factorizations of n that are empty or whose factors have a common divisor > 1. -/
-opaque A327658 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327658.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327659: Number of factorizations of A318978(n - 1), the n-th number that is 1 or whose prime indices have a common divisor > 1, into numbers > 1 satisfying the same conditions. -/
-opaque A327659 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327659.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327660: Least number k > n - 2 such that k*n^k + 1 is prime. -/
-opaque A327660 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327660.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327661: Least number k > n - 2 such that k*n^k - 1 is prime. -/
-opaque A327661 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327661.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327662: Length of shortest word of frequency depth n. -/
-opaque A327662 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327662.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327663: Maximum value of primorials mod n. -/
-opaque A327663 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327663.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327664: a(n) is the least base >= 2 such that for any k in the range 0..n-1, the sum of digits of k and the sum of digits of n differ for at least one base b in the range 2..a(n). -/
-opaque A327664 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327664.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327665: Fibonacci with binary selection. -/
-opaque A327665 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327665.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327667: a(n) is the least base >= 2 where n is the least number with its sum of digits. -/
-opaque A327667 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327667.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327671: Expansion of Product_{k>=1} (1 - (x*(1 - x))^k). -/
-opaque A327671 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327671.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327673: Number T(n,k) of colored compositions of n using all colors of a k-set such that all parts have different color patterns and the patterns for parts i are sorted and have i colors (in arbitrary order); triangle T(n,k), n>=0, 0<=k<=n, read by rows. -/
-opaque A327673 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327673.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327674: Number of colored compositions of n using all colors of an n-set such that the color patterns for parts i are sorted and have i (distinct) colors (in arbitrary order). -/
-opaque A327674 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327674.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327675: Number of colored compositions of n using all colors of an initial interval of the color palette such that all parts have different color patterns and the patterns for parts i are sorted and have i colors (in arbitrary order). -/
-opaque A327675 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327675.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327676: Total number of colors in all colored compositions of n using all colors of an initial interval of the color palette such that all parts have different color patterns and the patterns for parts i are sorted and have i colors (in arbitrary order). -/
-opaque A327676 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327676.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327677: Number of colored compositions of n using all colors of an n-set such that any part i has a color pattern of i (distinct) colors in increasing order. -/
-opaque A327677 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327677.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327678: Number of colored compositions of 2n using all colors of an n-set such that all parts have different color patterns and the patterns for parts i are sorted and have i colors (in arbitrary order). -/
-opaque A327678 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327678.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327679: Number of colored integer partitions of n using all colors of an initial interval of the color palette such that parts i have distinct color patterns in arbitrary order and each pattern for a part i has i colors in (weakly) increasing order. -/
-opaque A327679 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327679.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327680: Total number of colors used in all colored integer partitions of n using all colors of an initial interval of the color palette such that parts i have distinct color patterns in arbitrary order and each pattern for a part i has i colors in (weakly) increasing order. -/
-opaque A327680 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327680.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327681: Number of colored integer partitions of 2n using all colors of an n-set such that parts i have distinct color patterns in arbitrary order and each pattern for a part i has i colors in (weakly) increasing order. -/
-opaque A327681 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327681.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327686: Expansion of Product_{k>=1} 1/(1 + x^k/(1 + x^(2*k)/(1 + x^(3*k)))). -/
-opaque A327686 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327686.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327687: Partial sums of Pisano periods (A001175). -/
-opaque A327687 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327687.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327689: Lexicographically earliest sequence of distinct positive terms such that for any k > 0, the sum of the first k digits does not exceed k. -/
-opaque A327689 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327689.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327690: Expansion of Product_{k>=1} B(x^k), where B(x) is the g.f. of A003114. -/
-opaque A327690 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327690.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327691: Expansion of Product_{k>=1} B(x^k), where B(x) is the g.f. of A003106. -/
-opaque A327691 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327691.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327693: Triangle read by rows: T(n,k) is the number of n-bead necklace structures which are not self-equivalent under a nonzero rotation using exactly k different colored beads. -/
-opaque A327693 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327693.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327694: Expansion of Product_{k>=1} B(x^k), where B(x) is the g.f. of A284321. -/
-opaque A327694 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327694.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327695: Number of non-constant factorizations of n whose distinct factors are pairwise coprime. -/
-opaque A327695 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327695.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327696: Number of n-bead necklace structures using an infinite alphabet that are not self-equivalent under a nonzero rotation. -/
-opaque A327696 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327696.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327697: Number of refinement sequences n -> ... -> {1}^n, where in each step every single part of a nonempty selection of parts is replaced by a partition of itself into smaller parts (in weakly decreasing order). -/
-opaque A327697 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327697.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327698: Number of refinement sequences n -> ... -> {1}^n, where in each step exactly one part is replaced by a partition of itself into smaller parts (in weakly decreasing order). -/
-opaque A327698 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327698.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327699: Number of refinement sequences n -> ... -> {1}^n, where in each step every single part of a nonempty selection of parts is replaced by a partition of itself into two smaller parts (in weakly decreasing order). -/
-opaque A327699 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327699.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327700: Primes p such that p + q*(q-p) and q + p*(q-p) are prime, where q is the next prime after p. -/
-opaque A327700 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327700.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327702: Number of refinement sequences n -> ... -> {1}^n, where in each step one part that is the rightmost copy of its size is replaced by a partition of itself into smaller parts (in weakly decreasing order). -/
-opaque A327702 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327702.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327706: The minimal size of a partition lambda of n such that every partition of n with at most 6 parts can be obtained by coalescing the parts of lambda. -/
-opaque A327706 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327706.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327707: The minimal size of a partition lambda of n such that every partition of n with at most 7 parts can be obtained by coalescing the parts of lambda. -/
-opaque A327707 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327707.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327708: The minimal size of a partition lambda of n such that every partition of n with at most 8 parts can be obtained by coalescing the parts of lambda. -/
-opaque A327708 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327708.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327709: The numbers n that are a multiple or divisor of A053392(n), the concatenation of the sum of the consecutive digits of n. -/
-opaque A327709 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327709.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327710: Number of compositions of n into distinct parts such that the difference between any two parts is at least two. -/
-opaque A327710 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327710.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327711: Sum of multinomials M(n-k; p_1-1, ..., p_k-1), where p = (p_1, ..., p_k) ranges over all partitions of n (k is a partition length). -/
-opaque A327711 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327711.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327712: Sum of multinomials M(n-k; p_1-1, ..., p_k-1), where p = (p_1, ..., p_k) ranges over all compositions of n into distinct parts (k is a composition length). -/
-opaque A327712 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327712.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327716: Expansion of Product_{k>=1} B(x^k), where B(x) is the g.f. of A003823. -/
-opaque A327716 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327716.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327717: Expansion of Product_{k>=1} (1 + x^k/(1 + x^(2*k))). -/
-opaque A327717 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327717.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327718: Expansion of Product_{k>=1} (1 + x^k/(1 + x^(2*k)/(1 + x^(3*k)))). -/
-opaque A327718 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327718.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327719: Expansion of Product_{k>=1} (1 + x^k/(1 + x^(2*k)/(1 + x^(3*k)/(1 + x^(4*k))))). -/
-opaque A327719 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327719.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327720: Expansion of Product_{k>=1} (1 + x^k/(1 + x^(2*k)/(1 + x^(3*k)/(1 + x^(4*k)/(1 + x^(5*k)))))). -/
-opaque A327720 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327720.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327721: Dimension of quantum lens space needed for non-uniqueness. -/
-opaque A327721 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327721.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327722: Number T(m,n) of permutations of [n] avoiding the consecutive pattern 12...(m+1)(m+3)(m+2), where m, n >= 0; array read by ascending antidiagonals. -/
-opaque A327722 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327722.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327723: a(1) = 0. For n > 1, a(n) is the smallest positive integer k not already in the sequence such that the least significant digit of k equals the most significant digit of a(n-1). -/
-opaque A327723 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327723.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327725: Expansion of Product_{i>=1, j>=1} (1 + x^(i*prime(j))). -/
-opaque A327725 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327725.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327726: Expansion of Product_{i>=1, j>=0} (1 + x^(i * 3^j)). -/
-opaque A327726 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327726.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327727: Expansion of Product_{i>=1, j>=0} (1 + x^(i*2^j)) / (1 - x^(i*2^j)). -/
-opaque A327727 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327727.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327729: a(n) = Sum_{p} M(n-k; p_1-1, ..., p_k-1) * Product_{j=1..k} a(p_j), where p = (p_1, ..., p_k) ranges over all partitions of n into smaller parts (k is a partition length and M is a multinomial). -/
-opaque A327729 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327729.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327731: Expansion of Product_{i>=1, j>=1} (1 + x^(i*(2*j - 1))). -/
-opaque A327731 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327731.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327732: Partition the decimal digits of Pi and e into groups of two. The sequence gives the positions where those two-digit groups match. -/
-opaque A327732 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327732.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327733: Lexicographically earliest sequence of distinct positive numbers such that if we add eight successive digits the result is divisible by 8. -/
-opaque A327733 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327733.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327734: Number of n-bead bracelets of exactly two colors having no nonidentity symmetry under rotation, reflection, and color permutation. -/
-opaque A327734 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327734.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327735: Lexicographically earliest sequence of distinct positive numbers such that if we add ten successive digits the result is divisible by 10. -/
-opaque A327735 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327735.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327736: Expansion of 1 / (1 - Sum_{i>=1, j>=0} x^(i*2^j)). -/
-opaque A327736 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327736.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327738: Expansion of 1 / (1 - Sum_{i>=1, j>=1} x^(i*j^2)). -/
-opaque A327738 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327738.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327739: Expansion of 1 / (1 - Sum_{i>=1} Sum_{j=1..i} x^(i*j)). -/
-opaque A327739 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327739.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327740: Number of n-bead bracelet structures using an infinite alphabet that are not self-equivalent under either a nonzero rotation or reversal (turning over bracelet). -/
-opaque A327740 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327740.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327742: Triangle T(k, n) read by rows, where the entries of the triangle are lengths of longest runs of consecutive sums of k-length combinations of first n primes. Specially, T(0, n) = 1. -/
-opaque A327742 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327742.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327743: a(n) = smallest positive number not already in the sequence such that for each k = 1, ..., n-1, the k-th differences are distinct. -/
-opaque A327743 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327743.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327744: Expansion of Product_{i>=1, j>=1} 1 / (1 - x^(i*j*(j + 1)/2)). -/
-opaque A327744 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327744.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327745: Expansion of Product_{i>=1, j>=1} (1 + x^(i*j*(j + 1)/2)). -/
-opaque A327745 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327745.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327747: Expansion of Product_{i>=1, j>=1} 1 / (1 + (-x)^(i*j^2)). -/
-opaque A327747 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327747.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327749: Natural numbers whose sum of prime factors (with repetition) is palindromic in base 10. -/
-opaque A327749 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327749.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327751: Square array T(n,k), n>=0, k>=0, read by antidiagonals, where T(n,k) is the constant term in the expansion of (-1 + Product_{j=1..n} (1 + x_j + 1/x_j))^k. -/
-opaque A327751 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327751.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327754: Number of connected Cayley graphs on n nodes. -/
-opaque A327754 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327754.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327757: Expansion of Product_{k>=1} (1 - x^k)^(3/k), where (m/n) is the Kronecker symbol. -/
-opaque A327757 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327757.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327759: a(1) = 1; a(2) = 2; a(n) = n - max{k<n | a(k) = m(n)}, where m(n) is the largest term so far if a(n-1) is odd, the second largest term so far if a(n-1) is even. -/
-opaque A327759 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327759.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327761: The number of 3-interval parking functions of size n. -/
-opaque A327761 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327761.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327762: a(n) = smallest positive number not already in the sequence such that all n(n+1)/2 numbers in the triangle of differences of the first n terms are distinct. -/
-opaque A327762 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327762.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327764: Expansion of 1 / (1 - Sum_{i>=1, j>=1} x^(i*j*(j + 1)/2)). -/
-opaque A327764 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327764.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327766: Number of compositions (ordered partitions) of n into divisors of n that are at most sqrt(n). -/
-opaque A327766 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327766.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327768: Number of colored compositions of n using all colors of a 2-set such that all parts have different color patterns and the patterns for parts i are sorted and have i colors (in arbitrary order). -/
-opaque A327768 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327768.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327769: Number of proper twice partitions of n. -/
-opaque A327769 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327769.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327771: a(n) = p(49*n + 47)/49, where p(k) denotes the k-th partition number (i.e., A000041). -/
-opaque A327771 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327771.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327772: Integers for which the Goldbach factorization graph contains an exceptional autonomous component (see link for definitions). -/
-opaque A327772 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327772.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327773: Decimal expansion of Sum_{k>=1} 1/(k*(k+1))^4. -/
-opaque A327773 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327773.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327774: Composite numbers m such that tau_k(m) = m for some k, where tau_k is the k-th Piltz divisor function (A077592). -/
-opaque A327774 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327774.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327776: Heinz numbers of integer partitions whose LCM is less than their sum. -/
-opaque A327776 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327776.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327778: Number of integer partitions of n whose LCM is a multiple of n. -/
-opaque A327778 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327778.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327779: Number of integer partitions of n whose LCM is greater than n. -/
-opaque A327779 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327779.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327780: Number of integer partitions of n whose LCM is 2 * n. -/
-opaque A327780 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327780.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327781: Number of integer partitions of n whose LCM is less than n. -/
-opaque A327781 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327781.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327783: Heinz numbers of integer partitions whose LCM is a multiple of their sum. -/
-opaque A327783 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327783.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327784: Heinz numbers of integer partitions whose LCM is greater than their sum. -/
-opaque A327784 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327784.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327785: Square array read by antidiagonals: A(n,k) = Sum_{d|n} (k/d), (n>=1, k>=0), where (m/n) is the Kronecker symbol. -/
-opaque A327785 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327785.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327786: Numbers whose number of distinct prime factors is greater than the sum of their digits. -/
-opaque A327786 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327786.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327788: a(n) is the smallest nonnegative integer m such that the integer part of tan(m) is equal to n. -/
-opaque A327788 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327788.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327790: Decompose the multiplicative group of integers modulo n as a product of cyclic groups C_{k_1} X C_{k_2} X ... X C_{k_r}, where k_i > 1, k_i divides k_j for i < j; then a(n) = Product_{i=1..r} phi(k_i), phi = A000010. -/
-opaque A327790 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327790.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327791: Number of ways, up to order, of decomposing (Z/nZ)* as the internal direct product of r cyclic subgroups, where r = rank((Z/nZ)*). -/
-opaque A327791 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327791.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327794: The number of (n-2)-interval parking functions of size n. -/
-opaque A327794 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327794.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327795: Number of parts in all proper twice partitions of n into distinct parts. -/
-opaque A327795 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327795.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327798: Expansion of 1 / (1 - Sum_{i>=1, j>=1} x^(i*(j + 1))). -/
-opaque A327798 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327798.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327801: Sum T(n,k) of multinomials M(n; lambda), where lambda ranges over all partitions of n into parts incorporating k; triangle T(n,k), n>=0, 0<=k<=n, read by rows. -/
-opaque A327801 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327801.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327803: Sum T(n,k) of multinomials M(n; lambda), where lambda ranges over all partitions of n into parts that form a set of size k; triangle T(n,k), n>=0, 0<=k<=A003056(n), read by rows. -/
-opaque A327803 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327803.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327804: Leading coefficient of the n-th Stern polynomial. -/
-opaque A327804 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327804.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327805: Triangle read by rows where T(n,k) is the number of unlabeled simple graphs with n vertices and vertex-connectivity >= k. -/
-opaque A327805 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327805.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327807: Triangle read by rows where T(n,k) is the number of unlabeled antichains of sets with n vertices and vertex-connectivity >= k. -/
-opaque A327807 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327807.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327808: Number of unlabeled, disconnected, nonempty antichains of subsets of {1..n}. -/
-opaque A327808 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327808.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327809: Regular triangle, coefficients of the polynomial P(n)(x) = (-1)^(n+1)*(2*n+1)*binomial(2*n, n)*Sum_{i=0..n} x^i*binomial(n, i)/(n+i+1). -/
-opaque A327809 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327809.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327811: Numbers obtained from cyclically permuting the base-7 digits of 13143449029 and converting back to decimal. -/
-opaque A327811 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327811.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327812: Number of irreducible factors in the factorization of the n-th cyclotomic polynomial over GF(3) (counted with multiplicity). -/
-opaque A327812 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327812.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327813: Number of irreducible factors in the factorization of the n-th cyclotomic polynomial over GF(4) (counted with multiplicity). -/
-opaque A327813 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327813.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327814: Number of irreducible factors in the factorization of the n-th cyclotomic polynomial over GF(5) (counted with multiplicity). -/
-opaque A327814 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327814.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327815: Number of irreducible factors in the factorization of the n-th cyclotomic polynomial over GF(7) (counted with multiplicity). -/
-opaque A327815 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327815.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327816: Number of irreducible factors in the factorization of the n-th cyclotomic polynomial over GF(8) (counted with multiplicity). -/
-opaque A327816 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327816.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327817: Number of irreducible factors in the factorization of the n-th cyclotomic polynomial over GF(9) (counted with multiplicity). -/
-opaque A327817 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327817.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327818: Square array read by ascending antidiagonals: T(n,m) is the number of irreducible factors in the factorization of the m-th cyclotomic polynomial over GF(k), k = A246655(n) (counted with multiplicity). -/
-opaque A327818 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327818.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327819: Elements of the unique smallest MSTD (More Sums Than Differences) set of primes. -/
-opaque A327819 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327819.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327822: Numbers k such that when cyclically permuting the digits of k any number of times, any prime obtained is followed by a composite number and vice-versa. -/
-opaque A327822 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327822.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327823: Odd integers m such that every odd integer k with 1 < k < m and gcd(k,m) = 1 is prime. -/
-opaque A327823 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327823.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327824: Decimal expansion of the constant factor in the asymptotic for practical numbers (A005153). -/
-opaque A327824 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327824.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327826: Sum of multinomials M(n; lambda), where lambda ranges over all partitions of n into parts that form a set of size two. -/
-opaque A327826 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327826.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327827: Sum of multinomials M(n; lambda), where lambda ranges over all partitions of n into parts incorporating 1. -/
-opaque A327827 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327827.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327828: Sum of multinomials M(n; lambda), where lambda ranges over all partitions of n into parts incorporating 2. -/
-opaque A327828 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327828.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327830: Numbers m such that the geometric mean of tau(m) and sigma(m) is an integer. -/
-opaque A327830 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327830.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327831: Numbers m such that sigma(m)*tau(m) is a square but sigma(m)/tau(m) is not an integer. -/
-opaque A327831 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327831.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327832: The practical component of n: the largest divisor of n which is a practical number (A005153). -/
-opaque A327832 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327832.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327833: Number of non-overlapping pairs of adjacent runs in permutations of [n]. -/
-opaque A327833 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327833.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327836: Least k > 0 such that n^k == 1 (mod (n+1)^(n+1)). -/
-opaque A327836 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327836.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327841: Number of colored compositions of n using all colors of a 2-set such that all parts have different color patterns and the patterns for parts i are sorted and have i colors in (weakly) increasing order. -/
-opaque A327841 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327841.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327843: Number of colored integer partitions of 2n using all colors of an n-set such that a color pattern for part i has i distinct colors in increasing order. -/
-opaque A327843 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327843.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327844: Table read by antidiagonals: the m-th row gives the sequence constructed by repeatedly choosing the smallest positive number not already in the row such that for each k = 1, ..., m, the k-th differences are distinct. -/
-opaque A327844 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327844.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327845: Number of permutations of {1,2,...,n} such that for every k >= 1, the k-th differences are distinct. -/
-opaque A327845 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327845.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327846: Full days remaining in the month on the Gregorian calendar starting at n-th day of a non-leap year. -/
-opaque A327846 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327846.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327847: Number of colored compositions of n using all colors of a 2-set such that all parts have different color patterns and the patterns for parts i have i colors in (weakly) increasing order. -/
-opaque A327847 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327847.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327848: Nontrivial odd solutions n to P(n) == 1+r*Sum_{i=1..d(n)} x^i mod m where P(n) is the n-th Stern polynomial, d(n) is the degree of P(n), r=0, m=3. -/
-opaque A327848 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327848.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327851: Expansion of Product_{k>=1} B(x^k), where B(x) is the g.f. of A111374. -/
-opaque A327851 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327851.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327852: Expansion of Product_{k>=1} B(x^k), where B(x) is the g.f. of A092869. -/
-opaque A327852 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327852.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327856: The upper left triangular section of square array A091255, read by rows. -/
-opaque A327856 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327856.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327857: a(n) = A091255(1+A059905(n), 1+A059906(n)). -/
-opaque A327857 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327857.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327867: Even bisection of Möbius transform of A064664, the inverse of EKG-sequence. -/
-opaque A327867 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327867.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327868: Number of achiral loops (necklaces or bracelets) of length n with integer entries that cover an initial interval of positive integers. -/
-opaque A327868 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327868.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327869: Sum T(n,k) of multinomials M(n; lambda), where lambda ranges over all partitions of n into distinct parts incorporating k; triangle T(n,k), n>=0, 0<=k<=n, read by rows. -/
-opaque A327869 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327869.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327870: Row sums of A327869. -/
-opaque A327870 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327870.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327872: Total number of nodes in all self-avoiding planar walks starting at (0,0), ending at (n,n), remaining in the first quadrant and using steps (0,1), (-1,1), and (1,-1) with the restriction that (-1,1) and (1,-1) are always immediately followed by (0,1). -/
-opaque A327872 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327872.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327873: Irregular triangle read by rows: T(n,k) is the number of length n primitive (aperiodic) palindromes using exactly k different symbols, 1 <= k <= ceiling(n/2). -/
-opaque A327873 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327873.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327875: Numbers k such that s(k) = s(k+1) where s(k) is the sum of unitary, squarefree divisors of k, including 1 (A092261). -/
-opaque A327875 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327875.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327876: Number of set partitions of [n] with distinct block sizes and one of the block sizes is 1. -/
-opaque A327876 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327876.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327878: Irregular triangle read by rows: T(n,k) is the number of primitive (period n) periodic palindromes using exactly k different symbols, 1 <= k <= 1 + floor(n/2). -/
-opaque A327878 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327878.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327879: Number of primitive (period n) periodic palindromes with integer entries that cover an initial interval of positive integers. -/
-opaque A327879 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327879.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327880: Numbers k such that phi(k) < phi(k+1) < phi(k+2) < phi(k+3) where phi is the Euler totient function (A000010). -/
-opaque A327880 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327880.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327881: Number of set partitions of [n] with distinct block sizes and one of the block sizes is 2. -/
-opaque A327881 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327881.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327883: a(0)=a(1)=0; thereafter a(n+1) is the index of the earliest as yet unused occurrence of a(n) if a(n) has occurred before; otherwise a(n+1) = a(a(n)-1). Once an occurrence of a(n) has been used it cannot be used again. -/
-opaque A327883 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327883.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327884: Number T(n,k) of set partitions of [n] such that at least one of the block sizes is k or k=0; triangle T(n,k), n>=0, 0<=k<=n, read by rows. -/
-opaque A327884 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327884.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327885: Number of set partitions of [n] such that at least one of the block sizes is 2. -/
-opaque A327885 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327885.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327886: Digits d in decimal expansion of n replaced with d-th digit of n (keeping the digits 0). If n does not have enough digits to index, the indexing resumes at the first digit of n as many times as necessary to find the substitution digit. Leading zeros are erased unless the result is 0. -/
-opaque A327886 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327886.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327889: Triangle read by rows T(n, k) = (-1)^k * A000217(k) * F(binomial(n,k)), where F(x) = 1 if the largest decimal digit of x is 1, and 0 otherwise. -/
-opaque A327889 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327889.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327890: Number of colored integer partitions of n using all colors of a 2-set such that parts i have distinct color patterns in arbitrary order and each pattern for a part i has i colors in (weakly) increasing order. -/
-opaque A327890 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327890.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327891: Square array A(n,k) (n, k >= 1) read by antidiagonals, where A(n,1) = n-1; A(n,k) is the number of occurrences of A(n,k-1) in the row up to k-1. -/
-opaque A327891 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327891.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327892: a(n) is the smallest positive integer k such that for every prime divisor p_i of 2*n+1, p_i + k is also prime, or 0 if no such k exists. -/
-opaque A327892 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327892.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327894: Unicode codes for digit characters in the Basic Multilingual Plane (BMP). -/
-opaque A327894 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327894.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327895: Sum-free sequence associated with the periodic sequence 01001 01001 01001 ... . -/
-opaque A327895 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327895.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327896: a(n) is the minimum number of tiles needed for constructing a polyiamond with n holes. -/
-opaque A327896 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327896.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327897: a(n) is the largest palindromic number formed from two numbers with n digits multiplied together. -/
-opaque A327897 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327897.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327898: a(n) is the nearest integer to the reciprocal of the difference between the square root of n and the nearest integer to this square root unless n is a perfect square, in which case a(n) equals 0. -/
-opaque A327898 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327898.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327899: Number of set partitions of {1..n} with equal block sizes and equal block sums. -/
-opaque A327899 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327899.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327900: Nonprime squarefree numbers whose prime indices all have the same Omega (number of prime factors counted with multiplicity). -/
-opaque A327900 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327900.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327901: Nonprime squarefree numbers whose prime indices all have the same sum of prime indices (A056239). -/
-opaque A327901 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327901.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327902: Nonprime squarefree numbers whose prime indices all have the same average of prime indices (A326567/A326568). -/
-opaque A327902 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327902.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327903: Number of set-systems covering n vertices where every edge has a different sum. -/
-opaque A327903 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327903.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327906: Numbers with only one factorization into factors > 1 with integer mean (namely, as a singleton). -/
-opaque A327906 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327906.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327907: Numbers with more than one factorization into at factors > 1 with integer mean. -/
-opaque A327907 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327907.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327911: Numbers with equal counts of 1's and 0's in both their binary and Zeckendorf representations. -/
-opaque A327911 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327911.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327913: Array read by antidiagonals: T(n,m) is the number of distinct unordered row and column sums of n X m binary matrices. -/
-opaque A327913 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327913.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327914: The 58 prime dates of each non-leap year of the form concatenate(month,day) with leading zero for days 1..9. -/
-opaque A327914 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327914.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327918: The 16 pure prime dates of each non-leap year of the form concatenate(month,day) with month and day also prime numbers. -/
-opaque A327918 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327918.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327919: The 17 pure prime dates of each leap year of the form concatenate(month,day) with month and day also prime numbers. -/
-opaque A327919 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327919.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327920: The 16 pure prime dates of each year of the form concatenate(day,month) with month and day also prime numbers. -/
-opaque A327920 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327920.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327921: Irregular triangle T read by rows: row n gives the values determining the zeros of the minimal polynomial ps(n, x) of 2*sin(Pi/n) (coefficients in A228786), for n >= 1. -/
-opaque A327921 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327921.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327924: Square array read by ascending antidiagonals: T(m,n) is the number of non-isomorphic groups G such that G is the semidirect product of C_m and C_n, where C_m is a normal subgroup of G and C_n is a subgroup of G. -/
-opaque A327924 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327924.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327925: Irregular table read by rows: T(m,n) is the number of non-isomorphic groups G such that G is the semidirect product of C_m and C_n, where C_m is a normal subgroup of G and C_n is a subgroup of G, 1 <= n <= A002322(m). -/
-opaque A327925 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327925.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327927: Expansion of e.g.f. exp(Sum_{i>=1} Sum_{j=1..i} x^(i*j) / (i*j)). -/
-opaque A327927 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327927.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327928: Number of distinct primes p such that p^p divides the arithmetic derivative of n. -/
-opaque A327928 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327928.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327930: Product_{d|n, d>1} prime(A003415(d)), where A003415(x) gives the arithmetic derivative of x. -/
-opaque A327930 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327930.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327931: Lexicographically earliest infinite sequence such that for all i, j, a(i) = a(j) => A327930(i) = A327930(j). -/
-opaque A327931 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327931.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327932: a(n) = A327928(n) - A129251(n), where A327928(n) gives the number of distinct primes p such that p^p divides the arithmetic derivative of n, and A129251(n) gives the number of such primes for n. -/
-opaque A327932 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327932.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327940: Expansion of e.g.f. exp(Sum_{i>=1} Sum_{j=1..i-1} x^(i*j) / (i*j)). -/
-opaque A327940 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327940.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327941: Expansion of e.g.f. exp(Sum_{i>=1} Sum_{j>=2} x^(i*j) / (i*j)). -/
-opaque A327941 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327941.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327943: Numbers m that divide 6^m + 5. -/
-opaque A327943 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327943.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327944: Numbers m that are equal to the sum of their first k consecutive nonunitary divisors, but not all of them (i.e k < A048105(m)). -/
-opaque A327944 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327944.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327945: Nonunitary pseudoperfect numbers: numbers that are equal to the sum of a subset of their nonunitary divisors. -/
-opaque A327945 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327945.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327946: Nonunitary pseudoperfect numbers (A327945) that equal to the sum of a subset of their nonunitary divisors in a single way. -/
-opaque A327946 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327946.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327947: Nonunitary pseudoperfect numbers (A327945) that equal to the sum of a subset of their nonunitary divisors in more ways than any smaller nonunitary pseudoperfect number. -/
-opaque A327947 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327947.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327948: Nonunitary weird numbers: numbers that are nonunitary abundant but not nonunitary pseudoperfect. -/
-opaque A327948 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327948.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327959: Expansion of (-j(1/2 + t))^(1/3) * q^(1/3) in powers of q = exp(2 Pi i t) where j is the modular j-function. -/
-opaque A327959 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327959.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327963: If A327928(n) > 0, a(n) = A276086(n), otherwise a(n) = A003415(n). -/
-opaque A327963 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327963.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327964: a(1) = 1, and for n > 1, a(n) = A276085(A327963(n)). -/
-opaque A327964 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327964.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327965: "Tamed variant" of arithmetic derivative: a(0) = a(1) = 0; for n > 1, a(n) = A327938(A003415(n)). -/
-opaque A327965 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327965.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327966: Number of iterations of "tamed variant of arithmetic derivative", A327965 needed to reach 0 from n, or -1 if zero is never reached. -/
-opaque A327966 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327966.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327967: Positions of records in A327966. -/
-opaque A327967 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327967.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327968: a(0) = a(1) = 0, a(prime) = 1, and for all other numbers, a(n) = the first noncomposite reached when iterating A327965, or -1 if no noncomposite is ever reached. -/
-opaque A327968 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327968.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327969: The length of a shortest path from n to zero when using the transitions x -> A003415(x) and x -> A276086(x), or -1 if no zero can ever be reached from n. -/
-opaque A327969 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327969.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327970: Lexicographically earliest infinite sequence such that a(i) = a(j) => A003415(n) = A003415(j) and A327936(i) = A327936(j) for all i, j. -/
-opaque A327970 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327970.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327974: a(n) = A051023(n) XOR A051023(n-1), where A051023 gives the middle column of rule-30 1-D cellular automaton, when started from a lone 1 cell. -/
-opaque A327974 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327974.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327975: Breadth-first reading of the subtree rooted at 5 of the tree where each parent node is the arithmetic derivative (A003415) of all its children. -/
-opaque A327975 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327975.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327978: Numbers whose arithmetic derivative (A003415) is a primorial number (A002110) > 1. -/
-opaque A327978 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327978.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327979: a(n) = gcd(n, A002322(n)), where A002322 is Carmichael lambda, also known as psi. -/
-opaque A327979 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327979.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327980: Distances between successive zeros in A051023, the middle column of rule-30 1-D cellular automaton, when started from a lone 1 cell. -/
-opaque A327980 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327980.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327981: Distances between successive ones in A051023, the middle column of rule-30 1-D cellular automaton, when started from a lone 1 cell. -/
-opaque A327981 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327981.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327982: Partial sums of A051023, the middle column of rule-30 1-D cellular automaton, when started from a lone 1 cell. -/
-opaque A327982 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327982.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327983: Run lengths in A051023, the middle column of rule-30 1-D cellular automaton, when started from a lone 1 cell. -/
-opaque A327983 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327983.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327984: Positions of ones in A051023, the middle column of rule-30 1-D cellular automaton, when started from a lone 1 cell. -/
-opaque A327984 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327984.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327985: Positions of zeros in A051023, the middle column of rule-30 1-D cellular automaton, when started from a lone 1 cell. -/
-opaque A327985 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327985.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327986: Denominators of the coefficients in the expansion of (4*sinh(sqrt(x)/2)^2*cosh(sqrt(x)))/x. -/
-opaque A327986 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327986.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327988: The zeros of A327987. -/
-opaque A327988 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327988.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327989: Nonnegative integers k such that Sum_{d|k} k & (k/d) is an odd prime, where & is the bitwise AND operator. -/
-opaque A327989 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327989.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327990: The Fibonacci Codes. Irregular triangle T(n, k) with n >= 0 and 0 <= k < A000045(n+1). -/
-opaque A327990 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327990.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327991: The complementary Fibonacci codes. Irregular triangle T(n, k) with n >= 0 and 0 <= k < A000045(n+1). -/
-opaque A327991 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327991.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327992: The binary Fibonacci compositions. Irregular triangle with n >= 0 where the length of row n is Fibonacci(n) for n > 0. -/
-opaque A327992 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327992.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327994: a(n) is the constant term in the expansion of (1 + (1+x)*(1+y) + (1+1/x)*(1+1/y) + (1+1/x^2)*(1+1/y^2))^n. -/
-opaque A327994 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327994.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327995: Decimal expansion of Gamma(3/4)/Pi^(1/4). -/
-opaque A327995 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327995.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327996: Decimal expansion of (1/2)*Pi^(3/4)/Gamma(3/4). -/
-opaque A327996 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327996.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A327997: Triangle read by rows: coefficients of the polynomials given by KummerU(-n, 1 - n - x, 3). -/
-opaque A327997 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A327997.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328003: a(n) = ppi(2*n) - ppi(n). Number of prime powers (A246655) in the interval (n, 2*n]. See comments. -/
-opaque A328003 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328003.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328004: Expansion of e.g.f. 1 / (1 - Sum_{k>=1} binomial(2*k,k) * x^k / k!). -/
-opaque A328004 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328004.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328006: Expansion of e.g.f. 1 / (1 - Sum_{k>=1} binomial(2*k,k) * x^k / (k + 1)!). -/
-opaque A328006 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328006.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328007: Expansion of e.g.f. 1 / (2 - exp(-x) / (1 - x)). -/
-opaque A328007 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328007.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328008: Expansion of e.g.f. 1 / (2 - exp(x) / (1 - x)). -/
-opaque A328008 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328008.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328009: Irregular array read by rows in which row n lists the divisors of the n-th term of the sequence of amicable pairs (A259180). -/
-opaque A328009 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328009.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328016: Numbers k such that k, k+1, ... k+6 are all cubefree (A004709). -/
-opaque A328016 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328016.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328018: If n is the k-th number divisible by 7 or containing a digit 7 (in base 10) then a(n) = a(k) otherwise a(n) = n. -/
-opaque A328018 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328018.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328019: Positions of 1 in A328018. -/
-opaque A328019 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328019.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328020: Number of distinct tilings of an n X n square with free n-polyominoes. -/
-opaque A328020 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328020.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328021: Lexicographic first permutation of {1,...,N} such that a(n) + a(n+1) and |a(n) - a(n+1)| never share a digit, with N as large as possible. -/
-opaque A328021 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328021.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328023: Heinz number of the multiset of differences between consecutive divisors of n. -/
-opaque A328023 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328023.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328024: Heinz numbers of multisets representing the differences between some positive integer's consecutive divisors. -/
-opaque A328024 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328024.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328025: Irregular triangle read by rows where row n gives the differences between consecutive divisors of n in weakly decreasing order. -/
-opaque A328025 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328025.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328026: Number of divisible pairs of consecutive divisors of n. -/
-opaque A328026 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328026.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328027: Irregular triangle read by rows where row n lists, in weakly increasing order, the differences between consecutive divisors of n. -/
-opaque A328027 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328027.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328028: Nonprime numbers n whose proper divisors (greater than 1 and less than n) have no consecutive divisibilities. -/
-opaque A328028 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328028.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328029: Lexicographically earliest permutation of [1,2,...,n] maximizing the determinant of an n X n circulant matrix that uses this permutation as first row, written as triangle T(n,k), k <= n. -/
-opaque A328029 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328029.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328030: Maximum determinant of a circulant n X n matrix whose rows are permutations of [1,2,..,n]. -/
-opaque A328030 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328030.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328031: Upper bound for the determinant of an n X n matrix whose entries are a permutation of the multiset {1^n,...,n^n}. -/
-opaque A328031 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328031.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328032: If there are m primes between 10^(n-1) and 10^n, a(n) is the middle prime if m is odd, otherwise the larger of the two middle primes. -/
-opaque A328032 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328032.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328035: Number of length n primitive (period n) bracelet structures which are not periodic palindromes using an infinite alphabet. -/
-opaque A328035 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328035.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328036: Even semiprimes such that the next semiprime is also even. -/
-opaque A328036 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328036.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328037: Irregular triangle T(n,k) read by rows: "quotient trajectories" in reduced Collatz sequences; i.e., T(n,k) = q-value(A256598(n,k)) where q-value(z) = (z - A259663(m,j))/2^(m+j) and (m,j) is the unique pair such that z == A259663(m,j) (mod 2^(m+j)). (See Comments for definitions.) -/
-opaque A328037 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328037.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328038: Number of primitive (period n) n-bead bracelet structures which are not periodic palindromes using exactly three different colored beads. -/
-opaque A328038 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328038.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328039: Number of primitive (period n) n-bead bracelet structures which are not periodic palindromes using exactly four different colored beads. -/
-opaque A328039 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328039.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328041: Number of parts in all proper floor(n/2)-times partitions of n. -/
-opaque A328041 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328041.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328042: Number of parts in all proper twice partitions of n. -/
-opaque A328042 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328042.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328043: Number of divisors of the amicable pairs. -/
-opaque A328043 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328043.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328044: Number of chains of binary matrices of order n. -/
-opaque A328044 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328044.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328046: G.f.: 1/2 + 1/(1 + AGM(1, sqrt(1-16*x))). -/
-opaque A328046 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328046.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328047: Permutation of positive integers: a(1) = 1. For n > 1, a(n) is the smallest positive integer not already in the sequence such that bigomega(a(n)) != bigomega(a(n-1)), where bigomega(i) is A001222(i). -/
-opaque A328047 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328047.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328048: a(n) = A001222(A328047(n)). -/
-opaque A328048 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328048.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328049: First differences of A328047. -/
-opaque A328049 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328049.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328050: a(n) = abs(A328049(n)). -/
-opaque A328050 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328050.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328051: Numbers m such that sigma(m)/(d(m)*sopf(m)) is an integer, where d is the number of divisors (A000005) and sopf the sum of prime factors without repetition (A008472). -/
-opaque A328051 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328051.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328052: Value of sigma(m)/(d(m)*sopf(m)) for the integers m that make this expression an integer. -/
-opaque A328052 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328052.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328054: Expansion of e.g.f. log(1 + x / (1 - x)^2). -/
-opaque A328054 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328054.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328055: Expansion of e.g.f. -log(1 - x / (1 - x)^2). -/
-opaque A328055 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328055.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328056: Numbers k such that phi(k) > phi(k+1) > phi(k+2) where phi is the Euler totient function (A000010). -/
-opaque A328056 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328056.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328057: Number of graphs with n nodes having fewer than n edges. -/
-opaque A328057 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328057.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328058: Primes p such that 2*p-1 is a semiprime. -/
-opaque A328058 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328058.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328059: a(n) is the number of additions, subtractions and/or multiplications needed to calculate n using numbers a(n-a(n)) to a(n) in order and in single step calculations. -/
-opaque A328059 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328059.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328060: Number of bipartite Laman graphs on n vertices. -/
-opaque A328060 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328060.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328062: Lexicographically earliest permutation of [1,2,...,n] minimizing the positive value of the determinant of an n X n circulant matrix that uses this permutation as first row, written as triangle T(n,k), k <= n. -/
-opaque A328062 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328062.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328063: Amicable pairs with the property that the number of divisors of the smaller member is greater than the number of divisors of the larger member. -/
-opaque A328063 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328063.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328064: Amicable pairs with the property that both members have the same number of divisors. -/
-opaque A328064 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328064.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328065: Amicable pairs with the property that the number of divisors of the smaller member is twice the number of divisors of the larger member. -/
-opaque A328065 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328065.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328066: Terms in A327460, sorted. -/
-opaque A328066 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328066.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328067: First differences of A328066 (A327460, sorted). -/
-opaque A328067 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328067.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328068: Numbers missing from A327460. -/
-opaque A328068 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328068.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328069: a(n) = A327460(2n+1). -/
-opaque A328069 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328069.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328070: a(n) = A327460(2n). -/
-opaque A328070 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328070.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328071: Difference triangle for A327460 read by upwards antidiagonals. -/
-opaque A328071 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328071.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328072: List of Nyldon words over {0,1}. -/
-opaque A328072 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328072.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328073: List of Nyldon words over {1,2}. -/
-opaque A328073 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328073.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328076: A309940 sorted and duplicates removed. -/
-opaque A328076 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328076.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328081: Irregular triangle read by rows: T(n,k), n >= 0, k >= 1, = number of cells of area k/t^2 in generation n of Jim Conant's iterative dissection of a square, where t = 2^ceiling(n/2). -/
-opaque A328081 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328081.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328083: Triangle read by rows: T(n,k) is the number of nondecreasing Dyck paths of semilength n and height k (1<=k<=n). -/
-opaque A328083 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328083.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328084: Irregular triangle read by rows: T(n,k) is the number of Dyck paths in the family D^{h,>}_n with maximal height equal to k (k>=1, n>=1). -/
-opaque A328084 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328084.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328085: Column sums of triangle A328084. -/
-opaque A328085 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328085.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328089: Numbers k such that k+1 concatenated with k is a square. -/
-opaque A328089 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328089.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328090: If n even then round(n^2/48), otherwise round(n^2/49). -/
-opaque A328090 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328090.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328091: Card numbers (not equal to a power of 2) for top card reappearing at the top after three shuffles (Monthly problem 12008). -/
-opaque A328091 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328091.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328092: Card numbers for top card reappearing at the top after three shuffles (Monthly problem 12008). -/
-opaque A328092 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328092.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328093: Expansion of (theta_3(z)*theta_3(23z) + theta_2(z)*theta_2(23z))^5. -/
-opaque A328093 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328093.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328094: Expansion of (theta_3(z)*theta_3(23z) + theta_2(z)*theta_2(23z))^6. -/
-opaque A328094 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328094.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328095: Revenant numbers: numbers k such that k multiplied by the product of all its digits contains k as a substring. -/
-opaque A328095 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328095.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328096: a(0) = 0; a(1) = 1; for n > 1, a(n) = number of terms between the two previous occurrences of a(n-1) if a(n-1) has appeared two or more times, otherwise a(n) = 0. -/
-opaque A328096 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328096.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328097: If A327928(n) is zero, a(n) = A003415(n), otherwise a(n) = A327859(n) = A276086(A003415(n)). -/
-opaque A328097 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328097.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328098: If A327928(n) is zero, a(n) = A003415(n), otherwise a(n) = A327858(n) = gcd(A003415(n), A276086(n)). -/
-opaque A328098 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328098.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328100: Column which is two positions right of the middle column of rule-30 1-D cellular automaton, when started from a lone 1 cell. -/
-opaque A328100 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328100.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328102: Column immediately left of the middle column of rule-30 1-D cellular automaton, when started from a lone 1 cell. -/
-opaque A328102 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328102.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328105: Binary weight of A328104: a(n) = A000120(A110240(n) OR 2*A110240(n)). -/
-opaque A328105 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328105.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328106: Binary weight of A327971: a(n) = A000120(A110240(n) XOR A030101(A110240(n))). -/
-opaque A328106 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328106.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328109: Binary weight of A328103: a(n) = A000120(A110240(n) XOR A267357(n)). -/
-opaque A328109 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328109.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328110: Fixed points of A327860: numbers k for which A003415(A276086(k)) = k, where A003415 is the arithmetic derivative, and A276086 is the primorial base exp-function. -/
-opaque A328110 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328110.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328111: a(n) = A080069(n) OR A267357(n). -/
-opaque A328111 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328111.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328112: a(1) = 0, for primes p, a(p) = 1, and for any other number n, a(n) = max(A003415(n), A276086(n)). -/
-opaque A328112 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328112.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328113: Lexicographically earliest infinite sequence such that a(i) = a(j) => A327963(i) = A327963(j) for all i, j. -/
-opaque A328113 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328113.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328115: Numbers n from which zero or more applications of A003415 will lead to 5. -/
-opaque A328115 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328115.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328116: Numbers n such that the k-th arithmetic derivative of A276086(n) is zero for some k. -/
-opaque A328116 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328116.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328117: Numbers such that zero or more applications of A003415 (arithmetic derivative) will yield 7. -/
-opaque A328117 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328117.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328120: Exponential superperfect numbers (or e-superperfect numbers): numbers m such that esigma(esigma(m)) = 2m, where esigma(m) is the sum of exponential divisors of m (A051377). -/
-opaque A328120 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328120.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328121: Number of unrooted level-1 phylogenetic networks (also called galled trees) with (n+1) labeled leaves. -/
-opaque A328121 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328121.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328124: Let (e*y)^(e*x) = (e*x)^(e*y), y <> x. Numerators of Taylor coefficients of y about x=1. -/
-opaque A328124 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328124.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328125: Let (e*y)^(e*x) = (e*x)^(e*y), y <> x. Denominators of Taylor coefficients of y about x=1. -/
-opaque A328125 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328125.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328127: G.f.: E(4*sqrt(x)) / K(4*sqrt(x)), where E(), K() are complete elliptic integrals. -/
-opaque A328127 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328127.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328128: G.f.: K(4*sqrt(x)) / E(4*sqrt(x)), where E(), K() are complete elliptic integrals. -/
-opaque A328128 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328128.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328130: Number of n-bead necklace structures with beads of exactly four colors and no adjacent beads having the same color. -/
-opaque A328130 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328130.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328131: Erase all zero digits from decimal expansion of n. Then keep just the coprime digits; write 0 if all digits disappear. -/
-opaque A328131 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328131.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328132: Exponential (2,3)-perfect numbers: numbers m such that esigma(esigma(m)) = 3m, where esigma(m) is the sum of exponential divisors of m (A051377). -/
-opaque A328132 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328132.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328133: Exponential (2,4)-perfect numbers: numbers m such that esigma(esigma(m)) = 4m, where esigma(m) is the sum of exponential divisors of m (A051377). -/
-opaque A328133 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328133.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328134: Exponential highly abundant numbers: numbers m such that esigma(m) > esigma(k) for all k < m, where esigma(m) is the sum of exponential divisors of m (A051377). -/
-opaque A328134 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328134.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328135: Exponential 3-nondeficient numbers: numbers m such that esigma(m) >= 3*m, where esigma(m) is the sum of exponential divisors of m (A051377). -/
-opaque A328135 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328135.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328136: Primitive exponential abundant numbers: the powerful terms of A129575. -/
-opaque A328136 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328136.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328137: Primes p such that p+1 is the product of two distinct primes and p+2 is the product of three distinct primes. -/
-opaque A328137 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328137.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328139: Number of self-avoiding planar walks starting at (0,0), ending at (n,0), not extending above the line (x,2x) or below the line (x,-2x), and using steps (0,1), (-1,1), and (1,-1) with the restriction that (-1,1) and (1,-1) are always immediately followed by (0,1). -/
-opaque A328139 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328139.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328140: Total number of nodes in all self-avoiding planar walks starting at (0,0), ending at (n,0), not extending above the line (x,2x) or below the line (x,-2x), and using steps (0,1), (-1,1), and (1,-1) with the restriction that (-1,1) and (1,-1) are always immediately followed by (0,1). -/
-opaque A328140 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328140.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328142: Elements of cycles for iterations of A329623: n -> |n - concat(sum of adjacent digits of n)|. -/
-opaque A328142 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328142.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328146: Numbers k such that binomial(d(i),d(j)) = k for some proper divisors d(i) > d(j) of k. -/
-opaque A328146 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328146.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328147: a(n) = A025586(n)/4 for n>=3. -/
-opaque A328147 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328147.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328149: Numbers whose set of divisors contains a quadruple (x, y, z, w) satisfying x^3 + y^3 + z^3 = w^3. -/
-opaque A328149 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328149.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328150: Number of n-bead necklace structures with no adjacent elements having the same color. -/
-opaque A328150 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328150.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328151: a(n) is the smallest nonnegative integer k where exactly n ordered pairs of positive integers (x, y) exist such that x^2 + y^2 = k. -/
-opaque A328151 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328151.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328153: Number of set partitions of [n] such that at least one of the block sizes is 3. -/
-opaque A328153 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328153.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328155: Number of set partitions of [n] with distinct block sizes and one of the block sizes is 3. -/
-opaque A328155 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328155.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328156: Number of set partitions of [2n] with distinct block sizes and one of the block sizes is n. -/
-opaque A328156 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328156.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328157: Number of n-uniform hypergraphs on 2n unlabeled nodes with at least one (possibly empty) hyperedge. -/
-opaque A328157 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328157.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328158: Number of colored integer partitions of 2n using all colors of an n-set such that each block of part i with multiplicity j has a pattern of i*j colors in (weakly) increasing order. -/
-opaque A328158 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328158.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328159: Number of n X n matrices (up to permutation of their rows and columns) with entries {0,1,2} with all row and column sums equal to 3. -/
-opaque A328159 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328159.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328161: Numbers n that are prime or whose proper divisors (greater than 1 and less than n) have no consecutive divisibilities. -/
-opaque A328161 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328161.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328162: Maximum length of a divisibility chain of consecutive divisors of n. -/
-opaque A328162 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328162.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328163: Number of integer partitions of n whose unsigned differences have a different GCD than the GCD of their parts all minus 1. -/
-opaque A328163 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328163.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328164: Number of integer partitions of n whose unsigned differences have the same GCD as the GCD of their parts all minus 1. -/
-opaque A328164 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328164.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328165: Numbers whose divisors do not have weakly decreasing run-lengths. -/
-opaque A328165 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328165.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328166: Heinz number of the run-lengths of the divisors of n. -/
-opaque A328166 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328166.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328167: GCD of the prime indices of n, all minus 1. -/
-opaque A328167 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328167.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328168: Numbers whose prime indices minus 1 are relatively prime. -/
-opaque A328168 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328168.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328169: GCD of the prime indices of n, all plus 1. -/
-opaque A328169 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328169.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328170: Number of integer partitions of n whose parts minus 1 are relatively prime. -/
-opaque A328170 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328170.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328171: Number of (necessarily strict) integer partitions of n with no two consecutive parts divisible. -/
-opaque A328171 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328171.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328172: Number of integer partitions of n with all pairs of consecutive parts relatively prime. -/
-opaque A328172 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328172.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328173: Numbers k such that decimal expansion of k^2 can be split into two parts whose sum is a number with repeated digits. -/
-opaque A328173 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328173.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328174: a(n) is the least integer k such that sigma(k)/(d(k)*sopf(k)) = n where d=A000005, sigma=A000203 and sopf=A008472. -/
-opaque A328174 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328174.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328175: a(n) is the largest integer k such that sigma(k)/(d(k)*sopf(k)) = n where d=A000005, sigma=A000203 and sopf=A008472. -/
-opaque A328175 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328175.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328176: a(n) is the maximal value of the expression d AND (n/d) where d runs through the divisors of n and AND denotes the bitwise AND operator. -/
-opaque A328176 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328176.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328177: a(n) is the minimal value of the expression d OR (n/d) where d runs through the divisors of n and OR denotes the bitwise OR operator. -/
-opaque A328177 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328177.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328178: a(n) is the minimal value of the expression d XOR (n/d) where d runs through the divisors of n and XOR denotes the bitwise XOR operator. -/
-opaque A328178 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328178.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328179: Number of distinct primes required to satisfy the Strong Goldbach Conjecture for all even numbers <= 2n. -/
-opaque A328179 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328179.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328186: Write 1/(1 + sin x) = Product_{n>=1} (1 + f_n x^n); a(n) = denominator(f_n). -/
-opaque A328186 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328186.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328187: Number of integer partitions of n with no pair of consecutive parts relatively prime. -/
-opaque A328187 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328187.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328188: Number of strict integer partitions of n with all pairs of consecutive parts relatively prime. -/
-opaque A328188 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328188.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328189: Numbers n with at least one pair of consecutive divisible nontrivial divisors (greater than 1 and less than n). -/
-opaque A328189 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328189.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328191: Write 1/(1 + sin x) = Product_{n>=1} (1 + f_n x^n); a(n) = numerator(f_n). -/
-opaque A328191 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328191.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328192: Simple continued fraction expansion of Pi/5. -/
-opaque A328192 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328192.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328194: Maximum length of a divisibility chain of consecutive nontrivial divisors of n (greater than 1 and less than n). -/
-opaque A328194 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328194.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328195: Maximum length of a divisibility chain of consecutive divisors of n greater than 1. -/
-opaque A328195 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328195.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328198: Numbers of the form N = a+b+c such that N^3 = concat(a,b,c); a, b, c > 0. -/
-opaque A328198 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328198.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328200: Cubes of the form N^3 = concat(a,b,c) with N = a+b+c; a, b, c > 0. -/
-opaque A328200 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328200.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328204: Numbers of quadruples contained in the divisors of A328149(n). -/
-opaque A328204 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328204.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328205: Numbers m such that m and m+1 are consecutive factorial base Niven numbers (A118363). -/
-opaque A328205 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328205.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328206: Starts of runs of 3 consecutive factorial base Niven numbers (A118363). -/
-opaque A328206 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328206.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328208: Zeckendorf-Niven numbers: numbers divisible by the number of terms in their Zeckendorf representation (A007895). -/
-opaque A328208 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328208.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328209: Numbers m such that m and m+1 are consecutive Zeckendorf-Niven numbers (A328208). -/
-opaque A328209 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328209.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328210: Starts of runs of 3 consecutive Zeckendorf-Niven numbers (A328208). -/
-opaque A328210 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328210.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328211: Starts of runs of 4 consecutive Zeckendorf-Niven numbers (A328208). -/
-opaque A328211 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328211.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328212: Lazy-Fibonacci-Niven numbers: numbers divisible by the number of terms in their lazy Fibonacci representation (A112310). -/
-opaque A328212 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328212.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328213: Numbers m such that m and m+1 are consecutive lazy-Fibonacci-Niven numbers (A328212). -/
-opaque A328213 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328213.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328216: Weak-Fibonacci-Niven numbers: numbers divisible by the number of terms in at least one representation as a sum of distinct Fibonacci numbers. -/
-opaque A328216 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328216.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328217: Numbers k such that k^(k+1)*(k+1)^k + 1 is prime. -/
-opaque A328217 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328217.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328220: Number of strict integer partitions of n with no pair of consecutive parts relatively prime. -/
-opaque A328220 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328220.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328221: Number of integer partitions of n with at least one pair of consecutive divisible parts. -/
-opaque A328221 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328221.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328222: Number of compositions of n into distinct parts such that the difference between adjacent parts is at least two. -/
-opaque A328222 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328222.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328224: Numbers k such that each of k, k+1, k+2, and k+4 is a sum of two squares. -/
-opaque A328224 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328224.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328226: Primitive elements of A278638. -/
-opaque A328226 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328226.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328227: Decimal expansion of positive solution to x^2 = 1 + (Pi + arccos(1/x))^2. -/
-opaque A328227 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328227.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328228: Simple continued fraction expansion of 2^(7/12). -/
-opaque A328228 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328228.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328229: Decimal expansion of 2^(7/12). -/
-opaque A328229 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328229.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328230: Numbers m that divide 3^(m + 1) + 1. -/
-opaque A328230 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328230.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328232: Numbers whose arithmetic derivative (A003415) is a primorial number, including cases where it is the first primorial, A002110(0) = 1. -/
-opaque A328232 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328232.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328233: Numbers n such that the arithmetic derivative of A276086(n) is prime. -/
-opaque A328233 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328233.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328235: The least k > 0 such that the arithmetic derivative of n+k is a multiple of the arithmetic derivative of n. -/
-opaque A328235 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328235.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328236: The least m > 1 such that the arithmetic derivative of m*n is a multiple of the arithmetic derivative of n. -/
-opaque A328236 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328236.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328237: Quotient A003415(n+k)/A003415(n) for the least k > 0 for which such a quotient is an integer. Here A003415(x) is the arithmetic derivative of x. -/
-opaque A328237 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328237.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328238: Quotient A003415(n*m)/A003415(n) for the least m > 1 for which such a quotient is an integer. Here A003415(x) is the arithmetic derivative of x. -/
-opaque A328238 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328238.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328239: Numbers whose third arithmetic derivative (A099306) is prime. -/
-opaque A328239 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328239.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328240: Numbers k such that the second arithmetic derivative of A276086(k) is prime. -/
-opaque A328240 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328240.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328243: Numbers whose arithmetic derivative (A003415) is larger than 1 and one of the terms of A143293 (partial sums of primorials). -/
-opaque A328243 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328243.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328248: a(n) = 1 if n is a squarefree number (A005117), otherwise a(n) = 1 + number of iterations of arithmetic derivative (A003415) needed to reach a squarefree number, or 0 if no such number is ever reached. -/
-opaque A328248 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328248.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328250: Square array A(n,k) read by descending antidiagonals where A(n,k) is the k-th solution x to A328248(x) = n-1. -/
-opaque A328250 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328250.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328251: Row 1 of array A328250: numbers n whose k-th arithmetic derivative is never squarefree for any k >= 0. -/
-opaque A328251 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328251.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328257: Terms appearing more than once in A309940, in ascending order. -/
-opaque A328257 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328257.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328261: Number of labeled prime graphs on n nodes, i.e., graphs with no nontrivial modules when calculating the modular decomposition. -/
-opaque A328261 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328261.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328264: a(n) is the least prime p such that prime(n) divides the sum of n consecutive primes starting with p. -/
-opaque A328264 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328264.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328265: Integers m such that m and sigma(m) are relatively prime and sigma(sigma(m))/m is an integer. -/
-opaque A328265 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328265.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328267: Number of walks on cubic lattice starting at (0,0,0), ending at (0,0,n), remaining in the first (nonnegative) octant and using steps which are permutations of (-2,1,2), (-1,0,2), (-1,1,1), (0,0,1). -/
-opaque A328267 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328267.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328268: Total number of nodes in all walks on cubic lattice starting at (0,0,0), ending at (0,0,n), remaining in the first (nonnegative) octant and using steps which are permutations of (-2,1,2), (-1,0,2), (-1,1,1), (0,0,1). -/
-opaque A328268 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328268.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328269: Number of walks on cubic lattice starting at (0,0,0), ending at (0,n,n), remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328269 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328269.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328270: Total number of nodes in all walks on cubic lattice starting at (0,0,0), ending at (0,n,n), remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328270 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328270.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328273: Super Niven numbers: numbers divisible by the sums of all the nonempty subsets of their nonzero digits. -/
-opaque A328273 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328273.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328275: Numbers m such that phi(m) = rad(m)^4, where phi is the Euler totient function (A000010) and rad is the squarefree kernel function (A007947). -/
-opaque A328275 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328275.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328276: The number of solutions to phi(x) = rad(x)^n, where phi is the Euler totient function (A000010) and rad is the squarefree kernel function (A007947). -/
-opaque A328276 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328276.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328277: Triangle T(m,n) = # { k | concat(mk,nk) has no digit twice or more }, m > n > 0. -/
-opaque A328277 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328277.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328278: a(1) = 4. For n > 1, a(n) is the smallest composite number not yet in the sequence that has a divisor in common with a(n-1) other than the largest proper divisor of a(n-1). -/
-opaque A328278 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328278.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328280: Number of n-step walks on cubic lattice starting at (0,0,0), ending at (0,floor(n/2),ceiling(n/2)), remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328280 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328280.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328281: Total number of nodes in all n-step walks on cubic lattice starting at (0,0,0), ending at (0,floor(n/2),ceiling(n/2)), remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328281 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328281.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328282: a(n) is the least k such that A175930(k) = n. -/
-opaque A328282 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328282.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328283: The maximum number m such that m white, m black and m red queens can coexist on an n X n chessboard without attacking each other. -/
-opaque A328283 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328283.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328287: Number of multiples of n which have only distinct and nonzero digits in base 10. -/
-opaque A328287 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328287.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328288: Triangle T(m,n) = # { k | concat(mk,nk) has no digit twice or more }, m >= n >= 0. -/
-opaque A328288 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328288.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328290: Table T(b,n) = #{ k > 0 | nk has only distinct and nonzero digits in base b }, b >= 2, 1 <= n <= A051846(b). -/
-opaque A328290 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328290.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328291: a(n) is the greatest k >= 0 such that n*k has distinct decimal digits. -/
-opaque A328291 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328291.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328292: a(n) is the greatest nonnegative multiple of n with distinct decimal digits. -/
-opaque A328292 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328292.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328294: Set a(1)=1 and a(2)=2. For n > 2, if a(n) had already appeared in the sequence, then a(n+1) = number of steps since its most recent appearance, as in Van Eck's sequence A181391. If a(n) had not appeared before, search instead for a(n)-1, then a(n)-2, etc., until you find a number that has appeared before. -/
-opaque A328294 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328294.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328295: Number of n-step walks on cubic lattice starting at (0,0,0), remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328295 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328295.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328296: Number of n-step walks on cubic lattice starting at (0,0,0), ending at (0,y,z), remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328296 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328296.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328297: Number T(n,k) of n-step walks on cubic lattice starting at (0,0,0), ending at (x,y,z) with x=k, remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1); triangle T(n,k), n>=0, 0<=k<=n, read by rows. -/
-opaque A328297 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328297.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328298: The smaller prime in the decomposition of 2n (>=6) into a sum of two odd primes obtained from increasing the smaller prime of such a decomposition of 2n-2. -/
-opaque A328298 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328298.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328299: Number of n-step walks on cubic lattice starting at (0,0,0), ending at (floor(n/3), floor((n+1)/3), floor((n+2)/3)), remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328299 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328299.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328300: Number T(n,k) of n-step walks on cubic lattice starting at (0,0,0), ending at (0,k,n-k), remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1); triangle T(n,k), n>=0, 0<=k<=n, read by rows. -/
-opaque A328300 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328300.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328301: Expansion of Product_{k>0} 1/(1 - x^(k^k)). -/
-opaque A328301 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328301.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328302: For n > 1, a(n) is the least number > 0 for which it takes n-2 steps to reach a squarefree number by applying arithmetic derivative (A003415) zero or multiple times. a(1) = 4 is the least number for which no squarefree number is ever reached. -/
-opaque A328302 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328302.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328306: a(n) = 1 if k-th arithmetic derivative of A276086(n) is zero for some k, otherwise 0. -/
-opaque A328306 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328306.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328307: a(n) tells how many numbers m there are in range 0..n such that the k-th arithmetic derivative of A276086(m) is zero for some k >= 0. -/
-opaque A328307 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328307.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328308: a(n) = 1 if k-th arithmetic derivative of n is zero for some k, otherwise 0. -/
-opaque A328308 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328308.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328309: a(n) counts the numbers in 0..n whose k-th arithmetic derivative is zero for some k >= 0. -/
-opaque A328309 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328309.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328312: a(n) is the product of (1+A328311(x)) applied over all values x obtained when arithmetic derivative (A003415) is iterated starting from x=n, until 1 is encountered, or 0 if no 1 is ever encountered (in which case such product would be infinite). -/
-opaque A328312 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328312.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328314: Lexicographically earliest infinite sequence such that a(i) = a(j) => A025586(i) = A025586(j) for all i, j. -/
-opaque A328314 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328314.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328315: Lexicographically earliest infinite sequence such that a(i) = a(j) => A328099(i) = A328099(j) for all i, j. -/
-opaque A328315 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328315.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328317: Smallest prime not dividing A328316(n), with a(0) = 1 by convention; Equally, for n > 0, smallest prime dividing A328316(1+n). -/
-opaque A328317 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328317.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328318: Number of nonzero digits in representation of A328316(n) in primorial base; Number of distinct prime factors in A328316(1+n). -/
-opaque A328318 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328318.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328319: Sum of digits when A328316(n) is written in primorial base; number of prime factors in A328316(1+n), counted with multiplicity. -/
-opaque A328319 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328319.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328322: Maximal digit value used when A328316(n) is written in primorial base; maximal prime exponent in A328316(1+n). -/
-opaque A328322 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328322.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328324: An upper bound sequence for A327969, using the primorial number A002110(37) as a cut point limit when pruning A276086-branches from the search tree. -/
-opaque A328324 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328324.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328325: Expansion of Product_{k>=0} 1/(1 - x^(k^k)). -/
-opaque A328325 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328325.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328326: Least multiple of n that contains only the distinct digits of n and n+1, with each of those digits appearing at least once. -/
-opaque A328326 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328326.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328327: Numbers k such that both k and k+1 are Zumkeller numbers (A083207). -/
-opaque A328327 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328327.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328328: Unitary admirable numbers: numbers k such that there is a proper unitary divisor d of k such that usigma(k) - 2d = 2k, where usigma is the sum of unitary divisors function (A034448). -/
-opaque A328328 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328328.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328329: Lesser of twin primes p such that d(p+1) > d(q+1) for all lessers of twin primes q < p, where d(n) is the number of divisors of n (A000005). -/
-opaque A328329 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328329.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328330: Let f(n) be the number of segments shown on a digital calculator to display n. Then a(n) is the number of terms in the sequence formed by iteration n -> f(n) until n = f(n). -/
-opaque A328330 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328330.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328331: a(n) is the least k such that the average number of unitary divisors of {1..k} is >= n. -/
-opaque A328331 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328331.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328335: Numbers whose consecutive prime indices are relatively prime. -/
-opaque A328335 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328335.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328336: Numbers with no consecutive prime indices relatively prime. -/
-opaque A328336 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328336.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328338: Numbers whose third-largest divisor is prime. -/
-opaque A328338 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328338.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328340: Number of geometrically distinct symmetric open knight's tours on a 4 X (2n-1) chessboard. -/
-opaque A328340 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328340.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328341: Number of geometrically distinct open knight's tours on a 4 X n chessboard. -/
-opaque A328341 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328341.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328342: a(0) = 0; for n > 1, if a(n-1) has appeared three or more times then a(n) = total number of terms between the last and second-last appearance of a(n-1), minus the total number of terms between the second-last and third-last appearance of a(n-1). If a(n-1) has appeared two times, a(n) = total number of terms between the last and second-last appearance of a(n-1). If a(n-1) has appeared once, a(n) = 0. -/
-opaque A328342 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328342.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328343: Numbers k such that it is possible to find k consecutive squares whose sum is equal to the sum of two consecutive squares. -/
-opaque A328343 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328343.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328344: Decimal expansion of Sum_{k>=0} L(k)/k!, where L(k) is the k-th Lucas number (A000032). -/
-opaque A328344 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328344.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328345: Number of n-step walks on cubic lattice starting at (0,0,0), ending at (floor(n/3), floor((n+1)/3), floor((n+2)/3)) and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328345 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328345.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328346: Triangle read by rows: T(n,k) is the coefficient of x^(n - k*(k+1)) in Product_{j=1..k} 1/(1 - x^j) for n >= 0, 0 <= k <= A259361(n). -/
-opaque A328346 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328346.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328347: Number T(n,k) of n-step walks on cubic lattice starting at (0,0,0), ending at (0,k,n-k) and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1); triangle T(n,k), n>=0, 0<=k<=n, read by rows. -/
-opaque A328347 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328347.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328349: Number of binary search trees (BST) on n nodes which have the same height as the optimal BST. -/
-opaque A328349 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328349.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328357: Number of inversion sequences of length n avoiding the consecutive patterns 000, 001, 011, 012. -/
-opaque A328357 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328357.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328358: Number of inversion sequences of length n avoiding the consecutive patterns 012, 021, 010, 120. -/
-opaque A328358 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328358.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328360: a(n) = decimal concatenation of n, a(n-1), a(n-2), ..., a(0). -/
-opaque A328360 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328360.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328361: Triangle read by rows: T(n,k) is the total number of k's in all partitions of n into consecutive parts, (1 <= k <= n). -/
-opaque A328361 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328361.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328362: Triangle read by rows: T(n,k) is the sum of all parts k in all partitions of n into consecutive parts, (1 <= k <= n). -/
-opaque A328362 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328362.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328363: Partial sums of A057640. -/
-opaque A328363 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328363.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328365: Irregular triangle read by rows, T(n,k), n >= 1, k >= 1, in which row n lists in reverse order the partitions of n into consecutive parts. -/
-opaque A328365 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328365.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328367: Partial sums of A057641. -/
-opaque A328367 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328367.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328368: Irregular triangle read by rows: T(n,k) is the total number of parts in all partitions of all positive integers <= n into k consecutive parts. -/
-opaque A328368 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328368.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328369: Numbers without repeated parts in their partitions into consecutive parts. -/
-opaque A328369 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328369.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328370: Quasi-amicable pairs. -/
-opaque A328370 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328370.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328371: Irregular triangle read by rows: T(n,k) is the sum of all parts of all partitions of all positive integers <= n into k consecutive parts. -/
-opaque A328371 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328371.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328375: Numbers k such that the decimal expansion of 2^k contains the substring 777. -/
-opaque A328375 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328375.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328378: Number of permutations of length n that possess the maximal sum of distances between contiguous elements. -/
-opaque A328378 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328378.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328381: Lesser of twin primes pair p, such that F(p) and F(p+2) have the same number of prime factors, where F(n) is the n-th Fibonacci number. -/
-opaque A328381 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328381.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328384: If n is of the form p^p, a(n) = 0, otherwise a(n) gives the number of iterations of x -> A003415(x) needed to reach the first number different from n which is either a prime, or whose degree (A051903) differs from the degree of n. If the degree of the final number is <= that of n, then a(n) = -1 * iteration count. -/
-opaque A328384 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328384.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328385: If n is of the form p^p, a(n) = n, otherwise a(n) is the first number found by iterating the map x -> A003415(x) that is different from n and either a prime, or whose degree (A051903) differs from the degree of n. -/
-opaque A328385 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328385.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328387: Numbers k such that A276086(k) is a multiple of k. -/
-opaque A328387 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328387.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328388: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(A327860(i)) = A046523(A327860(j)) for all i, j >= 0. -/
-opaque A328388 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328388.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328395: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(A276087(i)) = A046523(A276087(j)) for all i, j. -/
-opaque A328395 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328395.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328396: Lexicographically earliest infinite sequence such that a(i) = a(j) => f(i) = f(j) for all i, j, where f(n) = A046523(A276086(A003415(A276086(n)))). -/
-opaque A328396 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328396.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328397: Lexicographically earliest infinite sequence such that a(i) = a(j) => A328400(A276087(i)) = A328400(A276087(j)) for all i, j. -/
-opaque A328397 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328397.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328399: Lexicographically earliest infinite sequence such that a(i) = a(j) => A328475(i) = A328475(j) for all i, j. -/
-opaque A328399 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328399.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328401: Lexicographically earliest infinite sequence such that a(i) = a(j) => A328400(i) = A328400(j) for all i, j. -/
-opaque A328401 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328401.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328402: Number of terms of A048103 found in range A002110(n-1) .. A002110(n)-1. -/
-opaque A328402 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328402.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328405: The length of primorial base expansion (number of significant digits) of A276086(A276086(n)), where A276086(n) converts primorial base expansion of n into its prime product form. -/
-opaque A328405 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328405.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328409: Number of inversion sequences of length n where all consecutive subsequences i,j,k satisfy i > j < k or i <= j >= k. -/
-opaque A328409 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328409.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328410: Smallest m such that (Z/mZ)* = C_2 X C_(2n), or 0 if no such m exists, where (Z/mZ)* is the multiplicative group of integers modulo m. -/
-opaque A328410 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328410.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328411: Largest m such that (Z/mZ)* = C_2 X C_(2n), or 0 if no such m exists, where (Z/mZ)* is the multiplicative group of integers modulo m. -/
-opaque A328411 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328411.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328412: Number of solutions to (Z/mZ)* = C_2 X C_(2n), where (Z/mZ)* is the multiplicative group of integers modulo m. -/
-opaque A328412 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328412.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328413: Numbers k such that (Z/mZ)* = C_2 X C_(2k) has solutions m, where (Z/mZ)* is the multiplicative group of integers modulo m. -/
-opaque A328413 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328413.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328414: Numbers k such that (Z/mZ)* = C_2 X C_(2k) has no solutions m, where (Z/mZ)* is the multiplicative group of integers modulo m. -/
-opaque A328414 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328414.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328415: Numbers k such that (Z/mZ)* = C_2 X C_(2k) has exactly one solution, where (Z/mZ)* is the multiplicative group of integers modulo m. -/
-opaque A328415 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328415.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328416: Smallest k such that (Z/mZ)* = C_2 X C_(2k) has exactly n solutions for m, or 0 if no such k exists, where (Z/mZ)* is the multiplicative group of integers modulo m. -/
-opaque A328416 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328416.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328417: Numbers k such that A328412(k) sets a new record; numbers k such that (Z/mZ)* = C_2 X C_(2k) has more solutions for m than all k' < k, where (Z/mZ)* is the multiplicative group of integers modulo m. -/
-opaque A328417 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328417.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328418: Records in A328412. -/
-opaque A328418 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328418.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328419: Number of unlabeled minimally rigid graphs in 3D on n vertices. -/
-opaque A328419 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328419.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328420: Numbers k such that A317993(k) sets a new record; numbers k such that (Z/mZ)* = (Z/kZ)* has more solutions for m than all k' < k, where (Z/mZ)* is the multiplicative group of integers modulo m. -/
-opaque A328420 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328420.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328421: Records in A317993. -/
-opaque A328421 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328421.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328422: Number of paths from 2 to n via maps of the form x -> x + x^j, where j is a nonnegative integer. -/
-opaque A328422 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328422.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328423: Numbers in A328422. -/
-opaque A328423 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328423.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328424: a(1) = 1; a(n) = Sum_{d|n, d < n} p(n/d) * a(d), where p = A000041 (partition numbers). -/
-opaque A328424 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328424.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328425: Number of inversion sequences of length n where all consecutive subsequences i,j,k satisfy i < j > k or i >= j <= k. -/
-opaque A328425 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328425.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328426: Number of 2n-step walks on cubic lattice starting at (0,0,0), ending at (0,n,n) and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328426 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328426.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328427: Number of 2n-step walks on cubic lattice starting at (0,0,0), ending at (n,y,z), remaining in the first (nonnegative) octant and using steps (0,0,1), (0,1,0), (1,0,0), (-1,1,1), (1,-1,1), and (1,1,-1). -/
-opaque A328427 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328427.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328428: Numbers that appear twice consecutively in the Van Eck Sequence, in order of appearance. -/
-opaque A328428 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328428.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328429: Number of inversion sequences of length n avoiding the consecutive patterns 012, 101, 102, and 201. -/
-opaque A328429 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328429.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328430: Number of inversion sequences of length n avoiding the consecutive patterns 001 and 012. -/
-opaque A328430 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328430.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328431: Number of inversion sequences of length n avoiding the consecutive patterns 010, 021, 120, and 210. -/
-opaque A328431 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328431.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328432: Number of inversion sequences of length n avoiding the consecutive patterns 010, 021, and 120. -/
-opaque A328432 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328432.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328433: Number of inversion sequences of length n avoiding the consecutive patterns 011 and 012. -/
-opaque A328433 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328433.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328434: Number of inversion sequences of length n avoiding the consecutive patterns 101, 102, 201, and 210. -/
-opaque A328434 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328434.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328435: Number of inversion sequences of length n avoiding the consecutive patterns 101, 102, and 201. -/
-opaque A328435 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328435.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328436: Number of inversion sequences of length n avoiding the consecutive patterns 000 and 001. -/
-opaque A328436 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328436.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328437: Number of inversion sequences of length n avoiding the consecutive pattern 001. -/
-opaque A328437 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328437.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328438: Number of inversion sequences of length n avoiding the consecutive patterns 000 and 011. -/
-opaque A328438 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328438.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328439: Number of inversion sequences of length n avoiding the consecutive pattern 011. -/
-opaque A328439 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328439.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328440: Number of inversion sequences of length n avoiding the consecutive patterns 000 and 100. -/
-opaque A328440 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328440.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328441: Number of inversion sequences of length n avoiding the consecutive pattern 100. -/
-opaque A328441 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328441.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328442: Number of inversion sequences of length n avoiding the consecutive pattern 210. -/
-opaque A328442 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328442.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328443: Lexicographically earliest sequence of distinct positive numbers such that a(1) = 1, a(2) = 2, and for n > 2, a(n) divides Sum_{i = 1..k} a(i) with k > 0 as small as possible. -/
-opaque A328443 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328443.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328444: Lexicographically earliest sequence of distinct positive numbers such that a(1) = 1, a(2) = 2, and for n > 2, a(n) divides Sum_{i = n-k..n-1} a(i) with k > 0 as small as possible. -/
-opaque A328444 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328444.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328446: Table read by rows: the n-th row gives the nonnegative integers k such that n - k is a power of k. -/
-opaque A328446 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328446.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328447: Smallest representative of the class of numbers having the same digits as n up to permutation. -/
-opaque A328447 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328447.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328448: Smallest number whose divisors > 1 have a longest run of length n, and 0 if none exists. -/
-opaque A328448 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328448.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328449: Smallest number in whose divisors the longest run is of length n, and 0 if none exists. -/
-opaque A328449 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328449.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328450: Numbers that are a smallest number with k pairs of successive divisors, for some k. -/
-opaque A328450 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328450.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328451: Sorted positions of first appearances in A328219, where if n = A000040(i_1) * ... * A000040(i_k), then A328219(n) = LCM(1+i_1,...,1+i_k). -/
-opaque A328451 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328451.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328453: Numbers k such that y!/x! + 1 = k^2 has a nonnegative integer solution with y - x <> 1 or 4. -/
-opaque A328453 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328453.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328455: Least prime p such that all digits of p*prime(n) are the same (or -1 if p does not exist). -/
-opaque A328455 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328455.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328456: LCM of the prime indices of 2n + 1, all minus 1; a(0) = 0. -/
-opaque A328456 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328456.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328457: Length of the longest run of divisors > 1 of n. -/
-opaque A328457 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328457.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328458: Maximum run-length of the nontrivial divisors (greater than 1 and less than n) of n. -/
-opaque A328458 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328458.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328459: Sorted positions of first appearances in A328458 (maximum run-length of nontrivial divisors) of each positive integer in the image. -/
-opaque A328459 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328459.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328460: Number of compositions of n with no part divisible by the next. -/
-opaque A328460 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328460.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328461: a(n) = A276156(n) / A002110(A007814(n)). -/
-opaque A328461 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328461.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328462: Numbers obtained by reinterpreting base-2 representation of odd numbers in primorial base. -/
-opaque A328462 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328462.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328463: Transpose of square array A328464. -/
-opaque A328463 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328463.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328464: Square array A(n,k) = A276156((2^(n-1)) * (2k-1)) / A002110(n-1), read by descending antidiagonals. -/
-opaque A328464 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328464.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328465: Row 2 of A328464: a(n) = A276156(4n - 2) / 2. -/
-opaque A328465 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328465.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328466: Row 3 of A328464: a(n) = A276156(8n - 4) / 6. -/
-opaque A328466 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328466.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328467: Row 4 of A328464: a(n) = A276156(16n - 8) / 30. -/
-opaque A328467 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328467.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328468: Row 5 of A328464: a(n) = A276156(32n - 16) / 210. -/
-opaque A328468 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328468.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328469: Lexicographically earliest infinite sequence such that a(i) = a(j) => A020639(i) = A020639(j) and A046523(i) = A046523(j) for all i, j. -/
-opaque A328469 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328469.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328470: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(i) = A046523(j) and A053669(i) = A053669(j) for all i, j. -/
-opaque A328470 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328470.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328471: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(A328461(i)) = A046523(A328461(j)) for all i, j. -/
-opaque A328471 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328471.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328472: Lexicographically earliest infinite sequence such that a(i) = a(j) => A278226(A328461(i)) = A278226(A328461(j)) for all i, j. -/
-opaque A328472 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328472.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328473: a(n) = A276156(n) - A002110(A007814(n)). -/
-opaque A328473 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328473.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328474: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(A276156(i)) = A046523(A276156(j)) for all i, j. -/
-opaque A328474 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328474.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328477: Lexicographically earliest infinite sequence such that a(i) = a(j) => A328469(A276086(i)) = A328469(A276086(j)) for all i, j. -/
-opaque A328477 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328477.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328480: a(0) = 0; for n > 0, a(n) = n - {the largest term of A129912 <= n}. -/
-opaque A328480 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328480.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328481: Number of terms required when n is expressed as a greedy sum of terms of A129912 (digital sum of n when written in greedy A129912-base). -/
-opaque A328481 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328481.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328483: Maximum number of times any term appears when n is expressed as a greedy sum of terms of A129912 (maximal digit when n is expressed in greedy A129912-base). -/
-opaque A328483 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328483.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328488: Expansion of e.g.f. 1 / (2 - exp(x * exp(x))). -/
-opaque A328488 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328488.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328489: Odd numbers k such that the four consecutive odd numbers starting with k have a total of 5 prime factors counting multiplicity. -/
-opaque A328489 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328489.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328492: First differences of A240510 (Numbers whose "reverse and add" process becomes palindromic at 8813200023188). -/
-opaque A328492 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328492.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328495: Decimal expansion of Sum_{k>=0} (-1)^k*L(k)/k!, where L(k) is the k-th Lucas number (A000032). -/
-opaque A328495 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328495.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328496: Triangular array read by rows: for 1 <= k <= n, T(n,k) is the number of x in [1,k] such that gcd(n,x) > 1 and gcd(k,x) > 1. -/
-opaque A328496 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328496.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328499: The number of primitive Pythagorean triangles with perimeter less than n. -/
-opaque A328499 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328499.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328500: Number of inversion sequences of length n avoiding the consecutive pattern 102. -/
-opaque A328500 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328500.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328501: Number of inversion sequences of length n avoiding the consecutive pattern 201. -/
-opaque A328501 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328501.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328504: Number of inversion sequences of length n avoiding the consecutive pattern 010. -/
-opaque A328504 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328504.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328505: Numbers k such that there exist three rationals in arithmetic progression whose product is k. -/
-opaque A328505 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328505.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328506: Iteration of Abelian sandpile model where the n-th matrix expansions occurs. Begins with infinite sand in 1 X 1 matrix. -/
-opaque A328506 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328506.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328507: Number of inversion sequences of length n avoiding the consecutive pattern 101. -/
-opaque A328507 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328507.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328508: Number of compositions of n with no part divisible by the next or the prior. -/
-opaque A328508 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328508.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328509: Number of non-unimodal sequences of length n covering an initial interval of positive integers. -/
-opaque A328509 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328509.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328510: Smallest number whose divisors have n non-singleton runs. -/
-opaque A328510 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328510.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328511: Number of non-singleton runs of divisors of 2n. -/
-opaque A328511 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328511.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328512: Number of distinct connected components of the multiset of multisets with MM-number n. -/
-opaque A328512 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328512.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328513: Connected squarefree numbers. -/
-opaque A328513 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328513.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328514: MM-numbers of connected sets of sets. -/
-opaque A328514 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328514.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328515: Number of primes in permutations of digits per permutation class of the positive integers ordered by smallest member of this class excluding leading zeros. -/
-opaque A328515 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328515.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328516: a(n) = A039993(A179239(n)). -/
-opaque A328516 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328516.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328517: Primitive sequence underlying A075053. -/
-opaque A328517 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328517.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328518: Number of terms k in A002182 that have A001222(k) = n. -/
-opaque A328518 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328518.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328519: Terms in A002182 sorted by their Omega values (their number of prime factors counted with multiplicity). -/
-opaque A328519 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328519.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328520: GCD of terms in A002182 that have n prime factors counted with multiplicity. -/
-opaque A328520 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328520.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328521: Smallest highly composite number that has n prime factors counted with multiplicity. -/
-opaque A328521 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328521.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328522: Largest highly composite number that has n prime factors counted with multiplicity. -/
-opaque A328522 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328522.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328523: a(n) = number of terms in A002182 that are of the form A002182(n)/p for some prime p|n. -/
-opaque A328523 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328523.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328524: T(n,k) is the k-th smallest least integer of prime signatures for partitions of n into distinct parts; triangle T(n,k), n>=0, 1<=k<=A000009(n), read by rows. -/
-opaque A328524 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328524.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328525: Numbers k such that (k-1)*k*(k+1) = (k-1)*(1+u) = k*(1+v) = (k+1)*(1+w) with primes u, v, w. -/
-opaque A328525 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328525.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328526: Number of regions in an equilateral triangle "frame" of size n. -/
-opaque A328526 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328526.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328527: G.f. = Phi^2, where Phi = g.f. for A028930. -/
-opaque A328527 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328527.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328528: G.f. = Phi^3, where Phi = g.f. for A028930. -/
-opaque A328528 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328528.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328529: G.f. = Phi^4, where Phi = g.f. for A028930. -/
-opaque A328529 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328529.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328530: G.f. = Phi^5, where Phi = g.f. for A028930. -/
-opaque A328530 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328530.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328531: G.f. = Phi^6, where Phi = g.f. for A028930. -/
-opaque A328531 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328531.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328532: G.f. = Phi^5*F, where Phi = g.f. for A028930, F = g.f. for A028959. -/
-opaque A328532 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328532.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328533: G.f. = Phi^4*F^2, where Phi = g.f. for A028930, F = g.f. for A028959. -/
-opaque A328533 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328533.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328534: G.f. = Phi^3*F^3, where Phi = g.f. for A028930, F = g.f. for A028959. -/
-opaque A328534 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328534.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328535: G.f. = Phi^2*F^4, where Phi = g.f. for A028930, F = g.f. for A028959. -/
-opaque A328535 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328535.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328536: G.f. = Phi*F^5, where Phi = g.f. for A028930, F = g.f. for A028959. -/
-opaque A328536 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328536.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328538: Second members of a list of seven pairs connected with parity of sums of partition numbers in arithmetic progressions. -/
-opaque A328538 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328538.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328539: Number of broken 1-diamond partitions of n. -/
-opaque A328539 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328539.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328540: Number of broken 2-diamond partitions of n. -/
-opaque A328540 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328540.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328541: Number of broken 3-diamond partitions of n. -/
-opaque A328541 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328541.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328542: Number of 4 dots bracelet partitions of n. -/
-opaque A328542 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328542.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328543: Number of 5 dots bracelet partitions of n. -/
-opaque A328543 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328543.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328544: Numbers k such that k multiplied by any of its digits contains k as a substring. -/
-opaque A328544 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328544.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328545: Number of 11-regular partitions of n (no part is a multiple of 11). -/
-opaque A328545 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328545.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328546: Number of 12-regular partitions of n (no part is a multiple of 12). -/
-opaque A328546 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328546.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328547: Number of 3-regular bipartitions of n. -/
-opaque A328547 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328547.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328548: Number of 6-regular bipartitions of n. -/
-opaque A328548 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328548.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328549: 1, together with the numbers that are simultaneously superior highly composite (A002201), colossally abundant (A004490), deeply composite (A095848), and miserable average divisor numbers (A263572). -/
-opaque A328549 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328549.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328550: a(n) is the least prime p such that the next prime after p with the same last digit as p is p+10*n. -/
-opaque A328550 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328550.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328554: Coefficients in Göttsche's universal power series B_1(q) arising from enumeration of d-nodal curves in a linear system of dimension d on an algebraic surface. -/
-opaque A328554 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328554.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328555: Coefficients in Göttsche's universal power series B_2(q) arising from enumeration of d-nodal curves in a linear system of dimension d on an algebraic surface. -/
-opaque A328555 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328555.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328558: Squares (A000290) that are not arithmetic numbers (A003601). -/
-opaque A328558 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328558.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328560: Numbers whose product of digits is a power of 10. -/
-opaque A328560 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328560.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328562: Unitary weird numbers (A064114) that are not weird numbers (A006037). -/
-opaque A328562 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328562.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328564: a(n) is the sum of the elements of the set A_n = {(n-k) AND k, k = 0..n} (where AND denotes the bitwise AND operator). -/
-opaque A328564 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328564.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328565: a(n) is the sum of the elements of the set X_n = {(n-k) XOR k, k = 0..n} (where XOR denotes the bitwise XOR operator). -/
-opaque A328565 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328565.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328566: a(n) is the sum of the elements of the set O_n = {(n-k) OR k, k = 0..n} (where OR denotes the bitwise OR operator). -/
-opaque A328566 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328566.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328576: Lexicographically earliest infinite sequence such that a(i) = a(j) => f(i) = f(j), where f(0) = 0 and for n > 0, f(n) = [A276088(n), A328575(n)], for all i, j. -/
-opaque A328576 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328576.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328577: Lexicographically earliest infinite sequence such that a(i) = a(j) => f(i) = f(j), where f(0) = 0 and f(n>0) = A328572(n), for all i, j. -/
-opaque A328577 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328577.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328587: Numbers n for which A257993(A276086(A276086(n))) is less than A257993(n), where A276086 converts the primorial base expansion of n into its prime product form, and A257993 returns the index of the least prime not present in its argument. -/
-opaque A328587 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328587.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328592: Numbers whose binary expansion has all different lengths of runs of 1's. -/
-opaque A328592 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328592.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328593: Numbers whose binary indices have no consecutive divisible parts. -/
-opaque A328593 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328593.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328594: Numbers whose binary expansion is aperiodic. -/
-opaque A328594 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328594.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328595: Numbers whose reversed binary expansion is a necklace. -/
-opaque A328595 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328595.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328596: Numbers whose reversed binary expansion is a Lyndon word (aperiodic necklace). -/
-opaque A328596 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328596.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328597: Number of necklace compositions of n where every pair of adjacent parts (including the last with the first) is relatively prime. -/
-opaque A328597 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328597.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328598: Number of compositions of n with no part circularly followed by a divisor. -/
-opaque A328598 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328598.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328599: Number of compositions of n with no part circularly followed by a divisor or a multiple. -/
-opaque A328599 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328599.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328600: Number of necklace compositions of n with no part circularly followed by a divisor. -/
-opaque A328600 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328600.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328601: Number of necklace compositions of n with no part circularly followed by a divisor or a multiple. -/
-opaque A328601 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328601.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328602: Number of necklace compositions of n where no pair of circularly adjacent parts is relatively prime. -/
-opaque A328602 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328602.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328603: Numbers whose prime indices have no consecutive divisible parts, meaning no prime index is a divisor of the next-smallest prime index, counted with multiplicity. -/
-opaque A328603 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328603.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328607: Numbers whose reversed binary expansion, without the most significant digit, is a necklace. -/
-opaque A328607 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328607.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328608: Numbers whose binary indices have no part circularly followed by a divisor or a multiple. -/
-opaque A328608 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328608.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328609: Number of compositions of n whose circularly adjacent parts are relatively prime. -/
-opaque A328609 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328609.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328610: Irregular triangular array read by rows: the rows show the coefficients of the first of two factors of even-degree polynomials described in Comments. -/
-opaque A328610 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328610.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328611: Irregular triangular array read by rows: row n gives the coefficients of the second of two factors of even-degree polynomials described in Comments. -/
-opaque A328611 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328611.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328612: Starting with m = 1, p = 2 and x = n, iterate m -> m * p^valuation(x,p), x -> floor(x/p), p -> {next prime after p}, until x is zero. Then a(n) = {the value of m at the end of iteration}. -/
-opaque A328612 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328612.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328613: Starting with m = 1, p = 2 and x = n, iterate m -> m * p^valuation(x,p), x -> floor(x/p), p -> {the next prime after p}, until x is zero. Then a(n) = product of the values of m and p that were reached at the end of the iteration. -/
-opaque A328613 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328613.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328617: Multiplicative with a(p^e) = p^e, if e = 0 mod p, otherwise a(p^e) = p^((p*floor(e/p)) + A124223(A000720(p),e mod p)). -/
-opaque A328617 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328617.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328618: Multiplicative with a(p^e) = p^e if p = 2 or e is a multiple of p, otherwise a(p^e) = p^((p*floor(e/p)) + (2e mod p)). -/
-opaque A328618 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328618.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328619: Inverse permutation to A328618. -/
-opaque A328619 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328619.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328621: Multiplicative with a(p^e) = p^(2e mod p). -/
-opaque A328621 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328621.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328622: In primorial base representation of n, multiply by 2 all other digits except the least significant, and reduce each such product modulo prime(k) (to get the new digit), where k > 1 is the position of the digit, then convert back to decimal. -/
-opaque A328622 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328622.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328623: Inverse permutation to A328622. -/
-opaque A328623 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328623.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328624: Twisted variant of A276086 indexed by A328625. -/
-opaque A328624 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328624.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328625: In primorial base representation of n, multiply all other digits except the least significant with 1+{their right hand side neighbor}, and reduce each modulo prime(k) (with k > 1) to get a new digit for the position k (the least significant digit stays as it is), then convert back to decimal. -/
-opaque A328625 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328625.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328626: Inverse permutation to A328625. -/
-opaque A328626 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328626.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328627: Twisted variant of A276086 indexed by A328626. -/
-opaque A328627 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328627.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328628: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(A328624(i)) = A046523(A328624(j)) for all i, j. -/
-opaque A328628 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328628.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328629: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(A328627(i)) = A046523(A328627(j)) for all i, j. -/
-opaque A328629 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328629.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328630: a(n) is the number of prime factors in A328624(n), counted with multiplicity. -/
-opaque A328630 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328630.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328631: Square array where the row n lists all nonnegative numbers k for which A328578(k) = n, read by falling antidiagonals. -/
-opaque A328631 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328631.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328637: Change the array in A125624 by putting a 1 at the top of the first column and pushing that column down by one place; a(n) is the sum of the terms in the modified array down to and including n, in the column that contains n. -/
-opaque A328637 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328637.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328638: a(n) is the sum of m such that 2 <= m <= n and gpf(m) = gpf(n), where gpf(i) is the greatest prime factor of i (A006530), with a(1) = 1. -/
-opaque A328638 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328638.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328642: Positive integers m such that the matrix E_m has order 2^m-1 in GL_m(2) where E_m is the m X m invertible tridiagonal matrix with all nonzero entries equal to 1 except for the (m,m) entry that is equal to 2. -/
-opaque A328642 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328642.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328643: Positive integers m such that the matrix E_m has order 3^m-1 in GL_m(3) where E_m is the m X m invertible tridiagonal matrix with all nonzero entries equal to 1 except for the (m,m) entry that is equal to 2. -/
-opaque A328643 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328643.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328646: Irregular triangular array read by rows: row n shows the coefficients of this polynomial of degree n: (1/n!)*(numerator of n-th derivative of (1-x)/(x^2-3x+1)). -/
-opaque A328646 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328646.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328650: Triangular array read by rows: row n shows the coefficients of this polynomial of degree n: (1/n!)*(numerator of n-th derivative of 1)/(1-x-2x^2). -/
-opaque A328650 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328650.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328653: a(0) = 1, and for n >= 0, a(n+1) = -A326936(a(n)). -/
-opaque A328653 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328653.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328654: Consider an empty list L, and for k = 1, 2, ...: if L contains a pair of consecutive terms summing to k, then let (u, v) be the first such pair: replace the two terms u and v in L with a single term k and set a(u) = v and a(v) = u, otherwise append k to L. -/
-opaque A328654 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328654.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328655: Least k such that Sum_{m=1..k} 1/m^2 > Product_{i=1..n} 1/(1 - 1/prime(i)^2). -/
-opaque A328655 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328655.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328656: Numbers m such that d(m) < d(k) for all k < m, where d is the normalized delta defined as d(m) = (z(m+1) - z(m))*(log(z(m)/(2*Pi))/(2*Pi)) where z(k) is the imaginary part of the k-th Riemann zeta zero. -/
-opaque A328656 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328656.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328657: Number of primitive (period n) n-bead bracelet structures which are not periodic palindromes using a maximum of three different colored beads. -/
-opaque A328657 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328657.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328658: Number of primitive (period n) n-bead bracelet structures which are not periodic palindromes using a maximum of four different colored beads. -/
-opaque A328658 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328658.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328660: Numbers k such that (10^k + 7^k)/17 is prime. -/
-opaque A328660 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328660.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328661: If n is the k-th composite number then a(n) = a(k), otherwise a(n) = n. -/
-opaque A328661 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328661.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328662: Super pseudoprimes (or superpseudoprimes) to base 3: Fermat pseudoprimes to base 3 all of whose divisors that are larger than 1 are either primes or Fermat pseudoprimes to base 3. -/
-opaque A328662 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328662.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328664: Least super pseudoprime to base n that is not a semiprime. -/
-opaque A328664 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328664.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328666: A recursively defined integer-valued function of integer multisets. -/
-opaque A328666 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328666.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328668: Numbers whose binary expansion, without the most significant digit, is a necklace. -/
-opaque A328668 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328668.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328669: Number of Lyndon compositions of n where every pair of adjacent parts (including the last with the first) is relatively prime. -/
-opaque A328669 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328669.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328671: Numbers whose binary indices are relatively prime and pairwise indivisible. -/
-opaque A328671 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328671.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328672: Number of integer partitions of n with relatively prime parts in which no two distinct parts are relatively prime. -/
-opaque A328672 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328672.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328673: Number of integer partitions of n in which no two distinct parts are relatively prime. -/
-opaque A328673 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328673.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328674: Numbers whose distinct prime indices have no consecutive divisible parts. -/
-opaque A328674 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328674.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328675: Number of integer partitions of n with no two distinct consecutive parts divisible. -/
-opaque A328675 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328675.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328676: Number of relatively prime integer partitions of n whose distinct parts are pairwise indivisible. -/
-opaque A328676 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328676.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328677: Numbers whose distinct prime indices are relatively prime and pairwise indivisible. -/
-opaque A328677 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328677.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328678: Number of strict, pairwise indivisible, relatively prime integer partitions of n. -/
-opaque A328678 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328678.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328679: Heinz numbers of integer partitions with no two distinct parts relatively prime, but with no divisor in common to all of the parts. -/
-opaque A328679 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328679.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328680: The number of iterations before a repeated value appears when starting from n and performing the iterative cycle as described in the comments, which involves setting the next iterative number to either A053392 or A040115 depending on the current numbers' size relative to n. -/
-opaque A328680 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328680.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328682: Array read by antidiagonals: T(n,r) is the number of connected r-regular loopless multigraphs on n unlabeled nodes. -/
-opaque A328682 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328682.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328684: Least k such that Sum_{m=1..k} 1/m > Product_{i=1..n} 1/(1 - 1/prime(i)). -/
-opaque A328684 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328684.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328685: Row sums of A309038. -/
-opaque A328685 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328685.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328686: Define a map from the primes to the primes by f(p) = (p-1)/2 if that is prime, or else (p+1)/2 if that is prime, and otherwise is undefined. Start with the n-th prime and iterate f until we cannot go any further; a(n) is the number of steps. -/
-opaque A328686 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328686.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328689: Number of double palindrome structures of length n using exactly three different symbols. -/
-opaque A328689 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328689.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328690: Number of double palindrome structures of length n using exactly four different symbols. -/
-opaque A328690 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328690.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328691: Poulet numbers (Fermat pseudoprimes to base 2) k that have an abundancy index sigma(k)/k that is larger than the abundancy index of all smaller Poulet numbers. -/
-opaque A328691 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328691.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328692: Number of double palindrome structures of length n using a maximum of three different symbols. -/
-opaque A328692 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328692.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328693: Number of double palindrome structures of length n using a maximum of four different symbols. -/
-opaque A328693 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328693.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328694: a(n) = sum of lead terms of all parking functions of length n. -/
-opaque A328694 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328694.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328695: Rectangular array R read by descending antidiagonals: divide to each even term of the Wythoff array (A035513) by 2, and delete all others. -/
-opaque A328695 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328695.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328697: Rectangular array R read by descending antidiagonals: divide the multiples of 3 in the Wythoff array (A035513) by 3, and delete all others. -/
-opaque A328697 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328697.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328698: Successive squares visited by a knight on the single-digit square spiral, with ties resolved by rotating left from direction of the last leap. -/
-opaque A328698 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328698.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328699: Start with 0, a(n) is the smallest number of iterations: x -> (x^2+1) mod n needed to run into a cycle. -/
-opaque A328699 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328699.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328700: Numbers k dividing nonzero terms in A003095. -/
-opaque A328700 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328700.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328701: Period in residues modulo n in iteration of x^2 + x + 1 starting at 0. -/
-opaque A328701 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328701.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328702: Start with 0, a(n) is the smallest number of iterations: x -> (x^2+x+1) mod n needed to run into a cycle. -/
-opaque A328702 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328702.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328703: Numbers k dividing nonzero terms in A002065. -/
-opaque A328703 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328703.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328704: Primes dividing nonzero terms in A002065. -/
-opaque A328704 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328704.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328705: Dirichlet g.f.: Product_{k>=1} zeta(k*s)^2. -/
-opaque A328705 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328705.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328706: Dirichlet g.f.: Product_{k>=2} (1 + k^(-s))^2. -/
-opaque A328706 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328706.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328707: Dirichlet g.f.: Product_{k>=2} (1 + k^(-s)) / (1 - k^(-s)). -/
-opaque A328707 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328707.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328709: Dirichlet g.f.: Product_{k>=2} ((1 + k^(-s)) / (1 - k^(-s)))^k. -/
-opaque A328709 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328709.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328710: Dirichlet g.f.: (1/2) * Product_{i>=1, j>=1} (1 + (i*j)^(-s)). -/
-opaque A328710 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328710.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328713: Constant term in the expansion of (1 + x + y + z + 1/x + 1/y + 1/z)^n. -/
-opaque A328713 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328713.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328714: Constant term in the expansion of (1 + w + x + y + z + 1/w + 1/x + 1/y + 1/z)^n. -/
-opaque A328714 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328714.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328715: Constant term in the expansion of (1 + v + w + x + y + z + 1/v + 1/w + 1/x + 1/y + 1/z)^n. -/
-opaque A328715 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328715.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328716: Constant term in the expansion of (1 + x_1 + x_2 + ... + x_n + 1/x_1 + 1/x_2 + ... + 1/x_n)^n. -/
-opaque A328716 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328716.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328717: Decimal expansion of Sum_{k>=1} Kronecker(5,k)/k^2. -/
-opaque A328717 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328717.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328718: Square array T(n,k), n>=0, k>=0, read by antidiagonals, where T(n,k) is the constant term in the expansion of (1 + x_1 + x_2 + ... + x_n + 1/x_1 + 1/x_2 + ... + 1/x_n)^k. -/
-opaque A328718 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328718.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328719: Triangular array read by rows: row n consists of the numbers k from 1 to n sorted in ascending lexicographic order of their sequences of p-adic valuations. -/
-opaque A328719 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328719.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328720: The position function the fractalization of which yields A328719. -/
-opaque A328720 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328720.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328721: Dirichlet g.f.: Product_{p prime, k>=1} (1 + p^(-s*k)) / (1 - p^(-s*k)). -/
-opaque A328721 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328721.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328725: Constant term in the expansion of (1 + x + y + z + 1/x + 1/y + 1/z + x*y + y*z + z*x + 1/(x*y) + 1/(y*z) + 1/(z*x) + x*y*z + 1/(x*y*z))^n. -/
-opaque A328725 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328725.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328726: Decimal expansion of the number with continued fraction expansion 4, 6, 8, 9, 10, 12, 14, 15, ... (A002808 = composite numbers). -/
-opaque A328726 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328726.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328730: Dirichlet g.f.: Product_{k>=2} (1 - k^(-s))^k. -/
-opaque A328730 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328730.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328731: Dirichlet g.f.: Product_{k>=2} 1 / (1 + k^(-s))^k. -/
-opaque A328731 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328731.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328732: Irregular table read by rows; for any n >= 0, the n-th row contains the numbers of the form u - v with u + v = n and u AND v = 0 (where AND denotes the bitwise AND operator), in ascending order. -/
-opaque A328732 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328732.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328733: List of numbers k such that Fibonacci(k) and Fibonacci(k+1) have the same number of prime factors, counted with multiplicity. -/
-opaque A328733 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328733.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328734: Fibonacci numbers F(k) for k in A328733. -/
-opaque A328734 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328734.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328735: Constant term in the expansion of (x + y + z + 1/x + 1/y + 1/z + x*y + y*z + z*x + 1/(x*y) + 1/(y*z) + 1/(z*x) + x*y*z + 1/(x*y*z))^n. -/
-opaque A328735 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328735.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328736: Numbers k such that at least one of sopfr(k-1) and sopfr(k+1) is greater than or equal to 2*sopfr(k). -/
-opaque A328736 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328736.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328737: Numbers k such that at least one of sopfr(k-1) and sopfr(k+1) is greater than or equal to 3*sopfr(k). -/
-opaque A328737 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328737.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328738: Numbers k such that at least one of sopfr(k-1) and sopfr(k+1) is greater than or equal to 4*sopfr(k). -/
-opaque A328738 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328738.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328739: Table of A(n,k) read by antidiagonals, where A(n,1)=2, and every n+1 consecutive terms in row n are pairwise coprime. Terms are chosen to be the least increasing value compatible with these constraints. -/
-opaque A328739 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328739.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328740: Number of n-bead necklace structures which are not self-equivalent under a nonzero rotation using exactly three different colored beads. -/
-opaque A328740 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328740.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328741: Number of n-bead necklace structures which are not self-equivalent under a nonzero rotation using exactly four different colored beads. -/
-opaque A328741 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328741.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328742: Number of n-bead necklace structures which are not self-equivalent under a nonzero rotation using a maximum of three different colored beads. -/
-opaque A328742 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328742.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328743: Number of n-bead necklace structures which are not self-equivalent under a nonzero rotation using a maximum of four different colored beads. -/
-opaque A328743 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328743.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328744: Dirichlet g.f.: Product_{k>=2} (1 + k^(-s))^q(k), where q(k) = number of partitions of k into distinct parts (A000009). -/
-opaque A328744 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328744.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328745: Dirichlet g.f.: Product_{p prime} 1 / (1 - p^(-s))^p. -/
-opaque A328745 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328745.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328746: Number of loops of order n, considered to be equivalent when they are isomorphic or anti-isomorphic (by reversal of the operator). -/
-opaque A328746 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328746.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328747: Square array T(n,k), n >= 0, k >= 0, read by antidiagonals, where T(n,k) is Sum_{i=0..n} (-1)^(n-i)*binomial(n,i)*Sum_{j=0..i} binomial(i,j)^k. -/
-opaque A328747 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328747.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328748: Square array T(n,k), n >= 0, k >= 0, read by antidiagonals, where T(n,k) is Sum_{i=0..n} (-2)^(n-i)*binomial(n,i)*Sum_{j=0..i} binomial(i,j)^k. -/
-opaque A328748 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328748.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328750: Constant term in the expansion of (-1 + (1 + w) * (1 + x) * (1 + y) * (1 + z) + (1 + 1/w) * (1 + 1/x) * (1 + 1/y) * (1 + 1/z))^n. -/
-opaque A328750 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328750.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328751: Constant term in the expansion of (-2 + (1 + w) * (1 + x) * (1 + y) * (1 + z) + (1 + 1/w) * (1 + 1/x) * (1 + 1/y) * (1 + 1/z))^n. -/
-opaque A328751 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328751.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328752: Lexicographically earliest sequence of distinct positive numbers such that for any n > 0, the first nonzero digit of a(n+1)/a(n) is "1". -/
-opaque A328752 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328752.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328753: Lexicographically earliest sequence of distinct positive numbers such that for any n > 0, the first nonzero digit of a(n+1)/a(n) is "2". -/
-opaque A328753 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328753.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328756: Lexicographically earliest sequence of distinct positive numbers such that for any n > 0, the first nonzero digit of a(n+1)/a(n) is "5". -/
-opaque A328756 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328756.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328761: The least integer k >= 0 for which A328578(k) = A257993(A276086(A276086(k))) = n. -/
-opaque A328761 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328761.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328762: Numbers n for which 2 < A257993(A276086(A276086(n))) < A257993(n), where A276086 converts the primorial base expansion of n into its prime product form, and A257993 returns the index of the least prime not present in its argument. -/
-opaque A328762 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328762.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328763: a(n) = A328613(A276086(n)). -/
-opaque A328763 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328763.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328764: Lexicographically earliest infinite sequence such that a(i) = a(j) => A328763(i) = A328763(j) for all i, j. -/
-opaque A328764 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328764.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328768: The first primorial based variant of arithmetic derivative: a(prime(i)) = A002110(i-1), where prime(i) = A000040(i), a(u*v) = a(u)*v + u*a(v), with a(0) = a(1) = 0. -/
-opaque A328768 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328768.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328770: Numbers in whose primorial base expansion any digit is at most half of the maximal allowed digit for that position. -/
-opaque A328770 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328770.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328771: Minimal number of primorials (A002110) that add to A328768(n), where A328768 is the first primorial based variant of arithmetic derivative. -/
-opaque A328771 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328771.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328773: Irregular triangle read by rows: T(n,k) is the number of colored digraphs on n nodes with color scheme given by the partitions of n in canonical ordering. -/
-opaque A328773 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328773.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328775: Product_{n>=1} (1 + x^n)^a(n) = 1 + Sum_{n>=1} tau(n) * x^n, where tau = A000005. -/
-opaque A328775 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328775.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328776: Product_{n>=1} (1 + x^n)^a(n) = 1 + Sum_{n>=1} sigma(n) * x^n, where sigma = A000203. -/
-opaque A328776 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328776.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328777: Product_{n>=1} (1 + x^n)^a(n) = 1 + Sum_{n>=1} x^prime(n). -/
-opaque A328777 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328777.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328779: a(n) is the number of unlabeled unrooted trees (as in A000055) on n nodes with one designated node (exclusive) or one designated edge. -/
-opaque A328779 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328779.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328780: Nonnegative integers k such that k and k^2 have the same number of nonzero digits. -/
-opaque A328780 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328780.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328783: Numbers k such that k and k^2 contain at least one zero but not the same number of 0's. -/
-opaque A328783 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328783.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328785: Expansion of q^(-1/3) * (1/3) * b(q)*c(q)/a(q)^2 in powers of q where a(), b(), c() are cubic AGM functions. -/
-opaque A328785 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328785.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328787: Number of distinct sizes of equilateral triangles with vertices in an equilateral triangular array of points with n rows. -/
-opaque A328787 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328787.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328788: Expansion of psi(x^6)^5/psi(-x^3) * (f(-x)/f(-x^4))^3 in powers of x where psi(), f() are Ramanujan theta functions. -/
-opaque A328788 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328788.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328789: Expansion of (chi(x^3) / chi(-x^2))^2 in powers of x where chi() is a Ramanujan theta function. -/
-opaque A328789 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328789.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328790: Expansion of (chi(x) / chi(-x^6))^2 in powers of x where chi() is a Ramanujan theta function. -/
-opaque A328790 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328790.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328792: Numbers that are not the difference between any triangular number and the largest square that does not exceed it. -/
-opaque A328792 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328792.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328793: Least k such that there exists an equilateral triangle of side length sqrt(A003136(n)) with vertices in an equilateral triangular array of points with k rows. -/
-opaque A328793 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328793.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328794: Squares visited by a knight moving on a binary numbered single-digit square-spiral board where the knight moves to the smallest numbered unvisited square; the minimum distance from the origin is used if the square numbers are equal; the smallest spiral number ordering is used if the distances are equal. -/
-opaque A328794 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328794.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328795: Expansion of (chi(x) * chi(-x^3))^2 in powers of x where chi() is a Ramanujan theta function. -/
-opaque A328795 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328795.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328796: Expansion of chi(x) / chi(-x^6) in powers of x where chi() is a Ramanujan theta function. -/
-opaque A328796 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328796.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328797: Expansion of (chi(-x) * chi(x^3))^2 in powers of x where chi() is a Ramanujan theta function. -/
-opaque A328797 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328797.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328798: Expansion of 1 / (chi(-x) * chi(-x^3)) in powers of x where chi() is a Ramanujan theta function. -/
-opaque A328798 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328798.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328799: Primes p that are simultaneously of the forms 2*q+1, 4*r+3, 6*s+5 and 8*t+7 where q,r,s,t are primes. -/
-opaque A328799 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328799.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328800: Expansion of chi(-x) * chi(x^3) in powers of x where chi() is a Ramanujan theta function. -/
-opaque A328800 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328800.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328801: Least k such that there exists a square of side length sqrt(A001481(n)) with vertices in a k X k square array of points. -/
-opaque A328801 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328801.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328802: Expansion of chi(x) * chi(-x^3) in powers of x where chi() is a Ramanujan theta function. -/
-opaque A328802 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328802.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328803: The minimum value of j + k where j and k are nonnegative integers with j^2 + k^2 = A001481(n). -/
-opaque A328803 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328803.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328804: The maximum value of j + k where j and k are positive integers with j^2 + k^2 = A001481(n). -/
-opaque A328804 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328804.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328805: Numbers of the form k = p*q + p*r + q*r where p < q < r are distinct primes such that 2*k-p*q, 2*k-p*r and 2*k-q*r are prime. -/
-opaque A328805 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328805.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328807: Square array T(n,k), n >= 0, k >= 0, read by antidiagonals, where T(n,k) is Sum_{i=0..n} binomial(n,i)*Sum_{j=0..i} binomial(i,j)^k. -/
-opaque A328807 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328807.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328808: Constant term in the expansion of (3 + x + y + z + 1/x + 1/y + 1/z + x*y + y*z + z*x + 1/(x*y) + 1/(y*z) + 1/(z*x) + x*y*z + 1/(x*y*z))^n. -/
-opaque A328808 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328808.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328809: Constant term in the expansion of (1 + (1 + w) * (1 + x) * (1 + y) * (1 + z) + (1 + 1/w) * (1 + 1/x) * (1 + 1/y) * (1 + 1/z))^n. -/
-opaque A328809 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328809.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328810: a(n) = Sum_{i=0..n} binomial(n,i)*Sum_{j=0..i} binomial(i,j)^n. -/
-opaque A328810 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328810.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328811: a(n) = Sum_{i=0..n} (-1)^(n-i)*binomial(n,i)*Sum_{j=0..i} binomial(i,j)^n. -/
-opaque A328811 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328811.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328813: Constant term in the expansion of (-1 + Product_{k=1..n} (1 + x_k) + Product_{k=1..n} (1 + 1/x_k))^n. -/
-opaque A328813 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328813.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328814: Constant term in the expansion of (-2 + Product_{k=1..n} (1 + x_k) + Product_{k=1..n} (1 + 1/x_k))^n. -/
-opaque A328814 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328814.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328816: Number of semi-magic (only short lines are magic) knight's tours on a 4 X 2n board. -/
-opaque A328816 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328816.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328821: Triangular array read by rows. Let P be the poset of all even sized subsets of [2n] ordered by inclusion. T(n,k) is the number of intervals in P with length k, 0<=k<=n, n>=0. -/
-opaque A328821 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328821.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328822: Primes of the form p=3*q+3*r+q*r where q and r are distinct primes and 2*p-3*q, 2*p-3*r and 2*p-q*r are also prime. -/
-opaque A328822 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328822.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328825: Negative discriminants with form class group isomorphic to C_3 (negated). -/
-opaque A328825 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328825.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328831: Number of distinct prime factors p such that p^p is a divisor of n-th number > 0 that is a sum of distinct primorial numbers, A276156(n). -/
-opaque A328831 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328831.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328832: Numbers that are sums of distinct primorial numbers, A002110, and do not have a factor of the form p^p. -/
-opaque A328832 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328832.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328833: A276085 applied to the intersection of A048103 (p^p-free numbers) and A276156 (sums of distinct primorials). -/
-opaque A328833 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328833.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328834: Square root of the prime factor form (A276086) of the primorial base expansion, computed for such numbers for which it is a square. -/
-opaque A328834 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328834.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328836: Numbers k such that A276086(k) is a sum of distinct primorial numbers. -/
-opaque A328836 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328836.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328837: Numbers k for which A328403(k) = A276086(A276086(A276086(k))) is squarefree. -/
-opaque A328837 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328837.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328838: Numbers such that in the primorial base expansion of their squares only even digits appear. -/
-opaque A328838 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328838.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328845: The first Fibonacci based variant of arithmetic derivative: a(p) = A000045(p) for prime p, a(u*v) = a(u)*v + u*a(v), with a(0) = a(1) = 0. -/
-opaque A328845 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328845.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328846: The second Fibonacci based variant of arithmetic derivative: a(p) = A000045(2+A000720(p)) for prime p, a(u*v) = a(u)*v + u*a(v), with a(0) = a(1) = 0. Also called PrimePi-Fibonacci variant of the arithmetic derivative. -/
-opaque A328846 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328846.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328847: Number of terms in Zeckendorf expansion needed to write the first Fibonacci based variant of arithmetic derivative of n. -/
-opaque A328847 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328847.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328848: Number of terms in Zeckendorf expansion needed to write the second Fibonacci based variant of arithmetic derivative of n. -/
-opaque A328848 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328848.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328849: Numbers in whose primorial base expansion only even digits appear. -/
-opaque A328849 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328849.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328850: Squares in whose primorial base expansion only even digits appear. -/
-opaque A328850 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328850.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328851: Dirichlet g.f.: Product_{k>=2} 1 / (1 - k^(-s))^(k + 1). -/
-opaque A328851 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328851.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328853: Dirichlet g.f.: Product_{k>=2} 1 / (1 - k^(-s))^(k - 1). -/
-opaque A328853 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328853.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328855: Number of factorizations of n into numbers with an odd number of distinct prime factors. -/
-opaque A328855 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328855.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328856: Number of factorizations of n into distinct numbers with an odd number of distinct prime factors. -/
-opaque A328856 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328856.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328857: Numbers with a record number of divisors that have the same value of the Euler totient function (A000010). -/
-opaque A328857 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328857.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328858: Numbers with a record number of distinct values of the Euler totient function applied to their divisors (A319696). -/
-opaque A328858 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328858.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328859: Indices k of records of low value in the ratios A319696(k)/A000005(k) between the number of distinct values of the Euler totient function applied to the divisors of k and the number of divisors of k. -/
-opaque A328859 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328859.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328862: Maximum of the smallest sum of increasing concatenations of a permutation of {1, ..., n}. -/
-opaque A328862 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328862.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328863: Number of partitions of 2n that describe the degree sequence of exactly one labeled multigraph with no loops. -/
-opaque A328863 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328863.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328864: For any three-digit number k = hdu, f(k) = (h+d+u) + (h*d+d*u+u*h) + (h*d*u). This sequence consists of the numbers k for which the ratio k/f(k) is an integer. -/
-opaque A328864 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328864.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328866: Row sums of array A324124. -/
-opaque A328866 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328866.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328867: Heinz numbers of integer partitions in which no two distinct parts are relatively prime. -/
-opaque A328867 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328867.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328868: Heinz numbers of integer partitions with no two (not necessarily distinct) parts relatively prime, but with no divisor in common to all of the parts. -/
-opaque A328868 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328868.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328869: Numbers whose lengths of runs of 1's in their reversed binary expansion are weakly increasing. -/
-opaque A328869 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328869.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328870: Numbers whose lengths of runs of 1's in their reversed binary expansion are not weakly increasing. -/
-opaque A328870 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328870.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328871: Number of integer partitions of n whose distinct parts are pairwise indivisible (stable) and pairwise non-relatively prime (intersecting). -/
-opaque A328871 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328871.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328872: Number of semi-magic (only short lines are magic) knight's tours on a 6 X n board. -/
-opaque A328872 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328872.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328873: Maximum size of a set of pairwise mutually orthogonal diagonal Latin squares of order n. -/
-opaque A328873 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328873.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328876: Dirichlet g.f.: Product_{k>=2} (1 + k^(-s))^(k + 1). -/
-opaque A328876 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328876.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328877: Dirichlet g.f.: Product_{k>=2} (1 + k^(-s))^(k - 1). -/
-opaque A328877 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328877.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328883: Denominators of the best rational approximations of log(6/5)/log(2). -/
-opaque A328883 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328883.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328884: Improved version of A002685; main diagonal of A324124. -/
-opaque A328884 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328884.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328885: Improved version of A002686; secondary main diagonal of A324124. -/
-opaque A328885 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328885.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328887: Array read by antidiagonals: T(n,m) is the number of acyclic edge sets in the complete bipartite graph K_{n,m}. -/
-opaque A328887 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328887.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328888: Array read by antidiagonals: T(n,m) is the number of acyclic edge covers of the complete bipartite graph K_{n,m}. -/
-opaque A328888 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328888.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328889: Number of acyclic edge covers of the complete bipartite graph K_{n,n}. -/
-opaque A328889 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328889.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328891: Irregular table T(n,k) = #{m > 0: m occurs m times in the k-th partition of n, using A&S order (A036036)}, 1 <= k <= A000041(n), n >= 0. -/
-opaque A328891 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328891.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328895: Decimal expansion of Sum_{k>=1} Kronecker(8,k)/k^2. -/
-opaque A328895 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328895.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328896: Primes p such that p divides at least one of the integers Fibonacci(2k) for 2k <= p-1. -/
-opaque A328896 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328896.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328897: Odd numbers k > 1 such that A005179(k-1) > A005179(k) < A005179(k+1). -/
-opaque A328897 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328897.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328898: Sum of p-ary comparisons units required to rank a sequence in parallel when the sequence is partitioned into heaps equal to the prime factors p of the initial sequence length n. -/
-opaque A328898 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328898.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328899: Numbers k such that the k-th repunit (10^k-1)/9 sets a new record for the number of distinct prime factors. -/
-opaque A328899 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328899.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328903: Number of primes that are a concatenation of two positive integers whose sum is n. -/
-opaque A328903 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328903.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328908: Knight's tour on spirally numbered infinite chessboard, when the knight always jumps on the unvisited square closest to the origin, first according to 1-norm, then 2-norm, then number of the square: a(n) = number of the square visited at the n-th move. -/
-opaque A328908 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328908.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328909: Knight's tour on spirally numbered infinite board, when the knight always jumps on the unvisited square closest to the origin, first according to the sup-norm, then 2-norm, then number of the square: a(n) = number of square visited at move n. -/
-opaque A328909 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328909.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328911: Irregular triangle read by rows: T(n,k) = number of solutions to Erdös's Last Equation x_1*...*x_n = n*(x_1+...+x_n), 0 < x_1 <= ... <= x_n, having k+1 components x_i > 1, 1 <= k <= 2*log_2(n). -/
-opaque A328911 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328911.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328912: Continued fraction expansion of log_2((sqrt(5)+1)/2) = 0.6942419... = A242208. -/
-opaque A328912 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328912.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328913: Continued fraction expansion of A328900 = 1.50712659... solution to 2^x + 3^x = 4^x. -/
-opaque A328913 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328913.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328917: Types of signatures of partitions of n (ordered firstly by decreasing greatest parts, then by decreasing sum of parts, then by increasing number of parts). Irregular triangle read by rows, length of row n is A088887(n). -/
-opaque A328917 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328917.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328918: a(n) is the number of ordered pairs of positive integers (x, y) with x + y = 10^n, where x and y each have exactly n-digits but with initial zero digits allowed, and as strings, x and y are permutations of each other. -/
-opaque A328918 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328918.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328919: Smallest index m such that from the m-th term on, the sequence {sigma_k(n) mod n: k >= 0} enters into a cycle. -/
-opaque A328919 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328919.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328920: let f(N) be the smallest index m such that from the m-th term on, the sequence {k^k mod N: k >= 0} enters into a cycle, then a(n) is the smallest number N such that f(N) = n, or 0 if no such n exists. -/
-opaque A328920 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328920.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328921: Triangle read by rows: T(n,k) = number of vertex labeled connected Goldstone diagrams with n interactions and k external potentials. -/
-opaque A328921 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328921.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328922: Triangle T(n,k): vertex labeled disconnected Goldstone diagrams with n interactions and k external potentials. -/
-opaque A328922 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328922.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328923: Triangle T(n,k) read by rows: connected topologies of Goldstone diagrams with n interactions and k external potentials. -/
-opaque A328923 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328923.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328924: Triangle T(n,k) read by rows: connected topologies of the effective potential in Goldstone diagrams with n interactions and k external potentials. -/
-opaque A328924 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328924.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328925: a(n) = A002322(n)/A118106(n); write n = Product_{i=1..t} p_i^e_i, then a(n) = A002322(n)/(lcm_{1<=i,j<=t,i!=j} ord(p_i,p_j^e_j)), where ord(a,r) is the multiplicative order of a modulo r, and A002322 is the Carmichael lambda (usually written as psi). -/
-opaque A328925 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328925.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328926: Numbers k such that A328925(k) = 1; numbers k such that if we write k = Product_{i=1..t} p_i^e_i, then lcm_{1<=i,j<=t,i!=j} ord(p_i,p_j^e_j) = A002322(k), where ord(a,r) is the multiplicative order of a modulo r, and A002322 is the Carmichael lambda (usually written as psi). -/
-opaque A328926 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328926.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328927: Decimal expansion of (9^2 + (19^2)/22)^(1/4): an approximation for Pi from Srinivasa Ramanujan. -/
-opaque A328927 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328927.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328928: Squares visited by a knight moving on a taxicab geometry numbered board where the knight moves to the smallest numbered unvisited square; the minimum distance from the origin is used if the square numbers are equal; the smallest spiral number ordering is used if the distances are equal. -/
-opaque A328928 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328928.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328929: Squares visited by a knight moving on a square-ringed numbered board where the knight moves to the smallest numbered unvisited square; the minimum distance from the origin is used if the square numbers are equal; the smallest spiral number ordering is used if the distances are equal. -/
-opaque A328929 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328929.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328930: Numbers N such that A328919(N) < A051903(N); numbers N such that {sigma_k(N) mod N: k >= m} is purely periodic with some m < e, where e is the maximal exponent in prime factorization of N. -/
-opaque A328930 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328930.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328931: Number of Hamiltonian paths in an n X n square, starting from an edge, finishing anywhere, all symmetries excluded. -/
-opaque A328931 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328931.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328932: Number of primes that are a concatenation of two positive integers whose sum is prime(n). -/
-opaque A328932 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328932.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328934: Nonsquarefree N such that A328919(N) = 1; nonsquarefree N such that {sigma_t(N) mod N: t >= 1} is purely periodic, while {sigma_t(N) mod N: t >= 0} is not. -/
-opaque A328934 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328934.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328935: Imprimitive Carmichael numbers: Carmichael numbers m such that if m = p_1 * p_2 * ... *p_k is the prime factorization of m then g(m) = gcd(p_1 - 1, ..., p_k - 1) > sqrt(lambda(m)), where lambda is the Carmichael lambda function (A002322). -/
-opaque A328935 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328935.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328936: The number of imprimitive Carmichael numbers (A328935) below 10^n. -/
-opaque A328936 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328936.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328937: The number of imprimitive 3-Carmichael numbers (A087788 and A328935) below 10^n. -/
-opaque A328937 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328937.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328944: Arithmetic numbers (A003601) that are not harmonic (A001599). -/
-opaque A328944 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328944.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328945: Numbers m that are neither arithmetic (A003601) nor harmonic (A001599). -/
-opaque A328945 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328945.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328948: Number of primes that are a concatenation of two positive integers whose product is n. -/
-opaque A328948 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328948.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328950: Numerators for the "Minimum-Redundancy Code" card problem. -/
-opaque A328950 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328950.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328953: Antiharmonic numbers (A020487) that are not arithmetic (A003601). -/
-opaque A328953 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328953.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328954: Numbers m that are neither arithmetic (A003601) nor antiharmonic (A020487). -/
-opaque A328954 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328954.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328960: Number of integer partitions of n whose number of nontrivial submultisets is greater than their number of distinct parts times their number of parts minus 1. -/
-opaque A328960 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328960.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328961: Positive integers n such that sigma_0(n) - 3 = (omega(n) - 1) * nu(n), where sigma_0 = A000005, nu = A001221, omega = A001222. -/
-opaque A328961 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328961.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328963: Smallest k such that n = sigma_0(k) - ((bigomega(k)-1)*omega(k)), where sigma_0 = A000005, omega = A001221, bigomega = A001222. -/
-opaque A328963 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328963.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328964: Smallest k such that omega(k) * bigomega(k) = n, where omega = A001221, bigomega = A001222. -/
-opaque A328964 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328964.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328965: Smallest k such that (bigomega(k) - 1) * omega(k) = n, and 0 if none exists, where omega = A001221, bigomega = A001222. -/
-opaque A328965 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328965.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328966: Number of strict factorizations of n with integer average. -/
-opaque A328966 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328966.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328967: a(1) = 1, a(n+1) = 1 - Sum_{k=1..n} a(floor(n/k)). -/
-opaque A328967 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328967.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328969: Irregular table T(n,k), n >= 2, k=1..pi(n). arising in expressing the sequence A006022 as the coefficients depending on the maximal k-th prime factor pk of the formula for A006022(n) of its unique prime factor equation. -/
-opaque A328969 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328969.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328970: Numbers k such that the coefficient of x^k in the expansion of Product_{j>=1} (1 - x^j) / (1 - x^prime(j)) is zero. -/
-opaque A328970 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328970.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328971: Numerator of the fraction (hypotenuse - difference of legs) / (sum of legs - hypotenuse) of the n-th primitive Pythagorean triangle. -/
-opaque A328971 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328971.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328972: Denominator of the fraction (hypotenuse - difference of legs) / (sum of legs - hypotenuse) of the n-th primitive Pythagorean triangle. -/
-opaque A328972 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328972.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328973: Numbers k such that A053392(k) > k. -/
-opaque A328973 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328973.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328977: Number of planar 2-connected irreducible graphs with n vertices. -/
-opaque A328977 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328977.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328978: Row sums of A329059. -/
-opaque A328978 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328978.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328982: Sorted list of the numbers of the form 5m+2 (m>=0) together with numbers of the form 5m-2+eps (m>=1), where eps = 1 if the binary expansion of m ends in an odd number of 0's and is otherwise 0. -/
-opaque A328982 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328982.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328983: Complement of A328982. -/
-opaque A328983 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328983.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328986: The sequence C(n) defined in the comments (A and B smallest missing numbers, offset 1). -/
-opaque A328986 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328986.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328987: The sequence C(n) defined in the comments (A and B smallest missing numbers, offset 0). -/
-opaque A328987 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328987.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328988: Number of partitions of n with rank a multiple of 3. -/
-opaque A328988 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328988.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328989: Number of partitions of n with rank congruent to 1 mod 3. -/
-opaque A328989 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328989.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328995: Dirichlet g.f. = Product_{primes p == 1 mod 3} (1+p^(-s))/(1-p^(-s)). -/
-opaque A328995 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328995.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328996: Numbers with at least three digits such that the absolute differences between successive digits forms a palindrome without leading zeros. -/
-opaque A328996 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328996.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328998: Primes that never appear as sums of terms in successive triples in A329333. -/
-opaque A328998 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328998.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A328999: Dirichlet g.f. = (Product_{primes p == 1 (mod 12)} (1+p^(-s))^2/(1-p^(-s))^2) * Product_{primes p == +-5 (mod 12)} (1+p^(-2*s))/(1-p^(-2*s)). -/
-opaque A328999 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A328999.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329000: a(n) is the least positive number which yields a multiple of n when its binary digit string, S(n), is read in any numeric base; a(n) is displayed in base 10. -/
-opaque A329000 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329000.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329001: Numerator of the rational constant term c(n) of the n-th moment mu(n) of the limiting distribution of the number of comparisons in quicksort (for n >= 0). -/
-opaque A329001 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329001.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329002: a(n) is the smallest d such that the sum of digits of 2^d + n is equal to d, or -1 if no such d exists. -/
-opaque A329002 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329002.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329003: Numbers k such that the coefficient of x^k in the expansion of Product_{j>=2} (1 - x^Fibonacci(j)) is zero. -/
-opaque A329003 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329003.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329004: a(n) is the largest index in [n] that maximizes tau. -/
-opaque A329004 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329004.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329005: a(n) = p(0,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(2) as in A327320. -/
-opaque A329005 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329005.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329006: a(n) = p(1,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(2) as in A327320. -/
-opaque A329006 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329006.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329007: a(n) = p(2,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(2) as in A327320. -/
-opaque A329007 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329007.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329008: a(n) = p(0,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(3) as in A327321. -/
-opaque A329008 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329008.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329010: a(n) = p(2,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(3) as in A327321. -/
-opaque A329010 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329010.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329011: a(n) = p(0,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(5) as in A327322. -/
-opaque A329011 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329011.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329012: a(n) = p(1,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(5) as in A327322. -/
-opaque A329012 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329012.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329014: a(n) = p(0,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(6) as in A327323. -/
-opaque A329014 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329014.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329015: a(n) = p(1,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(6) as in A327323. -/
-opaque A329015 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329015.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329017: a(n) = p(0,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(3/2) as in A328644. -/
-opaque A329017 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329017.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329018: a(n) = p(1,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(3/2) as in A328644. -/
-opaque A329018 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329018.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329019: a(n) = p(1,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(3/2) as in A328644. -/
-opaque A329019 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329019.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329020: Square array T(n,k), n>=0, k>=0, read by antidiagonals, where T(n,k) is the constant term in the expansion of ( Sum_{j=1..k} x_j^(2*j-1) + x_j^(-(2*j-1)) )^(2*n). -/
-opaque A329020 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329020.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329021: a(n) is the constant term in the expansion of ( Sum_{k=1..n} x_k^(2*k-1) + x_k^(-(2*k-1)) )^(2*n). -/
-opaque A329021 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329021.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329022: Squares visited by a knight moving on a diagonal spiral numbered board and moving to the lowest available unvisited square at each step. -/
-opaque A329022 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329022.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329024: Constant term in the expansion of ((x^3 + x + 1/x + 1/x^3)*(y^3 + y + 1/y + 1/y^3) - (x + 1/x)*(y + 1/y))^(2*n). -/
-opaque A329024 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329024.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329025: If n = Product (p_j^k_j) then a(n) = concatenation (pi(p_j)), where pi = A000720. -/
-opaque A329025 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329025.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329035: Lexicographically earliest infinite sequence such that a(i) = a(j) => A329034(i) = A329034(j) for all i, j, where A329034 is the Möbius transform of A122111. -/
-opaque A329035 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329035.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329037: a(n) = Product_{d|n, d>1} A008578(1+A286561(A276086(n),d)), where A286561(x,d) gives the exponent of the highest power of d dividing x. -/
-opaque A329037 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329037.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329042: a(n) = Product_{d|n, d>1} A008578(1+A286561(A122111(n),d)), where A286561(x,d) gives the exponent of the highest power of d dividing x. -/
-opaque A329042 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329042.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329043: a(n) = Product_{d|A122111(n), d>1} A008578(1+A286561(n,d)), where A286561(n,d) gives the exponent of the highest power of d dividing n. -/
-opaque A329043 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329043.provenance : SequenceMachineLib.Provenance := .undefined
-
-/-- A329045: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(A329044(i)) = A046523(A329044(j)) for all i, j. -/
-opaque A329045 : ℕ → ℤ
-
-/-- Undefined: none of its formulas qualifies as a definition, so it is an opaque constant: other definitions can use it, but Lean knows nothing about its values. -/
-def A329045.provenance : SequenceMachineLib.Provenance := .undefined
 

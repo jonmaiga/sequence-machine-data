@@ -109,6 +109,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -6004,6 +6005,192 @@ def P5637550185401692822.Spec : Prop :=
   ∀ n, P5637550185401692822.a n = A066449 (n + 1)
 
 end A066449
+
+/-!
+# A066450: a(n) is the conjectured value of the minimal number to which repeated application of the "reverse and add!" algorithm in base n does not terminate in a palindrome. If there is no such number in base n, then a(n) := -1.
+
+The programs for A066450, there is no canonical definition to state claims against.
+-/
+
+/-! ## A066450.P16292354948519017631
+
+`A060396(A016957(3*n+2))+A060382(n+2)`
+-/
+
+namespace A066450.P16292354948519017631
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060396 (A016957 (3 * n + 2)).toNat + A060382 (n + 2)
+
+end
+
+end A066450.P16292354948519017631
+
+/-! ## A066450.P17524460967183470981
+
+`A060382(n+2)%A077408(n)`
+-/
+
+namespace A066450.P17524460967183470981
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A060382 (n + 2)) (A077408 n)
+
+end
+
+end A066450.P17524460967183470981
+
+/-! ## A066450.P16663081804548285267
+
+`gcd(A164141(n), A297355(n+1))*A060382(n+2)`
+-/
+
+namespace A066450.P16663081804548285267
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Int.gcd (A164141 n) (A297355 (n + 1)) : ℤ) * A060382 (n + 2)
+
+end
+
+end A066450.P16663081804548285267
+
+/-! ## A066450.P5200147376255360918
+
+`gcd(A164142(n), A297355(n+5))*A060382(n+2)`
+-/
+
+namespace A066450.P5200147376255360918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Int.gcd (A164142 n) (A297355 (n + 5)) : ℤ) * A060382 (n + 2)
+
+end
+
+end A066450.P5200147376255360918
+
+/-! ## A066450.P8004435220524746358
+
+`A060382(n+2)+and(A002264(n), A164143(n))`
+-/
+
+namespace A066450.P8004435220524746358
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060382 (n + 2) + Int.land (A002264 n) (A164143 n)
+
+end
+
+end A066450.P8004435220524746358
+
+/-! ## A066450.P5314766107616578199
+
+`gcd(A060382(n+2)*A164142(n), A060382(n+2))`
+-/
+
+namespace A066450.P5314766107616578199
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A060382 (n + 2) * A164142 n) (A060382 (n + 2))
+
+end
+
+end A066450.P5314766107616578199
+
+/-! ## A066450.P17444108416399170060
+
+`gcd(A000225(n)*A060382(n+2), A060382(n+2))`
+-/
+
+namespace A066450.P17444108416399170060
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A000225 n * A060382 (n + 2)) (A060382 (n + 2))
+
+end
+
+end A066450.P17444108416399170060
+
+/-! ## A066450.P1397137974983044633
+
+`A060382(n+2)%A033673(n)`
+-/
+
+namespace A066450.P1397137974983044633
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A060382 (n + 2)) (A033673 n)
+
+end
+
+end A066450.P1397137974983044633
+
+/-! ## A066450.P14066973050480852523
+
+`A060382(n+2)%A006960(n)`
+-/
+
+namespace A066450.P14066973050480852523
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A060382 (n + 2)) (A006960 n)
+
+end
+
+end A066450.P14066973050480852523
+
+/-! ## A066450.P12770546618859006736
+
+`A060382(n+2)%A003539(n)`
+-/
+
+namespace A066450.P12770546618859006736
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A060382 (n + 2)) (A003539 n)
+
+end
+
+end A066450.P12770546618859006736
+
+/-! ## A066450.P11982950775734856999
+
+`A060396(A060378(2*n+5))+A060382(n+2)`
+-/
+
+namespace A066450.P11982950775734856999
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060396 (A060378 (2 * n + 5)).toNat + A060382 (n + 2)
+
+end
+
+end A066450.P11982950775734856999
+
+/-! ## A066450.P16631088185300796710
+
+`gcd(and(1, A164142(2*n+3)), A060382(n+2))`
+-/
+
+namespace A066450.P16631088185300796710
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (Int.land 1 (A164142 (2 * n + 3))) (A060382 (n + 2))
+
+end
+
+end A066450.P16631088185300796710
 
 /-!
 # A066451: a(n) is the number of integers k > 0 such that (n*k+1)/(k^2+1) is an integer.

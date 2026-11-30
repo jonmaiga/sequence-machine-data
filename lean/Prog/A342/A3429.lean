@@ -2982,7 +2982,7 @@ end A342918.P4866377106456475895
 /-!
 # A342919: a(n) = A003415(n) / gcd(A001615(n), A003415(n)), where A001615 is Dedekind psi, and A003415 is the arithmetic derivative of n.
 
-The programs for A342919, the canonical program `A342919.P5264942135803517066` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342919 has offset 1).
+The programs for A342919, the canonical program `A342919.P5264942135803517066` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342919 has offset 1).
 
 The definition of A342919 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3014,7 +3014,7 @@ end A342919
 
 `A342001(n+1)/A342459(n+1)`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A342919
@@ -3214,7 +3214,7 @@ end A342919
 /-!
 # A342920: a(n) = A342002(A108951(n)).
 
-The programs for A342920, the canonical program `A342920.P6842825813102741292` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342920 has offset 1).
+The programs for A342920, the canonical program `A342920.P6842825813102741292` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342920 has offset 1).
 
 The definition of A342920 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3223,7 +3223,7 @@ The definition of A342920 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A342002(A108951(n+1))`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A342920

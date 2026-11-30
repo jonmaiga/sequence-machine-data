@@ -26,6 +26,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
@@ -10366,4 +10367,160 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A290498.P11845590721855698724
+
+/-!
+# A290499: Hypotenuses for which there exist exactly 8 distinct integer triangles.
+
+The programs for A290499, there is no canonical definition to state claims against.
+-/
+
+/-! ## A290499.P16837486319585550069
+
+`A290501(n+1)/A216125(A216770(n+1))`
+-/
+
+namespace A290499.P16837486319585550069
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290501 (n + 1) : ℚ) / (A216125 (A216770 (n + 1)).toNat : ℚ)
+
+end
+
+end A290499.P16837486319585550069
+
+/-! ## A290499.P8562802692242008780
+
+`A290500(n+1)/A061200(A029743(n+1))`
+-/
+
+namespace A290499.P8562802692242008780
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290500 (n + 1) : ℚ) / (A061200 (A029743 (n + 1)).toNat : ℚ)
+
+end
+
+end A290499.P8562802692242008780
+
+/-! ## A290499.P6394497055214684411
+
+`A290500(n+1)/A165826(A002313(n+1))`
+-/
+
+namespace A290499.P6394497055214684411
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290500 (n + 1) : ℚ) / (A165826 (A002313 (n + 1)).toNat : ℚ)
+
+end
+
+end A290499.P6394497055214684411
+
+/-! ## A290499.P743256519310939879
+
+`A290500(n+1)/A094473(A005408(n))`
+-/
+
+namespace A290499.P743256519310939879
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290500 (n + 1) : ℚ) / (A094473 (A005408 n).toNat : ℚ)
+
+end
+
+end A290499.P743256519310939879
+
+/-! ## A290499.P13705429295639265811
+
+`A290500(n+1)/A256452(A084646(n+1))`
+-/
+
+namespace A290499.P13705429295639265811
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290500 (n + 1) : ℚ) / (A256452 (A084646 (n + 1)).toNat : ℚ)
+
+end
+
+end A290499.P13705429295639265811
+
+/-! ## A290499.P18434071071114935768
+
+`A290500(n+1)/dr(A092440(A093178(n)))`
+-/
+
+namespace A290499.P18434071071114935768
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290500 (n + 1) : ℚ) / (SequenceMachineLib.digitalRoot (A092440 (A093178 n).toNat) : ℚ)
+
+end
+
+end A290499.P18434071071114935768
+
+/-! ## A290499.P7134373724868945810
+
+`A290500(n+1)/A001221(A046391(n+1))`
+-/
+
+namespace A290499.P7134373724868945810
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290500 (n + 1) : ℚ) / (A001221 (A046391 (n + 1)).toNat : ℚ)
+
+end
+
+end A290499.P7134373724868945810
+
+/-! ## A290499.P2668437488558836385
+
+`A290500(n+1)/A010686(A351377(n+1))`
+-/
+
+namespace A290499.P2668437488558836385
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A290500 (n + 1) : ℚ) / (A010686 (A351377 (n + 1)).toNat : ℚ)
+
+end
+
+end A290499.P2668437488558836385
+
+/-! ## A290499.P4818624968058990167
+
+`A010686(A351377(n+1))²*A097219(n+1)`
+-/
+
+namespace A290499.P4818624968058990167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010686 (A351377 (n + 1)).toNat ^ 2 * A097219 (n + 1)
+
+end
+
+end A290499.P4818624968058990167
+
+/-! ## A290499.P10697909192394971801
+
+`A097219(n+1)*A165826(A248201(n+1))`
+-/
+
+namespace A290499.P10697909192394971801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097219 (n + 1) * A165826 (A248201 (n + 1)).toNat
+
+end
+
+end A290499.P10697909192394971801
 

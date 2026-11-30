@@ -894,6 +894,30 @@ end
 end A296807.P10786213132934035527
 
 /-!
+# A296808: Take a squarefree semiprime and take the difference between its prime factors. If this difference is a squarefree semiprime repeat the process. Sequence lists the smallest squarefree semiprime that generates other squarefree semiprimes in the first n steps of this process.
+
+The programs for A296808, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296808.P1839591170213428776
+
+`∏{p}[A233510(n+2)², #]`
+-/
+
+namespace A296808.P1839591170213428776
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A233510 (n + 2) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A296808.P1839591170213428776
+
+/-!
 # A296813: Take a squarefree semiprime and take the difference of its prime factors. If it is a squarefree semiprime repeat the process. Sequence lists the squarefree semiprimes that generate other squarefree semiprimes only in the first k steps of this process. Case k = 6.
 
 The programs for A296813, there is no canonical definition to state claims against.
@@ -3130,6 +3154,101 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A296867.P1835143685685719507
+
+/-!
+# A296868: Numbers whose base-5 digits d(m), d(m-1), ..., d(0) have #(pits) > #(peaks); see Comments.
+
+The programs for A296868, there is no canonical definition to state claims against.
+-/
+
+/-! ## A296868.P6700543181386588103
+
+`A331362(A032860(n+16)²)`
+-/
+
+namespace A296868.P6700543181386588103
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331362 (A032860 (n + 16) ^ 2).toNat
+
+end
+
+end A296868.P6700543181386588103
+
+/-! ## A296868.P10448863999888199623
+
+`A032860(n+16)%A138254(n+1)`
+-/
+
+namespace A296868.P10448863999888199623
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032860 (n + 16)) (A138254 (n + 1))
+
+end
+
+end A296868.P10448863999888199623
+
+/-! ## A296868.P11490206042991501083
+
+`A032876(n+11)%A207973(n+8)`
+-/
+
+namespace A296868.P11490206042991501083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032876 (n + 11)) (A207973 (n + 8))
+
+end
+
+end A296868.P11490206042991501083
+
+/-! ## A296868.P16175062551692950380
+
+`∩[A032860(n+1), A043603(n+1)]`
+-/
+
+namespace A296868.P16175062551692950380
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032860 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043603 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A296868.P16175062551692950380
+
+/-! ## A296868.P17529449961896887408
+
+`∩[A032876(n+1), A043603(n+1)]`
+-/
+
+namespace A296868.P17529449961896887408
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032876 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043603 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A296868.P17529449961896887408
 
 /-!
 # A296869: Numbers whose base-5 digits d(m), d(m-1), ..., d(0) have #(pits) < #(peaks); see Comments.

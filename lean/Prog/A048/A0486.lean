@@ -616,6 +616,42 @@ end
 end A048610.P19444479963128754
 
 /-!
+# A048611: Find smallest pair (x,y) such that x^2 - y^2 = 11...1 (n times) = (10^n-1)/9; sequence gives value of x.
+
+The programs for A048611, there is no canonical definition to state claims against.
+-/
+
+/-! ## A048611.P11720451271241947387
+
+`sqrt(A273229(n+1)%A231604(n+1))`
+-/
+
+namespace A048611.P11720451271241947387
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (Int.tmod (A273229 (n + 1)) (A231604 (n + 1)) : ℝ)
+
+end
+
+end A048611.P11720451271241947387
+
+/-! ## A048611.P913293842100521461
+
+`sqrt(A273229(n+1))%A218410(3*n+5)`
+-/
+
+namespace A048611.P913293842100521461
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A273229 (n + 1) : ℝ))) (A218410 (3 * n + 5))
+
+end
+
+end A048611.P913293842100521461
+
+/-!
 # A048612: Find smallest pair (x,y) such that x^2-y^2 = 11...1 (n times) = (10^n-1)/9; sequence gives value of y.
 
 The programs for A048612, there is no canonical definition to state claims against.

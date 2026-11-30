@@ -6908,6 +6908,87 @@ end
 end A338190.P16470137628464823778
 
 /-!
+# A338191: a(1) = 1, a(n) is the least m not already in a(n) such that m mod 10 = decimal digital root of a(n - 1).
+
+The programs for A338191, there is no canonical definition to state claims against.
+-/
+
+/-! ## A338191.P13461180113764547737
+
+`A000041(A151620(n))*A340138(n+3)`
+-/
+
+namespace A338191.P13461180113764547737
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (A151620 n).toNat * A340138 (n + 3)
+
+end
+
+end A338191.P13461180113764547737
+
+/-! ## A338191.P9181539222939638733
+
+`A340138(n+3)+A340090(A000043(n+1))`
+-/
+
+namespace A338191.P9181539222939638733
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340138 (n + 3) + A340090 (A000043 (n + 1)).toNat
+
+end
+
+end A338191.P9181539222939638733
+
+/-! ## A338191.P1107306884806157621
+
+`A340138(n+3)+A036987(A096452(n+4))`
+-/
+
+namespace A338191.P1107306884806157621
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340138 (n + 3) + A036987 (A096452 (n + 4)).toNat
+
+end
+
+end A338191.P1107306884806157621
+
+/-! ## A338191.P6908764948472232176
+
+`A340138(n+3)+A296604(A340096(n+5))`
+-/
+
+namespace A338191.P6908764948472232176
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340138 (n + 3) + A296604 (A340096 (n + 5)).toNat
+
+end
+
+end A338191.P6908764948472232176
+
+/-! ## A338191.P18256607966459797367
+
+`A340138(n+3)+A010052(A057468(n+1))`
+-/
+
+namespace A338191.P18256607966459797367
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340138 (n + 3) + A010052 (A057468 (n + 1)).toNat
+
+end
+
+end A338191.P18256607966459797367
+
+/-!
 # A338192: Sum of Fibonacci and tribonacci numbers: a(n) = A000073(n) + A000045(n).
 
 The programs for A338192, the canonical program `A338192.P8906844135182273752` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A338192 has offset 0).

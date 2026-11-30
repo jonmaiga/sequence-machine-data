@@ -60,6 +60,36 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
+/-! ## A289278.P8161021984334222138
+
+`A005259(n)%(2*n+1)²`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A289278.P8161021984334222138
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A005259 n) ((2 * n + 1) ^ 2 : ℤ)
+
+end
+
+end A289278.P8161021984334222138
+
+noncomputable section
+
+/-- A289278: a(n) = A005259(n) mod (2*n+1)^2.
+
+Offset 0, canonical program `A289278.P8161021984334222138`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A005259(n)%(2*n+1)²` (program `A289278.P8161021984334222138`, by `A289278.P8161021984334222138.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A289278 (n : ℕ) : ℤ :=
+  A289278.P8161021984334222138.a n
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A005259(n)%(2*n+1)²` (program `A289278.P8161021984334222138`, by `A289278.P8161021984334222138.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A289278.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A289289.P11184284206409715503
 
 `A005259(n)%((n+1)^3)`
@@ -27001,37 +27031,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. -/
 def A325748.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A325842.P8353042505785645263
-
-`∑{#}[n, (-1)^(n-#)*C(n, #)*A214861(#+1)]`
--/
-
-namespace A325842.P8353042505785645263
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), (-1 : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ) * (Nat.choose n k : ℚ) * (A214861 (k + 1) : ℚ)
-
-end
-
-end A325842.P8353042505785645263
-
-noncomputable section
-
-/-- A325842: First term of n-th difference sequence of (round(k*sqrt(5))), k >= 0.
-
-Offset 1, canonical program `A325842.P8353042505785645263`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. -/
-def A325842 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A325842.P8353042505785645263.a (n - 1))
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. -/
-def A325842.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A290198.P6667121910537351259
 

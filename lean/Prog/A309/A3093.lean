@@ -9634,6 +9634,27 @@ end
 end A309383.P15683376607738225162
 
 /-!
+# A309384: Number of black squares after n moves of a variant of Langton's ant with turns of 45 degrees.
+
+The programs for A309384, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309384.P9736552973671173111
+
+`A309166(n+1)-A059841(A056995(n+2))`
+-/
+
+namespace A309384.P9736552973671173111
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309166 (n + 1) - A059841 (A056995 (n + 2)).toNat
+
+end
+
+end A309384.P9736552973671173111
+
+/-!
 # A309386: Square array A(n,k), n>=0, k>=0, read by antidiagonals, where A(n,k) = Sum_{j=0..n} (-k)^(n-j)*Stirling2(n,j).
 
 The programs for A309386, there is no canonical definition to state claims against.

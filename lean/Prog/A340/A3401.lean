@@ -23,6 +23,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C027
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
@@ -1170,6 +1171,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A340108.P7883256109418805508
+
+/-!
+# A340109: Coreful 3-abundant numbers: numbers k such that csigma(k) > 3*k, where csigma(k) is the sum of the coreful divisors of k (A057723).
+
+The programs for A340109, there is no canonical definition to state claims against.
+-/
+
+/-! ## A340109.P3973594365535982083
+
+`A364991(n+1)+A305821(A005142(n))`
+-/
+
+namespace A340109.P3973594365535982083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364991 (n + 1) + A305821 (A005142 n).toNat
+
+end
+
+end A340109.P3973594365535982083
+
+/-! ## A340109.P15912818910174052995
+
+`A364991(n+1)+A341619(A005248(n))`
+-/
+
+namespace A340109.P15912818910174052995
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364991 (n + 1) + A341619 (A005248 n).toNat
+
+end
+
+end A340109.P15912818910174052995
+
+/-! ## A340109.P15613902449070570832
+
+`A364991(n+1)+A000007(A349430(n))`
+-/
+
+namespace A340109.P15613902449070570832
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364991 (n + 1) + A000007 (A349430 n).toNat
+
+end
+
+end A340109.P15613902449070570832
+
+/-! ## A340109.P5161749792672766170
+
+`A364991(n+1)/A177704(A007598(n))`
+-/
+
+namespace A340109.P5161749792672766170
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A364991 (n + 1) : ℚ) / (A177704 (A007598 n).toNat : ℚ)
+
+end
+
+end A340109.P5161749792672766170
+
+/-! ## A340109.P14105565664763319162
+
+`A364991(n+1)/A177704(A055226(n))`
+-/
+
+namespace A340109.P14105565664763319162
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A364991 (n + 1) : ℚ) / (A177704 (A055226 n).toNat : ℚ)
+
+end
+
+end A340109.P14105565664763319162
 
 /-!
 # A340111: Coreful highly abundant numbers: numbers m such that csigma(m) > csigma(k) for all k < m, where csigma is the sum of the coreful divisors function (A057723).

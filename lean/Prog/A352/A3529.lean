@@ -24,6 +24,8 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
+import Seq.B000.C026
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C035
@@ -889,6 +891,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A352910.P14556028523594579985
+
+/-!
+# A352911: Cantor's List: Pairs (i, j) of relatively prime positive integers sorted first by i + j then by i.
+
+The programs for A352911, there is no canonical definition to state claims against.
+-/
+
+/-! ## A352911.P11159693272102561580
+
+`(A352909(n+1)+1)%A352156(2*n+1)`
+-/
+
+namespace A352911.P11159693272102561580
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A352909 (n + 1) + 1) (A352156 (2 * n + 1))
+
+end
+
+end A352911.P11159693272102561580
+
+/-! ## A352911.P11436007835889846388
+
+`A352909(n+1)+A000034(A152750(n))`
+-/
+
+namespace A352911.P11436007835889846388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352909 (n + 1) + A000034 (A152750 n).toNat
+
+end
+
+end A352911.P11436007835889846388
+
+/-! ## A352911.P8746995362944119409
+
+`A352909(n+1)+A057427(A164845(n))`
+-/
+
+namespace A352911.P8746995362944119409
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352909 (n + 1) + A057427 (A164845 n).toNat
+
+end
+
+end A352911.P8746995362944119409
+
+/-! ## A352911.P13168125273987630047
+
+`A352909(n+1)+A000035(A027862(n+1))`
+-/
+
+namespace A352911.P13168125273987630047
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352909 (n + 1) + A000035 (A027862 (n + 1)).toNat
+
+end
+
+end A352911.P13168125273987630047
+
+/-! ## A352911.P406787143123175942
+
+`A352909(n+1)+A008480(A030284(n+1))`
+-/
+
+namespace A352911.P406787143123175942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352909 (n + 1) + A008480 (A030284 (n + 1)).toNat
+
+end
+
+end A352911.P406787143123175942
 
 /-!
 # A352912: Irregular triangle read by rows: row n (n>=1) lists the primes of the form prime(n) + k! for k >= 0.
@@ -5823,6 +5906,79 @@ theorem P13756720821750131226.correct : P13756720821750131226.Spec := by
   simp only [A352990, Nat.add_sub_cancel]
 
 end A352990
+
+/-!
+# A352991: Concatenation of all the distinct permutations of the first 1, 2, 3, ... (strictly) positive integers, arranged in ascending numerical order.
+
+The programs for A352991, there is no canonical definition to state claims against.
+-/
+
+/-! ## A352991.P12459616407540680588
+
+`A030299(n+1)+char[42]`
+-/
+
+namespace A352991.P12459616407540680588
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  42
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030299 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A352991.P12459616407540680588
+
+/-! ## A352991.P11453913105186166241
+
+`A030299(xor(n, C(n, 59))+1)`
+-/
+
+namespace A352991.P11453913105186166241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030299 (Nat.xor n (Nat.choose n 59) + 1)
+
+end
+
+end A352991.P11453913105186166241
+
+/-! ## A352991.P10860541369608934030
+
+`record[A030299(A302042(n+1))]`
+-/
+
+namespace A352991.P10860541369608934030
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030299 (A302042 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A352991.P10860541369608934030
+
+/-! ## A352991.P6543743102124708683
+
+`A066035(n)+A030299(n+1)`
+-/
+
+namespace A352991.P6543743102124708683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066035 n + A030299 (n + 1)
+
+end
+
+end A352991.P6543743102124708683
 
 /-!
 # A352993: a(n) is the n-th positive integer that has no common 1-bit with n; a(0) = 0.

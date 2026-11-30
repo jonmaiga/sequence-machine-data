@@ -24,6 +24,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -75,6 +76,7 @@ import Seq.B004.C002
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
+import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
@@ -9869,6 +9871,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A088274.P4372470776787536925
+
+/-!
+# A088275: Numbers k such that 10^k + 9 is prime.
+
+The programs for A088275, there is no canonical definition to state claims against.
+-/
+
+/-! ## A088275.P8534179325236842824
+
+`A152271(A157006(n+5))+A102008(n+1)`
+-/
+
+namespace A088275.P8534179325236842824
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152271 (A157006 (n + 5)).toNat + A102008 (n + 1)
+
+end
+
+end A088275.P8534179325236842824
+
+/-! ## A088275.P8050590059088820126
+
+`A329617(A286415(3*(n+1)))+A102008(n+1)`
+-/
+
+namespace A088275.P8050590059088820126
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329617 (A286415 (3 * (n + 1))).toNat + A102008 (n + 1)
+
+end
+
+end A088275.P8050590059088820126
+
+/-! ## A088275.P10860763675717490368
+
+`A353784(A366602(3*n+1))+A102008(n+1)`
+-/
+
+namespace A088275.P10860763675717490368
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353784 (A366602 (3 * n + 1)).toNat + A102008 (n + 1)
+
+end
+
+end A088275.P10860763675717490368
+
+/-! ## A088275.P1882896143158049528
+
+`A351308(A351308(n+3))+A102008(n+1)`
+-/
+
+namespace A088275.P1882896143158049528
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351308 (A351308 (n + 3)).toNat + A102008 (n + 1)
+
+end
+
+end A088275.P1882896143158049528
+
+/-! ## A088275.P12514646275723029734
+
+`A102008(n+1)+A001221(A023195(n+1))`
+-/
+
+namespace A088275.P12514646275723029734
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102008 (n + 1) + A001221 (A023195 (n + 1)).toNat
+
+end
+
+end A088275.P12514646275723029734
 
 /-!
 # A088276: Smallest k such that 10^k + r is a prime ending (least significant digits) in r where r is the n-th odd number not divisible by 5. 0 if no such number exists.

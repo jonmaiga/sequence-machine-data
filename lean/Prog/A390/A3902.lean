@@ -22,6 +22,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -90,6 +91,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -5366,6 +5368,42 @@ def P12494105373303600268.Spec : Prop :=
   ∀ n, P12494105373303600268.a n = A390268 n
 
 end A390268
+
+/-!
+# A390271: E.g.f. A(x) satisfies A(x) = exp( x / (1+x^3) * A(x)^2 ).
+
+The programs for A390271, there is no canonical definition to state claims against.
+-/
+
+/-! ## A390271.P1225321438330939377
+
+`A000027(A389174(n))`
+-/
+
+namespace A390271.P1225321438330939377
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A389174 n).toNat
+
+end
+
+end A390271.P1225321438330939377
+
+/-! ## A390271.P11824361171909135412
+
+`A389174(A159083(n)+n)`
+-/
+
+namespace A390271.P11824361171909135412
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389174 (A159083 n + (n : ℤ)).toNat
+
+end
+
+end A390271.P11824361171909135412
 
 /-!
 # A390272: E.g.f. A(x) satisfies A(x) = exp( x / (1+x^3)^2 * A(x)^2 ).

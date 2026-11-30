@@ -50,10 +50,12 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
+import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -1395,6 +1397,63 @@ end
 end A345821.P3085727920610031841
 
 /-!
+# A345822: Numbers that are the sum of six fourth powers in exactly ten ways.
+
+The programs for A345822, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345822.P389410170933808725
+
+`A345567(A033948(n+1)%A223472(n+1))`
+-/
+
+namespace A345822.P389410170933808725
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345567 (Int.tmod (A033948 (n + 1)) (A223472 (n + 1))).toNat
+
+end
+
+end A345822.P389410170933808725
+
+/-! ## A345822.P8424318473533507930
+
+`A345567(A033948(n+1))%A344196(A033948(3*n+2))`
+-/
+
+namespace A345822.P8424318473533507930
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A345567 (A033948 (n + 1)).toNat) (A344196 (A033948 (3 * n + 2)).toNat)
+
+end
+
+end A345822.P8424318473533507930
+
+/-! ## A345822.P5726448693370268500
+
+`A345567(lt[A350504(n), A151708(n)])`
+-/
+
+namespace A345822.P5726448693370268500
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A350504 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151708 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345567 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
+
+end
+
+end A345822.P5726448693370268500
+
+/-!
 # A345825: Numbers that are the sum of seven fourth powers in exactly three ways.
 
 The programs for A345825, there is no canonical definition to state claims against.
@@ -1728,6 +1787,27 @@ end
 end A345838.P4485337007074093561
 
 /-!
+# A345839: Numbers that are the sum of eight fourth powers in exactly seven ways.
+
+The programs for A345839, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345839.P7273781870468472346
+
+`A345582(A295020(n+1)^A351086(n))`
+-/
+
+namespace A345839.P7273781870468472346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345582 (SequenceMachineLib.roundAway ((A295020 (n + 1) : ℚ) ^ (A351086 n : ℤ))).toNat
+
+end
+
+end A345839.P7273781870468472346
+
+/-!
 # A345840: Numbers that are the sum of eight fourth powers in exactly eight ways.
 
 The programs for A345840, there is no canonical definition to state claims against.
@@ -1768,6 +1848,84 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A345841.P12892237614732256284
+
+/-!
+# A345842: Numbers that are the sum of eight fourth powers in exactly ten ways.
+
+The programs for A345842, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345842.P12306457450772337041
+
+`A345585(lt[A104345(n), A006530(n+1)])`
+-/
+
+namespace A345842.P12306457450772337041
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104345 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345585 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
+
+end
+
+end A345842.P12306457450772337041
+
+/-! ## A345842.P3081232178249658813
+
+`A345585(A208982(n+1))%A170993(2*n+5)`
+-/
+
+namespace A345842.P3081232178249658813
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A345585 (A208982 (n + 1)).toNat) (A170993 (2 * n + 5))
+
+end
+
+end A345842.P3081232178249658813
+
+/-! ## A345842.P2731847224008099234
+
+`A345585(record[∑[A321899(3*n+1)]])`
+-/
+
+namespace A345842.P2731847224008099234
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321899 (3 * n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345585 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+
+end
+
+end A345842.P2731847224008099234
+
+/-! ## A345842.P3437839708016373415
+
+`A345585(A018321(n+1))%A120609(3*(n+1))`
+-/
+
+namespace A345842.P3437839708016373415
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A345585 (A018321 (n + 1)).toNat) (A120609 (3 * (n + 1)))
+
+end
+
+end A345842.P3437839708016373415
 
 /-!
 # A345846: Numbers that are the sum of nine fourth powers in exactly four ways.

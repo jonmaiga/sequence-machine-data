@@ -48,6 +48,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -573,6 +574,54 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A073501.P3869761872588687345
+
+/-!
+# A073503: Numbers n such that the number of solutions to x^4 == 1 (mod n) is twice the number of solutions of x^2 == 1 (mod n).
+
+The programs for A073503, there is no canonical definition to state claims against.
+-/
+
+/-! ## A073503.P12668013122768333936
+
+`eq[A046073(n+1)%2, A065205(A130124(n+1)+1)]+1`
+-/
+
+namespace A073503.P12668013122768333936
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A046073 (n + 1)) 2
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065205 (A130124 (n + 1) + 1).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n + 1
+
+end
+
+end A073503.P12668013122768333936
+
+/-! ## A073503.P15102668038847030955
+
+`eq[A046073(n+1)%2, A294936(A013611(n)+1)]+1`
+-/
+
+namespace A073503.P15102668038847030955
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A046073 (n + 1)) 2
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294936 (A013611 n + 1).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j = f2 j) n + 1
+
+end
+
+end A073503.P15102668038847030955
 
 /-!
 # A073504: A possible basis for finite fractal sequences: let u(1) = 1, u(2) = n, u(k) = floor(u(k-1)/2) + floor(u(k-2)/2); then a(n) = lim_{k->infinity} u(k).
@@ -10315,6 +10364,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A073584.P2583810742394868111
+
+/-!
+# A073585: Square root of n has the same nonzero digit in each of the first 4 places to the right of the decimal point.
+
+The programs for A073585, there is no canonical definition to state claims against.
+-/
+
+/-! ## A073585.P3194432642492851293
+
+`A157507(n+8)^Δ[A077342(n+1)]`
+-/
+
+namespace A073585.P3194432642492851293
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077342 (n + 1)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A157507 (n + 8) : ℚ) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A073585.P3194432642492851293
+
+/-! ## A073585.P6705576359925884059
+
+`A157507(n+8)^A001263(A102480(n))`
+-/
+
+namespace A073585.P6705576359925884059
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A157507 (n + 8) : ℚ) ^ (A001263 (A102480 n).toNat : ℤ)
+
+end
+
+end A073585.P6705576359925884059
+
+/-! ## A073585.P1071689592993664362
+
+`A157507(n+8)%A180408(A009766(n))`
+-/
+
+namespace A073585.P1071689592993664362
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A157507 (n + 8)) (A180408 (A009766 n).toNat)
+
+end
+
+end A073585.P1071689592993664362
 
 /-!
 # A073587: a(n) = a(n-1)*2^n + 1 where a(0)=1.

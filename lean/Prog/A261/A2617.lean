@@ -27,6 +27,7 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -487,6 +488,90 @@ def P12512222841249988502.Spec : Prop :=
 end A261711
 
 /-!
+# A261713: Natural numbers that can be split into two squares, leading zeros allowed.
+
+The programs for A261713, there is no canonical definition to state claims against.
+-/
+
+/-! ## A261713.P6865945664603552205
+
+`A168042(A055645(n)+4)`
+-/
+
+namespace A261713.P6865945664603552205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168042 (A055645 n + 4).toNat
+
+end
+
+end A261713.P6865945664603552205
+
+/-! ## A261713.P7187852999476325255
+
+`A046030(n+5)%A003828(n+4)`
+-/
+
+namespace A261713.P7187852999476325255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A046030 (n + 5)) (A003828 (n + 4))
+
+end
+
+end A261713.P7187852999476325255
+
+/-! ## A261713.P11491956638596867088
+
+`A189628((4*n)²+Δ[floor((2*n)²/(2*n+1))^3]+n²)+A046030(n+5)`
+-/
+
+namespace A261713.P11491956638596867088
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊((2 * n) ^ 2 : ℚ) / (2 * n + 1 : ℚ)⌋ ^ 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A189628 (((4 * n) ^ 2 : ℤ) + (f1 (n + 1) - f1 n + (n ^ 2 : ℤ))).toNat + A046030 (n + 5)
+
+end
+
+end A261713.P11491956638596867088
+
+/-! ## A261713.P5966971269898712063
+
+`A168042(n+4)+A000007(A228836(n))`
+-/
+
+namespace A261713.P5966971269898712063
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168042 (n + 4) + A000007 (A228836 n).toNat
+
+end
+
+end A261713.P5966971269898712063
+
+/-! ## A261713.P16481569995476179999
+
+`A159075(A061561(n))+A046030(n+5)`
+-/
+
+namespace A261713.P16481569995476179999
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A159075 (A061561 n).toNat + A046030 (n + 5)
+
+end
+
+end A261713.P16481569995476179999
+
+/-!
 # A261715: Putative inverse of conjectured permutation in A261702.
 
 The programs for A261715, there is no canonical definition to state claims against.
@@ -509,6 +594,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A261715.P6788526225358325148
+
+/-!
+# A261718: Number A(n,k) of partitions of n where each part i is marked with a word of length i over a k-ary alphabet whose letters appear in alphabetical order; square array A(n,k), n>=0, k>=0, read by antidiagonals.
+
+The programs for A261718, there is no canonical definition to state claims against.
+-/
+
+/-! ## A261718.P5417862118005918297
+
+`A362125(n)%A007749(n+1)`
+-/
+
+namespace A261718.P5417862118005918297
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A362125 n) (A007749 (n + 1))
+
+end
+
+end A261718.P5417862118005918297
+
+/-! ## A261718.P7632412332845411435
+
+`A362125(n)+A010054((4*(n+1))²)`
+-/
+
+namespace A261718.P7632412332845411435
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362125 n + A010054 ((4 * (n + 1)) ^ 2)
+
+end
+
+end A261718.P7632412332845411435
+
+/-! ## A261718.P10335407500139242680
+
+`A362125(n)+A011746(A063759(n))`
+-/
+
+namespace A261718.P10335407500139242680
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362125 n + A011746 (A063759 n).toNat
+
+end
+
+end A261718.P10335407500139242680
+
+/-! ## A261718.P17255772800436631969
+
+`A362125(n)+A348807(A368869(n))`
+-/
+
+namespace A261718.P17255772800436631969
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362125 n + A348807 (A368869 n).toNat
+
+end
+
+end A261718.P17255772800436631969
+
+/-! ## A261718.P17677573729488013865
+
+`A362125(n)^A208673(A144074(n))`
+-/
+
+namespace A261718.P17677573729488013865
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A362125 n : ℚ) ^ (A208673 (A144074 n).toNat : ℤ)
+
+end
+
+end A261718.P17677573729488013865
 
 /-!
 # A261719: Number T(n,k) of partitions of n where each part i is marked with a word of length i over a k-ary alphabet whose letters appear in alphabetical order and all k letters occur at least once in the partition; triangle T(n,k), n>=0, 0<=k<=n, read by rows.

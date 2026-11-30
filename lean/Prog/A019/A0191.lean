@@ -10,6 +10,7 @@ import Seq.B010.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
+import Seq.Opaque.C007
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C019
@@ -175,6 +176,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A019186.P2587389919141347275
+
+/-!
+# A019189: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite MTT = ZSM-23 Nan[AlnSi24-nO48] starting with a T4 atom.
+
+The programs for A019189, there is no canonical definition to state claims against.
+-/
+
+/-! ## A019189.P334519048024909156
+
+`A019244(A024658(n)+3)`
+-/
+
+namespace A019189.P334519048024909156
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019244 (A024658 n + 3).toNat
+
+end
+
+end A019189.P334519048024909156
+
+/-! ## A019189.P1172165081246372470
+
+`A130891(A019244(n+3))`
+-/
+
+namespace A019189.P1172165081246372470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130891 (A019244 (n + 3)).toNat
+
+end
+
+end A019189.P1172165081246372470
 
 /-!
 # A019192: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite MTT = ZSM-23 Nan[AlnSi24-nO48] starting with a T7 atom.

@@ -94,7 +94,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -8343,6 +8342,30 @@ def P3520813081198244331.Spec : Prop :=
   ∀ n, P3520813081198244331.a n = A083686 n
 
 end A083686
+
+/-!
+# A083687: Numerator of B(2n)*H(2n)/n*(-1)^(n+1) where B(k) is the k-th Bernoulli number and H(k) the k-th harmonic number.
+
+The programs for A083687, there is no canonical definition to state claims against.
+-/
+
+/-! ## A083687.P8051304527708570712
+
+`∏{p}[A002547(2*(n+1))², #]`
+-/
+
+namespace A083687.P8051304527708570712
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002547 (2 * (n + 1)) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A083687.P8051304527708570712
 
 /-!
 # A083690: a(n) = number of partitions of n wherein the sum of the 1's is no more than the sum of the other parts.

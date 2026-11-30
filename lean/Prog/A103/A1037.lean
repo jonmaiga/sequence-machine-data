@@ -6116,6 +6116,42 @@ end
 end A103784.P17380337699437363152
 
 /-!
+# A103785: Primes of the form A019565(2^n-1-k)+A019565(k) with minimum k.
+
+The programs for A103785, there is no canonical definition to state claims against.
+-/
+
+/-! ## A103785.P16838460747136646928
+
+`A000265(A394782(n+1))`
+-/
+
+namespace A103785.P16838460747136646928
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A394782 (n + 1)).toNat
+
+end
+
+end A103785.P16838460747136646928
+
+/-! ## A103785.P15584242024246160201
+
+`A151800(A394782(n+1)-1)`
+-/
+
+namespace A103785.P15584242024246160201
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151800 (A394782 (n + 1) - 1).toNat
+
+end
+
+end A103785.P15584242024246160201
+
+/-!
 # A103787: a(n) = number of k's that make primorial P(n)/A019565(k)+A019565(k) prime, A019565(k)^2<=P(n).
 
 The programs for A103787, there is no canonical definition to state claims against.

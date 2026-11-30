@@ -89,6 +89,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -8175,6 +8176,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A247887.P785460755151566657
+
+/-!
+# A247888: Zeroless numbers n such that n + A007954(n) contains the same digits as n.
+
+The programs for A247888, there is no canonical definition to state claims against.
+-/
+
+/-! ## A247888.P10044582837474337106
+
+`A243102(A062399(n+1))`
+-/
+
+namespace A247888.P10044582837474337106
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A243102 (A062399 (n + 1)).toNat
+
+end
+
+end A247888.P10044582837474337106
+
+/-! ## A247888.P8087064159710984661
+
+`A075617(A243102(n+1))`
+-/
+
+namespace A247888.P8087064159710984661
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075617 (A243102 (n + 1)).toNat
+
+end
+
+end A247888.P8087064159710984661
 
 /-!
 # A247890: Number of digits in (R_n)^n.

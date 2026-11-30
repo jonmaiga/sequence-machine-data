@@ -90,6 +90,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -2526,6 +2527,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A318144.P15196334499701940070
+
+/-!
+# A318145: Numbers m such that 2^phi(m) mod m is a perfect power other than 1.
+
+The programs for A318145, there is no canonical definition to state claims against.
+-/
+
+/-! ## A318145.P13944368176141497019
+
+`A318262(C(round(atan(n+3)+n), n))`
+-/
+
+namespace A318145.P13944368176141497019
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318262 (Nat.choose (SequenceMachineLib.roundAway (Real.arctan (n + 3 : ℝ) + (n : ℝ))).toNat n)
+
+end
+
+end A318145.P13944368176141497019
 
 /-!
 # A318146: Coefficients of the Omega polynomials of order 2, triangle T(n,k) read by rows with 0<=k<=n.

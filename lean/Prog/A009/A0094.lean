@@ -20,12 +20,14 @@ import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C009
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -35,9 +37,12 @@ import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C000
+import Seq.B004.C003
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -50,7 +55,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C011
+import Seq.Opaque.C010
 import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -1050,6 +1055,72 @@ end
 end A009424.P7967132832337154327
 
 /-!
+# A009426: Expansion of log(1+x)/cos(sinh(x)).
+
+The programs for A009426, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009426.P8440642719084314805
+
+`A009414(n^A180580(n+1))`
+-/
+
+namespace A009426.P8440642719084314805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009414 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A180580 (n + 1) : ℤ))).toNat
+
+end
+
+end A009426.P8440642719084314805
+
+/-! ## A009426.P185454589386301136
+
+`A009414(n)+A000007(A000110(n))`
+-/
+
+namespace A009426.P185454589386301136
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009414 n + A000007 (A000110 n).toNat
+
+end
+
+end A009426.P185454589386301136
+
+/-! ## A009426.P6128123166617003167
+
+`A009414(n)*A212793(A032443(n))`
+-/
+
+namespace A009426.P6128123166617003167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009414 n * A212793 (A032443 n).toNat
+
+end
+
+end A009426.P6128123166617003167
+
+/-! ## A009426.P1186769078780348949
+
+`A009414(n)*A306927(A007097(n))`
+-/
+
+namespace A009426.P1186769078780348949
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009414 n * A306927 (A007097 n).toNat
+
+end
+
+end A009426.P1186769078780348949
+
+/-!
 # A009427: Expansion of e.g.f. log(1+x)/cos(tan(x)).
 
 The programs for A009427, there is no canonical definition to state claims against.
@@ -1087,6 +1158,339 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A009427.P12930909639563707164
+
+/-!
+# A009428: Expansion of e.g.f. log(1+x)/cos(tanh(x)).
+
+The programs for A009428, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009428.P6166932264812693990
+
+`A009412(n^A375706(2*(n+1)))`
+-/
+
+namespace A009428.P6166932264812693990
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009412 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A375706 (2 * (n + 1)) : ℤ))).toNat
+
+end
+
+end A009428.P6166932264812693990
+
+/-! ## A009428.P4293343772405758876
+
+`A009412(n)+A000007(A000110(n))`
+-/
+
+namespace A009428.P4293343772405758876
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009412 n + A000007 (A000110 n).toNat
+
+end
+
+end A009428.P4293343772405758876
+
+/-! ## A009428.P10277500217043829898
+
+`A009412(n)*A057427(A026898(n))`
+-/
+
+namespace A009428.P10277500217043829898
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009412 n * A057427 (A026898 n).toNat
+
+end
+
+end A009428.P10277500217043829898
+
+/-! ## A009428.P13948525720339854804
+
+`A009412(n)*A212793(A032443(n))`
+-/
+
+namespace A009428.P13948525720339854804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009412 n * A212793 (A032443 n).toNat
+
+end
+
+end A009428.P13948525720339854804
+
+/-! ## A009428.P9993705290800176647
+
+`A009412(n)%A007865(A001045(n))`
+-/
+
+namespace A009428.P9993705290800176647
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A009412 n) (A007865 (A001045 n).toNat)
+
+end
+
+end A009428.P9993705290800176647
+
+/-!
+# A009429: E.g.f. log(1+x)/cos(x).
+
+The programs for A009429, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009429.P7968205347298645595
+
+`A009413(n)%Δ[A079731(n)]`
+-/
+
+namespace A009429.P7968205347298645595
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A079731 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A009413 n) (f1 (n + 1) - f1 n)
+
+end
+
+end A009429.P7968205347298645595
+
+/-! ## A009429.P2207369605114804908
+
+`A009413(n)^A029122(n)^n`
+-/
+
+namespace A009429.P2207369605114804908
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A009413 n : ℚ) ^ (A029122 n ^ n : ℤ)
+
+end
+
+end A009429.P2207369605114804908
+
+/-! ## A009429.P2870444163631996445
+
+`A009413(n)+A000038(A004171(n))`
+-/
+
+namespace A009429.P2870444163631996445
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009413 n + A000038 (A004171 n).toNat
+
+end
+
+end A009429.P2870444163631996445
+
+/-!
+# A009431: Expansion of log(1+x)/cosh(sin(x)).
+
+The programs for A009431, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009431.P5571400236630281964
+
+`A089798(A000244(n))+A009409(n)`
+-/
+
+namespace A009431.P5571400236630281964
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089798 (A000244 n).toNat + A009409 n
+
+end
+
+end A009431.P5571400236630281964
+
+/-! ## A009431.P5990344256589804290
+
+`A010051(A126380(n))+A009409(n)`
+-/
+
+namespace A009431.P5990344256589804290
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A126380 n).toNat + A009409 n
+
+end
+
+end A009431.P5990344256589804290
+
+/-! ## A009431.P6385314143138262443
+
+`A009409(n)*A043290(A109153(n))`
+-/
+
+namespace A009431.P6385314143138262443
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009409 n * A043290 (A109153 n).toNat
+
+end
+
+end A009431.P6385314143138262443
+
+/-! ## A009431.P2167021421049868587
+
+`A009409(n)*A306927(A007097(n))`
+-/
+
+namespace A009431.P2167021421049868587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009409 n * A306927 (A007097 n).toNat
+
+end
+
+end A009431.P2167021421049868587
+
+/-!
+# A009433: Expansion of e.g.f. log(1+x)/cosh(tan(x)).
+
+The programs for A009433, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009433.P14036320063429321129
+
+`A009407(C(n, A336467(n+1)))`
+-/
+
+namespace A009433.P14036320063429321129
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009407 (Nat.choose n (A336467 (n + 1)).toNat)
+
+end
+
+end A009433.P14036320063429321129
+
+/-! ## A009433.P10712790287134975502
+
+`A009407(n)+A000007(A000110(n))`
+-/
+
+namespace A009433.P10712790287134975502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009407 n + A000007 (A000110 n).toNat
+
+end
+
+end A009433.P10712790287134975502
+
+/-! ## A009433.P4194854227256705456
+
+`A009407(n)*A043290(A109153(n))`
+-/
+
+namespace A009433.P4194854227256705456
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009407 n * A043290 (A109153 n).toNat
+
+end
+
+end A009433.P4194854227256705456
+
+/-! ## A009433.P14020732096276302009
+
+`A009407(n)%A000203(A003947(n))`
+-/
+
+namespace A009433.P14020732096276302009
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A009407 n) (A000203 (A003947 n).toNat)
+
+end
+
+end A009433.P14020732096276302009
+
+/-! ## A009433.P853267493135678473
+
+`A009407(n)+A000007(A125248(n+1))`
+-/
+
+namespace A009433.P853267493135678473
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009407 n + A000007 (A125248 (n + 1)).toNat
+
+end
+
+end A009433.P853267493135678473
+
+/-!
+# A009435: Expansion of e.g.f.: log(1+x)/cosh(x).
+
+The programs for A009435, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009435.P16378972994783627131
+
+`A009406(n)%A115931(n+1)`
+-/
+
+namespace A009435.P16378972994783627131
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A009406 n) (A115931 (n + 1))
+
+end
+
+end A009435.P16378972994783627131
+
+/-! ## A009435.P14706199323965547779
+
+`A009406(n)+A000007(A058694(n))`
+-/
+
+namespace A009435.P14706199323965547779
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009406 n + A000007 (A058694 n).toNat
+
+end
+
+end A009435.P14706199323965547779
+
+/-! ## A009435.P3620419622835314978
+
+`A009406(n)+A000007(A266176(n))`
+-/
+
+namespace A009435.P3620419622835314978
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009406 n + A000007 (A266176 n).toNat
+
+end
+
+end A009435.P3620419622835314978
 
 /-!
 # A009436: Expansion of e.g.f. log(1+x)/exp(sin(x)).

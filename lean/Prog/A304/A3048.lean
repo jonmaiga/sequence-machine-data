@@ -1,4 +1,4 @@
-import SequenceMachineLib.Basic
+import SequenceMachineLib
 import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
@@ -98,6 +98,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -8507,6 +8508,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A304893.P7846630655663920289
+
+/-!
+# A304894: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 0, 2, 3, 4 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A304894, there is no canonical definition to state claims against.
+-/
+
+/-! ## A304894.P4946352050630240209
+
+`A316576(A010894(n)!+n)`
+-/
+
+namespace A304894.P4946352050630240209
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316576 (Nat.factorial (A010894 (n + 21)).toNat + n)
+
+end
+
+end A304894.P4946352050630240209
+
+/-! ## A304894.P13293419285403716465
+
+`A316576(n+1)^cosh(A010894(n))`
+-/
+
+namespace A304894.P13293419285403716465
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A316576 (n + 1) : ℝ) ^ (Real.cosh (A010894 (n + 21) : ℝ))
+
+end
+
+end A304894.P13293419285403716465
+
+/-! ## A304894.P10384828896998481284
+
+`A316576(n+1)%A140784(n+1)`
+-/
+
+namespace A304894.P10384828896998481284
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316576 (n + 1)) (A140784 (n + 1))
+
+end
+
+end A304894.P10384828896998481284
+
+/-! ## A304894.P9513069577647059529
+
+`A316576(n+1)+A137579(A008327(n))`
+-/
+
+namespace A304894.P9513069577647059529
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316576 (n + 1) + A137579 (A008327 n).toNat
+
+end
+
+end A304894.P9513069577647059529
 
 /-!
 # A304895: Number of n X n 0..1 arrays with every element unequal to 1, 2, 3, 4 or 7 king-move adjacent elements, with upper left element zero.

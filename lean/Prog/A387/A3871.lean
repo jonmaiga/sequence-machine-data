@@ -38,6 +38,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C007
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
@@ -59,6 +60,7 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -80,6 +82,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -4007,6 +4010,312 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A387162.P11157621364390802050
+
+/-!
+# A387164: Numbers k for which gcd(k, A003961(k)) = gcd(sigma(k), A003961(k)), and that satisfy Euler's condition for odd perfect numbers (A228058).
+
+The programs for A387164, there is no canonical definition to state claims against.
+-/
+
+/-! ## A387164.P15151818566575785848
+
+`A387167(n+1)%A054818(A008217(2*n))`
+-/
+
+namespace A387164.P15151818566575785848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A387167 (n + 1)) (A054818 (A008217 (2 * n)).toNat)
+
+end
+
+end A387164.P15151818566575785848
+
+/-! ## A387164.P11408440125801133911
+
+`A387167(n+1)+A000007(A059169(n+1)*n+4)`
+-/
+
+namespace A387164.P11408440125801133911
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387167 (n + 1) + A000007 (A059169 (n + 1) * (n : ℤ) + 4).toNat
+
+end
+
+end A387164.P11408440125801133911
+
+/-! ## A387164.P3552281059930199550
+
+`A387167(n+1)+A121373(A103803(n+1))`
+-/
+
+namespace A387164.P3552281059930199550
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387167 (n + 1) + A121373 (A103803 (n + 1)).toNat
+
+end
+
+end A387164.P3552281059930199550
+
+/-! ## A387164.P12132665849078502851
+
+`A387167(n+1)+A000007(A153452(2*n+3))`
+-/
+
+namespace A387164.P12132665849078502851
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387167 (n + 1) + A000007 (A153452 (2 * n + 3)).toNat
+
+end
+
+end A387164.P12132665849078502851
+
+/-! ## A387164.P1626088188208786599
+
+`A341591(A051635(3*n+5))*A387167(n+1)`
+-/
+
+namespace A387164.P1626088188208786599
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341591 (A051635 (3 * n + 5)).toNat * A387167 (n + 1)
+
+end
+
+end A387164.P1626088188208786599
+
+/-! ## A387164.P7454630706718203765
+
+`A387167(n+1)+A000007(A225485(n+4))`
+-/
+
+namespace A387164.P7454630706718203765
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387167 (n + 1) + A000007 (A225485 (n + 4)).toNat
+
+end
+
+end A387164.P7454630706718203765
+
+/-! ## A387164.P15030667476936091799
+
+`A038712(A357218(n+1))*A387167(n+1)`
+-/
+
+namespace A387164.P15030667476936091799
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038712 (A357218 (n + 1)).toNat * A387167 (n + 1)
+
+end
+
+end A387164.P15030667476936091799
+
+/-! ## A387164.P3938620159951733933
+
+`A387167(n+1)%A001567(A071148(n+1))`
+-/
+
+namespace A387164.P3938620159951733933
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A387167 (n + 1)) (A001567 (A071148 (n + 1)).toNat)
+
+end
+
+end A387164.P3938620159951733933
+
+/-! ## A387164.P1067848823072615339
+
+`or(A373141(A387198(n+1)), A387167(n+1))`
+-/
+
+namespace A387164.P1067848823072615339
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A373141 (A387198 (n + 1)).toNat) (A387167 (n + 1))
+
+end
+
+end A387164.P1067848823072615339
+
+/-! ## A387164.P6182243812054689830
+
+`A387167(n+1)+A121373(A357218(n+3))`
+-/
+
+namespace A387164.P6182243812054689830
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387167 (n + 1) + A121373 (A357218 (n + 3)).toNat
+
+end
+
+end A387164.P6182243812054689830
+
+/-! ## A387164.P17789660556747426269
+
+`A387167(n+1)+A000007(A033491(n))`
+-/
+
+namespace A387164.P17789660556747426269
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387167 (n + 1) + A000007 (A033491 n).toNat
+
+end
+
+end A387164.P17789660556747426269
+
+/-! ## A387164.P9834638305338446887
+
+`A387167(n+1)/A294336(A380943(3*n+5))`
+-/
+
+namespace A387164.P9834638305338446887
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A387167 (n + 1) : ℚ) / (A294336 (A380943 (3 * n + 5)).toNat : ℚ)
+
+end
+
+end A387164.P9834638305338446887
+
+/-! ## A387164.P609337499121797262
+
+`A001221(A198778(2*n+3))*A387167(n+1)`
+-/
+
+namespace A387164.P609337499121797262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A198778 (2 * n + 3)).toNat * A387167 (n + 1)
+
+end
+
+end A387164.P609337499121797262
+
+/-! ## A387164.P9179411474938308805
+
+`or(A373141(A001597(2*(n+2))), A387167(n+1))`
+-/
+
+namespace A387164.P9179411474938308805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A373141 (A001597 (2 * (n + 2))).toNat) (A387167 (n + 1))
+
+end
+
+end A387164.P9179411474938308805
+
+/-! ## A387164.P12127995840950077990
+
+`A267084(A387167(n+3))*A387167(n+1)`
+-/
+
+namespace A387164.P12127995840950077990
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A267084 (A387167 (n + 3)).toNat * A387167 (n + 1)
+
+end
+
+end A387164.P12127995840950077990
+
+/-! ## A387164.P2595304672572957951
+
+`A349164(2*A387167(n+1))`
+-/
+
+namespace A387164.P2595304672572957951
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349164 (2 * A387167 (n + 1)).toNat
+
+end
+
+end A387164.P2595304672572957951
+
+/-! ## A387164.P5297971519417653801
+
+`A227481(A000040(n+1))*A387167(n+1)`
+-/
+
+namespace A387164.P5297971519417653801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A227481 (A000040 (n + 1)).toNat * A387167 (n + 1)
+
+end
+
+end A387164.P5297971519417653801
+
+/-! ## A387164.P3928820982694400915
+
+`A000035(A211422(3*(n+1)))*A387167(n+1)`
+-/
+
+namespace A387164.P3928820982694400915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A211422 (3 * (n + 1))).toNat * A387167 (n + 1)
+
+end
+
+end A387164.P3928820982694400915
+
+/-! ## A387164.P1091426644381323076
+
+`A385005(A289750(3*n+4))*A387167(n+1)`
+-/
+
+namespace A387164.P1091426644381323076
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A385005 (A289750 (3 * n + 4)).toNat * A387167 (n + 1)
+
+end
+
+end A387164.P1091426644381323076
+
+/-! ## A387164.P15340892877479551728
+
+`A387167(n+1)+A121373(A030431(2*(n+2)))`
+-/
+
+namespace A387164.P15340892877479551728
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A387167 (n + 1) + A121373 (A030431 (2 * (n + 2))).toNat
+
+end
+
+end A387164.P15340892877479551728
 
 /-!
 # A387168: Number of isomorphism classes of multigraphs representing particle interactions in phi-4-theory on n non-external vertices.

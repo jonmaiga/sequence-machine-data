@@ -3871,6 +3871,42 @@ end
 end A229846.P10005738993459226380
 
 /-!
+# A229847: T(n,k)=Number of nXk 0..2 arrays x(i,j) with each element horizontally or vertically next to at least one element with value 2-x(i,j).
+
+The programs for A229847, there is no canonical definition to state claims against.
+-/
+
+/-! ## A229847.P10370050567331116884
+
+`A022844(A185559(n+1)%A138301(n+1))`
+-/
+
+namespace A229847.P10370050567331116884
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022844 (Int.tmod (A185559 (n + 1)) (A138301 (n + 1))).toNat
+
+end
+
+end A229847.P10370050567331116884
+
+/-! ## A229847.P10969485758123852177
+
+`A022844(A185559(n+1))%A215050(n+1)`
+-/
+
+namespace A229847.P10969485758123852177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A022844 (A185559 (n + 1)).toNat) (A215050 (n + 1))
+
+end
+
+end A229847.P10969485758123852177
+
+/-!
 # A229848: Values of n such that the equation x^2 - 3*n*y^2 = n has integer solutions.
 
 The programs for A229848, there is no canonical definition to state claims against.

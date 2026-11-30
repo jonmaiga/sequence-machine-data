@@ -8553,6 +8553,72 @@ theorem P208573695553909947.correct : P208573695553909947.Spec := by
 end A242182
 
 /-!
+# A242183: Integers c, listed with multiplicity, such that there is a solution to the equation a^2 + b^3 = c^4, with integers a, b > 0.
+
+The programs for A242183, there is no canonical definition to state claims against.
+-/
+
+/-! ## A242183.P11952682030843049120
+
+`A300564(A178787(n)%A269499(n+1))`
+-/
+
+namespace A242183.P11952682030843049120
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300564 (Int.tmod (A178787 n) (A269499 (n + 1))).toNat
+
+end
+
+end A242183.P11952682030843049120
+
+/-! ## A242183.P16009549054102196566
+
+`A300564(A178787(n))%A080200(3*n+1)`
+-/
+
+namespace A242183.P16009549054102196566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300564 (A178787 n).toNat) (A080200 (3 * n + 1))
+
+end
+
+end A242183.P16009549054102196566
+
+/-! ## A242183.P18035544097172199577
+
+`A300564(A178787(or(n, A184955(n))))`
+-/
+
+namespace A242183.P18035544097172199577
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300564 (A178787 (Int.lor (n : ℤ) (A184955 n)).toNat).toNat
+
+end
+
+end A242183.P18035544097172199577
+
+/-! ## A242183.P4360929060269182339
+
+`A300564(A178787(n))%A300565(n+1)`
+-/
+
+namespace A242183.P4360929060269182339
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300564 (A178787 n).toNat) (A300565 (n + 1))
+
+end
+
+end A242183.P4360929060269182339
+
+/-!
 # A242186: Positive integers, c, such that there is more than one solution to the equation a^2 + b^3 = c^4, with a, b > 0.
 
 The programs for A242186, there is no canonical definition to state claims against.

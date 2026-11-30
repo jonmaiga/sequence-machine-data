@@ -12784,6 +12784,27 @@ end
 end A055865.P3793690246461322956
 
 /-!
+# A055866: Largest number that has the same number of digits in base 10 and base n, or 0 if no such number exists.
+
+The programs for A055866, there is no canonical definition to state claims against.
+-/
+
+/-! ## A055866.P14371588624013119631
+
+`A000027(A235028(n+3)^(A046654(n)+1)-1)`
+-/
+
+namespace A055866.P14371588624013119631
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (SequenceMachineLib.roundAway ((A235028 (n + 3) : ℚ) ^ (A046654 n + 1 : ℤ) - 1)).toNat
+
+end
+
+end A055866.P14371588624013119631
+
+/-!
 # A055867: Fourth column of triangle A055864.
 
 The programs for A055867, there is no canonical definition to state claims against.

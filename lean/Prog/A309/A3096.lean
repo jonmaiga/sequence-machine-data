@@ -86,7 +86,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5538,6 +5538,57 @@ end
 end A309657.P13134846997482119716
 
 /-!
+# A309658: Number of even parts in the partitions of n into 9 parts.
+
+The programs for A309658, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309658.P11203101665996661175
+
+`A309662(A077342(n+1))`
+-/
+
+namespace A309658.P11203101665996661175
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309662 (A077342 (n + 1)).toNat
+
+end
+
+end A309658.P11203101665996661175
+
+/-! ## A309658.P14783633563924304482
+
+`A118759(A309662(n+1))`
+-/
+
+namespace A309658.P14783633563924304482
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A309662 (n + 1)).toNat
+
+end
+
+end A309658.P14783633563924304482
+
+/-! ## A309658.P15285367654117656987
+
+`A063772(A309662(n+1)²)`
+-/
+
+namespace A309658.P15285367654117656987
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063772 (A309662 (n + 1) ^ 2).toNat
+
+end
+
+end A309658.P15285367654117656987
+
+/-!
 # A309659: Sum of the even parts in the partitions of n into 9 parts.
 
 The programs for A309659, there is no canonical definition to state claims against.
@@ -5722,6 +5773,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309661.P13951246841570398903
+
+/-!
+# A309662: Number of even parts in the partitions of n into 10 parts.
+
+The programs for A309662, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309662.P5494614594993111342
+
+`A309658((n-1)^A059995(n))`
+-/
+
+namespace A309662.P5494614594993111342
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309658 (SequenceMachineLib.roundAway (((n : ℤ) - 1 : ℚ) ^ (A059995 n : ℤ))).toNat
+
+end
+
+end A309662.P5494614594993111342
+
+/-! ## A309662.P3664723356859893498
+
+`A063772(A309658(abs(1-n))²)`
+-/
+
+namespace A309662.P3664723356859893498
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063772 (A309658 |1 - (n : ℤ)|.toNat ^ 2).toNat
+
+end
+
+end A309662.P3664723356859893498
+
+/-! ## A309662.P5968005113988611362
+
+`A309658(abs(1-n))%A000037(A000032(n))`
+-/
+
+namespace A309662.P5968005113988611362
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A309658 |1 - (n : ℤ)|.toNat) (A000037 (A000032 n).toNat)
+
+end
+
+end A309662.P5968005113988611362
 
 /-!
 # A309663: Primes that begin a run of consecutive primes whose first differences are nondecreasing.

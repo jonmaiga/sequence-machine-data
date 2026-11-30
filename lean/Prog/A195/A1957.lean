@@ -52,6 +52,7 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
+import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1509,6 +1510,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A195760.P4897873819309576798
+
+/-!
+# A195761: G.f.: exp( Sum_{n>=1} A055457(n) * 5^A055457(n) * x^n/n ) where 5^A055457(n) exactly divides 5*n.
+
+The programs for A195761, there is no canonical definition to state claims against.
+-/
+
+/-! ## A195761.P17526560332810510483
+
+`A321418(3*A227549(n+1))`
+-/
+
+namespace A195761.P17526560332810510483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321418 (3 * A227549 (n + 1)).toNat
+
+end
+
+end A195761.P17526560332810510483
+
+/-! ## A195761.P10404657821056058137
+
+`A321418(3*n)%Δ[A321467(n+3)]`
+-/
+
+namespace A195761.P10404657821056058137
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321467 (n + 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A321418 (3 * n)) (f1 (n + 1) - f1 n)
+
+end
+
+end A195761.P10404657821056058137
+
+/-! ## A195761.P5059480090628572634
+
+`A321418(3*n)+A000007(A289501(n))`
+-/
+
+namespace A195761.P5059480090628572634
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321418 (3 * n) + A000007 (A289501 n).toNat
+
+end
+
+end A195761.P5059480090628572634
 
 /-!
 # A195763: Number of triangular nXnXn 0..n arrays with all row sums equal to the length of the row and all diagonal sums equal to the length of the respective diagonal.

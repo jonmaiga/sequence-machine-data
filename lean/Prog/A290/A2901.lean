@@ -5815,6 +5815,57 @@ def P16709416642792480077.Spec : Prop :=
 end A290158
 
 /-!
+# A290160: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 670", based on the 5-celled von Neumann neighborhood.
+
+The programs for A290160, there is no canonical definition to state claims against.
+-/
+
+/-! ## A290160.P6161832843920299850
+
+`A290213(A046469(n))`
+-/
+
+namespace A290160.P6161832843920299850
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290213 (A046469 n).toNat
+
+end
+
+end A290160.P6161832843920299850
+
+/-! ## A290160.P12480840640032325405
+
+`A255408(A290213(n))`
+-/
+
+namespace A290160.P12480840640032325405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255408 (A290213 n).toNat
+
+end
+
+end A290160.P12480840640032325405
+
+/-! ## A290160.P6826476707867096953
+
+`A290213(n)%(2*A366582(n+5))`
+-/
+
+namespace A290160.P6826476707867096953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A290213 n) (2 * A366582 (n + 5))
+
+end
+
+end A290160.P6826476707867096953
+
+/-!
 # A290163: Primes p such that A288814(4*p) - A288814(3*p) = 7.
 
 The programs for A290163, there is no canonical definition to state claims against.

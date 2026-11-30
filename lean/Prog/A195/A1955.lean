@@ -64,6 +64,7 @@ import Seq.B007.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
+import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
@@ -1580,6 +1581,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A195521.P11761928728109055008
+
+/-!
+# A195522: T(n,k) = Number of lower triangles of an n X n -k..k array with all row and column sums zero.
+
+The programs for A195522, there is no canonical definition to state claims against.
+-/
+
+/-! ## A195522.P13010650584969620708
+
+`A195892((n+1)^round(n/9))`
+-/
+
+namespace A195522.P13010650584969620708
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A195892 (SequenceMachineLib.roundAway ((n + 1 : ℚ) ^ (SequenceMachineLib.roundAway ((n : ℚ) / 9) : ℤ))).toNat
+
+end
+
+end A195522.P13010650584969620708
+
+/-! ## A195522.P10535070941211119125
+
+`A065708(A195892(n+1))`
+-/
+
+namespace A195522.P10535070941211119125
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065708 (A195892 (n + 1)).toNat
+
+end
+
+end A195522.P10535070941211119125
+
+/-! ## A195522.P546922847691481696
+
+`A330101(or(1, A195892(n+1)))`
+-/
+
+namespace A195522.P546922847691481696
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330101 (Int.lor 1 (A195892 (n + 1))).toNat
+
+end
+
+end A195522.P546922847691481696
+
+/-! ## A195522.P2567042622011998738
+
+`A195892(n+1)%A321568(n+2)`
+-/
+
+namespace A195522.P2567042622011998738
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A195892 (n + 1)) (A321568 (n + 2))
+
+end
+
+end A195522.P2567042622011998738
 
 /-!
 # A195523: Number of lower triangles of a 5 X 5 -n..n array with all row and column sums zero.

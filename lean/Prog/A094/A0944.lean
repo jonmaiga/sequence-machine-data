@@ -8767,6 +8767,45 @@ end
 end A094469.P13240121277120519125
 
 /-!
+# A094470: Numbers k such that phi(k) | sigma_18(k).
+
+The programs for A094470, there is no canonical definition to state claims against.
+-/
+
+/-! ## A094470.P3392762650331297329
+
+`row(∑{#}[A015764(n+1), #])`
+-/
+
+namespace A094470.P3392762650331297329
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015764 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A094470.P3392762650331297329
+
+/-! ## A094470.P12830665433003925935
+
+`A015764(A043315(n+1))`
+-/
+
+namespace A094470.P12830665433003925935
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015764 (A043315 (n + 1)).toNat
+
+end
+
+end A094470.P12830665433003925935
+
+/-!
 # A094471: a(n) = Sum_{(n - k)|n, 0 <= k <= n} k.
 
 The programs for A094471, the canonical program `A094471.P10880822235094612413` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A094471 has offset 1).

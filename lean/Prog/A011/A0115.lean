@@ -44,6 +44,7 @@ import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C003
 import Seq.B004.C000
@@ -67,7 +68,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -8301,6 +8301,33 @@ theorem P12881364840349433345.correct : P12881364840349433345.Spec := by
   simp only [A011584]
 
 end A011584
+
+/-!
+# A011585: Legendre symbol (n,19).
+
+The programs for A011585, the canonical program `A011585.P5061405384106382312` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A011585 has offset 0).
+
+The definition of A011585 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+-/
+
+/-! ## A011585.P5061405384106382312
+
+`A062157(A070481(n)+A007814(2*n+1))`
+
+The canonical program, it is in `Seq.B005.C000`.
+-/
+
+namespace A011585
+
+/-- `A062157(A070481(n)+A007814(2*n+1))` -/
+def P5061405384106382312.Spec : Prop :=
+  ∀ n, P5061405384106382312.a n = A011585 n
+
+theorem P5061405384106382312.correct : P5061405384106382312.Spec := by
+  intro n
+  simp only [A011585]
+
+end A011585
 
 /-!
 # A011586: Legendre symbol (n,23).

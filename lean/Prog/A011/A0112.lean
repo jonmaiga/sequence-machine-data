@@ -31,12 +31,12 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C006
+import Seq.Opaque.C007
 import Seq.Opaque.C010
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
-import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C022
 
 set_option linter.unusedSimpArgs false

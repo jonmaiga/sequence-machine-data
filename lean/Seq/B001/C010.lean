@@ -5123,35 +5123,33 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2*n+1)²*A000108(n)` (program `A257589.P4597580534810124875`, by `A257589.P4597580534810124875.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A257589.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A258160.P13022287917085844497
+/-! ## A215652.P8169846766172841681
 
-`8*A000032(n)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+`C(row(n), col(n))*A003725(row(n)-col(n))`
 -/
 
-namespace A258160.P13022287917085844497
+namespace A215652.P8169846766172841681
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  8 * A000032 n
+  (Nat.choose (SequenceMachineLib.triRow n) (SequenceMachineLib.triCol n) : ℤ) * A003725 (SequenceMachineLib.triRow n - SequenceMachineLib.triCol n)
 
 end
 
-end A258160.P13022287917085844497
+end A215652.P8169846766172841681
 
 noncomputable section
 
-/-- A258160: a(n) = 8*Lucas(n).
+/-- A215652: Exponential Riordan array [exp(x*exp(-x)),x].
 
-Offset 0, canonical program `A258160.P13022287917085844497`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `8*A000032(n)` (program `A258160.P13022287917085844497`, by `A258160.P13022287917085844497.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
-def A258160 (n : ℕ) : ℤ :=
-  A258160.P13022287917085844497.a n
+Offset 0, canonical program `A215652.P8169846766172841681`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A215652 (n : ℕ) : ℤ :=
+  A215652.P8169846766172841681.a n
 
 end
 
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `8*A000032(n)` (program `A258160.P13022287917085844497`, by `A258160.P13022287917085844497.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
-def A258160.provenance : SequenceMachineLib.Provenance := .verified
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A215652.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A215831.P13469387609589851579
 

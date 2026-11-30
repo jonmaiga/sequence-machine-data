@@ -99,6 +99,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -5221,6 +5222,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A129946.P10303948859980026628
+
+/-!
+# A129947: Smallest possible side length for a simple perfect squared square of order n; or 0 if no such square exists.
+
+The programs for A129947, there is no canonical definition to state claims against.
+-/
+
+/-! ## A129947.P17616653584227472982
+
+`A217148(A090110(n+1))`
+-/
+
+namespace A129947.P17616653584227472982
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A217148 (A090110 (n + 1)).toNat
+
+end
+
+end A129947.P17616653584227472982
 
 /-!
 # A129948: Complement of A129850.

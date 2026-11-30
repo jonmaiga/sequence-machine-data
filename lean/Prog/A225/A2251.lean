@@ -63,6 +63,7 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -2101,6 +2102,72 @@ def P10937455583350591081.Spec : Prop :=
   ∀ n, P10937455583350591081.a n = A225126 (n + 1)
 
 end A225126
+
+/-!
+# A225136: Numbers that are concatenations of triprimes.
+
+The programs for A225136, there is no canonical definition to state claims against.
+-/
+
+/-! ## A225136.P2163649050634574413
+
+`A017365(A014612(n+1)%A239934(2*(n+1)))`
+-/
+
+namespace A225136.P2163649050634574413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017365 (Int.tmod (A014612 (n + 1)) (A239934 (2 * (n + 1)))).toNat
+
+end
+
+end A225136.P2163649050634574413
+
+/-! ## A225136.P16226097588391415209
+
+`A017365(A014612(n+1))*A057427(A259753(n+1))`
+-/
+
+namespace A225136.P16226097588391415209
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017365 (A014612 (n + 1)).toNat * A057427 (A259753 (n + 1)).toNat
+
+end
+
+end A225136.P16226097588391415209
+
+/-! ## A225136.P5499494524476431337
+
+`A179527(A225135(n+1))+A017365(A014612(n+1))`
+-/
+
+namespace A225136.P5499494524476431337
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A179527 (A225135 (n + 1)).toNat + A017365 (A014612 (n + 1)).toNat
+
+end
+
+end A225136.P5499494524476431337
+
+/-! ## A225136.P13864981530179885407
+
+`A017365(A014612(n+1))%A038009(2*(n+1))`
+-/
+
+namespace A225136.P13864981530179885407
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A017365 (A014612 (n + 1)).toNat) (A038009 (2 * (n + 1)))
+
+end
+
+end A225136.P13864981530179885407
 
 /-!
 # A225137: Integer nearest to (4*((S(n))^(n-1))), where S(n) = Sum_{i=0..2} (C(i)*(log(log(A*(B+n^(8/3)))))^(2i)) (see coefficients A, B, C(i) in comments).

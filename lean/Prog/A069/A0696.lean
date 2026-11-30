@@ -196,6 +196,42 @@ end
 end A069614.P12527454795939484407
 
 /-!
+# A069615: a(1) = 3; a(2n) = smallest prime starting (in the most significant digits) with a(2n-1) (i.e., as a right concatenation of a(2n-1) and a number with no insignificant zeros); a(2n+1) = smallest prime ending in (the least significant digits) a(2n-1). Alternate left and right concatenation yielding primes.
+
+The programs for A069615, there is no canonical definition to state claims against.
+-/
+
+/-! ## A069615.P10242898524449976995
+
+`A069630(A001104(n+1))`
+-/
+
+namespace A069615.P10242898524449976995
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A069630 (A001104 (n + 1)).toNat
+
+end
+
+end A069615.P10242898524449976995
+
+/-! ## A069615.P5800581424966625367
+
+`or(A069630(n+1), A342910(A000045(n+2)))`
+-/
+
+namespace A069615.P5800581424966625367
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A069630 (n + 1)) (A342910 (A000045 (n + 2)).toNat)
+
+end
+
+end A069615.P5800581424966625367
+
+/-!
 # A069616: a(1) = 4; a(2n) = smallest prime that is a right concatenation of a(2n-1) and a number with no insignificant zeros and a(2n+1) = smallest prime ending in ( the least significant digits) a(2n-1). Alternate left and right concatenation yielding primes.
 
 The programs for A069616, there is no canonical definition to state claims against.
@@ -3537,6 +3573,48 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A069669.P15389043335613225692
+
+/-!
+# A069671: Smallest n-digit triangular number with minimum digit sum.
+
+The programs for A069671, there is no canonical definition to state claims against.
+-/
+
+/-! ## A069671.P2287655917678481099
+
+`A119033(floor(5*n/3)+1)%A206856(n+1)`
+-/
+
+namespace A069671.P2287655917678481099
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A119033 (⌊5 * ((n : ℚ) / 3)⌋ + 1).toNat) (A206856 (n + 1))
+
+end
+
+end A069671.P2287655917678481099
+
+/-! ## A069671.P13492926367233487214
+
+`A119033(lt[A002866(n), A281519(n)])`
+-/
+
+namespace A069671.P13492926367233487214
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002866 n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281519 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A119033 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
+
+end
+
+end A069671.P13492926367233487214
 
 /-!
 # A069673: Nonpalindromic triangular numbers whose digit reversal is also a triangular number (possibly with fewer digits).

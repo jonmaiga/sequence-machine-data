@@ -31,6 +31,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
@@ -372,6 +373,183 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275601.P17542926940333716619
+
+/-!
+# A275603: The concatenation of a(n) and |a(n)-a(n+1)| is prime. Terms are distinct. This is the lexicographically first sequence with this property.
+
+The programs for A275603, there is no canonical definition to state claims against.
+-/
+
+/-! ## A275603.P1206377001642811670
+
+`A286297(A275604(1+n)²)`
+-/
+
+namespace A275603.P1206377001642811670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286297 (A275604 (1 + n) ^ 2).toNat
+
+end
+
+end A275603.P1206377001642811670
+
+/-! ## A275603.P6877493309004718361
+
+`A275604(A268715(∑[n])+1)`
+-/
+
+namespace A275603.P6877493309004718361
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A275604 (A268715 (∑ j ∈ Finset.range (n + 1), f1 j) + 1).toNat
+
+end
+
+end A275603.P6877493309004718361
+
+/-! ## A275603.P2784647764534819425
+
+`A275604(n+1)%p?[A003215(n)]`
+-/
+
+namespace A275603.P2784647764534819425
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003215 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A275604 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A275603.P2784647764534819425
+
+/-! ## A275603.P12438747361658865877
+
+`A275604(n+1)+A000038(A000008(n))`
+-/
+
+namespace A275603.P12438747361658865877
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A275604 (n + 1) + A000038 (A000008 n).toNat
+
+end
+
+end A275603.P12438747361658865877
+
+/-! ## A275603.P3408905260676138435
+
+`A275604(n+1)+A000038(A208994(n))`
+-/
+
+namespace A275603.P3408905260676138435
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A275604 (n + 1) + A000038 (A208994 n).toNat
+
+end
+
+end A275603.P3408905260676138435
+
+/-! ## A275603.P4155784251089696634
+
+`A275604(n+1)+A000038(A117223(n+1))`
+-/
+
+namespace A275603.P4155784251089696634
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A275604 (n + 1) + A000038 (A117223 (n + 1)).toNat
+
+end
+
+end A275603.P4155784251089696634
+
+/-! ## A275603.P5751465330739633301
+
+`A275604(n+1)%A000980(n)`
+-/
+
+namespace A275603.P5751465330739633301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A275604 (n + 1)) (A000980 n)
+
+end
+
+end A275603.P5751465330739633301
+
+/-! ## A275603.P168201042539076112
+
+`A209229(A057728(n+1))*A275604(n+1)`
+-/
+
+namespace A275603.P168201042539076112
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209229 (A057728 (n + 1)).toNat * A275604 (n + 1)
+
+end
+
+end A275603.P168201042539076112
+
+/-! ## A275603.P3229187547424792492
+
+`gcd(A004530(A024991(n)), A275604(n+1))`
+-/
+
+namespace A275603.P3229187547424792492
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A004530 (A024991 n).toNat) (A275604 (n + 1))
+
+end
+
+end A275603.P3229187547424792492
+
+/-! ## A275603.P16262657232478379759
+
+`or(A122257(A036040(n+1)), A275604(n+1))`
+-/
+
+namespace A275603.P16262657232478379759
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A122257 (A036040 (n + 1)).toNat) (A275604 (n + 1))
+
+end
+
+end A275603.P16262657232478379759
+
+/-! ## A275603.P15835446484383668426
+
+`and(A267941(n), A275604(n+1))`
+-/
+
+namespace A275603.P15835446484383668426
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A267941 n) (A275604 (n + 1))
+
+end
+
+end A275603.P15835446484383668426
 
 /-!
 # A275605: Number of set partitions of [n] such that j is member of block b only if b = 1 or at least one of j-1, j-2 is member of a block >= b-1.

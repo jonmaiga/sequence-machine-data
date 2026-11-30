@@ -100,6 +100,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -6787,6 +6788,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316593.P418020613249957647
+
+/-!
+# A316594: a(n) equals the coefficient of x^n in Sum_{m>=0} (x^m + 4 + 1/x^m)^m for n >= 1.
+
+The programs for A316594, there is no canonical definition to state claims against.
+-/
+
+/-! ## A316594.P4195008680334013311
+
+`A028310(A274092(n)+∑[A161728(n)])`
+-/
+
+namespace A316594.P4195008680334013311
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161728 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A274092 n + ∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A316594.P4195008680334013311
 
 /-!
 # A316595: a(n) equals the coefficient of x^n in Sum_{m>=0} (x^m + 5 + 1/x^m)^m for n >= 1.

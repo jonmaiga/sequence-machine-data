@@ -90,7 +90,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -9501,6 +9500,78 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A086785.P2571159411115223941
+
+/-!
+# A086786: Triangle read by rows: n-th row is the smallest set of n numbers in arithmetic progression with the same prime signature.
+
+The programs for A086786, there is no canonical definition to state claims against.
+-/
+
+/-! ## A086786.P9337359499846246604
+
+`A113460(n+1)%A080530(n)`
+-/
+
+namespace A086786.P9337359499846246604
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A113460 (n + 1)) (A080530 n)
+
+end
+
+end A086786.P9337359499846246604
+
+/-! ## A086786.P8986256853861234871
+
+`A113470(n+1)%A080530(n)`
+-/
+
+namespace A086786.P8986256853861234871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A113470 (n + 1)) (A080530 n)
+
+end
+
+end A086786.P8986256853861234871
+
+/-! ## A086786.P10277931850877896394
+
+`A006530(∏{d}[A113470(n+1), #²])`
+-/
+
+namespace A086786.P10277931850877896394
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113470 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (∏ d ∈ Nat.divisors (f1 n).natAbs, d ^ 2)
+
+end
+
+end A086786.P10277931850877896394
+
+/-! ## A086786.P9306781076148728006
+
+`A020639(∏{d}[A113470(n+1), #²])`
+-/
+
+namespace A086786.P9306781076148728006
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113470 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (∏ d ∈ Nat.divisors (f1 n).natAbs, d ^ 2)
+
+end
+
+end A086786.P9306781076148728006
 
 /-!
 # A086787: a(n) = Sum_{i=1..n} ( Sum_{j=1..n} i^j ).

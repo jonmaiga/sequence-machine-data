@@ -10331,6 +10331,27 @@ end
 end A189984.P899334155365601788
 
 /-!
+# A189985: Numbers with prime factorization pqrstu^2.
+
+The programs for A189985, there is no canonical definition to state claims against.
+-/
+
+/-! ## A189985.P14909624764274511243
+
+`A052410(A190390(n+1)/6)`
+-/
+
+namespace A189985.P14909624764274511243
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052410 (SequenceMachineLib.roundAway ((A190390 (n + 1) : ℚ) / 6)).toNat
+
+end
+
+end A189985.P14909624764274511243
+
+/-!
 # A189986: Numbers of the form 4k+1 having exactly 4 divisors.
 
 The programs for A189986, the canonical program `A189986.P2460908165640344182` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189986 has offset 1).

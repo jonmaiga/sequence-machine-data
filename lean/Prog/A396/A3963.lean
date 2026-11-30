@@ -51,6 +51,7 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -1507,7 +1508,7 @@ end A396322
 /-!
 # A396323: Numbers that are neither cubefree nor powerful with at least 3 distinct prime factors.
 
-The programs for A396323, the canonical program `A396323.P6518160970652980328` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396323 has offset 1).
+The programs for A396323, the canonical program `A396323.P6518160970652980328` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396323 has offset 1).
 
 The definition of A396323 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7067 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1516,7 +1517,7 @@ The definition of A396323 is `conjectured`: the Lean definition is a formula tha
 
 `filter[A391319(n+1), A379958(#)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A396323

@@ -6176,6 +6176,93 @@ end
 end A351787.P630725084741277181
 
 /-!
+# A351791: Square array T(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where T(n,k) = n! * Sum_{j=0..n} (-k * (n-j))^j/j!.
+
+The programs for A351791, there is no canonical definition to state claims against.
+-/
+
+/-! ## A351791.P14384693968768651198
+
+`A384216(n)%eq[1, A352513(n)]`
+-/
+
+namespace A351791.P14384693968768651198
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A352513 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A384216 n) (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n : ℤ)
+
+end
+
+end A351791.P14384693968768651198
+
+/-! ## A351791.P8248249058132522622
+
+`A384216(n)%A056115(A017988(n))`
+-/
+
+namespace A351791.P8248249058132522622
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A384216 n) (A056115 (A017988 n).toNat)
+
+end
+
+end A351791.P8248249058132522622
+
+/-! ## A351791.P15948851133932093807
+
+`A384216(n)+A078926(A011782(n+1))`
+-/
+
+namespace A351791.P15948851133932093807
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384216 n + A078926 (A011782 (n + 1)).toNat
+
+end
+
+end A351791.P15948851133932093807
+
+/-! ## A351791.P10955520648914476501
+
+`A384216(n)+A127708(A000040(n+1))`
+-/
+
+namespace A351791.P10955520648914476501
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384216 n + A127708 (A000040 (n + 1)).toNat
+
+end
+
+end A351791.P10955520648914476501
+
+/-! ## A351791.P9639211424052511478
+
+`A384216(n)+A000122(A173876(n+1))`
+-/
+
+namespace A351791.P9639211424052511478
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384216 n + A000122 (A173876 (n + 1)).toNat
+
+end
+
+end A351791.P9639211424052511478
+
+/-!
 # A351792: Expansion of e.g.f. 1/(1 - x*exp(-3*x)).
 
 The programs for A351792, there is no canonical definition to state claims against.

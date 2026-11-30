@@ -2493,6 +2493,72 @@ end
 end A060213.P5400361587142102248
 
 /-!
+# A060215: Least a(n) such that the period of continued fraction for sqrt(a(n)) has at least n successive 1's.
+
+The programs for A060215, there is no canonical definition to state claims against.
+-/
+
+/-! ## A060215.P11384100473218916289
+
+`A309666(n+1)^(floor(n^(1/3))^3)!`
+-/
+
+namespace A060215.P11384100473218916289
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309666 (n + 1) ^ Nat.factorial (⌊(n : ℝ) ^ ((1 : ℚ) / 3 : ℝ)⌋ ^ 3).toNat
+
+end
+
+end A060215.P11384100473218916289
+
+/-! ## A060215.P13125768547767684693
+
+`A033862(A309666(n+1))`
+-/
+
+namespace A060215.P13125768547767684693
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033862 (A309666 (n + 1)).toNat
+
+end
+
+end A060215.P13125768547767684693
+
+/-! ## A060215.P7670544388640990913
+
+`A309666(A365822(n+1))`
+-/
+
+namespace A060215.P7670544388640990913
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309666 (A365822 (n + 1)).toNat
+
+end
+
+end A060215.P7670544388640990913
+
+/-! ## A060215.P14487354846228237828
+
+`A063929(C(A309666(n+1), 2))`
+-/
+
+namespace A060215.P14487354846228237828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063929 (Nat.choose (A309666 (n + 1)).toNat 2)
+
+end
+
+end A060215.P14487354846228237828
+
+/-!
 # A060216: Number of orbits of length n under the full 13-shift (whose periodic points are counted by A001022).
 
 The programs for A060216, the canonical program `A060216.P13373903378428832859` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060216 has offset 1).

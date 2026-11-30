@@ -77,6 +77,7 @@ import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
+import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
@@ -2565,6 +2566,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358637.P11091571908588271717
+
+/-!
+# A358639: Number of partitions of n into at most 3 distinct nonprime parts.
+
+The programs for A358639, there is no canonical definition to state claims against.
+-/
+
+/-! ## A358639.P12119027012962291946
+
+`A356964(A096258(n))%A060415(A018252(n+3))`
+-/
+
+namespace A358639.P12119027012962291946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A356964 (A096258 n).toNat) (A060415 (A018252 (n + 3)).toNat)
+
+end
+
+end A358639.P12119027012962291946
+
+/-! ## A358639.P18260591504293461301
+
+`A356964(A358640(n))%A089854(A262902(n+4))`
+-/
+
+namespace A358639.P18260591504293461301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A356964 (A358640 n).toNat) (A089854 (A262902 (n + 4)).toNat)
+
+end
+
+end A358639.P18260591504293461301
 
 /-!
 # A358640: Number of partitions of n into at most 4 distinct nonprime parts.

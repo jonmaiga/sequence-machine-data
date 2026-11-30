@@ -76,6 +76,7 @@ import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -5267,6 +5268,222 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A321473.P13942502770812340775
+
+/-!
+# A321474: Reverse the nonzero digits of n.
+
+The programs for A321474, there is no canonical definition to state claims against.
+-/
+
+/-! ## A321474.P6537661830725706340
+
+`A336956(n)%A000998(n)`
+-/
+
+namespace A321474.P6537661830725706340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A336956 n) (A000998 n)
+
+end
+
+end A321474.P6537661830725706340
+
+/-! ## A321474.P16360793500399142975
+
+`A336956(n)+A000007(A096751(n+1))`
+-/
+
+namespace A321474.P16360793500399142975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336956 n + A000007 (A096751 (n + 1)).toNat
+
+end
+
+end A321474.P16360793500399142975
+
+/-! ## A321474.P4932486552848146597
+
+`lcm(A134323(A035284(1+n)), A336956(n))`
+-/
+
+namespace A321474.P4932486552848146597
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A134323 (A035284 (1 + n)).toNat) (A336956 n)
+
+end
+
+end A321474.P4932486552848146597
+
+/-! ## A321474.P11120999918906079035
+
+`A336956(n)+A000007(A249818(3*n+5))`
+-/
+
+namespace A321474.P11120999918906079035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336956 n + A000007 (A249818 (3 * n + 5)).toNat
+
+end
+
+end A321474.P11120999918906079035
+
+/-! ## A321474.P16536165665205004770
+
+`A336956(C(A085398(n+4), 2*(n+2))+n)`
+-/
+
+namespace A321474.P16536165665205004770
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336956 (Nat.choose (A085398 (n + 4)).toNat (2 * (n + 2)) + n)
+
+end
+
+end A321474.P16536165665205004770
+
+/-! ## A321474.P7602486073950555941
+
+`A336956(n)+A010051(A033587(n+1))`
+-/
+
+namespace A321474.P7602486073950555941
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336956 n + A010051 (A033587 (n + 1)).toNat
+
+end
+
+end A321474.P7602486073950555941
+
+/-! ## A321474.P9858965069561915523
+
+`A336956(n)+A083916(A038542(n+1))`
+-/
+
+namespace A321474.P9858965069561915523
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336956 n + A083916 (A038542 (n + 1)).toNat
+
+end
+
+end A321474.P9858965069561915523
+
+/-! ## A321474.P1210085797650040840
+
+`and(A086827(n+1), A336956(n))`
+-/
+
+namespace A321474.P1210085797650040840
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A086827 (n + 1)) (A336956 n)
+
+end
+
+end A321474.P1210085797650040840
+
+/-! ## A321474.P16515710966563953956
+
+`A336956(n)+A000007(A023235(3*n+2))`
+-/
+
+namespace A321474.P16515710966563953956
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336956 n + A000007 (A023235 (3 * n + 2)).toNat
+
+end
+
+end A321474.P16515710966563953956
+
+/-! ## A321474.P15928757310736383965
+
+`A336956(n)+A151878(A113061(2*(n+2)))`
+-/
+
+namespace A321474.P15928757310736383965
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336956 n + A151878 (A113061 (2 * (n + 2))).toNat
+
+end
+
+end A321474.P15928757310736383965
+
+/-! ## A321474.P5551175830267361347
+
+`A166166(A166166(A336956(n)))`
+-/
+
+namespace A321474.P5551175830267361347
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166166 (A166166 (A336956 n).toNat).toNat
+
+end
+
+end A321474.P5551175830267361347
+
+/-! ## A321474.P12426119402549641695
+
+`A352152(n)%A054242(A220269(3*n+5))`
+-/
+
+namespace A321474.P12426119402549641695
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A352152 n) (A054242 (A220269 (3 * n + 5)).toNat)
+
+end
+
+end A321474.P12426119402549641695
+
+/-! ## A321474.P4638782207451164427
+
+`A352152(n)%A008706(n²)`
+-/
+
+namespace A321474.P4638782207451164427
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A352152 n) (A008706 (n ^ 2))
+
+end
+
+end A321474.P4638782207451164427
+
+/-! ## A321474.P2745650562354878223
+
+`A032742(A178668(n+1))*A333659(n)`
+-/
+
+namespace A321474.P2745650562354878223
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032742 (A178668 (n + 1)).toNat * A333659 n
+
+end
+
+end A321474.P2745650562354878223
 
 /-!
 # A321476: Regular triangle read by rows: T(n,k) is the rank of {A172236(k,m)} modulo n, 0 <= k <= n - 1.

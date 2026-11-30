@@ -34,6 +34,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -1901,6 +1902,78 @@ def P13244867899621672298.Spec : Prop :=
   ∀ n, (P13244867899621672298.a n : ℤ) = A059222 (n + 1)
 
 end A059222
+
+/-!
+# A059223: Primes p such that x^37 = 2 has no solution mod p.
+
+The programs for A059223, there is no canonical definition to state claims against.
+-/
+
+/-! ## A059223.P5961448255431668770
+
+`A216970(n+1)%A224806(n+2)`
+-/
+
+namespace A059223.P5961448255431668770
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A216970 (n + 1)) (A224806 (n + 2))
+
+end
+
+end A059223.P5961448255431668770
+
+/-! ## A059223.P1410848501072017626
+
+`A006530(9*A000265(p?[74*n+1]))`
+-/
+
+namespace A059223.P1410848501072017626
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  74 * n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (9 * A000265 (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n))).toNat
+
+end
+
+end A059223.P1410848501072017626
+
+/-! ## A059223.P13392645393124421965
+
+`A007913(9*A000265(p?[74*n+1]))`
+-/
+
+namespace A059223.P13392645393124421965
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  74 * n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007913 (9 * A000265 (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n))).toNat
+
+end
+
+end A059223.P13392645393124421965
+
+/-! ## A059223.P8562694486646294505
+
+`A216970(n+1)^A305962(A131054(n))`
+-/
+
+namespace A059223.P8562694486646294505
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A216970 (n + 1) : ℚ) ^ (A305962 (A131054 n).toNat : ℤ)
+
+end
+
+end A059223.P8562694486646294505
 
 /-!
 # A059224: a(n) = 2^(n-3)*(n + 3)*(2*n - 3).
@@ -6292,6 +6365,174 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A059256.P13979122012318704600
+
+/-!
+# A059257: Primes p such that x^47 = 2 has no solution mod p.
+
+The programs for A059257, there is no canonical definition to state claims against.
+-/
+
+/-! ## A059257.P3831683201442055981
+
+`p?[A047610(18*n+1)-n]`
+-/
+
+namespace A059257.P3831683201442055981
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047610 (18 * n + 1) - (n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A059257.P3831683201442055981
+
+/-! ## A059257.P12894517616035541285
+
+`p?[A342410(2*n+1)²+47*n]`
+-/
+
+namespace A059257.P12894517616035541285
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A342410 (2 * n + 1) ^ 2 + (47 * n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A059257.P12894517616035541285
+
+/-! ## A059257.P658428694022923724
+
+`p?[A017401(n)+A005843(18*n)]`
+-/
+
+namespace A059257.P658428694022923724
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017401 n + A005843 (18 * n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A059257.P658428694022923724
+
+/-! ## A059257.P7944652064645386129
+
+`p?[A008851(A161705(n))+2*n+1]`
+-/
+
+namespace A059257.P7944652064645386129
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008851 (A161705 n).toNat + (2 * n + 1 : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A059257.P7944652064645386129
+
+/-! ## A059257.P6616290072837523694
+
+`p?[A166486(A048985(n+1))+47*n]`
+-/
+
+namespace A059257.P6616290072837523694
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166486 (A048985 (n + 1)).toNat + (47 * n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A059257.P6616290072837523694
+
+/-! ## A059257.P11329771970260409921
+
+`p?[47*(n+1)-A132708(A239129(n+1))]`
+-/
+
+namespace A059257.P11329771970260409921
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (47 * (n + 1) : ℤ) - A132708 (A239129 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A059257.P11329771970260409921
+
+/-! ## A059257.P9095878034288611035
+
+`p?[A008593(n)+A005408(A008600(n))]`
+-/
+
+namespace A059257.P9095878034288611035
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008593 n + A005408 (A008600 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A059257.P9095878034288611035
+
+/-! ## A059257.P5601027784730453035
+
+`p?[A008593(n)+A004273(A161705(n))]`
+-/
+
+namespace A059257.P5601027784730453035
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008593 n + A004273 (A161705 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A059257.P5601027784730453035
+
+/-! ## A059257.P11587306028423599819
+
+`p?[A161709(n)+A022998(A044102(n))]`
+-/
+
+namespace A059257.P11587306028423599819
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161709 n + A022998 (A044102 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A059257.P11587306028423599819
 
 /-!
 # A059258: Primes p such that x^53 = 2 has no solution mod p.

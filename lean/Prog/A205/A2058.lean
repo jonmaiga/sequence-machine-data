@@ -92,7 +92,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1397,6 +1397,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205810.P9381288591478247464
+
+/-!
+# A205811: G.f.: Product_{n>=1} [ (1 - x^n) / (1 - (n+1)^n*x^n) ]^(1/n).
+
+The programs for A205811, there is no canonical definition to state claims against.
+-/
+
+/-! ## A205811.P5351602988171184574
+
+`A007948(xor(A348615(n), A351818(n)))`
+-/
+
+namespace A205811.P5351602988171184574
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007948 (Int.xor (A348615 n) (A351818 n)).toNat
+
+end
+
+end A205811.P5351602988171184574
 
 /-!
 # A205812: a(n) = Sum_{k=1..n} binomial(n,k) * sigma(n,k).

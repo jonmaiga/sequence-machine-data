@@ -5804,6 +5804,87 @@ end
 end A383694.P271349270527843857
 
 /-!
+# A383695: Exponential infinitary abundant numbers that are not exponential unitary abundant: numbers k such that A361175(k) > 2*k >= A322857(k).
+
+The programs for A383695, there is no canonical definition to state claims against.
+-/
+
+/-! ## A383695.P6414846053011377336
+
+`A383696(A329949(n*n+1))`
+-/
+
+namespace A383695.P6414846053011377336
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A383696 (A329949 (n * n + 1)).toNat
+
+end
+
+end A383695.P6414846053011377336
+
+/-! ## A383695.P17711441606074807608
+
+`A383696(n+1)+A295819(ceil(2^n*(3+sqrt(5))/2))`
+-/
+
+namespace A383695.P17711441606074807608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A383696 (n + 1) + A295819 ⌈(2 ^ n : ℝ) * (3 + Real.sqrt (5 : ℝ)) / 2⌉.toNat
+
+end
+
+end A383695.P17711441606074807608
+
+/-! ## A383695.P5289794545149411161
+
+`A383696(n+1)/A319101(ceil(2^n*(3+sqrt(5))/2))`
+-/
+
+namespace A383695.P5289794545149411161
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A383696 (n + 1) : ℚ) / (A319101 ⌈(2 ^ n : ℝ) * (3 + Real.sqrt (5 : ℝ)) / 2⌉.toNat : ℚ)
+
+end
+
+end A383695.P5289794545149411161
+
+/-! ## A383695.P4516411813208032326
+
+`A383696(n+1)%A383696(ceil(2^n*(3+sqrt(5))/2))`
+-/
+
+namespace A383695.P4516411813208032326
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A383696 (n + 1)) (A383696 ⌈(2 ^ n : ℝ) * (3 + Real.sqrt (5 : ℝ)) / 2⌉.toNat)
+
+end
+
+end A383695.P4516411813208032326
+
+/-! ## A383695.P16313252690711086374
+
+`A383696(n+1)+A070090(A000079(n))`
+-/
+
+namespace A383695.P16313252690711086374
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A383696 (n + 1) + A070090 (A000079 n).toNat
+
+end
+
+end A383695.P16313252690711086374
+
+/-!
 # A383698: Primitive exponential squarefree exponential abundant numbers: the powerful terms of A383697.
 
 The programs for A383698, there is no canonical definition to state claims against.

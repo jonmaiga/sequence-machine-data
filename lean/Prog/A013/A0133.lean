@@ -2108,6 +2108,42 @@ end
 end A013377.P17293183301937456306
 
 /-!
+# A013378: cos(sin(x)-arcsinh(x)) = 1-8064/10!*x^10 + 1419264/12!*x^12 ...
+
+The programs for A013378, there is no canonical definition to state claims against.
+-/
+
+/-! ## A013378.P9959437410128954120
+
+`A013458(n)^gcd(2, n)^4`
+-/
+
+namespace A013378.P9959437410128954120
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A013458 n ^ Nat.gcd 2 n ^ 4
+
+end
+
+end A013378.P9959437410128954120
+
+/-! ## A013378.P12541046835707491744
+
+`A013458(n-a(n-1))` with `a(0)=1, a(1)=0`
+-/
+
+namespace A013378.P12541046835707491744
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 0] fun n a =>
+  A013458 ((n : ℤ) - a (n - 1)).toNat
+
+end
+
+end A013378.P12541046835707491744
+
+/-!
 # A013379: Expansion of e.g.f.: exp(sin(x)-tanh(x))=1+1/3!*x^3-15/5!*x^5+10/6!*x^6+271/7!*x^7...
 
 The programs for A013379, there is no canonical definition to state claims against.

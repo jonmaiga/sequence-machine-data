@@ -8682,6 +8682,72 @@ end
 end A103181.P16288675264487329430
 
 /-!
+# A103182: Sliding numbers: totals, including repetitions, of sums r + s, r >= s, such that 1/r + 1/s = (r + s)/10^k for some k >= 0.
+
+The programs for A103182, there is no canonical definition to state claims against.
+-/
+
+/-! ## A103182.P14977307674645397330
+
+`A358703(A077168(n))`
+-/
+
+namespace A103182.P14977307674645397330
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358703 (A077168 n).toNat
+
+end
+
+end A103182.P14977307674645397330
+
+/-! ## A103182.P7658254716628757776
+
+`A049773(2^n)*A358703(n+1)`
+-/
+
+namespace A103182.P7658254716628757776
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049773 (2 ^ n) * A358703 (n + 1)
+
+end
+
+end A103182.P7658254716628757776
+
+/-! ## A103182.P8640839890386046213
+
+`A358703(n+1)%A358707(n+2)`
+-/
+
+namespace A103182.P8640839890386046213
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A358703 (n + 1)) (A358707 (n + 2))
+
+end
+
+end A103182.P8640839890386046213
+
+/-! ## A103182.P1158437178961652831
+
+`A358703(n+1)+A000007(A000079(n))`
+-/
+
+namespace A103182.P1158437178961652831
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358703 (n + 1) + A000007 (A000079 n).toNat
+
+end
+
+end A103182.P1158437178961652831
+
+/-!
 # A103183: Values of k corresponding to terms in A103182.
 
 The programs for A103183, there is no canonical definition to state claims against.

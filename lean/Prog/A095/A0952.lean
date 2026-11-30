@@ -62,6 +62,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B003.C000
 import Seq.B003.C001
@@ -512,6 +513,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A095203.P2647183190510621103
+
+/-!
+# A095204: a(n) is the smallest number greater than a(n-1) such that in a(0) through a(n) no digit occurs more than once more than any other digit.
+
+The programs for A095204, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095204.P8713315737410315633
+
+`A106604(A007967(n²))`
+-/
+
+namespace A095204.P8713315737410315633
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106604 (A007967 (n ^ 2)).toNat
+
+end
+
+end A095204.P8713315737410315633
+
+/-! ## A095204.P15591016783807608727
+
+`A106614(13*A106604(n))`
+-/
+
+namespace A095204.P15591016783807608727
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106614 (13 * A106604 n).toNat
+
+end
+
+end A095204.P15591016783807608727
+
+/-! ## A095204.P1688257426580279152
+
+`A106615(14*A106604(n))`
+-/
+
+namespace A095204.P1688257426580279152
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106615 (14 * A106604 n).toNat
+
+end
+
+end A095204.P1688257426580279152
+
+/-! ## A095204.P3765460378196329848
+
+`A106616(15*A106604(n))`
+-/
+
+namespace A095204.P3765460378196329848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106616 (15 * A106604 n).toNat
+
+end
+
+end A095204.P3765460378196329848
+
+/-! ## A095204.P13805379021436107416
+
+`A106621(20*A106604(n))`
+-/
+
+namespace A095204.P13805379021436107416
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106621 (20 * A106604 n).toNat
+
+end
+
+end A095204.P13805379021436107416
 
 /-!
 # A095205: Least nonnegative integer not already in the sequence such that the frequency of digits in the entire sequence is as close to a uniform distribution as possible. A difference in frequency of at most 1 across all digits is allowed, and that difference must always be in favor of digits closer to 0.
@@ -1778,6 +1860,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A095230.P4248558722344920862
+
+/-!
+# A095231: a(1)=1; a(n)=least positive integer such that the concatenation of all terms, including a(n), is == 1 (mod n).
+
+The programs for A095231, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095231.P7683660883568013366
+
+`A140274(n+1)%A123645(n)`
+-/
+
+namespace A095231.P7683660883568013366
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A140274 (n + 1)) (A123645 (n + 35))
+
+end
+
+end A095231.P7683660883568013366
+
+/-! ## A095231.P17265669375484074225
+
+`gcd(record[A303489(n)], A140274(n+1))`
+-/
+
+namespace A095231.P17265669375484074225
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A303489 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A140274 (n + 1))
+
+end
+
+end A095231.P17265669375484074225
+
+/-! ## A095231.P10283232912686977539
+
+`A140274(n+1)+A057110(A002478(n))`
+-/
+
+namespace A095231.P10283232912686977539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140274 (n + 1) + A057110 (A002478 n).toNat
+
+end
+
+end A095231.P10283232912686977539
+
+/-! ## A095231.P16182132284503889477
+
+`A140274(n+1)*A146632(A256268(n))`
+-/
+
+namespace A095231.P16182132284503889477
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140274 (n + 1) * A146632 (A256268 n).toNat
+
+end
+
+end A095231.P16182132284503889477
+
+/-! ## A095231.P9632096217662970095
+
+`A140274(n+1)+A010054(A016946(n+1))`
+-/
+
+namespace A095231.P9632096217662970095
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140274 (n + 1) + A010054 (A016946 (n + 1)).toNat
+
+end
+
+end A095231.P9632096217662970095
 
 /-!
 # A095232: a(1) = 1, a(n+1) = floor(a(n)*10^n/n).

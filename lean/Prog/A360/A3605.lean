@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -107,6 +108,10 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A360501: Number of edges added at n-th generation of hexagonal graph constructed in first quadrant (see Comments for precise definition).
@@ -225,6 +230,33 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A360505.P18191142025352840433
+
+/-!
+# A360506: Read A360505(n) as if it were a base-3 string and write it in base 10.
+
+The programs for A360506, there is no canonical definition to state claims against.
+-/
+
+/-! ## A360506.P4170456656568978432
+
+`A367933(∑[record[A367886(n)]])`
+-/
+
+namespace A360506.P4170456656568978432
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367886 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f2 (SequenceMachineLib.nth (fun j => ∀ l < j, f2 l < f2 j) n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367933 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A360506.P4170456656568978432
 
 /-!
 # A360507: Numbers k such that A360506(k) is prime.
@@ -5596,6 +5628,12 @@ namespace A360559
 /-- `∑[A006530(n+1)*(-1)^n]` -/
 def P10059801059632345692.Spec : Prop :=
   ∀ n, P10059801059632345692.a n = A360559 (n + 1)
+
+theorem P10059801059632345692.correct : P10059801059632345692.Spec := by
+  intro n
+  simp only [A360559, Nat.add_sub_cancel, A360559.P10059801059632345692.f1, A360559.P10059801059632345692.a, A360559.P10647984347282103043.f1, A360559.P10647984347282103043.a, A006530, A006530.P7497384957521200611.a, A070229, A070229.P11682460205273147938.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A360559
 

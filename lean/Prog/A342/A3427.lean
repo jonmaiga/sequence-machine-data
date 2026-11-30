@@ -8690,6 +8690,87 @@ end
 end A342785.P8880615301930492800
 
 /-!
+# A342786: a(n) = position in A342753 of the base-2 representation of n.
+
+The programs for A342786, there is no canonical definition to state claims against.
+-/
+
+/-! ## A342786.P13449062925997792625
+
+`3*A342793(n+1)%A342816(n+1)`
+-/
+
+namespace A342786.P13449062925997792625
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * Int.tmod (A342793 (n + 1)) (A342816 (n + 1))
+
+end
+
+end A342786.P13449062925997792625
+
+/-! ## A342786.P275468345326462616
+
+`or(3, A342910(3*n+2))*A342793(n+1)`
+-/
+
+namespace A342786.P275468345326462616
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor 3 (A342910 (3 * n + 2)) * A342793 (n + 1)
+
+end
+
+end A342786.P275468345326462616
+
+/-! ## A342786.P16091649621690529250
+
+`A010684(A085414(n+1))*A342793(n+1)`
+-/
+
+namespace A342786.P16091649621690529250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010684 (A085414 (n + 1)).toNat * A342793 (n + 1)
+
+end
+
+end A342786.P16091649621690529250
+
+/-! ## A342786.P14243456194090879958
+
+`A120275(A001358(n+1))*A342793(n+1)`
+-/
+
+namespace A342786.P14243456194090879958
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120275 (A001358 (n + 1)).toNat * A342793 (n + 1)
+
+end
+
+end A342786.P14243456194090879958
+
+/-! ## A342786.P13473162847393218748
+
+`A120275(A069136(n+1))*A342793(n+1)`
+-/
+
+namespace A342786.P13473162847393218748
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A120275 (A069136 (n + 1)).toNat * A342793 (n + 1)
+
+end
+
+end A342786.P13473162847393218748
+
+/-!
 # A342788: a(n) = sum of the digits of n-th word in A342753.
 
 The programs for A342788, there is no canonical definition to state claims against.

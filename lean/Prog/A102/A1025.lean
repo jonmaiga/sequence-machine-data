@@ -7343,6 +7343,27 @@ end
 end A102555.P3898929004895411698
 
 /-!
+# A102556: Numerator of the probability that 2n-dimensional Gaussian random triangle has an obtuse angle.
+
+The programs for A102556, there is no canonical definition to state claims against.
+-/
+
+/-! ## A102556.P10039733444097716142
+
+`A000027(lcm(3, A123130(n+1)))`
+-/
+
+namespace A102556.P10039733444097716142
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (Int.lcm 3 (A123130 (n + 1)))
+
+end
+
+end A102556.P10039733444097716142
+
+/-!
 # A102558: Numerator of the probability that (2n+1)-dimensional Gaussian random triangle has an obtuse angle.
 
 The programs for A102558, there is no canonical definition to state claims against.

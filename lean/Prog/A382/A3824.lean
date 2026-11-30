@@ -7633,6 +7633,162 @@ theorem P17514711366769900406.correct : P17514711366769900406.Spec := by
 end A382474
 
 /-!
+# A382475: Numbers k where record values occur for A129132(k)/k = A380264(k)/A380265(k), the mean value of the maximum exponent in the prime factorization of the numbers {1, 2, ..., k}.
+
+The programs for A382475, there is no canonical definition to state claims against.
+-/
+
+/-! ## A382475.P3766336514588192850
+
+`A382476(1+n)+A000007(A001844(n))`
+-/
+
+namespace A382475.P3766336514588192850
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382476 (1 + n) + A000007 (A001844 n).toNat
+
+end
+
+end A382475.P3766336514588192850
+
+/-! ## A382475.P6528646763949130429
+
+`A382476(n+1)+A000007(A058331(n))`
+-/
+
+namespace A382475.P6528646763949130429
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382476 (n + 1) + A000007 (A058331 n).toNat
+
+end
+
+end A382475.P6528646763949130429
+
+/-! ## A382475.P2495897718116592275
+
+`A382476(n+1)%A261089(A382476(n+3))`
+-/
+
+namespace A382475.P2495897718116592275
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A382476 (n + 1)) (A261089 (A382476 (n + 3)).toNat)
+
+end
+
+end A382475.P2495897718116592275
+
+/-! ## A382475.P6021937564641063884
+
+`A382476(n+1)+A346236(A065381(3*(n+1)))`
+-/
+
+namespace A382475.P6021937564641063884
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382476 (n + 1) + A346236 (A065381 (3 * (n + 1))).toNat
+
+end
+
+end A382475.P6021937564641063884
+
+/-! ## A382475.P4060537996820883521
+
+`A382487(A382509(3*(n+1)))+A382476(n+1)`
+-/
+
+namespace A382475.P4060537996820883521
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382487 (A382509 (3 * (n + 1))).toNat + A382476 (n + 1)
+
+end
+
+end A382475.P4060537996820883521
+
+/-! ## A382475.P13549048148094172931
+
+`A382476(n+1)+A010815(A382509(3*n+4))`
+-/
+
+namespace A382475.P13549048148094172931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382476 (n + 1) + A010815 (A382509 (3 * n + 4)).toNat
+
+end
+
+end A382475.P13549048148094172931
+
+/-! ## A382475.P9028207210747751730
+
+`A382476(n+1)%A018187(A334030(n))`
+-/
+
+namespace A382475.P9028207210747751730
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A382476 (n + 1)) (A018187 (A334030 n).toNat)
+
+end
+
+end A382475.P9028207210747751730
+
+/-! ## A382475.P1016750122864599869
+
+`A382476(n+1)+A353557(A014414(n+1)+1)`
+-/
+
+namespace A382475.P1016750122864599869
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382476 (n + 1) + A353557 (A014414 (n + 1) + 1).toNat
+
+end
+
+end A382475.P1016750122864599869
+
+/-! ## A382475.P11926212453307890878
+
+`A382476(n+1)+A010054(A000096(2*n+3))`
+-/
+
+namespace A382475.P11926212453307890878
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382476 (n + 1) + A010054 (A000096 (2 * n + 3)).toNat
+
+end
+
+end A382475.P11926212453307890878
+
+/-! ## A382475.P14797907707895727198
+
+`A382476(n+1)+A000007(A117622(n+1))`
+-/
+
+namespace A382475.P14797907707895727198
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382476 (n + 1) + A000007 (A117622 (n + 1)).toNat
+
+end
+
+end A382475.P14797907707895727198
+
+/-!
 # A382478: Number of palindromic binary strings of length n having no 4-runs of 1's.
 
 The programs for A382478, the canonical program `A382478.P14406985692218303384` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A382478 has offset 0).

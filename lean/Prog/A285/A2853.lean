@@ -101,6 +101,27 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A285300: Numbers k such that 3^(k-1) == 2^(k-1) !== 1 (mod k).
+
+The programs for A285300, there is no canonical definition to state claims against.
+-/
+
+/-! ## A285300.P14593435085811296022
+
+`A073631(A284038(n+1)+1)%A120104(3*(n+2))`
+-/
+
+namespace A285300.P14593435085811296022
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A073631 (A284038 (n + 1) + 1).toNat) (A120104 (3 * (n + 2)))
+
+end
+
+end A285300.P14593435085811296022
+
+/-!
 # A285301: Fixed point of the morphism 0 -> 10, 1 -> 1000.
 
 The programs for A285301, the canonical program `A285301.P15481445537404747309` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A285301 has offset 1).

@@ -71,6 +71,7 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
@@ -6221,6 +6222,117 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A137563.P14811303918551431424
+
+/-!
+# A137564: a(n) is the number formed by removing from n all duplicate digits except the leftmost copy of each.
+
+The programs for A137564, there is no canonical definition to state claims against.
+-/
+
+/-! ## A137564.P3810972129938055814
+
+`A337864(A087019(n))`
+-/
+
+namespace A137564.P3810972129938055814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A337864 (A087019 n).toNat
+
+end
+
+end A137564.P3810972129938055814
+
+/-! ## A137564.P9248521766257909944
+
+`A118759(A337864(n))`
+-/
+
+namespace A137564.P9248521766257909944
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A337864 n).toNat
+
+end
+
+end A137564.P9248521766257909944
+
+/-! ## A137564.P2917266598488220428
+
+`A337864(n)%A004009(n²)`
+-/
+
+namespace A137564.P2917266598488220428
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A337864 n) (A004009 (n ^ 2))
+
+end
+
+end A137564.P2917266598488220428
+
+/-! ## A137564.P4371121220878551148
+
+`A337864(n)+A000007(A045918(n))`
+-/
+
+namespace A137564.P4371121220878551148
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A337864 n + A000007 (A045918 n).toNat
+
+end
+
+end A137564.P4371121220878551148
+
+/-! ## A137564.P10655132707231683702
+
+`A337864(n)+A321537(A051022(n))`
+-/
+
+namespace A137564.P10655132707231683702
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A337864 n + A321537 (A051022 n).toNat
+
+end
+
+end A137564.P10655132707231683702
+
+/-! ## A137564.P1353038652957875762
+
+`A000196(A337864(n)*A337864(n))`
+-/
+
+namespace A137564.P1353038652957875762
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A337864 n * A337864 n).toNat
+
+end
+
+end A137564.P1353038652957875762
+
+/-! ## A137564.P13607641026963983239
+
+`lcm(A040001(A000384(n)), A337864(n))`
+-/
+
+namespace A137564.P13607641026963983239
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A040001 (A000384 n).toNat) (A337864 n)
+
+end
+
+end A137564.P13607641026963983239
 
 /-!
 # A137565: Hankel transform of quadruple factorial numbers A001813.

@@ -104,6 +104,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
@@ -15125,4 +15126,73 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A097097.P3058104455581197024
+
+/-!
+# A097098: Triangle read by rows: T(n,k) is the number of peakless Motzkin paths of length n and having a total of k level steps (1,0) to the left of the first (1,1) step and to the right of the last (1,-1) step (i.e., total length of the two tails is k; can be easily expressed in terms of RNA secondary structure terminology).
+
+The programs for A097098, there is no canonical definition to state claims against.
+-/
+
+/-! ## A097098.P4074279115746756812
+
+`A180198(A089731(n))%A179423(A089731(n))`
+-/
+
+namespace A097098.P4074279115746756812
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A180198 (A089731 n).toNat) (A179423 (A089731 n).toNat)
+
+end
+
+end A097098.P4074279115746756812
+
+/-! ## A097098.P6685821881099873738
+
+`A127287(A089731(n)%A141214(n))`
+-/
+
+namespace A097098.P6685821881099873738
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127287 (Int.tmod (A089731 n) (A141214 n)).toNat
+
+end
+
+end A097098.P6685821881099873738
+
+/-! ## A097098.P15856962202276269938
+
+`A127287(A089731(n))%A180198(2*n+3)`
+-/
+
+namespace A097098.P15856962202276269938
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A127287 (A089731 n).toNat) (A180198 (2 * n + 3))
+
+end
+
+end A097098.P15856962202276269938
+
+/-! ## A097098.P1419008394816733270
+
+`A233279(A089731(n))%p?[A094670(n)]`
+-/
+
+namespace A097098.P1419008394816733270
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094670 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A233279 (A089731 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A097098.P1419008394816733270
 

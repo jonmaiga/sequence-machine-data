@@ -23,6 +23,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
@@ -69,7 +70,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
-import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
@@ -4742,6 +4743,27 @@ def P11204322186567730822.Spec : Prop :=
   ∀ n, P11204322186567730822.a n = A369446 (n + 1)
 
 end A369446
+
+/-!
+# A369447: Lexicographically earliest infinite sequence such that a(i) = a(j) => A001065(i) = A001065(j) and A342671(i) = A342671(j), for all i, j >= 1.
+
+The programs for A369447, there is no canonical definition to state claims against.
+-/
+
+/-! ## A369447.P12371588395686713321
+
+`(A378605(n+1)+A157928(n))%A293893(n+1)`
+-/
+
+namespace A369447.P12371588395686713321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A378605 (n + 1) + A157928 n) (A293893 (n + 1))
+
+end
+
+end A369447.P12371588395686713321
 
 /-!
 # A369449: a(n) = A003415(gcd(A003415(n), A276086(n))), where A003415 is the arithmetic derivative and A276086 is the primorial base exp-function.

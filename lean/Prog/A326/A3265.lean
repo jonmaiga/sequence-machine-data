@@ -4167,6 +4167,42 @@ end
 end A326569.P13860285646486174337
 
 /-!
+# A326570: Number of covering antichains of subsets of {1..n} with different edge-sizes.
+
+The programs for A326570, there is no canonical definition to state claims against.
+-/
+
+/-! ## A326570.P2789443677382339964
+
+`A089247(A356292(n)+A326569(n))`
+-/
+
+namespace A326570.P2789443677382339964
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089247 (A356292 n + A326569 n).toNat
+
+end
+
+end A326570.P2789443677382339964
+
+/-! ## A326570.P16997980162848636867
+
+`A235489(A356292(n)+A326569(n))`
+-/
+
+namespace A326570.P16997980162848636867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A235489 (A356292 n + A326569 n).toNat
+
+end
+
+end A326570.P16997980162848636867
+
+/-!
 # A326571: Number of covering antichains of nonempty, non-singleton subsets of {1..n}, all having different sums.
 
 The programs for A326571, there is no canonical definition to state claims against.

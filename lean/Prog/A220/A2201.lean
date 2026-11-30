@@ -86,6 +86,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -7268,6 +7269,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220193.P16729761561806835476
+
+/-!
+# A220194: T(n,k)=Majority value maps: number of nXk binary arrays indicating the locations of corresponding elements equal to at least half of their king-move neighbors in a random 0..2 nXk array.
+
+The programs for A220194, there is no canonical definition to state claims against.
+-/
+
+/-! ## A220194.P2849581207560048932
+
+`A220358(A328617(n+1))`
+-/
+
+namespace A220194.P2849581207560048932
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220358 (A328617 (n + 1)).toNat
+
+end
+
+end A220194.P2849581207560048932
+
+/-! ## A220194.P13219638888387305713
+
+`A302042(2*A220358(n+1))`
+-/
+
+namespace A220194.P13219638888387305713
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302042 (2 * A220358 (n + 1)).toNat
+
+end
+
+end A220194.P13219638888387305713
+
+/-! ## A220194.P6870422037870978291
+
+`A220358(n+1)%A135926(n)`
+-/
+
+namespace A220194.P6870422037870978291
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A220358 (n + 1)) (A135926 n)
+
+end
+
+end A220194.P6870422037870978291
+
+/-! ## A220194.P17564748246003213214
+
+`A220358(n+1)+A000007(A255494(n))`
+-/
+
+namespace A220194.P17564748246003213214
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220358 (n + 1) + A000007 (A255494 n).toNat
+
+end
+
+end A220194.P17564748246003213214
 
 /-!
 # A220195: Sum of neighbor maps: log base 2 of the number of n X n binary arrays indicating the locations of corresponding elements equal to the sum mod 2 of their horizontal and vertical neighbors in a random 0..1 n X n array.

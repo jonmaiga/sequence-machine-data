@@ -5142,6 +5142,87 @@ end
 end A225250.P3125520178102002440
 
 /-!
+# A225251: Minimum value unattainable as the sum of 3 attained values of i*j with i in 0..n-1 and j in 0..n.
+
+The programs for A225251, there is no canonical definition to state claims against.
+-/
+
+/-! ## A225251.P16077466757879215712
+
+`A225250(n+1)+A002378(n)%A080315(n)`
+-/
+
+namespace A225251.P16077466757879215712
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225250 (n + 1) + Int.tmod (A002378 n) (A080315 n)
+
+end
+
+end A225251.P16077466757879215712
+
+/-! ## A225251.P7624240361775927054
+
+`A225250(n+1)+A049084(A168291(n))+A002378(n)`
+-/
+
+namespace A225251.P7624240361775927054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225250 (n + 1) + (A049084 (A168291 n).toNat + A002378 n)
+
+end
+
+end A225251.P7624240361775927054
+
+/-! ## A225251.P14421907406678490945
+
+`A225250(n+1)+A186746(A071053(n))+A002378(n)`
+-/
+
+namespace A225251.P14421907406678490945
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225250 (n + 1) + (A186746 (A071053 n).toNat + A002378 n)
+
+end
+
+end A225251.P14421907406678490945
+
+/-! ## A225251.P48122466681281443
+
+`A000007(A008292(n+1))+A225250(n+1)+A002378(n)`
+-/
+
+namespace A225251.P48122466681281443
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000007 (A008292 (n + 1)).toNat + (A225250 (n + 1) + A002378 n)
+
+end
+
+end A225251.P48122466681281443
+
+/-! ## A225251.P10816939706754892607
+
+`A225250(A242474(n+1))+A002378(n)`
+-/
+
+namespace A225251.P10816939706754892607
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225250 (A242474 (n + 1)).toNat + A002378 n
+
+end
+
+end A225251.P10816939706754892607
+
+/-!
 # A225253: Number of distinct values of the sum of 2 products of two 0..n integers.
 
 The programs for A225253, there is no canonical definition to state claims against.

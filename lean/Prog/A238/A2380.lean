@@ -6471,3 +6471,90 @@ end
 
 end A238098.P14442567505585540301
 
+/-!
+# A238099: The stonemason's problem: numbers n such that n^2 is the sum of more than three consecutive cubes, the cube 1 being disallowed.
+
+The programs for A238099, there is no canonical definition to state claims against.
+-/
+
+/-! ## A238099.P15196623827210670051
+
+`Δ[A331170(∑[A163393(n+1)])]`
+-/
+
+namespace A238099.P15196623827210670051
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A163393 (n + 1)
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331170 (∑ j ∈ Finset.range (n + 1), f2 j).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A238099.P15196623827210670051
+
+/-! ## A238099.P9355279531283925100
+
+`A163393(n+2)%A163401(n+1)`
+-/
+
+namespace A238099.P9355279531283925100
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A163393 (n + 2)) (A163401 (n + 1))
+
+end
+
+end A238099.P9355279531283925100
+
+/-! ## A238099.P3652154718715443639
+
+`sqrt(A163392(n+2))%A163401(n+1)`
+-/
+
+namespace A238099.P3652154718715443639
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A163392 (n + 2) : ℝ))) (A163401 (n + 1))
+
+end
+
+end A238099.P3652154718715443639
+
+/-! ## A238099.P1706037659869959607
+
+`A163393(n+2)+A000007((1-6*n)²)`
+-/
+
+namespace A238099.P1706037659869959607
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A163393 (n + 2) + A000007 ((1 - (6 * n : ℤ)) ^ 2).toNat
+
+end
+
+end A238099.P1706037659869959607
+
+/-! ## A238099.P16586961405096346147
+
+`A000035(A197300(3*n+4))*A163393(n+2)`
+-/
+
+namespace A238099.P16586961405096346147
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A197300 (3 * n + 4)).toNat * A163393 (n + 2)
+
+end
+
+end A238099.P16586961405096346147
+

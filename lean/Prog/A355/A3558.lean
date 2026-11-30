@@ -499,6 +499,165 @@ end
 end A355811.P17833591360657042917
 
 /-!
+# A355813: Number of solutions (p,q) to 1/s^2 + 1/t^2 = 1/p^2 + 1/q^2 where p,q < t = A355812(n).
+
+The programs for A355813, there is no canonical definition to state claims against.
+-/
+
+/-! ## A355813.P6229073215818959637
+
+`A379895(1+n)%A333490(n+1)`
+-/
+
+namespace A355813.P6229073215818959637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A379895 (1 + n)) (A333490 (n + 1))
+
+end
+
+end A355813.P6229073215818959637
+
+/-! ## A355813.P8536438683829726027
+
+`A379895(n+1)%A227165(2*n+1)`
+-/
+
+namespace A355813.P8536438683829726027
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A379895 (n + 1)) (A227165 (2 * n + 1))
+
+end
+
+end A355813.P8536438683829726027
+
+/-! ## A355813.P17102113787834838260
+
+`A379895(1+n)%A001567(A304405(n))`
+-/
+
+namespace A355813.P17102113787834838260
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A379895 (1 + n)) (A001567 (A304405 n).toNat)
+
+end
+
+end A355813.P17102113787834838260
+
+/-! ## A355813.P2245114641161321917
+
+`A379895(n+1)%A001567(A122387(n+1))`
+-/
+
+namespace A355813.P2245114641161321917
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A379895 (n + 1)) (A001567 (A122387 (n + 1)).toNat)
+
+end
+
+end A355813.P2245114641161321917
+
+/-! ## A355813.P12363799446418960032
+
+`A057427(A000695(2*n+1))*A379895(n+1)`
+-/
+
+namespace A355813.P12363799446418960032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A000695 (2 * n + 1)).toNat * A379895 (n + 1)
+
+end
+
+end A355813.P12363799446418960032
+
+/-! ## A355813.P5665000278187165872
+
+`A379895(n+1)+A010051(A094159(2*n+3))`
+-/
+
+namespace A355813.P5665000278187165872
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379895 (n + 1) + A010051 (A094159 (2 * n + 3)).toNat
+
+end
+
+end A355813.P5665000278187165872
+
+/-! ## A355813.P7001196025196978161
+
+`A379895(n+1)+A010815(A371641(2*n+3))`
+-/
+
+namespace A355813.P7001196025196978161
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379895 (n + 1) + A010815 (A371641 (2 * n + 3)).toNat
+
+end
+
+end A355813.P7001196025196978161
+
+/-! ## A355813.P5415491077765763107
+
+`A379895(n+1)+A247223(A005228(2*n+5))`
+-/
+
+namespace A355813.P5415491077765763107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379895 (n + 1) + A247223 (A005228 (2 * n + 5)).toNat
+
+end
+
+end A355813.P5415491077765763107
+
+/-! ## A355813.P18071994456295807326
+
+`A379895(C(A166719(n+1), n))`
+-/
+
+namespace A355813.P18071994456295807326
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379895 (Nat.choose (A166719 (n + 1)).toNat n)
+
+end
+
+end A355813.P18071994456295807326
+
+/-! ## A355813.P3161911507333832522
+
+`A379895(n+1)^A010689(∑[8*n/gcd(2, n)²])`
+-/
+
+namespace A355813.P3161911507333832522
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  8 * ((n : ℚ) / (Nat.gcd 2 n ^ 2 : ℚ))
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A379895 (n + 1) : ℚ) ^ (A010689 (SequenceMachineLib.roundAway (∑ j ∈ Finset.range (n + 1), f1 j)).toNat : ℤ)
+
+end
+
+end A355813.P3161911507333832522
+
+/-!
 # A355815: a(n) = gcd(A276086(n), A277791(n)), where A276086 is primorial base exp-function and A277791 is the denominator of sum of reciprocals of proper divisors of n.
 
 The programs for A355815, the canonical program `A355815.P16895010949600209990` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A355815 has offset 1).
@@ -3424,6 +3583,90 @@ end
 end A355827.P17164786572765023186
 
 /-!
+# A355830: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(i) = A046523(j) and A345000(i) = A345000(j) for all i, j >= 1.
+
+The programs for A355830, there is no canonical definition to state claims against.
+-/
+
+/-! ## A355830.P4252416916743512009
+
+`∏{e}[A007283(A355831(n+1)), #]`
+-/
+
+namespace A355830.P4252416916743512009
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007283 (A355831 (n + 1)).toNat
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p
+
+end
+
+end A355830.P4252416916743512009
+
+/-! ## A355830.P1530531770606815636
+
+`A355831(n+1)%A000978(n+1)`
+-/
+
+namespace A355830.P1530531770606815636
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A355831 (n + 1)) (A000978 (n + 1))
+
+end
+
+end A355830.P1530531770606815636
+
+/-! ## A355830.P8255240003345199213
+
+`A355831(n+1)+A000007(A113326(n))`
+-/
+
+namespace A355830.P8255240003345199213
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355831 (n + 1) + A000007 (A113326 n).toNat
+
+end
+
+end A355830.P8255240003345199213
+
+/-! ## A355830.P17120544152528909232
+
+`A355831(n+1)+A185017(A005897(n))`
+-/
+
+namespace A355830.P17120544152528909232
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355831 (n + 1) + A185017 (A005897 n).toNat
+
+end
+
+end A355830.P17120544152528909232
+
+/-! ## A355830.P16853980232166038840
+
+`A355831(n+1)+A059841(A337562(n))`
+-/
+
+namespace A355830.P16853980232166038840
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355831 (n + 1) + A059841 (A337562 n).toNat
+
+end
+
+end A355830.P16853980232166038840
+
+/-!
 # A355832: Lexicographically earliest infinite sequence such that a(i) = a(j) => A354347(i) = A354347(j) for all i, j >= 1.
 
 The programs for A355832, there is no canonical definition to state claims against.
@@ -3599,6 +3842,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A355834.P13178998328633711399
+
+/-!
+# A355835: Lexicographically earliest infinite sequence such that a(i) = a(j) => A348717(i) = A348717(j) and A355442(i) = A355442(j) for all i, j >= 1.
+
+The programs for A355835, there is no canonical definition to state claims against.
+-/
+
+/-! ## A355835.P15366414518440071242
+
+`A305810(A305801(n+1)%A118936(n+1))`
+-/
+
+namespace A355835.P15366414518440071242
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305810 (Int.tmod (A305801 (n + 1)) (A118936 (n + 1))).toNat
+
+end
+
+end A355835.P15366414518440071242
+
+/-! ## A355835.P4375662684307375208
+
+`A305810(A305801(n+1))%A305823(n+3)`
+-/
+
+namespace A355835.P4375662684307375208
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A305810 (A305801 (n + 1)).toNat) (A305823 (n + 3))
+
+end
+
+end A355835.P4375662684307375208
 
 /-!
 # A355836: Lexicographically earliest infinite sequence such that a(i) = a(j) => A046523(i) = A046523(j) and A355442(i) = A355442(j) for all i, j >= 1.

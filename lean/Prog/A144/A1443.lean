@@ -4767,7 +4767,7 @@ end A144333
 /-!
 # A144334: Triangle read by rows, A144328^2.
 
-The programs for A144334, the canonical program `A144334.P8719362573491474286` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144334 has offset 1).
+The programs for A144334, the canonical program `A144334.P8719362573491474286` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144334 has offset 1).
 
 The definition of A144334 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4822,7 +4822,7 @@ end A144334
 
 `A144328(n+1)*A144330(n)`
 
-The canonical program, it is in `Seq.B004.C001`.
+The canonical program, it is in `Seq.B004.C002`.
 -/
 
 namespace A144334

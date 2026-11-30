@@ -85,6 +85,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -5817,6 +5818,458 @@ end
 end A322678.P15280541218407377766
 
 /-!
+# A322680: Four-column table read by rows: Quadruples that have the same value of phi, sigma, and tau.
+
+The programs for A322680, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322680.P3221644724558513831
+
+`lcm(2, A322690(n+1))`
+-/
+
+namespace A322680.P3221644724558513831
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm 2 (A322690 (n + 1))
+
+end
+
+end A322680.P3221644724558513831
+
+/-! ## A322680.P8376145586263675757
+
+`A322690(A387051(n))`
+-/
+
+namespace A322680.P8376145586263675757
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322690 (A387051 n).toNat
+
+end
+
+end A322680.P8376145586263675757
+
+/-!
+# A322681: Five-column table read by rows: Quintuples that have the same value of phi, sigma, and tau.
+
+The programs for A322681, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322681.P7005365757694919235
+
+`lcm(2, A322691(n+1))`
+-/
+
+namespace A322681.P7005365757694919235
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm 2 (A322691 (n + 1))
+
+end
+
+end A322681.P7005365757694919235
+
+/-! ## A322681.P5550883601847817055
+
+`A322691(comp[(n-5)*n²])`
+-/
+
+namespace A322681.P5550883601847817055
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((n : ℤ) - 5) * (n ^ 2 : ℤ)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322691 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)
+
+end
+
+end A322681.P5550883601847817055
+
+/-! ## A322681.P14089214207068898514
+
+`A322691(n+1)+A011744(n)`
+-/
+
+namespace A322681.P14089214207068898514
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322691 (n + 1) + A011744 n
+
+end
+
+end A322681.P14089214207068898514
+
+/-! ## A322681.P1547224904765498865
+
+`A322691(n+1)+A011745(n)`
+-/
+
+namespace A322681.P1547224904765498865
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322691 (n + 1) + A011745 n
+
+end
+
+end A322681.P1547224904765498865
+
+/-! ## A322681.P4757264982468878587
+
+`A322691(n+1)+A025438(n)`
+-/
+
+namespace A322681.P4757264982468878587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322691 (n + 1) + A025438 n
+
+end
+
+end A322681.P4757264982468878587
+
+/-!
+# A322682: Six-column table read by rows: Sextuples that have the same value of phi, sigma, and tau.
+
+The programs for A322682, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322682.P5325285760229656435
+
+`lcm(2, A322692(n+1))`
+-/
+
+namespace A322682.P5325285760229656435
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm 2 (A322692 (n + 1))
+
+end
+
+end A322682.P5325285760229656435
+
+/-! ## A322682.P8649509693405505703
+
+`A322692(comp[5*∑[n-4]])`
+-/
+
+namespace A322682.P8649509693405505703
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 4
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  5 * (∑ j ∈ Finset.range (n + 1), f2 j)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322692 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)
+
+end
+
+end A322682.P8649509693405505703
+
+/-! ## A322682.P9882757537976704363
+
+`A322692(n+1)+A011738(n)`
+-/
+
+namespace A322682.P9882757537976704363
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322692 (n + 1) + A011738 n
+
+end
+
+end A322682.P9882757537976704363
+
+/-! ## A322682.P4248987727575950857
+
+`A322692(n+1)+A011739(n)`
+-/
+
+namespace A322682.P4248987727575950857
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322692 (n + 1) + A011739 n
+
+end
+
+end A322682.P4248987727575950857
+
+/-! ## A322682.P5042690404908853493
+
+`A322692(n+1)+A011740(n)`
+-/
+
+namespace A322682.P5042690404908853493
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322692 (n + 1) + A011740 n
+
+end
+
+end A322682.P5042690404908853493
+
+/-!
+# A322683: Seven-column table read by rows: Septuples that have the same value of phi, sigma, and tau.
+
+The programs for A322683, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322683.P1268249628894203508
+
+`record[A322693(n+1)]`
+-/
+
+namespace A322683.P1268249628894203508
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322693 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A322683.P1268249628894203508
+
+/-! ## A322683.P7415147718378319156
+
+`lcm(2, A322693(A000027(n+1)))`
+-/
+
+namespace A322683.P7415147718378319156
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm 2 (A322693 (A000027 (n + 1)).toNat)
+
+end
+
+end A322683.P7415147718378319156
+
+/-! ## A322683.P3047754960358401585
+
+`A322693(n+1)+A011742(n)`
+-/
+
+namespace A322683.P3047754960358401585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322693 (n + 1) + A011742 n
+
+end
+
+end A322683.P3047754960358401585
+
+/-! ## A322683.P14740488017025220005
+
+`A322693(n+1)+A011743(n)`
+-/
+
+namespace A322683.P14740488017025220005
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322693 (n + 1) + A011743 n
+
+end
+
+end A322683.P14740488017025220005
+
+/-!
+# A322684: Eight-column table read by rows: Octuples that have the same value of phi, sigma, and tau.
+
+The programs for A322684, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322684.P10710558726469014950
+
+`A322694(n+1)+char[24]`
+-/
+
+namespace A322684.P10710558726469014950
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  24
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322694 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A322684.P10710558726469014950
+
+/-! ## A322684.P12051971191463815690
+
+`A322694(comp[(7+n)²-1]+1)`
+-/
+
+namespace A322684.P12051971191463815690
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((7 + n) ^ 2 : ℤ) - 1
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322694 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n + 1)
+
+end
+
+end A322684.P12051971191463815690
+
+/-! ## A322684.P13573950368738865691
+
+`A326292(n)+A322694(n+1)`
+-/
+
+namespace A322684.P13573950368738865691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326292 n + A322694 (n + 1)
+
+end
+
+end A322684.P13573950368738865691
+
+/-! ## A322684.P15946442362137466915
+
+`A355478(n)+A322694(n+1)`
+-/
+
+namespace A322684.P15946442362137466915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355478 n + A322694 (n + 1)
+
+end
+
+end A322684.P15946442362137466915
+
+/-! ## A322684.P17802706922860714241
+
+`A355480(n)+A322694(n+1)`
+-/
+
+namespace A322684.P17802706922860714241
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355480 n + A322694 (n + 1)
+
+end
+
+end A322684.P17802706922860714241
+
+/-!
+# A322685: Nine-column table read by rows: 9-tuples that have the same value of phi, sigma, and tau.
+
+The programs for A322685, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322685.P12334962369415939627
+
+`lcm(2, A322695(n+1))`
+-/
+
+namespace A322685.P12334962369415939627
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm 2 (A322695 (n + 1))
+
+end
+
+end A322685.P12334962369415939627
+
+/-! ## A322685.P1656461850173862740
+
+`A322695(n+1-char[34])`
+-/
+
+namespace A322685.P1656461850173862740
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  34
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322695 (n + 1 - (if ∃ j, f1 j = n then 1 else 0))
+
+end
+
+end A322685.P1656461850173862740
+
+/-! ## A322685.P10736202724009639778
+
+`A322695(n+1)+A011732(n)`
+-/
+
+namespace A322685.P10736202724009639778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322695 (n + 1) + A011732 n
+
+end
+
+end A322685.P10736202724009639778
+
+/-! ## A322685.P8061292073820107717
+
+`A322695(n+1)+A011733(n)`
+-/
+
+namespace A322685.P8061292073820107717
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322695 (n + 1) + A011733 n
+
+end
+
+end A322685.P8061292073820107717
+
+/-! ## A322685.P15282233471985029406
+
+`A322695(n+1)+A011734(n)`
+-/
+
+namespace A322685.P15282233471985029406
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322695 (n + 1) + A011734 n
+
+end
+
+end A322685.P15282233471985029406
+
+/-!
 # A322686: Ten-column table read by rows: 10-tuples that have the same value of phi, sigma, and tau.
 
 The programs for A322686, there is no canonical definition to state claims against.
@@ -5902,6 +6355,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A322688.P1968129798795576738
+
+/-!
+# A322689: Three-column table read by rows: Primitive distinct triples that have the same value of phi, sigma, and tau.
+
+The programs for A322689, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322689.P10954772849594463056
+
+`A322679(A071669(n+1))`
+-/
+
+namespace A322689.P10954772849594463056
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A322679 (A071669 (n + 1)).toNat
+
+end
+
+end A322689.P10954772849594463056
+
+/-! ## A322689.P11361117704420025096
+
+`A322679(n+1)%A126657(n+3)²`
+-/
+
+namespace A322689.P11361117704420025096
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A322679 (n + 1)) (A126657 (n + 3) ^ 2)
+
+end
+
+end A322689.P11361117704420025096
+
+/-! ## A322689.P12966419492586375256
+
+`A014951(3*(n+1))%2*A322679(n+1)`
+-/
+
+namespace A322689.P12966419492586375256
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A014951 (3 * (n + 1))) 2 * A322679 (n + 1)
+
+end
+
+end A322689.P12966419492586375256
 
 /-!
 # A322690: Four-column table read by rows: Primitive distinct quadruples that have the same value of phi, sigma, and tau.

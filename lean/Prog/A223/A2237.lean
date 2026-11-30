@@ -58,10 +58,8 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.Opaque.C000
 import Seq.Opaque.C001
-import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -6102,6 +6100,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A223788.P12518711582456919288
+
+/-!
+# A223789: T(n,k)=Number of nXk 0..2 arrays with rows, diagonals and antidiagonals unimodal.
+
+The programs for A223789, there is no canonical definition to state claims against.
+-/
+
+/-! ## A223789.P2476752058622335755
+
+`A223975(A084192(∑[n]))`
+-/
+
+namespace A223789.P2476752058622335755
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A223975 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A223789.P2476752058622335755
+
+/-! ## A223789.P15606930934029705923
+
+`A075054(A223975(n+1))`
+-/
+
+namespace A223789.P15606930934029705923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075054 (A223975 (n + 1)).toNat
+
+end
+
+end A223789.P15606930934029705923
 
 /-!
 # A223790: Number of 3 X n 0..2 arrays with rows, diagonals and antidiagonals unimodal.

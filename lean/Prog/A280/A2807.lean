@@ -18,6 +18,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
@@ -8799,6 +8800,42 @@ end
 end A280779.P4244485878199952970
 
 /-!
+# A280781: Denominators of coefficients in asymptotic expansion of S_n (number of simple permutations, A111111).
+
+The programs for A280781, there is no canonical definition to state claims against.
+-/
+
+/-! ## A280781.P1876767498781233813
+
+`A000265(A046983(n))`
+-/
+
+namespace A280781.P1876767498781233813
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A046983 n).toNat
+
+end
+
+end A280781.P1876767498781233813
+
+/-! ## A280781.P5767554612818360339
+
+`A046983(A055649(n))`
+-/
+
+namespace A280781.P5767554612818360339
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046983 (A055649 n).toNat
+
+end
+
+end A280781.P5767554612818360339
+
+/-!
 # A280782: Number of irreducible matrices X of all sizes with nonnegative integral entries satisfying X^2 = nX.
 
 The programs for A280782, there is no canonical definition to state claims against.
@@ -8902,6 +8939,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A280783.P13801656932205795227
+
+/-!
+# A280784: Triangle read by rows: numbers of nonintersecting circles with one of them marked.
+
+The programs for A280784, there is no canonical definition to state claims against.
+-/
+
+/-! ## A280784.P15629028118293106878
+
+`A072089(A038622(n)-A258997(n))`
+-/
+
+namespace A280784.P15629028118293106878
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072089 (A038622 n - A258997 n).toNat
+
+end
+
+end A280784.P15629028118293106878
+
+/-! ## A280784.P4273854175725060724
+
+`(A038622(n)-A258997(n))%p?[A007307(n)]`
+-/
+
+namespace A280784.P4273854175725060724
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007307 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A038622 n - A258997 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A280784.P4273854175725060724
+
+/-! ## A280784.P10169612826142892603
+
+`A038622(A187829(n+1)-1)-A258997(n)`
+-/
+
+namespace A280784.P10169612826142892603
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038622 (A187829 (n + 1) - 1).toNat - A258997 n
+
+end
+
+end A280784.P10169612826142892603
+
+/-! ## A280784.P16711992381127417263
+
+`A038622(n)-A079068(A000079(n))*A258997(n)`
+-/
+
+namespace A280784.P16711992381127417263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038622 n - A079068 (A000079 n).toNat * A258997 n
+
+end
+
+end A280784.P16711992381127417263
+
+/-! ## A280784.P10913463256807608578
+
+`A038622(n)-A175494(A098011(n+1))*A258997(n)`
+-/
+
+namespace A280784.P10913463256807608578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038622 n - A175494 (A098011 (n + 1)).toNat * A258997 n
+
+end
+
+end A280784.P10913463256807608578
 
 /-!
 # A280785: Triangle read by rows: numbers of nonintersecting circles, one marked.

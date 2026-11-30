@@ -93,6 +93,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -3506,6 +3507,87 @@ end
 end A398947.P13034753663156175974
 
 /-!
+# A398948: Numbers k of the form q(k) * rad(k), where rad = A007947, and q(k) the fourth smallest distinct prime factor of k.
+
+The programs for A398948, there is no canonical definition to state claims against.
+-/
+
+/-! ## A398948.P6409302599750822214
+
+`A398947(A077168(n))`
+-/
+
+namespace A398948.P6409302599750822214
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398947 (A077168 n).toNat
+
+end
+
+end A398948.P6409302599750822214
+
+/-! ## A398948.P18351997945742723873
+
+`A053814(A398947(n+1))`
+-/
+
+namespace A398948.P18351997945742723873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053814 (A398947 (n + 1)).toNat
+
+end
+
+end A398948.P18351997945742723873
+
+/-! ## A398948.P16084190450019010480
+
+`A398947(n+1)%A398969(n+1)`
+-/
+
+namespace A398948.P16084190450019010480
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A398947 (n + 1)) (A398969 (n + 1))
+
+end
+
+end A398948.P16084190450019010480
+
+/-! ## A398948.P6145747788332125228
+
+`A398947(n+1)+A000007(A000079(n))`
+-/
+
+namespace A398948.P6145747788332125228
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398947 (n + 1) + A000007 (A000079 n).toNat
+
+end
+
+end A398948.P6145747788332125228
+
+/-! ## A398948.P677819244383234717
+
+`A398947(n+1)+A000038(A287502(n))`
+-/
+
+namespace A398948.P677819244383234717
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398947 (n + 1) + A000038 (A287502 n).toNat
+
+end
+
+end A398948.P677819244383234717
+
+/-!
 # A398950: Numbers k such that k, k+2, and k+4 are all squarefree.
 
 The programs for A398950, the canonical program `A398950.P7122882423077720818` is in `Seq.B005.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A398950 has offset 1).
@@ -4451,6 +4533,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A398956.P17928390304685644414
+
+/-!
+# A398958: Number of one-sided polyforms with n cells in the Josehedron honeycomb.
+
+The programs for A398958, there is no canonical definition to state claims against.
+-/
+
+/-! ## A398958.P3715982241549415122
+
+`A028310(or(A002895(n), A130518(2*n)))`
+-/
+
+namespace A398958.P3715982241549415122
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (Int.lor (A002895 n) (A130518 (2 * n))).toNat
+
+end
+
+end A398958.P3715982241549415122
 
 /-!
 # A398959: Number of free polyforms with n cells in the Josehedron honeycomb.

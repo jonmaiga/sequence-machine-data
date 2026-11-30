@@ -8067,6 +8067,105 @@ end
 end A290791.P381468567553891932
 
 /-!
+# A290792: Expansion of Product_{k>=1} 1/(1 - x^(k*(k+1)^2*(k+2)/12)).
+
+The programs for A290792, there is no canonical definition to state claims against.
+-/
+
+/-! ## A290792.P10085304109628062838
+
+`A052409(2^A025770(A004526(n)))`
+-/
+
+namespace A290792.P10085304109628062838
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052409 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A025770 (A004526 n).toNat : ℤ))).toNat
+
+end
+
+end A290792.P10085304109628062838
+
+/-! ## A290792.P14555997702016194399
+
+`A025770(A004526(n))%p?[A109722(n)]`
+-/
+
+namespace A290792.P14555997702016194399
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109722 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A025770 (A004526 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A290792.P14555997702016194399
+
+/-! ## A290792.P5841497989194579299
+
+`A025770(A123108(n)%A308486(n+1))`
+-/
+
+namespace A290792.P5841497989194579299
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025770 (Int.tmod (A123108 n) (A308486 (n + 1))).toNat
+
+end
+
+end A290792.P5841497989194579299
+
+/-! ## A290792.P17415562908634918160
+
+`A025770(A004526(n))+A000007(A002939(n+1))`
+-/
+
+namespace A290792.P17415562908634918160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025770 (A004526 n).toNat + A000007 (A002939 (n + 1)).toNat
+
+end
+
+end A290792.P17415562908634918160
+
+/-! ## A290792.P6259515736377376224
+
+`A010142(A045104(n+1))*A025770(A004526(n))`
+-/
+
+namespace A290792.P6259515736377376224
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010142 (A045104 (n + 1)).toNat * A025770 (A004526 n).toNat
+
+end
+
+end A290792.P6259515736377376224
+
+/-! ## A290792.P15457496133537198304
+
+`A025770(A004526(n))*A084642(A014206(2*n))`
+-/
+
+namespace A290792.P15457496133537198304
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025770 (A004526 n).toNat * A084642 (A014206 (2 * n)).toNat
+
+end
+
+end A290792.P15457496133537198304
+
+/-!
 # A290794: Coefficients in 7-adic expansion of sqrt(-6).
 
 The programs for A290794, there is no canonical definition to state claims against.

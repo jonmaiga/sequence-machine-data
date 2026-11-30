@@ -94,6 +94,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -993,6 +994,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A155438.P9219619322748595686
+
+/-!
+# A155439: Number of ways to place zero or more nonadjacent 2,1 2,2 3,0 3,1 4,2 4,3 5,1 5,2 polyhexes in any orientation on a planar nXnXn triangular grid.
+
+The programs for A155439, there is no canonical definition to state claims against.
+-/
+
+/-! ## A155439.P3775250361970382601
+
+`A155441(A029966(n+3)+3)`
+-/
+
+namespace A155439.P3775250361970382601
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155441 (A029966 (n + 3) + 3).toNat
+
+end
+
+end A155439.P3775250361970382601
+
+/-! ## A155439.P8632426336445828751
+
+`A104606(A339888(n))*A155441(n+5)`
+-/
+
+namespace A155439.P8632426336445828751
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A104606 (A339888 n).toNat * A155441 (n + 5)
+
+end
+
+end A155439.P8632426336445828751
+
+/-! ## A155439.P18197740163522938249
+
+`A155441(n+5)*A155457(A337664(n))`
+-/
+
+namespace A155439.P18197740163522938249
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155441 (n + 5) * A155457 (A337664 n).toNat
+
+end
+
+end A155439.P18197740163522938249
+
+/-! ## A155439.P13402972484010985362
+
+`A155441(n+5)+A000007(A147899(n+1))`
+-/
+
+namespace A155439.P13402972484010985362
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A155441 (n + 5) + A000007 (A147899 (n + 1)).toNat
+
+end
+
+end A155439.P13402972484010985362
 
 /-!
 # A155440: Number of ways to place zero or more nonadjacent 1,0 2,0 2,2 3,0 3,2 4,1 4,2 5,1 polyhexes in any orientation on a planar nXnXn triangular grid.

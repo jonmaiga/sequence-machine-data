@@ -2847,6 +2847,60 @@ end
 end A354739.P6185931018414421235
 
 /-!
+# A354741: Triangular array read by rows. T(n,k) is the number of n X n Boolean matrices with row rank k, n >= 0, 0 <= k <= n.
+
+The programs for A354741, there is no canonical definition to state claims against.
+-/
+
+/-! ## A354741.P5225411894124910001
+
+`∏{e}[3^n, A355333(#)]`
+-/
+
+namespace A354741.P5225411894124910001
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n), A355333 (Nat.factorization (f1 n) p)
+
+end
+
+end A354741.P5225411894124910001
+
+/-! ## A354741.P8747294876022159792
+
+`A028310(A355333(n))`
+-/
+
+namespace A354741.P8747294876022159792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A355333 n).toNat
+
+end
+
+end A354741.P8747294876022159792
+
+/-! ## A354741.P8148756582880477594
+
+`A355333(A055648(n))`
+-/
+
+namespace A354741.P8148756582880477594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A355333 (A055648 n).toNat
+
+end
+
+end A354741.P8148756582880477594
+
+/-!
 # A354743: Smallest first term of arithmetic progression of exactly n primes with difference A033188(n).
 
 The programs for A354743, there is no canonical definition to state claims against.
@@ -3316,6 +3370,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A354754.P3821900921712033293
+
+/-!
+# A354755: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest positive number that shares a factor with a(n-1) and the sum a(n) + a(n-1) is distinct from all previous sums a(i) + a(i-1), i=2..n-1.
+
+The programs for A354755, there is no canonical definition to state claims against.
+-/
+
+/-! ## A354755.P11761586840324102138
+
+`A354858(n+1)%A354217(n+1)`
+-/
+
+namespace A354755.P11761586840324102138
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A354858 (n + 1)) (A354217 (n + 1))
+
+end
+
+end A354755.P11761586840324102138
+
+/-! ## A354755.P3002778895137890802
+
+`and(A354858(n+1), A387410(n+1))`
+-/
+
+namespace A354755.P3002778895137890802
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A354858 (n + 1)) (A387410 (n + 1))
+
+end
+
+end A354755.P3002778895137890802
+
+/-! ## A354755.P8758745303684423244
+
+`A096668(A096667(A354858(n+1)))`
+-/
+
+namespace A354755.P8758745303684423244
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A096668 (A096667 (A354858 (n + 1)).toNat).toNat
+
+end
+
+end A354755.P8758745303684423244
+
+/-! ## A354755.P14687055543975845775
+
+`A354858(n+1)+A000007(A053798(n))`
+-/
+
+namespace A354755.P14687055543975845775
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354858 (n + 1) + A000007 (A053798 n).toNat
+
+end
+
+end A354755.P14687055543975845775
+
+/-! ## A354755.P13272024689134712563
+
+`A354858(n+1)+A000007(A106516(n))`
+-/
+
+namespace A354755.P13272024689134712563
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A354858 (n + 1) + A000007 (A106516 n).toNat
+
+end
+
+end A354755.P13272024689134712563
 
 /-!
 # A354757: a(n) = Sum_{k = ceiling(n/2)..n-1} A354169(k).

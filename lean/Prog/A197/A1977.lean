@@ -35,6 +35,7 @@ import Seq.B002.C000
 import Seq.B002.C005
 import Seq.B002.C007
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
 import Seq.B004.C001
@@ -43,6 +44,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B008.C000
+import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
@@ -59,6 +61,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -2126,6 +2129,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A197754.P4616096015906783445
+
+/-!
+# A197756: The Yellow Comma sequence.
+
+The programs for A197756, there is no canonical definition to state claims against.
+-/
+
+/-! ## A197756.P4873790333805811323
+
+`gcd(A028900(A230764(n+1)), A036493(n+11))`
+-/
+
+namespace A197756.P4873790333805811323
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A028900 (A230764 (n + 1)).toNat) (A036493 (n + 11))
+
+end
+
+end A197756.P4873790333805811323
+
+/-! ## A197756.P18249751553535621864
+
+`A028900(A230764(n+1))%A141077(Δ[n²])`
+-/
+
+namespace A197756.P18249751553535621864
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028900 (A230764 (n + 1)).toNat) (A141077 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat)
+
+end
+
+end A197756.P18249751553535621864
+
+/-! ## A197756.P12810320996510048339
+
+`A028900(A230764(n+1)^A062513(3*n+1))`
+-/
+
+namespace A197756.P12810320996510048339
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028900 (SequenceMachineLib.roundAway ((A230764 (n + 1) : ℚ) ^ (A062513 (3 * n + 1) : ℤ))).toNat
+
+end
+
+end A197756.P12810320996510048339
+
+/-! ## A197756.P7602882661901406455
+
+`A008683(A037074(n+1))*A028900(A230764(n+1))`
+-/
+
+namespace A197756.P7602882661901406455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008683 (A037074 (n + 1)).toNat * A028900 (A230764 (n + 1)).toNat
+
+end
+
+end A197756.P7602882661901406455
 
 /-!
 # A197763: Number of nXnXn 0..6 triangular arrays with each element x equal to the number its neighbors equal to 2,5,1,0,0,1,0 for x=0,1,2,3,4,5,6.

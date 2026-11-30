@@ -4637,6 +4637,78 @@ def P2326013452683578111.Spec : Prop :=
 end A088932
 
 /-!
+# A088934: Maximum prime required for the representation of n by a signed sum of squares of distinct primes that has the minimal number of terms A088910(n).
+
+The programs for A088934, there is no canonical definition to state claims against.
+-/
+
+/-! ## A088934.P9780368027509358633
+
+`A089294(A048766(n^3))`
+-/
+
+namespace A088934.P9780368027509358633
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089294 (A048766 (n ^ 3)).toNat
+
+end
+
+end A088934.P9780368027509358633
+
+/-! ## A088934.P17484951466034663867
+
+`A089294(n)*A350529(C(n, 2))`
+-/
+
+namespace A088934.P17484951466034663867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089294 n * A350529 (Nat.choose n 2)
+
+end
+
+end A088934.P17484951466034663867
+
+/-! ## A088934.P15132915080683588696
+
+`∏{p}[A089294(n)^A104324(Δ[n²]), #]`
+-/
+
+namespace A088934.P15132915080683588696
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A089294 n : ℚ) ^ (A104324 ((f2 (n + 1) : ℤ) - (f2 n : ℤ)).toNat : ℤ)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (SequenceMachineLib.roundAway (f1 n)).natAbs, p
+
+end
+
+end A088934.P15132915080683588696
+
+/-! ## A088934.P149036078753950438
+
+`A089294(n)%A337231(n²+(n+1)²)`
+-/
+
+namespace A088934.P149036078753950438
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A089294 n) (A337231 (n ^ 2 + (n + 1) ^ 2))
+
+end
+
+end A088934.P149036078753950438
+
+/-!
 # A088935: Numbers n such that leading digits of 2^n and 5^n are equal.
 
 The programs for A088935, there is no canonical definition to state claims against.
@@ -11168,6 +11240,82 @@ def P6109643174186900520.Spec : Prop :=
   ∀ n, P6109643174186900520.a n = A088982 (n + 1)
 
 end A088982
+
+/-!
+# A088983: Numbers k such that each of the 6 consecutive numbers k through k+5 has exactly two distinct prime factors.
+
+The programs for A088983, there is no canonical definition to state claims against.
+-/
+
+/-! ## A088983.P1250242594657145215
+
+`A045934(char[12]+n+1)`
+-/
+
+namespace A088983.P1250242594657145215
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  12
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045934 ((if ∃ j, f1 j = n then 1 else 0) + n + 1)
+
+end
+
+end A088983.P1250242594657145215
+
+/-! ## A088983.P10875037220341382320
+
+`record[A045934(∏{digits}[n, #]+1)]`
+-/
+
+namespace A088983.P10875037220341382320
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045934 (((SequenceMachineLib.digits10 (f2 n)).map fun (x : ℕ) => x).prod + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A088983.P10875037220341382320
+
+/-! ## A088983.P12563866851728508325
+
+`A045934(n+1)+round((n-5)/17)`
+-/
+
+namespace A088983.P12563866851728508325
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A045934 (n + 1) + SequenceMachineLib.roundAway (((n : ℤ) - 5 : ℚ) / 17)
+
+end
+
+end A088983.P12563866851728508325
+
+/-! ## A088983.P12551058399470203961
+
+`A004151(A045934(n+1))`
+-/
+
+namespace A088983.P12551058399470203961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A045934 (n + 1)).toNat
+
+end
+
+end A088983.P12551058399470203961
 
 /-!
 # A088984: a(n) = (n!!)^2 - n!.

@@ -59,6 +59,8 @@ import Seq.B003.C005
 import Seq.B004.C003
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B007.C000
+import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -76,6 +78,7 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -3172,6 +3175,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A183553.P15689482876286815900
+
+/-!
+# A183554: T(n,k)=Number of nXk 0..2 arrays with each element equal to either the maximum or the minimum of its horizontal and vertical neighbors.
+
+The programs for A183554, there is no canonical definition to state claims against.
+-/
+
+/-! ## A183554.P7864501540335362169
+
+`A176347(A183501(n+1))%A270929(A192869(n+1))`
+-/
+
+namespace A183554.P7864501540335362169
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A176347 (A183501 (n + 1)).toNat) (A270929 (A192869 (n + 1)).toNat)
+
+end
+
+end A183554.P7864501540335362169
 
 /-!
 # A183555: Positions of the records of the positive integers in A179319; a(n) is the first position in A179319 equal to +n.

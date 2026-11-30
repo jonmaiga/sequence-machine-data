@@ -2840,6 +2840,54 @@ def P10148480851242608758.Spec : Prop :=
 end A161522
 
 /-!
+# A161523: Number of reduced words of length n in the Weyl group A_23.
+
+The programs for A161523, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161523.P9955614295583961922
+
+`∑[A010690(A299905(2*n))*A161521(n)]`
+-/
+
+namespace A161523.P9955614295583961922
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010690 (A299905 (2 * n)).toNat * A161521 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161523.P9955614295583961922
+
+/-!
+# A161524: Number of reduced words of length n in the Weyl group A_24.
+
+The programs for A161524, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161524.P13681963244024584052
+
+`∑[A010690(A299905(2*n))*A161523(n)]`
+-/
+
+namespace A161524.P13681963244024584052
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010690 (A299905 (2 * n)).toNat * A161523 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161524.P13681963244024584052
+
+/-!
 # A161525: Number of reduced words of length n in the Weyl group A_25.
 
 The programs for A161525, there is no canonical definition to state claims against.

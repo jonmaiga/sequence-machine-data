@@ -53,6 +53,7 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
@@ -9791,4 +9792,133 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284495.P12171092364374757023
+
+/-!
+# A284499: Expansion of Product_{k>=0} (1 - x^(7*k+1)) in powers of x.
+
+The programs for A284499, there is no canonical definition to state claims against.
+-/
+
+/-! ## A284499.P5459931034805204304
+
+`A284585(A145569(n))%p?[(n+1)²+1]`
+-/
+
+namespace A284499.P5459931034805204304
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (n + 1) ^ 2 + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A284585 (A145569 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A284499.P5459931034805204304
+
+/-! ## A284499.P9488686322063218990
+
+`A284585(A145569(n))^A056926(A134506(n))`
+-/
+
+namespace A284499.P9488686322063218990
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A284585 (A145569 n).toNat : ℚ) ^ (A056926 (A134506 n).toNat : ℤ)
+
+end
+
+end A284499.P9488686322063218990
+
+/-! ## A284499.P16567590156998169805
+
+`A057427(A147552(n+1))*A284585(A145569(n))`
+-/
+
+namespace A284499.P16567590156998169805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A147552 (n + 1)).toNat * A284585 (A145569 n).toNat
+
+end
+
+end A284499.P16567590156998169805
+
+/-! ## A284499.P14165215653539950057
+
+`A284585(A145569(n))%A255748(A081633(n+1))`
+-/
+
+namespace A284499.P14165215653539950057
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A284585 (A145569 n).toNat) (A255748 (A081633 (n + 1)).toNat)
+
+end
+
+end A284499.P14165215653539950057
+
+/-! ## A284499.P15375033553303230729
+
+`A059126(A000290(n)+n)*A284585(A145569(n))`
+-/
+
+namespace A284499.P15375033553303230729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059126 (A000290 n + (n : ℤ)).toNat * A284585 (A145569 n).toNat
+
+end
+
+end A284499.P15375033553303230729
+
+/-! ## A284499.P1572330888915157605
+
+`A284585(A145569(n))^A000034(A143068(n))`
+-/
+
+namespace A284499.P1572330888915157605
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A284585 (A145569 n).toNat : ℚ) ^ (A000034 (A143068 n).toNat : ℤ)
+
+end
+
+end A284499.P1572330888915157605
+
+/-! ## A284499.P3718258240811624374
+
+`A284585(A145569(n))+A154271(A161612(n+1))`
+-/
+
+namespace A284499.P3718258240811624374
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284585 (A145569 n).toNat + A154271 (A161612 (n + 1)).toNat
+
+end
+
+end A284499.P3718258240811624374
+
+/-! ## A284499.P10964023899902657344
+
+`A284585(A145569(n))%A000040(A000123(n))`
+-/
+
+namespace A284499.P10964023899902657344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A284585 (A145569 n).toNat) (A000040 (A000123 n).toNat)
+
+end
+
+end A284499.P10964023899902657344
 

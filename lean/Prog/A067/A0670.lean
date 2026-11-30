@@ -4186,6 +4186,90 @@ end
 end A067031.P10762075953522231667
 
 /-!
+# A067034: Largest k such that A067030(n) = k + reverse(k).
+
+The programs for A067034, there is no canonical definition to state claims against.
+-/
+
+/-! ## A067034.P6028968517051673827
+
+`A338829(A067033(n)%A078845(n))`
+-/
+
+namespace A067034.P6028968517051673827
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338829 (Int.tmod (A067033 n) (A078845 n)).toNat
+
+end
+
+end A067034.P6028968517051673827
+
+/-! ## A067034.P2310596768094450646
+
+`A338829(A067033(n))%p?[A340623(n)]`
+-/
+
+namespace A067034.P2310596768094450646
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340623 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A338829 (A067033 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A067034.P2310596768094450646
+
+/-! ## A067034.P14641258593232752231
+
+`A338829(A067033(n))+A256750(A022091(n))`
+-/
+
+namespace A067034.P14641258593232752231
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338829 (A067033 n).toNat + A256750 (A022091 n).toNat
+
+end
+
+end A067034.P14641258593232752231
+
+/-! ## A067034.P15355734180053773127
+
+`A054977(A000045(n))*A338829(A067033(n))`
+-/
+
+namespace A067034.P15355734180053773127
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A000045 n).toNat * A338829 (A067033 n).toNat
+
+end
+
+end A067034.P15355734180053773127
+
+/-! ## A067034.P4284684257372694071
+
+`A054977(A067033(n)²)*A338829(A067033(n))`
+-/
+
+namespace A067034.P4284684257372694071
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A067033 n ^ 2).toNat * A338829 (A067033 n).toNat
+
+end
+
+end A067034.P4284684257372694071
+
+/-!
 # A067035: n sets a new record for the number of integers k such that n = k + reverse(k).
 
 The programs for A067035, there is no canonical definition to state claims against.

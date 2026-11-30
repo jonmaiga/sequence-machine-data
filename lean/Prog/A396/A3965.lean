@@ -763,6 +763,87 @@ end
 end A396512.P7421424536071762818
 
 /-!
+# A396513: a(n) is the minimum integer k such that rad(k)=rad(k+2n), where rad(x) is the squarefree kernel of x (A007947).
+
+The programs for A396513, there is no canonical definition to state claims against.
+-/
+
+/-! ## A396513.P8312679118816253836
+
+`A065925(2*(n+1))%A059455(A073707(n))`
+-/
+
+namespace A396513.P8312679118816253836
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A065925 (2 * (n + 1))) (A059455 (A073707 n).toNat)
+
+end
+
+end A396513.P8312679118816253836
+
+/-! ## A396513.P9434852715901770548
+
+`A065925(2*(n+1))%A059455(A011971(n))`
+-/
+
+namespace A396513.P9434852715901770548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A065925 (2 * (n + 1))) (A059455 (A011971 n).toNat)
+
+end
+
+end A396513.P9434852715901770548
+
+/-! ## A396513.P6939529727809708277
+
+`lcm(A064284(A400351(n)), A065925(2*(n+1)))`
+-/
+
+namespace A396513.P6939529727809708277
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A064284 (A400351 n).toNat) (A065925 (2 * (n + 1)))
+
+end
+
+end A396513.P6939529727809708277
+
+/-! ## A396513.P14762276692328626803
+
+`A065925(2*n+2)+A010051(A097030(n+1))`
+-/
+
+namespace A396513.P14762276692328626803
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065925 (2 * n + 2) + A010051 (A097030 (n + 1)).toNat
+
+end
+
+end A396513.P14762276692328626803
+
+/-! ## A396513.P16627400091755014741
+
+`A065925(2*(n+1))+val(A379020(n+1), 4)`
+-/
+
+namespace A396513.P16627400091755014741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065925 (2 * (n + 1)) + (SequenceMachineLib.valuation (A379020 (n + 1)).toNat 4 : ℤ)
+
+end
+
+end A396513.P16627400091755014741
+
+/-!
 # A396514: a(n) = Sum_{k=1..n, k does not divide n} gcd(k,n).
 
 The programs for A396514, the canonical program `A396514.P190034944072554770` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396514 has offset 1).

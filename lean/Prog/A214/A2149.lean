@@ -3617,6 +3617,90 @@ end
 end A214942.P9144934060775159129
 
 /-!
+# A214943: T(n,k) = Number of squarefree words of length n in a (k+1)-ary alphabet.
+
+The programs for A214943, there is no canonical definition to state claims against.
+-/
+
+/-! ## A214943.P8534282538396269199
+
+`A215190(A151764(n+1))`
+-/
+
+namespace A214943.P8534282538396269199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215190 (A151764 (n + 1)).toNat
+
+end
+
+end A214943.P8534282538396269199
+
+/-! ## A214943.P6150075184599958803
+
+`A215190(n+1)%record[A215239(n)]`
+-/
+
+namespace A214943.P6150075184599958803
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215239 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A215190 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A214943.P6150075184599958803
+
+/-! ## A214943.P768007879909046948
+
+`A215190(n+1)+A000007(A000031(n))`
+-/
+
+namespace A214943.P768007879909046948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215190 (n + 1) + A000007 (A000031 n).toNat
+
+end
+
+end A214943.P768007879909046948
+
+/-! ## A214943.P14209958315253080179
+
+`A215190(n+1)+A000007(A001383(n))`
+-/
+
+namespace A214943.P14209958315253080179
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215190 (n + 1) + A000007 (A001383 n).toNat
+
+end
+
+end A214943.P14209958315253080179
+
+/-! ## A214943.P14736406860984146992
+
+`A215190(n+1)+A000007(A003242(n))`
+-/
+
+namespace A214943.P14736406860984146992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215190 (n + 1) + A000007 (A003242 n).toNat
+
+end
+
+end A214943.P14736406860984146992
+
+/-!
 # A214944: Number of squarefree words of length 5 in an (n+1)-ary alphabet.
 
 The programs for A214944, the canonical program `A214944.P11267327677457747790` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214944 has offset 1).

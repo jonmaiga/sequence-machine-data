@@ -3556,6 +3556,57 @@ end
 end A295530.P16671962661348560068
 
 /-!
+# A295531: T(n,k)=Number of nXk 0..1 arrays with each 1 horizontally or vertically adjacent to 1, 2 or 4 1s.
+
+The programs for A295531, there is no canonical definition to state claims against.
+-/
+
+/-! ## A295531.P14439513241566697710
+
+`A118759(A295040(n+1))`
+-/
+
+namespace A295531.P14439513241566697710
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A295040 (n + 1)).toNat
+
+end
+
+end A295531.P14439513241566697710
+
+/-! ## A295531.P11051081973618562310
+
+`A295040(A004896(n+2))`
+-/
+
+namespace A295531.P11051081973618562310
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295040 (A004896 (n + 2)).toNat
+
+end
+
+end A295531.P11051081973618562310
+
+/-! ## A295531.P8562796379388069255
+
+`A000194(A295040(n+1)²)`
+-/
+
+namespace A295531.P8562796379388069255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A295040 (n + 1) ^ 2).toNat
+
+end
+
+end A295531.P8562796379388069255
+
+/-!
 # A295533: G.f. A(x) satisfies: A(x) = 1 + x*A(x)^3 - x^2/A(x)^7.
 
 The programs for A295533, there is no canonical definition to state claims against.
@@ -7026,6 +7077,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A295576.P12491719279684972661
+
+/-!
+# A295577: a(1)=1; thereafter, a(n+1) = Sum_{d divides n} (n!/(d!*(n/d)!))*a(d).
+
+The programs for A295577, there is no canonical definition to state claims against.
+-/
+
+/-! ## A295577.P13976170654486694997
+
+`A092986(A010785(n+1))`
+-/
+
+namespace A295577.P13976170654486694997
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092986 (A010785 (n + 1)).toNat
+
+end
+
+end A295577.P13976170654486694997
+
+/-! ## A295577.P6295444435939792647
+
+`A028310(A092986(n+1))`
+-/
+
+namespace A295577.P6295444435939792647
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A092986 (n + 1)).toNat
+
+end
+
+end A295577.P6295444435939792647
+
+/-! ## A295577.P948219013935982921
+
+`A289207(A092986(n+1)+2)`
+-/
+
+namespace A295577.P948219013935982921
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A092986 (n + 1) + 2).toNat
+
+end
+
+end A295577.P948219013935982921
 
 /-!
 # A295580: Number of length-n "minimal good sequence" in the sense of Cavenagh et al. (2006).

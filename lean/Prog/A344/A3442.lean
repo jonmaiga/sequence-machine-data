@@ -20,6 +20,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -29,6 +30,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
@@ -47,6 +49,7 @@ import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
+import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
@@ -85,7 +88,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -3076,6 +3078,87 @@ def P17236174734237597449.Spec : Prop :=
 end A344236
 
 /-!
+# A344237: Numbers that are the sum of five fourth powers in exactly two ways.
+
+The programs for A344237, there is no canonical definition to state claims against.
+-/
+
+/-! ## A344237.P13042197952058847906
+
+`A344238(A247064(n+1))%A186881(A025747(n))`
+-/
+
+namespace A344237.P13042197952058847906
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A344238 (A247064 (n + 1)).toNat) (A186881 (A025747 n).toNat)
+
+end
+
+end A344237.P13042197952058847906
+
+/-! ## A344237.P17001187092587624840
+
+`A052126(A142327(n+1))*A344238(A247064(n+1))`
+-/
+
+namespace A344237.P17001187092587624840
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052126 (A142327 (n + 1)).toNat * A344238 (A247064 (n + 1)).toNat
+
+end
+
+end A344237.P17001187092587624840
+
+/-! ## A344237.P14127961612160428976
+
+`A052126(A142328(n+1))*A344238(A247064(n+1))`
+-/
+
+namespace A344237.P14127961612160428976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052126 (A142328 (n + 1)).toNat * A344238 (A247064 (n + 1)).toNat
+
+end
+
+end A344237.P14127961612160428976
+
+/-! ## A344237.P2244138706550773054
+
+`A344238(A247064(n+1))+A216279(A060649(2*n+1))`
+-/
+
+namespace A344237.P2244138706550773054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344238 (A247064 (n + 1)).toNat + A216279 (A060649 (2 * n + 1)).toNat
+
+end
+
+end A344237.P2244138706550773054
+
+/-! ## A344237.P4197430073786210356
+
+`A052126(A215799(n+1))+A344238(A247064(n+1))-1`
+-/
+
+namespace A344237.P4197430073786210356
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052126 (A215799 (n + 1)).toNat + (A344238 (A247064 (n + 1)).toNat - 1)
+
+end
+
+end A344237.P4197430073786210356
+
+/-!
 # A344238: Numbers that are the sum of five fourth powers in two or more ways.
 
 The programs for A344238, there is no canonical definition to state claims against.
@@ -3741,6 +3824,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A344254.P3770780380028476474
+
+/-!
+# A344255: Number of partitions of n into 8 semiprime parts.
+
+The programs for A344255, there is no canonical definition to state claims against.
+-/
+
+/-! ## A344255.P12506611956261638153
+
+`A184964(A056191(n+1))+A028904(A344257(n))`
+-/
+
+namespace A344255.P12506611956261638153
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A184964 (A056191 (n + 1)).toNat + A028904 (A344257 (n + 40)).toNat
+
+end
+
+end A344255.P12506611956261638153
+
+/-! ## A344255.P14727553397768424486
+
+`A028904(A344257(n))^A001222(A000043(n+4))`
+-/
+
+namespace A344255.P14727553397768424486
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A028904 (A344257 (n + 40)).toNat : ℚ) ^ (A001222 (A000043 (n + 4)).toNat : ℤ)
+
+end
+
+end A344255.P14727553397768424486
+
+/-! ## A344255.P6964431892627032903
+
+`A000035(A195146(2*n+1))*A028904(A344257(n))`
+-/
+
+namespace A344255.P6964431892627032903
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A195146 (2 * n + 1)).toNat * A028904 (A344257 (n + 40)).toNat
+
+end
+
+end A344255.P6964431892627032903
+
+/-! ## A344255.P4440304606470305101
+
+`A028904(A344257(n)%A000043(2*(n+2)))`
+-/
+
+namespace A344255.P4440304606470305101
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028904 (Int.tmod (A344257 (n + 40)) (A000043 (2 * (n + 2)))).toNat
+
+end
+
+end A344255.P4440304606470305101
+
+/-! ## A344255.P7302489503113834488
+
+`A028904(A344257(n))+A011738(A058343(n))`
+-/
+
+namespace A344255.P7302489503113834488
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028904 (A344257 (n + 40)).toNat + A011738 (A058343 n).toNat
+
+end
+
+end A344255.P7302489503113834488
 
 /-!
 # A344256: Number of partitions of n into 9 semiprime parts.

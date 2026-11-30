@@ -91,6 +91,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -101,6 +102,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5497,6 +5499,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A157926.P1020383811658770055
+
+/-!
+# A157927: Joint-rank array of the numbers i^2+j^2, where i>=0, j>=0.
+
+The programs for A157927, there is no canonical definition to state claims against.
+-/
+
+/-! ## A157927.P3884674226450690282
+
+`A323621(n)+A111332(n)!`
+-/
+
+namespace A157927.P3884674226450690282
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323621 n + (Nat.factorial (A111332 n).toNat : ℤ)
+
+end
+
+end A157927.P3884674226450690282
+
+/-! ## A157927.P845860289528237537
+
+`(A323621(n)+1)%A116020(2*(n+1))`
+-/
+
+namespace A157927.P845860289528237537
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A323621 n + 1) (A116020 (2 * (n + 1)))
+
+end
+
+end A157927.P845860289528237537
+
+/-! ## A157927.P3986919925180374103
+
+`A323621(n)%A205647(2*(n+2))+1`
+-/
+
+namespace A157927.P3986919925180374103
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A323621 n) (A205647 (2 * (n + 2))) + 1
+
+end
+
+end A157927.P3986919925180374103
+
+/-! ## A157927.P15854353365765566110
+
+`A323621(n)+A010684(A007531(n))`
+-/
+
+namespace A157927.P15854353365765566110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323621 n + A010684 (A007531 n).toNat
+
+end
+
+end A157927.P15854353365765566110
+
+/-! ## A157927.P1300973932722939742
+
+`A323621(n)+A069288(A088415(n+1))`
+-/
+
+namespace A157927.P1300973932722939742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323621 n + A069288 (A088415 (n + 1)).toNat
+
+end
+
+end A157927.P1300973932722939742
 
 /-!
 # A157928: a(n) = 0 if n < 2, = 1 otherwise.

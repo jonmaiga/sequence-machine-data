@@ -99,6 +99,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -573,6 +574,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A093106.P1922961827917159647
+
+/-!
+# A093109: Numbers n such that the Zsigmondy number Zs(n,5,1) differs from the n-th cyclotomic polynomial evaluated at 5.
+
+The programs for A093109, there is no canonical definition to state claims against.
+-/
+
+/-! ## A093109.P1690431713282044333
+
+`A351870(2*A045583(n+1))`
+-/
+
+namespace A093109.P1690431713282044333
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351870 (2 * A045583 (n + 1)).toNat
+
+end
+
+end A093109.P1690431713282044333
+
+/-! ## A093109.P17099974781274862188
+
+`gcd(2, A358886(n+1))*A045583(n+1)`
+-/
+
+namespace A093109.P17099974781274862188
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Int.gcd 2 (A358886 (n + 1)) : ℤ) * A045583 (n + 1)
+
+end
+
+end A093109.P17099974781274862188
+
+/-! ## A093109.P3533347342772179886
+
+`2*A045583(n+1)%A332336(2*(n+1))`
+-/
+
+namespace A093109.P3533347342772179886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * Int.tmod (A045583 (n + 1)) (A332336 (2 * (n + 1)))
+
+end
+
+end A093109.P3533347342772179886
+
+/-! ## A093109.P14673478269027136954
+
+`A000005(A045535(n))*A045583(n+1)`
+-/
+
+namespace A093109.P14673478269027136954
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A045535 n).toNat * A045583 (n + 1)
+
+end
+
+end A093109.P14673478269027136954
+
+/-! ## A093109.P7740952853313519479
+
+`A000005(A171434(n+1))*A045583(n+1)`
+-/
+
+namespace A093109.P7740952853313519479
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A171434 (n + 1)).toNat * A045583 (n + 1)
+
+end
+
+end A093109.P7740952853313519479
 
 /-!
 # A093110: Numbers that can be written as a sum of three elements from A051912.

@@ -61,6 +61,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -112,6 +113,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -3711,6 +3713,90 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A143123.P9457853556501784439
+
+/-!
+# A143124: Triangle read by rows: T(n,k) = Sum_{j=k..n} A001462(j), 1<=k<=n, A001462 = Golomb's sequence.
+
+The programs for A143124, there is no canonical definition to state claims against.
+-/
+
+/-! ## A143124.P11474261760723427066
+
+`A005041(A213500(n+1)%A062241(n))`
+-/
+
+namespace A143124.P11474261760723427066
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005041 (Int.tmod (A213500 (n + 1)) (A062241 n)).toNat
+
+end
+
+end A143124.P11474261760723427066
+
+/-! ## A143124.P4139666685152186064
+
+`A080686(A205400(n+1)%A062241(n))`
+-/
+
+namespace A143124.P4139666685152186064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080686 (Int.tmod (A205400 (n + 1)) (A062241 n)).toNat
+
+end
+
+end A143124.P4139666685152186064
+
+/-! ## A143124.P16915615649032516681
+
+`A005041(A213500(n+1))%∑[A030545(n)]`
+-/
+
+namespace A143124.P16915615649032516681
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030545 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A005041 (A213500 (n + 1)).toNat) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A143124.P16915615649032516681
+
+/-! ## A143124.P15781485115806769472
+
+`A080686(A205400(n+1))%A106429(n+1)`
+-/
+
+namespace A143124.P15781485115806769472
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A080686 (A205400 (n + 1)).toNat) (A106429 (n + 1))
+
+end
+
+end A143124.P15781485115806769472
+
+/-! ## A143124.P4432819944249398234
+
+`A000045(A008651(n)^12+1)*A005041(A213500(n+1))`
+-/
+
+namespace A143124.P4432819944249398234
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000045 (A008651 n ^ 12 + 1).toNat * A005041 (A213500 (n + 1)).toNat
+
+end
+
+end A143124.P4432819944249398234
 
 /-!
 # A143125: a(n) = Sum {j=1..n} j*A001462(j).

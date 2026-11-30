@@ -8849,6 +8849,57 @@ end
 end A322472.P9644810144324062677
 
 /-!
+# A322474: Primes that are not base-10 deletable primes (written in base 10).
+
+The programs for A322474, there is no canonical definition to state claims against.
+-/
+
+/-! ## A322474.P14698000582920767594
+
+`A336835(A109613(n))+A081027(n+1)`
+-/
+
+namespace A322474.P14698000582920767594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336835 (A109613 n).toNat + A081027 (n + 1)
+
+end
+
+end A322474.P14698000582920767594
+
+/-! ## A322474.P10191524163699394385
+
+`A081027(n+1)%A001358(A023689(n+1))`
+-/
+
+namespace A322474.P10191524163699394385
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A081027 (n + 1)) (A001358 (A023689 (n + 1)).toNat)
+
+end
+
+end A322474.P10191524163699394385
+
+/-! ## A322474.P1673647414408677540
+
+`A271517(A001222(3*n+4))+A081027(n+1)`
+-/
+
+namespace A322474.P1673647414408677540
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A271517 (A001222 (3 * n + 4)).toNat + A081027 (n + 1)
+
+end
+
+end A322474.P1673647414408677540
+
+/-!
 # A322475: Base-11 deletable primes (written in base 10).
 
 The programs for A322475, there is no canonical definition to state claims against.

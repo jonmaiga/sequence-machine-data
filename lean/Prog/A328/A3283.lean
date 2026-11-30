@@ -8134,6 +8134,46 @@ end
 end A328369.P6192002983455298733
 
 /-!
+# A328370: Quasi-amicable pairs.
+
+The programs for A328370, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328370.P5166813887441238721
+
+`A005276(A146941(n+1))%A061395(2*A126721(n+1))`
+-/
+
+namespace A328370.P5166813887441238721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A005276 (A146941 (n + 1)).toNat) (A061395 (2 * A126721 (n + 1)).toNat)
+
+end
+
+end A328370.P5166813887441238721
+
+/-! ## A328370.P15804243002580517745
+
+`A005276(comp[A333596(3*n+2)+5]+1)`
+-/
+
+namespace A328370.P15804243002580517745
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333596 (3 * n + 2) + 5
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005276 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n + 1)
+
+end
+
+end A328370.P15804243002580517745
+
+/-!
 # A328372: Expansion of Sum_{k>=1} x^(k^2) / (1 - x^(2*k^2)).
 
 The programs for A328372, the canonical program `A328372.P4244838605367057205` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328372 has offset 1).

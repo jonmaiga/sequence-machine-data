@@ -2204,6 +2204,27 @@ end
 end A193516.P15438968799341410574
 
 /-!
+# A193517: T(n,k) = number of ways to place any number of 5X1 tiles of k distinguishable colors into an nX1 grid.
+
+The programs for A193517, there is no canonical definition to state claims against.
+-/
+
+/-! ## A193517.P17375880922674371514
+
+`A373717(A057428(n)+n)%A048290(n+4)`
+-/
+
+namespace A193517.P17375880922674371514
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A373717 (A057428 n + (n : ℤ)).toNat) (A048290 (n + 4))
+
+end
+
+end A193517.P17375880922674371514
+
+/-!
 # A193518: T(n,k) = number of ways to place any number of 6X1 tiles of k distinguishable colors into an nX1 grid.
 
 The programs for A193518, there is no canonical definition to state claims against.

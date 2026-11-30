@@ -106,6 +106,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -2591,6 +2592,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A373627.P12564856015149652672
+
+/-!
+# A373628: Triangle read by rows: T(n,k) is the number of occurrences of the periodic substring (0011)^k in the periodic string (000111)^n.
+
+The programs for A373628, there is no canonical definition to state claims against.
+-/
+
+/-! ## A373628.P1221272548998982752
+
+`A000027(C(A080292(n), A084938(n)))`
+-/
+
+namespace A373628.P1221272548998982752
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (Nat.choose (A080292 n).toNat (A084938 n).toNat)
+
+end
+
+end A373628.P1221272548998982752
+
+/-! ## A373628.P11467030880474722067
+
+`A065639(C(A080292(n), A084938(n)))`
+-/
+
+namespace A373628.P11467030880474722067
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065639 (Nat.choose (A080292 n).toNat (A084938 n).toNat)
+
+end
+
+end A373628.P11467030880474722067
 
 /-!
 # A373629: a(n) = sum of all numbers whose binary expansion is n bits long, starts and ends with a 1 bit, and contains no 00 bit pairs.

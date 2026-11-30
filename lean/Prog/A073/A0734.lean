@@ -8399,6 +8399,12 @@ namespace A073481
 def P17634588073294149070.Spec : Prop :=
   ∀ n, P17634588073294149070.a n = A073481 (n + 1)
 
+theorem P17634588073294149070.correct : P17634588073294149070.Spec := by
+  intro n
+  simp only [A073481, Nat.add_sub_cancel, A073481.P17634588073294149070.a, A073481.P14382759356375307791.a, A005117, A005117.P8954503998193661401.f1, A005117.P8954503998193661401.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A073482, A073482.P3442386469960361362.a, A115013, A115013.P17592408718051028075.a, A006530, A006530.P7497384957521200611.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A073481
 
 /-! ## A073481.P7555004276883017453
@@ -8670,6 +8676,12 @@ namespace A073482
 /-- `A115013(n+1)+A073481(n+1)` -/
 def P12865904958690157026.Spec : Prop :=
   ∀ n, P12865904958690157026.a n = A073482 (n + 1)
+
+theorem P12865904958690157026.correct : P12865904958690157026.Spec := by
+  intro n
+  simp only [A073482, Nat.add_sub_cancel, A073482.P12865904958690157026.a, A073482.P3442386469960361362.a, A005117, A005117.P8954503998193661401.f1, A005117.P8954503998193661401.a, A006530, A006530.P7497384957521200611.a, A073481, A073481.P14382759356375307791.a, A115013, A115013.P17592408718051028075.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A073482
 
@@ -13320,6 +13332,72 @@ def P14192830874061310532.Spec : Prop :=
   ∀ n, (P14192830874061310532.a n : ℤ) = A073494 (n + 1)
 
 end A073494
+
+/-!
+# A073495: Numbers having exactly three prime gaps in their factorization.
+
+The programs for A073495, there is no canonical definition to state claims against.
+-/
+
+/-! ## A073495.P9680439115075001256
+
+`A073489(A032551(n+1)+1)`
+-/
+
+namespace A073495.P9680439115075001256
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073489 (A032551 (n + 1) + 1).toNat
+
+end
+
+end A073495.P9680439115075001256
+
+/-! ## A073495.P7572628334729543818
+
+`A057427(n!)*A073489(n+1)`
+-/
+
+namespace A073495.P7572628334729543818
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (Nat.factorial n) * A073489 (n + 1)
+
+end
+
+end A073495.P7572628334729543818
+
+/-! ## A073495.P15074569456036794777
+
+`A073489(n+1)^A347175(n+1)`
+-/
+
+namespace A073495.P15074569456036794777
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A073489 (n + 1) : ℚ) ^ (A347175 (n + 1) : ℤ)
+
+end
+
+end A073495.P15074569456036794777
+
+/-! ## A073495.P10766165325528370874
+
+`A073489(n+1)%A073519(n+2)`
+-/
+
+namespace A073495.P10766165325528370874
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A073489 (n + 1)) (A073519 (n + 2))
+
+end
+
+end A073495.P10766165325528370874
 
 /-!
 # A073496: Expansion of (3 + 2*x + 3*x^2)/(1 + x + 3*x^2 - x^3).

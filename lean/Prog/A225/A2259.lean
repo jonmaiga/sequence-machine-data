@@ -547,6 +547,42 @@ def P11421574400900634888.Spec : Prop :=
 end A225901
 
 /-!
+# A225904: Numerator of Sum_{k=1..n} 1/L(k) where L(n) is the n-th Lucas number (A000204).
+
+The programs for A225904, there is no canonical definition to state claims against.
+-/
+
+/-! ## A225904.P15494871495389250576
+
+`A000026(A203010(n+1)/A009194(n+1))`
+-/
+
+namespace A225904.P15494871495389250576
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000026 (SequenceMachineLib.roundAway ((A203010 (n + 1) : ℚ) / (A009194 (n + 1) : ℚ))).toNat
+
+end
+
+end A225904.P15494871495389250576
+
+/-! ## A225904.P3508763858074331983
+
+`A225891(A203010(n+1)/A009194(n+1))`
+-/
+
+namespace A225904.P3508763858074331983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225891 (SequenceMachineLib.roundAway ((A203010 (n + 1) : ℚ) / (A009194 (n + 1) : ℚ))).toNat
+
+end
+
+end A225904.P3508763858074331983
+
+/-!
 # A225905: Denominator of Sum_{k=1..n} 1/L(k) where L(n) is the n-th Lucas number (A000204).
 
 The programs for A225905, there is no canonical definition to state claims against.

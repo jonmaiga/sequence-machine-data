@@ -3680,6 +3680,87 @@ end
 end A119320.P185421071237219322
 
 /-!
+# A119321: Hypotenuse of primitive Pythagorean triangles sorted on inradius (A020888), then on hypotenuse.
+
+The programs for A119321, there is no canonical definition to state claims against.
+-/
+
+/-! ## A119321.P8660577131368934662
+
+`A196394(n+1)-(A196393(n+1)+A185284(A198321(n)))`
+-/
+
+namespace A119321.P8660577131368934662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196394 (n + 1) - (A196393 (n + 1) + A185284 (A198321 n).toNat)
+
+end
+
+end A119321.P8660577131368934662
+
+/-! ## A119321.P2367969299995673782
+
+`A196394(n+1)-A196393(n+1)/A356157(A220220(n+1))`
+-/
+
+namespace A119321.P2367969299995673782
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A196394 (n + 1) : ℚ) - (A196393 (n + 1) : ℚ) / (A356157 (A220220 (n + 1)).toNat : ℚ)
+
+end
+
+end A119321.P2367969299995673782
+
+/-! ## A119321.P12830823067498786888
+
+`A196394(n+1)-A196393(n+1)/A204127(A335412(n+3))`
+-/
+
+namespace A119321.P12830823067498786888
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A196394 (n + 1) : ℚ) - (A196393 (n + 1) : ℚ) / (A204127 (A335412 (n + 3)).toNat : ℚ)
+
+end
+
+end A119321.P12830823067498786888
+
+/-! ## A119321.P11865357972114987525
+
+`A196394(n+1)-A196393(n+1)%A001844(A304489(n+1))`
+-/
+
+namespace A119321.P11865357972114987525
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196394 (n + 1) - Int.tmod (A196393 (n + 1)) (A001844 (A304489 (n + 1)).toNat)
+
+end
+
+end A119321.P11865357972114987525
+
+/-! ## A119321.P17934949989008001421
+
+`A196394(n+1)-A196393(n+1)%A196372(2*n+3)`
+-/
+
+namespace A119321.P17934949989008001421
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A196394 (n + 1) - Int.tmod (A196393 (n + 1)) (A196372 (2 * n + 3))
+
+end
+
+end A119321.P17934949989008001421
+
+/-!
 # A119322: Inradius of primitive Pythagorean triangles sorted on hypotenuse (A020882), then on inradius.
 
 The programs for A119322, there is no canonical definition to state claims against.

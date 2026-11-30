@@ -12,6 +12,7 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
@@ -104,6 +105,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -174,6 +176,78 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273102.P5418609279629647463
+
+/-!
+# A273103: Sum of the elements of the difference triangle of the divisors of n (including the divisors of n).
+
+The programs for A273103, there is no canonical definition to state claims against.
+-/
+
+/-! ## A273103.P8082330571047347671
+
+`A187215(A122201(∑[n+1]))`
+-/
+
+namespace A273103.P8082330571047347671
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187215 (A122201 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A273103.P8082330571047347671
+
+/-! ## A273103.P7648242924131365092
+
+`A187215(n+1)%A372614(n)`
+-/
+
+namespace A273103.P7648242924131365092
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A187215 (n + 1)) (A372614 n)
+
+end
+
+end A273103.P7648242924131365092
+
+/-! ## A273103.P8073908446814727514
+
+`A111603(∑[n+1])*A187215(n+1)`
+-/
+
+namespace A273103.P8073908446814727514
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111603 (∑ j ∈ Finset.range (n + 1), f1 j) * A187215 (n + 1)
+
+end
+
+end A273103.P8073908446814727514
+
+/-! ## A273103.P3761767840033564006
+
+`A187215(n+1)+A007814(A006977(n))`
+-/
+
+namespace A273103.P3761767840033564006
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A187215 (n + 1) + A007814 (A006977 n).toNat
+
+end
+
+end A273103.P3761767840033564006
 
 /-!
 # A273104: Absolute difference table of the divisors of the positive integers.
@@ -3738,6 +3812,147 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273135.P18239806391858327490
+
+/-!
+# A273136: Difference table of the divisors of the positive integers (with every table read by columns).
+
+The programs for A273136, there is no canonical definition to state claims against.
+-/
+
+/-! ## A273136.P5385039420345812809
+
+`A273137(A151933(n)+1+n)`
+-/
+
+namespace A273136.P5385039420345812809
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273137 (A151933 n + 1 + (n : ℤ)).toNat
+
+end
+
+end A273136.P5385039420345812809
+
+/-! ## A273136.P15221845359657666883
+
+`A273137(1+n)+A000038(A064861(n))`
+-/
+
+namespace A273136.P15221845359657666883
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273137 (1 + n) + A000038 (A064861 n).toNat
+
+end
+
+end A273136.P15221845359657666883
+
+/-! ## A273136.P8660319700892515527
+
+`A273137(n+1)+A000007(A088296(n+1))`
+-/
+
+namespace A273136.P8660319700892515527
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273137 (n + 1) + A000007 (A088296 (n + 1)).toNat
+
+end
+
+end A273136.P8660319700892515527
+
+/-! ## A273136.P2289967606180294600
+
+`A273137(n+1)+A000007(A096669(n+1))`
+-/
+
+namespace A273136.P2289967606180294600
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273137 (n + 1) + A000007 (A096669 (n + 1)).toNat
+
+end
+
+end A273136.P2289967606180294600
+
+/-! ## A273136.P17186780462610306293
+
+`A054977(A247935(n+2))*A273137(n+1)`
+-/
+
+namespace A273136.P17186780462610306293
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A247935 (n + 2)).toNat * A273137 (n + 1)
+
+end
+
+end A273136.P17186780462610306293
+
+/-! ## A273136.P730817788668915927
+
+`A273137(n+1)^A227690(A325249(n+1))`
+-/
+
+namespace A273136.P730817788668915927
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A273137 (n + 1) : ℚ) ^ (A227690 (A325249 (n + 1)).toNat : ℤ)
+
+end
+
+end A273136.P730817788668915927
+
+/-! ## A273136.P7789515931458639950
+
+`lcm(A008683(A119653(n+1)), A273137(n+1))`
+-/
+
+namespace A273136.P7789515931458639950
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A008683 (A119653 (n + 1)).toNat) (A273137 (n + 1))
+
+end
+
+end A273136.P7789515931458639950
+
+/-! ## A273136.P1276445738603028250
+
+`A273137(n+1)%A002189(n)`
+-/
+
+namespace A273136.P1276445738603028250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A273137 (n + 1)) (A002189 n)
+
+end
+
+end A273136.P1276445738603028250
+
+/-! ## A273136.P4918597002141348392
+
+`A008683(A090076(n+1))*A273137(n+1)`
+-/
+
+namespace A273136.P4918597002141348392
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008683 (A090076 (n + 1)).toNat * A273137 (n + 1)
+
+end
+
+end A273136.P4918597002141348392
 
 /-!
 # A273137: Absolute difference table of the divisors of the positive integers (with every table read by columns).

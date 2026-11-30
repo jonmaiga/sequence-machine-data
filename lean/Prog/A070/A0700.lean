@@ -2925,6 +2925,46 @@ end
 end A070016.P13161837466819900710
 
 /-!
+# A070018: a(n) = smallest prime p = prime(k) such that gcd( prime(k+1) - prime(k), prime(k+2) - prime(k+1) ) = 2n.
+
+The programs for A070018, there is no canonical definition to state claims against.
+-/
+
+/-! ## A070018.P11960900323771937734
+
+`A054682(n+1)+char[37]`
+-/
+
+namespace A070018.P11960900323771937734
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  37
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054682 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A070018.P11960900323771937734
+
+/-! ## A070018.P12772442374423681174
+
+`A054682(A318892(n+1))`
+-/
+
+namespace A070018.P12772442374423681174
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054682 (A318892 (n + 1)).toNat
+
+end
+
+end A070018.P12772442374423681174
+
+/-!
 # A070020: At these values of k the first, 2nd and 3rd cyclotomic polynomials all give prime numbers.
 
 The programs for A070020, there is no canonical definition to state claims against.

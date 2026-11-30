@@ -75,6 +75,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C015
@@ -4827,6 +4828,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218277.P9785939757385828487
+
+/-!
+# A218279: Let (p(n), p(n)+2) be the n-th twin prime pair. a(n) is the smallest k, such that there is only one prime in the interval (k*p(n), k*(p(n)+2)), or a(n)=0, if there is no such k.
+
+The programs for A218279, there is no canonical definition to state claims against.
+-/
+
+/-! ## A218279.P11487883248205335240
+
+`A182812(A209936(n+1))%A062383(A089089(n+5))`
+-/
+
+namespace A218279.P11487883248205335240
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A182812 (A209936 (n + 1)).toNat) (A062383 (A089089 (n + 5)).toNat)
+
+end
+
+end A218279.P11487883248205335240
 
 /-!
 # A218280: Hilltop maps: number of n X n binary arrays indicating the locations of corresponding elements not exceeded by any horizontal or vertical neighbor in a random 0..4 n X n array.

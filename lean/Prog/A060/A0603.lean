@@ -11766,6 +11766,27 @@ end
 end A060385.P12420516275976434869
 
 /-!
+# A060386: In base ten, we try to get the digits 0,1,2,3,...,9,0,1,2,3,... in order only using primes and each time choosing the smallest prime that will give the desired digit.
+
+The programs for A060386, there is no canonical definition to state claims against.
+-/
+
+/-! ## A060386.P6624866375465630443
+
+`A062584(A010879(n)*A060398(3*(n+1)))`
+-/
+
+namespace A060386.P6624866375465630443
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062584 (A010879 n * A060398 (3 * (n + 1))).toNat
+
+end
+
+end A060386.P6624866375465630443
+
+/-!
 # A060387: Numbers k such that x^4 + y^4 = k * z^4 is solvable in nonzero integers x,y,z.
 
 The programs for A060387, there is no canonical definition to state claims against.

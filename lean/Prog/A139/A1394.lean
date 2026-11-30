@@ -7698,6 +7698,27 @@ def P10177561243610392401.Spec : Prop :=
 end A139483
 
 /-!
+# A139484: Indices of Mersenne primes among primes of the form 24k + 7 (A107006).
+
+The programs for A139484, there is no canonical definition to state claims against.
+-/
+
+/-! ## A139484.P1744519311198595097
+
+`A028310(A115981(3*n)+A035205(n+1))`
+-/
+
+namespace A139484.P1744519311198595097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A115981 (3 * n) + A035205 (n + 1)).toNat
+
+end
+
+end A139484.P1744519311198595097
+
+/-!
 # A139485: a(1)=1. For m >= 0 and 1 <= k <= 2^m, a(2^m +k) = a(k) + Sum_{j=1..2^m} a(j).
 
 The programs for A139485, there is no canonical definition to state claims against.

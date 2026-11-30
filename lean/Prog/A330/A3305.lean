@@ -93,6 +93,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -9586,6 +9587,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A330583.P15874754346837409741
+
+/-!
+# A330584: The orders, with repetition, of the non-cyclic finite simple groups that are subquotients of the automorphism groups of sublattices of the Leech lattice.
+
+The programs for A330584, there is no canonical definition to state claims against.
+-/
+
+/-! ## A330584.P3188381178696721768
+
+`lcm(A260651(n+2), A330586(n+1))`
+-/
+
+namespace A330584.P3188381178696721768
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A260651 (n + 2)) (A330586 (n + 1))
+
+end
+
+end A330584.P3188381178696721768
+
+/-! ## A330584.P6536635226397055721
+
+`A330586(n+1)%A296025(n+1)²`
+-/
+
+namespace A330584.P6536635226397055721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A330586 (n + 1)) (A296025 (n + 1) ^ 2)
+
+end
+
+end A330584.P6536635226397055721
+
+/-! ## A330584.P2966021702927023839
+
+`A330586(n+1)+A330598(n+1)%2`
+-/
+
+namespace A330584.P2966021702927023839
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330586 (n + 1) + Int.tmod (A330598 (n + 1)) 2
+
+end
+
+end A330584.P2966021702927023839
+
+/-! ## A330584.P3619442253670322066
+
+`A330586(n+1)+A185284(A185284(n))`
+-/
+
+namespace A330584.P3619442253670322066
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330586 (n + 1) + A185284 (A185284 n).toNat
+
+end
+
+end A330584.P3619442253670322066
+
+/-! ## A330584.P3009716807148141727
+
+`A330586(n+1)+A000035(A231108(n+1))`
+-/
+
+namespace A330584.P3009716807148141727
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330586 (n + 1) + A000035 (A231108 (n + 1)).toNat
+
+end
+
+end A330584.P3009716807148141727
 
 /-!
 # A330585: The orders, with repetition, of the non-cyclic finite simple groups that are subquotients of the sporadic finite simple groups.

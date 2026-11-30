@@ -3409,6 +3409,93 @@ end
 end A122645.P6052039145102471619
 
 /-!
+# A122646: phi(n)_n where phi() = A000010.
+
+The programs for A122646, there is no canonical definition to state claims against.
+-/
+
+/-! ## A122646.P4016892540277956145
+
+`A058183(((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1])%A076907(n+1))`
+-/
+
+namespace A122646.P4016892540277956145
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058183 (Int.tmod (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ))) (A076907 (n + 1))).toNat
+
+end
+
+end A122646.P4016892540277956145
+
+/-! ## A122646.P18083513546113796384
+
+`A225580((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1])%A073350(2*n+1)`
+-/
+
+namespace A122646.P18083513546113796384
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A225580 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ))).toNat) (A073350 (2 * n + 1))
+
+end
+
+end A122646.P18083513546113796384
+
+/-! ## A122646.P16643670998932387392
+
+`A058183((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1])%A018936(2*(n+2))`
+-/
+
+namespace A122646.P16643670998932387392
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A058183 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / ((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) * ((∏ p ∈ Nat.primeFactors (f2 n), ((p : ℤ) - 1) : ℤ) : ℚ))).toNat) (A018936 (2 * (n + 2)))
+
+end
+
+end A122646.P16643670998932387392
+
+/-! ## A122646.P17175254580381554055
+
+`A225580(Δ[A002088(n)])%A094144(n+1)`
+-/
+
+namespace A122646.P17175254580381554055
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002088 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A225580 (f1 (n + 1) - f1 n).toNat) (A094144 (n + 1))
+
+end
+
+end A122646.P17175254580381554055
+
+/-!
 # A122647: Number of permutations of length 2*n-1 with no local maxima or minima in even positions.
 
 The programs for A122647, there is no canonical definition to state claims against.

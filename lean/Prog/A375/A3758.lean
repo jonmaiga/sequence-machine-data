@@ -75,7 +75,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -471,6 +470,57 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 2] fun n a =>
 end
 
 end A375808.P4327563359242511684
+
+/-!
+# A375809: Expansion of e.g.f. 1/(1 + (log(1 - x^3))/x^2)^3.
+
+The programs for A375809, there is no canonical definition to state claims against.
+-/
+
+/-! ## A375809.P7022794082788734128
+
+`A375813(n)+A373954(2^n)`
+-/
+
+namespace A375809.P7022794082788734128
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375813 n + A373954 (2 ^ n)
+
+end
+
+end A375809.P7022794082788734128
+
+/-! ## A375809.P4233775811832655584
+
+`A375813(n)+A000007(A000302(n))`
+-/
+
+namespace A375809.P4233775811832655584
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375813 n + A000007 (A000302 n).toNat
+
+end
+
+end A375809.P4233775811832655584
+
+/-! ## A375809.P14882258681273833540
+
+`A375813(n)+A010051(A000312(n))`
+-/
+
+namespace A375809.P14882258681273833540
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375813 n + A010051 (A000312 n).toNat
+
+end
+
+end A375809.P14882258681273833540
 
 /-!
 # A375810: Expansion of e.g.f. 1/(1 - (exp(x^2) - 1)/x)^2.

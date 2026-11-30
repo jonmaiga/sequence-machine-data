@@ -7263,6 +7263,30 @@ end
 end A145161.P2376310515642836068
 
 /-!
+# A145162: G.f. A(x) satisfies A(x/A(x)^4) = 1/(1-x).
+
+The programs for A145162, there is no canonical definition to state claims against.
+-/
+
+/-! ## A145162.P13529951467848055792
+
+`∏{p}[A339234(n+1)², #]`
+-/
+
+namespace A145162.P13529951467848055792
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339234 (n + 1) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A145162.P13529951467848055792
+
+/-!
 # A145163: G.f. A(x) satisfies A(x/A(x)^2) = 1/(1-x)^2.
 
 The programs for A145163, there is no canonical definition to state claims against.

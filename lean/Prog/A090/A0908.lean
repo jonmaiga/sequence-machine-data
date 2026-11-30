@@ -5266,6 +5266,87 @@ end
 end A090844.P1245429995250276779
 
 /-!
+# A090845: Let A denote the sequence; A is equal to the union of the self-convolutions A^2 and A^3, with terms in ascending order by size.
+
+The programs for A090845, there is no canonical definition to state claims against.
+-/
+
+/-! ## A090845.P13842149338879395159
+
+`A001281(2*A262990(n+1))`
+-/
+
+namespace A090845.P13842149338879395159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001281 (2 * A262990 (n + 1)).toNat
+
+end
+
+end A090845.P13842149338879395159
+
+/-! ## A090845.P11205218511787860250
+
+`A004525(2*A262990(n+1))`
+-/
+
+namespace A090845.P11205218511787860250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004525 (2 * A262990 (n + 1)).toNat
+
+end
+
+end A090845.P11205218511787860250
+
+/-! ## A090845.P10089277706724564393
+
+`A004526(2*A262990(n+1))`
+-/
+
+namespace A090845.P10089277706724564393
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004526 (2 * A262990 (n + 1)).toNat
+
+end
+
+end A090845.P10089277706724564393
+
+/-! ## A090845.P18075546894837115877
+
+`A006370(2*A262990(n+1))`
+-/
+
+namespace A090845.P18075546894837115877
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006370 (2 * A262990 (n + 1)).toNat
+
+end
+
+end A090845.P18075546894837115877
+
+/-! ## A090845.P3282165444916434486
+
+`A025480(2*A262990(n+1))`
+-/
+
+namespace A090845.P3282165444916434486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025480 (2 * A262990 (n + 1)).toNat
+
+end
+
+end A090845.P3282165444916434486
+
+/-!
 # A090846: Positions of the terms of A090845^3 in A090845, where A090845 is equal to the union of the self-convolutions A090845^2 and A090845^3, in ascending order by size, starting with A090845(0)=1.
 
 The programs for A090846, there is no canonical definition to state claims against.

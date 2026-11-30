@@ -1203,6 +1203,42 @@ end
 end A009930.P3303461901210999660
 
 /-!
+# A009931: Coordination sequence for MgCu2, Mg position.
+
+The programs for A009931, there is no canonical definition to state claims against.
+-/
+
+/-! ## A009931.P11446880569823479506
+
+`A175542(A009936(n))`
+-/
+
+namespace A009931.P11446880569823479506
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175542 (A009936 n).toNat
+
+end
+
+end A009931.P11446880569823479506
+
+/-! ## A009931.P16509820222448557901
+
+`A009936(A091954(5^n))`
+-/
+
+namespace A009931.P16509820222448557901
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009936 (A091954 (5 ^ n)).toNat
+
+end
+
+end A009931.P16509820222448557901
+
+/-!
 # A009932: Coordination sequence for MgNi2, Position Ni2.
 
 The programs for A009932, there is no canonical definition to state claims against.

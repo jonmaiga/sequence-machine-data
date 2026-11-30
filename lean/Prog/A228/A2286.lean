@@ -4,6 +4,7 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
+import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
@@ -2742,6 +2743,120 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A228626.P9237938258984891788
+
+/-!
+# A228627: Primes of the form abcabc..abcab.
+
+The programs for A228627, there is no canonical definition to state claims against.
+-/
+
+/-! ## A228627.P16063588351240526265
+
+`A000027(A154270(n+16))`
+-/
+
+namespace A228627.P16063588351240526265
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A154270 (n + 16)).toNat
+
+end
+
+end A228627.P16063588351240526265
+
+/-! ## A228627.P7168755549661342262
+
+`A020639(or(1, A154270(n+16)))`
+-/
+
+namespace A228627.P7168755549661342262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (Int.lor 1 (A154270 (n + 16))).toNat
+
+end
+
+end A228627.P7168755549661342262
+
+/-! ## A228627.P9780575378806243973
+
+`A000010(or(1, A154270(n+16)))+1`
+-/
+
+namespace A228627.P9780575378806243973
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000010 (Int.lor 1 (A154270 (n + 16))).toNat + 1
+
+end
+
+end A228627.P9780575378806243973
+
+/-! ## A228627.P281300332706266296
+
+`or(A199230(n+1)%2, or(1, A154270(n+16)))`
+-/
+
+namespace A228627.P281300332706266296
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (Int.tmod (A199230 (n + 1)) 2) (Int.lor 1 (A154270 (n + 16)))
+
+end
+
+end A228627.P281300332706266296
+
+/-! ## A228627.P17055022767243018260
+
+`or(1, A154270(n+16))+C(A350723(n+1), 7)`
+-/
+
+namespace A228627.P17055022767243018260
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor 1 (A154270 (n + 16)) + (Nat.choose (A350723 (n + 1)).toNat 7 : ℤ)
+
+end
+
+end A228627.P17055022767243018260
+
+/-! ## A228627.P8703527066370581404
+
+`record[A154270(A289281(n+2)+16)]`
+-/
+
+namespace A228627.P8703527066370581404
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154270 (A289281 (n + 2) + 16).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A228627.P8703527066370581404
+
+/-! ## A228627.P1682792705008962986
+
+`A154270(n+16)%A263083(n+1)`
+-/
+
+namespace A228627.P1682792705008962986
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A154270 (n + 16)) (A263083 (n + 1))
+
+end
+
+end A228627.P1682792705008962986
 
 /-!
 # A228628: 9's complement of prime(n).
@@ -7720,6 +7835,33 @@ def P10763982223484696542.Spec : Prop :=
   ∀ n, P10763982223484696542.a n = A228693 n
 
 end A228693
+
+/-!
+# A228695: Number of labeled graphs on 2n nodes with degree set {1,2,3}, with multiple edges and loops allowed.
+
+The programs for A228695, there is no canonical definition to state claims against.
+-/
+
+/-! ## A228695.P15296502729835675072
+
+`∏{p}[A329723(∑[n+1])², #]`
+-/
+
+namespace A228695.P15296502729835675072
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329723 (∑ j ∈ Finset.range (n + 1), f2 j) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A228695.P15296502729835675072
 
 /-!
 # A228696: Number of labeled graphs on n nodes with degree set {2,4}, with multiple edges and loops allowed.

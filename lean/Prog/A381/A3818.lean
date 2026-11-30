@@ -5909,6 +5909,169 @@ end
 end A381871.P1538748357898541711
 
 /-!
+# A381872: Number of multisets that can be obtained by taking the sum of each block of a multiset partition of the prime indices of n into blocks having a common sum.
+
+The programs for A381872, there is no canonical definition to state claims against.
+-/
+
+/-! ## A381872.P13202997670639378764
+
+`or(char[10*n], A321455(n+1))`
+-/
+
+namespace A381872.P13202997670639378764
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  10 * n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) (A321455 (n + 1))
+
+end
+
+end A381872.P13202997670639378764
+
+/-! ## A381872.P5857409411302072132
+
+`A321455(n-floor(n/100)*40+1)`
+-/
+
+namespace A381872.P5857409411302072132
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321455 ((n : ℤ) - ⌊(n : ℚ) / 100⌋ * 40 + 1).toNat
+
+end
+
+end A381872.P5857409411302072132
+
+/-! ## A381872.P1285063764975082792
+
+`A321455(1+n)*a(and(∑[2*n+1], n-1))` with `a(0)=1`
+-/
+
+namespace A381872.P1285063764975082792
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A321455 (1 + n) * a (Int.land ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) ((n : ℤ) - 1)).toNat
+
+end
+
+end A381872.P1285063764975082792
+
+/-! ## A381872.P12794579775352152274
+
+`A321455(n+1)^A178334(n)`
+-/
+
+namespace A381872.P12794579775352152274
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A321455 (n + 1) : ℚ) ^ (A178334 n : ℤ)
+
+end
+
+end A381872.P12794579775352152274
+
+/-! ## A381872.P2685833049946282542
+
+`A178334(n+2)*A321455(n+1)`
+-/
+
+namespace A381872.P2685833049946282542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A178334 (n + 2) * A321455 (n + 1)
+
+end
+
+end A381872.P2685833049946282542
+
+/-! ## A381872.P16304411246125866294
+
+`A321455(n+1)+2%A321455(3*n+5)`
+-/
+
+namespace A381872.P16304411246125866294
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321455 (n + 1) + Int.tmod 2 (A321455 (3 * n + 5))
+
+end
+
+end A381872.P16304411246125866294
+
+/-! ## A381872.P8121976115149660694
+
+`A321455(n+1)+A174615(A065712(n))`
+-/
+
+namespace A381872.P8121976115149660694
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321455 (n + 1) + A174615 (A065712 n).toNat
+
+end
+
+end A381872.P8121976115149660694
+
+/-! ## A381872.P7603378324039425177
+
+`A053632(A053632(n))*A321455(n+1)`
+-/
+
+namespace A381872.P7603378324039425177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053632 (A053632 n).toNat * A321455 (n + 1)
+
+end
+
+end A381872.P7603378324039425177
+
+/-! ## A381872.P12316255985037610072
+
+`A321455(n+1)+A059365(A116857(n+1))`
+-/
+
+namespace A381872.P12316255985037610072
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321455 (n + 1) + A059365 (A116857 (n + 1)).toNat
+
+end
+
+end A381872.P12316255985037610072
+
+/-! ## A381872.P14309033534006542464
+
+`A321455(n+1)+A174615(A045778(n+1))`
+-/
+
+namespace A381872.P14309033534006542464
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321455 (n + 1) + A174615 (A045778 (n + 1)).toNat
+
+end
+
+end A381872.P14309033534006542464
+
+/-!
 # A381873: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest unused positive number that shares a factor with a(n-1) while containing at most two distinct prime factors.
 
 The programs for A381873, there is no canonical definition to state claims against.

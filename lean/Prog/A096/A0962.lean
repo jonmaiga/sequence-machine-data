@@ -7909,6 +7909,78 @@ def P17889961463289915372.Spec : Prop :=
 end A096289
 
 /-!
+# A096290: Prime power perfect numbers: If n = Product p_i^r_i let PPsigma(n) = Product {Sum p_i^s_i, 2<=s_i<=r_i, s_i is prime}; sequence gives numbers k such that PPsigma(k) = 2*k.
+
+The programs for A096290, there is no canonical definition to state claims against.
+-/
+
+/-! ## A096290.P17068272486625051783
+
+`A117776(2*(n+1))+record[A064549(A321145(n+1))]`
+-/
+
+namespace A096290.P17068272486625051783
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064549 (A321145 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A117776 (2 * (n + 1)) + f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A096290.P17068272486625051783
+
+/-! ## A096290.P567225312276514849
+
+`record[A064549(A321145(n+1))]%A172348(49*n+10)`
+-/
+
+namespace A096290.P567225312276514849
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064549 (A321145 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)) (A172348 (49 * n + 10))
+
+end
+
+end A096290.P567225312276514849
+
+/-! ## A096290.P9959864626147606541
+
+`A000027(A054979(n+1)²/6)`
+-/
+
+namespace A096290.P9959864626147606541
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (SequenceMachineLib.roundAway ((A054979 (n + 1) ^ 2 : ℚ) / 6)).toNat
+
+end
+
+end A096290.P9959864626147606541
+
+/-! ## A096290.P14133088274916604535
+
+`A321145(A161953(n+1))²/6`
+-/
+
+namespace A096290.P14133088274916604535
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A321145 (A161953 (n + 1)).toNat ^ 2 : ℚ) / 6
+
+end
+
+end A096290.P14133088274916604535
+
+/-!
 # A096292: Primes p such that p!-1 is divisible by the next prime larger than p.
 
 The programs for A096292, the canonical program `A096292.P2503239801992973473` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A096292 has offset 1).

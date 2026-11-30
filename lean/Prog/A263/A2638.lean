@@ -101,6 +101,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
+import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1418,6 +1420,65 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263808.P16659456574889632221
+
+/-!
+# A263810: Numbers k such that k = tau(k) * phi(k-2) + 1.
+
+The programs for A263810, there is no canonical definition to state claims against.
+-/
+
+/-! ## A263810.P12545648342188911189
+
+`A249541(n+1)+char[7]`
+-/
+
+namespace A263810.P12545648342188911189
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249541 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A263810.P12545648342188911189
+
+/-! ## A263810.P11148908093005113828
+
+`A249541(or(n+1, col(n)))`
+-/
+
+namespace A263810.P11148908093005113828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249541 (Nat.lor (n + 1) (SequenceMachineLib.triCol n))
+
+end
+
+end A263810.P11148908093005113828
+
+/-! ## A263810.P7771673237189326038
+
+`char[7]+A203966(n+1)+2`
+-/
+
+namespace A263810.P7771673237189326038
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ) + (A203966 (n + 1) + 2)
+
+end
+
+end A263810.P7771673237189326038
 
 /-!
 # A263811: Numbers k such that k = tau(k) * phi(k-1) + 1.
@@ -7363,6 +7424,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A263857.P5814788519263582694
+
+/-!
+# A263858: Triangle read by rows: T(n,k) (n>=0, k>=1) is the number of posets with n elements and k maximal chains.
+
+The programs for A263858, there is no canonical definition to state claims against.
+-/
+
+/-! ## A263858.P16979271291306512355
+
+`A263862(n)%30`
+-/
+
+namespace A263858.P16979271291306512355
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A263862 n) 30
+
+end
+
+end A263858.P16979271291306512355
+
+/-! ## A263858.P11381988584129034814
+
+`A004151(A263862(n))`
+-/
+
+namespace A263858.P11381988584129034814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A263862 n).toNat
+
+end
+
+end A263858.P11381988584129034814
+
+/-! ## A263858.P8507405360002160554
+
+`A263862(A030066(n))`
+-/
+
+namespace A263858.P8507405360002160554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A263862 (A030066 n).toNat
+
+end
+
+end A263858.P8507405360002160554
 
 /-!
 # A263859: Triangle read by rows: T(n,k) (n>=1, k>=0) is the number of posets with n elements and rank k (or depth k+1).

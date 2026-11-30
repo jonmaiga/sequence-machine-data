@@ -30,6 +30,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -45,6 +46,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C009
@@ -102,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -1055,6 +1058,282 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A307109.P1621442417688719446
+
+/-!
+# A307110: Index of matching grid point in the bijection between two infinite quadratic grids with one grid rotated by Pi/4 around the common point (0,0), using an enumeration of the grid points by A305575 and A305576.
+
+The programs for A307110, there is no canonical definition to state claims against.
+-/
+
+/-! ## A307110.P4499494246041006246
+
+`A307731(n)%p?[A084849(n)]`
+-/
+
+namespace A307110.P4499494246041006246
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A084849 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A307731 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A307110.P4499494246041006246
+
+/-! ## A307110.P12213331229876497530
+
+`A003056(A000217(A307731(n)))`
+-/
+
+namespace A307110.P12213331229876497530
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003056 (A000217 (A307731 n).toNat).toNat
+
+end
+
+end A307110.P12213331229876497530
+
+/-! ## A307110.P12721231059939645742
+
+`A307731(n)+A098108(A217776(n))`
+-/
+
+namespace A307110.P12721231059939645742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307731 n + A098108 (A217776 n).toNat
+
+end
+
+end A307110.P12721231059939645742
+
+/-! ## A307110.P17436269448490016946
+
+`A097325(A032661(n))*A307731(n)`
+-/
+
+namespace A307110.P17436269448490016946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097325 (A032661 n).toNat * A307731 n
+
+end
+
+end A307110.P17436269448490016946
+
+/-! ## A307110.P1044640504013633247
+
+`A307731(n)*A322356(A002061(n))`
+-/
+
+namespace A307110.P1044640504013633247
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307731 n * A322356 (A002061 n).toNat
+
+end
+
+end A307110.P1044640504013633247
+
+/-! ## A307110.P14847206481994429786
+
+`A124778(A227287(n))*A307731(n)`
+-/
+
+namespace A307110.P14847206481994429786
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124778 (A227287 n).toNat * A307731 n
+
+end
+
+end A307110.P14847206481994429786
+
+/-! ## A307110.P13127131271247479242
+
+`A307731(n)*A318320(p?[A152998(n)])`
+-/
+
+namespace A307110.P13127131271247479242
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152998 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307731 n * A318320 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat
+
+end
+
+end A307110.P13127131271247479242
+
+/-! ## A307110.P18385851331964223381
+
+`A307731(n)+A000007(A001597(n+1))`
+-/
+
+namespace A307110.P18385851331964223381
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307731 n + A000007 (A001597 (n + 1)).toNat
+
+end
+
+end A307110.P18385851331964223381
+
+/-! ## A307110.P6698079036384083341
+
+`A307731(A016406(A056191(n+1))+n)`
+-/
+
+namespace A307110.P6698079036384083341
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307731 (A016406 (A056191 (n + 1)).toNat + (n : ℤ)).toNat
+
+end
+
+end A307110.P6698079036384083341
+
+/-! ## A307110.P1702806026612753885
+
+`A307731(n)+A269175(A154576(n+1))`
+-/
+
+namespace A307110.P1702806026612753885
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307731 n + A269175 (A154576 (n + 1)).toNat
+
+end
+
+end A307110.P1702806026612753885
+
+/-! ## A307110.P3790933695003348278
+
+`A307731(n)+A049084(A001597(n+2))`
+-/
+
+namespace A307110.P3790933695003348278
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307731 n + A049084 (A001597 (n + 2)).toNat
+
+end
+
+end A307110.P3790933695003348278
+
+/-! ## A307110.P13088472851723402741
+
+`A124778(A056191(n+1))*A307731(n)`
+-/
+
+namespace A307110.P13088472851723402741
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124778 (A056191 (n + 1)).toNat * A307731 n
+
+end
+
+end A307110.P13088472851723402741
+
+/-! ## A307110.P15773808606968475534
+
+`A028234(p?[A319966(n+1)])*A307731(n)`
+-/
+
+namespace A307110.P15773808606968475534
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319966 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028234 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat * A307731 n
+
+end
+
+end A307110.P15773808606968475534
+
+/-! ## A307110.P2579999019209944686
+
+`A283463(p?[A319966(n+1)])*A307731(n)`
+-/
+
+namespace A307110.P2579999019209944686
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319966 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283463 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat * A307731 n
+
+end
+
+end A307110.P2579999019209944686
+
+/-! ## A307110.P10463023560102026152
+
+`A000034(A053799(n))*A307731(n)`
+-/
+
+namespace A307110.P10463023560102026152
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A053799 n).toNat * A307731 n
+
+end
+
+end A307110.P10463023560102026152
+
+/-! ## A307110.P5037429994815227344
+
+`A307731(n)*A322356(A002522(n))`
+-/
+
+namespace A307110.P5037429994815227344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307731 n * A322356 (A002522 n).toNat
+
+end
+
+end A307110.P5037429994815227344
+
+/-! ## A307110.P5568968255788765900
+
+`∑{d}[n+1, A151878(#-1)*A307731((n+1)/#-1)]`
+-/
+
+namespace A307110.P5568968255788765900
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A151878 (d - 1) * A307731 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ) - 1)).toNat
+
+end
+
+end A307110.P5568968255788765900
 
 /-!
 # A307112: Primitive 3-abundant numbers: Numbers k such that sigma(k) > 3k (A068403) all of whose proper divisors d are 3-deficient numbers having sigma(d) < 3d.

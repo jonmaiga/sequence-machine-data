@@ -1065,6 +1065,48 @@ def P8118144401044492145.Spec : Prop :=
 end A204112
 
 /-!
+# A204113: Array: row n shows the coefficients of the characteristic polynomial of the n-th principal submatrix of the matrix at A204112, given by f(i,j) = gcd(F(i+1), F(j+1)), where F=A000045 (Fibonacci numbers).
+
+The programs for A204113, there is no canonical definition to state claims against.
+-/
+
+/-! ## A204113.P12075367672590313156
+
+`A204128(n+1)%p?[∏[gcd(2, n)]-1]`
+-/
+
+namespace A204113.P12075367672590313156
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.gcd 2 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((∏ j ∈ Finset.range (n + 1), f2 j : ℕ) : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A204128 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A204113.P12075367672590313156
+
+/-! ## A204113.P12018759491512654619
+
+`A204128(A077168(n))`
+-/
+
+namespace A204113.P12018759491512654619
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A204128 (A077168 n).toNat
+
+end
+
+end A204113.P12018759491512654619
+
+/-!
 # A204114: Symmetric matrix based on f(i,j) = gcd(L(i), L(j)), where L=A000032 (Lucas numbers), by antidiagonals.
 
 The programs for A204114, the canonical program `A204114.P7253496876444969193` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A204114 has offset 1).
@@ -1192,6 +1234,27 @@ def P17041021936462648083.Spec : Prop :=
   ∀ n, (P17041021936462648083.a n : ℤ) = A204114 (n + 1)
 
 end A204114
+
+/-!
+# A204115: Array: row n shows the coefficients of the characteristic polynomial of the n-th principal submatrix from A204114, given by gcd(L(i+1), L(j+1)), where L=A000032 (Lucas numbers).
+
+The programs for A204115, there is no canonical definition to state claims against.
+-/
+
+/-! ## A204115.P18075082106619448799
+
+`A204130(A055644(n)+1)`
+-/
+
+namespace A204115.P18075082106619448799
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A204130 (A055644 n + 1).toNat
+
+end
+
+end A204115.P18075082106619448799
 
 /-!
 # A204116: Symmetric matrix based on f(i,j) = gcd(2^i-1, 2^j-1), by antidiagonals.

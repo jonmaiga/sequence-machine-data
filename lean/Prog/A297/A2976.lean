@@ -77,7 +77,6 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
@@ -1597,6 +1596,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A297621.P7962787732623564299
+
+/-!
+# A297622: Triangle read by rows: a(n,k) is the number of k X n matrices which are the first k rows of an alternating sign matrix of size n.
+
+The programs for A297622, there is no canonical definition to state claims against.
+-/
+
+/-! ## A297622.P8029179782987238779
+
+`A137706(A008279(n))%A344360(n+1)`
+-/
+
+namespace A297622.P8029179782987238779
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A137706 (A008279 n).toNat) (A344360 (n + 1))
+
+end
+
+end A297622.P8029179782987238779
 
 /-!
 # A297624: Numbers k such that Fibonacci(2*k+1) and Fibonacci(2*k-1) are prime.

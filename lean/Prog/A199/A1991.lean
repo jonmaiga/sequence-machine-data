@@ -65,7 +65,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -76,6 +75,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5785,6 +5785,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A199132.P3768415338606340592
+
+/-!
+# A199133: T(n,k)=Number of nXk 0..2 arrays with values 0..2 introduced in row major order, the number of instances of each value within one of each other, and no element equal to any horizontal or vertical neighbor.
+
+The programs for A199133, there is no canonical definition to state claims against.
+-/
+
+/-! ## A199133.P3723148032945560976
+
+`A199246(gcd((n+1)*(n+3)², (n+1)*Δ[n^3]))`
+-/
+
+namespace A199133.P3723148032945560976
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A199246 (Int.gcd ((n + 1) * (n + 3) ^ 2 : ℤ) ((n + 1 : ℤ) * ((f1 (n + 1) : ℤ) - (f1 n : ℤ))))
+
+end
+
+end A199133.P3723148032945560976
+
+/-! ## A199133.P6985723921830809215
+
+`A090106(A199246(n+1))`
+-/
+
+namespace A199133.P6985723921830809215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090106 (A199246 (n + 1)).toNat
+
+end
+
+end A199133.P6985723921830809215
+
+/-! ## A199133.P18277372331597207602
+
+`A006577(2^A199246(n+1))`
+-/
+
+namespace A199133.P18277372331597207602
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006577 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A199246 (n + 1) : ℤ))).toNat
+
+end
+
+end A199133.P18277372331597207602
+
+/-! ## A199133.P14359458415493105790
+
+`A023416(2^A199246(n+1))`
+-/
+
+namespace A199133.P14359458415493105790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023416 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A199246 (n + 1) : ℤ))).toNat
+
+end
+
+end A199133.P14359458415493105790
 
 /-!
 # A199134: Indices of Greedy Queens (see A065188) below main diagonal.

@@ -105,6 +105,42 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A312800: Coordination sequence Gal.6.440.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A312800, there is no canonical definition to state claims against.
+-/
+
+/-! ## A312800.P15127550501857154846
+
+`A312801(n*A287383(n))`
+-/
+
+namespace A312800.P15127550501857154846
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312801 ((n : ℤ) * A287383 n).toNat
+
+end
+
+end A312800.P15127550501857154846
+
+/-! ## A312800.P1040447633851543406
+
+`A312801(n)%A057806(n)`
+-/
+
+namespace A312800.P1040447633851543406
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A312801 n) (A057806 n)
+
+end
+
+end A312800.P1040447633851543406
+
+/-!
 # A312801: Coordination sequence Gal.6.439.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
 The programs for A312801, there is no canonical definition to state claims against.
@@ -4368,6 +4404,45 @@ end
 end A312887.P15281011899835028349
 
 /-!
+# A312888: Coordination sequence Gal.6.378.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A312888, there is no canonical definition to state claims against.
+-/
+
+/-! ## A312888.P13605491904710106458
+
+`A312889(n)^(n-∑{digits}[n, #])!`
+-/
+
+namespace A312888.P13605491904710106458
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312889 n ^ Nat.factorial ((n : ℤ) - ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ)).toNat
+
+end
+
+end A312888.P13605491904710106458
+
+/-! ## A312888.P11353365626981425080
+
+`A312889(A087051(n))`
+-/
+
+namespace A312888.P11353365626981425080
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312889 (A087051 n).toNat
+
+end
+
+end A312888.P11353365626981425080
+
+/-!
 # A312890: Coordination sequence Gal.6.115.5 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
 The programs for A312890, the canonical program `A312890.P5869710039852604831` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A312890 has offset 0).
@@ -8005,4 +8080,55 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A312898.P14659198805699969471
+
+/-!
+# A312899: Coordination sequence Gal.6.390.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
+
+The programs for A312899, there is no canonical definition to state claims against.
+-/
+
+/-! ## A312899.P8495770769355338280
+
+`A312900(n*A287378(n))`
+-/
+
+namespace A312899.P8495770769355338280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A312900 ((n : ℤ) * A287378 n).toNat
+
+end
+
+end A312899.P8495770769355338280
+
+/-! ## A312899.P9674781552946626014
+
+`A312900(n)^exp(A173068(n))`
+-/
+
+namespace A312899.P9674781552946626014
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  (A312900 n : ℝ) ^ (Real.exp (A173068 n : ℝ))
+
+end
+
+end A312899.P9674781552946626014
+
+/-! ## A312899.P4605683975468948255
+
+`A312900(n)%A052242(A108479(n))`
+-/
+
+namespace A312899.P4605683975468948255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A312900 n) (A052242 (A108479 n).toNat)
+
+end
+
+end A312899.P4605683975468948255
 

@@ -102,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -448,6 +449,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A272602.P17237112024285785729
+
+/-!
+# A272603: Number of permutations of [n] whose cycle lengths are factorials.
+
+The programs for A272603, there is no canonical definition to state claims against.
+-/
+
+/-! ## A272603.P17038339160054417327
+
+`A028310(A272602(n)-A029573(n))`
+-/
+
+namespace A272603.P17038339160054417327
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A272602 n - A029573 n).toNat
+
+end
+
+end A272603.P17038339160054417327
 
 /-!
 # A272604: Maximum subrange sum over n written out in binary with -1 for each zero (cf. A276691).

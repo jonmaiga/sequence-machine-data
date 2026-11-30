@@ -43,6 +43,7 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C048
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -102,9 +103,11 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -8391,6 +8394,147 @@ end
 end A118456.P11843759623676932073
 
 /-!
+# A118457: Table of partitions of n into distinct parts, in Mathematica ordering.
+
+The programs for A118457, there is no canonical definition to state claims against.
+-/
+
+/-! ## A118457.P18046773123404685507
+
+`A344092(lcm(n, A177849(n)))`
+-/
+
+namespace A118457.P18046773123404685507
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344092 (Int.lcm (n : ℤ) (A177849 n))
+
+end
+
+end A118457.P18046773123404685507
+
+/-! ## A118457.P9958096060688757639
+
+`A344092(n)-C(n, A127817(n+1))`
+-/
+
+namespace A118457.P9958096060688757639
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344092 n - (Nat.choose n (A127817 (n + 1)).toNat : ℤ)
+
+end
+
+end A118457.P9958096060688757639
+
+/-! ## A118457.P2670657310397080574
+
+`A304042(((1+n)*2)²)*A344092(n)`
+-/
+
+namespace A118457.P2670657310397080574
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304042 (((1 + n) * 2) ^ 2) * A344092 n
+
+end
+
+end A118457.P2670657310397080574
+
+/-! ## A118457.P3690087274531012177
+
+`A344092(n)+A000007(A293718(n))`
+-/
+
+namespace A118457.P3690087274531012177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344092 n + A000007 (A293718 n).toNat
+
+end
+
+end A118457.P3690087274531012177
+
+/-! ## A118457.P17015158138635460354
+
+`A344092(n)+A007949(A362824(n))`
+-/
+
+namespace A118457.P17015158138635460354
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344092 n + A007949 (A362824 n).toNat
+
+end
+
+end A118457.P17015158138635460354
+
+/-! ## A118457.P8030887477805751384
+
+`lcm(A115636(A000096(n)), A344092(n))`
+-/
+
+namespace A118457.P8030887477805751384
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A115636 (A000096 n).toNat) (A344092 n)
+
+end
+
+end A118457.P8030887477805751384
+
+/-! ## A118457.P12975985238264840453
+
+`and(A057428(A340940(n)), A344092(n))`
+-/
+
+namespace A118457.P12975985238264840453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A057428 (A340940 n).toNat) (A344092 n)
+
+end
+
+end A118457.P12975985238264840453
+
+/-! ## A118457.P14595388620541895083
+
+`A014963(A268396(n+1))*A344092(n)`
+-/
+
+namespace A118457.P14595388620541895083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A268396 (n + 1)).toNat * A344092 n
+
+end
+
+end A118457.P14595388620541895083
+
+/-! ## A118457.P10141877818232364750
+
+`A344092(n*A177849(n))`
+-/
+
+namespace A118457.P10141877818232364750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A344092 ((n : ℤ) * A177849 n).toNat
+
+end
+
+end A118457.P10141877818232364750
+
+/-!
 # A118458: Lengths of partitions into distinct parts in Abramowitz and Stegun order.
 
 The programs for A118458, there is no canonical definition to state claims against.
@@ -9685,6 +9829,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A118478.P1213362548578641585
+
+/-!
+# A118479: Least n-digit prime which is also a twin prime and Sophie Germain prime.
+
+The programs for A118479, there is no canonical definition to state claims against.
+-/
+
+/-! ## A118479.P6693123365801313611
+
+`(A348783(n)+A118580(n))^Δ[A343888(n+1)]`
+-/
+
+namespace A118479.P6693123365801313611
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343888 (n + 1)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A348783 n + A118580 n : ℚ) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A118479.P6693123365801313611
 
 /-!
 # A118480: (n-th 4k+1 prime minus n-th 4k+3 prime minus two)/4.

@@ -95,7 +95,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -110,6 +109,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -7495,6 +7495,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A372580.P2818259102992651756
+
+/-!
+# A372581: Population of elementary triangular automaton rule 210 at generation n, starting from a lone 1 cell at generation 0.
+
+The programs for A372581, there is no canonical definition to state claims against.
+-/
+
+/-! ## A372581.P11644325248157224293
+
+`A382971(A227549(n+1))`
+-/
+
+namespace A372581.P11644325248157224293
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382971 (A227549 (n + 1)).toNat
+
+end
+
+end A372581.P11644325248157224293
+
+/-! ## A372581.P16714326026327452389
+
+`A382971(n)%A082700(n+3)`
+-/
+
+namespace A372581.P16714326026327452389
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A382971 n) (A082700 (n + 3))
+
+end
+
+end A372581.P16714326026327452389
+
+/-! ## A372581.P930770002705234288
+
+`A129947(2*n+1)!*A382971(n)`
+-/
+
+namespace A372581.P930770002705234288
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A129947 (2 * n + 1)).toNat : ℤ) * A382971 n
+
+end
+
+end A372581.P930770002705234288
 
 /-!
 # A372582: Numbers k such that 2*k + 3 and 3*k + 2 are semiprimes.

@@ -4735,6 +4735,27 @@ end
 end A030985.P17143211613714420977
 
 /-!
+# A030986: 3-automorphic numbers ending in 5: final digits of 3*n^2 agree with n.
+
+The programs for A030986, there is no canonical definition to state claims against.
+-/
+
+/-! ## A030986.P10630372438749780991
+
+`A000027(A284924(n+1))`
+-/
+
+namespace A030986.P10630372438749780991
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A284924 (n + 1)).toNat
+
+end
+
+end A030986.P10630372438749780991
+
+/-!
 # A030987: 4-automorphic numbers: final digits of 4*n^2 agree with n.
 
 The programs for A030987, there is no canonical definition to state claims against.

@@ -11408,6 +11408,42 @@ end
 end A345965.P6859651111287306548
 
 /-!
+# A345966: The succession of nonprime and prime terms is kept when you consider the sequence formed by the successive sums a(n) + a(n+1). This is the lexicographically earliest sequence of distinct positive terms with this property.
+
+The programs for A345966, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345966.P17921005926078420496
+
+`A072794(A084493(n+1)%A050682(n+1))`
+-/
+
+namespace A345966.P17921005926078420496
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072794 (Int.tmod (A084493 (n + 1)) (A050682 (n + 1))).toNat
+
+end
+
+end A345966.P17921005926078420496
+
+/-! ## A345966.P16914914268948180220
+
+`A072794(A084493(n+1))%A005496(3*n+4)`
+-/
+
+namespace A345966.P16914914268948180220
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A072794 (A084493 (n + 1)).toNat) (A005496 (3 * n + 4))
+
+end
+
+end A345966.P16914914268948180220
+
+/-!
 # A345967: Lexicographically first sequence of distinct positive integers such that the alternating partial sums p(n) = Sum_{k=1..n} -(-1)^k a(k), n >= 1, are distinct positive integers.
 
 The programs for A345967, there is no canonical definition to state claims against.

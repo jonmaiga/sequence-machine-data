@@ -82,7 +82,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -94,6 +93,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -530,6 +530,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A275410.P8915834549570685943
+
+/-!
+# A275413: a(0)=0 and a(n) is the smallest available integer not yet present in the sequence that starts with the last digit of a(n-1) augmented by 1.
+
+The programs for A275413, there is no canonical definition to state claims against.
+-/
+
+/-! ## A275413.P5939404721688931576
+
+`A261370(n+1)-A001221(A000043(n+1))`
+-/
+
+namespace A275413.P5939404721688931576
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261370 (n + 1) - A001221 (A000043 (n + 1)).toNat
+
+end
+
+end A275413.P5939404721688931576
+
+/-! ## A275413.P13327368228884583900
+
+`A261370(n+1)-A001222(A261411(n+5))`
+-/
+
+namespace A275413.P13327368228884583900
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261370 (n + 1) - A001222 (A261411 (n + 5)).toNat
+
+end
+
+end A275413.P13327368228884583900
+
+/-! ## A275413.P12336035221931152780
+
+`A261370(n+1)-A353362(A024770(2*n+1))`
+-/
+
+namespace A275413.P12336035221931152780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261370 (n + 1) - A353362 (A024770 (2 * n + 1)).toNat
+
+end
+
+end A275413.P12336035221931152780
+
+/-! ## A275413.P5807740010912458509
+
+`A261370(n+1)-A353362(A062353(2*n+1))`
+-/
+
+namespace A275413.P5807740010912458509
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261370 (n + 1) - A353362 (A062353 (2 * n + 1)).toNat
+
+end
+
+end A275413.P5807740010912458509
+
+/-! ## A275413.P6276794199023546340
+
+`A261370(n+1)*A292589(A109981(3*n+4))-1`
+-/
+
+namespace A275413.P6276794199023546340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261370 (n + 1) * A292589 (A109981 (3 * n + 4)).toNat - 1
+
+end
+
+end A275413.P6276794199023546340
 
 /-!
 # A275416: Triangle read by rows: T(n,k) is the number of multisets of k odd numbers with a cap of the total sum set to n.

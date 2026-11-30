@@ -118,6 +118,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -7573,6 +7574,12 @@ namespace A006530
 /-- `A070229(n+1)-(n+1)` -/
 def P13372528560459906635.Spec : Prop :=
   ∀ n, P13372528560459906635.a n = A006530 (n + 1)
+
+theorem P13372528560459906635.correct : P13372528560459906635.Spec := by
+  intro n
+  simp only [A006530, Nat.add_sub_cancel, A006530.P13372528560459906635.a, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A070229, A070229.P11682460205273147938.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A006530
 

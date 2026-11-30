@@ -6897,6 +6897,48 @@ end
 end A109672.P13702266159172062802
 
 /-!
+# A109673: Hexagonal pyramid related to Prouhet-Tarry problem.
+
+The programs for A109673, there is no canonical definition to state claims against.
+-/
+
+/-! ## A109673.P6332883864988339009
+
+`A130046(lt[A161778(n+1), A161808(n)])`
+-/
+
+namespace A109673.P6332883864988339009
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161778 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161808 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130046 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
+
+end
+
+end A109673.P6332883864988339009
+
+/-! ## A109673.P4026924143248054670
+
+`A130046(A265334(n+1))+C(2, n)%A155971(n)`
+-/
+
+namespace A109673.P4026924143248054670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130046 (A265334 (n + 1)).toNat + Int.tmod (Nat.choose 2 n : ℤ) (A155971 n)
+
+end
+
+end A109673.P4026924143248054670
+
+/-!
 # A109674: a(n)^(n/a(n)) = A092975(n) and a(n) is a prime.
 
 The programs for A109674, there is no canonical definition to state claims against.

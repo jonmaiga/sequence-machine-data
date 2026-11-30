@@ -6329,6 +6329,102 @@ end
 end A130465.P4328021419842746799
 
 /-!
+# A130466: Triangle where the n-th row consists of the n smallest positive integers which are coprime to the sum of divisors of n.
+
+The programs for A130466, there is no canonical definition to state claims against.
+-/
+
+/-! ## A130466.P9228117197910135696
+
+`A077581(comp[∑[n]])%A001395(n)`
+-/
+
+namespace A130466.P9228117197910135696
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A077581 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A001395 n)
+
+end
+
+end A130466.P9228117197910135696
+
+/-! ## A130466.P56508026477496551
+
+`A077581(lt[1, ∑{d}[A058843(n+1), #]])`
+-/
+
+namespace A130466.P56508026477496551
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f3 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058843 (n + 1)
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f3 n).natAbs, d
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077581 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
+
+end
+
+end A130466.P56508026477496551
+
+/-! ## A130466.P12755331997651857736
+
+`A083106(comp[∑[n]]%A320893(2*n+1))`
+-/
+
+namespace A130466.P12755331997651857736
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A083106 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) (A320893 (2 * n + 1))).toNat
+
+end
+
+end A130466.P12755331997651857736
+
+/-! ## A130466.P10218810768931493397
+
+`A083106(comp[∑[n]])%A274585(3*n+4)`
+-/
+
+namespace A130466.P10218810768931493397
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A083106 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)) (A274585 (3 * n + 4))
+
+end
+
+end A130466.P10218810768931493397
+
+/-!
 # A130467: Primes p of the form p=a^2+b^3, such that q =A130468(n)= a^3+b^2 is prime and greater than p; p < q ; b < a.
 
 The programs for A130467, there is no canonical definition to state claims against.

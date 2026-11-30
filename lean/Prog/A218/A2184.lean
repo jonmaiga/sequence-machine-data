@@ -33,8 +33,10 @@ import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C050
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -58,6 +60,7 @@ import Seq.B003.C001
 import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
+import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C002
@@ -4608,6 +4611,78 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A218466.P671255022042318685
+
+/-!
+# A218468: a(n+1) is a multiple of at least one digit of a(n); this is the lexicographically earliest injective such sequence.
+
+The programs for A218468, there is no canonical definition to state claims against.
+-/
+
+/-! ## A218468.P11021503516015091548
+
+`A389116(n+1)%A328651(n+5)`
+-/
+
+namespace A218468.P11021503516015091548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A389116 (n + 1)) (A328651 (n + 5))
+
+end
+
+end A218468.P11021503516015091548
+
+/-! ## A218468.P7281579361811338141
+
+`A389116(n+1)+A000007(lt[n/(n%2+2)+1, 12]+1)`
+-/
+
+namespace A218468.P7281579361811338141
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n : ℚ) / ((n % 2 + 2 : ℕ) : ℚ) + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  12
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389116 (n + 1) + A000007 (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℚ)) n + 1)
+
+end
+
+end A218468.P7281579361811338141
+
+/-! ## A218468.P15264508950557752657
+
+`A389116(n+1)%A389102(A038620(n))`
+-/
+
+namespace A218468.P15264508950557752657
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A389116 (n + 1)) (A389102 (A038620 n).toNat)
+
+end
+
+end A218468.P15264508950557752657
+
+/-! ## A218468.P8026473741109404470
+
+`A389094(A277976(3*n+4))*A389116(n+1)`
+-/
+
+namespace A218468.P8026473741109404470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389094 (A277976 (3 * n + 4)).toNat * A389116 (n + 1)
+
+end
+
+end A218468.P8026473741109404470
 
 /-!
 # A218469: Number of partitions of n into at most three distinct primes (including 1).

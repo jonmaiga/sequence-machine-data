@@ -2,6 +2,7 @@ import SequenceMachineLib
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -17,12 +18,14 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C023
 import Seq.B000.C025
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C046
@@ -31,13 +34,16 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
+import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C006
 import Seq.B003.C000
@@ -55,6 +61,7 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B008.C000
+import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -1797,6 +1804,705 @@ end
 end A161033.P18247002036837735482
 
 /-!
+# A161034: Number of partitions of n into positive Fibonacci numbers where every part appears at least 10 times.
+
+The programs for A161034, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161034.P2185734739006202653
+
+`A161085(C(A131209(n), n))`
+-/
+
+namespace A161034.P2185734739006202653
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161085 (Nat.choose (A131209 n).toNat n)
+
+end
+
+end A161034.P2185734739006202653
+
+/-! ## A161034.P9822095172450943923
+
+`A161085(1+n)%∑[A151689(n)]`
+-/
+
+namespace A161034.P9822095172450943923
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151689 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161085 (1 + n)) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A161034.P9822095172450943923
+
+/-! ## A161034.P5325551552502780757
+
+`(A131209(n)-n)*A161085(n+1)`
+-/
+
+namespace A161034.P5325551552502780757
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A131209 n - (n : ℤ)) * A161085 (n + 1)
+
+end
+
+end A161034.P5325551552502780757
+
+/-! ## A161034.P4056263716934281206
+
+`A001222(A125766(n+1))*A161085(n+1)`
+-/
+
+namespace A161034.P4056263716934281206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A125766 (n + 1)).toNat * A161085 (n + 1)
+
+end
+
+end A161034.P4056263716934281206
+
+/-! ## A161034.P955747091995423590
+
+`A161085(n+1)%A000664(n)`
+-/
+
+namespace A161034.P955747091995423590
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161085 (n + 1)) (A000664 n)
+
+end
+
+end A161034.P955747091995423590
+
+/-! ## A161034.P17350777892153501589
+
+`A161085(n+1)%A000105(n)`
+-/
+
+namespace A161034.P17350777892153501589
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161085 (n + 1)) (A000105 n)
+
+end
+
+end A161034.P17350777892153501589
+
+/-! ## A161034.P2897513901868837698
+
+`A161085(n+1)^A014963(A043439(n+1))`
+-/
+
+namespace A161034.P2897513901868837698
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A161085 (n + 1) : ℚ) ^ (A014963 (A043439 (n + 1)).toNat : ℤ)
+
+end
+
+end A161034.P2897513901868837698
+
+/-!
+# A161035: Number of partitions of n into Fibonacci numbers where every part appears at least 11 times.
+
+The programs for A161035, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161035.P15947773140948656983
+
+`A161086(n+1)%A085489(n)`
+-/
+
+namespace A161035.P15947773140948656983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161086 (n + 1)) (A085489 n)
+
+end
+
+end A161035.P15947773140948656983
+
+/-! ## A161035.P2081429074542745711
+
+`A161086(1+n)+A003982(A269717(n))`
+-/
+
+namespace A161035.P2081429074542745711
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161086 (1 + n) + A003982 (A269717 n).toNat
+
+end
+
+end A161035.P2081429074542745711
+
+/-! ## A161035.P2097847275259688060
+
+`A161086(n+1)+A000007(A003238(n+1))`
+-/
+
+namespace A161035.P2097847275259688060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161086 (n + 1) + A000007 (A003238 (n + 1)).toNat
+
+end
+
+end A161035.P2097847275259688060
+
+/-! ## A161035.P8687418884176251831
+
+`C(A161086(n+1), A046951(A140616(n+5)))`
+-/
+
+namespace A161035.P8687418884176251831
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A161086 (n + 1)).toNat (A046951 (A140616 (n + 5)).toNat).toNat
+
+end
+
+end A161035.P8687418884176251831
+
+/-! ## A161035.P4471860811406113300
+
+`A161086(n+1)/(A358233(A269717(n)+1)+1)`
+-/
+
+namespace A161035.P4471860811406113300
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A161086 (n + 1) : ℚ) / (A358233 (A269717 n + 1).toNat + 1 : ℚ)
+
+end
+
+end A161035.P4471860811406113300
+
+/-! ## A161035.P13029207362736051303
+
+`A001222(A161118(n+1))*A161086(n+1)`
+-/
+
+namespace A161035.P13029207362736051303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A161118 (n + 1)).toNat * A161086 (n + 1)
+
+end
+
+end A161035.P13029207362736051303
+
+/-! ## A161035.P6084594979014395455
+
+`A353475(A031175(n+1))+A161086(n+1)`
+-/
+
+namespace A161035.P6084594979014395455
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353475 (A031175 (n + 1)).toNat + A161086 (n + 1)
+
+end
+
+end A161035.P6084594979014395455
+
+/-! ## A161035.P13235575012540980878
+
+`C(A161086(n+1), A078572(A161103(2*n+5)))`
+-/
+
+namespace A161035.P13235575012540980878
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A161086 (n + 1)).toNat (A078572 (A161103 (2 * n + 5)).toNat).toNat
+
+end
+
+end A161035.P13235575012540980878
+
+/-! ## A161035.P14238434292886851389
+
+`A161086(n+1)%A000664(n)`
+-/
+
+namespace A161035.P14238434292886851389
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161086 (n + 1)) (A000664 n)
+
+end
+
+end A161035.P14238434292886851389
+
+/-! ## A161035.P9458576213065588682
+
+`A161302(n+1)%A000664(n)`
+-/
+
+namespace A161035.P9458576213065588682
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161302 (n + 1)) (A000664 n)
+
+end
+
+end A161035.P9458576213065588682
+
+/-!
+# A161036: Number of partitions of n into Fibonacci numbers where every part appears at least 12 times.
+
+The programs for A161036, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161036.P10559054671410407665
+
+`A161087(1+n)%A280951(n)`
+-/
+
+namespace A161036.P10559054671410407665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161087 (1 + n)) (A280951 n)
+
+end
+
+end A161036.P10559054671410407665
+
+/-! ## A161036.P9821920623607812320
+
+`A161087(n+1)+val(∏{p}[A332015(n), #], 10)`
+-/
+
+namespace A161036.P9821920623607812320
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A332015 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161087 (n + 1) + (SequenceMachineLib.valuation (∏ p ∈ Nat.primeFactors (f1 n).natAbs, p) 10 : ℤ)
+
+end
+
+end A161036.P9821920623607812320
+
+/-! ## A161036.P2587451393229901067
+
+`A161087(1+n)+A000007(A054142(n))`
+-/
+
+namespace A161036.P2587451393229901067
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161087 (1 + n) + A000007 (A054142 n).toNat
+
+end
+
+end A161036.P2587451393229901067
+
+/-! ## A161036.P1019261221313417858
+
+`A161087(n+1)*A269626(A332015(n))`
+-/
+
+namespace A161036.P1019261221313417858
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161087 (n + 1) * A269626 (A332015 n).toNat
+
+end
+
+end A161036.P1019261221313417858
+
+/-! ## A161036.P8797933812472617744
+
+`gcd(A161087(n+1), A309395(A109128(n)))`
+-/
+
+namespace A161036.P8797933812472617744
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A161087 (n + 1)) (A309395 (A109128 n).toNat)
+
+end
+
+end A161036.P8797933812472617744
+
+/-! ## A161036.P4780612064064570842
+
+`A161087(n+1)+A000038(A001157(n+1))`
+-/
+
+namespace A161036.P4780612064064570842
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161087 (n + 1) + A000038 (A001157 (n + 1)).toNat
+
+end
+
+end A161036.P4780612064064570842
+
+/-! ## A161036.P12602585474942137167
+
+`A161087(n+1)+A000038(A046400(n+1))`
+-/
+
+namespace A161036.P12602585474942137167
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161087 (n + 1) + A000038 (A046400 (n + 1)).toNat
+
+end
+
+end A161036.P12602585474942137167
+
+/-! ## A161036.P17287792743343189142
+
+`A001222(A248576(n+1))*A161087(n+1)`
+-/
+
+namespace A161036.P17287792743343189142
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A248576 (n + 1)).toNat * A161087 (n + 1)
+
+end
+
+end A161036.P17287792743343189142
+
+/-! ## A161036.P12075625160121476456
+
+`A000189(A332015(n)²+1)*A161087(n+1)`
+-/
+
+namespace A161036.P12075625160121476456
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000189 (A332015 n ^ 2 + 1).toNat * A161087 (n + 1)
+
+end
+
+end A161036.P12075625160121476456
+
+/-! ## A161036.P12149396708434015758
+
+`A161087(n+1)%A000105(n)`
+-/
+
+namespace A161036.P12149396708434015758
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161087 (n + 1)) (A000105 n)
+
+end
+
+end A161036.P12149396708434015758
+
+/-!
+# A161037: Number of partitions of n into Fibonacci numbers where every part appears at least 13 times.
+
+The programs for A161037, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161037.P14502044271962036205
+
+`A161088(n+1)%∑[A194917(n+5)]`
+-/
+
+namespace A161037.P14502044271962036205
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194917 (n + 5)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161088 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A161037.P14502044271962036205
+
+/-! ## A161037.P14339571276189897191
+
+`A089854(A089854(A161088(n+1)))`
+-/
+
+namespace A161037.P14339571276189897191
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089854 (A089854 (A161088 (n + 1)).toNat).toNat
+
+end
+
+end A161037.P14339571276189897191
+
+/-! ## A161037.P6735248849885980629
+
+`A161088(n+1)+A000007(A067979(n))`
+-/
+
+namespace A161037.P6735248849885980629
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161088 (n + 1) + A000007 (A067979 n).toNat
+
+end
+
+end A161037.P6735248849885980629
+
+/-! ## A161037.P3117083932560017588
+
+`A161088(A178334(A339399(n+1))+n)`
+-/
+
+namespace A161037.P3117083932560017588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161088 (A178334 (A339399 (n + 1)).toNat + (n : ℤ)).toNat
+
+end
+
+end A161037.P3117083932560017588
+
+/-! ## A161037.P12477760176974824080
+
+`A014577(A160079(n)²)*A161088(n+1)`
+-/
+
+namespace A161037.P12477760176974824080
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014577 (A160079 n ^ 2).toNat * A161088 (n + 1)
+
+end
+
+end A161037.P12477760176974824080
+
+/-! ## A161037.P8763403030364380152
+
+`A161088(n+1)-A161038(A339399(n+1))`
+-/
+
+namespace A161037.P8763403030364380152
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161088 (n + 1) - A161038 (A339399 (n + 1)).toNat
+
+end
+
+end A161037.P8763403030364380152
+
+/-! ## A161037.P636930205226613211
+
+`A161088(n+1)^A014963(A062974(n+1))`
+-/
+
+namespace A161037.P636930205226613211
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A161088 (n + 1) : ℚ) ^ (A014963 (A062974 (n + 1)).toNat : ℤ)
+
+end
+
+end A161037.P636930205226613211
+
+/-! ## A161037.P8459140768807105155
+
+`A161088(n+1)%A031926(A250662(n))`
+-/
+
+namespace A161037.P8459140768807105155
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161088 (n + 1)) (A031926 (A250662 n).toNat)
+
+end
+
+end A161037.P8459140768807105155
+
+/-! ## A161037.P6294027170512210850
+
+`A065882(A062312(n+1))*A161088(n+1)`
+-/
+
+namespace A161037.P6294027170512210850
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065882 (A062312 (n + 1)).toNat * A161088 (n + 1)
+
+end
+
+end A161037.P6294027170512210850
+
+/-! ## A161037.P6195718932726859366
+
+`A161304(n+1)*A264981(A264973(n))`
+-/
+
+namespace A161037.P6195718932726859366
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161304 (n + 1) * A264981 (A264973 n).toNat
+
+end
+
+end A161037.P6195718932726859366
+
+/-!
+# A161038: Number of partitions of n into Fibonacci numbers where every part appears at least 14 times.
+
+The programs for A161038, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161038.P13092623637242126344
+
+`A161089(1+n)%A085900(n)`
+-/
+
+namespace A161038.P13092623637242126344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161089 (1 + n)) (A085900 n)
+
+end
+
+end A161038.P13092623637242126344
+
+/-! ## A161038.P13427028852640517718
+
+`A161089(A218245(n+1)+n+1)`
+-/
+
+namespace A161038.P13427028852640517718
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161089 (A218245 (n + 1) + (n + 1 : ℤ)).toNat
+
+end
+
+end A161038.P13427028852640517718
+
+/-! ## A161038.P5671324019564750258
+
+`A161089(1+n)+A000038(A028314(n))`
+-/
+
+namespace A161038.P5671324019564750258
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161089 (1 + n) + A000038 (A028314 n).toNat
+
+end
+
+end A161038.P5671324019564750258
+
+/-! ## A161038.P8946005705077696885
+
+`A161089(n+1)+A067159(A067169(n))`
+-/
+
+namespace A161038.P8946005705077696885
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161089 (n + 1) + A067159 ((A067169 (n + 11)).toNat + 12)
+
+end
+
+end A161038.P8946005705077696885
+
+/-! ## A161038.P4106900540839901494
+
+`A161089(n+1)+A000038(A333483(n))`
+-/
+
+namespace A161038.P4106900540839901494
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161089 (n + 1) + A000038 (A333483 n).toNat
+
+end
+
+end A161038.P4106900540839901494
+
+/-! ## A161038.P466686024104465981
+
+`A161089(n+1)+A000038(A304221(n+1))`
+-/
+
+namespace A161038.P466686024104465981
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161089 (n + 1) + A000038 (A304221 (n + 1)).toNat
+
+end
+
+end A161038.P466686024104465981
+
+/-! ## A161038.P1473489725671164129
+
+`A161089(A069782(n+1))%A008619(A104675(n))`
+-/
+
+namespace A161038.P1473489725671164129
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161089 (A069782 (n + 1)).toNat) (A008619 (A104675 n).toNat)
+
+end
+
+end A161038.P1473489725671164129
+
+/-!
 # A161039: Number of partitions of n into odd numbers where every part appears at least 3 times.
 
 The programs for A161039, there is no canonical definition to state claims against.
@@ -3377,6 +4083,162 @@ end
 end A161061.P4212132141130867490
 
 /-!
+# A161062: Number of partitions of n into powers of two where every part appears at least 13 times.
+
+The programs for A161062, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161062.P4938901240792030588
+
+`A161266(n+1)^A056926(A000124(n))`
+-/
+
+namespace A161062.P4938901240792030588
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A161266 (n + 1) : ℚ) ^ (A056926 (A000124 n).toNat : ℤ)
+
+end
+
+end A161062.P4938901240792030588
+
+/-! ## A161062.P640889225044063065
+
+`A161266(1+n)%A110726(A110726(n))`
+-/
+
+namespace A161062.P640889225044063065
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161266 (1 + n)) (A110726 ((A110726 (n + 10)).toNat + 10))
+
+end
+
+end A161062.P640889225044063065
+
+/-! ## A161062.P3348400133987532577
+
+`A001222(A152050(1+n))*A161266(n+1)`
+-/
+
+namespace A161062.P3348400133987532577
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A152050 (1 + n)).toNat * A161266 (n + 1)
+
+end
+
+end A161062.P3348400133987532577
+
+/-! ## A161062.P11226231872285776249
+
+`A161266(n+1)-A303553(A110726(n)+2)`
+-/
+
+namespace A161062.P11226231872285776249
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161266 (n + 1) - A303553 (A110726 (n + 10) + 2).toNat
+
+end
+
+end A161062.P11226231872285776249
+
+/-! ## A161062.P1153385884622031929
+
+`A001222(A152050(n+2))+A161266(n+1)-1`
+-/
+
+namespace A161062.P1153385884622031929
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A152050 (n + 2)).toNat + (A161266 (n + 1) - 1)
+
+end
+
+end A161062.P1153385884622031929
+
+/-! ## A161062.P18180360046965042747
+
+`A161266(n+1)%A155045(n+1)`
+-/
+
+namespace A161062.P18180360046965042747
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161266 (n + 1)) (A155045 (n + 1))
+
+end
+
+end A161062.P18180360046965042747
+
+/-! ## A161062.P16753013633526581893
+
+`A161266(n+1)+A000007(A240020(n+5)²)`
+-/
+
+namespace A161062.P16753013633526581893
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161266 (n + 1) + A000007 (A240020 (n + 5) ^ 2).toNat
+
+end
+
+end A161062.P16753013633526581893
+
+/-! ## A161062.P1810838842785402475
+
+`A161266(n+1)*A336423(A082910(3*n+2))`
+-/
+
+namespace A161062.P1810838842785402475
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161266 (n + 1) * A336423 (A082910 (3 * n + 2)).toNat
+
+end
+
+end A161062.P1810838842785402475
+
+/-! ## A161062.P3923725046825196490
+
+`A161276(A296131(n+1))+A161266(n+1)`
+-/
+
+namespace A161062.P3923725046825196490
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161276 (A296131 (n + 1)).toNat + A161266 (n + 1)
+
+end
+
+end A161062.P3923725046825196490
+
+/-! ## A161062.P10535156500771477735
+
+`A161266(n+1)+A008683(A245400(n+1))`
+-/
+
+namespace A161062.P10535156500771477735
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161266 (n + 1) + A008683 (A245400 (n + 1)).toNat
+
+end
+
+end A161062.P10535156500771477735
+
+/-!
 # A161063: Number of partitions of n into powers of two where every part appears at least 14 times.
 
 The programs for A161063, there is no canonical definition to state claims against.
@@ -3795,6 +4657,537 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161072.P11060449731344878547
+
+/-!
+# A161073: Number of partitions of n into powers of two minus one where every part appears at least 11 times.
+
+The programs for A161073, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161073.P5906704626788894041
+
+`A065650(A161112(n+1))%∑[A100082(n)]`
+-/
+
+namespace A161073.P5906704626788894041
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100082 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A065650 (A161112 (n + 1)).toNat) (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A161073.P5906704626788894041
+
+/-! ## A161073.P7079669567699064060
+
+`A065650(A161112(n+1)%A031133(n+1))`
+-/
+
+namespace A161073.P7079669567699064060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065650 (Int.tmod (A161112 (n + 1)) (A031133 (n + 1))).toNat
+
+end
+
+end A161073.P7079669567699064060
+
+/-! ## A161073.P9299102699382855539
+
+`A324161(A161112(1+n))%A031133(n+1)`
+-/
+
+namespace A161073.P9299102699382855539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A324161 (A161112 (1 + n)).toNat) (A031133 (n + 1))
+
+end
+
+end A161073.P9299102699382855539
+
+/-! ## A161073.P16628920295418465710
+
+`A324161(A161112(n+1))%A075784(A027379(n))`
+-/
+
+namespace A161073.P16628920295418465710
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A324161 (A161112 (n + 1)).toNat) (A075784 (A027379 n).toNat)
+
+end
+
+end A161073.P16628920295418465710
+
+/-! ## A161073.P5480679174158237352
+
+`A324902(A155024(n+1))+A324161(A161112(n+1))`
+-/
+
+namespace A161073.P5480679174158237352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A324902 (A155024 (n + 1)).toNat + A324161 (A161112 (n + 1)).toNat
+
+end
+
+end A161073.P5480679174158237352
+
+/-! ## A161073.P17076416554929986419
+
+`A010051(A028871(n+1))*A065650(A161112(n+1))`
+-/
+
+namespace A161073.P17076416554929986419
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A028871 (n + 1)).toNat * A065650 (A161112 (n + 1)).toNat
+
+end
+
+end A161073.P17076416554929986419
+
+/-! ## A161073.P13783869569811896542
+
+`and(A045535(A161112(n+1)²), A161112(n+1))`
+-/
+
+namespace A161073.P13783869569811896542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A045535 (A161112 (n + 1) ^ 2).toNat) (A161112 (n + 1))
+
+end
+
+end A161073.P13783869569811896542
+
+/-!
+# A161074: Number of partitions of n into powers of two minus one where every part appears at least 12 times.
+
+The programs for A161074, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161074.P4617714606977395416
+
+`A001222(3^A161113(1+n))`
+-/
+
+namespace A161074.P4617714606977395416
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161113 (1 + n) : ℤ))).toNat
+
+end
+
+end A161074.P4617714606977395416
+
+/-! ## A161074.P6684787861105193463
+
+`A046079(3^A161113(n+1))`
+-/
+
+namespace A161074.P6684787861105193463
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046079 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161113 (n + 1) : ℤ))).toNat
+
+end
+
+end A161074.P6684787861105193463
+
+/-! ## A161074.P15208836019570898957
+
+`A051903(3^A161113(1+n))`
+-/
+
+namespace A161074.P15208836019570898957
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051903 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161113 (1 + n) : ℤ))).toNat
+
+end
+
+end A161074.P15208836019570898957
+
+/-! ## A161074.P12632308102907301963
+
+`A052409(3^A161113(n+1))`
+-/
+
+namespace A161074.P12632308102907301963
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052409 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161113 (n + 1) : ℤ))).toNat
+
+end
+
+end A161074.P12632308102907301963
+
+/-! ## A161074.P17534858826418110183
+
+`A329697(3^A161113(n+1))`
+-/
+
+namespace A161074.P17534858826418110183
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329697 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161113 (n + 1) : ℤ))).toNat
+
+end
+
+end A161074.P17534858826418110183
+
+/-! ## A161074.P2729150784841700548
+
+`A161113(n+1)%A129396(n)`
+-/
+
+namespace A161074.P2729150784841700548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161113 (n + 1)) (A129396 n)
+
+end
+
+end A161074.P2729150784841700548
+
+/-! ## A161074.P6236506207318655110
+
+`A000005(3^A161113(n+1))-1`
+-/
+
+namespace A161074.P6236506207318655110
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161113 (n + 1) : ℤ))).toNat - 1
+
+end
+
+end A161074.P6236506207318655110
+
+/-! ## A161074.P13988272455972187948
+
+`∑{d}[3^A161113(n+1), A001221(#)]`
+-/
+
+namespace A161074.P13988272455972187948
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (3 : ℚ) ^ (A161113 (n + 1) : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (SequenceMachineLib.roundAway (f1 n)).natAbs, A001221 d
+
+end
+
+end A161074.P13988272455972187948
+
+/-! ## A161074.P12378885669993238446
+
+`A129396(A161113(n+1)²)-1`
+-/
+
+namespace A161074.P12378885669993238446
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129396 (A161113 (n + 1) ^ 2).toNat - 1
+
+end
+
+end A161074.P12378885669993238446
+
+/-!
+# A161075: Number of partitions of n into powers of two minus one where every part appears at least 13 times.
+
+The programs for A161075, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161075.P13921137255816193680
+
+`A001222(3^A161114(1+n))`
+-/
+
+namespace A161075.P13921137255816193680
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161114 (1 + n) : ℤ))).toNat
+
+end
+
+end A161075.P13921137255816193680
+
+/-! ## A161075.P14967596540951330466
+
+`A046079(3^A161114(1+n))`
+-/
+
+namespace A161075.P14967596540951330466
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046079 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161114 (1 + n) : ℤ))).toNat
+
+end
+
+end A161075.P14967596540951330466
+
+/-! ## A161075.P11949146243271083000
+
+`A051903(3^A161114(1+n))`
+-/
+
+namespace A161075.P11949146243271083000
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051903 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161114 (1 + n) : ℤ))).toNat
+
+end
+
+end A161075.P11949146243271083000
+
+/-! ## A161075.P8139355491785092777
+
+`A087436(3^A161114(n+1))`
+-/
+
+namespace A161075.P8139355491785092777
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087436 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161114 (n + 1) : ℤ))).toNat
+
+end
+
+end A161075.P8139355491785092777
+
+/-! ## A161075.P1298020595040843942
+
+`A018853(A161114(n+1)^4)`
+-/
+
+namespace A161075.P1298020595040843942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018853 (A161114 (n + 1) ^ 4).toNat
+
+end
+
+end A161075.P1298020595040843942
+
+/-! ## A161075.P4473750072036220262
+
+`A000005(3^A161114(n+1))-1`
+-/
+
+namespace A161075.P4473750072036220262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161114 (n + 1) : ℤ))).toNat - 1
+
+end
+
+end A161075.P4473750072036220262
+
+/-! ## A161075.P4079964618448889867
+
+`val(A000027(3^A161114(n+1)), 3)`
+-/
+
+namespace A161075.P4079964618448889867
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.valuation (A000027 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161114 (n + 1) : ℤ))).toNat).toNat 3
+
+end
+
+end A161075.P4079964618448889867
+
+/-! ## A161075.P15736808953272344662
+
+`∑{d}[A000244(A161114(n+1)), A001221(#)]`
+-/
+
+namespace A161075.P15736808953272344662
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000244 (A161114 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n).natAbs, A001221 d
+
+end
+
+end A161075.P15736808953272344662
+
+/-!
+# A161076: Number of partitions of n into powers of two minus one where every part appears at least 14 times.
+
+The programs for A161076, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161076.P17303275495832279847
+
+`A161115(n+1)%(∑[A228812(n+1)]+2)`
+-/
+
+namespace A161076.P17303275495832279847
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228812 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161115 (n + 1)) (∑ j ∈ Finset.range (n + 1), f1 j + 2)
+
+end
+
+end A161076.P17303275495832279847
+
+/-! ## A161076.P12681522247135211446
+
+`A080791(A007283(A161115(n+1)))`
+-/
+
+namespace A161076.P12681522247135211446
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080791 (A007283 (A161115 (n + 1)).toNat).toNat
+
+end
+
+end A161076.P12681522247135211446
+
+/-! ## A161076.P18380458158430369396
+
+`A161115(1+n)+A000007(A278226(n))`
+-/
+
+namespace A161076.P18380458158430369396
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161115 (1 + n) + A000007 (A278226 n).toNat
+
+end
+
+end A161076.P18380458158430369396
+
+/-! ## A161076.P14747462555429777120
+
+`A161115(1+n)%A007504(A000009(n))`
+-/
+
+namespace A161076.P14747462555429777120
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161115 (1 + n)) (A007504 (A000009 n).toNat)
+
+end
+
+end A161076.P14747462555429777120
+
+/-! ## A161076.P3367587750551825084
+
+`A161115(n+1)+A000035(A014682(n²))`
+-/
+
+namespace A161076.P3367587750551825084
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161115 (n + 1) + A000035 (A014682 (n ^ 2)).toNat
+
+end
+
+end A161076.P3367587750551825084
+
+/-! ## A161076.P6819697153526974761
+
+`A161115(n+1)^A118394(A327172(n+1))`
+-/
+
+namespace A161076.P6819697153526974761
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A161115 (n + 1) : ℚ) ^ (A118394 (A327172 (n + 1)).toNat : ℤ)
+
+end
+
+end A161076.P6819697153526974761
+
+/-! ## A161076.P9185975702729525635
+
+`A161115(n+1)+A000122(A246955(n+1))`
+-/
+
+namespace A161076.P9185975702729525635
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161115 (n + 1) + A000122 (A246955 (n + 1)).toNat
+
+end
+
+end A161076.P9185975702729525635
+
+/-! ## A161076.P15695886257635027081
+
+`A001222(3^A161115(n+1))`
+-/
+
+namespace A161076.P15695886257635027081
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161115 (n + 1) : ℤ))).toNat
+
+end
+
+end A161076.P15695886257635027081
+
+/-! ## A161076.P7551122627517234179
+
+`A000005(3^A161115(n+1))-1`
+-/
+
+namespace A161076.P7551122627517234179
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (SequenceMachineLib.roundAway ((3 : ℚ) ^ (A161115 (n + 1) : ℤ))).toNat - 1
+
+end
+
+end A161076.P7551122627517234179
 
 /-!
 # A161077: Number of partitions of n into primes or 1 where every part appears at least 2 times.

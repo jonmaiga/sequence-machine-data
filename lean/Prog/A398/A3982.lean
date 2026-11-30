@@ -51,6 +51,7 @@ import Seq.B004.C001
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C003
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -66,8 +67,10 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -2748,6 +2751,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A398231.P9934655659791092858
+
+/-!
+# A398232: Triangle read by rows: T(n, k) is the total collision excess among unordered pairwise sums with repetition of the distinct coefficient values in the expansion of (x_1 + ... + x_k)^n, 1 <= k <= n.
+
+The programs for A398232, there is no canonical definition to state claims against.
+-/
+
+/-! ## A398232.P131191578649785886
+
+`A398237(n+1)%A165767(n+1)`
+-/
+
+namespace A398232.P131191578649785886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A398237 (n + 1)) (A165767 (n + 1))
+
+end
+
+end A398232.P131191578649785886
+
+/-! ## A398232.P14752108447840275775
+
+`A398237(n+1)%A005728(A000330(n))`
+-/
+
+namespace A398232.P14752108447840275775
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A398237 (n + 1)) (A005728 (A000330 n).toNat)
+
+end
+
+end A398232.P14752108447840275775
+
+/-! ## A398232.P17198439198619502781
+
+`A398237(n+1)+A000007(A197280(n+1))`
+-/
+
+namespace A398232.P17198439198619502781
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398237 (n + 1) + A000007 (A197280 (n + 1)).toNat
+
+end
+
+end A398232.P17198439198619502781
+
+/-! ## A398232.P8235347533156145942
+
+`A398237(n+1)+A000007(A197679(n+1))`
+-/
+
+namespace A398232.P8235347533156145942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398237 (n + 1) + A000007 (A197679 (n + 1)).toNat
+
+end
+
+end A398232.P8235347533156145942
+
+/-! ## A398232.P12367779295144938314
+
+`A398237(n+1)+A381033(A381017(n+1))`
+-/
+
+namespace A398232.P12367779295144938314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398237 (n + 1) + A381033 (A381017 (n + 1)).toNat
+
+end
+
+end A398232.P12367779295144938314
 
 /-!
 # A398233: a(n) is the total collision excess among unordered pairwise sums with repetition of the distinct multinomial coefficient values of order n.

@@ -56,12 +56,14 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
+import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -1015,6 +1017,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A362231.P14072713317497949980
+
+/-!
+# A362232: a(1) = 1; for n > 1, a(n) is number of terms in the first n-1 terms of the sequence that are not proper divisors of a(n-1).
+
+The programs for A362232, there is no canonical definition to state claims against.
+-/
+
+/-! ## A362232.P14073809982412729722
+
+`A394739(A187829(n+1))`
+-/
+
+namespace A362232.P14073809982412729722
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394739 (A187829 (n + 1)).toNat
+
+end
+
+end A362232.P14073809982412729722
+
+/-! ## A362232.P10218164554367577907
+
+`A394739(n+1)%A394751(2*n+5)`
+-/
+
+namespace A362232.P10218164554367577907
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394739 (n + 1)) (A394751 (2 * n + 5))
+
+end
+
+end A362232.P10218164554367577907
+
+/-! ## A362232.P15371382184937391771
+
+`A394739(n+1)+A000007(A062341(n+1))`
+-/
+
+namespace A362232.P15371382184937391771
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394739 (n + 1) + A000007 (A062341 (n + 1)).toNat
+
+end
+
+end A362232.P15371382184937391771
+
+/-! ## A362232.P17860597254047558552
+
+`A394739(n+1)+A292376(A394719(n+1))`
+-/
+
+namespace A362232.P17860597254047558552
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394739 (n + 1) + A292376 (A394719 (n + 1)).toNat
+
+end
+
+end A362232.P17860597254047558552
+
+/-! ## A362232.P2679092393455803200
+
+`A376663(A002254(n+1))*A394739(n+1)`
+-/
+
+namespace A362232.P2679092393455803200
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376663 (A002254 (n + 1)).toNat * A394739 (n + 1)
+
+end
+
+end A362232.P2679092393455803200
 
 /-!
 # A362233: Number of vertices among all distinct circles that can be constructed from a point on the origin and n equally spaced points on each of the +x,-x,+y,-y coordinates axes when each pair of points is connected by a circle and where the points lie at the ends of the circles' diameter.

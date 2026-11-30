@@ -112,6 +112,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5593,6 +5594,117 @@ end
 end A138135.P2893442244415637219
 
 /-!
+# A138136: Triangle read by rows: row n lists the parts > 1 of the last section of the set of partitions of n.
+
+The programs for A138136, there is no canonical definition to state claims against.
+-/
+
+/-! ## A138136.P4026362722192561088
+
+`A182711(n+1)%A196112(n+1)`
+-/
+
+namespace A138136.P4026362722192561088
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A182711 (n + 1)) (A196112 (n + 1))
+
+end
+
+end A138136.P4026362722192561088
+
+/-! ## A138136.P12019659260031640783
+
+`A182711(1+n)+A000007(A008000(n))`
+-/
+
+namespace A138136.P12019659260031640783
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182711 (1 + n) + A000007 (A008000 n).toNat
+
+end
+
+end A138136.P12019659260031640783
+
+/-! ## A138136.P8466199602473844321
+
+`A182711(1+n)+A000007(A085902(n))`
+-/
+
+namespace A138136.P8466199602473844321
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182711 (1 + n) + A000007 (A085902 n).toNat
+
+end
+
+end A138136.P8466199602473844321
+
+/-! ## A138136.P259360164522549279
+
+`A182711(n+1)+A000007(A107230(n))`
+-/
+
+namespace A138136.P259360164522549279
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A182711 (n + 1) + A000007 (A107230 n).toNat
+
+end
+
+end A138136.P259360164522549279
+
+/-! ## A138136.P6774637919716555129
+
+`A182711(n+1)%A234140(A135278(n))`
+-/
+
+namespace A138136.P6774637919716555129
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A182711 (n + 1)) (A234140 (A135278 n).toNat)
+
+end
+
+end A138136.P6774637919716555129
+
+/-! ## A138136.P4171523262728916967
+
+`gcd(A055671(A129533(n)), A182711(n+1))`
+-/
+
+namespace A138136.P4171523262728916967
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A055671 (A129533 n).toNat) (A182711 (n + 1))
+
+end
+
+end A138136.P4171523262728916967
+
+/-! ## A138136.P6570977315247192258
+
+`A034947(A100210(n+1))*A182711(n+1)`
+-/
+
+namespace A138136.P6570977315247192258
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034947 (A100210 (n + 1)).toNat * A182711 (n + 1)
+
+end
+
+end A138136.P6570977315247192258
+
+/-!
 # A138137: First differences of A006128.
 
 The programs for A138137, the canonical program `A138137.P8930994071489982945` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A138137 has offset 1).
@@ -6488,6 +6600,48 @@ def P11588938940115851467.Spec : Prop :=
   ∀ n, P11588938940115851467.a n = A138139 (n + 1)
 
 end A138139
+
+/-!
+# A138140: Concatenation of terms of n-th row of the triangle of primes A138139.
+
+The programs for A138140, there is no canonical definition to state claims against.
+-/
+
+/-! ## A138140.P12823634269812134593
+
+`A089182(∑[A089170(n+3)])`
+-/
+
+namespace A138140.P12823634269812134593
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089170 (n + 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089182 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A138140.P12823634269812134593
+
+/-! ## A138140.P12023876792635867040
+
+`A089182(n+1)^Δ[A029965(n+1)]`
+-/
+
+namespace A138140.P12023876792635867040
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029965 (n + 1)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A089182 (n + 1) : ℚ) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A138140.P12023876792635867040
 
 /-!
 # A138141: Numbers with digits in ascending order that differ exactly by 1.

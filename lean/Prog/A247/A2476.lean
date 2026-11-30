@@ -7431,6 +7431,61 @@ end
 end A247657.P3972142455956463208
 
 /-!
+# A247658: Partial sums of the sequence of (primes omitting A247657).
+
+The programs for A247658, there is no canonical definition to state claims against.
+-/
+
+/-! ## A247658.P5345877876994482177
+
+`A109653(n+2)+char[45]`
+-/
+
+namespace A247658.P5345877876994482177
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  45
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109653 (n + 2) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A247658.P5345877876994482177
+
+/-! ## A247658.P15791483327024222770
+
+`A109653(A180925(n+2))`
+-/
+
+namespace A247658.P15791483327024222770
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109653 (A180925 (n + 2)).toNat
+
+end
+
+end A247658.P15791483327024222770
+
+/-! ## A247658.P11691892916551299983
+
+`A338782(A109653(n+2))`
+-/
+
+namespace A247658.P11691892916551299983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338782 (A109653 (n + 2)).toNat
+
+end
+
+end A247658.P11691892916551299983
+
+/-!
 # A247659: Number of down-arrow-indecomposable topologies on n labeled points.
 
 The programs for A247659, there is no canonical definition to state claims against.

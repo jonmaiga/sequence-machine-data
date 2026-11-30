@@ -19,6 +19,7 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C009
 import Seq.B001.C011
@@ -43,7 +44,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C013
@@ -1312,6 +1312,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A019065.P12471884061139090546
+
+/-!
+# A019072: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite BEA = Beta Na7[Al7Si57O128] starting with a T6 atom.
+
+The programs for A019072, there is no canonical definition to state claims against.
+-/
+
+/-! ## A019072.P10635863099164662966
+
+`A018851(A019073(n+3)²)`
+-/
+
+namespace A019072.P10635863099164662966
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 (A019073 (n + 3) ^ 2).toNat
+
+end
+
+end A019072.P10635863099164662966
+
+/-! ## A019072.P8753407460836083614
+
+`A056926(A019073(n+3)²)`
+-/
+
+namespace A019072.P8753407460836083614
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A019073 (n + 3) ^ 2).toNat
+
+end
+
+end A019072.P8753407460836083614
+
+/-! ## A019072.P10249228812771862135
+
+`A019073(A004869(n+1)+3)`
+-/
+
+namespace A019072.P10249228812771862135
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019073 (A004869 (n + 1) + 3).toNat
+
+end
+
+end A019072.P10249228812771862135
 
 /-!
 # A019074: Cycle class sequence c(n) (the number of true cycles of length n in which a certain node is included) for zeolite BEA = Beta Na7[Al7Si57O128] starting with a T8 atom.

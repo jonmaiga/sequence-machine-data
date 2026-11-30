@@ -6387,6 +6387,72 @@ end
 end A380176.P6594519964354739221
 
 /-!
+# A380178: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where column k is the expansion of e.g.f. B(x)^k, where B(x) is the e.g.f. of A162659.
+
+The programs for A380178, there is no canonical definition to state claims against.
+-/
+
+/-! ## A380178.P11354043001875256160
+
+`A118759(A384802(n))`
+-/
+
+namespace A380178.P11354043001875256160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A384802 n).toNat
+
+end
+
+end A380178.P11354043001875256160
+
+/-! ## A380178.P7907060439847009456
+
+`A053615(A384802(n)²)`
+-/
+
+namespace A380178.P7907060439847009456
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053615 (A384802 n ^ 2).toNat
+
+end
+
+end A380178.P7907060439847009456
+
+/-! ## A380178.P3422138806053840747
+
+`A072088(A384802(n)+1)-1`
+-/
+
+namespace A380178.P3422138806053840747
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A384802 n + 1).toNat - 1
+
+end
+
+end A380178.P3422138806053840747
+
+/-! ## A380178.P13425864399464946852
+
+`A384802(n)^C(n, A072088(n))`
+-/
+
+namespace A380178.P13425864399464946852
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384802 n ^ Nat.choose n (A072088 n).toNat
+
+end
+
+end A380178.P13425864399464946852
+
+/-!
 # A380181: Distinct nonpositive values of A380180, negated, in order of appearance and with offset 0.
 
 The programs for A380181, there is no canonical definition to state claims against.

@@ -2048,6 +2048,102 @@ end
 end A316718.P16122110600471506709
 
 /-!
+# A316719: Expansion of Product_{k=1..7} (1+x^(2*k-1))/(1-x^(2*k)).
+
+The programs for A316719, there is no canonical definition to state claims against.
+-/
+
+/-! ## A316719.P10949948603515365251
+
+`A000188(∑[A036020(n)]²)`
+-/
+
+namespace A316719.P10949948603515365251
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036020 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2).toNat
+
+end
+
+end A316719.P10949948603515365251
+
+/-! ## A316719.P9667906668409065804
+
+`A000194(∑[A036020(n)]²)`
+-/
+
+namespace A316719.P9667906668409065804
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036020 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2).toNat
+
+end
+
+end A316719.P9667906668409065804
+
+/-! ## A316719.P9340967932215596118
+
+`A000196(∑[A036020(n)]²)`
+-/
+
+namespace A316719.P9340967932215596118
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036020 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2).toNat
+
+end
+
+end A316719.P9340967932215596118
+
+/-! ## A316719.P97075882259023330
+
+`A003059(∑[A036020(n)]²)`
+-/
+
+namespace A316719.P97075882259023330
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036020 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003059 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2).toNat
+
+end
+
+end A316719.P97075882259023330
+
+/-! ## A316719.P1530883704791098405
+
+`∑[A036020(n)%A360368(3*n+2)]`
+-/
+
+namespace A316719.P1530883704791098405
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A036020 n) (A360368 (3 * n + 2))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A316719.P1530883704791098405
+
+/-!
 # A316720: Expansion of Product_{k=1..8} (1+x^(2*k-1))/(1-x^(2*k)).
 
 The programs for A316720, there is no canonical definition to state claims against.
@@ -5391,6 +5487,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316744.P5804060980589210438
+
+/-!
+# A316750: A self-"read and extend" sequence built following the rules visible in the Comments section.
+
+The programs for A316750, there is no canonical definition to state claims against.
+-/
+
+/-! ## A316750.P2550140578229416087
+
+`A316758(n+1)^A185036(n)!`
+-/
+
+namespace A316750.P2550140578229416087
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316758 (n + 1) ^ Nat.factorial (A185036 n).toNat
+
+end
+
+end A316750.P2550140578229416087
+
+/-! ## A316750.P9177947399010889156
+
+`A316758(n+1)^A185274(n)!`
+-/
+
+namespace A316750.P9177947399010889156
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316758 (n + 1) ^ Nat.factorial (A185274 n).toNat
+
+end
+
+end A316750.P9177947399010889156
+
+/-! ## A316750.P6080368795530653074
+
+`A316758(n+1)%record[A316791(n)]`
+-/
+
+namespace A316750.P6080368795530653074
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A316791 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A316758 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A316750.P6080368795530653074
+
+/-! ## A316750.P337328594875924284
+
+`A316758(n+1)/(A316768(n+1)%2)!`
+-/
+
+namespace A316750.P337328594875924284
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A316758 (n + 1) : ℚ) / (Nat.factorial (Int.tmod (A316768 (n + 1)) 2).toNat : ℚ)
+
+end
+
+end A316750.P337328594875924284
+
+/-! ## A316750.P10638737977945866434
+
+`A008966(A251779(n+1))*A316758(n+1)`
+-/
+
+namespace A316750.P10638737977945866434
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008966 (A251779 (n + 1)).toNat * A316758 (n + 1)
+
+end
+
+end A316750.P10638737977945866434
 
 /-!
 # A316751: Number of nXn 0..1 arrays with every element unequal to 1, 2, 4, 6, 7 or 8 king-move adjacent elements, with upper left element zero.

@@ -422,6 +422,72 @@ end
 end A336707.P5774900915999869029
 
 /-!
+# A336708: Square array T(n,k), n>=0, k>=0, read by antidiagonals, where T(0,k) = 1 and T(n,k) = (1/n) * Sum_{j=1..n} (-1)^(n-j) * binomial(n,j) * binomial(n+(k-1)*j,j-1) for n > 0.
+
+The programs for A336708, there is no canonical definition to state claims against.
+-/
+
+/-! ## A336708.P3764621583345412205
+
+`A065359(A336707(n))%A135024(n+1)`
+-/
+
+namespace A336708.P3764621583345412205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A065359 (A336707 n).toNat) (A135024 (n + 1))
+
+end
+
+end A336708.P3764621583345412205
+
+/-! ## A336708.P6995740004553564678
+
+`A065359(A336707(n)%A384390(n+1))`
+-/
+
+namespace A336708.P6995740004553564678
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065359 (Int.tmod (A336707 n) (A384390 (n + 1))).toNat
+
+end
+
+end A336708.P6995740004553564678
+
+/-! ## A336708.P10971277272024506930
+
+`A065359(A336707(n))%A001605(A336707(n))`
+-/
+
+namespace A336708.P10971277272024506930
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A065359 (A336707 n).toNat) (A001605 (A336707 n).toNat)
+
+end
+
+end A336708.P10971277272024506930
+
+/-! ## A336708.P14290732503731940905
+
+`A065359(A336707(n))+A023531(A260266(n+1))`
+-/
+
+namespace A336708.P14290732503731940905
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065359 (A336707 n).toNat + A023531 (A260266 (n + 1)).toNat
+
+end
+
+end A336708.P14290732503731940905
+
+/-!
 # A336712: a(0) = 1 and a(n) = (1/n) * Sum_{k=1..n} 2^(n-k) * binomial(n,k) * binomial(n+(n-1)*k,k-1) for n > 0.
 
 The programs for A336712, there is no canonical definition to state claims against.

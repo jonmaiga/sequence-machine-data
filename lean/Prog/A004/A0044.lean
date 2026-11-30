@@ -72,7 +72,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
-import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -3831,6 +3831,33 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A004433.P1004227843340913429
+
+/-!
+# A004434: Numbers that are the sum of 5 distinct nonzero squares.
+
+The programs for A004434, there is no canonical definition to state claims against.
+-/
+
+/-! ## A004434.P1601764056198896380
+
+`lt[A010054(A000040(2*n+1)), A025444(n)]`
+-/
+
+namespace A004434.P1601764056198896380
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010054 (A000040 (2 * n + 1)).toNat
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025444 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < f2 j) n
+
+end
+
+end A004434.P1601764056198896380
 
 /-!
 # A004435: Positive integers that are not the sum of 2 distinct square integers.

@@ -2003,6 +2003,87 @@ end
 end A145722.P10155418773930772826
 
 /-!
+# A145723: Expansion of q^(-1) * f(q) * chi(-q^5) / f(-q^20) in powers of q where f(), chi() are Ramanujan theta functions.
+
+The programs for A145723, there is no canonical definition to state claims against.
+-/
+
+/-! ## A145723.P3293029574866985931
+
+`A123858(2*n+1)%A075944(n)`
+-/
+
+namespace A145723.P3293029574866985931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A123858 (2 * n + 1)) (A075944 n)
+
+end
+
+end A145723.P3293029574866985931
+
+/-! ## A145723.P1665250141011262174
+
+`A123858(2*n%A230551(n+1)+1)`
+-/
+
+namespace A145723.P1665250141011262174
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A123858 (2 * Int.tmod (n : ℤ) (A230551 (n + 1)) + 1).toNat
+
+end
+
+end A145723.P1665250141011262174
+
+/-! ## A145723.P12760397080607593530
+
+`A123858(2*n+1)+A000038(A001523(n))`
+-/
+
+namespace A145723.P12760397080607593530
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A123858 (2 * n + 1) + A000038 (A001523 n).toNat
+
+end
+
+end A145723.P12760397080607593530
+
+/-! ## A145723.P7011504208672128059
+
+`A123858(2*n+1)+A000038(A000045(n+1))`
+-/
+
+namespace A145723.P7011504208672128059
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A123858 (2 * n + 1) + A000038 (A000045 (n + 1)).toNat
+
+end
+
+end A145723.P7011504208672128059
+
+/-! ## A145723.P1691266454556069066
+
+`A123858(2*n+1)/A216084(A216084(n+5))`
+-/
+
+namespace A145723.P1691266454556069066
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A123858 (2 * n + 1) : ℚ) / (A216084 (A216084 (n + 5)).toNat : ℚ)
+
+end
+
+end A145723.P1691266454556069066
+
+/-!
 # A145724: Expansion of q * f(-q^20) / (f(q) * chi(-q^5)) in powers of q where f(), chi() are Ramanujan theta functions.
 
 The programs for A145724, there is no canonical definition to state claims against.

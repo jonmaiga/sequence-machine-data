@@ -51,6 +51,7 @@ import Seq.B003.C000
 import Seq.B003.C005
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B005.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -1085,6 +1086,42 @@ def P2808269402994878111.Spec : Prop :=
   ∀ n, (P2808269402994878111.a n : ℤ) = A223910 (n + 1)
 
 end A223910
+
+/-!
+# A223911: Number of tiered orders on n nodes (corrected version of A006860).
+
+The programs for A223911, there is no canonical definition to state claims against.
+-/
+
+/-! ## A223911.P13234714442656160851
+
+`A000026(A222863(n))`
+-/
+
+namespace A223911.P13234714442656160851
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000026 (A222863 n).toNat
+
+end
+
+end A223911.P13234714442656160851
+
+/-! ## A223911.P6457379171165225690
+
+`A222863(A001096(n))`
+-/
+
+namespace A223911.P6457379171165225690
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222863 (A001096 n).toNat
+
+end
+
+end A223911.P6457379171165225690
 
 /-!
 # A223912: Number of n X n 0..2 arrays with rows and antidiagonals unimodal and columns nondecreasing.

@@ -67,6 +67,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C001
+import Seq.B007.C000
 import Seq.B008.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -91,6 +92,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
@@ -6012,4 +6014,76 @@ def P16482385639237232455.Spec : Prop :=
   ∀ n, P16482385639237232455.a n = A299991 (n + 1)
 
 end A299991
+
+/-!
+# A299992: Composite n with A001221(n) > 1 for which A243822(n) < A000005(n).
+
+The programs for A299992, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299992.P5923050033029133407
+
+`A237051(lt[A122888(n), 2*n])`
+-/
+
+namespace A299992.P5923050033029133407
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122888 n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A237051 (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n)
+
+end
+
+end A299992.P5923050033029133407
+
+/-! ## A299992.P242089457216720717
+
+`A237051(n+1)%A059802(n+3)`
+-/
+
+namespace A299992.P242089457216720717
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A237051 (n + 1)) (A059802 (n + 3))
+
+end
+
+end A299992.P242089457216720717
+
+/-! ## A299992.P3815280912817496605
+
+`A237051(n+1)%A006567(A003242(n))`
+-/
+
+namespace A299992.P3815280912817496605
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A237051 (n + 1)) (A006567 (A003242 n).toNat)
+
+end
+
+end A299992.P3815280912817496605
+
+/-! ## A299992.P18146986358722556669
+
+`A268374(A001632(n+1))+A237051(n+1)`
+-/
+
+namespace A299992.P18146986358722556669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A268374 (A001632 (n + 1)).toNat + A237051 (n + 1)
+
+end
+
+end A299992.P18146986358722556669
 

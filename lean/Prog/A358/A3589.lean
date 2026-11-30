@@ -14,16 +14,21 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
+import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C048
@@ -1905,6 +1910,252 @@ def P3172693408648678065.Spec : Prop :=
   ∀ n, P3172693408648678065.a n = (A358966 n : ℚ)
 
 end A358966
+
+/-!
+# A358967: a(n+1) gives the number of occurrences of the smallest digit of a(n) so far, up to and including a(n), with a(0)=0.
+
+The programs for A358967, there is no canonical definition to state claims against.
+-/
+
+/-! ## A358967.P7446201104706373772
+
+`A359031(n)%A001875(n)`
+-/
+
+namespace A358967.P7446201104706373772
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A359031 n) (A001875 n)
+
+end
+
+end A358967.P7446201104706373772
+
+/-! ## A358967.P4798294148283155670
+
+`A359031(and(n, A198275(n)))`
+-/
+
+namespace A358967.P4798294148283155670
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359031 (Int.land (n : ℤ) (A198275 n)).toNat
+
+end
+
+end A358967.P4798294148283155670
+
+/-! ## A358967.P10691060807066907818
+
+`A359031(and(n, A171389(n)))`
+-/
+
+namespace A358967.P10691060807066907818
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359031 (Int.land (n : ℤ) (A171389 n)).toNat
+
+end
+
+end A358967.P10691060807066907818
+
+/-! ## A358967.P13483662034689902660
+
+`and(A171390(n+1), A359031(n))`
+-/
+
+namespace A358967.P13483662034689902660
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A171390 (n + 1)) (A359031 n)
+
+end
+
+end A358967.P13483662034689902660
+
+/-! ## A358967.P15780142173291628352
+
+`and(A118883(n+1), A359031(n))`
+-/
+
+namespace A358967.P15780142173291628352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A118883 (n + 1)) (A359031 n)
+
+end
+
+end A358967.P15780142173291628352
+
+/-! ## A358967.P12702820567879645600
+
+`and(A359031(n), A378139(n+1))`
+-/
+
+namespace A358967.P12702820567879645600
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A359031 n) (A378139 (n + 1))
+
+end
+
+end A358967.P12702820567879645600
+
+/-! ## A358967.P15182968117653956379
+
+`A359031(n)%A001792(n)`
+-/
+
+namespace A358967.P15182968117653956379
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A359031 n) (A001792 n)
+
+end
+
+end A358967.P15182968117653956379
+
+/-! ## A358967.P6317816540336906804
+
+`A359031(and(n, A127582(n)))`
+-/
+
+namespace A358967.P6317816540336906804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359031 (Int.land (n : ℤ) (A127582 n)).toNat
+
+end
+
+end A358967.P6317816540336906804
+
+/-! ## A358967.P18155037629164075162
+
+`and(A178965(n), A359031(n))`
+-/
+
+namespace A358967.P18155037629164075162
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A178965 n) (A359031 n)
+
+end
+
+end A358967.P18155037629164075162
+
+/-! ## A358967.P5889426600314301837
+
+`and(A267226(n+1), A359031(n))`
+-/
+
+namespace A358967.P5889426600314301837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A267226 (n + 1)) (A359031 n)
+
+end
+
+end A358967.P5889426600314301837
+
+/-! ## A358967.P18396847175379519301
+
+`A359031(and(n, A087323(n)))`
+-/
+
+namespace A358967.P18396847175379519301
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A359031 (Int.land (n : ℤ) (A087323 n)).toNat
+
+end
+
+end A358967.P18396847175379519301
+
+/-! ## A358967.P17054435992967523922
+
+`and(A074494(n+1), A359031(n))`
+-/
+
+namespace A358967.P17054435992967523922
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A074494 (n + 1)) (A359031 n)
+
+end
+
+end A358967.P17054435992967523922
+
+/-! ## A358967.P10479215550627113957
+
+`and(A099035(n+1), A359031(n))`
+-/
+
+namespace A358967.P10479215550627113957
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A099035 (n + 1)) (A359031 n)
+
+end
+
+end A358967.P10479215550627113957
+
+/-! ## A358967.P5628911730379895108
+
+`and(A003261(n+1), A359031(n))`
+-/
+
+namespace A358967.P5628911730379895108
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A003261 (n + 1)) (A359031 n)
+
+end
+
+end A358967.P5628911730379895108
+
+/-! ## A358967.P7771546619931247837
+
+`and(A163383(n+1), A359031(n))`
+-/
+
+namespace A358967.P7771546619931247837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A163383 (n + 1)) (A359031 n)
+
+end
+
+end A358967.P7771546619931247837
+
+/-! ## A358967.P14257953536211142539
+
+`and(A135972(n+1), A359031(n))`
+-/
+
+namespace A358967.P14257953536211142539
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A135972 (n + 1)) (A359031 n)
+
+end
+
+end A358967.P14257953536211142539
 
 /-!
 # A358970: Nonnegative numbers m such that if 2^k appears in the binary expansion of m, then k+1 divides m.

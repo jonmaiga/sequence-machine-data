@@ -53,6 +53,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -9165,6 +9166,87 @@ def P11844429845122445709.Spec : Prop :=
   ∀ n, P11844429845122445709.a n = (A176663 n : ℚ)
 
 end A176663
+
+/-!
+# A176667: A triangle of polynomial coefficients:p(x,n)=Sum[(k + 1)^n*Binomial[x, k], {k, 0, Infinity}]/2^(x - n).
+
+The programs for A176667, there is no canonical definition to state claims against.
+-/
+
+/-! ## A176667.P14441774135655755257
+
+`A000196(A112358(A061579(n))²)`
+-/
+
+namespace A176667.P14441774135655755257
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A112358 (A061579 n).toNat ^ 2).toNat
+
+end
+
+end A176667.P14441774135655755257
+
+/-! ## A176667.P5856304339498881185
+
+`A033676(A112358(A061579(n))²)`
+-/
+
+namespace A176667.P5856304339498881185
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033676 (A112358 (A061579 n).toNat ^ 2).toNat
+
+end
+
+end A176667.P5856304339498881185
+
+/-! ## A176667.P3643673934384868378
+
+`A033677(A112358(A061579(n))²)`
+-/
+
+namespace A176667.P3643673934384868378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033677 (A112358 (A061579 n).toNat ^ 2).toNat
+
+end
+
+end A176667.P3643673934384868378
+
+/-! ## A176667.P16765866782905789297
+
+`A112358(A061579(n)%A001395(n))`
+-/
+
+namespace A176667.P16765866782905789297
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112358 (Int.tmod (A061579 n) (A001395 n)).toNat
+
+end
+
+end A176667.P16765866782905789297
+
+/-! ## A176667.P18160912201788708081
+
+`A112358(A061579(n))*A157928(A014150(n+1))`
+-/
+
+namespace A176667.P18160912201788708081
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112358 (A061579 n).toNat * A157928 (A014150 (n + 1)).toNat
+
+end
+
+end A176667.P18160912201788708081
 
 /-!
 # A176669: A triangle of polynomial coefficients:p(x,n)=Sum[(2*k - 1)^n*Binomial[x, k], {k, 0, Infinity}]/2^x.

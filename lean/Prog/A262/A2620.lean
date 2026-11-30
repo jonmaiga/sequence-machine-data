@@ -6684,6 +6684,151 @@ def P2038248954712805086.Spec : Prop :=
 end A262075
 
 /-!
+# A262079: Differences between successive numbers that can be written as palindromes in base 60, cf. A262065.
+
+The programs for A262079, there is no canonical definition to state claims against.
+-/
+
+/-! ## A262079.P4299079099603359913
+
+`A327389(C(n-char[A323410(3*(n+1))], 59)+1)`
+-/
+
+namespace A262079.P4299079099603359913
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A323410 (3 * (n + 1))
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327389 (Nat.choose ((n : ℤ) - ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)).toNat 59 + 1)
+
+end
+
+end A262079.P4299079099603359913
+
+/-! ## A262079.P17920136080767604316
+
+`A134332(C(n, 59)+1)`
+-/
+
+namespace A262079.P17920136080767604316
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134332 (Nat.choose n 59 + 1)
+
+end
+
+end A262079.P17920136080767604316
+
+/-! ## A262079.P16864707208174523495
+
+`A239086(C(n, 59)+1)`
+-/
+
+namespace A262079.P16864707208174523495
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239086 (Nat.choose n 59 + 1)
+
+end
+
+end A262079.P16864707208174523495
+
+/-! ## A262079.P1429790825872373550
+
+`A327389(C(n, 59)+1)`
+-/
+
+namespace A262079.P1429790825872373550
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327389 (Nat.choose n 59 + 1)
+
+end
+
+end A262079.P1429790825872373550
+
+/-! ## A262079.P9878531295552457137
+
+`A006530((C(n, 59)+1)²)`
+-/
+
+namespace A262079.P9878531295552457137
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 ((Nat.choose n 59 + 1) ^ 2)
+
+end
+
+end A262079.P9878531295552457137
+
+/-! ## A262079.P6722055648496502726
+
+`A007947((C(n, 59)+1)²)`
+-/
+
+namespace A262079.P6722055648496502726
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007947 ((Nat.choose n 59 + 1) ^ 2)
+
+end
+
+end A262079.P6722055648496502726
+
+/-! ## A262079.P13464520543050068773
+
+`A015052((C(n, 59)+1)²)`
+-/
+
+namespace A262079.P13464520543050068773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015052 ((Nat.choose n 59 + 1) ^ 2)
+
+end
+
+end A262079.P13464520543050068773
+
+/-! ## A262079.P14974861189524024829
+
+`A328855(C(n, 59)+1)+C(n, 59)`
+-/
+
+namespace A262079.P14974861189524024829
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328855 (Nat.choose n 59 + 1) + (Nat.choose n 59 : ℤ)
+
+end
+
+end A262079.P14974861189524024829
+
+/-! ## A262079.P17101629026197130830
+
+`C(lcm(n, A167816(a(n-1))), 59)+1` with `a(0)=1`
+-/
+
+namespace A262079.P17101629026197130830
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
+  Nat.choose (Int.lcm (n : ℤ) (A167816 (a (n - 1)))) 59 + 1
+
+end
+
+end A262079.P17101629026197130830
+
+/-!
 # A262081: a(1) = 6; for n > 1, a(n) = the least squarefree composite number whose sum of prime factors is prime and whose greatest prime factor is the sum of prime factors of a(n-1).
 
 The programs for A262081, there is no canonical definition to state claims against.

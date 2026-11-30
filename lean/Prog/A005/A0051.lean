@@ -8868,6 +8868,30 @@ end
 end A005150.P3870645383315857488
 
 /-!
+# A005151: Summarize the previous term (digits in increasing order), starting with a(1) = 1.
+
+The programs for A005151, there is no canonical definition to state claims against.
+-/
+
+/-! ## A005151.P12257052342761714336
+
+`A098155(n+1)^Δ[A056143(n+1)]`
+-/
+
+namespace A005151.P12257052342761714336
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056143 (n + 1)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A098155 (n + 1) : ℚ) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A005151.P12257052342761714336
+
+/-!
 # A005152: Rotation distance between binary trees on n nodes.
 
 The programs for A005152, the canonical program `A005152.P8789569487801149470` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A005152 has offset 1).

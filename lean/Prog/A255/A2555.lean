@@ -90,6 +90,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 /-!
@@ -222,6 +223,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A255502.P8731582932443529208
+
+/-!
+# A255505: Numerator of Bernoulli(2n)/(2n!).
+
+The programs for A255505, there is no canonical definition to state claims against.
+-/
+
+/-! ## A255505.P11543905221670619109
+
+`A358625(A122045(2*n+1)+2*n)`
+-/
+
+namespace A255505.P11543905221670619109
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358625 (A122045 (2 * n + 1) + (2 * n : ℤ)).toNat
+
+end
+
+end A255505.P11543905221670619109
 
 /-!
 # A255506: Denominator of Bernoulli(2n)/(2n!).
@@ -4903,6 +4925,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A255569.P14122777287511375445
+
+/-!
+# A255571: Numbers whose binary representation traces a nonselfcrossing circuit in honeycomb lattice when its bits (from the least to the second most significant bit) are interpreted as directions to proceed at each vertex. (The most significant 1-bit is ignored).
+
+The programs for A255571, there is no canonical definition to state claims against.
+-/
+
+/-! ## A255571.P8825901976770175435
+
+`A130446(A255570(n))`
+-/
+
+namespace A255571.P8825901976770175435
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A130446 (A255570 n).toNat
+
+end
+
+end A255571.P8825901976770175435
 
 /-!
 # A255572: a(n) = Number of terms larger than one in range 0 .. n of A205783.

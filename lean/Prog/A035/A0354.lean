@@ -28,6 +28,7 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -6454,6 +6455,42 @@ def P6007239659828631213.Spec : Prop :=
 end A035473
 
 /-!
+# A035475: Coordination sequence for lattice D*_12 (with edges defined by l_1 norm = 1).
+
+The programs for A035475, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035475.P9933031855106447309
+
+`A035707(n)%A037033(n)`
+-/
+
+namespace A035475.P9933031855106447309
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A035707 n) (A037033 n)
+
+end
+
+end A035475.P9933031855106447309
+
+/-! ## A035475.P14644316572565612097
+
+`A035707(n)+A035695(A165903(n))`
+-/
+
+namespace A035475.P14644316572565612097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035707 n + A035695 (A165903 n).toNat
+
+end
+
+end A035475.P14644316572565612097
+
+/-!
 # A035476: Coordination sequence for lattice D*_14 (with edges defined by l_1 norm = 1).
 
 The programs for A035476, there is no canonical definition to state claims against.
@@ -6494,6 +6531,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A035477.P5001565004604955841
+
+/-!
+# A035478: Coordination sequence for lattice D*_18 (with edges defined by l_1 norm = 1).
+
+The programs for A035478, there is no canonical definition to state claims against.
+-/
+
+/-! ## A035478.P5567602665534613858
+
+`A035713(A293497(n²))`
+-/
+
+namespace A035478.P5567602665534613858
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035713 (A293497 (n ^ 2)).toNat
+
+end
+
+end A035478.P5567602665534613858
+
+/-! ## A035478.P15356271013228052319
+
+`A035713(n)%A057802(n)²`
+-/
+
+namespace A035478.P15356271013228052319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A035713 n) (A057802 n ^ 2)
+
+end
+
+end A035478.P15356271013228052319
+
+/-! ## A035478.P1796164895933833611
+
+`A035713(n)^A036423(n)!`
+-/
+
+namespace A035478.P1796164895933833611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035713 n ^ Nat.factorial (A036423 n).toNat
+
+end
+
+end A035478.P1796164895933833611
 
 /-!
 # A035480: Pseudoperfect numbers (A005835) that are not practical (second definition, A007620).

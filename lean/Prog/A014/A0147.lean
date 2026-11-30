@@ -101,7 +101,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
-import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -17782,6 +17782,96 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A014777.P15149905312095321452
+
+/-!
+# A014778: Numbers k equal to the number of 1's in the decimal digits of all numbers <= k.
+
+The programs for A014778, there is no canonical definition to state claims against.
+-/
+
+/-! ## A014778.P2330568577512232255
+
+`record[A216400(A299483(n+1))]`
+-/
+
+namespace A014778.P2330568577512232255
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216400 (A299483 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A014778.P2330568577512232255
+
+/-! ## A014778.P14442737739336141809
+
+`record[A216400(A319847(n+1))]`
+-/
+
+namespace A014778.P14442737739336141809
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216400 (A319847 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A014778.P14442737739336141809
+
+/-! ## A014778.P18262175472940428121
+
+`record[A216400(A332266(n+1))]`
+-/
+
+namespace A014778.P18262175472940428121
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216400 (A332266 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A014778.P18262175472940428121
+
+/-! ## A014778.P2313778639884834801
+
+`A216400(n+1)%A101640(n+9)`
+-/
+
+namespace A014778.P2313778639884834801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A216400 (n + 1)) (A101640 (n + 9))
+
+end
+
+end A014778.P2313778639884834801
+
+/-! ## A014778.P13246157328002951222
+
+`A216400(n+1)+A000007(A017911(n))`
+-/
+
+namespace A014778.P13246157328002951222
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216400 (n + 1) + A000007 (A017911 n).toNat
+
+end
+
+end A014778.P13246157328002951222
 
 /-!
 # A014779: Inverse of 770th cyclotomic polynomial.

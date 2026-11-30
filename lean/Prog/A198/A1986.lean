@@ -82,7 +82,6 @@ import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -5769,6 +5768,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A198653.P10137690679292951569
+
+/-!
+# A198654: T(n,k)=Number of nXk 0..6 arrays with values 0..6 introduced in row major order and each element equal to at least one horizontal or vertical neighbor.
+
+The programs for A198654, there is no canonical definition to state claims against.
+-/
+
+/-! ## A198654.P12365824448572739914
+
+`A198661(A328617(n+1))`
+-/
+
+namespace A198654.P12365824448572739914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198661 (A328617 (n + 1)).toNat
+
+end
+
+end A198654.P12365824448572739914
+
+/-! ## A198654.P17178858941077530965
+
+`A198661(n+1)%A029542(n+1)`
+-/
+
+namespace A198654.P17178858941077530965
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A198661 (n + 1)) (A029542 (n + 1))
+
+end
+
+end A198654.P17178858941077530965
+
+/-! ## A198654.P11203538722987610796
+
+`A198661(n+1)+A010051(A128936(n))`
+-/
+
+namespace A198654.P11203538722987610796
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198661 (n + 1) + A010051 (A128936 n).toNat
+
+end
+
+end A198654.P11203538722987610796
 
 /-!
 # A198655: Number of n X 1 0..7 arrays with values 0..7 introduced in row major order and each element equal to at least one horizontal or vertical neighbor.

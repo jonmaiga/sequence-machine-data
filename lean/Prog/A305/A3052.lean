@@ -27,10 +27,12 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -1349,6 +1351,117 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A305222.P9381640062712035781
+
+/-!
+# A305223: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 2, 3, 5, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A305223, there is no canonical definition to state claims against.
+-/
+
+/-! ## A305223.P4275212540847449344
+
+`A254667(A316801(n+1))`
+-/
+
+namespace A305223.P4275212540847449344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254667 (A316801 (n + 1)).toNat
+
+end
+
+end A305223.P4275212540847449344
+
+/-! ## A305223.P10257417996845352775
+
+`A023443(A316801(1+n)+1)`
+-/
+
+namespace A305223.P10257417996845352775
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A316801 (1 + n) + 1).toNat
+
+end
+
+end A305223.P10257417996845352775
+
+/-! ## A305223.P4817572813252736047
+
+`A199969(A316801(n+1)+1)`
+-/
+
+namespace A305223.P4817572813252736047
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A199969 (A316801 (n + 1) + 1).toNat
+
+end
+
+end A305223.P4817572813252736047
+
+/-! ## A305223.P8775088691752927492
+
+`A023444(A316801(n+1)+2)`
+-/
+
+namespace A305223.P8775088691752927492
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023444 (A316801 (n + 1) + 2).toNat
+
+end
+
+end A305223.P8775088691752927492
+
+/-! ## A305223.P6392558522759504437
+
+`A038572(2*A316801(n+1))`
+-/
+
+namespace A305223.P6392558522759504437
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038572 (2 * A316801 (n + 1)).toNat
+
+end
+
+end A305223.P6392558522759504437
+
+/-! ## A305223.P10394508281739364327
+
+`A004442(xor(1, A316801(n+1)))`
+-/
+
+namespace A305223.P10394508281739364327
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004442 (Int.xor 1 (A316801 (n + 1))).toNat
+
+end
+
+end A305223.P10394508281739364327
+
+/-! ## A305223.P4287434062390308215
+
+`A023478(A316801(n+1)+36)`
+-/
+
+namespace A305223.P4287434062390308215
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023478 (A316801 (n + 1) + 36).toNat
+
+end
+
+end A305223.P4287434062390308215
 
 /-!
 # A305224: Number of n X n 0..1 arrays with every element unequal to 0, 1, 2, 3 or 8 king-move adjacent elements, with upper left element zero.
@@ -7082,6 +7195,12 @@ namespace A305295
 /-- `A289831(A245612(n))-A291763(n)` -/
 def P15525963985577305525.Spec : Prop :=
   ∀ n, P15525963985577305525.a n = A305295 n
+
+theorem P15525963985577305525.correct : P15525963985577305525.Spec := by
+  intro n
+  simp only [A305295, Nat.add_sub_cancel, A305295.P15525963985577305525.a, A305295.P5022715488973413442.a, A245612, A245612.P9111246450174136386.a, A289813, A289813.P9011554254818249259.a, A289831, A289831.P1355285298190598776.a, A291763, A291763.P8562917103276515339.a, A004488, A004488.P15486159278781190577.a, A048673, A048673.P12408119014961415605.a, A163511, A163511.P5635496813650871695.a, A289814, A289814.P11371932108795153936.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A145342, A145342.P11180459690303212781.a, A168237, A168237.P16144499980385937737.a, A253563, A253563.P8520361847049590329.a, A300222, A300222.P16406266268068730929.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A003557, A003557.P6364735403900941810.a, A005836, A005836.P12367569128854000442.a, A057335, A057335.P1378643245781663048.a, A145341, A145341.P17834554394848515737.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A305295
 

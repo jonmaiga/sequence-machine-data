@@ -68,6 +68,7 @@ import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -100,6 +101,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2076,6 +2078,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A047029.P7385170325792689908
+
+/-!
+# A047030: Array T read by diagonals: T(h,k)=number of paths consisting of steps from (0,0) to (h,k) such that each step has length 1 directed up or right and no step touches the line y=x/4 unless x=0 or x=h.
+
+The programs for A047030, there is no canonical definition to state claims against.
+-/
+
+/-! ## A047030.P8407633983910064838
+
+`A023973(A060949(n+1))*A331295(A145905(n))`
+-/
+
+namespace A047030.P8407633983910064838
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023973 (A060949 (n + 1)).toNat * A331295 (A145905 n).toNat
+
+end
+
+end A047030.P8407633983910064838
+
+/-! ## A047030.P12120640652314469176
+
+`A341994(A328850(n+1))+A331295(A145905(n))`
+-/
+
+namespace A047030.P12120640652314469176
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341994 (A328850 (n + 1)).toNat + A331295 (A145905 n).toNat
+
+end
+
+end A047030.P12120640652314469176
+
+/-! ## A047030.P13852673557092749314
+
+`A331295(A145905(n))*A341998(A118638(n+1))`
+-/
+
+namespace A047030.P13852673557092749314
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331295 (A145905 n).toNat * A341998 (A118638 (n + 1)).toNat
+
+end
+
+end A047030.P13852673557092749314
+
+/-! ## A047030.P6935989919887035901
+
+`A331295(A151933(3*n+4)+A145905(n))`
+-/
+
+namespace A047030.P6935989919887035901
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331295 (A151933 (3 * n + 4) + A145905 n).toNat
+
+end
+
+end A047030.P6935989919887035901
 
 /-!
 # A047031: Sum{T(i,n-i): i=0,1,...,n}, array T as in A047030.

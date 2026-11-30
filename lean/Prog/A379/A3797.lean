@@ -21,6 +21,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C032
 import Seq.B000.C034
@@ -4308,6 +4309,87 @@ def a : ℕ → ℕ := SequenceMachineLib.rec [3, 4, 6] fun n a =>
 end
 
 end A379755.P10625847426026024455
+
+/-!
+# A379756: a(n) is the number of subsets of S(n) that sum to A023196(n), where S(n) is the set of the proper divisors (or aliquot parts) of A023196(n).
+
+The programs for A379756, there is no canonical definition to state claims against.
+-/
+
+/-! ## A379756.P13204214985670070802
+
+`A072088(A394734(n+1))`
+-/
+
+namespace A379756.P13204214985670070802
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A394734 (n + 1)).toNat
+
+end
+
+end A379756.P13204214985670070802
+
+/-! ## A379756.P14216922153679522413
+
+`and(A359085(n+1), A394734(n+1))`
+-/
+
+namespace A379756.P14216922153679522413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A359085 (n + 1)) (A394734 (n + 1))
+
+end
+
+end A379756.P14216922153679522413
+
+/-! ## A379756.P9923230377917624222
+
+`A394734(A033630(A096356(n)))`
+-/
+
+namespace A379756.P9923230377917624222
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394734 (A033630 (A096356 n).toNat).toNat
+
+end
+
+end A379756.P9923230377917624222
+
+/-! ## A379756.P10253693210021822461
+
+`A394734(n+1)+A000007(A154692(n))`
+-/
+
+namespace A379756.P10253693210021822461
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394734 (n + 1) + A000007 (A154692 n).toNat
+
+end
+
+end A379756.P10253693210021822461
+
+/-! ## A379756.P14521142178406452823
+
+`A394734(n+1)+A010051(A394704(n))`
+-/
+
+namespace A379756.P14521142178406452823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394734 (n + 1) + A010051 (A394704 n).toNat
+
+end
+
+end A379756.P14521142178406452823
 
 /-!
 # A379759: Minimum number of kings that must be placed on an n X n chessboard such that each square is attacked or occupied by at least three kings.

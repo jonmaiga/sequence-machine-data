@@ -82,6 +82,87 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 /-!
+# A146700: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 1100-1111-0010 pattern in any orientation.
+
+The programs for A146700, there is no canonical definition to state claims against.
+-/
+
+/-! ## A146700.P11416028020027137040
+
+`A146708(A250039(n+1)-1)`
+-/
+
+namespace A146700.P11416028020027137040
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146708 (A250039 (n + 1) - 1).toNat
+
+end
+
+end A146700.P11416028020027137040
+
+/-! ## A146700.P13102760610951182675
+
+`A146665(n+2)%2*A146708(n+1)`
+-/
+
+namespace A146700.P13102760610951182675
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A146665 (n + 2)) 2 * A146708 (n + 1)
+
+end
+
+end A146700.P13102760610951182675
+
+/-! ## A146700.P9381212164822794340
+
+`A146708(n+1)%A000384(A000051(n))`
+-/
+
+namespace A146700.P9381212164822794340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A146708 (n + 1)) (A000384 (A000051 n).toNat)
+
+end
+
+end A146700.P9381212164822794340
+
+/-! ## A146700.P17407959595336266767
+
+`A146708(n+1)+A010054(A136154(n+1))`
+-/
+
+namespace A146700.P17407959595336266767
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146708 (n + 1) + A010054 (A136154 (n + 1)).toNat
+
+end
+
+end A146700.P17407959595336266767
+
+/-! ## A146700.P6812606243995650235
+
+`A146708(n+1)+A007814(A146696(n+1))`
+-/
+
+namespace A146700.P6812606243995650235
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146708 (n + 1) + A007814 (A146696 (n + 1)).toNat
+
+end
+
+end A146700.P6812606243995650235
+
+/-!
 # A146701: Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 1100-1111-0010 pattern in any orientation.
 
 The programs for A146701, there is no canonical definition to state claims against.

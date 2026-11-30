@@ -704,6 +704,87 @@ end
 end A146417.P9481721416743608376
 
 /-!
+# A146418: Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 1000-1111-1000 pattern in any orientation.
+
+The programs for A146418, there is no canonical definition to state claims against.
+-/
+
+/-! ## A146418.P10356348917389408985
+
+`A014577(A147080(n+1)^2)*A147080(n+3)`
+-/
+
+namespace A146418.P10356348917389408985
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014577 (A147080 (n + 1) ^ 2).toNat * A147080 (n + 3)
+
+end
+
+end A146418.P10356348917389408985
+
+/-! ## A146418.P10936690473131414843
+
+`A147080(n+3)+A000035(A325038(2*(n+2))^2)`
+-/
+
+namespace A146418.P10936690473131414843
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147080 (n + 3) + A000035 (A325038 (2 * (n + 2)) ^ 2).toNat
+
+end
+
+end A146418.P10936690473131414843
+
+/-! ## A146418.P9379320425792464866
+
+`A147080(n+3)+A000035((6*n+2)*A147080(n+1))`
+-/
+
+namespace A146418.P9379320425792464866
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147080 (n + 3) + A000035 ((6 * n + 2 : ℤ) * A147080 (n + 1)).toNat
+
+end
+
+end A146418.P9379320425792464866
+
+/-! ## A146418.P10765565577587933742
+
+`A014577((6*n+2)*A325038(2*(n+2)))*A147080(n+3)`
+-/
+
+namespace A146418.P10765565577587933742
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014577 ((6 * n + 2 : ℤ) * A325038 (2 * (n + 2))).toNat * A147080 (n + 3)
+
+end
+
+end A146418.P10765565577587933742
+
+/-! ## A146418.P2155815475875173554
+
+`A147080(n+3)+A000035(A147080(n+3)*A325038(n+1))`
+-/
+
+namespace A146418.P2155815475875173554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147080 (n + 3) + A000035 (A147080 (n + 3) * A325038 (n + 1)).toNat
+
+end
+
+end A146418.P2155815475875173554
+
+/-!
 # A146419: Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 1000-1111-1000 pattern in any orientation.
 
 The programs for A146419, there is no canonical definition to state claims against.

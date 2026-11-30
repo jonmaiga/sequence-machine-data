@@ -4997,6 +4997,31 @@ end
 end A254574.P16701298768111287166
 
 /-!
+# A254576: Primes p such that phi(p-2) divides p-1 where phi is Euler's totient function (A000010).
+
+The programs for A254576, there is no canonical definition to state claims against.
+-/
+
+/-! ## A254576.P17154968026091804599
+
+`A232720(n+1)+char[6]`
+-/
+
+namespace A254576.P17154968026091804599
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  6
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A232720 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A254576.P17154968026091804599
+
+/-!
 # A254577: Total number of factors over all ordered factorizations of n.
 
 The programs for A254577, there is no canonical definition to state claims against.

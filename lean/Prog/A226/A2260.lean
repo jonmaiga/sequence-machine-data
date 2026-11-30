@@ -95,9 +95,9 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -3006,6 +3006,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226031.P15560507884153816689
+
+/-!
+# A226032: Numbers of the form xyz, where x and z have the same number of digits and x*z = y.
+
+The programs for A226032, there is no canonical definition to state claims against.
+-/
+
+/-! ## A226032.P16459897663155114021
+
+`A233583(A067042(n+10)+1)`
+-/
+
+namespace A226032.P16459897663155114021
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A233583 (A067042 (n + 10) + 1).toNat
+
+end
+
+end A226032.P16459897663155114021
+
+/-! ## A226032.P185915476696442341
+
+`A067042(n+10)*A126860(n²)`
+-/
+
+namespace A226032.P185915476696442341
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067042 (n + 10) * A126860 (n ^ 2)
+
+end
+
+end A226032.P185915476696442341
+
+/-! ## A226032.P9012836867130293669
+
+`A067042(n+10)%A111032(n+2)`
+-/
+
+namespace A226032.P9012836867130293669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A067042 (n + 10)) (A111032 (n + 2))
+
+end
+
+end A226032.P9012836867130293669
+
+/-! ## A226032.P9481449159416375667
+
+`A067042(n+10)+A048298(p?[A002061(n)])`
+-/
+
+namespace A226032.P9481449159416375667
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002061 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067042 (n + 10) + A048298 (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat
+
+end
+
+end A226032.P9481449159416375667
+
+/-! ## A226032.P11286183892687580485
+
+`A074038(A074053(n+1))+A067042(n+10)`
+-/
+
+namespace A226032.P11286183892687580485
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074038 (A074053 (n + 1)).toNat + A067042 (n + 10)
+
+end
+
+end A226032.P11286183892687580485
 
 /-!
 # A226034: Expansion of f(-x)^6 / (chi(x) * phi(-x)^6) in powers of x where phi(), chi(), f() are Ramanujan theta functions.

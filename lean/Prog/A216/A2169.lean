@@ -57,6 +57,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -7802,6 +7803,90 @@ end
 end A216991.P3060213734835979149
 
 /-!
+# A216993: Triangle read by rows in which row n gives the lexicographically earliest denominators with the least possible maximum value among all n-term Egyptian fractions with unit sum.
+
+The programs for A216993, there is no canonical definition to state claims against.
+-/
+
+/-! ## A216993.P5744094388095814083
+
+`and(A326391(n+1), A378723(n+1))`
+-/
+
+namespace A216993.P5744094388095814083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A326391 (n + 1)) (A378723 (n + 1))
+
+end
+
+end A216993.P5744094388095814083
+
+/-! ## A216993.P11070123161537944995
+
+`A378723(n+1)%Δ[A237264(2*n+1)]`
+-/
+
+namespace A216993.P11070123161537944995
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A237264 (2 * n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A378723 (n + 1)) (f1 (n + 1) - f1 n)
+
+end
+
+end A216993.P11070123161537944995
+
+/-! ## A216993.P17391070741462451398
+
+`A378723(n+1)+A376504(A016116(n))`
+-/
+
+namespace A216993.P17391070741462451398
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A378723 (n + 1) + A376504 (A016116 n).toNat
+
+end
+
+end A216993.P17391070741462451398
+
+/-! ## A216993.P10527316008229333627
+
+`A378723(n+1)%A056964(A057048(n))`
+-/
+
+namespace A216993.P10527316008229333627
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A378723 (n + 1)) (A056964 (A057048 n).toNat)
+
+end
+
+end A216993.P10527316008229333627
+
+/-! ## A216993.P15654982854216874614
+
+`A378723(n+1)+A060689(A104885(n+1))`
+-/
+
+namespace A216993.P15654982854216874614
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A378723 (n + 1) + A060689 (A104885 (n + 1)).toNat
+
+end
+
+end A216993.P15654982854216874614
+
+/-!
 # A216994: Multiples of 7 such that the digit sum is divisible by 7.
 
 The programs for A216994, there is no canonical definition to state claims against.
@@ -7954,6 +8039,54 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216994.P2109206613056969895
+
+/-!
+# A216995: Multiples of 11 whose digit sum is a multiple of 11.
+
+The programs for A216995, there is no canonical definition to state claims against.
+-/
+
+/-! ## A216995.P17536361097617114505
+
+`A283742(C(lt[0, ∏{digits}[n, (1-#)²]], n))`
+-/
+
+namespace A216995.P17536361097617114505
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  0
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((SequenceMachineLib.digits10 (f3 n)).map fun (x : ℕ) => (1 - (x : ℤ)) ^ 2).prod
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283742 (Nat.choose (SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n) n)
+
+end
+
+end A216995.P17536361097617114505
+
+/-! ## A216995.P2020084673738833937
+
+`A283742(n+1)%(3*p?[round(8*n/7)])!`
+-/
+
+namespace A216995.P2020084673738833937
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.roundAway (8 * ((n : ℚ) / 7))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A283742 (n + 1)) (Nat.factorial (3 * f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)).toNat : ℤ)
+
+end
+
+end A216995.P2020084673738833937
 
 /-!
 # A216996: Numbers k such that the digit sum of k*7 is a multiple of 7.

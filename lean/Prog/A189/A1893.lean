@@ -75,7 +75,7 @@ import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C002
-import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
@@ -92,7 +92,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -4998,6 +4997,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A189342.P6860882495925459426
+
+/-!
+# A189343: T(n,k)=Number of nXk binary arrays without the pattern 1 0 0 1 diagonally, vertically, antidiagonally or horizontally.
+
+The programs for A189343, there is no canonical definition to state claims against.
+-/
+
+/-! ## A189343.P3857972180652236589
+
+`A189779(n+1)%p?[n^3+n+91]`
+-/
+
+namespace A189343.P3857972180652236589
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 3 + n + 91
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A189779 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A189343.P3857972180652236589
+
+/-! ## A189343.P8861188209217009404
+
+`A302042(2*A189779(n+1))`
+-/
+
+namespace A189343.P8861188209217009404
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302042 (2 * A189779 (n + 1)).toNat
+
+end
+
+end A189343.P8861188209217009404
+
+/-! ## A189343.P14878936062717098650
+
+`A302043(2*A189779(n+1))`
+-/
+
+namespace A189343.P14878936062717098650
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A302043 (2 * A189779 (n + 1)).toNat
+
+end
+
+end A189343.P14878936062717098650
+
+/-! ## A189343.P115738833973298864
+
+`A304529(2*A189779(n+1))`
+-/
+
+namespace A189343.P115738833973298864
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304529 (2 * A189779 (n + 1)).toNat
+
+end
+
+end A189343.P115738833973298864
+
+/-! ## A189343.P67911736865187035
+
+`A305425(2*A189779(n+1))`
+-/
+
+namespace A189343.P67911736865187035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305425 (2 * A189779 (n + 1)).toNat
+
+end
+
+end A189343.P67911736865187035
 
 /-!
 # A189344: Numbers with prime factorization pq^2r^2s^2.
@@ -12256,6 +12339,12 @@ namespace A189391
 /-- `A001787(n)-A206603(n)` -/
 def P11278988655104173930.Spec : Prop :=
   ∀ n, P11278988655104173930.a n = A189391 n
+
+theorem P11278988655104173930.correct : P11278988655104173930.Spec := by
+  intro n
+  simp only [A189391, Nat.add_sub_cancel, A189391.P11278988655104173930.a, A189391.P15865450611382863579.f1, A189391.P15865450611382863579.a, A001787, A001787.P15038746391147746720.a, A206603, A206603.P3063521816794991771.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A189391
 

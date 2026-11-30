@@ -3424,6 +3424,87 @@ end
 end A291145.P13695210578838971335
 
 /-!
+# A291146: Expansion of 1/(1 - x/(1 - x^8/(1 - x^27/(1 - x^64/(1 - x^125/(1 - x^216/(1 - ... - x^(n^3)/(1 - ...)))))))), a continued fraction.
+
+The programs for A291146, there is no canonical definition to state claims against.
+-/
+
+/-! ## A291146.P623739779580692061
+
+`A367800(n)%A002764(n)`
+-/
+
+namespace A291146.P623739779580692061
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A367800 n) (A002764 n)
+
+end
+
+end A291146.P623739779580692061
+
+/-! ## A291146.P16219481321809992067
+
+`and(A359082(n+1), A367800(n))`
+-/
+
+namespace A291146.P16219481321809992067
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A359082 (n + 1)) (A367800 n)
+
+end
+
+end A291146.P16219481321809992067
+
+/-! ## A291146.P15904131226981087372
+
+`A008966(A027642(n))*A367800(n)`
+-/
+
+namespace A291146.P15904131226981087372
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008966 (A027642 n).toNat * A367800 n
+
+end
+
+end A291146.P15904131226981087372
+
+/-! ## A291146.P11734333664710306813
+
+`A305854(A185284(n))*A367800(n)`
+-/
+
+namespace A291146.P11734333664710306813
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305854 (A185284 n).toNat * A367800 n
+
+end
+
+end A291146.P11734333664710306813
+
+/-! ## A291146.P1816556984182834960
+
+`A367800(n)+A056170(A127341(n+2))`
+-/
+
+namespace A291146.P1816556984182834960
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367800 n + A056170 (A127341 (n + 2)).toNat
+
+end
+
+end A291146.P1816556984182834960
+
+/-!
 # A291147: Expansion of 1 - x/(1 - x^8/(1 - x^27/(1 - x^64/(1 - x^125/(1 - x^216/(1 - ... - x^(n^3)/(1 - ...))))))), a continued fraction.
 
 The programs for A291147, there is no canonical definition to state claims against.

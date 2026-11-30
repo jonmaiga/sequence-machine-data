@@ -6382,6 +6382,42 @@ end
 end A109549.P5444308100407529324
 
 /-!
+# A109550: Primes of the form aaaa...aa1 where a is 3, 4, 5, 6 or 7.
+
+The programs for A109550, there is no canonical definition to state claims against.
+-/
+
+/-! ## A109550.P7541436104428725311
+
+`A089347(A001096(n)+2)`
+-/
+
+namespace A109550.P7541436104428725311
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089347 (A001096 n + 2).toNat
+
+end
+
+end A109550.P7541436104428725311
+
+/-! ## A109550.P13404646300125628975
+
+`A266646(A089347(n+2))`
+-/
+
+namespace A109550.P13404646300125628975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A266646 (A089347 (n + 2)).toNat
+
+end
+
+end A109550.P13404646300125628975
+
+/-!
 # A109551: Primes which are a substring of (1234554321)*.
 
 The programs for A109551, there is no canonical definition to state claims against.

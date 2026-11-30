@@ -88,15 +88,16 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
@@ -13910,4 +13911,82 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A099198.P1982777411601605533
+
+/-!
+# A099199: Number of partitions of n into odd triangular numbers.
+
+The programs for A099199, there is no canonical definition to state claims against.
+-/
+
+/-! ## A099199.P8057380546533959507
+
+`∑[A112207(2*(n+1))]+A151815(n)!`
+-/
+
+namespace A099199.P8057380546533959507
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112207 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + (Nat.factorial (A151815 n).toNat : ℤ)
+
+end
+
+end A099199.P8057380546533959507
+
+/-! ## A099199.P6832152795113781545
+
+`A000034(A230805(n+1))+∑[A112207(2*(n+1))]`
+-/
+
+namespace A099199.P6832152795113781545
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112207 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A230805 (n + 1)).toNat + ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A099199.P6832152795113781545
+
+/-! ## A099199.P3607548330830652095
+
+`A057427(A198155(n+1))+∑[A112207(2*(n+1))]`
+-/
+
+namespace A099199.P3607548330830652095
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112207 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A198155 (n + 1)).toNat + ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A099199.P3607548330830652095
+
+/-! ## A099199.P17558042685457821170
+
+`∑[A112207(2*(n+1))]+A001222(A166985(2*n+1))`
+-/
+
+namespace A099199.P17558042685457821170
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A112207 (2 * (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j + A001222 (A166985 (2 * n + 1)).toNat
+
+end
+
+end A099199.P17558042685457821170
 

@@ -3507,6 +3507,42 @@ end
 end A077757.P2324517802615094080
 
 /-!
+# A077758: Largest n-digit multiple of n with digit sum n.
+
+The programs for A077758, there is no canonical definition to state claims against.
+-/
+
+/-! ## A077758.P17588480403149549206
+
+`A202270(A082216(n)+1)`
+-/
+
+namespace A077758.P17588480403149549206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A202270 (A082216 n + 1).toNat
+
+end
+
+end A077758.P17588480403149549206
+
+/-! ## A077758.P11336788489270280420
+
+`A202270(n+1)%A079013(n+1)`
+-/
+
+namespace A077758.P11336788489270280420
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A202270 (n + 1)) (A079013 (n + 1))
+
+end
+
+end A077758.P11336788489270280420
+
+/-!
 # A077759: Smaller of the two successive triangular numbers which differ in the use of only one digit.
 
 The programs for A077759, there is no canonical definition to state claims against.

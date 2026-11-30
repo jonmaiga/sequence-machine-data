@@ -92,7 +92,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -10664,6 +10664,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A298069.P15709972266702629141
+
+/-!
+# A298070: T(n,k) is the number of n X k 0..1 arrays with every element equal to 2, 3, 4 or 6 king-move adjacent elements, with upper left element zero.
+
+The programs for A298070, there is no canonical definition to state claims against.
+-/
+
+/-! ## A298070.P4808429843338770231
+
+`A072088(A298719(n+1))`
+-/
+
+namespace A298070.P4808429843338770231
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A298719 (n + 1)).toNat
+
+end
+
+end A298070.P4808429843338770231
+
+/-! ## A298070.P5488958052347219575
+
+`A298719(A281873(n+1))`
+-/
+
+namespace A298070.P5488958052347219575
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A298719 (A281873 (n + 1)).toNat
+
+end
+
+end A298070.P5488958052347219575
+
+/-! ## A298070.P1136314792159365270
+
+`A000194(A298719(n+1)²)`
+-/
+
+namespace A298070.P1136314792159365270
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A298719 (n + 1) ^ 2).toNat
+
+end
+
+end A298070.P1136314792159365270
+
+/-! ## A298070.P18111580727334200642
+
+`A000196(A298719(n+1)²)`
+-/
+
+namespace A298070.P18111580727334200642
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A298719 (n + 1) ^ 2).toNat
+
+end
+
+end A298070.P18111580727334200642
+
+/-! ## A298070.P9007136330340576463
+
+`A018851(A298719(n+1)²)`
+-/
+
+namespace A298070.P9007136330340576463
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 (A298719 (n + 1) ^ 2).toNat
+
+end
+
+end A298070.P9007136330340576463
 
 /-!
 # A298071: Number of primes between floor(3*n/2) and 2*n (inclusive).

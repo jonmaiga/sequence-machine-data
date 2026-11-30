@@ -111,6 +111,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -17450,6 +17451,87 @@ def P483374471502323976.Spec : Prop :=
   ∀ n, P483374471502323976.a n = A046184 (n + 1)
 
 end A046184
+
+/-!
+# A046185: A B2-sequence due to Rachel Lewis.
+
+The programs for A046185, there is no canonical definition to state claims against.
+-/
+
+/-! ## A046185.P3514731689967457917
+
+`A384729(n+1)%A372981(n)`
+-/
+
+namespace A046185.P3514731689967457917
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A384729 (n + 1)) (A372981 n)
+
+end
+
+end A046185.P3514731689967457917
+
+/-! ## A046185.P16478085359989070905
+
+`A384729(n+1)+A047762(A384764(n))`
+-/
+
+namespace A046185.P16478085359989070905
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384729 (n + 1) + A047762 (A384764 n).toNat
+
+end
+
+end A046185.P16478085359989070905
+
+/-! ## A046185.P7769025127531687715
+
+`A384729(n+1)+A000007(A400964(n+1))`
+-/
+
+namespace A046185.P7769025127531687715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384729 (n + 1) + A000007 (A400964 (n + 1)).toNat
+
+end
+
+end A046185.P7769025127531687715
+
+/-! ## A046185.P12269883760790074148
+
+`A384729(n+1)+A121373(A004137(n+3))`
+-/
+
+namespace A046185.P12269883760790074148
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384729 (n + 1) + A121373 (A004137 (n + 3)).toNat
+
+end
+
+end A046185.P12269883760790074148
+
+/-! ## A046185.P17200757680499922971
+
+`A384729(n+1)+A000007(A076586(n+4))`
+-/
+
+namespace A046185.P17200757680499922971
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A384729 (n + 1) + A000007 (A076586 (n + 4)).toNat
+
+end
+
+end A046185.P17200757680499922971
 
 /-!
 # A046187: Indices of pentagonal numbers which are also octagonal.

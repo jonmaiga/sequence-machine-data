@@ -42,6 +42,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
@@ -4710,6 +4711,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A225779.P8146098387300011411
+
+/-!
+# A225780: Numbers such that both n and its reversal are divisible by sum of digits of n.
+
+The programs for A225780, there is no canonical definition to state claims against.
+-/
+
+/-! ## A225780.P2769099653415051329
+
+`A225782(n+1)%A016825(A000292(n))`
+-/
+
+namespace A225780.P2769099653415051329
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A225782 (n + 1)) (A016825 (A000292 n).toNat)
+
+end
+
+end A225780.P2769099653415051329
+
+/-! ## A225780.P3097147913754577937
+
+`A225782(n+1)+A007814(A260554(2*(n+2)))`
+-/
+
+namespace A225780.P3097147913754577937
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225782 (n + 1) + A007814 (A260554 (2 * (n + 2))).toNat
+
+end
+
+end A225780.P3097147913754577937
+
+/-! ## A225780.P6591868082000149555
+
+`A225782(n+1)%A276413(7*(n+6))`
+-/
+
+namespace A225780.P6591868082000149555
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A225782 (n + 1)) (A276413 (7 * (n + 6)))
+
+end
+
+end A225780.P6591868082000149555
+
+/-! ## A225780.P15404440962095377083
+
+`A225782(n+1)+A185705(A165412(n+1))`
+-/
+
+namespace A225780.P15404440962095377083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A225782 (n + 1) + A185705 (A165412 (n + 1)).toNat
+
+end
+
+end A225780.P15404440962095377083
+
+/-! ## A225780.P15133651643888649107
+
+`A070435(A053755(n+2))*A225782(n+1)`
+-/
+
+namespace A225780.P15133651643888649107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070435 (A053755 (n + 2)).toNat * A225782 (n + 1)
+
+end
+
+end A225780.P15133651643888649107
 
 /-!
 # A225781: Numbers k such that both k and (k+1)/2 are primes and evil.

@@ -89,6 +89,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -6968,6 +6969,87 @@ def P18074861828597452235.Spec : Prop :=
   ∀ n, P18074861828597452235.a n = A160668 (n + 1)
 
 end A160668
+
+/-!
+# A160669: Smallest prime divisor of A160668(n).
+
+The programs for A160669, there is no canonical definition to state claims against.
+-/
+
+/-! ## A160669.P2503699904347820102
+
+`A000188(A020639(A160668(n+1))²)`
+-/
+
+namespace A160669.P2503699904347820102
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A020639 (A160668 (n + 1)).toNat ^ 2).toNat
+
+end
+
+end A160669.P2503699904347820102
+
+/-! ## A160669.P11350433485777827079
+
+`A000189(A020639(A160668(n+1))²)`
+-/
+
+namespace A160669.P11350433485777827079
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000189 (A020639 (A160668 (n + 1)).toNat ^ 2).toNat
+
+end
+
+end A160669.P11350433485777827079
+
+/-! ## A160669.P12990365055968632760
+
+`A000196(A020639(A160668(n+1))²)`
+-/
+
+namespace A160669.P12990365055968632760
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A020639 (A160668 (n + 1)).toNat ^ 2).toNat
+
+end
+
+end A160669.P12990365055968632760
+
+/-! ## A160669.P11318156530500238914
+
+`A003557(A020639(A160668(n+1))²)`
+-/
+
+namespace A160669.P11318156530500238914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003557 (A020639 (A160668 (n + 1)).toNat ^ 2).toNat
+
+end
+
+end A160669.P11318156530500238914
+
+/-! ## A160669.P14172205723194051932
+
+`A020639(A160668(n+1)%A031657(n+1))`
+-/
+
+namespace A160669.P14172205723194051932
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (Int.tmod (A160668 (n + 1)) (A031657 (n + 1))).toNat
+
+end
+
+end A160669.P14172205723194051932
 
 /-!
 # A160672: Denominator of Laguerre(n, 12).

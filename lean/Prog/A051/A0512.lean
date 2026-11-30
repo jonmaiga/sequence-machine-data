@@ -6849,6 +6849,117 @@ end
 end A051236.P13263063893716030072
 
 /-!
+# A051237: Lexicographically earliest prime pyramid, read by rows.
+
+The programs for A051237, there is no canonical definition to state claims against.
+-/
+
+/-! ## A051237.P14133735662815857142
+
+`A088643(A038722(1+n))%A088614(n+1)`
+-/
+
+namespace A051237.P14133735662815857142
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A088643 (A038722 (1 + n)).toNat) (A088614 (n + 1))
+
+end
+
+end A051237.P14133735662815857142
+
+/-! ## A051237.P2132565612474214067
+
+`A088643(A038722(n+1)%A107977(n+1))`
+-/
+
+namespace A051237.P2132565612474214067
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088643 (Int.tmod (A038722 (n + 1)) (A107977 (n + 1))).toNat
+
+end
+
+end A051237.P2132565612474214067
+
+/-! ## A051237.P11527833452420458351
+
+`A014963(A107982(n+1))*A088643(A038722(n+1))`
+-/
+
+namespace A051237.P11527833452420458351
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A107982 (n + 1)).toNat * A088643 (A038722 (n + 1)).toNat
+
+end
+
+end A051237.P11527833452420458351
+
+/-! ## A051237.P7395717035357107843
+
+`A001222(A249077(n+1))*A088643(A038722(n+1))`
+-/
+
+namespace A051237.P7395717035357107843
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A249077 (n + 1)).toNat * A088643 (A038722 (n + 1)).toNat
+
+end
+
+end A051237.P7395717035357107843
+
+/-! ## A051237.P5926760719517524680
+
+`A088643(A061579(n)+1)%A000217(A206987(n+1))`
+-/
+
+namespace A051237.P5926760719517524680
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A088643 (A061579 n + 1).toNat) (A000217 (A206987 (n + 1)).toNat)
+
+end
+
+end A051237.P5926760719517524680
+
+/-! ## A051237.P6625846928716478261
+
+`A014963(A118904(n+1))*A088643(A038722(n+1))`
+-/
+
+namespace A051237.P6625846928716478261
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A118904 (n + 1)).toNat * A088643 (A038722 (n + 1)).toNat
+
+end
+
+end A051237.P6625846928716478261
+
+/-! ## A051237.P11406303021199906269
+
+`A274011(A088643(A038722(n+1))²)`
+-/
+
+namespace A051237.P11406303021199906269
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A274011 (A088643 (A038722 (n + 1)).toNat ^ 2).toNat
+
+end
+
+end A051237.P11406303021199906269
+
+/-!
 # A051238: First appearance of string n in e.
 
 The programs for A051238, there is no canonical definition to state claims against.

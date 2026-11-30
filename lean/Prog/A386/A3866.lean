@@ -86,7 +86,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -3136,6 +3135,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A386679.P844199163105162060
+
+/-!
+# A386681: Triangle read by rows: T(n,k) is the number of closed binary operations on a set of n labeled elements with a closed center of size k.
+
+The programs for A386681, there is no canonical definition to state claims against.
+-/
+
+/-! ## A386681.P10753096772114792251
+
+`A391154(n*A010143(n))`
+-/
+
+namespace A386681.P10753096772114792251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391154 ((n : ℤ) * A010143 n).toNat
+
+end
+
+end A386681.P10753096772114792251
+
+/-! ## A386681.P12352424110616898207
+
+`A391154(n)+A005873(A000757(n))`
+-/
+
+namespace A386681.P12352424110616898207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391154 n + A005873 (A000757 n).toNat
+
+end
+
+end A386681.P12352424110616898207
 
 /-!
 # A386682: Numbers k such that sum of digits of k equals sum of digits of 1/k.

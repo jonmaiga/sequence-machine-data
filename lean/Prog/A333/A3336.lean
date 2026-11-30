@@ -99,6 +99,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -4145,6 +4146,56 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A333653.P7365379228443373201
+
+/-!
+# A333655: Highly composite numbers (A002182) that are not superior highly composite numbers (A002201).
+
+The programs for A333655, there is no canonical definition to state claims against.
+-/
+
+/-! ## A333655.P3938375718740574863
+
+`A245092(∪[A189228(n+1), A308913(n+1)])`
+-/
+
+namespace A333655.P3938375718740574863
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A189228 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A308913 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A333655.P3938375718740574863
+
+/-! ## A333655.P15831070165743738381
+
+`A103205(∪[A189228(n+1), A308913(n+1)])`
+-/
+
+namespace A333655.P15831070165743738381
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A189228 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A308913 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103205 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A333655.P15831070165743738381
 
 /-!
 # A333656: Numbers having at least one 5 in their representation in base 6.

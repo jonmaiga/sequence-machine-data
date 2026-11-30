@@ -68,6 +68,7 @@ import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -3125,6 +3126,81 @@ end
 end A302433.P6550877036228476650
 
 /-!
+# A302436: a(n) is the number of ways of writing the binary expansion of n as a concatenation of nonempty substrings with Hamming weight at most 1.
+
+The programs for A302436, there is no canonical definition to state claims against.
+-/
+
+/-! ## A302436.P8942145756234826850
+
+`A283167(A090077(n)%p?[A064665(n+1)])`
+-/
+
+namespace A302436.P8942145756234826850
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064665 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283167 (Int.tmod (A090077 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
+
+end
+
+end A302436.P8942145756234826850
+
+/-! ## A302436.P1748532376821385247
+
+`A283167(A090077(n))%record[A300291(n+2)]`
+-/
+
+namespace A302436.P1748532376821385247
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300291 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A283167 (A090077 n).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A302436.P1748532376821385247
+
+/-! ## A302436.P13100678327428640768
+
+`A283167(A325402(n))%record[A300291(n+2)]`
+-/
+
+namespace A302436.P13100678327428640768
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300291 (n + 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A283167 (A325402 n).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A302436.P13100678327428640768
+
+/-! ## A302436.P68441349609471780
+
+`A001221(A087384(n+2))*A283167(A325402(n))`
+-/
+
+namespace A302436.P68441349609471780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A087384 (n + 2)).toNat * A283167 (A325402 n).toNat
+
+end
+
+end A302436.P68441349609471780
+
+/-!
 # A302437: a(n) is the number of ways of writing the binary expansion of n as a concatenation of nonempty substrings with Hamming weight at most 2.
 
 The programs for A302437, there is no canonical definition to state claims against.
@@ -4698,6 +4774,48 @@ end
 end A302459.P16109601821419982359
 
 /-!
+# A302460: T(n,k)=Number of nXk 0..1 arrays with every element equal to 0, 2, 3 or 5 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.
+
+The programs for A302460, there is no canonical definition to state claims against.
+-/
+
+/-! ## A302460.P5949726120819659021
+
+`A303242(∑[∑[A111332(n)]])`
+-/
+
+namespace A302460.P5949726120819659021
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111332 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A303242 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A302460.P5949726120819659021
+
+/-! ## A302460.P2821141339416661106
+
+`A303242(n+1)%A034313(n)`
+-/
+
+namespace A302460.P2821141339416661106
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A303242 (n + 1)) (A034313 n)
+
+end
+
+end A302460.P2821141339416661106
+
+/-!
 # A302461: Number of 3Xn 0..1 arrays with every element equal to 0, 2, 3 or 5 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.
 
 The programs for A302461, there is no canonical definition to state claims against.
@@ -5002,6 +5120,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A302471.P6005389164826233909
+
+/-!
+# A302472: T(n,k)=Number of nXk 0..1 arrays with every element equal to 1, 2, 3 or 5 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.
+
+The programs for A302472, there is no canonical definition to state claims against.
+-/
+
+/-! ## A302472.P5159944447554638160
+
+`A303254(C(A348553(n), n))`
+-/
+
+namespace A302472.P5159944447554638160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A303254 (Nat.choose (A348553 n).toNat n)
+
+end
+
+end A302472.P5159944447554638160
+
+/-! ## A302472.P13867719769476732985
+
+`A303254(n+1)%A002920(n)`
+-/
+
+namespace A302472.P13867719769476732985
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A303254 (n + 1)) (A002920 n)
+
+end
+
+end A302472.P13867719769476732985
+
+/-! ## A302472.P2462209524248265183
+
+`or(A185255(n+7), A303254(n+1))`
+-/
+
+namespace A302472.P2462209524248265183
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A185255 (n + 7)) (A303254 (n + 1))
+
+end
+
+end A302472.P2462209524248265183
 
 /-!
 # A302473: Number of 3Xn 0..1 arrays with every element equal to 1, 2, 3 or 5 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.

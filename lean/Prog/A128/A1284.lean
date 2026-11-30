@@ -90,16 +90,17 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
-import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -7105,6 +7106,72 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A128460.P15314178806876885508
+
+/-!
+# A128462: Nontrivial products of two lucky numbers.
+
+The programs for A128462, there is no canonical definition to state claims against.
+-/
+
+/-! ## A128462.P5124950878621109359
+
+`A128530(A077168(n))/3`
+-/
+
+namespace A128462.P5124950878621109359
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A128530 (A077168 n).toNat : ℚ) / 3
+
+end
+
+end A128462.P5124950878621109359
+
+/-! ## A128462.P3115603064360281032
+
+`(A128530(n+1)/3)%A125038(n+1)`
+-/
+
+namespace A128462.P3115603064360281032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway ((A128530 (n + 1) : ℚ) / 3)) (A125038 (n + 1))
+
+end
+
+end A128462.P3115603064360281032
+
+/-! ## A128462.P7692210087137066790
+
+`A128530(n+1)%A128565(2*(n+2))/3`
+-/
+
+namespace A128462.P7692210087137066790
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Int.tmod (A128530 (n + 1)) (A128565 (2 * (n + 2))) : ℚ) / 3
+
+end
+
+end A128462.P7692210087137066790
+
+/-! ## A128462.P11857248798846469041
+
+`A128530(n+1)/A020639(A128530(n+1)²)`
+-/
+
+namespace A128462.P11857248798846469041
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A128530 (n + 1) : ℚ) / (A020639 (A128530 (n + 1) ^ 2).toNat : ℚ)
+
+end
+
+end A128462.P11857248798846469041
 
 /-!
 # A128464: Numbers that are congruent to {11, 17, 29} mod 30.

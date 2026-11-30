@@ -91,6 +91,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -11518,6 +11519,27 @@ theorem P1300280032690682112.correct : P1300280032690682112.Spec := by
   simp only [A008574]
 
 end A008574
+
+/-!
+# A008575: Sectors on dartboard.
+
+The programs for A008575, there is no canonical definition to state claims against.
+-/
+
+/-! ## A008575.P13972835934963790869
+
+`A003833(A242718(3*(n+1))+n+1)`
+-/
+
+namespace A008575.P13972835934963790869
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003833 (A242718 (3 * (n + 1)) + (n + 1 : ℤ)).toNat
+
+end
+
+end A008575.P13972835934963790869
 
 /-!
 # A008576: Coordination sequence for planar net 4.8.8.

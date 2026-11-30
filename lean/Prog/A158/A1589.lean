@@ -5539,6 +5539,57 @@ end
 end A158929.P9468114228713281096
 
 /-!
+# A158932: Numbers k such that there is no square m^2 such that m^2 and k^2 have no common decimal digits but together use all 10 digits.
+
+The programs for A158932, there is no canonical definition to state claims against.
+-/
+
+/-! ## A158932.P1603710743487141652
+
+`sqrt(A182657(n+1)^A286831(n))`
+-/
+
+namespace A158932.P1603710743487141652
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt ((A182657 (n + 1) : ℚ) ^ (A286831 n : ℤ) : ℝ)
+
+end
+
+end A158932.P1603710743487141652
+
+/-! ## A158932.P6229108977026561373
+
+`sqrt(A182657(n+1))%A233116(n+1)`
+-/
+
+namespace A158932.P6229108977026561373
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway (Real.sqrt (A182657 (n + 1) : ℝ))) (A233116 (n + 1))
+
+end
+
+end A158932.P6229108977026561373
+
+/-! ## A158932.P17943054578238466201
+
+`sqrt(A182657(n+1)%A182658(3*(n+1)))`
+-/
+
+namespace A158932.P17943054578238466201
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (Int.tmod (A182657 (n + 1)) (A182658 (3 * (n + 1))) : ℝ)
+
+end
+
+end A158932.P17943054578238466201
+
+/-!
 # A158933: Decimal expansion of Sum_{n>=1} ((-1)^(n+1))/F(n) where F(n) is the n-th Fibonacci number A000045(n).
 
 The programs for A158933, there is no canonical definition to state claims against.
@@ -9686,6 +9737,12 @@ namespace A158973
 /-- `A159070(n+1)+1` -/
 def P569984056763321828.Spec : Prop :=
   ∀ n, P569984056763321828.a n = A158973 (n + 1)
+
+theorem P569984056763321828.correct : P569984056763321828.Spec := by
+  intro n
+  simp only [A158973, Nat.add_sub_cancel, A158973.P569984056763321828.a, A158973.P9222141241825856291.a, A000005, A000005.P16091521709108585461.a, A004788, A004788.P5157892371252489899.a, A159070, A159070.P14087736070823545534.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A243074, A243074.P6910029884229255604.a, A341642, A341642.P2700734323703374879.a, A006530, A006530.P7497384957521200611.a, A051119, A051119.P33126866714900772.a, A051731, A051731.P11318043630102858095.a, A267866, A267866.P16873809520453890487.f2, A267866.P16873809520453890487.f1, A267866.P16873809520453890487.a, A341591, A341591.P13420993346828835362.f1, A341591.P13420993346828835362.a, A000007, A000007.P6599383543502402472.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A048158, A048158.P1757030368331788429.a, A053585, A053585.P10057542052652531507.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A158973
 

@@ -5868,6 +5868,27 @@ end
 end A067737.P8322844136677819333
 
 /-!
+# A067739: Integers x such that for some integer y we have uphi(x) = uphi(y) = x-y, where uphi(n) = A047994(n) is the unitary totient function: If n = Product p_i^e_i, uphi(n) = Product (p_i^e_i - 1).
+
+The programs for A067739, there is no canonical definition to state claims against.
+-/
+
+/-! ## A067739.P12325408531313319475
+
+`A245092(lcm(A225627(2*(n+1)), A272809(n)))`
+-/
+
+namespace A067739.P12325408531313319475
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (Int.lcm (A225627 (2 * (n + 1))) (A272809 n))
+
+end
+
+end A067739.P12325408531313319475
+
+/-!
 # A067741: Integers y such that for some integer x we have uphi(x) = uphi(y) = x-y, where uphi(n) = A047994(n) is the unitary totient function: If n = Product p_i^e_i, uphi(n) = Product (p_i^e_i - 1).
 
 The programs for A067741, there is no canonical definition to state claims against.

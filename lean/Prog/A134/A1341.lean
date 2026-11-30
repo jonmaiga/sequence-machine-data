@@ -91,6 +91,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
@@ -1790,6 +1791,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A134113.P3501830044498520515
+
+/-!
+# A134114: Powers of 8 written backwards and sorted.
+
+The programs for A134114, there is no canonical definition to state claims against.
+-/
+
+/-! ## A134114.P16102149806696280642
+
+`A071586((A108782(n)+1)*A113218(n))`
+-/
+
+namespace A134114.P16102149806696280642
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071586 ((A108782 n + 1) * A113218 n).toNat
+
+end
+
+end A134114.P16102149806696280642
+
+/-! ## A134114.P9776518716634154961
+
+`A071586(A113218(n))-A113218(A108782(n)²)`
+-/
+
+namespace A134114.P9776518716634154961
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071586 (A113218 n).toNat - A113218 (A108782 n ^ 2).toNat
+
+end
+
+end A134114.P9776518716634154961
+
+/-! ## A134114.P10089503907758325263
+
+`A071586(A029731(n+1))`
+-/
+
+namespace A134114.P10089503907758325263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071586 (A029731 (n + 1)).toNat
+
+end
+
+end A134114.P10089503907758325263
 
 /-!
 # A134116: Primes p such that q-p = 34, where q is the next prime after p.
@@ -10746,6 +10798,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A134189.P16623093373542751111
+
+/-!
+# A134190: a(1)=1. a(n) = n*a(n-1) if n*a(n-1) has a fewer number of divisors than n+a(n-1) does. a(n) = n+a(n-1) if n*a(n-1) has a greater or equal number of divisors than n+a(n-1) does.
+
+The programs for A134190, there is no canonical definition to state claims against.
+-/
+
+/-! ## A134190.P2783563403380280799
+
+`A047905(A329254(n+1))`
+-/
+
+namespace A134190.P2783563403380280799
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047905 (A329254 (n + 1)).toNat
+
+end
+
+end A134190.P2783563403380280799
 
 /-!
 # A134191: Impure numbers in the Collatz (3x+1) iteration.

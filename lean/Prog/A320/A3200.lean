@@ -7202,6 +7202,87 @@ end
 end A320066.P7612589597733476213
 
 /-!
+# A320067: Expansion of Product_{k>0} theta_3(q^k), where theta_3() is the Jacobi theta function.
+
+The programs for A320067, there is no canonical definition to state claims against.
+-/
+
+/-! ## A320067.P41245833615650004
+
+`A250247(A320248(n))`
+-/
+
+namespace A320067.P41245833615650004
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250247 (A320248 n).toNat
+
+end
+
+end A320067.P41245833615650004
+
+/-! ## A320067.P15163608419382814697
+
+`A320248(n)%A075932(n)`
+-/
+
+namespace A320067.P15163608419382814697
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A320248 n) (A075932 n)
+
+end
+
+end A320067.P15163608419382814697
+
+/-! ## A320067.P10677548963393592309
+
+`A320248(A243836(3*n+1)+n)`
+-/
+
+namespace A320067.P10677548963393592309
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320248 (A243836 (3 * n + 1) + (n : ℤ)).toNat
+
+end
+
+end A320067.P10677548963393592309
+
+/-! ## A320067.P16864261572139668567
+
+`A320248(n)+C(2, A201463(n+1))`
+-/
+
+namespace A320067.P16864261572139668567
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320248 n + (Nat.choose 2 (A201463 (n + 1)).toNat : ℤ)
+
+end
+
+end A320067.P16864261572139668567
+
+/-! ## A320067.P3695453418652303129
+
+`A320248(n)+A022003(A001248(n+1))`
+-/
+
+namespace A320067.P3695453418652303129
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A320248 n + A022003 (A001248 (n + 1)).toNat
+
+end
+
+end A320067.P3695453418652303129
+
+/-!
 # A320071: Number of length n primitive (=aperiodic or period n) 6-ary words which are earlier in lexicographic order than any other word derived by cyclic shifts of the alphabet.
 
 The programs for A320071, the canonical program `A320071.P14959868439293764612` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A320071 has offset 1).

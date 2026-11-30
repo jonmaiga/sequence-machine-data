@@ -30,6 +30,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
@@ -83,7 +84,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -370,7 +370,7 @@ end A397708.P11941962714254562990
 /-!
 # A397710: Composite numbers k such that k = rad(k) * lpf(k), where rad = A007947 and lpf is the least prime factor of k.
 
-The programs for A397710, the canonical program `A397710.P1647549694478266187` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397710 has offset 1).
+The programs for A397710, the canonical program `A397710.P1647549694478266187` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397710 has offset 1).
 
 The definition of A397710 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -379,7 +379,7 @@ The definition of A397710 is `conjectured`: the Lean definition is a formula tha
 
 `∪[A001248(n+1), A366825(n+1)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A397710
@@ -1438,7 +1438,7 @@ end A397717
 /-!
 # A397718: Self-convolution of superfactorials (A000178).
 
-The programs for A397718, the canonical program `A397718.P14206182388537485238` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397718 has offset 0).
+The programs for A397718, the canonical program `A397718.P14206182388537485238` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397718 has offset 0).
 
 The definition of A397718 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1447,7 +1447,7 @@ The definition of A397718 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, A000178(#)*A000178(n-#)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A397718
@@ -1672,7 +1672,7 @@ end A397733
 /-!
 # A397736: a(n) is the number of Motzkin paths of length n in which level steps on even levels come in 2 colors.
 
-The programs for A397736, the canonical program `A397736.P9033363532700325613` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397736 has offset 0).
+The programs for A397736, the canonical program `A397736.P9033363532700325613` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397736 has offset 0).
 
 The definition of A397736 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 187 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1681,7 +1681,7 @@ The definition of A397736 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n, C(n, #)*A090344(#)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A397736
@@ -1745,7 +1745,7 @@ end A397736
 /-!
 # A397739: Squarefree composite numbers k whose second smallest distinct prime factor is smaller than the square of the least prime factor.
 
-The programs for A397739, the canonical program `A397739.P2938001874219434296` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397739 has offset 1).
+The programs for A397739, the canonical program `A397739.P2938001874219434296` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397739 has offset 1).
 
 The definition of A397739 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5395 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1754,7 +1754,7 @@ The definition of A397739 is `conjectured`: the Lean definition is a formula tha
 
 `record[A007947(A397805(n+1))]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A397739

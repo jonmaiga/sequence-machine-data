@@ -7886,6 +7886,87 @@ def P8915514876256514923.Spec : Prop :=
 end A115260
 
 /-!
+# A115261: Prime numbers such that the absolute difference of the sum of their digits in odd positions and the sum of their digits in even positions is also a prime.
+
+The programs for A115261, there is no canonical definition to state claims against.
+-/
+
+/-! ## A115261.P14442554640736825572
+
+`A078705(A158281(n+1)²)`
+-/
+
+namespace A115261.P14442554640736825572
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078705 (A158281 (n + 1) ^ 2).toNat
+
+end
+
+end A115261.P14442554640736825572
+
+/-! ## A115261.P3571548650709312662
+
+`A109395(A158281(n+1)²)`
+-/
+
+namespace A115261.P3571548650709312662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A109395 (A158281 (n + 1) ^ 2).toNat
+
+end
+
+end A115261.P3571548650709312662
+
+/-! ## A115261.P12313745477124400579
+
+`A158281(n+1)%A227473(n)`
+-/
+
+namespace A115261.P12313745477124400579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A158281 (n + 1)) (A227473 n)
+
+end
+
+end A115261.P12313745477124400579
+
+/-! ## A115261.P2958532842941706845
+
+`or(A016179(A001248(n+1)), A158281(n+1))`
+-/
+
+namespace A115261.P2958532842941706845
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A016179 (A001248 (n + 1)).toNat) (A158281 (n + 1))
+
+end
+
+end A115261.P2958532842941706845
+
+/-! ## A115261.P8897479595583991225
+
+`A158281(n+1)+A016193(A085184(3*n+4))`
+-/
+
+namespace A115261.P8897479595583991225
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158281 (n + 1) + A016193 (A085184 (3 * n + 4)).toNat
+
+end
+
+end A115261.P8897479595583991225
+
+/-!
 # A115262: Correlation triangle for n+1.
 
 The programs for A115262, the canonical program `A115262.P4499822309178801171` is in `Seq.B000.C020`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A115262 has offset 0).

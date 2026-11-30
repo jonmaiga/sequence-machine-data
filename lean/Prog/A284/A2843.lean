@@ -64,6 +64,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
+import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
@@ -1122,6 +1123,117 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A284313.P3650218659997465216
+
+/-!
+# A284314: Expansion of Product_{k>=0} (1 - x^(5*k+1)) in powers of x.
+
+The programs for A284314, there is no canonical definition to state claims against.
+-/
+
+/-! ## A284314.P4877401408207758252
+
+`A284585(A047226(n+1))%A157140(n)`
+-/
+
+namespace A284314.P4877401408207758252
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A284585 (A047226 (n + 1)).toNat) (A157140 n)
+
+end
+
+end A284314.P4877401408207758252
+
+/-! ## A284314.P16923748276370907224
+
+`A284585(A047226(n+1))+A000007(A157140(n)+1)`
+-/
+
+namespace A284314.P16923748276370907224
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284585 (A047226 (n + 1)).toNat + A000007 (A157140 n + 1).toNat
+
+end
+
+end A284314.P16923748276370907224
+
+/-! ## A284314.P16693477394908120960
+
+`A114536(A104272(n+2))*A284585(A047226(n+1))`
+-/
+
+namespace A284314.P16693477394908120960
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A114536 (A104272 (n + 2)).toNat * A284585 (A047226 (n + 1)).toNat
+
+end
+
+end A284314.P16693477394908120960
+
+/-! ## A284314.P12189308134544506798
+
+`A284585(A047226(n+1))+A010054(A336328(n+1))`
+-/
+
+namespace A284314.P12189308134544506798
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284585 (A047226 (n + 1)).toNat + A010054 (A336328 (n + 1)).toNat
+
+end
+
+end A284314.P12189308134544506798
+
+/-! ## A284314.P13740812252774956058
+
+`A140997(A000217(n))*A284585(A047226(n+1))`
+-/
+
+namespace A284314.P13740812252774956058
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140997 (A000217 n).toNat * A284585 (A047226 (n + 1)).toNat
+
+end
+
+end A284314.P13740812252774956058
+
+/-! ## A284314.P13252162008416786758
+
+`A001221(A002496(n+1))*A284585(A047226(n+1))`
+-/
+
+namespace A284314.P13252162008416786758
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A002496 (n + 1)).toNat * A284585 (A047226 (n + 1)).toNat
+
+end
+
+end A284314.P13252162008416786758
+
+/-! ## A284314.P18444848405200498885
+
+`A284585(A047226(n+1))*A334085(A108310(n+1))`
+-/
+
+namespace A284314.P18444848405200498885
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284585 (A047226 (n + 1)).toNat * A334085 (A108310 (n + 1)).toNat
+
+end
+
+end A284314.P18444848405200498885
 
 /-!
 # A284315: Expansion of Product_{k>=0} (1 - x^(3*k+2)) in powers of x.

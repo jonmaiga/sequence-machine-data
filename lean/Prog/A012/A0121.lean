@@ -2,8 +2,10 @@ import SequenceMachineLib
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C005
 import Seq.B000.C007
 import Seq.B000.C010
+import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C023
 import Seq.B000.C026
@@ -44,6 +46,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -142,6 +145,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012101.P7348203543807740772
+
+/-!
+# A012103: cos(arcsin(sinh(x))) = 1-1/2!*x^2-7/4!*x^4-121/6!*x^6-5167/8!*x^8...
+
+The programs for A012103, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012103.P15764245557064304105
+
+`A022958(2-A012086(n))`
+-/
+
+namespace A012103.P15764245557064304105
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022958 (2 - A012086 n).toNat
+
+end
+
+end A012103.P15764245557064304105
 
 /-!
 # A012104: sinh(arcsin(sinh(x)))=x+3/3!*x^3+41/5!*x^5+1403/7!*x^7+90641/9!*x^9...
@@ -1612,6 +1636,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012149.P5556903605979899384
+
+/-!
+# A012150: Expansion of e.g.f. exp(tan(arcsin(x))).
+
+The programs for A012150, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012150.P6597176593408423992
+
+`A002264(3*A362572(n))`
+-/
+
+namespace A012150.P6597176593408423992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002264 (3 * A362572 n).toNat
+
+end
+
+end A012150.P6597176593408423992
+
+/-! ## A012150.P5632427667000935406
+
+`A002265(4*A012261(n))`
+-/
+
+namespace A012150.P5632427667000935406
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002265 (4 * A012261 n).toNat
+
+end
+
+end A012150.P5632427667000935406
+
+/-! ## A012150.P11114104243304270517
+
+`A060819(4*A362572(n))`
+-/
+
+namespace A012150.P11114104243304270517
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060819 (4 * A362572 n).toNat
+
+end
+
+end A012150.P11114104243304270517
 
 /-!
 # A012152: arctanh(tan(tan(x)))=x+6/3!*x^3+176/5!*x^5+12240/7!*x^7...

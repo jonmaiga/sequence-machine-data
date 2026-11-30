@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
@@ -5159,6 +5160,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A356751.P4448686725138451060
+
+/-!
+# A356752: E.g.f. satisfies A(x) = 1/(1 - x)^(x^2/2 * A(x)).
+
+The programs for A356752, there is no canonical definition to state claims against.
+-/
+
+/-! ## A356752.P6642723365095203324
+
+`row(A000217(A375698(n)))`
+-/
+
+namespace A356752.P6642723365095203324
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (A000217 (A375698 n).toNat).toNat
+
+end
+
+end A356752.P6642723365095203324
+
+/-! ## A356752.P6044127001415365193
+
+`A014682(2*A375698(n))`
+-/
+
+namespace A356752.P6044127001415365193
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014682 (2 * A375698 n).toNat
+
+end
+
+end A356752.P6044127001415365193
+
+/-! ## A356752.P2714142804800021024
+
+`A375698(A153761(n+2)+n)`
+-/
+
+namespace A356752.P2714142804800021024
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375698 (A153761 (n + 2) + (n : ℤ)).toNat
+
+end
+
+end A356752.P2714142804800021024
+
+/-! ## A356752.P12749686686727406553
+
+`A375698(n)%A003684(n+1)²`
+-/
+
+namespace A356752.P12749686686727406553
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A375698 n) (A003684 (n + 1) ^ 2)
+
+end
+
+end A356752.P12749686686727406553
+
+/-! ## A356752.P938460506850413611
+
+`A375698(n)+A000007(A000110(n))`
+-/
+
+namespace A356752.P938460506850413611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375698 n + A000007 (A000110 n).toNat
+
+end
+
+end A356752.P938460506850413611
 
 /-!
 # A356753: E.g.f. satisfies A(x) = 1/(1 - x)^(x^3/6 * A(x)).

@@ -69,6 +69,7 @@ import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -84,7 +85,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -5421,6 +5421,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A245676.P15141191121641655777
+
+/-!
+# A245678: Denominator of sum of fractions A182972(k) / A182973(k) such that A182972(k) + A182973(k) = n.
+
+The programs for A245678, there is no canonical definition to state claims against.
+-/
+
+/-! ## A245678.P9529721510095432938
+
+`A124444(A077168(n)+2)`
+-/
+
+namespace A245678.P9529721510095432938
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124444 (A077168 n + 2).toNat
+
+end
+
+end A245678.P9529721510095432938
+
+/-! ## A245678.P9425330556075816588
+
+`A000027(A124444(n+3))`
+-/
+
+namespace A245678.P9425330556075816588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A124444 (n + 3)).toNat
+
+end
+
+end A245678.P9425330556075816588
 
 /-!
 # A245679: a(n) = pg(n, 3) + pg(n, 4) + ... + pg(n, n) where pg(n, m) is the m-th n-th-order polygonal number.

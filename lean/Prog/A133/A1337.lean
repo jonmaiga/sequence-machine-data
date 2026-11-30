@@ -1026,6 +1026,87 @@ end
 end A133704.P1873451236695254855
 
 /-!
+# A133705: A133704 + A051731 - A000012.
+
+The programs for A133705, there is no canonical definition to state claims against.
+-/
+
+/-! ## A133705.P3628625865022502542
+
+`2*A054524(n+1)-A240228(A286601(n))`
+-/
+
+namespace A133705.P3628625865022502542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A054524 (n + 1) - A240228 (A286601 n).toNat
+
+end
+
+end A133705.P3628625865022502542
+
+/-! ## A133705.P10964307966465943098
+
+`2*A054524(n+1)-A234959(A079153(n+1))`
+-/
+
+namespace A133705.P10964307966465943098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A054524 (n + 1) - A234959 (A079153 (n + 1)).toNat
+
+end
+
+end A133705.P10964307966465943098
+
+/-! ## A133705.P14216044656753722107
+
+`A008683(A000230(n))+2*A054524(n+1)`
+-/
+
+namespace A133705.P14216044656753722107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008683 (A000230 n).toNat + 2 * A054524 (n + 1)
+
+end
+
+end A133705.P14216044656753722107
+
+/-! ## A133705.P2157016172753297246
+
+`2*A054524(n+1)-A156264(A156246(3*n+1))`
+-/
+
+namespace A133705.P2157016172753297246
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A054524 (n + 1) - A156264 (A156246 (3 * n + 1)).toNat
+
+end
+
+end A133705.P2157016172753297246
+
+/-! ## A133705.P5967189562380793511
+
+`(A003285(A032598(1+n)+1)+1)*A054524(n+1)-1`
+-/
+
+namespace A133705.P5967189562380793511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A003285 (A032598 (1 + n) + 1).toNat + 1) * A054524 (n + 1) - 1
+
+end
+
+end A133705.P5967189562380793511
+
+/-!
 # A133706: Numerator of a remarkable product.
 
 The programs for A133706, there is no canonical definition to state claims against.
@@ -1407,6 +1488,87 @@ def P3868633730984283475.Spec : Prop :=
   ∀ n, P3868633730984283475.a n = A133710 (n + 1)
 
 end A133710
+
+/-!
+# A133713: Array read by antidiagonals, giving the sizes pi_l(c_l(m,n)) of minimal covers (see reference for precise definition).
+
+The programs for A133713, there is no canonical definition to state claims against.
+-/
+
+/-! ## A133713.P17119708392970816449
+
+`A089867(A382225(n))`
+-/
+
+namespace A133713.P17119708392970816449
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089867 (A382225 n).toNat
+
+end
+
+end A133713.P17119708392970816449
+
+/-! ## A133713.P11440446987804142736
+
+`A382225(n)+A010893(A102480(n))`
+-/
+
+namespace A133713.P11440446987804142736
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382225 n + A010893 ((A102480 n).toNat + 13)
+
+end
+
+end A133713.P11440446987804142736
+
+/-! ## A133713.P14224212052629330556
+
+`A080852(A050534(n))*A382225(n)`
+-/
+
+namespace A133713.P14224212052629330556
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080852 (A050534 n).toNat * A382225 n
+
+end
+
+end A133713.P14224212052629330556
+
+/-! ## A133713.P7579742238790483021
+
+`A382225(n)%A003367(A003242(n))`
+-/
+
+namespace A133713.P7579742238790483021
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A382225 n) (A003367 (A003242 n).toNat)
+
+end
+
+end A133713.P7579742238790483021
+
+/-! ## A133713.P9751472730165747081
+
+`A382225(n)+A319330(A007821(n+1))`
+-/
+
+namespace A133713.P9751472730165747081
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382225 n + A319330 (A007821 (n + 1)).toNat
+
+end
+
+end A133713.P9751472730165747081
 
 /-!
 # A133714: Row l=4 of array in A133713.

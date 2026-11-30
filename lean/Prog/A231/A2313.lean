@@ -5453,6 +5453,107 @@ end
 end A231362.P16602581592722445637
 
 /-!
+# A231363: T(n,k)=Number of (n+1)X(k+1) 0..3 arrays with no element unequal to a strict majority of its horizontal, vertical and antidiagonal neighbors, with values 0..3 introduced in row major order.
+
+The programs for A231363, there is no canonical definition to state claims against.
+-/
+
+/-! ## A231363.P8467220873718876174
+
+`A089870(or(A031346(n), A231302(n+1)))`
+-/
+
+namespace A231363.P8467220873718876174
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089870 (Int.lor (A031346 n) (A231302 (n + 1))).toNat
+
+end
+
+end A231363.P8467220873718876174
+
+/-! ## A231363.P5297444953799954150
+
+`or(A031346(n), A231302(A187829(n+1)))`
+-/
+
+namespace A231363.P5297444953799954150
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A031346 n) (A231302 (A187829 (n + 1)).toNat)
+
+end
+
+end A231363.P5297444953799954150
+
+/-! ## A231363.P11891886709770087909
+
+`or(A054899(n), A231302(A187829(n+1)))`
+-/
+
+namespace A231363.P11891886709770087909
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A054899 n) (A231302 (A187829 (n + 1)).toNat)
+
+end
+
+end A231363.P11891886709770087909
+
+/-!
+# A231364: Numbers n such that antisigma(n) = antisigma(k) has solution for distinct numbers n and k.
+
+The programs for A231364, there is no canonical definition to state claims against.
+-/
+
+/-! ## A231364.P2332763768311072331
+
+`∪[A067816(n+1), A231545(A147655(n))]`
+-/
+
+namespace A231364.P2332763768311072331
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067816 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A231545 (A147655 n).toNat
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A231364.P2332763768311072331
+
+/-! ## A231364.P10766056897797666573
+
+`A028310(∪[A067816(n+1), A231545(n+1)])`
+-/
+
+namespace A231364.P10766056897797666573
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067816 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A231545 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A231364.P10766056897797666573
+
+/-!
 # A231365: Values taken by the antisigma function (A024816), sorted into ascending order.
 
 The programs for A231365, there is no canonical definition to state claims against.

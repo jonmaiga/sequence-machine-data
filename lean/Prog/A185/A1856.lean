@@ -1317,6 +1317,30 @@ end
 end A185608.P10726423298204692695
 
 /-!
+# A185609: T(n,k)=Number of (n+1)X(k+1) 0..3 arrays with every 2X2 subblock determinant equal to some horizontal or vertical neighbor 2X2 subblock determinant.
+
+The programs for A185609, there is no canonical definition to state claims against.
+-/
+
+/-! ## A185609.P15697892885371822159
+
+`A186786(C((n+1)/10^val(n+1, 10), ∏{e}[n+1, #]))`
+-/
+
+namespace A185609.P15697892885371822159
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A186786 (Nat.choose (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (10 ^ SequenceMachineLib.valuation (n + 1) 10 : ℚ))).toNat (∏ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p))
+
+end
+
+end A185609.P15697892885371822159
+
+/-!
 # A185610: Number of (n+1)X2 0..2 arrays with every 2X2 subblock sum equal to some horizontal or vertical neighbor 2X2 subblock sum.
 
 The programs for A185610, there is no canonical definition to state claims against.
@@ -1516,6 +1540,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A185613.P17663920129801349769
+
+/-!
+# A185614: T(n,k)=Number of (n+1)X(k+1) 0..2 arrays with every 2X2 subblock sum equal to some horizontal or vertical neighbor 2X2 subblock sum.
+
+The programs for A185614, there is no canonical definition to state claims against.
+-/
+
+/-! ## A185614.P14705897208973937902
+
+`A186871((n+1)^gcd(7, n))`
+-/
+
+namespace A185614.P14705897208973937902
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A186871 ((n + 1) ^ Nat.gcd 7 n)
+
+end
+
+end A185614.P14705897208973937902
 
 /-!
 # A185615: Numbers k that divide A000201(k)^m for some integer m > 0, where A000201 is the lower Wythoff sequence.

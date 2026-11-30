@@ -9993,6 +9993,87 @@ end
 end A147895.P4614742483201814003
 
 /-!
+# A147896: Number of permutations of floor(i*7/6), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
+
+The programs for A147896, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147896.P7046636267039124780
+
+`A147913(C(∑[ceil(n/6)]+1, n))`
+-/
+
+namespace A147896.P7046636267039124780
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈(n : ℚ) / 6⌉
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147913 (Nat.choose (∑ j ∈ Finset.range (n + 1), f1 j + 1).toNat n)
+
+end
+
+end A147896.P7046636267039124780
+
+/-! ## A147896.P4996954331898164477
+
+`A147913(n+1)%p?[∑[2^n]]`
+-/
+
+namespace A147896.P4996954331898164477
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 ^ n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A147913 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A147896.P4996954331898164477
+
+/-!
+# A147897: Number of permutations of floor(i*8/5), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
+
+The programs for A147897, there is no canonical definition to state claims against.
+-/
+
+/-! ## A147897.P17064524502321817002
+
+`A028310(A147905(n+1))`
+-/
+
+namespace A147897.P17064524502321817002
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A147905 (n + 1)).toNat
+
+end
+
+end A147897.P17064524502321817002
+
+/-! ## A147897.P16759277619692575813
+
+`A147914(A173779(n)+n)`
+-/
+
+namespace A147897.P16759277619692575813
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A147914 (A173779 n + (n : ℤ)).toNat
+
+end
+
+end A147897.P16759277619692575813
+
+/-!
 # A147898: Number of permutations of floor(i*9/5), i=0..n-1, with all sums of two and three adjacent terms respectively unique.
 
 The programs for A147898, there is no canonical definition to state claims against.

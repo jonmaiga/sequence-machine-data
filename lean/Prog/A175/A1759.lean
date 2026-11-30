@@ -3366,6 +3366,30 @@ end
 end A175937.P14792506032762489299
 
 /-!
+# A175939: Number of lattice paths from (0,0) to (n,n) using steps S={(k,0),(0,k),(r,r)|k>0,0<r<=2} which never go above the line y=x.
+
+The programs for A175939, there is no canonical definition to state claims against.
+-/
+
+/-! ## A175939.P14227259200336472186
+
+`row(∑{#}[A175937(n), #])`
+-/
+
+namespace A175939.P14227259200336472186
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A175937 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A175939.P14227259200336472186
+
+/-!
 # A175940: Number of ways of writing n=p+f with p a prime and f a factorial.
 
 The programs for A175940, there is no canonical definition to state claims against.

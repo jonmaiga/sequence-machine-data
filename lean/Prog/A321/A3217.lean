@@ -99,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -2683,6 +2684,42 @@ end
 end A321744.P5114516876563635853
 
 /-!
+# A321746: Irregular triangle read by rows where T(H(u),H(v)) is the coefficient of e(v) in m(u), where H is Heinz number, m is monomial symmetric functions, and e is elementary symmetric functions.
+
+The programs for A321746, there is no canonical definition to state claims against.
+-/
+
+/-! ## A321746.P6581289941667101919
+
+`A321914(gcd(n, A321940(n)))`
+-/
+
+namespace A321746.P6581289941667101919
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321914 (Int.gcd (n : ℤ) (A321940 n))
+
+end
+
+end A321746.P6581289941667101919
+
+/-! ## A321746.P16587382333329440847
+
+`A321914(A028310(n))%A323605(n)`
+-/
+
+namespace A321746.P16587382333329440847
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A321914 (A028310 n).toNat) (A323605 n)
+
+end
+
+end A321746.P16587382333329440847
+
+/-!
 # A321747: Sum of coefficients of elementary symmetric functions in the monomial symmetric function of the integer partition with Heinz number n.
 
 The programs for A321747, the canonical program `A321747.P6789525213740818006` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A321747 has offset 1).
@@ -2920,6 +2957,42 @@ def P2187998500795986845.Spec : Prop :=
   ∀ n, P2187998500795986845.a n = A321747 (n + 1)
 
 end A321747
+
+/-!
+# A321748: Irregular triangle read by rows where T(H(u),H(v)) is the coefficient of h(v) in m(u), where H is Heinz number, m is monomial symmetric functions, and h is homogeneous symmetric functions.
+
+The programs for A321748, there is no canonical definition to state claims against.
+-/
+
+/-! ## A321748.P6150286587143670313
+
+`A321915(gcd(n, A321940(n)))`
+-/
+
+namespace A321748.P6150286587143670313
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321915 (Int.gcd (n : ℤ) (A321940 n))
+
+end
+
+end A321748.P6150286587143670313
+
+/-! ## A321748.P2040929520641935347
+
+`A321915(A000007(n)+n)%A092955(n+2)`
+-/
+
+namespace A321748.P2040929520641935347
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A321915 (A000007 n + (n : ℤ)).toNat) (A092955 (n + 2))
+
+end
+
+end A321748.P2040929520641935347
 
 /-!
 # A321749: Irregular triangle read by rows where T(H(u),H(v)) is the coefficient of e(v) in h(u) or, equivalently, the coefficient of h(v) in e(u), where H is Heinz number, e is elementary symmetric functions, and h is homogeneous symmetric functions.
@@ -3184,6 +3257,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321751.P7917293118030105711
+
+/-!
+# A321752: Irregular triangle read by rows where T(H(u),H(v)) is the coefficient of e(v) in p(u), where H is Heinz number, e is elementary symmetric functions, and p is power sum symmetric functions.
+
+The programs for A321752, there is no canonical definition to state claims against.
+-/
+
+/-! ## A321752.P11382087708046622660
+
+`A321918(A225640(∑[n]))`
+-/
+
+namespace A321752.P11382087708046622660
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321918 (A225640 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A321752.P11382087708046622660
+
+/-! ## A321752.P1015666084519149906
+
+`A321918(A028310(n))%A323605(n)`
+-/
+
+namespace A321752.P1015666084519149906
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A321918 (A028310 n).toNat) (A323605 n)
+
+end
+
+end A321752.P1015666084519149906
 
 /-!
 # A321753: Sum of coefficients of elementary symmetric functions in the power sum symmetric function indexed by the integer partition with Heinz number n.
@@ -7269,6 +7381,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A321790.P17999170542687075562
+
+/-!
+# A321791: Table read by descending antidiagonals: T(n,k) is the number of unoriented cycles (bracelets) of length n using up to k available colors.
+
+The programs for A321791, there is no canonical definition to state claims against.
+-/
+
+/-! ## A321791.P9622063707209109211
+
+`A339649(n)%A398648(n+1)`
+-/
+
+namespace A321791.P9622063707209109211
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A339649 n) (A398648 (n + 1))
+
+end
+
+end A321791.P9622063707209109211
+
+/-! ## A321791.P18179350339016587116
+
+`and(A335067(n+1), A339649(n))`
+-/
+
+namespace A321791.P18179350339016587116
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A335067 (n + 1)) (A339649 n)
+
+end
+
+end A321791.P18179350339016587116
+
+/-! ## A321791.P10719636232231267910
+
+`A339649(n)+A000007(A000041(n))`
+-/
+
+namespace A321791.P10719636232231267910
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339649 n + A000007 (A000041 n).toNat
+
+end
+
+end A321791.P10719636232231267910
+
+/-! ## A321791.P11103498430162069996
+
+`A339649(n)+A000007(A000837(n))`
+-/
+
+namespace A321791.P11103498430162069996
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A339649 n + A000007 (A000837 n).toNat
+
+end
+
+end A321791.P11103498430162069996
 
 /-!
 # A321792: Lesser of twin primes of the form 6*Fibonacci(k)-1.

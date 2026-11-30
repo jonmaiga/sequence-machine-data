@@ -4721,6 +4721,42 @@ end
 end A096574.P14944490793949218426
 
 /-!
+# A096575: Number of fixed points of solid partitions under rotation operation.
+
+The programs for A096575, there is no canonical definition to state claims against.
+-/
+
+/-! ## A096575.P4798610355923500054
+
+`A002722(n+1)%(n+2)²`
+-/
+
+namespace A096575.P4798610355923500054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A002722 (n + 1)) ((n + 2) ^ 2 : ℤ)
+
+end
+
+end A096575.P4798610355923500054
+
+/-! ## A096575.P10691961106397241681
+
+`A002722(A348553(n))`
+-/
+
+namespace A096575.P10691961106397241681
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002722 (A348553 n).toNat
+
+end
+
+end A096575.P10691961106397241681
+
+/-!
 # A096576: Number of solid partitions asymmetric under rotation operation.
 
 The programs for A096576, there is no canonical definition to state claims against.

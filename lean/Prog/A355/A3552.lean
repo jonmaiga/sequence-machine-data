@@ -5489,6 +5489,87 @@ end
 end A355270.P12068472288677706977
 
 /-!
+# A355271: Lexicographically earliest sequence of positive integers on a square spiral such that the product of adjacent pairs of numbers within each row, column and diagonal is distinct in that row, column and diagonal.
+
+The programs for A355271, there is no canonical definition to state claims against.
+-/
+
+/-! ## A355271.P11876191989297814558
+
+`A366311(A000005(2^(n+1))-1)`
+-/
+
+namespace A355271.P11876191989297814558
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366311 (A000005 (2 ^ (n + 1)) - 1).toNat
+
+end
+
+end A355271.P11876191989297814558
+
+/-! ## A355271.P13587363008345678931
+
+`A366311(n+1)+A000007(A014160(n))`
+-/
+
+namespace A355271.P13587363008345678931
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366311 (n + 1) + A000007 (A014160 n).toNat
+
+end
+
+end A355271.P13587363008345678931
+
+/-! ## A355271.P6720381940574124202
+
+`A366311(n+1)+A000007(A060818(n))`
+-/
+
+namespace A355271.P6720381940574124202
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366311 (n + 1) + A000007 (A060818 n).toNat
+
+end
+
+end A355271.P6720381940574124202
+
+/-! ## A355271.P1772328376583328408
+
+`A366311(n+1)+A000007(A134761(n))`
+-/
+
+namespace A355271.P1772328376583328408
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366311 (n + 1) + A000007 (A134761 n).toNat
+
+end
+
+end A355271.P1772328376583328408
+
+/-! ## A355271.P15804185142229709568
+
+`A366311(n+1)+A000007(A173723(n))`
+-/
+
+namespace A355271.P15804185142229709568
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366311 (n + 1) + A000007 (A173723 (n + 10)).toNat
+
+end
+
+end A355271.P15804185142229709568
+
+/-!
 # A355272: Primes p for which p + q is not a multiple of 4, where q is the previous prime if p == 1 (mod 3) or else the next prime.
 
 The programs for A355272, there is no canonical definition to state claims against.

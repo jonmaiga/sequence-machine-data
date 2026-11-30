@@ -63,6 +63,8 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C003
+import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
@@ -1949,6 +1951,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A186633.P9771490769996291763
+
+/-!
+# A186634: Irregular triangle, read by rows, giving dense patterns of n primes.
+
+The programs for A186634, there is no canonical definition to state claims against.
+-/
+
+/-! ## A186634.P17393648925898584441
+
+`A002262(A110654(3*n+5))*A040000(A004466(n))`
+-/
+
+namespace A186634.P17393648925898584441
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002262 (A110654 (3 * n + 5)).toNat * A040000 (A004466 n).toNat
+
+end
+
+end A186634.P17393648925898584441
+
+/-! ## A186634.P1298748716873382701
+
+`A002262(A110654(3*n+5))*A036453(A038221(n))`
+-/
+
+namespace A186634.P1298748716873382701
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002262 (A110654 (3 * n + 5)).toNat * A036453 (A038221 n).toNat
+
+end
+
+end A186634.P1298748716873382701
+
+/-! ## A186634.P8441510252879901315
+
+`A002262(A110654(3*n+5))*A040000(A007955(n+1))`
+-/
+
+namespace A186634.P8441510252879901315
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002262 (A110654 (3 * n + 5)).toNat * A040000 (A007955 (n + 1)).toNat
+
+end
+
+end A186634.P8441510252879901315
+
+/-! ## A186634.P6844620174866855269
+
+`A000034(A213049(n+1))*A002262(A110654(3*n+5))`
+-/
+
+namespace A186634.P6844620174866855269
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A213049 (n + 1)).toNat * A002262 (A110654 (3 * n + 5)).toNat
+
+end
+
+end A186634.P6844620174866855269
+
+/-! ## A186634.P4207012674144730530
+
+`A002262(A110654(3*n+5))*A328579(A214703(n+1))`
+-/
+
+namespace A186634.P4207012674144730530
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002262 (A110654 (3 * n + 5)).toNat * A328579 (A214703 (n + 1)).toNat
+
+end
+
+end A186634.P4207012674144730530
 
 /-!
 # A186635: Primes p such that the decimal expansion of 1/p has a periodic part of odd length.

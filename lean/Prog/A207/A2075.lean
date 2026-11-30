@@ -61,6 +61,7 @@ import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B007.C000
 import Seq.B008.C000
+import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -71,7 +72,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -788,6 +788,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207513.P17856373758795185899
+
+/-!
+# A207514: T(n,k)=Number of nXk 0..1 arrays avoiding 0 0 0 and 0 1 1 horizontally and 0 0 1 and 1 1 1 vertically.
+
+The programs for A207514, there is no canonical definition to state claims against.
+-/
+
+/-! ## A207514.P596615348987671873
+
+`A207682(A038722(n+1)%A075953(n))`
+-/
+
+namespace A207514.P596615348987671873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207682 (Int.tmod (A038722 (n + 1)) (A075953 n)).toNat
+
+end
+
+end A207514.P596615348987671873
+
+/-! ## A207514.P153307061885022227
+
+`A207682(A038722(n+1))%A057973(n+3)`
+-/
+
+namespace A207514.P153307061885022227
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A207682 (A038722 (n + 1)).toNat) (A057973 (n + 3))
+
+end
+
+end A207514.P153307061885022227
 
 /-!
 # A207515: Number of n X n 0..1 arrays avoiding 0 0 1 and 0 1 0 horizontally and 0 1 0 and 1 0 1 vertically.
@@ -2611,6 +2647,45 @@ end
 end A207549.P16833826877628428071
 
 /-!
+# A207550: T(n,k) = Number of n X k 0..2 arrays avoiding the pattern z-2 z-1 z in any row, column, nw-to-se diagonal or ne-to-sw antidiagonal.
+
+The programs for A207550, there is no canonical definition to state claims against.
+-/
+
+/-! ## A207550.P6373444395847685037
+
+`A206700(A084192(∑[n]))`
+-/
+
+namespace A207550.P6373444395847685037
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A206700 (A084192 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A207550.P6373444395847685037
+
+/-! ## A207550.P5817446834169328116
+
+`A004151(A206700(n+1))`
+-/
+
+namespace A207550.P5817446834169328116
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A206700 (n + 1)).toNat
+
+end
+
+end A207550.P5817446834169328116
+
+/-!
 # A207551: Number of 3Xn 0..2 arrays avoiding the pattern z-2 z-1 z in any row, column, nw-to-se diagonal or ne-to-sw antidiagonal.
 
 The programs for A207551, there is no canonical definition to state claims against.
@@ -3045,6 +3120,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207563.P17086443677005234983
+
+/-!
+# A207564: T(n,k)=Number of nXk 0..1 arrays avoiding 0 0 1 and 0 1 0 horizontally and 0 1 1 and 1 1 0 vertically.
+
+The programs for A207564, there is no canonical definition to state claims against.
+-/
+
+/-! ## A207564.P18049278666168039641
+
+`A207419(C(A269395(n+1), n))`
+-/
+
+namespace A207564.P18049278666168039641
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207419 (Nat.choose (A269395 (n + 1)).toNat n)
+
+end
+
+end A207564.P18049278666168039641
+
+/-! ## A207564.P8840611483579034863
+
+`A207419(n+1)%A014603(n+1)`
+-/
+
+namespace A207564.P8840611483579034863
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A207419 (n + 1)) (A014603 (n + 1))
+
+end
+
+end A207564.P8840611483579034863
+
+/-! ## A207564.P9459485722841886198
+
+`A207419(n+1)+A000007(A003229(n))`
+-/
+
+namespace A207564.P9459485722841886198
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207419 (n + 1) + A000007 (A003229 n).toNat
+
+end
+
+end A207564.P9459485722841886198
+
+/-! ## A207564.P1603805524197494890
+
+`A207419(n+1)+A000007(A003242(n))`
+-/
+
+namespace A207564.P1603805524197494890
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207419 (n + 1) + A000007 (A003242 n).toNat
+
+end
+
+end A207564.P1603805524197494890
+
+/-! ## A207564.P2050056756439173108
+
+`A207419(n+1)+A000007(A006955(n))`
+-/
+
+namespace A207564.P2050056756439173108
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207419 (n + 1) + A000007 (A006955 n).toNat
+
+end
+
+end A207564.P2050056756439173108
 
 /-!
 # A207565: Number of 4Xn 0..1 arrays avoiding 0 0 1 and 0 1 0 horizontally and 0 1 1 and 1 1 0 vertically.

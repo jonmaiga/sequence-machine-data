@@ -3375,6 +3375,87 @@ end
 end A363347.P9294495208469697510
 
 /-!
+# A363348: Turn sequence of a non-Eulerian path for drawing an infinite aperiodic tiling based on the "hat" monotile. See the comments section for details.
+
+The programs for A363348, there is no canonical definition to state claims against.
+-/
+
+/-! ## A363348.P10184238502081403733
+
+`A363445(n+1)+floor(A390989(3*n+4)/(n+1))`
+-/
+
+namespace A363348.P10184238502081403733
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363445 (n + 1) + ⌊(A390989 (3 * n + 4) : ℚ) / (n + 1 : ℚ)⌋
+
+end
+
+end A363348.P10184238502081403733
+
+/-! ## A363348.P1814897016173965391
+
+`A363445(n+1)+A000007(A338435(n))`
+-/
+
+namespace A363348.P1814897016173965391
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363445 (n + 1) + A000007 (A338435 n).toNat
+
+end
+
+end A363348.P1814897016173965391
+
+/-! ## A363348.P5822069995357163587
+
+`A000034(A061989(n))*A363445(n+1)`
+-/
+
+namespace A363348.P5822069995357163587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A061989 n).toNat * A363445 (n + 1)
+
+end
+
+end A363348.P5822069995357163587
+
+/-! ## A363348.P584953490554603263
+
+`A363445(n+1)+A000007(A001248(n+1))`
+-/
+
+namespace A363348.P584953490554603263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363445 (n + 1) + A000007 (A001248 (n + 1)).toNat
+
+end
+
+end A363348.P584953490554603263
+
+/-! ## A363348.P7454553330467743534
+
+`A363445(n+1)+A000007(A006094(n+1))`
+-/
+
+namespace A363348.P7454553330467743534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363445 (n + 1) + A000007 (A006094 (n + 1)).toNat
+
+end
+
+end A363348.P7454553330467743534
+
+/-!
 # A363350: Number of n element multisets of length 4 vectors over GF(2) that sum to zero.
 
 The programs for A363350, there is no canonical definition to state claims against.

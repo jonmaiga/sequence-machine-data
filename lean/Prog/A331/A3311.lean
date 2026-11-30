@@ -58,6 +58,7 @@ import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
+import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
@@ -1560,6 +1561,72 @@ def P11067050623712102512.Spec : Prop :=
   ∀ n, P11067050623712102512.a n = A331115 (n + 1)
 
 end A331115
+
+/-!
+# A331118: Irregular triangle read by rows where row n lists primitive first differences in the reduced residue system of A002110(n).
+
+The programs for A331118, there is no canonical definition to state claims against.
+-/
+
+/-! ## A331118.P306204960774809587
+
+`A278164(2*n+3)+A000120(A016116(n+1))`
+-/
+
+namespace A331118.P306204960774809587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278164 (2 * n + 3) + A000120 (A016116 (n + 1)).toNat
+
+end
+
+end A331118.P306204960774809587
+
+/-! ## A331118.P17028403833801495798
+
+`A000005(2^A278164(2*n+3))`
+-/
+
+namespace A331118.P17028403833801495798
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (SequenceMachineLib.roundAway ((2 : ℚ) ^ (A278164 (2 * n + 3) : ℤ))).toNat
+
+end
+
+end A331118.P17028403833801495798
+
+/-! ## A331118.P5151294115040355721
+
+`A353486(A058383(n+1))*A396729(n+1)`
+-/
+
+namespace A331118.P5151294115040355721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353486 (A058383 (n + 1)).toNat * A396729 (n + 1)
+
+end
+
+end A331118.P5151294115040355721
+
+/-! ## A331118.P3282245313217960
+
+`A278164(2*n+3)+A088840(A143967(n+5))`
+-/
+
+namespace A331118.P3282245313217960
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278164 (2 * n + 3) + A088840 (A143967 (n + 5)).toNat
+
+end
+
+end A331118.P3282245313217960
 
 /-!
 # A331119: Indices of A025487(n) in A055932.

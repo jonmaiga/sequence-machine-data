@@ -77,6 +77,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -149,6 +150,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A381302.P16977835558895017510
+
+/-!
+# A381304: E.g.f. A(x) satisfies A(x) = 1/( 1 - sinh(x * A(x)^(1/2)) / A(x)^(1/2) ).
+
+The programs for A381304, there is no canonical definition to state claims against.
+-/
+
+/-! ## A381304.P88960002487266804
+
+`A052410(A276911(n+1))/(n+1)`
+-/
+
+namespace A381304.P88960002487266804
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A052410 (A276911 (n + 1)).toNat : ℚ) / (n + 1 : ℚ)
+
+end
+
+end A381304.P88960002487266804
+
+/-! ## A381304.P17387347193536864021
+
+`A028310(A276911(n+1)/A005496(n))`
+-/
+
+namespace A381304.P17387347193536864021
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (SequenceMachineLib.roundAway ((A276911 (n + 1) : ℚ) / (A005496 n : ℚ))).toNat
+
+end
+
+end A381304.P17387347193536864021
 
 /-!
 # A381307: E.g.f. A(x) satisfies A(x) = exp( x * cosh(x * A(x)^(1/2)) ).

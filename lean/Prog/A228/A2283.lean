@@ -7143,6 +7143,12 @@ namespace A228354
 def P13225619102994776059.Spec : Prop :=
   ∀ n, (P13225619102994776059.a n : ℤ) = A228354 (n + 1)
 
+theorem P13225619102994776059.correct : P13225619102994776059.Spec := by
+  intro n
+  simp only [A228354, Nat.add_sub_cancel, A228354.P13225619102994776059.f1, A228354.P13225619102994776059.f2, A228354.P13225619102994776059.a, A228354.P14726846839078751284.a, A194602, A194602.P705746156502626667.f1, A194602.P705746156502626667.f2, A194602.P705746156502626667.a, A326956, A326956.P17897166605498576645.a, A005940, A005940.P5942875842694471387.a, A278222, A278222.P17984582888025768899.a, A006068, A006068.P433290056721054414.a, A122111, A122111.P18124015185857335041.a, A253563, A253563.P8520361847049590329.a, A278219, A278219.P3825217007817809804.a, A003557, A003557.P6364735403900941810.a, A046523, A046523.P3407874444772092792.a, A057335, A057335.P1378643245781663048.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A105560, A105560.P10934841406439867276.a, A243353, A243353.P15336044787577737942.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A228354
 
 /-! ## A228354.P7994469659309659500
@@ -12809,6 +12815,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A228389.P3049970392396192776
+
+/-!
+# A228390: T(n,k)=Number of nXk binary arrays with top left value 1 and no two ones adjacent horizontally or vertically.
+
+The programs for A228390, there is no canonical definition to state claims against.
+-/
+
+/-! ## A228390.P7768873958720807401
+
+`A060471(A036355(n))%A137674(2*(n+1))`
+-/
+
+namespace A228390.P7768873958720807401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A060471 (A036355 n).toNat) (A137674 (2 * (n + 1)))
+
+end
+
+end A228390.P7768873958720807401
+
+/-! ## A228390.P3793185411241647349
+
+`A331206(A304718(n))%A331205(A304718(n))`
+-/
+
+namespace A228390.P3793185411241647349
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A331206 (A304718 n).toNat) (A331205 (A304718 n).toNat)
+
+end
+
+end A228390.P3793185411241647349
+
+/-! ## A228390.P5906092540065955315
+
+`A060471(A036355(n))%A331205(n)`
+-/
+
+namespace A228390.P5906092540065955315
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A060471 (A036355 n).toNat) (A331205 n)
+
+end
+
+end A228390.P5906092540065955315
+
+/-! ## A228390.P1371476811149721583
+
+`A331206(A304718(n)%A331205(n))`
+-/
+
+namespace A228390.P1371476811149721583
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331206 (Int.tmod (A304718 n) (A331205 n)).toNat
+
+end
+
+end A228390.P1371476811149721583
 
 /-!
 # A228391: Volume of elliptic cone (rounded down) with semi-minor axis = height = n and semi-major axis = 3*n/2.

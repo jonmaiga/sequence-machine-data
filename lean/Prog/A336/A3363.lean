@@ -11053,6 +11053,72 @@ end
 end A336394.P13439102866376366505
 
 /-!
+# A336395: Lexicographically earliest infinite sequence such that a(i) = a(j) => A278221(A000265(i)) = A278221(A000265(j)), for all i, j >= 1.
+
+The programs for A336395, there is no canonical definition to state claims against.
+-/
+
+/-! ## A336395.P7615678550964358902
+
+`A000035(A007697(n+1))*A285879(A204455(n+1))`
+-/
+
+namespace A336395.P7615678550964358902
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000035 (A007697 (n + 1)).toNat * A285879 (A204455 (n + 1)).toNat
+
+end
+
+end A336395.P7615678550964358902
+
+/-! ## A336395.P7462170620228159235
+
+`A285879(A204455((2*(n+1))²))`
+-/
+
+namespace A336395.P7462170620228159235
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285879 (A204455 ((2 * (n + 1)) ^ 2)).toNat
+
+end
+
+end A336395.P7462170620228159235
+
+/-! ## A336395.P3484391326491181210
+
+`A285879(A204455(n+1))%(A237015(A331088(n+1))/8)`
+-/
+
+namespace A336395.P3484391326491181210
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A285879 (A204455 (n + 1)).toNat) (SequenceMachineLib.roundAway ((A237015 (A331088 (n + 1)).toNat : ℚ) / 8))
+
+end
+
+end A336395.P3484391326491181210
+
+/-! ## A336395.P3384025868551105639
+
+`A285879(A204455(n+1))%A027424(A357460(3*n+2))`
+-/
+
+namespace A336395.P3384025868551105639
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A285879 (A204455 (n + 1)).toNat) (A027424 (A357460 (3 * n + 2)).toNat)
+
+end
+
+end A336395.P3384025868551105639
+
+/-!
 # A336396: a(n) = A329697(n) - A087436(n).
 
 The programs for A336396, the canonical program `A336396.P16969858180878355374` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A336396 has offset 1).

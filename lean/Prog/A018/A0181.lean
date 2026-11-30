@@ -41,6 +41,7 @@ import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C014
 import Seq.B002.C000
@@ -13900,6 +13901,117 @@ def P15367152889752851461.Spec : Prop :=
   ∀ n, P15367152889752851461.a n = A018186 n
 
 end A018186
+
+/-!
+# A018187: Restricted Perrin pseudoprimes.
+
+The programs for A018187, there is no canonical definition to state claims against.
+-/
+
+/-! ## A018187.P16849349119333912008
+
+`A275612(A151933(n)!+n)`
+-/
+
+namespace A018187.P16849349119333912008
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A275612 (Nat.factorial (A151933 n).toNat + n)
+
+end
+
+end A018187.P16849349119333912008
+
+/-! ## A018187.P7759554417207710733
+
+`or(abs(A162782(n+1)), A275612(n+1))`
+-/
+
+namespace A018187.P7759554417207710733
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor |A162782 (n + 1)| (A275612 (n + 1))
+
+end
+
+end A018187.P7759554417207710733
+
+/-! ## A018187.P13292430327731423451
+
+`A000041(A151933(n))*A275612(n+1)`
+-/
+
+namespace A018187.P13292430327731423451
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (A151933 n).toNat * A275612 (n + 1)
+
+end
+
+end A018187.P13292430327731423451
+
+/-! ## A018187.P4470599556629711205
+
+`A275612(n+1)+A215339(A178375(n+6))`
+-/
+
+namespace A018187.P4470599556629711205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A275612 (n + 1) + A215339 (A178375 (n + 6)).toNat
+
+end
+
+end A018187.P4470599556629711205
+
+/-! ## A018187.P6175367359359925146
+
+`A160338(A260419(n+1))*A275612(n+1)`
+-/
+
+namespace A018187.P6175367359359925146
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A160338 (A260419 (n + 1)).toNat * A275612 (n + 1)
+
+end
+
+end A018187.P6175367359359925146
+
+/-! ## A018187.P8100305335393414563
+
+`or(A275601(A275603(n+1)), A275612(n+1))`
+-/
+
+namespace A018187.P8100305335393414563
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A275601 (A275603 (n + 1)).toNat) (A275612 (n + 1))
+
+end
+
+end A018187.P8100305335393414563
+
+/-! ## A018187.P2185936308473403050
+
+`A008683(A006094(n+1))*A275612(n+1)`
+-/
+
+namespace A018187.P2185936308473403050
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008683 (A006094 (n + 1)).toNat * A275612 (n + 1)
+
+end
+
+end A018187.P2185936308473403050
 
 /-!
 # A018188: The $620 prime list.

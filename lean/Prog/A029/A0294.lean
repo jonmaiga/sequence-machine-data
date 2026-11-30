@@ -466,6 +466,87 @@ def P841869566118406536.Spec : Prop :=
 end A029402
 
 /-!
+# A029403: Expansion of 1/((1-x^5)*(1-x^8)*(1-x^9)*(1-x^10)).
+
+The programs for A029403, there is no canonical definition to state claims against.
+-/
+
+/-! ## A029403.P2463239661197723918
+
+`A025862(A107128(n))^A022168(n)`
+-/
+
+namespace A029403.P2463239661197723918
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A025862 (A107128 n).toNat : ℚ) ^ (A022168 n : ℤ)
+
+end
+
+end A029403.P2463239661197723918
+
+/-! ## A029403.P4765326281203427909
+
+`A025862(A107128(n))^A059328(n)`
+-/
+
+namespace A029403.P4765326281203427909
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A025862 (A107128 n).toNat : ℚ) ^ (A059328 n : ℤ)
+
+end
+
+end A029403.P4765326281203427909
+
+/-! ## A029403.P9660313819157101870
+
+`A025881(A151988(n))^A022168(n)`
+-/
+
+namespace A029403.P9660313819157101870
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A025881 (A151988 n).toNat : ℚ) ^ (A022168 n : ℤ)
+
+end
+
+end A029403.P9660313819157101870
+
+/-! ## A029403.P716993012233759817
+
+`A025881(A151988(n))^A059328(n)`
+-/
+
+namespace A029403.P716993012233759817
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A025881 (A151988 n).toNat : ℚ) ^ (A059328 n : ℤ)
+
+end
+
+end A029403.P716993012233759817
+
+/-! ## A029403.P17208436776482263879
+
+`A025862(A107128(n))^A255494(n)`
+-/
+
+namespace A029403.P17208436776482263879
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A025862 (A107128 n).toNat : ℚ) ^ (A255494 n : ℤ)
+
+end
+
+end A029403.P17208436776482263879
+
+/-!
 # A029404: Expansion of 1/((1-x^5)*(1-x^8)*(1-x^9)*(1-x^11)).
 
 The programs for A029404, the canonical program `A029404.P15874426153803631495` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A029404 has offset 0).

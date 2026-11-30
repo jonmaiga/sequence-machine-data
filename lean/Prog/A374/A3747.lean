@@ -19,6 +19,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C024
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
@@ -4336,6 +4337,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A374775.P15436505419064140304
+
+/-!
+# A374777: Numerator of the mean abundancy index of the divisors of n.
+
+The programs for A374777, there is no canonical definition to state claims against.
+-/
+
+/-! ## A374777.P8434357994189768623
+
+`A318491(n+1)%A350854(n+1)`
+-/
+
+namespace A374777.P8434357994189768623
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A318491 (n + 1)) (A350854 (n + 1))
+
+end
+
+end A374777.P8434357994189768623
+
+/-! ## A374777.P16011739834874220163
+
+`and(A318491(n+1), A383046(n+3))`
+-/
+
+namespace A374777.P16011739834874220163
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A318491 (n + 1)) (A383046 (n + 3))
+
+end
+
+end A374777.P16011739834874220163
+
+/-! ## A374777.P7847478725567914548
+
+`A318491(n+1)+A014081(A135530(n))`
+-/
+
+namespace A374777.P7847478725567914548
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318491 (n + 1) + A014081 (A135530 n).toNat
+
+end
+
+end A374777.P7847478725567914548
+
+/-! ## A374777.P13175906644413623280
+
+`A318491(n+1)+A240467(A032020(n))`
+-/
+
+namespace A374777.P13175906644413623280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318491 (n + 1) + A240467 (A032020 n).toNat
+
+end
+
+end A374777.P13175906644413623280
+
+/-! ## A374777.P14112073494745816288
+
+`A318491(n+1)+A000007(A303667(n))`
+-/
+
+namespace A374777.P14112073494745816288
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318491 (n + 1) + A000007 (A303667 n).toNat
+
+end
+
+end A374777.P14112073494745816288
 
 /-!
 # A374778: Denominator of the mean abundancy index of the divisors of n.

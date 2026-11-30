@@ -3756,6 +3756,87 @@ end
 end A391857.P17607210568284805776
 
 /-!
+# A391858: Numbers k such that 25*k = A048720(m, k) for some m, where A048720 is carryless base-2 multiplication.
+
+The programs for A391858, there is no canonical definition to state claims against.
+-/
+
+/-! ## A391858.P6135362526826667986
+
+`A391854(n+1)%A097159(2*n+1)`
+-/
+
+namespace A391858.P6135362526826667986
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A391854 (n + 1)) (A097159 (2 * n + 1))
+
+end
+
+end A391858.P6135362526826667986
+
+/-! ## A391858.P17894817578427830013
+
+`A391854(n+1)+A288352(A273177(n))`
+-/
+
+namespace A391858.P17894817578427830013
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391854 (n + 1) + A288352 (A273177 n).toNat
+
+end
+
+end A391858.P17894817578427830013
+
+/-! ## A391858.P18208528779284879526
+
+`A391854(n+1)%A000037(A001611(n))`
+-/
+
+namespace A391858.P18208528779284879526
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A391854 (n + 1)) (A000037 (A001611 n).toNat)
+
+end
+
+end A391858.P18208528779284879526
+
+/-! ## A391858.P16065550485757554098
+
+`A391854(n+1)+A010057(A334276(n+1))`
+-/
+
+namespace A391858.P16065550485757554098
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391854 (n + 1) + A010057 (A334276 (n + 1)).toNat
+
+end
+
+end A391858.P16065550485757554098
+
+/-! ## A391858.P15115902815350015551
+
+`A391854(n+1)+A010057(A344995(n+1))`
+-/
+
+namespace A391858.P15115902815350015551
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391854 (n + 1) + A010057 (A344995 (n + 1)).toNat
+
+end
+
+end A391858.P15115902815350015551
+
+/-!
 # A391859: Odd numbers k such that 25*k = A048720(m, k) for some m, where A048720 is carryless base-2 multiplication.
 
 The programs for A391859, there is no canonical definition to state claims against.

@@ -98,6 +98,7 @@ import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
@@ -653,6 +654,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A157310.P18154497414169580344
+
+/-!
+# A157311: G.f.: exp( Sum_{n>=1} a(n)*x^n/n ) = Product_{n>=1} (1 + a(n-1)*x^n).
+
+The programs for A157311, there is no canonical definition to state claims against.
+-/
+
+/-! ## A157311.P18432633475670344385
+
+`A318600(∑[A290544(n)])`
+-/
+
+namespace A157311.P18432633475670344385
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290544 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A318600 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A157311.P18432633475670344385
+
+/-! ## A157311.P1818351558039839045
+
+`A004183(A318600(n+1))`
+-/
+
+namespace A157311.P1818351558039839045
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004183 (A318600 (n + 1)).toNat
+
+end
+
+end A157311.P1818351558039839045
 
 /-!
 # A157312: G.f.: A(x) = exp(Sum_{n>=1} A157311(n)*x^n/n) = Product_{n>=1} (1 + A157311(n-1)*x^n).

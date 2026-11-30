@@ -3763,6 +3763,27 @@ end
 end A363564.P7857987358088587323
 
 /-!
+# A363565: G.f. satisfies A(x) = exp( Sum_{k>=1} (2 * (-1)^k + A(x^k)) * x^k/k ).
+
+The programs for A363565, there is no canonical definition to state claims against.
+-/
+
+/-! ## A363565.P12107322952875910219
+
+`A378972(A072618(n+1))^A022167(n+1)`
+-/
+
+namespace A363565.P12107322952875910219
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A378972 (A072618 (n + 1)).toNat : ℚ) ^ (A022167 (n + 1) : ℤ)
+
+end
+
+end A363565.P12107322952875910219
+
+/-!
 # A363567: G.f. satisfies A(x) = exp( Sum_{k>=1} A(x^k) * x^k/(k * (1 + x^k)^2) ).
 
 The programs for A363567, there is no canonical definition to state claims against.

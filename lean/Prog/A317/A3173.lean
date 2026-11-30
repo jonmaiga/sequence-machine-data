@@ -95,7 +95,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -13194,6 +13194,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A317351.P15687172873464903740
+
+/-!
+# A317352: G.f. satisfies: A(x) = 1 + x*A(x) * ( d/dx x*A(x)^2 ).
+
+The programs for A317352, there is no canonical definition to state claims against.
+-/
+
+/-! ## A317352.P11384823915975033019
+
+`∏{p}[A360578(n+1)², #]`
+-/
+
+namespace A317352.P11384823915975033019
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A360578 (n + 1) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A317352.P11384823915975033019
 
 /-!
 # A317353: G.f. satisfies: A(x) = 1 + x*A(x) * ( d/dx x*A(x)^3 ).

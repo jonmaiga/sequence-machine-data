@@ -89,6 +89,7 @@ import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
+import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
@@ -10030,6 +10031,87 @@ def P17210844951197305852.Spec : Prop :=
   ∀ n, (P17210844951197305852.a n : ℤ) = A193274 n
 
 end A193274
+
+/-!
+# A193277: Triangle T(n,k), n>=1, 0<=k<=(3+3^n)/2, read by rows: row n gives the coefficients of the chromatic polynomial of the Sierpinski gasket graph S_n, highest powers first.
+
+The programs for A193277, there is no canonical definition to state claims against.
+-/
+
+/-! ## A193277.P4556236662354028467
+
+`A193283(A004917(n+1)+3)`
+-/
+
+namespace A193277.P4556236662354028467
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193283 (A004917 (n + 1) + 3).toNat
+
+end
+
+end A193277.P4556236662354028467
+
+/-! ## A193277.P7851938540458819538
+
+`A193283(n+3)^(A140792(n)+1)`
+-/
+
+namespace A193277.P7851938540458819538
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A193283 (n + 3) : ℚ) ^ (A140792 n + 1 : ℤ)
+
+end
+
+end A193277.P7851938540458819538
+
+/-! ## A193277.P8746228347879227865
+
+`A193283(n+3)+A007949(A033484(n))`
+-/
+
+namespace A193277.P8746228347879227865
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193283 (n + 3) + A007949 (A033484 n).toNat
+
+end
+
+end A193277.P8746228347879227865
+
+/-! ## A193277.P3649912990550596632
+
+`A193283(n+3)+A024155(A041997(n))`
+-/
+
+namespace A193277.P3649912990550596632
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193283 (n + 3) + A024155 (A041997 n).toNat
+
+end
+
+end A193277.P3649912990550596632
+
+/-! ## A193277.P6107520129907219010
+
+`A193283(n+3)+A024155(A042037(n))`
+-/
+
+namespace A193277.P6107520129907219010
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193283 (n + 3) + A024155 (A042037 n).toNat
+
+end
+
+end A193277.P6107520129907219010
 
 /-!
 # A193278: Triangle T(n, k) where T(n, k) = T(k, n), T(n, n*k) = k, and T(n, n+k) = T(n, k) if k not divisible by n.

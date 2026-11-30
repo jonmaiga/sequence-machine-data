@@ -3167,6 +3167,48 @@ end
 end A382859.P11780969355088772064
 
 /-!
+# A382860: Number of odd Ulam numbers <= 10^n.
+
+The programs for A382860, there is no canonical definition to state claims against.
+-/
+
+/-! ## A382860.P5706051417382848589
+
+`A028310(A307331(n+1)-A382861(n+1))`
+-/
+
+namespace A382860.P5706051417382848589
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A307331 (n + 1) - A382861 (n + 1)).toNat
+
+end
+
+end A382860.P5706051417382848589
+
+/-!
+# A382861: Number of even Ulam numbers <= 10^n.
+
+The programs for A382861, there is no canonical definition to state claims against.
+-/
+
+/-! ## A382861.P3223254957737783801
+
+`A028310(A307331(n+1)-A382860(n+1))`
+-/
+
+namespace A382861.P3223254957737783801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A307331 (n + 1) - A382860 (n + 1)).toNat
+
+end
+
+end A382861.P3223254957737783801
+
+/-!
 # A382862: Prime numbers whose congruence speed of tetration equals 1.
 
 The programs for A382862, there is no canonical definition to state claims against.

@@ -10,6 +10,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C018
 import Seq.B000.C020
@@ -46,6 +47,7 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C001
 import Seq.B006.C000
+import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -60,6 +62,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -2135,6 +2138,45 @@ end
 end A278859.P3224601207958846535
 
 /-!
+# A278863: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 105", based on the 5-celled von Neumann neighborhood.
+
+The programs for A278863, there is no canonical definition to state claims against.
+-/
+
+/-! ## A278863.P16612874324417403964
+
+`A281413(n)^Δ[2^ceil(log2(n+1))]!`
+-/
+
+namespace A278863.P16612874324417403964
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (⌈Real.logb 2 (n + 1 : ℝ)⌉ : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281413 n ^ Nat.factorial (SequenceMachineLib.roundAway (f1 (n + 1) - f1 n)).toNat
+
+end
+
+end A278863.P16612874324417403964
+
+/-! ## A278863.P9459777784983231768
+
+`A281413(A004890(n+1))`
+-/
+
+namespace A278863.P9459777784983231768
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281413 (A004890 (n + 1)).toNat
+
+end
+
+end A278863.P9459777784983231768
+
+/-!
 # A278864: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 97", based on the 5-celled von Neumann neighborhood.
 
 The programs for A278864, there is no canonical definition to state claims against.
@@ -2175,6 +2217,168 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A278865.P9428436986762324919
+
+/-!
+# A278866: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 97", based on the 5-celled von Neumann neighborhood.
+
+The programs for A278866, there is no canonical definition to state claims against.
+-/
+
+/-! ## A278866.P7274406150318612350
+
+`A281287(n*A015161(n)!)`
+-/
+
+namespace A278866.P7274406150318612350
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281287 (n * Nat.factorial (A015161 n).toNat)
+
+end
+
+end A278866.P7274406150318612350
+
+/-! ## A278866.P4711869457735845893
+
+`A281287(n)%(16*A114237(3*n+1))`
+-/
+
+namespace A278866.P4711869457735845893
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A281287 n) (16 * A114237 (3 * n + 1))
+
+end
+
+end A278866.P4711869457735845893
+
+/-! ## A278866.P7309084445053129912
+
+`A281287(n)+A010051(A200831(n+1))`
+-/
+
+namespace A278866.P7309084445053129912
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281287 n + A010051 (A200831 (n + 1)).toNat
+
+end
+
+end A278866.P7309084445053129912
+
+/-! ## A278866.P16473299739249686976
+
+`A281302(A328609(n+1))+A281287(n)`
+-/
+
+namespace A278866.P16473299739249686976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281302 (A328609 (n + 1)).toNat + A281287 n
+
+end
+
+end A278866.P16473299739249686976
+
+/-! ## A278866.P14442111846882752831
+
+`A281287(n)*A322860(A000225(n)+1)`
+-/
+
+namespace A278866.P14442111846882752831
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281287 n * A322860 (A000225 n + 1).toNat
+
+end
+
+end A278866.P14442111846882752831
+
+/-!
+# A278867: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 97", based on the 5-celled von Neumann neighborhood.
+
+The programs for A278867, there is no canonical definition to state claims against.
+-/
+
+/-! ## A278867.P2482440297587146942
+
+`A015161(n)!*A281288(n)`
+-/
+
+namespace A278867.P2482440297587146942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A015161 n).toNat : ℤ) * A281288 n
+
+end
+
+end A278867.P2482440297587146942
+
+/-! ## A278867.P5613508742350128145
+
+`A281288(n*(A015161(n)+1))`
+-/
+
+namespace A278867.P5613508742350128145
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281288 ((n : ℤ) * (A015161 n + 1)).toNat
+
+end
+
+end A278867.P5613508742350128145
+
+/-! ## A278867.P8138716519928068244
+
+`A281288(n)%A004062(n+1)`
+-/
+
+namespace A278867.P8138716519928068244
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A281288 n) (A004062 (n + 1))
+
+end
+
+end A278867.P8138716519928068244
+
+/-! ## A278867.P6722445927961487915
+
+`A281288(n)+A000007(A068034(n))`
+-/
+
+namespace A278867.P6722445927961487915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281288 n + A000007 (A068034 n).toNat
+
+end
+
+end A278867.P6722445927961487915
+
+/-! ## A278867.P3263786424730537577
+
+`A281288(n)+A079204(A079213(n))`
+-/
+
+namespace A278867.P3263786424730537577
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281288 n + A079204 (A079213 n).toNat
+
+end
+
+end A278867.P3263786424730537577
 
 /-!
 # A278869: Sophie Germain primes p such that p+6 and p-6 are primes.

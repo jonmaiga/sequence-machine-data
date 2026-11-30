@@ -23,6 +23,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -9602,6 +9603,87 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A079891.P3126389790908411962
+
+/-!
+# A079892: Least number > n having one more distinct prime factor than n.
+
+The programs for A079892, there is no canonical definition to state claims against.
+-/
+
+/-! ## A079892.P811479308763264035
+
+`A294280(n+1)%A250292(n+1)+n+1`
+-/
+
+namespace A079892.P811479308763264035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A294280 (n + 1)) (A250292 (n + 1)) + (n + 1 : ℤ)
+
+end
+
+end A079892.P811479308763264035
+
+/-! ## A079892.P11449594507891810206
+
+`A294280(n+1)+(n+1)%A159585(n+1)²`
+-/
+
+namespace A079892.P11449594507891810206
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294280 (n + 1) + Int.tmod (n + 1 : ℤ) (A159585 (n + 1) ^ 2)
+
+end
+
+end A079892.P11449594507891810206
+
+/-! ## A079892.P16778711999378042695
+
+`A158388(A142361(n+1))+A294280(n+1)+n`
+-/
+
+namespace A079892.P16778711999378042695
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A142361 (n + 1)).toNat + (A294280 (n + 1) + (n : ℤ))
+
+end
+
+end A079892.P16778711999378042695
+
+/-! ## A079892.P4021206708401793650
+
+`A158388(A142364(n+1))+A294280(n+1)+n`
+-/
+
+namespace A079892.P4021206708401793650
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A142364 (n + 1)).toNat + (A294280 (n + 1) + (n : ℤ))
+
+end
+
+end A079892.P4021206708401793650
+
+/-! ## A079892.P17078332922446430483
+
+`A294280(A294277(n+1))+A294280(n+1)+n`
+-/
+
+namespace A079892.P17078332922446430483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A294280 (A294277 (n + 1)).toNat + (A294280 (n + 1) + (n : ℤ))
+
+end
+
+end A079892.P17078332922446430483
 
 /-!
 # A079893: a(n) = gcd(n, A079892(n)), where A079892(n) is the least number > n having one more distinct prime factor than n.

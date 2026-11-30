@@ -402,6 +402,90 @@ end
 end A076808.P7858512818124824708
 
 /-!
+# A076809: a(n) = n^4 + 853n^3 + 2636n^2 + 3536n + 1753.
+
+The programs for A076809, there is no canonical definition to state claims against.
+-/
+
+/-! ## A076809.P12820784076647098750
+
+`A272326(n+1)%A032749(n+1)`
+-/
+
+namespace A076809.P12820784076647098750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A272326 (n + 1)) (A032749 (n + 1))
+
+end
+
+end A076809.P12820784076647098750
+
+/-! ## A076809.P14375808632253636096
+
+`A272326(n+1)^C(A272325(n+1), n)`
+-/
+
+namespace A076809.P14375808632253636096
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272326 (n + 1) ^ Nat.choose (A272325 (n + 1)).toNat n
+
+end
+
+end A076809.P14375808632253636096
+
+/-! ## A076809.P314824040035916174
+
+`A272326(n+1)+C(n, A257851(∑[n]+n))`
+-/
+
+namespace A076809.P314824040035916174
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272326 (n + 1) + (Nat.choose n (A257851 (∑ j ∈ Finset.range (n + 1), f1 j + n)).toNat : ℤ)
+
+end
+
+end A076809.P314824040035916174
+
+/-! ## A076809.P17887258551645007384
+
+`A272326(n+1)+A000007(A048454(n))`
+-/
+
+namespace A076809.P17887258551645007384
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272326 (n + 1) + A000007 (A048454 n).toNat
+
+end
+
+end A076809.P17887258551645007384
+
+/-! ## A076809.P1543727123377491035
+
+`A272326(n+1)+A000007(A322439(n))`
+-/
+
+namespace A076809.P1543727123377491035
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A272326 (n + 1) + A000007 (A322439 n).toNat
+
+end
+
+end A076809.P1543727123377491035
+
+/-!
 # A076811: Number of n X n matrices over an alphabet of size 13.
 
 The programs for A076811, there is no canonical definition to state claims against.
@@ -8012,6 +8096,84 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A076891.P8381938940346156268
+
+/-!
+# A076892: Number of inequivalent ternary linear codes of length n. Also the number of nonisomorphic ternary matroids on an n-set.
+
+The programs for A076892, there is no canonical definition to state claims against.
+-/
+
+/-! ## A076892.P7709756517702457516
+
+`A028310(∑[A076893(n+1)]+1)`
+-/
+
+namespace A076892.P7709756517702457516
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076893 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (∑ j ∈ Finset.range (n + 1), f1 j + 1).toNat
+
+end
+
+end A076892.P7709756517702457516
+
+/-! ## A076892.P2046724205093438400
+
+`A029579(∑[2*A076893(n+1)])`
+-/
+
+namespace A076892.P2046724205093438400
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A076893 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029579 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A076892.P2046724205093438400
+
+/-! ## A076892.P9999963872584468938
+
+`∑[A076893(n+1)+A008683(A000302(n))]`
+-/
+
+namespace A076892.P9999963872584468938
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076893 (n + 1) + A008683 (A000302 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A076892.P9999963872584468938
+
+/-! ## A076892.P15752830844993740220
+
+`∑[A233583(A076893(n+1)+1)]`
+-/
+
+namespace A076892.P15752830844993740220
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A233583 (A076893 (n + 1) + 1).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A076892.P15752830844993740220
 
 /-!
 # A076893: Number of inequivalent linear ternary codes of length n with no zero columns. Also the number of nonisomorphic loopless ternary matroids on an n-set.

@@ -500,6 +500,87 @@ end
 end A377208.P1615856982598800468
 
 /-!
+# A377209: Zeckendorf-Niven numbers (A328208) k such that k/z(k) is also a Zeckendorf-Niven number, where z(k) = A007895(k) is the number of terms in the Zeckendorf representation of k.
+
+The programs for A377209, there is no canonical definition to state claims against.
+-/
+
+/-! ## A377209.P11745115301666285655
+
+`A377210(n+1)%A352233(n+1)`
+-/
+
+namespace A377209.P11745115301666285655
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A377210 (n + 1)) (A352233 (n + 1))
+
+end
+
+end A377209.P11745115301666285655
+
+/-! ## A377209.P2476966648837946565
+
+`A377210(n+1)+A000007(A102726(n))`
+-/
+
+namespace A377209.P2476966648837946565
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377210 (n + 1) + A000007 (A102726 n).toNat
+
+end
+
+end A377209.P2476966648837946565
+
+/-! ## A377209.P12289031789558512794
+
+`A377210(n+1)+A008683(A158601(n))`
+-/
+
+namespace A377209.P12289031789558512794
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377210 (n + 1) + A008683 (A158601 n).toNat
+
+end
+
+end A377209.P12289031789558512794
+
+/-! ## A377209.P10853468102112639569
+
+`A377210(n+1)+A240467(A000055(n))`
+-/
+
+namespace A377209.P10853468102112639569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A377210 (n + 1) + A240467 (A000055 n).toNat
+
+end
+
+end A377209.P10853468102112639569
+
+/-! ## A377209.P383804253356452116
+
+`A179850(A007088(n))*A377210(n+1)`
+-/
+
+namespace A377209.P383804253356452116
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A179850 (A007088 n).toNat * A377210 (n + 1)
+
+end
+
+end A377209.P383804253356452116
+
+/-!
 # A377210: Zeckendorf-Niven numbers (A328208) k such that m = k/z(k) and m/z(m) are also Zeckendorf-Niven numbers, where z(k) = A007895(k) is the number of terms in the Zeckendorf representation of k.
 
 The programs for A377210, there is no canonical definition to state claims against.

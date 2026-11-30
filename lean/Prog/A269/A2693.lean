@@ -16,6 +16,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -443,6 +444,12 @@ namespace A269304
 def P14712291761484115228.Spec : Prop :=
   ∀ n, P14712291761484115228.a n = A269304 (n + 1)
 
+theorem P14712291761484115228.correct : P14712291761484115228.Spec := by
+  intro n
+  simp only [A269304, Nat.add_sub_cancel, A269304.P14712291761484115228.a, A269304.P13577493983909923936.a, A052126, A052126.P1944428405920482243.a, A171462, A171462.P186066025836437895.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A269304
 
 /-! ## A269304.P16628610329262296164
@@ -535,6 +542,12 @@ namespace A269304
 def P12010604138971477002.Spec : Prop :=
   ∀ n, P12010604138971477002.a n = A269304 (n + 1)
 
+theorem P12010604138971477002.correct : P12010604138971477002.Spec := by
+  intro n
+  simp only [A269304, Nat.add_sub_cancel, A269304.P12010604138971477002.a, A269304.P13577493983909923936.a, A052126, A052126.P1944428405920482243.a, A144396, A144396.P18396969748453668116.a, A171462, A171462.P186066025836437895.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A269304
 
 /-! ## A269304.P2568807055458649824
@@ -581,6 +594,12 @@ namespace A269304
 def P4612571111457912012.Spec : Prop :=
   ∀ n, P4612571111457912012.a n = A269304 (n + 1)
 
+theorem P4612571111457912012.correct : P4612571111457912012.Spec := by
+  intro n
+  simp only [A269304, Nat.add_sub_cancel, A269304.P4612571111457912012.a, A269304.P13577493983909923936.a, A016777, A016777.P9931792138852554157.a, A052126, A052126.P1944428405920482243.a, A171462, A171462.P186066025836437895.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A269304
 
 /-! ## A269304.P10321205534249604652
@@ -606,6 +625,12 @@ namespace A269304
 /-- `Δ[A005563(n)]-A171462(n+1)` -/
 def P10321205534249604652.Spec : Prop :=
   ∀ n, P10321205534249604652.a n = A269304 (n + 1)
+
+theorem P10321205534249604652.correct : P10321205534249604652.Spec := by
+  intro n
+  simp only [A269304, Nat.add_sub_cancel, A269304.P10321205534249604652.f1, A269304.P10321205534249604652.a, A269304.P13577493983909923936.a, A005563, A005563.P13300161655551567421.a, A052126, A052126.P1944428405920482243.a, A171462, A171462.P186066025836437895.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A269304
 
@@ -1023,6 +1048,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A269316.P6670759027164366803
+
+/-!
+# A269319: Discriminants of real quadratic fields with 3-class group of type (3,3).
+
+The programs for A269319, there is no canonical definition to state claims against.
+-/
+
+/-! ## A269319.P3869464750825615691
+
+`A269318(A348553(n)%A269322(n+1))`
+-/
+
+namespace A269319.P3869464750825615691
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A269318 (Int.tmod (A348553 n) (A269322 (n + 1))).toNat
+
+end
+
+end A269319.P3869464750825615691
+
+/-! ## A269319.P7551450341080746761
+
+`A269318(A348553(n))%A269322(A092486(n))`
+-/
+
+namespace A269319.P7551450341080746761
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A269318 (A348553 n).toNat) (A269322 (A092486 n).toNat)
+
+end
+
+end A269319.P7551450341080746761
+
+/-! ## A269319.P2167147492434715272
+
+`A269318(A348553(n))+A008683(A235893(n+1))`
+-/
+
+namespace A269319.P2167147492434715272
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A269318 (A348553 n).toNat + A008683 (A235893 (n + 1)).toNat
+
+end
+
+end A269319.P2167147492434715272
+
+/-! ## A269319.P16762548756348609637
+
+`A269318(n+1)%A372708(n)`
+-/
+
+namespace A269319.P16762548756348609637
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A269318 (n + 1)) (A372708 n)
+
+end
+
+end A269319.P16762548756348609637
+
+/-! ## A269319.P12504604293729602447
+
+`A269318(1+n)%A269323(n+1)`
+-/
+
+namespace A269319.P12504604293729602447
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A269318 (1 + n)) (A269323 (n + 1))
+
+end
+
+end A269319.P12504604293729602447
 
 /-!
 # A269326: Let k be a number which is simultaneously Sierpiński and Riesel, and let P be a set of primes which cover every number of the form k*2^m + 1 and of the form k*2^m - 1 with m >= 1. Sequence shows elements of the set P which has the property that the product of its primes is as small as it is possible.

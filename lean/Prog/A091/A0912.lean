@@ -14299,6 +14299,42 @@ def P15104347701737937151.Spec : Prop :=
 end A091284
 
 /-!
+# A091285: Numbers k such that sigma_3(k) is divisible by the square of phi(k).
+
+The programs for A091285, there is no canonical definition to state claims against.
+-/
+
+/-! ## A091285.P3619790246533713852
+
+`A000026(A094468(n+1))`
+-/
+
+namespace A091285.P3619790246533713852
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000026 (A094468 (n + 1)).toNat
+
+end
+
+end A091285.P3619790246533713852
+
+/-! ## A091285.P4418709076057340348
+
+`A094468(A037442(n+1))`
+-/
+
+namespace A091285.P4418709076057340348
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094468 (A037442 (n + 1)).toNat
+
+end
+
+end A091285.P4418709076057340348
+
+/-!
 # A091287: Numbers k such that (sigma(k)+sigma(k+1))/sigma(2*k+1) is an integer, where sigma = A000203.
 
 The programs for A091287, there is no canonical definition to state claims against.

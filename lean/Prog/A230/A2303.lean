@@ -100,7 +100,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7370,6 +7370,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A230377.P10606646387396401688
+
+/-!
+# A230379: The right Aurifeuillian factor of k^k + 1 for k congruent to 0, 2 or 3 (mod 4) and squarefree.
+
+The programs for A230379, there is no canonical definition to state claims against.
+-/
+
+/-! ## A230379.P1191332629119327210
+
+`A007571(A287822(n)+A087019(2*n+1))`
+-/
+
+namespace A230379.P1191332629119327210
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007571 (A287822 n + A087019 (2 * n + 1)).toNat
+
+end
+
+end A230379.P1191332629119327210
 
 /-!
 # A230382: Number of ascending runs of length n in the permutations of [2n].

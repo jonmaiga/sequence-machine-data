@@ -82,6 +82,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -96,6 +97,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
@@ -2001,6 +2003,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A250228.P14237978205479354329
+
+/-!
+# A250229: T(n,k)=Number of length n+1 0..k arrays with the sum of the cubes of adjacent differences multiplied by some arrangement of +-1 equal to zero.
+
+The programs for A250229, there is no canonical definition to state claims against.
+-/
+
+/-! ## A250229.P6877380931543614488
+
+`A118759(A250277(n+1))`
+-/
+
+namespace A250229.P6877380931543614488
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A250277 (n + 1)).toNat
+
+end
+
+end A250229.P6877380931543614488
+
+/-! ## A250229.P7088008944399735720
+
+`A250277(A151764(n+1))`
+-/
+
+namespace A250229.P7088008944399735720
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250277 (A151764 (n + 1)).toNat
+
+end
+
+end A250229.P7088008944399735720
+
+/-! ## A250229.P11508964739951545031
+
+`A000194(A250277(n+1)²)`
+-/
+
+namespace A250229.P11508964739951545031
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A250277 (n + 1) ^ 2).toNat
+
+end
+
+end A250229.P11508964739951545031
+
+/-! ## A250229.P13282073193725130387
+
+`A000196(A250277(n+1)²)`
+-/
+
+namespace A250229.P13282073193725130387
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A250277 (n + 1) ^ 2).toNat
+
+end
+
+end A250229.P13282073193725130387
+
+/-! ## A250229.P12587031899125918520
+
+`A018851(A250277(n+1)²)`
+-/
+
+namespace A250229.P12587031899125918520
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 (A250277 (n + 1) ^ 2).toNat
+
+end
+
+end A250229.P12587031899125918520
 
 /-!
 # A250230: Number of length 3+1 0..n arrays with the sum of the cubes of adjacent differences multiplied by some arrangement of +-1 equal to zero.

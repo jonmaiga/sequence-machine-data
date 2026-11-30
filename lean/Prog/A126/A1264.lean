@@ -6770,6 +6770,27 @@ end
 end A126494.P3658043437360884823
 
 /-!
+# A126495: Number of base 27 n-digit numbers with adjacent digits differing by three or less.
+
+The programs for A126495, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126495.P10469517498133743141
+
+`A000265(2*A126491(n)-A126487(n))`
+-/
+
+namespace A126495.P10469517498133743141
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (2 * A126491 n - A126487 n).toNat
+
+end
+
+end A126495.P10469517498133743141
+
+/-!
 # A126496: Number of base 28 n-digit numbers with adjacent digits differing by three or less.
 
 The programs for A126496, there is no canonical definition to state claims against.

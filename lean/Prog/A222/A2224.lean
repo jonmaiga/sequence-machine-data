@@ -4131,6 +4131,87 @@ end
 end A222437.P11461326893281915871
 
 /-!
+# A222438: T(n,k)=Number of binary arrays indicating the locations of trailing edge maxima of a random length-n 0..k array extended with zeros and convolved with 1,1,1.
+
+The programs for A222438, there is no canonical definition to state claims against.
+-/
+
+/-! ## A222438.P18260674867154646955
+
+`A047203(A222111(n+1)%A050688(n+1))`
+-/
+
+namespace A222438.P18260674867154646955
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047203 (Int.tmod (A222111 (n + 1)) (A050688 (n + 1))).toNat
+
+end
+
+end A222438.P18260674867154646955
+
+/-! ## A222438.P4811493457335531437
+
+`A047203(A222111(n+1))%A102184(n+1)`
+-/
+
+namespace A222438.P4811493457335531437
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A047203 (A222111 (n + 1)).toNat) (A102184 (n + 1))
+
+end
+
+end A222438.P4811493457335531437
+
+/-! ## A222438.P1373213530527525792
+
+`A000120(A072345(n))*A047203(A222111(n+1))`
+-/
+
+namespace A222438.P1373213530527525792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000120 (A072345 n).toNat * A047203 (A222111 (n + 1)).toNat
+
+end
+
+end A222438.P1373213530527525792
+
+/-! ## A222438.P12138936832787376483
+
+`A047203(A222111(n+1))*A093178(A011379(n))`
+-/
+
+namespace A222438.P12138936832787376483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047203 (A222111 (n + 1)).toNat * A093178 (A011379 n).toNat
+
+end
+
+end A222438.P12138936832787376483
+
+/-! ## A222438.P18170069474624108591
+
+`A047203(A222111(n+1))+A000035(A083492(n+1))`
+-/
+
+namespace A222438.P18170069474624108591
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A047203 (A222111 (n + 1)).toNat + A000035 (A083492 (n + 1)).toNat
+
+end
+
+end A222438.P18170069474624108591
+
+/-!
 # A222439: Number of n X 3 0..3 arrays with entries increasing mod 4 by 0, 1 or 2 rightwards and downwards, starting with upper left zero.
 
 The programs for A222439, there is no canonical definition to state claims against.

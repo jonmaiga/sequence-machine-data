@@ -75,13 +75,13 @@ import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
-import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -1987,6 +1987,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A334338.P12188496867032669801
+
+/-!
+# A334340: Decimal representation of n-th iteration of the one-dimensional cellular automaton defined by Rule 434, based on the 4-celled von Neumann neighborhood starting with a single black cell.
+
+The programs for A334340, there is no canonical definition to state claims against.
+-/
+
+/-! ## A334340.P163915768343003787
+
+`A000265(A335332(n+1))`
+-/
+
+namespace A334340.P163915768343003787
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A335332 (n + 1)).toNat
+
+end
+
+end A334340.P163915768343003787
+
+/-! ## A334340.P13788170790513614158
+
+`A335332(n+1)/A335324(A335343(n))`
+-/
+
+namespace A334340.P13788170790513614158
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A335332 (n + 1) : ℚ) / (A335324 (A335343 n).toNat : ℚ)
+
+end
+
+end A334340.P13788170790513614158
 
 /-!
 # A334341: a(n) = Sum_{p|n, p prime} (n - p).

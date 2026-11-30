@@ -32,6 +32,7 @@ import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
@@ -3876,6 +3877,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A371044.P8610639498847006070
+
+/-!
+# A371046: E.g.f. satisfies A(x) = 1 + x^3*A(x)^2*exp(x*A(x)).
+
+The programs for A371046, there is no canonical definition to state claims against.
+-/
+
+/-! ## A371046.P11370643450328471020
+
+`A057889(A390648(n))`
+-/
+
+namespace A371046.P11370643450328471020
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057889 (A390648 n).toNat
+
+end
+
+end A371046.P11370643450328471020
+
+/-! ## A371046.P6924080835014168983
+
+`A245092(A362703(n))`
+-/
+
+namespace A371046.P6924080835014168983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A362703 n).toNat
+
+end
+
+end A371046.P6924080835014168983
+
+/-! ## A371046.P14238396928616652801
+
+`A023443(A362703(n)+1)`
+-/
+
+namespace A371046.P14238396928616652801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A362703 n + 1).toNat
+
+end
+
+end A371046.P14238396928616652801
 
 /-!
 # A371047: Numbers k such that the digital sum of k^4 is a fourth power.

@@ -1730,6 +1730,27 @@ end
 end A088417.P6704273667994663834
 
 /-!
+# A088419: a(n) = A088418(n+1)/A088418(n).
+
+The programs for A088419, there is no canonical definition to state claims against.
+-/
+
+/-! ## A088419.P6209601800991699210
+
+`A077703(A274055(n+1))`
+-/
+
+namespace A088419.P6209601800991699210
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077703 (A274055 (n + 1)).toNat
+
+end
+
+end A088419.P6209601800991699210
+
+/-!
 # A088420: Number of primes in arithmetic progression starting with 3 and with d = 2n.
 
 The programs for A088420, the canonical program `A088420.P1927350733136831084` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A088420 has offset 1).

@@ -7339,6 +7339,42 @@ end
 end A126165.P1913614625412173540
 
 /-!
+# A126166: Larger member of each exponential amicable pair.
+
+The programs for A126166, there is no canonical definition to state claims against.
+-/
+
+/-! ## A126166.P4164673923544346733
+
+`A127659(2*A032551(n+2))`
+-/
+
+namespace A126166.P4164673923544346733
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127659 (2 * A032551 (n + 2)).toNat
+
+end
+
+end A126166.P4164673923544346733
+
+/-! ## A126166.P8848356983122054322
+
+`A000688(A000225(2*n+1))*A127659(2*(n+1))`
+-/
+
+namespace A126166.P8848356983122054322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000688 (A000225 (2 * n + 1)).toNat * A127659 (2 * (n + 1))
+
+end
+
+end A126166.P8848356983122054322
+
+/-!
 # A126168: Sum of the proper infinitary divisors of n.
 
 The programs for A126168, there is no canonical definition to state claims against.

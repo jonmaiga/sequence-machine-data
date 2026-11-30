@@ -35,6 +35,7 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -80,9 +81,9 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -11337,6 +11338,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A026260.P4956988453133881639
+
+/-!
+# A026261: a(n) = j if n = [ j*sqrt(5) ], else a(n) = k if n = [ (k/4)*(5 + sqrt(5)) ].
+
+The programs for A026261, there is no canonical definition to state claims against.
+-/
+
+/-! ## A026261.P14661419550668395782
+
+`A000188(A249096(n+1))%A053806(A335988(n+1))`
+-/
+
+namespace A026261.P14661419550668395782
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000188 (A249096 (n + 1)).toNat) (A053806 (A335988 (n + 1)).toNat)
+
+end
+
+end A026261.P14661419550668395782
+
+/-! ## A026261.P3765237532887196170
+
+`A000188(A076272(2*n+1)*A249096(n+1))`
+-/
+
+namespace A026261.P3765237532887196170
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A076272 (2 * n + 1) * A249096 (n + 1)).toNat
+
+end
+
+end A026261.P3765237532887196170
+
+/-! ## A026261.P1642566788765095483
+
+`A000188(A249096(n+1))%A247345(A022838(n+1))`
+-/
+
+namespace A026261.P1642566788765095483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000188 (A249096 (n + 1)).toNat) (A247345 (A022838 (n + 1)).toNat)
+
+end
+
+end A026261.P1642566788765095483
+
+/-! ## A026261.P5009461270522813462
+
+`A000188(lcm(33, A249096(n+1)))`
+-/
+
+namespace A026261.P5009461270522813462
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (Int.lcm 33 (A249096 (n + 1)))
+
+end
+
+end A026261.P5009461270522813462
+
+/-! ## A026261.P16287538431707604312
+
+`A000188(A249096(n+1))%A247345(2*n+3)`
+-/
+
+namespace A026261.P16287538431707604312
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000188 (A249096 (n + 1)).toNat) (A247345 (2 * n + 3))
+
+end
+
+end A026261.P16287538431707604312
 
 /-!
 # A026262: Beginning with the natural numbers, swap [ k*sqrt(5) ] and [ (k/4)*(5 + sqrt(5)) ], for all k >= 1.

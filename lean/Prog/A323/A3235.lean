@@ -4122,6 +4122,57 @@ end
 end A323529.P13105256148305169867
 
 /-!
+# A323530: Number of square plane partitions of n with strictly decreasing rows and columns.
+
+The programs for A323530, there is no canonical definition to state claims against.
+-/
+
+/-! ## A323530.P7621040784897139532
+
+`A319684(A217065(3*n+4))+A027636(2*n+3)`
+-/
+
+namespace A323530.P7621040784897139532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319684 (A217065 (3 * n + 4)).toNat + A027636 (2 * n + 3)
+
+end
+
+end A323530.P7621040784897139532
+
+/-! ## A323530.P15789435723227728376
+
+`A027636(2*n+3)+A316864(n²*A000926(n+1))!`
+-/
+
+namespace A323530.P15789435723227728376
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A027636 (2 * n + 3) + (Nat.factorial (A316864 ((n ^ 2 : ℤ) * A000926 (n + 1)).toNat).toNat : ℤ)
+
+end
+
+end A323530.P15789435723227728376
+
+/-! ## A323530.P3563921747671768017
+
+`A027636(2*n+3)+A001221(A137365(3*n+4))`
+-/
+
+namespace A323530.P3563921747671768017
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A027636 (2 * n + 3) + A001221 (A137365 (3 * n + 4)).toNat
+
+end
+
+end A323530.P3563921747671768017
+
+/-!
 # A323531: Number of square multiset partitions of integer partitions of n.
 
 The programs for A323531, there is no canonical definition to state claims against.

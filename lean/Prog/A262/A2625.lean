@@ -3198,6 +3198,31 @@ def P718850884425435824.Spec : Prop :=
 end A262530
 
 /-!
+# A262534: Numbers k such that phi(k-2) = phi(k-1) = (k-1) / 2.
+
+The programs for A262534, there is no canonical definition to state claims against.
+-/
+
+/-! ## A262534.P6843891194507099585
+
+`A000215(n)+char[6]`
+-/
+
+namespace A262534.P6843891194507099585
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  6
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000215 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A262534.P6843891194507099585
+
+/-!
 # A262537: Bisection of A262310.
 
 The programs for A262537, there is no canonical definition to state claims against.

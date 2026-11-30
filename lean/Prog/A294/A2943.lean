@@ -6164,6 +6164,72 @@ end
 end A294365.P11672586098907926388
 
 /-!
+# A294366: Solution of the complementary equation a(n) = a(n-1) + a(n-2) + b(n-1) + 2n, where a(0) = 1, a(1) = 3, b(0) = 2, b(1) = 4.
+
+The programs for A294366, there is no canonical definition to state claims against.
+-/
+
+/-! ## A294366.P3491988775851408924
+
+`A000027(A296776(n)-A000071(n+1))`
+-/
+
+namespace A294366.P3491988775851408924
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A296776 n - A000071 (n + 1)).toNat
+
+end
+
+end A294366.P3491988775851408924
+
+/-! ## A294366.P17189322337311359909
+
+`A014707(A059328(n))+A296776(n)-A000071(n+1)`
+-/
+
+namespace A294366.P17189322337311359909
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014707 (A059328 n).toNat + (A296776 n - A000071 (n + 1))
+
+end
+
+end A294366.P17189322337311359909
+
+/-! ## A294366.P16633561452299808405
+
+`A007318(A146888(n))*A296776(n)-A000071(n+1)`
+-/
+
+namespace A294366.P16633561452299808405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 (A146888 n).toNat * A296776 n - A000071 (n + 1)
+
+end
+
+end A294366.P16633561452299808405
+
+/-! ## A294366.P14960303290789683139
+
+`A001221(A002587(n))*A296776(n)-A000071(n+1)`
+-/
+
+namespace A294366.P14960303290789683139
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A002587 n).toNat * A296776 n - A000071 (n + 1)
+
+end
+
+end A294366.P14960303290789683139
+
+/-!
 # A294367: Solution of the complementary equation a(n) = a(n-1) + a(n-2) + b(n-1) + n - 1, where a(0) = 1, a(1) = 3, b(0) = 2, b(1) = 4.
 
 The programs for A294367, there is no canonical definition to state claims against.

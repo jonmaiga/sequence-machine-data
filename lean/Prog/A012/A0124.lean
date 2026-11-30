@@ -65,6 +65,57 @@ end
 end A012401.P12397992322704922665
 
 /-!
+# A012402: arcsinh(arctan(x)*log(x+1)) = 2/2!*x^2 - 3/3!*x^3 - 10/5!*x^5 + 88/6!*x^6 - ...
+
+The programs for A012402, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012402.P10604006080165124729
+
+`A012397(A077739(n+2))`
+-/
+
+namespace A012402.P10604006080165124729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A012397 (A077739 (n + 2)).toNat
+
+end
+
+end A012402.P10604006080165124729
+
+/-! ## A012402.P8727364917956114203
+
+`A012397(n+2)*A346467(A000142(n))`
+-/
+
+namespace A012402.P8727364917956114203
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A012397 (n + 2) * A346467 (A000142 n).toNat
+
+end
+
+end A012402.P8727364917956114203
+
+/-! ## A012402.P2055577339020788335
+
+`A012397(n+2)^A242784(A001045(n))`
+-/
+
+namespace A012402.P2055577339020788335
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A012397 (n + 2) : ℚ) ^ (A242784 (A001045 n).toNat : ℤ)
+
+end
+
+end A012402.P2055577339020788335
+
+/-!
 # A012403: E.g.f. tanh(arctan(x)*log(x+1)).
 
 The programs for A012403, there is no canonical definition to state claims against.
@@ -318,6 +369,42 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A012413.P13479514813433432576
+
+/-!
+# A012415: Expansion of e.g.f. tanh(arctan(x) * exp(x)).
+
+The programs for A012415, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012415.P13213291605353597956
+
+`A012660(n^7^val(n+1, 7))`
+-/
+
+namespace A012415.P13213291605353597956
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A012660 (n ^ 7 ^ SequenceMachineLib.valuation (n + 1) 7)
+
+end
+
+end A012415.P13213291605353597956
+
+/-! ## A012415.P10416137786130604078
+
+`A012660(n)%A133660(n+5)`
+-/
+
+namespace A012415.P10416137786130604078
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A012660 n) (A133660 (n + 5))
+
+end
+
+end A012415.P10416137786130604078
 
 /-!
 # A012416: arctanh(arctan(x)*exp(x))=x+2/2!*x^2+3/3!*x^3+20/4!*x^4+173/5!*x^5...

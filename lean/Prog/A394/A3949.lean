@@ -1068,6 +1068,42 @@ end
 end A394928.P7102670304996100150
 
 /-!
+# A394930: Number of graphs with n vertices that have no induced regular subgraph of order 7.
+
+The programs for A394930, there is no canonical definition to state claims against.
+-/
+
+/-! ## A394930.P16358135545547509665
+
+`A028310(A394933(n+1))`
+-/
+
+namespace A394930.P16358135545547509665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A394933 (n + 1)).toNat
+
+end
+
+end A394930.P16358135545547509665
+
+/-! ## A394930.P14133346911495503918
+
+`A394933(A141769(n+1))`
+-/
+
+namespace A394930.P14133346911495503918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A394933 (A141769 (n + 1)).toNat
+
+end
+
+end A394930.P14133346911495503918
+
+/-!
 # A394934: a(n) is the largest k for which the number of parts of the symmetric representation of sigma of k, SRS(k), is odd and the upper Dyck path of SRS(k) touches the same point on the diagonal as A298856(k).
 
 The programs for A394934, there is no canonical definition to state claims against.

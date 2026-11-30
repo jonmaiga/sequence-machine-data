@@ -91,6 +91,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5807,6 +5808,153 @@ end
 end A288057.P10869979808190183750
 
 /-!
+# A288058: Decimal representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 417", based on the 5-celled von Neumann neighborhood.
+
+The programs for A288058, there is no canonical definition to state claims against.
+-/
+
+/-! ## A288058.P2833743302253488946
+
+`A288129(n*A185284(n)!)`
+-/
+
+namespace A288058.P2833743302253488946
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288129 (n * Nat.factorial (A185284 n).toNat)
+
+end
+
+end A288058.P2833743302253488946
+
+/-! ## A288058.P2543590156564131205
+
+`A288129(n)/A185284(n)²!`
+-/
+
+namespace A288058.P2543590156564131205
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A288129 n : ℚ) / (Nat.factorial (A185284 n ^ 2).toNat : ℚ)
+
+end
+
+end A288058.P2543590156564131205
+
+/-! ## A288058.P16101679182530210784
+
+`A288129(n)%A119753(n+5)²`
+-/
+
+namespace A288058.P16101679182530210784
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A288129 n) (A119753 (n + 5) ^ 2)
+
+end
+
+end A288058.P16101679182530210784
+
+/-! ## A288058.P13988722023131577272
+
+`A288129(n)+A185284(A010893(n))`
+-/
+
+namespace A288058.P13988722023131577272
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288129 n + A185284 (A010893 (n + 13)).toNat
+
+end
+
+end A288058.P13988722023131577272
+
+/-!
+# A288059: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 417", based on the 5-celled von Neumann neighborhood.
+
+The programs for A288059, there is no canonical definition to state claims against.
+-/
+
+/-! ## A288059.P128487593627187647
+
+`A288130(n)^A185284(n)!`
+-/
+
+namespace A288059.P128487593627187647
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288130 n ^ Nat.factorial (A185284 n).toNat
+
+end
+
+end A288059.P128487593627187647
+
+/-! ## A288059.P1843650799280718085
+
+`A288130(n)%A119753(n+5)²`
+-/
+
+namespace A288059.P1843650799280718085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A288130 n) (A119753 (n + 5) ^ 2)
+
+end
+
+end A288059.P1843650799280718085
+
+/-! ## A288059.P12515598029238459158
+
+`C(A010893(n), n)!*A288130(n)`
+-/
+
+namespace A288059.P12515598029238459158
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (Nat.choose (A010893 (n + 13)).toNat n) : ℤ) * A288130 n
+
+end
+
+end A288059.P12515598029238459158
+
+/-! ## A288059.P11146579030229094518
+
+`A288130(n)+C(n, A281918(n+1))`
+-/
+
+namespace A288059.P11146579030229094518
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288130 n + (Nat.choose n (A281918 (n + 1)).toNat : ℤ)
+
+end
+
+end A288059.P11146579030229094518
+
+/-! ## A288059.P9263614247606935369
+
+`A288130(n)+A185284(A010893(n))`
+-/
+
+namespace A288059.P9263614247606935369
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288130 n + A185284 (A010893 (n + 13)).toNat
+
+end
+
+end A288059.P9263614247606935369
+
+/-!
 # A288060: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 419", based on the 5-celled von Neumann neighborhood.
 
 The programs for A288060, there is no canonical definition to state claims against.
@@ -7303,4 +7451,85 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A288089.P17673319598293233298
+
+/-!
+# A288099: Number of solutions to x^4 + y^4 = z^4 mod n.
+
+The programs for A288099, there is no canonical definition to state claims against.
+-/
+
+/-! ## A288099.P8428461348977946765
+
+`A288103(A001222(2^(n+1)))`
+-/
+
+namespace A288099.P8428461348977946765
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288103 (A001222 (2 ^ (n + 1))).toNat
+
+end
+
+end A288099.P8428461348977946765
+
+/-! ## A288099.P5020894764480430405
+
+`A288103(n+1)%A123660(n)`
+-/
+
+namespace A288099.P5020894764480430405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A288103 (n + 1)) (A123660 (n + 35))
+
+end
+
+end A288099.P5020894764480430405
+
+/-! ## A288099.P17821331547597156714
+
+`A288103(n+1)^A055965(n)!`
+-/
+
+namespace A288099.P17821331547597156714
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288103 (n + 1) ^ Nat.factorial (A055965 n).toNat
+
+end
+
+end A288099.P17821331547597156714
+
+/-! ## A288099.P1544713080084351359
+
+`A288103(n+1)^A185274(n)!`
+-/
+
+namespace A288099.P1544713080084351359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288103 (n + 1) ^ Nat.factorial (A185274 n).toNat
+
+end
+
+end A288099.P1544713080084351359
+
+/-! ## A288099.P4319553527812170538
+
+`A288103(n+1)^(A327918(n+1)%2)`
+-/
+
+namespace A288099.P4319553527812170538
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A288103 (n + 1) : ℚ) ^ (Int.tmod (A327918 (n + 1)) 2 : ℤ)
+
+end
+
+end A288099.P4319553527812170538
 

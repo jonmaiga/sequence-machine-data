@@ -32,6 +32,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -47,6 +48,8 @@ import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
+import Seq.B004.C001
+import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -4187,6 +4190,267 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A281975.P4270740767131397904
+
+/-!
+# A281976: Number of ways to write n as x^2 + y^2 + z^2 + w^2 with x,y,z,w nonnegative integers and z <= w such that both x and x + 24*y are squares.
+
+The programs for A281976, there is no canonical definition to state claims against.
+-/
+
+/-! ## A281976.P1926030112940282345
+
+`gcd(A072486(n+1), A273404(n))`
+-/
+
+namespace A281976.P1926030112940282345
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A072486 (n + 1)) (A273404 n)
+
+end
+
+end A281976.P1926030112940282345
+
+/-! ## A281976.P17773340653336667579
+
+`A273404(n)+A000007(A078426(n+1))`
+-/
+
+namespace A281976.P17773340653336667579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273404 n + A000007 (A078426 (n + 1)).toNat
+
+end
+
+end A281976.P17773340653336667579
+
+/-! ## A281976.P2479856782983661780
+
+`A273404(n)+A000007(A230117(n+1))`
+-/
+
+namespace A281976.P2479856782983661780
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273404 n + A000007 (A230117 (n + 1)).toNat
+
+end
+
+end A281976.P2479856782983661780
+
+/-! ## A281976.P6797225771455118588
+
+`A070432(A230117(1+n))*A273404(n)`
+-/
+
+namespace A281976.P6797225771455118588
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A070432 (A230117 (1 + n)).toNat * A273404 n
+
+end
+
+end A281976.P6797225771455118588
+
+/-! ## A281976.P12643114627953762441
+
+`A054977(A259198(n+1))*A273404(n)`
+-/
+
+namespace A281976.P12643114627953762441
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A259198 (n + 1 + 16)).toNat * A273404 n
+
+end
+
+end A281976.P12643114627953762441
+
+/-! ## A281976.P10130321886353712928
+
+`A273404(n)+A205988(A099243(n+4))`
+-/
+
+namespace A281976.P10130321886353712928
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273404 n + A205988 (A099243 (n + 4)).toNat
+
+end
+
+end A281976.P10130321886353712928
+
+/-! ## A281976.P11652412865220382149
+
+`A273404(n)/A342084(A056893(n+1))`
+-/
+
+namespace A281976.P11652412865220382149
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A273404 n : ℚ) / (A342084 (A056893 (n + 1)).toNat : ℚ)
+
+end
+
+end A281976.P11652412865220382149
+
+/-! ## A281976.P13171951131748880245
+
+`A273404(n)%A120070(A068935(n+1))`
+-/
+
+namespace A281976.P13171951131748880245
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A273404 n) (A120070 (A068935 (n + 1)).toNat)
+
+end
+
+end A281976.P13171951131748880245
+
+/-! ## A281976.P13629026766468683577
+
+`A273404(n)%A250544(n+1)`
+-/
+
+namespace A281976.P13629026766468683577
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A273404 n) (A250544 (n + 1))
+
+end
+
+end A281976.P13629026766468683577
+
+/-! ## A281976.P5142238336480213474
+
+`A273404(n)*A359372(A006562(3*(n+1)))`
+-/
+
+namespace A281976.P5142238336480213474
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273404 n * A359372 (A006562 (3 * (n + 1))).toNat
+
+end
+
+end A281976.P5142238336480213474
+
+/-! ## A281976.P14509246174454649341
+
+`A273404(n)+A000007(A007318(n))`
+-/
+
+namespace A281976.P14509246174454649341
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273404 n + A000007 (A007318 n).toNat
+
+end
+
+end A281976.P14509246174454649341
+
+/-! ## A281976.P1554087749427164542
+
+`A273404(n)+A205988(A099225(n+1))`
+-/
+
+namespace A281976.P1554087749427164542
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273404 n + A205988 (A099225 (n + 1)).toNat
+
+end
+
+end A281976.P1554087749427164542
+
+/-! ## A281976.P9912283585254178464
+
+`gcd(A000038(A000217(n)), A273404(n))`
+-/
+
+namespace A281976.P9912283585254178464
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A000038 (A000217 n).toNat) (A273404 n)
+
+end
+
+end A281976.P9912283585254178464
+
+/-! ## A281976.P13902186039609714800
+
+`A273404(n)+A000007(A000217(n+3))`
+-/
+
+namespace A281976.P13902186039609714800
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A273404 n + A000007 (A000217 (n + 3)).toNat
+
+end
+
+end A281976.P13902186039609714800
+
+/-! ## A281976.P13367979715606871242
+
+`and(A273404(n), A381707(n+1))`
+-/
+
+namespace A281976.P13367979715606871242
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A273404 n) (A381707 (n + 1))
+
+end
+
+end A281976.P13367979715606871242
+
+/-! ## A281976.P15119113227683531723
+
+`and(A080567(n+1), A273404(n))`
+-/
+
+namespace A281976.P15119113227683531723
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A080567 (n + 1)) (A273404 n)
+
+end
+
+end A281976.P15119113227683531723
+
+/-! ## A281976.P15843732685105840060
+
+`and(A086827(n+1), A273404(n))`
+-/
+
+namespace A281976.P15843732685105840060
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A086827 (n + 1)) (A273404 n)
+
+end
+
+end A281976.P15843732685105840060
 
 /-!
 # A281980: Numbers of the form x^4 + y^2 with x^2 + 24*y a square, where x and y are nonnegative integers.

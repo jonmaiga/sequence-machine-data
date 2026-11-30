@@ -7392,6 +7392,117 @@ def P15997323283198234051.Spec : Prop :=
 end A328482
 
 /-!
+# A328483: Maximum number of times any term appears when n is expressed as a greedy sum of terms of A129912 (maximal digit when n is expressed in greedy A129912-base).
+
+The programs for A328483, there is no canonical definition to state claims against.
+-/
+
+/-! ## A328483.P6698345259827197887
+
+`A056171(A328577(n)%A097502(n+1))`
+-/
+
+namespace A328483.P6698345259827197887
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056171 (Int.tmod (A328577 n) (A097502 (n + 1))).toNat
+
+end
+
+end A328483.P6698345259827197887
+
+/-! ## A328483.P3195840796095227649
+
+`A056171(A328577(n))%A343064(n+1)`
+-/
+
+namespace A328483.P3195840796095227649
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A056171 (A328577 n).toNat) (A343064 (n + 1))
+
+end
+
+end A328483.P3195840796095227649
+
+/-! ## A328483.P1556771998760490406
+
+`A056171(A328577(n))+A000007(A034869(n))`
+-/
+
+namespace A328483.P1556771998760490406
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056171 (A328577 n).toNat + A000007 (A034869 n).toNat
+
+end
+
+end A328483.P1556771998760490406
+
+/-! ## A328483.P8714232054953160710
+
+`A056171(A328577(n))*A371149(A034869(n)+1)`
+-/
+
+namespace A328483.P8714232054953160710
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056171 (A328577 n).toNat * A371149 (A034869 n + 1).toNat
+
+end
+
+end A328483.P8714232054953160710
+
+/-! ## A328483.P5147193817945524993
+
+`A154955(A193301(n+1))+A056171(A328577(n))`
+-/
+
+namespace A328483.P5147193817945524993
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154955 (A193301 (n + 1)).toNat + A056171 (A328577 n).toNat
+
+end
+
+end A328483.P5147193817945524993
+
+/-! ## A328483.P6213014782436882434
+
+`A166926(A166934(n+1))+A056171(A328577(n))`
+-/
+
+namespace A328483.P6213014782436882434
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166926 (A166934 (n + 1)).toNat + A056171 (A328577 n).toNat
+
+end
+
+end A328483.P6213014782436882434
+
+/-! ## A328483.P16049940138715757070
+
+`A056171(A328577(n))%A246311(n)`
+-/
+
+namespace A328483.P16049940138715757070
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A056171 (A328577 n).toNat) (A246311 n)
+
+end
+
+end A328483.P16049940138715757070
+
+/-!
 # A328484: Dirichlet g.f.: zeta(s)^2 / (1 - 3^(-s)).
 
 The programs for A328484, the canonical program `A328484.P15261960755088240361` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328484 has offset 1).

@@ -5260,6 +5260,75 @@ end
 end A229349.P16095252367381658195
 
 /-!
+# A229351: Numerators of the ordinary convergents of continued fraction [2/1, 3/2, 4/3, 5/4,...].
+
+The programs for A229351, there is no canonical definition to state claims against.
+-/
+
+/-! ## A229351.P659932844815757004
+
+`A176889(∑[16*n]+1)*A229353(n)`
+-/
+
+namespace A229351.P659932844815757004
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  16 * n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A176889 (∑ j ∈ Finset.range (n + 1), f1 j + 1) * A229353 (n + 1)
+
+end
+
+end A229351.P659932844815757004
+
+/-! ## A229351.P6551266591063198029
+
+`A229353(n)+A000007(A141214(n))`
+-/
+
+namespace A229351.P6551266591063198029
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A229353 (n + 1) + A000007 (A141214 n).toNat
+
+end
+
+end A229351.P6551266591063198029
+
+/-! ## A229351.P5292138660910992795
+
+`A229353(n)+A124764(A059268(n))`
+-/
+
+namespace A229351.P5292138660910992795
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A229353 (n + 1) + A124764 (A059268 n).toNat
+
+end
+
+end A229351.P5292138660910992795
+
+/-! ## A229351.P16315268979395672685
+
+`A229353(n)+A000007(A298805(n))`
+-/
+
+namespace A229351.P16315268979395672685
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A229353 (n + 1) + A000007 (A298805 n).toNat
+
+end
+
+end A229351.P16315268979395672685
+
+/-!
 # A229354: Total sum of n-th powers of parts in all partitions of 3.
 
 The programs for A229354, the canonical program `A229354.P18225024868484811947` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A229354 has offset 0).

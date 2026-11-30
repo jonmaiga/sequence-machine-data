@@ -79,6 +79,7 @@ import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -99,7 +100,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -2263,6 +2263,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A375231.P9507500772983426224
+
+/-!
+# A375232: Two terms that contain the digit "d" are always separated by "d" terms that do not contain the digit "d". This is the lexicographically earliest sequence of distinct nonnegative integers with this property.
+
+The programs for A375232, there is no canonical definition to state claims against.
+-/
+
+/-! ## A375232.P5548569115174114553
+
+`max(A375243(n+1), n)`
+-/
+
+namespace A375232.P5548569115174114553
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  max (A375243 (n + 1)) (n : ℤ)
+
+end
+
+end A375232.P5548569115174114553
+
+/-! ## A375232.P7841236062009424924
+
+`A375243(A348553(n))`
+-/
+
+namespace A375232.P7841236062009424924
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375243 (A348553 n).toNat
+
+end
+
+end A375232.P7841236062009424924
 
 /-!
 # A375235: Records of A112591.

@@ -62,6 +62,7 @@ import Seq.B003.C006
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -7460,4 +7461,85 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A329798.P6410118282052248306
+
+/-!
+# A329799: Odd squarefree composite numbers k such that p-1 divides k-1 and p-1 does not divide (k-1)/2 for every prime p|k.
+
+The programs for A329799, there is no canonical definition to state claims against.
+-/
+
+/-! ## A329799.P10318169261860464656
+
+`A290106(A260382(n+1))*A382791(n+1)`
+-/
+
+namespace A329799.P10318169261860464656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A290106 (A260382 (n + 1)).toNat * A382791 (n + 1)
+
+end
+
+end A329799.P10318169261860464656
+
+/-! ## A329799.P15354388879630463388
+
+`A382791(n+1)+A382769(A382765(2*(n+2)))`
+-/
+
+namespace A329799.P15354388879630463388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382791 (n + 1) + A382769 (A382765 (2 * (n + 2))).toNat
+
+end
+
+end A329799.P15354388879630463388
+
+/-! ## A329799.P14759068015160312018
+
+`A317141(A382810(3*n+2))*A382791(n+1)`
+-/
+
+namespace A329799.P14759068015160312018
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317141 (A382810 (3 * n + 2)).toNat * A382791 (n + 1)
+
+end
+
+end A329799.P14759068015160312018
+
+/-! ## A329799.P17985673552284934508
+
+`A382791(n+1)%A224252(n+1)`
+-/
+
+namespace A329799.P17985673552284934508
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A382791 (n + 1)) (A224252 (n + 1))
+
+end
+
+end A329799.P17985673552284934508
+
+/-! ## A329799.P8091787134688784073
+
+`A326062(A001248(n+1))*A382791(n+1)`
+-/
+
+namespace A329799.P8091787134688784073
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326062 (A001248 (n + 1)).toNat * A382791 (n + 1)
+
+end
+
+end A329799.P8091787134688784073
 

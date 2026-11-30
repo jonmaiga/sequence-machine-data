@@ -2248,6 +2248,90 @@ def P10536180871665157739.Spec : Prop :=
 end A334625
 
 /-!
+# A334626: G.f.: Sum_{k>=0} x^(k^3) / Product_{j=1..k^3} (1 - x^j).
+
+The programs for A334626, there is no canonical definition to state claims against.
+-/
+
+/-! ## A334626.P16250797678193762868
+
+`A026814(n)+A097479(n)!`
+-/
+
+namespace A334626.P16250797678193762868
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026814 n + (Nat.factorial (A097479 n).toNat : ℤ)
+
+end
+
+end A334626.P16250797678193762868
+
+/-! ## A334626.P9768327282050400484
+
+`A092479(∑[n])+A026814(n)`
+-/
+
+namespace A334626.P9768327282050400484
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A092479 (∑ j ∈ Finset.range (n + 1), f1 j) + A026814 n
+
+end
+
+end A334626.P9768327282050400484
+
+/-! ## A334626.P6169009827830525414
+
+`(A026814(n)+1)%A075929(n)`
+-/
+
+namespace A334626.P6169009827830525414
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A026814 n + 1) (A075929 n)
+
+end
+
+end A334626.P6169009827830525414
+
+/-! ## A334626.P12064021233290061433
+
+`A026814(A157685(3*n+1))+1`
+-/
+
+namespace A334626.P12064021233290061433
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026814 (A157685 (3 * n + 1)).toNat + 1
+
+end
+
+end A334626.P12064021233290061433
+
+/-! ## A334626.P13222278484964522869
+
+`A026814(n)%A109663(n+1)+1`
+-/
+
+namespace A334626.P13222278484964522869
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A026814 n) (A109663 (n + 1)) + 1
+
+end
+
+end A334626.P13222278484964522869
+
+/-!
 # A334628: Total area of all distinct rectangles whose length and width are relatively prime and L + W = n.
 
 The programs for A334628, the canonical program `A334628.P1152325413423706862` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A334628 has offset 1).

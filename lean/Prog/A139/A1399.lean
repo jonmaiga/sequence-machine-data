@@ -21517,7 +21517,9 @@ end A139977.P11223665952192695537
 /-!
 # A139978: Primes of the form 5x^2+152y^2.
 
-The programs for A139978, there is no canonical definition to state claims against.
+The programs for A139978, the canonical program `A139978.P8284319907745252078` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139978 has offset 1).
+
+The definition of A139978 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2529 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A139978.P13187323318191029468
@@ -21542,6 +21544,14 @@ end
 
 end A139978.P13187323318191029468
 
+namespace A139978
+
+/-- `∩[A107144(n+1), A139885(n+1)]` -/
+def P13187323318191029468.Spec : Prop :=
+  ∀ n, (P13187323318191029468.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P9835855611552978061
 
 `∩[A008846(n+1), A139885(n+1)]`
@@ -21564,27 +21574,32 @@ end
 
 end A139978.P9835855611552978061
 
+namespace A139978
+
+/-- `∩[A008846(n+1), A139885(n+1)]` -/
+def P9835855611552978061.Spec : Prop :=
+  ∀ n, (P9835855611552978061.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P8284319907745252078
 
 `∩[A107144(n+1), A142956(n+1)]`
+
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
-namespace A139978.P8284319907745252078
-noncomputable section
+namespace A139978
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A107144 (n + 1)
+/-- `∩[A107144(n+1), A142956(n+1)]` -/
+def P8284319907745252078.Spec : Prop :=
+  ∀ n, (P8284319907745252078.a n : ℤ) = A139978 (n + 1)
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A142956 (n + 1)
+theorem P8284319907745252078.correct : P8284319907745252078.Spec := by
+  intro n
+  simp only [A139978, Nat.add_sub_cancel]
 
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A139978.P8284319907745252078
+end A139978
 
 /-! ## A139978.P13011444413902732989
 
@@ -21608,6 +21623,14 @@ end
 
 end A139978.P13011444413902732989
 
+namespace A139978
+
+/-- `∩[A139885(n+1), A142956(n+1)]` -/
+def P13011444413902732989.Spec : Prop :=
+  ∀ n, (P13011444413902732989.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P14594716320810355055
 
 `∩[A141179(n+1), A142956(n+1)]`
@@ -21629,6 +21652,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A139978.P14594716320810355055
+
+namespace A139978
+
+/-- `∩[A141179(n+1), A142956(n+1)]` -/
+def P14594716320810355055.Spec : Prop :=
+  ∀ n, (P14594716320810355055.a n : ℤ) = A139978 (n + 1)
+
+end A139978
 
 /-! ## A139978.P262088826728683425
 
@@ -21652,6 +21683,14 @@ end
 
 end A139978.P262088826728683425
 
+namespace A139978
+
+/-- `∩[A007521(n+1), A139885(n+1)]` -/
+def P262088826728683425.Spec : Prop :=
+  ∀ n, (P262088826728683425.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P10870797747347589559
 
 `∩[A045366(n+1), A139885(n+1)]`
@@ -21673,6 +21712,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A139978.P10870797747347589559
+
+namespace A139978
+
+/-- `∩[A045366(n+1), A139885(n+1)]` -/
+def P10870797747347589559.Spec : Prop :=
+  ∀ n, (P10870797747347589559.a n : ℤ) = A139978 (n + 1)
+
+end A139978
 
 /-! ## A139978.P4089523116948391782
 
@@ -21696,6 +21743,14 @@ end
 
 end A139978.P4089523116948391782
 
+namespace A139978
+
+/-- `∩[A106889(n+1), A139885(n+1)]` -/
+def P4089523116948391782.Spec : Prop :=
+  ∀ n, (P4089523116948391782.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P6805541549418542133
 
 `∩[A106889(n+1), A142956(n+1)]`
@@ -21717,6 +21772,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A139978.P6805541549418542133
+
+namespace A139978
+
+/-- `∩[A106889(n+1), A142956(n+1)]` -/
+def P6805541549418542133.Spec : Prop :=
+  ∀ n, (P6805541549418542133.a n : ℤ) = A139978 (n + 1)
+
+end A139978
 
 /-! ## A139978.P8531556475344309636
 
@@ -21740,6 +21803,14 @@ end
 
 end A139978.P8531556475344309636
 
+namespace A139978
+
+/-- `∩[A053028(n+1), A139885(n+1)]` -/
+def P8531556475344309636.Spec : Prop :=
+  ∀ n, (P8531556475344309636.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P6493557139975212161
 
 `∩[A139885(n+1), A385224(n+1)]`
@@ -21761,6 +21832,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A139978.P6493557139975212161
+
+namespace A139978
+
+/-- `∩[A139885(n+1), A385224(n+1)]` -/
+def P6493557139975212161.Spec : Prop :=
+  ∀ n, (P6493557139975212161.a n : ℤ) = A139978 (n + 1)
+
+end A139978
 
 /-! ## A139978.P14657050999433627845
 
@@ -21784,6 +21863,14 @@ end
 
 end A139978.P14657050999433627845
 
+namespace A139978
+
+/-- `∩[A139885(n+1), A191218(n+1)]` -/
+def P14657050999433627845.Spec : Prop :=
+  ∀ n, (P14657050999433627845.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P1821362739716376276
 
 `∩[A139885(n+1), A392947(n+1)]`
@@ -21805,6 +21892,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A139978.P1821362739716376276
+
+namespace A139978
+
+/-- `∩[A139885(n+1), A392947(n+1)]` -/
+def P1821362739716376276.Spec : Prop :=
+  ∀ n, (P1821362739716376276.a n : ℤ) = A139978 (n + 1)
+
+end A139978
 
 /-! ## A139978.P6413111508770608850
 
@@ -21828,6 +21923,14 @@ end
 
 end A139978.P6413111508770608850
 
+namespace A139978
+
+/-- `∩[A139885(n+1), A395264(n+1)]` -/
+def P6413111508770608850.Spec : Prop :=
+  ∀ n, (P6413111508770608850.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P17632503005220620976
 
 `∩[A004627(n+1), A139885(n+1)]`
@@ -21849,6 +21952,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A139978.P17632503005220620976
+
+namespace A139978
+
+/-- `∩[A004627(n+1), A139885(n+1)]` -/
+def P17632503005220620976.Spec : Prop :=
+  ∀ n, (P17632503005220620976.a n : ℤ) = A139978 (n + 1)
+
+end A139978
 
 /-! ## A139978.P9828682393606732437
 
@@ -21872,6 +21983,14 @@ end
 
 end A139978.P9828682393606732437
 
+namespace A139978
+
+/-- `∩[A038891(n+1), A107144(n+1)]` -/
+def P9828682393606732437.Spec : Prop :=
+  ∀ n, (P9828682393606732437.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P13987385145925342602
 
 `∩[A038891(n+1), A139885(n+1)]`
@@ -21893,6 +22012,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A139978.P13987385145925342602
+
+namespace A139978
+
+/-- `∩[A038891(n+1), A139885(n+1)]` -/
+def P13987385145925342602.Spec : Prop :=
+  ∀ n, (P13987385145925342602.a n : ℤ) = A139978 (n + 1)
+
+end A139978
 
 /-! ## A139978.P14300594033256047668
 
@@ -21916,6 +22043,14 @@ end
 
 end A139978.P14300594033256047668
 
+namespace A139978
+
+/-- `∩[A002144(n+1), A139885(n+1)]` -/
+def P14300594033256047668.Spec : Prop :=
+  ∀ n, (P14300594033256047668.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P9589160039774602113
 
 `∩[A002313(n+1), A139885(n+1)]`
@@ -21938,6 +22073,14 @@ end
 
 end A139978.P9589160039774602113
 
+namespace A139978
+
+/-- `∩[A002313(n+1), A139885(n+1)]` -/
+def P9589160039774602113.Spec : Prop :=
+  ∀ n, (P9589160039774602113.a n : ℤ) = A139978 (n + 1)
+
+end A139978
+
 /-! ## A139978.P7171065151566383896
 
 `∩[A106863(n+1), A107144(n+1)]`
@@ -21959,6 +22102,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A139978.P7171065151566383896
+
+namespace A139978
+
+/-- `∩[A106863(n+1), A107144(n+1)]` -/
+def P7171065151566383896.Spec : Prop :=
+  ∀ n, (P7171065151566383896.a n : ℤ) = A139978 (n + 1)
+
+end A139978
 
 /-!
 # A139979: Primes of the form 8x^2+95y^2.

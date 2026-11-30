@@ -778,6 +778,82 @@ end
 end A343713.P14142121090288605267
 
 /-!
+# A343714: Palindromic primes of the form p//q//reverse(p), where p is a prime (not necessarily palindromic) and q, of course, is a palindromic prime.
+
+The programs for A343714, there is no canonical definition to state claims against.
+-/
+
+/-! ## A343714.P16711387558264758074
+
+`A037276(A343715(n+1))`
+-/
+
+namespace A343714.P16711387558264758074
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037276 (A343715 (n + 1)).toNat
+
+end
+
+end A343714.P16711387558264758074
+
+/-!
+# A343715: Palindromic primes of the form p//q//reverse(p), where p, q, and reverse(p) are primes.
+
+The programs for A343715, there is no canonical definition to state claims against.
+-/
+
+/-! ## A343715.P1107784040925118907
+
+`A006530(A343714(comp[C(n+7, 7)-1]))`
+-/
+
+namespace A343715.P1107784040925118907
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (n + 7) 7 : ℤ) - 1
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (A343714 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)).toNat
+
+end
+
+end A343715.P1107784040925118907
+
+/-! ## A343715.P12111404623020503505
+
+`A343714(A356451(n+1)%A351016(2*(n+1)))`
+-/
+
+namespace A343715.P12111404623020503505
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343714 (Int.tmod (A356451 (n + 1)) (A351016 (2 * (n + 1)))).toNat
+
+end
+
+end A343715.P12111404623020503505
+
+/-! ## A343715.P12984978371879444157
+
+`A343714(A356451(n+1)%A246446(n+2))`
+-/
+
+namespace A343715.P12984978371879444157
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A343714 (Int.tmod (A356451 (n + 1)) (A246446 (n + 2))).toNat
+
+end
+
+end A343715.P12984978371879444157
+
+/-!
 # A343716: Numbers k such that k^2 divides 5^k - 4^k - 3^k.
 
 The programs for A343716, there is no canonical definition to state claims against.

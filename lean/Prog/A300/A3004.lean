@@ -5318,6 +5318,42 @@ end
 end A300497.P16947924722343787457
 
 /-!
+# A300498: T(n,k)=Number of nXk 0..1 arrays with every element equal to 0, 1, 2 or 4 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.
+
+The programs for A300498, there is no canonical definition to state claims against.
+-/
+
+/-! ## A300498.P4799310274851896159
+
+`A300937(n+1)%A075935(n)`
+-/
+
+namespace A300498.P4799310274851896159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300937 (n + 1)) (A075935 n)
+
+end
+
+end A300498.P4799310274851896159
+
+/-! ## A300498.P11099271328749827989
+
+`A300937((n+1)^A053878(n+2))`
+-/
+
+namespace A300498.P11099271328749827989
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300937 (SequenceMachineLib.roundAway ((n + 1 : ℚ) ^ (A053878 (n + 2) : ℤ))).toNat
+
+end
+
+end A300498.P11099271328749827989
+
+/-!
 # A300499: Number of n X n 0..1 arrays with every element equal to 0, 1, 3 or 4 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.
 
 The programs for A300499, there is no canonical definition to state claims against.

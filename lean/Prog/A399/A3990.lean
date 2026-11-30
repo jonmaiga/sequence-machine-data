@@ -26,6 +26,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C035
+import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C046
 import Seq.B000.C048
@@ -2936,6 +2937,57 @@ end
 end A399058.P2859250577439827158
 
 /-!
+# A399061: Expansion of e.g.f. exp(x * cosh(x)^2).
+
+The programs for A399061, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399061.P2571952064326108747
+
+`A026741(2*A141627(n))`
+-/
+
+namespace A399061.P2571952064326108747
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 (2 * A141627 n).toNat
+
+end
+
+end A399061.P2571952064326108747
+
+/-! ## A399061.P4172342606223206063
+
+`A075861(2*A141627(n))`
+-/
+
+namespace A399061.P4172342606223206063
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A075861 (2 * A141627 n).toNat
+
+end
+
+end A399061.P4172342606223206063
+
+/-! ## A399061.P17944964570067820395
+
+`A141627(n)*A327104(2^n)`
+-/
+
+namespace A399061.P17944964570067820395
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141627 n * A327104 (2 ^ n)
+
+end
+
+end A399061.P17944964570067820395
+
+/-!
 # A399062: Expansion of e.g.f. exp(x * cosh(x)^3).
 
 The programs for A399062, there is no canonical definition to state claims against.
@@ -3217,6 +3269,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A399070.P11112272490764496891
+
+/-!
+# A399075: G.f.: (Sum_{k>=1} x^(3*k)/(1 - x^(3*k))) * Product_{k>=1} (1 + x^k).
+
+The programs for A399075, there is no canonical definition to state claims against.
+-/
+
+/-! ## A399075.P1096639929645809465
+
+`A035645(A233583(2*n+1))*A054977(A035618(3*n+5))`
+-/
+
+namespace A399075.P1096639929645809465
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A035645 (A233583 (2 * n + 1)).toNat * A054977 (A035618 (3 * n + 5)).toNat
+
+end
+
+end A399075.P1096639929645809465
 
 /-!
 # A399076: G.f.: (Sum_{k>=1} x^(3*k)/(1 - x^(3*k))) * Product_{k>=1} (1 + x^k)/(1 - x^k).

@@ -5034,6 +5034,57 @@ def P4937962168796290490.Spec : Prop :=
 end A122950
 
 /-!
+# A122951: Number of walks from (0,0) to (n,n) in the region x >= y with the steps (1,0), (0,1), (2,0) and (0,2).
+
+The programs for A122951, there is no canonical definition to state claims against.
+-/
+
+/-! ## A122951.P7190068668014977688
+
+`A028310(A127620(n))`
+-/
+
+namespace A122951.P7190068668014977688
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A127620 n).toNat
+
+end
+
+end A122951.P7190068668014977688
+
+/-! ## A122951.P12442347551603591290
+
+`A023443(A127620(n)+1)`
+-/
+
+namespace A122951.P12442347551603591290
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A127620 n + 1).toNat
+
+end
+
+end A122951.P12442347551603591290
+
+/-! ## A122951.P8606384480655934017
+
+`A289207(A127620(n)+2)`
+-/
+
+namespace A122951.P8606384480655934017
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A127620 n + 2).toNat
+
+end
+
+end A122951.P8606384480655934017
+
+/-!
 # A122953: a(n) = number of distinct positive integers represented in binary which are substrings of binary expansion of n.
 
 The programs for A122953, there is no canonical definition to state claims against.

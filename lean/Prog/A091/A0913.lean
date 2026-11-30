@@ -3560,6 +3560,34 @@ end
 end A091319.P325354524801244395
 
 /-!
+# A091321: OU-Sigma multiperfect numbers.
+
+The programs for A091321, there is no canonical definition to state claims against.
+-/
+
+/-! ## A091321.P6186769094975031518
+
+`A028310(∪[A007691(n+1), A125310(n+1)])`
+-/
+
+namespace A091321.P6186769094975031518
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007691 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125310 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A091321.P6186769094975031518
+
+/-!
 # A091322: k-values associated with A091321.
 
 The programs for A091322, there is no canonical definition to state claims against.
@@ -12309,6 +12337,102 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A091382.P9120553648112260238
+
+/-!
+# A091383: Prime numbers where the sequence of largest quadratic "mixed" residues modulo the primes (A091380) is non-monotonic.
+
+The programs for A091383, there is no canonical definition to state claims against.
+-/
+
+/-! ## A091383.P9384481031923862361
+
+`A088193(comp[(7*n)²])`
+-/
+
+namespace A091383.P9384481031923862361
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  (7 * n) ^ 2
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088193 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)
+
+end
+
+end A091383.P9384481031923862361
+
+/-! ## A091383.P4986959687892737564
+
+`A088193(n+1)+char[47]`
+-/
+
+namespace A091383.P4986959687892737564
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  47
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088193 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A091383.P4986959687892737564
+
+/-! ## A091383.P6208385959080055665
+
+`A063435(n)*A088193(n+1)`
+-/
+
+namespace A091383.P6208385959080055665
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A063435 n * A088193 (n + 1)
+
+end
+
+end A091383.P6208385959080055665
+
+/-! ## A091383.P3790855862550686775
+
+`A088193(n+1)%A161021(n)`
+-/
+
+namespace A091383.P3790855862550686775
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A088193 (n + 1)) (A161021 n)
+
+end
+
+end A091383.P3790855862550686775
+
+/-! ## A091383.P17425537298628945612
+
+`∪[A088193(n+1), A094319(n)]`
+-/
+
+namespace A091383.P17425537298628945612
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088193 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094319 n
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A091383.P17425537298628945612
 
 /-!
 # A091386: Solution to the merit factor problem.

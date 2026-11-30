@@ -3160,6 +3160,27 @@ end
 end A130043.P2328755675547132542
 
 /-!
+# A130046: Hexagonal pyramid of Pascal numbers in 3 dimensions. The 3-dimensional sequence is split into slices of the pyramid which in turn consist of rows of the slice, each containing multiple columns of numbers and where each element of slice j is composed of the sum of the three elements above it in slice j-1.
+
+The programs for A130046, there is no canonical definition to state claims against.
+-/
+
+/-! ## A130046.P11057677909417285443
+
+`and(A109390(abs(1-n)), A182634(2*n+1))`
+-/
+
+namespace A130046.P11057677909417285443
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A109390 |1 - (n : ℤ)|.toNat) (A182634 (2 * n + 1))
+
+end
+
+end A130046.P11057677909417285443
+
+/-!
 # A130047: Left half of Pascal's triangle (A034868) modulo 2.
 
 The programs for A130047, the canonical program `A130047.P13624895427520759219` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A130047 has offset 0).
@@ -6031,6 +6052,12 @@ namespace A130064
 /-- `(n+1-A060681(n+1))*A006530(n+1)` -/
 def P1811086884085585233.Spec : Prop :=
   ∀ n, P1811086884085585233.a n = A130064 (n + 1)
+
+theorem P1811086884085585233.correct : P1811086884085585233.Spec := by
+  intro n
+  simp only [A130064, Nat.add_sub_cancel, A130064.P1811086884085585233.a, A130064.P16387366842408309814.a, A006530, A006530.P7497384957521200611.a, A032742, A032742.P14489579072839730134.a, A060681, A060681.P11747361826650309872.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A130064
 

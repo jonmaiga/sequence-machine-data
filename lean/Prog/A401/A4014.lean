@@ -3719,6 +3719,87 @@ end
 end A401472.P10970676514327030221
 
 /-!
+# A401478: Numbers that are not the sum of at most seven 6-full numbers.
+
+The programs for A401478, there is no canonical definition to state claims against.
+-/
+
+/-! ## A401478.P17706980634310063356
+
+`A004427(A061425(n+1))+n`
+-/
+
+namespace A401478.P17706980634310063356
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004427 (A061425 (n + 1)).toNat + (n : ℤ)
+
+end
+
+end A401478.P17706980634310063356
+
+/-! ## A401478.P9277239501154870941
+
+`A157339(2*n)+n+3`
+-/
+
+namespace A401478.P9277239501154870941
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157339 (2 * n) + (n + 3 : ℤ)
+
+end
+
+end A401478.P9277239501154870941
+
+/-! ## A401478.P4751777094073577773
+
+`A028276(A112355(n+2))`
+-/
+
+namespace A401478.P4751777094073577773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028276 (A112355 (n + 2)).toNat
+
+end
+
+end A401478.P4751777094073577773
+
+/-! ## A401478.P8234153513085131170
+
+`A066272(A066474(n+1))+n`
+-/
+
+namespace A401478.P8234153513085131170
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A066272 (A066474 (n + 1)).toNat + (n : ℤ)
+
+end
+
+end A401478.P8234153513085131170
+
+/-! ## A401478.P12172225681889961441
+
+`lcm(A020722(n), A123271(n+2))`
+-/
+
+namespace A401478.P12172225681889961441
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A020722 n) (A123271 (n + 2))
+
+end
+
+end A401478.P12172225681889961441
+
+/-!
 # A401479: a(n) is the size of the largest Sidon subset of the first n positive cubes.
 
 The programs for A401479, there is no canonical definition to state claims against.

@@ -189,6 +189,87 @@ end
 end A219402.P12282462688823893435
 
 /-!
+# A219403: T(n,k)=Unchanging value maps: number of nXk binary arrays indicating the locations of corresponding elements unequal to no king-move neighbor in a random 0..1 nXk array.
+
+The programs for A219403, there is no canonical definition to state claims against.
+-/
+
+/-! ## A219403.P12271688319097850859
+
+`A100755(n+1)%2*A222248(A219451(n+1))`
+-/
+
+namespace A219403.P12271688319097850859
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A100755 (n + 1)) 2 * A222248 (A219451 (n + 1)).toNat
+
+end
+
+end A219403.P12271688319097850859
+
+/-! ## A219403.P18057787105330262608
+
+`A222248(A219451(n+1))+A000007(A016116(n))`
+-/
+
+namespace A219403.P18057787105330262608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222248 (A219451 (n + 1)).toNat + A000007 (A016116 n).toNat
+
+end
+
+end A219403.P18057787105330262608
+
+/-! ## A219403.P14534568615952968954
+
+`A222248(A219451(n+1))^A022166(A018843(n))`
+-/
+
+namespace A219403.P14534568615952968954
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A222248 (A219451 (n + 1)).toNat : ℚ) ^ (A022166 (A018843 n).toNat : ℤ)
+
+end
+
+end A219403.P14534568615952968954
+
+/-! ## A219403.P11937195121432561185
+
+`A018851(A219451(n+1)²)`
+-/
+
+namespace A219403.P11937195121432561185
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 (A219451 (n + 1) ^ 2).toNat
+
+end
+
+end A219403.P11937195121432561185
+
+/-! ## A219403.P15523215950502034505
+
+`A003987(C(A219451(n+1)+1, 2))`
+-/
+
+namespace A219403.P15523215950502034505
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003987 (Nat.choose (A219451 (n + 1) + 1).toNat 2)
+
+end
+
+end A219403.P15523215950502034505
+
+/-!
 # A219404: Unmatched value maps: number of n X n binary arrays indicating the locations of corresponding elements not equal to any horizontal or antidiagonal neighbor in a random 0..2 n X n array.
 
 The programs for A219404, there is no canonical definition to state claims against.
@@ -2399,6 +2480,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A219450.P10780315154947072966
+
+/-!
+# A219451: T(n,k)=Unchanging value maps: number of nXk binary arrays indicating the locations of corresponding elements unequal to no king-move neighbor in a random 0..2 nXk array.
+
+The programs for A219451, there is no canonical definition to state claims against.
+-/
+
+/-! ## A219451.P15652751460706206556
+
+`A222248(A219403(n+1)%A360628(2*n+5))`
+-/
+
+namespace A219451.P15652751460706206556
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222248 (Int.tmod (A219403 (n + 1)) (A360628 (2 * n + 5))).toNat
+
+end
+
+end A219451.P15652751460706206556
+
+/-! ## A219451.P7548978879039098165
+
+`A222248(A219403(n+1))+A000007(A016116(n))`
+-/
+
+namespace A219451.P7548978879039098165
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222248 (A219403 (n + 1)).toNat + A000007 (A016116 n).toNat
+
+end
+
+end A219451.P7548978879039098165
+
+/-! ## A219451.P10713266079317745890
+
+`A222248(A219403(n+1))+A000038(A110506(n))`
+-/
+
+namespace A219451.P10713266079317745890
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222248 (A219403 (n + 1)).toNat + A000038 (A110506 n).toNat
+
+end
+
+end A219451.P10713266079317745890
+
+/-! ## A219451.P188804115699086666
+
+`A222248(A219403(n+1))%A359912(2*(n+2))`
+-/
+
+namespace A219451.P188804115699086666
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A222248 (A219403 (n + 1)).toNat) (A359912 (2 * (n + 2)))
+
+end
+
+end A219451.P188804115699086666
 
 /-!
 # A219453: Number of n X n arrays of the minimum value of corresponding elements and their horizontal, vertical, diagonal or antidiagonal neighbors in a random, but sorted with lexicographically nondecreasing rows and columns, 0..3 n X n array.

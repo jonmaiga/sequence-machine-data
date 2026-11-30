@@ -47,7 +47,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 
 set_option linter.unusedSimpArgs false
@@ -3973,6 +3972,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A012897.P16532822109228008429
+
+/-!
+# A012898: Expansion of e.g.f.: sech(sin(x)+log(x+1))=1-4/2!*x^2+6/3!*x^3+69/4!*x^4-330/5!*x^5...
+
+The programs for A012898, there is no canonical definition to state claims against.
+-/
+
+/-! ## A012898.P1470737185432410562
+
+`A013080(n*A146800(n+1))`
+-/
+
+namespace A012898.P1470737185432410562
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A013080 ((n : ℤ) * A146800 (n + 1)).toNat
+
+end
+
+end A012898.P1470737185432410562
+
+/-! ## A012898.P14669299845155702659
+
+`A125005(A100845(n))+A013080(n)`
+-/
+
+namespace A012898.P14669299845155702659
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125005 (A100845 n).toNat + A013080 n
+
+end
+
+end A012898.P14669299845155702659
 
 /-!
 # A012899: E.g.f.: exp(arcsin(x)+log(x+1)).

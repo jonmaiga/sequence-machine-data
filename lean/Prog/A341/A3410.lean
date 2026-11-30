@@ -3113,6 +3113,162 @@ end
 end A341033.P9494316983529642735
 
 /-!
+# A341035: a(n) is the smallest positive integer such that n+a(n) contains the string n-a(n), in both forward and reverse directions, as a substring. If no such number exists then a(n) = -1.
+
+The programs for A341035, there is no canonical definition to state claims against.
+-/
+
+/-! ## A341035.P7934962737835099148
+
+`A341034(A243835(n)+n+1)`
+-/
+
+namespace A341035.P7934962737835099148
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341034 (A243835 n + (n : ℤ) + 1).toNat
+
+end
+
+end A341035.P7934962737835099148
+
+/-! ## A341035.P11667595529299599037
+
+`A341034(n+1)%A066085(n+1)`
+-/
+
+namespace A341035.P11667595529299599037
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A341034 (n + 1)) (A066085 (n + 1))
+
+end
+
+end A341035.P11667595529299599037
+
+/-! ## A341035.P11327633683363734322
+
+`A341034(1+n)%A007088(A055235(n))`
+-/
+
+namespace A341035.P11327633683363734322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A341034 (1 + n)) (A007088 (A055235 n).toNat)
+
+end
+
+end A341035.P11327633683363734322
+
+/-! ## A341035.P908683779933858808
+
+`A341034(n+1)+A000122(A013658(n+1))`
+-/
+
+namespace A341035.P908683779933858808
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341034 (n + 1) + A000122 (A013658 (n + 1)).toNat
+
+end
+
+end A341035.P908683779933858808
+
+/-! ## A341035.P15429889209813765789
+
+`A341034(n+1)+A174903(A045536(n+1))`
+-/
+
+namespace A341035.P15429889209813765789
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341034 (n + 1) + A174903 (A045536 (n + 1)).toNat
+
+end
+
+end A341035.P15429889209813765789
+
+/-! ## A341035.P12771639022678184841
+
+`A057427(A341050(3*(n+1)))*A341034(n+1)`
+-/
+
+namespace A341035.P12771639022678184841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A341050 (3 * (n + 1))).toNat * A341034 (n + 1)
+
+end
+
+end A341035.P12771639022678184841
+
+/-! ## A341035.P2817609503404658867
+
+`A010051(A039950(3*n+4))*A341034(n+1)`
+-/
+
+namespace A341035.P2817609503404658867
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010051 (A039950 (3 * n + 4)).toNat * A341034 (n + 1)
+
+end
+
+end A341035.P2817609503404658867
+
+/-! ## A341035.P16783278491661406474
+
+`A341034(n+1)+A000007(A345924(n+1))`
+-/
+
+namespace A341035.P16783278491661406474
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341034 (n + 1) + A000007 (A345924 (n + 1)).toNat
+
+end
+
+end A341035.P16783278491661406474
+
+/-! ## A341035.P12269571032795984955
+
+`A341034(n+1)+A010874(A350233(n+1))`
+-/
+
+namespace A341035.P12269571032795984955
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341034 (n + 1) + A010874 (A350233 (n + 1)).toNat
+
+end
+
+end A341035.P12269571032795984955
+
+/-! ## A341035.P9654695608661586142
+
+`A341034(n+1)+A000007(A368532(n+4))`
+-/
+
+namespace A341035.P9654695608661586142
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341034 (n + 1) + A000007 (A368532 (n + 4)).toNat
+
+end
+
+end A341035.P9654695608661586142
+
+/-!
 # A341036: a(n) = Sum_{k=1..n} gcd(k,n)^(k-2).
 
 The programs for A341036, the canonical program `A341036.P14461572912841404430` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A341036 has offset 1).

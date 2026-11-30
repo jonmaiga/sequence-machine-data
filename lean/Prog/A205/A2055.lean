@@ -50,6 +50,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -5679,6 +5680,87 @@ end
 end A205561.P6273503679937867368
 
 /-!
+# A205562: Least positive integer j such that n divides (2k)!-(2j)!, where k, as in A205561, is the least number for which there is such a j.
+
+The programs for A205562, there is no canonical definition to state claims against.
+-/
+
+/-! ## A205562.P7639615216941243190
+
+`(A205561(n+1)-1)%A104867(n+1)`
+-/
+
+namespace A205562.P7639615216941243190
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A205561 (n + 1) - 1) (A104867 (n + 1))
+
+end
+
+end A205562.P7639615216941243190
+
+/-! ## A205562.P6557256686235486377
+
+`A205561(n+1)-A000265(A011782(n))`
+-/
+
+namespace A205562.P6557256686235486377
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A205561 (n + 1) - A000265 (A011782 n).toNat
+
+end
+
+end A205562.P6557256686235486377
+
+/-! ## A205562.P18354156984688523796
+
+`A205561(n+1)-A003415(A053999(n))`
+-/
+
+namespace A205562.P18354156984688523796
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A205561 (n + 1) - A003415 (A053999 n).toNat
+
+end
+
+end A205562.P18354156984688523796
+
+/-! ## A205562.P8721718381086966760
+
+`A205561(n+1)-A010054(A050534(n))`
+-/
+
+namespace A205562.P8721718381086966760
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A205561 (n + 1) - A010054 (A050534 n).toNat
+
+end
+
+end A205562.P8721718381086966760
+
+/-! ## A205562.P98181238033725805
+
+`A205561(n+1)-A139434(A354797(n))`
+-/
+
+namespace A205562.P98181238033725805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A205561 (n + 1) - A139434 (A354797 n).toNat
+
+end
+
+end A205562.P98181238033725805
+
+/-!
 # A205563: Least positive integer k such that n divides 2k!-2j! for some j in [1,k-1].
 
 The programs for A205563, there is no canonical definition to state claims against.
@@ -7162,6 +7244,34 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A205580.P5654372132156279118
+
+/-!
+# A205581: Primes p whose smallest positive primitive root (mod p) is not squarefree.
+
+The programs for A205581, there is no canonical definition to state claims against.
+-/
+
+/-! ## A205581.P5185538871156605323
+
+`A125746(∪[A061325(n+1), A061330(n+1)])`
+-/
+
+namespace A205581.P5185538871156605323
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061325 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061330 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A125746 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A205581.P5185538871156605323
 
 /-!
 # A205582: Number of (n+1)X(n+1) 0..2 arrays with no 2X2 subblock having the same number of equal edges as its horizontal or vertical neighbors, and new values 0..2 introduced in row major order.

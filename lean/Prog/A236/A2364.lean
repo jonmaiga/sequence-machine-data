@@ -100,6 +100,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -1021,6 +1022,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A236411.P17726768875529953285
+
+/-!
+# A236412: a(n) = |{0 < k < n: m = phi(k)/2 + phi(n-k)/8 is an integer with p(m)^2 + q(m)^2 prime}|, where phi(.) is Euler's totient, p(.) is the partition function (A000041) and q(.) is the strict partition function (A000009).
+
+The programs for A236412, there is no canonical definition to state claims against.
+-/
+
+/-! ## A236412.P8333909856946056336
+
+`A236263(n+1)%A329574(3*n+1)`
+-/
+
+namespace A236412.P8333909856946056336
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A236263 (n + 1)) (A329574 (3 * n + 1))
+
+end
+
+end A236412.P8333909856946056336
+
+/-! ## A236412.P17538203073923455396
+
+`A349797(A274843(n))+A236263(n+1)`
+-/
+
+namespace A236412.P17538203073923455396
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A349797 (A274843 n).toNat + A236263 (n + 1)
+
+end
+
+end A236412.P17538203073923455396
+
+/-! ## A236412.P565976454342882634
+
+`A236263(n+1)*A318983(A118185(n))`
+-/
+
+namespace A236412.P565976454342882634
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236263 (n + 1) * A318983 (A118185 n).toNat
+
+end
+
+end A236412.P565976454342882634
+
+/-! ## A236412.P4848922926470832389
+
+`A236263(n+1)^A331569(A331569(n))`
+-/
+
+namespace A236412.P4848922926470832389
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A236263 (n + 1) : ℚ) ^ (A331569 (A331569 n).toNat : ℤ)
+
+end
+
+end A236412.P4848922926470832389
+
+/-! ## A236412.P14480649961445908107
+
+`A236263(n+1)%A017439(A006128(n))`
+-/
+
+namespace A236412.P14480649961445908107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A236263 (n + 1)) (A017439 (A006128 n).toNat)
+
+end
+
+end A236412.P14480649961445908107
 
 /-!
 # A236413: Positive integers m with p(m)^2 + q(m)^2 prime, where p(.) is the partition function (A000041) and q(.) is the strict partition function (A000009).
@@ -7481,6 +7563,162 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A236478.P2352812449408248685
+
+/-!
+# A236480: a(n) = |{0 < k < n-2: p = 2*phi(k) + phi(n-k)/2 + 1, prime(p) + 2 and prime(prime(p)) + 2 are all prime}|, where phi(.) is Euler's totient function.
+
+The programs for A236480, there is no canonical definition to state claims against.
+-/
+
+/-! ## A236480.P1460180623681708778
+
+`A236508(n+1)+C(2, A229311(n+1))`
+-/
+
+namespace A236480.P1460180623681708778
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236508 (n + 1) + (Nat.choose 2 (A229311 (n + 1)).toNat : ℤ)
+
+end
+
+end A236480.P1460180623681708778
+
+/-! ## A236480.P6895632070228503721
+
+`A236508(1+n)+A000007(A272397(n))`
+-/
+
+namespace A236480.P6895632070228503721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236508 (1 + n) + A000007 (A272397 n).toNat
+
+end
+
+end A236480.P6895632070228503721
+
+/-! ## A236480.P926831631635862386
+
+`A236508(n+1)+A000007(A181824(n+1))`
+-/
+
+namespace A236480.P926831631635862386
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236508 (n + 1) + A000007 (A181824 (n + 1)).toNat
+
+end
+
+end A236480.P926831631635862386
+
+/-! ## A236480.P9053958437664866065
+
+`A236508(n+1)+A000007(A303800(n+1))`
+-/
+
+namespace A236480.P9053958437664866065
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236508 (n + 1) + A000007 (A303800 (n + 1)).toNat
+
+end
+
+end A236480.P9053958437664866065
+
+/-! ## A236480.P841276211974902265
+
+`A236508(n+1)-A185012(A278239(n+1))`
+-/
+
+namespace A236480.P841276211974902265
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236508 (n + 1) - A185012 (A278239 (n + 1)).toNat
+
+end
+
+end A236480.P841276211974902265
+
+/-! ## A236480.P14052040894412243360
+
+`A064372(A163963(n+1))*A236508(n+1)`
+-/
+
+namespace A236480.P14052040894412243360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064372 (A163963 (n + 1)).toNat * A236508 (n + 1)
+
+end
+
+end A236480.P14052040894412243360
+
+/-! ## A236480.P18135752565212632152
+
+`A236508(n+1)%A016885(A003586(n+1))`
+-/
+
+namespace A236480.P18135752565212632152
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A236508 (n + 1)) (A016885 (A003586 (n + 1)).toNat)
+
+end
+
+end A236480.P18135752565212632152
+
+/-! ## A236480.P15598400043839038845
+
+`A007318(A239086(n+2)-n)*A236508(n+1)`
+-/
+
+namespace A236480.P15598400043839038845
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 (A239086 (n + 2) - (n : ℤ)).toNat * A236508 (n + 1)
+
+end
+
+end A236480.P15598400043839038845
+
+/-! ## A236480.P2955487971952999079
+
+`A236508(A239086(n+2)-n+1)+A236508(n+1)`
+-/
+
+namespace A236480.P2955487971952999079
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236508 (A239086 (n + 2) - (n : ℤ) + 1).toNat + A236508 (n + 1)
+
+end
+
+end A236480.P2955487971952999079
+
+/-! ## A236480.P8755763368762614398
+
+`A236508(n+1)+A000007(A343389(n+1))`
+-/
+
+namespace A236480.P8755763368762614398
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A236508 (n + 1) + A000007 (A343389 (n + 1)).toNat
+
+end
+
+end A236480.P8755763368762614398
 
 /-!
 # A236481: Primes p with p + 2, prime(p) + 2 and prime(prime(p)) + 2 all prime.

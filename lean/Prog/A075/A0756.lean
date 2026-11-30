@@ -555,6 +555,27 @@ end
 end A075614.P6668928715877776965
 
 /-!
+# A075617: Rearrangement of natural numbers so that starting with a(n) the concatenation of n numbers gives a composite number.
+
+The programs for A075617, there is no canonical definition to state claims against.
+-/
+
+/-! ## A075617.P16905843195158538240
+
+`A077172(n+3)-2%A077174(n+6)`
+-/
+
+namespace A075617.P16905843195158538240
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077172 (n + 3) - Int.tmod 2 (A077174 (n + 6))
+
+end
+
+end A075617.P16905843195158538240
+
+/-!
 # A075618: Rearrangement of natural numbers so that starting with a(n) the concatenation of n numbers is divisible by n. Choose the smallest number that has not already appeared if there is a choice.
 
 The programs for A075618, there is no canonical definition to state claims against.

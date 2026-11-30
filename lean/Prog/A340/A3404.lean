@@ -20,6 +20,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
@@ -1085,6 +1086,132 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A340425.P4634562828697246192
+
+/-!
+# A340426: Triangle read by rows: T(n,k) = A000203(n-k+1)*A002865(k-1), 1 <= k <= n.
+
+The programs for A340426, there is no canonical definition to state claims against.
+-/
+
+/-! ## A340426.P13001695819419662413
+
+`A340583((A114327(n)+1+n)%A145283(n+1))`
+-/
+
+namespace A340426.P13001695819419662413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340583 (Int.tmod (A114327 n + 1 + (n : ℤ)) (A145283 (n + 1))).toNat
+
+end
+
+end A340426.P13001695819419662413
+
+/-! ## A340426.P5251070407799447470
+
+`A158388(A013609(n))*A340583(A038722(n+1))`
+-/
+
+namespace A340426.P5251070407799447470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A013609 n).toNat * A340583 (A038722 (n + 1)).toNat
+
+end
+
+end A340426.P5251070407799447470
+
+/-! ## A340426.P1090490726687470032
+
+`A158388(A075648(n+1))*A340583(A038722(n+1))`
+-/
+
+namespace A340426.P1090490726687470032
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A075648 (n + 1)).toNat * A340583 (A038722 (n + 1)).toNat
+
+end
+
+end A340426.P1090490726687470032
+
+/-! ## A340426.P16308241167864817004
+
+`A158388(A237600(n+8))*A340583(A038722(n+1))`
+-/
+
+namespace A340426.P16308241167864817004
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A237600 (n + 8)).toNat * A340583 (A038722 (n + 1)).toNat
+
+end
+
+end A340426.P16308241167864817004
+
+/-! ## A340426.P499815198844688287
+
+`A158388(A000009(n))*A340583(A038722(n+1))`
+-/
+
+namespace A340426.P499815198844688287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A000009 n).toNat * A340583 (A038722 (n + 1)).toNat
+
+end
+
+end A340426.P499815198844688287
+
+/-! ## A340426.P15852815671447871299
+
+`A158388(A108917(n+8))*A340583(A038722(n+1))`
+-/
+
+namespace A340426.P15852815671447871299
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A108917 (n + 8)).toNat * A340583 (A038722 (n + 1)).toNat
+
+end
+
+end A340426.P15852815671447871299
+
+/-! ## A340426.P16260211605381890014
+
+`A340583(A038722(n+1))%A007088(A276086(n+1))`
+-/
+
+namespace A340426.P16260211605381890014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A340583 (A038722 (n + 1)).toNat) (A007088 (A276086 (n + 1)).toNat)
+
+end
+
+end A340426.P16260211605381890014
+
+/-! ## A340426.P369617224944269222
+
+`A040755(A229312(n+1))*A340583(A038722(n+1))`
+-/
+
+namespace A340426.P369617224944269222
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040755 (A229312 (n + 1)).toNat * A340583 (A038722 (n + 1)).toNat
+
+end
+
+end A340426.P369617224944269222
 
 /-!
 # A340427: Square array T(n,k), n >= 1, k >= 1, read by antidiagonals, where T(n,k) = 4^(2*(n-1)*(k-1)) * Product_{a=1..n-1} Product_{b=1..k-1} (1 - sin(a*Pi/(2*n))^2 * sin(b*Pi/(2*k))^2).

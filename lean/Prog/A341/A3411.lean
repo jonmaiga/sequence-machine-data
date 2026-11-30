@@ -3188,6 +3188,27 @@ end
 end A341146.P12009956378481808964
 
 /-!
+# A341148: Triangle read by rows: T(n,k) is number of cubes in the k-th vertical slice of the polycube called "tower" described in A221529 where n is the longest side of its base, 1 <= k <= n.
+
+The programs for A341148, there is no canonical definition to state claims against.
+-/
+
+/-! ## A341148.P14616016553929977798
+
+`A172471(A191449(n+1))%A242999(n+1)`
+-/
+
+namespace A341148.P14616016553929977798
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A172471 (A191449 (n + 1)).toNat) (A242999 (n + 1))
+
+end
+
+end A341148.P14616016553929977798
+
+/-!
 # A341150: Triangle read by rows, lower triangle of the all-zeros matrix modified step by step with T(0,0) = 1, then at each step, if T(n,k) has changed in previous step, increase T(n+k,k) and T(3n+1-2k,2n+1-k) by 1.
 
 The programs for A341150, there is no canonical definition to state claims against.

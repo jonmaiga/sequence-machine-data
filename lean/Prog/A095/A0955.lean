@@ -530,6 +530,87 @@ end
 end A095523.P2202109760579519881
 
 /-!
+# A095525: a(n) = 66 written in base 13 - n.
+
+The programs for A095525, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095525.P292851085638648245
+
+`(A095527(n)-1)%A095573(n)`
+-/
+
+namespace A095525.P292851085638648245
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A095527 n - 1) (A095573 n)
+
+end
+
+end A095525.P292851085638648245
+
+/-! ## A095525.P17940897967353038171
+
+`A095527(n)-A339974(n+1)²%4`
+-/
+
+namespace A095525.P17940897967353038171
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095527 n - Int.tmod (A339974 (n + 1) ^ 2) 4
+
+end
+
+end A095525.P17940897967353038171
+
+/-! ## A095525.P8975583153592978179
+
+`A095527(n)+A057428(A095505(n))`
+-/
+
+namespace A095525.P8975583153592978179
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095527 n + A057428 (A095505 n).toNat
+
+end
+
+end A095525.P8975583153592978179
+
+/-! ## A095525.P3646971341445525292
+
+`A095527(n)+A057428(A095537(n))`
+-/
+
+namespace A095525.P3646971341445525292
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095527 n + A057428 (A095537 n).toNat
+
+end
+
+end A095525.P3646971341445525292
+
+/-! ## A095525.P18418040954770868498
+
+`A095527(n)+A057428(A095539(n))`
+-/
+
+namespace A095525.P18418040954770868498
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095527 n + A057428 (A095539 n).toNat
+
+end
+
+end A095525.P18418040954770868498
+
+/-!
 # A095527: a(n) = 67 written in base 13 - n.
 
 The programs for A095527, there is no canonical definition to state claims against.
@@ -1245,6 +1326,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A095563.P7437367142041846317
+
+/-!
+# A095565: a(n) = 86 written in base 14 - n.
+
+The programs for A095565, there is no canonical definition to state claims against.
+-/
+
+/-! ## A095565.P239485300318231613
+
+`A000027(A095563(n)+1)`
+-/
+
+namespace A095565.P239485300318231613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A095563 n + 1).toNat
+
+end
+
+end A095565.P239485300318231613
+
+/-! ## A095565.P14667737101509041378
+
+`A095563(A062279(n))+1`
+-/
+
+namespace A095565.P14667737101509041378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095563 (A062279 n).toNat + 1
+
+end
+
+end A095565.P14667737101509041378
+
+/-! ## A095565.P10988838352094427510
+
+`A095563(A084383(n))+1`
+-/
+
+namespace A095565.P10988838352094427510
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095563 (A084383 n).toNat + 1
+
+end
+
+end A095565.P10988838352094427510
+
+/-! ## A095565.P1026173687099800627
+
+`A095563(A130571(n))+1`
+-/
+
+namespace A095565.P1026173687099800627
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095563 (A130571 n).toNat + 1
+
+end
+
+end A095565.P1026173687099800627
+
+/-! ## A095565.P18181577671210311382
+
+`A095563(A130576(n))+1`
+-/
+
+namespace A095565.P18181577671210311382
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A095563 (A130576 n).toNat + 1
+
+end
+
+end A095565.P18181577671210311382
 
 /-!
 # A095567: a(n) = 87 written in base 10 - n.

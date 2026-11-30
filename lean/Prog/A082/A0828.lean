@@ -8057,6 +8057,27 @@ end
 end A082889.P14312627813585816368
 
 /-!
+# A082890: Primes p such that (r-p)/log(p) > 5, where r is the next prime after p.
+
+The programs for A082890, there is no canonical definition to state claims against.
+-/
+
+/-! ## A082890.P2027553524674582105
+
+`A082889(2*n+5)^(C(A051626(n+2)^n+1, 3)+1)`
+-/
+
+namespace A082890.P2027553524674582105
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082889 (2 * n + 5) ^ (Nat.choose (A051626 (n + 2) ^ n + 1).toNat 3 + 1)
+
+end
+
+end A082890.P2027553524674582105
+
+/-!
 # A082891: Smallest prime p such that q = (r-p)/log(p) > n, where r is the next prime after p.
 
 The programs for A082891, there is no canonical definition to state claims against.

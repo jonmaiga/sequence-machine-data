@@ -72,6 +72,7 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B006.C002
 import Seq.B007.C001
@@ -5449,7 +5450,7 @@ end A253273.P6029790709339530340
 /-!
 # A253274: Exponent of the highest power of 2 dividing A007497(n).
 
-The programs for A253274, the canonical program `A253274.P17911130447505616928` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A253274 has offset 1).
+The programs for A253274, the canonical program `A253274.P17911130447505616928` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A253274 has offset 1).
 
 The definition of A253274 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5458,7 +5459,7 @@ The definition of A253274 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A007814(A007497(n+1))`
 
-The canonical program, it is in `Seq.B005.C001`.
+The canonical program, it is in `Seq.B005.C002`.
 -/
 
 namespace A253274

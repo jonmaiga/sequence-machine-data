@@ -4104,6 +4104,87 @@ end
 end A066737.P3918992848736496530
 
 /-!
+# A066738: Primes that are concatenations of nonprime numbers.
+
+The programs for A066738, there is no canonical definition to state claims against.
+-/
+
+/-! ## A066738.P9242429898163096076
+
+`A278799(n+1)%A034820(n)`
+-/
+
+namespace A066738.P9242429898163096076
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A278799 (n + 1)) (A034820 n)
+
+end
+
+end A066738.P9242429898163096076
+
+/-! ## A066738.P15023185471484372901
+
+`or(A057211(A032810(n+1)), A278799(n+1))`
+-/
+
+namespace A066738.P15023185471484372901
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A057211 (A032810 (n + 1)).toNat) (A278799 (n + 1))
+
+end
+
+end A066738.P15023185471484372901
+
+/-! ## A066738.P11811372423071864793
+
+`A278799(n+1)+A188510(A325038(2*(n+1)))`
+-/
+
+namespace A066738.P11811372423071864793
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278799 (n + 1) + A188510 (A325038 (2 * (n + 1))).toNat
+
+end
+
+end A066738.P11811372423071864793
+
+/-! ## A066738.P10832815985726306750
+
+`and(A278799(n+1), A359085(n+1))`
+-/
+
+namespace A066738.P10832815985726306750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A278799 (n + 1)) (A359085 (n + 1))
+
+end
+
+end A066738.P10832815985726306750
+
+/-! ## A066738.P13275216970926464809
+
+`A278799(n+1)*A278817(A000290(2*n))`
+-/
+
+namespace A066738.P13275216970926464809
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A278799 (n + 1) * A278817 (A000290 (2 * n)).toNat
+
+end
+
+end A066738.P13275216970926464809
+
+/-!
 # A066739: Number of representations of n as a sum of products of positive integers. 1 is not allowed as a factor, unless it is the only factor. Representations which differ only in the order of terms or factors are considered equivalent.
 
 The programs for A066739, there is no canonical definition to state claims against.

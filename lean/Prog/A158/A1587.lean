@@ -12130,6 +12130,90 @@ theorem P1033087042621150220.correct : P1033087042621150220.Spec := by
 end A158776
 
 /-!
+# A158777: Irregular array T(n,k), read by rows: row n is the polynomial expansion in t of p(x,t) = exp(t*x)/(1 - x/t - t^4 * x^4) with weighting factors t^n*n!.
+
+The programs for A158777, there is no canonical definition to state claims against.
+-/
+
+/-! ## A158777.P6799595231638965577
+
+`A050336(A078562(n+1))*A138108(n)`
+-/
+
+namespace A158777.P6799595231638965577
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A050336 (A078562 (n + 1)).toNat * A138108 n
+
+end
+
+end A158777.P6799595231638965577
+
+/-! ## A158777.P12329711148034551103
+
+`lcm(A138108(n), A140185(A000040(n+1)))`
+-/
+
+namespace A158777.P12329711148034551103
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A138108 n) (A140185 (A000040 (n + 1)).toNat)
+
+end
+
+end A158777.P12329711148034551103
+
+/-! ## A158777.P1506936260072262936
+
+`A138108(n)*A215788(A215788(2*(n+1)))`
+-/
+
+namespace A158777.P1506936260072262936
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138108 n * A215788 (A215788 (2 * (n + 1))).toNat
+
+end
+
+end A158777.P1506936260072262936
+
+/-! ## A158777.P8950551134234561662
+
+`A138108(n)%A244018(A286603(3*n+1))`
+-/
+
+namespace A158777.P8950551134234561662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A138108 n) (A244018 (A286603 (3 * n + 1)).toNat)
+
+end
+
+end A158777.P8950551134234561662
+
+/-! ## A158777.P14664455443866599973
+
+`A138108(n)%record[A025419(n+1)]`
+-/
+
+namespace A158777.P14664455443866599973
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025419 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A138108 n) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A158777.P14664455443866599973
+
+/-!
 # A158778: G.f.: (1+3*x+12*x^2+48*x^3)/(1-x-256*x^4).
 
 The programs for A158778, the canonical program `A158778.P7483961355174037019` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A158778 has offset 0).

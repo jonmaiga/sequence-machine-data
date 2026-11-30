@@ -75,7 +75,6 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -3098,6 +3097,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A258242.P10970256506603318178
+
+/-!
+# A258246: Number of steps from n to 0, where allowable steps are x -> [x/Pi] if x = is in A022844 (the Beatty sequence for Pi) and x -> [Pi*x] otherwise, where [ ] = floor.
+
+The programs for A258246, there is no canonical definition to state claims against.
+-/
+
+/-! ## A258246.P16016925252083948208
+
+`(A053828(A033033(n+1))-1)%p?[A102363(n)]`
+-/
+
+namespace A258246.P16016925252083948208
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A102363 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A053828 (A033033 (n + 1)).toNat - 1) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A258246.P16016925252083948208
+
+/-! ## A258246.P7897149759682731315
+
+`(A053828(A033033(n+1))-1)*A001222(A095086(2*n+1))`
+-/
+
+namespace A258246.P7897149759682731315
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A053828 (A033033 (n + 1)).toNat - 1) * A001222 (A095086 (2 * n + 1)).toNat
+
+end
+
+end A258246.P7897149759682731315
+
+/-! ## A258246.P9108525027560467938
+
+`A053828(A033033(n+1))-A325355(A259678(n+1))`
+-/
+
+namespace A258246.P9108525027560467938
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053828 (A033033 (n + 1)).toNat - A325355 (A259678 (n + 1)).toNat
+
+end
+
+end A258246.P9108525027560467938
 
 /-!
 # A258248: Number of steps from n to 0, where allowable steps are x -> [x/r] if x = is in A022842 (the Beatty sequence for sqrt(8)) and x -> [r*x] otherwise, where r = sqrt(8) and [ ] = floor.
@@ -7418,6 +7471,33 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A258296.P13637443609250917105
+
+/-!
+# A258298: Number of partitions of n*(n+1)*(n+2)/6 into parts that are at most n.
+
+The programs for A258298, there is no canonical definition to state claims against.
+-/
+
+/-! ## A258298.P15161744216614988318
+
+`A028310(A097356(∑[∑[n]]))`
+-/
+
+namespace A258298.P15161744216614988318
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A097356 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A258298.P15161744216614988318
 
 /-!
 # A258299: Number of partitions of n*(n-1)*(n-2) into parts that are at most n.

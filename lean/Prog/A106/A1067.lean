@@ -59,6 +59,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -102,7 +103,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -12513,6 +12513,27 @@ end
 end A106764.P487043298326909983
 
 /-!
+# A106768: Primes with digit sum = 32.
+
+The programs for A106768, there is no canonical definition to state claims against.
+-/
+
+/-! ## A106768.P2512412970992296384
+
+`A018800(A285228(n+3))`
+-/
+
+namespace A106768.P2512412970992296384
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018800 (A285228 (n + 3)).toNat
+
+end
+
+end A106768.P2512412970992296384
+
+/-!
 # A106770: Primes with digit sum = 35.
 
 The programs for A106770, the canonical program `A106770.P17983658334318701957` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A106770 has offset 1).
@@ -13013,6 +13034,102 @@ theorem P8052172695526036501.correct : P8052172695526036501.Spec := by
   simp only [A106793]
 
 end A106793
+
+/-!
+# A106795: Fixed point of the morphism 1 -> 1,1,1,1,1,1,2,2,2,3; 2 -> 2,2,3,1,1,1,1; 3 -> 3,1,1,1,2,2, starting with a(0) = 1.
+
+The programs for A106795, there is no canonical definition to state claims against.
+-/
+
+/-! ## A106795.P15395633877159408291
+
+`gcd(A320757(n+1)!, ∏{digits}[n, A029113(#)])`
+-/
+
+namespace A106795.P15395633877159408291
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (Nat.factorial (A320757 (n + 1)).toNat : ℤ) ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A029113 x).prod
+
+end
+
+end A106795.P15395633877159408291
+
+/-! ## A106795.P13136618985789855379
+
+`A000038(A350630(n+1))+∏{digits}[n, A029113(#)]`
+-/
+
+namespace A106795.P13136618985789855379
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A350630 (n + 1)).toNat + ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A029113 x).prod
+
+end
+
+end A106795.P13136618985789855379
+
+/-! ## A106795.P8456941509118595848
+
+`∏{digits}[n, A029113(#)]*A001511(A068487(n+1))`
+-/
+
+namespace A106795.P8456941509118595848
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A029113 x).prod * A001511 (A068487 (n + 1)).toNat
+
+end
+
+end A106795.P8456941509118595848
+
+/-! ## A106795.P11446875838868217880
+
+`∏{digits}[n, A029113(#)]*A204162(A143205(n+1))`
+-/
+
+namespace A106795.P11446875838868217880
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A029113 x).prod * A204162 (A143205 (n + 1)).toNat
+
+end
+
+end A106795.P11446875838868217880
+
+/-! ## A106795.P2256697627378581169
+
+`A007318(A060839(n+1)!)*∏{digits}[n, A029113(#)]`
+-/
+
+namespace A106795.P2256697627378581169
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 (Nat.factorial (A060839 (n + 1)).toNat) * ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => A029113 x).prod
+
+end
+
+end A106795.P2256697627378581169
 
 /-!
 # A106796: Fixed point of the morphism 1 -> 1,1,2; 2 -> 3; 3 -> 1,4; 4 -> 1, starting with a(0) = 1.

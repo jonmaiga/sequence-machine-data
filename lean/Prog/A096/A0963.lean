@@ -102,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -6381,6 +6382,102 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A096361.P16056695184358544066
+
+/-!
+# A096362: Order in which prime factors first occur in the Lucas sequence.
+
+The programs for A096362, there is no canonical definition to state claims against.
+-/
+
+/-! ## A096362.P1273643654677056310
+
+`p?[A016240(n)*A058036(n)]`
+-/
+
+namespace A096362.P1273643654677056310
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016240 n * A058036 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A096362.P1273643654677056310
+
+/-! ## A096362.P9419503346641983029
+
+`p?[A058036(n)-A181340(n+1)]`
+-/
+
+namespace A096362.P9419503346641983029
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058036 n - A181340 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A096362.P9419503346641983029
+
+/-! ## A096362.P9303520249751679880
+
+`p?[A058036(n)*A059196(n+1)]`
+-/
+
+namespace A096362.P9303520249751679880
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058036 n * A059196 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A096362.P9303520249751679880
+
+/-! ## A096362.P2683125444588683439
+
+`p?[A058036(n)]%A058052(n+2)`
+-/
+
+namespace A096362.P2683125444588683439
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A058036 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)) (A058052 (n + 2))
+
+end
+
+end A096362.P2683125444588683439
+
+/-! ## A096362.P6764930627622948920
+
+`p?[A058036(n)%A000203(A022112(n))]`
+-/
+
+namespace A096362.P6764930627622948920
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A058036 n) (A000203 (A022112 n).toNat)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A096362.P6764930627622948920
 
 /-!
 # A096363: Length of repeating cycle of the final n digits in the Fibonacci sequence.

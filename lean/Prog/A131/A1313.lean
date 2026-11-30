@@ -14598,6 +14598,27 @@ end
 end A131389.P5827114981393825908
 
 /-!
+# A131390: Conjectured permutation of the positive integers; inverse of conjectured permutation A131388.
+
+The programs for A131390, there is no canonical definition to state claims against.
+-/
+
+/-! ## A131390.P2497117941600476987
+
+`A131395(A077168(n))`
+-/
+
+namespace A131390.P2497117941600476987
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A131395 (A077168 n).toNat
+
+end
+
+end A131390.P2497117941600476987
+
+/-!
 # A131391: Positions of positive integers in A131389, minus 1.
 
 The programs for A131391, there is no canonical definition to state claims against.

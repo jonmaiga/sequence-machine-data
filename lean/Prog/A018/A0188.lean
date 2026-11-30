@@ -97,7 +97,6 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -9085,6 +9084,57 @@ end
 end A018893.P17144892371543150695
 
 /-!
+# A018894: Numbers k such that sigma(k)/phi(k) sets a new record.
+
+The programs for A018894, there is no canonical definition to state claims against.
+-/
+
+/-! ## A018894.P17000532574203625000
+
+`A126098(A160544(n+1))+A000007(A159288(n))`
+-/
+
+namespace A018894.P17000532574203625000
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126098 (A160544 (n + 1)).toNat + A000007 (A159288 n).toNat
+
+end
+
+end A018894.P17000532574203625000
+
+/-! ## A018894.P13691813900342561354
+
+`A126098(A160544(n+1))+A000007(A252139(n+1))`
+-/
+
+namespace A018894.P13691813900342561354
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126098 (A160544 (n + 1)).toNat + A000007 (A252139 (n + 1)).toNat
+
+end
+
+end A018894.P13691813900342561354
+
+/-! ## A018894.P847579402149615013
+
+`A126098(A160544(n+1))+A000007(A126098(n+1))`
+-/
+
+namespace A018894.P847579402149615013
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126098 (A160544 (n + 1)).toNat + A000007 (A126098 (n + 1)).toNat
+
+end
+
+end A018894.P847579402149615013
+
+/-!
 # A018896: a(n) = ( a(n-1)*a(n-7) + a(n-4)^2 ) / a(n-8); a(0) = ... = a(7) = 1.
 
 The programs for A018896, the canonical program `A018896.P10692014710542095976` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018896 has offset 0).
@@ -9201,6 +9251,30 @@ def P7514960429229110409.Spec : Prop :=
   ∀ n, P7514960429229110409.a n = (A018896 n : ℚ)
 
 end A018896
+
+/-!
+# A018898: Theta series of 14-dimensional lattice of det 3^7 and minimal norm 2.
+
+The programs for A018898, there is no canonical definition to state claims against.
+-/
+
+/-! ## A018898.P9618910358941319694
+
+`A004048(∑{digits}[n, #])`
+-/
+
+namespace A018898.P9618910358941319694
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004048 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A018898.P9618910358941319694
 
 /-!
 # A018899: Smallest positive integer not representable as the sum of at most n distinct numbers of form 2^a*3^b.

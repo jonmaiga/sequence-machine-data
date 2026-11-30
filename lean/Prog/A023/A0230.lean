@@ -28,6 +28,7 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
+import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
@@ -50,6 +51,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C000
@@ -60,6 +62,7 @@ import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -5684,6 +5687,168 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A023048.P16718249690945663923
+
+/-!
+# A023051: Numbers that are the sum of two positive cubes in at least four ways (all solutions).
+
+The programs for A023051, there is no canonical definition to state claims against.
+-/
+
+/-! ## A023051.P12092698056819927325
+
+`A007318(∑[n])*A345865(n+1)`
+-/
+
+namespace A023051.P12092698056819927325
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 (∑ j ∈ Finset.range (n + 1), f1 j) * A345865 (n + 1)
+
+end
+
+end A023051.P12092698056819927325
+
+/-! ## A023051.P4479439340924959844
+
+`A345865(n+1)+A292262(A000960(n+3))`
+-/
+
+namespace A023051.P4479439340924959844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345865 (n + 1) + A292262 (A000960 (n + 3)).toNat
+
+end
+
+end A023051.P4479439340924959844
+
+/-! ## A023051.P5254640044269187998
+
+`A107711(∑[n])*A345865(n+1)`
+-/
+
+namespace A023051.P5254640044269187998
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A107711 (∑ j ∈ Finset.range (n + 1), f1 j) * A345865 (n + 1)
+
+end
+
+end A023051.P5254640044269187998
+
+/-! ## A023051.P5869177370705566915
+
+`A345865(n+1)%A345865(A183874(n+1))`
+-/
+
+namespace A023051.P5869177370705566915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A345865 (n + 1)) (A345865 (A183874 (n + 1)).toNat)
+
+end
+
+end A023051.P5869177370705566915
+
+/-! ## A023051.P9347543136334187375
+
+`A001222(A004139(A034856(n+1)))*A345865(n+1)`
+-/
+
+namespace A023051.P9347543136334187375
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A004139 (A034856 (n + 1)).toNat).toNat * A345865 (n + 1)
+
+end
+
+end A023051.P9347543136334187375
+
+/-! ## A023051.P13080735901274430190
+
+`A345865(n+1)+A304571(A000217(A007401(n+1)))`
+-/
+
+namespace A023051.P13080735901274430190
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345865 (n + 1) + A304571 (A000217 (A007401 (n + 1)).toNat).toNat
+
+end
+
+end A023051.P13080735901274430190
+
+/-! ## A023051.P4210367025978789296
+
+`A001222(A004139(A163511(n)))*A345865(n+1)`
+-/
+
+namespace A023051.P4210367025978789296
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A004139 (A163511 n).toNat).toNat * A345865 (n + 1)
+
+end
+
+end A023051.P4210367025978789296
+
+/-! ## A023051.P9471541129794078703
+
+`A345865(n+1)+A292262(A048058(n))`
+-/
+
+namespace A023051.P9471541129794078703
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345865 (n + 1) + A292262 (A048058 n).toNat
+
+end
+
+end A023051.P9471541129794078703
+
+/-! ## A023051.P15494125415134143225
+
+`A345865(n+1)+A023917(A000960(n+1))`
+-/
+
+namespace A023051.P15494125415134143225
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345865 (n + 1) + A023917 (A000960 (n + 1)).toNat
+
+end
+
+end A023051.P15494125415134143225
+
+/-! ## A023051.P1949194003824237199
+
+`A000120(A130321(n))*A345865(n+1)`
+-/
+
+namespace A023051.P1949194003824237199
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000120 (A130321 n).toNat * A345865 (n + 1)
+
+end
+
+end A023051.P1949194003824237199
 
 /-!
 # A023052: Perfect Digital Invariants: numbers that are the sum of some fixed power of their digits.

@@ -99,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5325,30 +5326,29 @@ end A213971.P6184905152080099079
 /-!
 # A213972: List of imprimitive words over the alphabet {1,2}.
 
-The programs for A213972, there is no canonical definition to state claims against.
+The programs for A213972, the canonical program `A213972.P5176232075261778965` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213972 has offset 1).
+
+The definition of A213972 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 159 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A213972.P5176232075261778965
 
 `∩[A007931(n+1), A239018(n+1)]`
+
+The canonical program, it is in `Seq.B009.C000`.
 -/
 
-namespace A213972.P5176232075261778965
-noncomputable section
+namespace A213972
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007931 (n + 1)
+/-- `∩[A007931(n+1), A239018(n+1)]` -/
+def P5176232075261778965.Spec : Prop :=
+  ∀ n, (P5176232075261778965.a n : ℤ) = A213972 (n + 1)
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239018 (n + 1)
+theorem P5176232075261778965.correct : P5176232075261778965.Spec := by
+  intro n
+  simp only [A213972, Nat.add_sub_cancel]
 
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A213972.P5176232075261778965
+end A213972
 
 /-! ## A213972.P18168441617099713490
 
@@ -5372,6 +5372,14 @@ end
 
 end A213972.P18168441617099713490
 
+namespace A213972
+
+/-- `∩[A085184(n+1), A239018(n+1)]` -/
+def P18168441617099713490.Spec : Prop :=
+  ∀ n, (P18168441617099713490.a n : ℤ) = A213972 (n + 1)
+
+end A213972
+
 /-! ## A213972.P122437527447987006
 
 `∩[A239018(n+1), A007089(n)]`
@@ -5393,6 +5401,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A213972.P122437527447987006
+
+namespace A213972
+
+/-- `∩[A239018(n+1), A007089(n)]` -/
+def P122437527447987006.Spec : Prop :=
+  ∀ n, (P122437527447987006.a n : ℤ) = A213972 (n + 1)
+
+end A213972
 
 /-! ## A213972.P1923780662385580390
 
@@ -5416,6 +5432,14 @@ end
 
 end A213972.P1923780662385580390
 
+namespace A213972
+
+/-- `∩[A239018(n+1), A344939(n)]` -/
+def P1923780662385580390.Spec : Prop :=
+  ∀ n, (P1923780662385580390.a n : ℤ) = A213972 (n + 1)
+
+end A213972
+
 /-! ## A213972.P2734029791186796272
 
 `∩[A007931(n+1), A239019(n+1)]`
@@ -5437,6 +5461,14 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A213972.P2734029791186796272
+
+namespace A213972
+
+/-- `∩[A007931(n+1), A239019(n+1)]` -/
+def P2734029791186796272.Spec : Prop :=
+  ∀ n, (P2734029791186796272.a n : ℤ) = A213972 (n + 1)
+
+end A213972
 
 /-!
 # A213973: List of imprimitive words over the alphabet {1,3}.

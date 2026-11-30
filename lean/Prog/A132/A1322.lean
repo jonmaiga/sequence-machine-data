@@ -93,6 +93,7 @@ import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
+import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
@@ -17774,6 +17775,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A132283.P8772958243782092073
+
+/-!
+# A132284: Interspersion associated with A132283, by antidiagonals.
+
+The programs for A132284, there is no canonical definition to state claims against.
+-/
+
+/-! ## A132284.P2612003100921414930
+
+`A194977(A194969(n+1))%p?[A000025(n)]`
+-/
+
+namespace A132284.P2612003100921414930
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000025 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A194977 (A194969 (n + 1)).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A132284.P2612003100921414930
+
+/-! ## A132284.P17372089032208280561
+
+`A000265(2^n)*A194977(A194969(n+1))`
+-/
+
+namespace A132284.P17372089032208280561
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (2 ^ n) * A194977 (A194969 (n + 1)).toNat
+
+end
+
+end A132284.P17372089032208280561
+
+/-! ## A132284.P7999718185674492160
+
+`A194977(A194969(n+1)%A078859(n+1))`
+-/
+
+namespace A132284.P7999718185674492160
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A194977 (Int.tmod (A194969 (n + 1)) (A078859 (n + 1))).toNat
+
+end
+
+end A132284.P7999718185674492160
+
+/-! ## A132284.P5618387703414852046
+
+`A001222(A127874(n+1))*A194977(A194969(n+1))`
+-/
+
+namespace A132284.P5618387703414852046
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A127874 (n + 1)).toNat * A194977 (A194969 (n + 1)).toNat
+
+end
+
+end A132284.P5618387703414852046
 
 /-!
 # A132285: Odd palindromes with an even number of digits.

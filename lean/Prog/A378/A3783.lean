@@ -5362,6 +5362,87 @@ def P12285653181104196249.Spec : Prop :=
 end A378380
 
 /-!
+# A378381: Lexicographically earliest sequence such that each set of terms enclosed by two equal values, including the endpoints, contains a distinct number of elements.
+
+The programs for A378381, there is no canonical definition to state claims against.
+-/
+
+/-! ## A378381.P5369694172989377063
+
+`A336472(A005117(n+1))%A134563(2*(n+1))`
+-/
+
+namespace A378381.P5369694172989377063
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A336472 (A005117 (n + 1)).toNat) (A134563 (2 * (n + 1)))
+
+end
+
+end A378381.P5369694172989377063
+
+/-! ## A378381.P1840033622429397000
+
+`A336472(A005117(n+1)%A333284(2*(n+1)))`
+-/
+
+namespace A378381.P1840033622429397000
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336472 (Int.tmod (A005117 (n + 1)) (A333284 (2 * (n + 1)))).toNat
+
+end
+
+end A378381.P1840033622429397000
+
+/-! ## A378381.P6076437545711797347
+
+`A336472(A005117(n+1))*A336472(A000079(n))`
+-/
+
+namespace A378381.P6076437545711797347
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336472 (A005117 (n + 1)).toNat * A336472 (A000079 n).toNat
+
+end
+
+end A378381.P6076437545711797347
+
+/-! ## A378381.P10779793915795441793
+
+`A336472(A005117(n+1)%A151913(n+1))`
+-/
+
+namespace A378381.P10779793915795441793
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336472 (Int.tmod (A005117 (n + 1)) (A151913 (n + 1))).toNat
+
+end
+
+end A378381.P10779793915795441793
+
+/-! ## A378381.P3039396103285066615
+
+`A336472(A005117(n+1)*A011782(n))`
+-/
+
+namespace A378381.P3039396103285066615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A336472 (A005117 (n + 1) * A011782 n).toNat
+
+end
+
+end A378381.P3039396103285066615
+
+/-!
 # A378382: Number of maximal chains in the poset of compositions with weight <= n and parts of size <= 2, ordered by A covers B iff A_i >= B_{i+k} for all i in B and some k >= 0.
 
 The programs for A378382, there is no canonical definition to state claims against.

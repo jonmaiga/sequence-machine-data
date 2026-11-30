@@ -92,6 +92,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 
@@ -2917,6 +2918,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A216734.P8316469559074338442
+
+/-!
+# A216735: Primes p such that x^8 = -2 has no solution mod p.
+
+The programs for A216735, there is no canonical definition to state claims against.
+-/
+
+/-! ## A216735.P11939880216069991387
+
+`A084318(A216739(n+1))`
+-/
+
+namespace A216735.P11939880216069991387
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A084318 (A216739 (n + 1)).toNat
+
+end
+
+end A216735.P11939880216069991387
+
+/-! ## A216735.P15786483366803427373
+
+`A216739(n+1)%A216498(n+1)`
+-/
+
+namespace A216735.P15786483366803427373
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A216739 (n + 1)) (A216498 (n + 1))
+
+end
+
+end A216735.P15786483366803427373
+
+/-! ## A216735.P11074105689624395286
+
+`A216739(n+1)+A010894(ceil((n+1)/∏{p}[n+1, (n+1)/#]))`
+-/
+
+namespace A216735.P11074105689624395286
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216739 (n + 1) + A010894 (⌈(n + 1 : ℚ) / (∏ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))⌉.toNat + 21)
+
+end
+
+end A216735.P11074105689624395286
+
+/-! ## A216735.P2498505252388947453
+
+`A216739(n+1)+A025469(A084938(n))`
+-/
+
+namespace A216735.P2498505252388947453
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A216739 (n + 1) + A025469 (A084938 n).toNat
+
+end
+
+end A216735.P2498505252388947453
+
+/-! ## A216735.P17200625516481784151
+
+`A216739(n+1)%A386637(A003105(n))`
+-/
+
+namespace A216735.P17200625516481784151
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A216739 (n + 1)) (A386637 (A003105 n).toNat)
+
+end
+
+end A216735.P17200625516481784151
 
 /-!
 # A216736: Primes p such that x^10 = -2 has no solution mod p.

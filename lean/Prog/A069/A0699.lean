@@ -5166,6 +5166,57 @@ end
 end A069918.P6545226007838312730
 
 /-!
+# A069919: Squares which repeat with at least two full periods when written in base 10.
+
+The programs for A069919, there is no canonical definition to state claims against.
+-/
+
+/-! ## A069919.P17180789317052696616
+
+`A116502(n+1)+A000007(A025181(n+3))`
+-/
+
+namespace A069919.P17180789317052696616
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116502 (n + 1) + A000007 (A025181 (n + 3)).toNat
+
+end
+
+end A069919.P17180789317052696616
+
+/-! ## A069919.P6478822504200603644
+
+`A116502(n+1)+A000007(A026956(n))`
+-/
+
+namespace A069919.P6478822504200603644
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116502 (n + 1) + A000007 (A026956 n).toNat
+
+end
+
+end A069919.P6478822504200603644
+
+/-! ## A069919.P12823212742437052945
+
+`A116502(n+1)+A000007(A289431(n))`
+-/
+
+namespace A069919.P12823212742437052945
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A116502 (n + 1) + A000007 (A289431 n).toNat
+
+end
+
+end A069919.P12823212742437052945
+
+/-!
 # A069921: Define C(n) by the recursion C(0) = 1 + I where I^2 = -1, C(n+1) = 1/(1+C(n)); then a(n) = (-1)^n/Im(C(n)) where Im(z) is the imaginary part of the complex number z.
 
 The programs for A069921, the canonical program `A069921.P17876201462096095852` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A069921 has offset 0).

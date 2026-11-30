@@ -2219,6 +2219,42 @@ end
 end A148339.P4361117695306125802
 
 /-!
+# A148340: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, -1, 1), (-1, 0, -1), (0, 1, 1), (1, 0, -1)}.
+
+The programs for A148340, there is no canonical definition to state claims against.
+-/
+
+/-! ## A148340.P4525188667531218688
+
+`A000027(A148341(n))`
+-/
+
+namespace A148340.P4525188667531218688
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A148341 n).toNat
+
+end
+
+end A148340.P4525188667531218688
+
+/-! ## A148340.P6522002391898512656
+
+`A148341(A055648(n))`
+-/
+
+namespace A148340.P6522002391898512656
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A148341 (A055648 n).toNat
+
+end
+
+end A148340.P6522002391898512656
+
+/-!
 # A148342: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, -1, 1), (-1, 0, 0), (0, 1, 1), (1, 0, -1)}.
 
 The programs for A148342, there is no canonical definition to state claims against.
@@ -2253,6 +2289,78 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A148342.P17387335110767408135
+
+/-!
+# A148344: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 0, 0), (-1, 1, -1), (0, 1, 1), (1, -1, 0)}.
+
+The programs for A148344, there is no canonical definition to state claims against.
+-/
+
+/-! ## A148344.P7540273386428725707
+
+`A000027(A148345(n))`
+-/
+
+namespace A148344.P7540273386428725707
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A148345 n).toNat
+
+end
+
+end A148344.P7540273386428725707
+
+/-! ## A148344.P591765651267740180
+
+`A148345(A055648(n))`
+-/
+
+namespace A148344.P591765651267740180
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A148345 (A055648 n).toNat
+
+end
+
+end A148344.P591765651267740180
+
+/-!
+# A148346: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 0, 1), (-1, 1, -1), (0, 1, 1), (1, -1, 0)}.
+
+The programs for A148346, there is no canonical definition to state claims against.
+-/
+
+/-! ## A148346.P1720124158037112192
+
+`A000027(A148347(n))`
+-/
+
+namespace A148346.P1720124158037112192
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A148347 n).toNat
+
+end
+
+end A148346.P1720124158037112192
+
+/-! ## A148346.P7217226552922449584
+
+`A148347(A055648(n))`
+-/
+
+namespace A148346.P7217226552922449584
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A148347 (A055648 n).toNat
+
+end
+
+end A148346.P7217226552922449584
 
 /-!
 # A148348: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 1, -1), (1, -1, 0), (1, -1, 1), (1, 0, 1)}.
@@ -3283,6 +3391,135 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A148368.P3029350239880797472
+
+/-!
+# A148369: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 1, -1), (-1, 1, 0), (0, 1, 1), (1, -1, 0)}.
+
+The programs for A148369, there is no canonical definition to state claims against.
+-/
+
+/-! ## A148369.P6894766300933062005
+
+`∏{e}[3^n, A148370(#)]`
+-/
+
+namespace A148369.P6894766300933062005
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n), A148370 (Nat.factorization (f1 n) p)
+
+end
+
+end A148369.P6894766300933062005
+
+/-! ## A148369.P2645010929144301280
+
+`A000027(A148370(n))`
+-/
+
+namespace A148369.P2645010929144301280
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A148370 n).toNat
+
+end
+
+end A148369.P2645010929144301280
+
+/-! ## A148369.P14331408634649490601
+
+`A148370(A163352(∑[n]))`
+-/
+
+namespace A148369.P14331408634649490601
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A148370 (A163352 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A148369.P14331408634649490601
+
+/-!
+# A148371: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, -1, 1), (-1, 1, 1), (0, 1, 1), (1, 0, -1)}.
+
+The programs for A148371, there is no canonical definition to state claims against.
+-/
+
+/-! ## A148371.P15031388850236673952
+
+`A148372(A073789(n))`
+-/
+
+namespace A148371.P15031388850236673952
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A148372 (A073789 n).toNat
+
+end
+
+end A148371.P15031388850236673952
+
+/-! ## A148371.P15257521905304011953
+
+`A255408(A148372(n))`
+-/
+
+namespace A148371.P15257521905304011953
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255408 (A148372 n).toNat
+
+end
+
+end A148371.P15257521905304011953
+
+/-!
+# A148372: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 1, -1), (-1, 1, 1), (0, 1, 1), (1, -1, 0)}.
+
+The programs for A148372, there is no canonical definition to state claims against.
+-/
+
+/-! ## A148372.P3510279437515881729
+
+`A000027(A148373(n))`
+-/
+
+namespace A148372.P3510279437515881729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A148373 n).toNat
+
+end
+
+end A148372.P3510279437515881729
+
+/-! ## A148372.P13281596300175193664
+
+`A148373(A055648(n))`
+-/
+
+namespace A148372.P13281596300175193664
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A148373 (A055648 n).toNat
+
+end
+
+end A148372.P13281596300175193664
 
 /-!
 # A148374: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, -1, 1), (-1, 0, 1), (0, 0, 1), (1, 1, -1)}.

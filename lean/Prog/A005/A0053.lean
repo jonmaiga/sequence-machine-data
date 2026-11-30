@@ -16519,6 +16519,94 @@ end
 end A005387.P10130972994118946785
 
 /-!
+# A005388: Number of degree-n permutations of order a power of 2.
+
+The programs for A005388, there is no canonical definition to state claims against.
+-/
+
+/-! ## A005388.P12424473196989329187
+
+`A053503(n)%A269287(comp[∑[n]])`
+-/
+
+namespace A005388.P12424473196989329187
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A053503 n) (A269287 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n))
+
+end
+
+end A005388.P12424473196989329187
+
+/-! ## A005388.P5928894922543040512
+
+`A053503(round(sqrt(n²+1)))%A269327(n+1)`
+-/
+
+namespace A005388.P5928894922543040512
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A053503 (SequenceMachineLib.roundAway (Real.sqrt (n ^ 2 + 1 : ℝ))).toNat) (A269327 (n + 1))
+
+end
+
+end A005388.P5928894922543040512
+
+/-! ## A005388.P12106481576176632287
+
+`C(A053503(n), A053501(A000006(n+1)))`
+-/
+
+namespace A005388.P12106481576176632287
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.choose (A053503 n).toNat (A053501 (A000006 (n + 1)).toNat).toNat
+
+end
+
+end A005388.P12106481576176632287
+
+/-! ## A005388.P9787774397611639805
+
+`A001221(A000043(n+1))*A053503(n)`
+-/
+
+namespace A005388.P9787774397611639805
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A000043 (n + 1)).toNat * A053503 n
+
+end
+
+end A005388.P9787774397611639805
+
+/-! ## A005388.P16380524293236525512
+
+`A053498(n)%A123277(n)²`
+-/
+
+namespace A005388.P16380524293236525512
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A053498 n) (A123277 (n + 34) ^ 2)
+
+end
+
+end A005388.P16380524293236525512
+
+/-!
 # A005389: Number of Hamiltonian circuits on 2n times 4 rectangle.
 
 The programs for A005389, the canonical program `A005389.P15386601127605430269` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A005389 has offset 1).

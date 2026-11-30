@@ -34,6 +34,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
@@ -4335,6 +4336,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A380272.P13780011609697563745
+
+/-!
+# A380273: Irregular table T(n, k), n >= 0, k = 1..A380272(n), read by rows; the n-th row lists the integers m in 0..n such that the nonadjacent forms for m-n and m can be added without carries.
+
+The programs for A380273, there is no canonical definition to state claims against.
+-/
+
+/-! ## A380273.P3783845834011290496
+
+`A363930(n)+A000007(A157726(n))`
+-/
+
+namespace A380273.P3783845834011290496
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A363930 n + A000007 (A157726 n).toNat
+
+end
+
+end A380273.P3783845834011290496
+
+/-! ## A380273.P1892880025796152212
+
+`A363930(n)%A317303(A136343(n))`
+-/
+
+namespace A380273.P1892880025796152212
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A363930 n) (A317303 (A136343 n).toNat)
+
+end
+
+end A380273.P1892880025796152212
+
+/-! ## A380273.P15436707213809251988
+
+`A105586(abs(A236191(n)))*A363930(n)`
+-/
+
+namespace A380273.P15436707213809251988
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105586 |A236191 n|.toNat * A363930 n
+
+end
+
+end A380273.P15436707213809251988
+
+/-! ## A380273.P16699147610812202091
+
+`A266314(A048247(n)²)*A363930(n)`
+-/
+
+namespace A380273.P16699147610812202091
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A266314 (A048247 n ^ 2).toNat * A363930 n
+
+end
+
+end A380273.P16699147610812202091
+
+/-! ## A380273.P7364514785157538568
+
+`A105586(A103609(2*n))*A363930(n)`
+-/
+
+namespace A380273.P7364514785157538568
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A105586 (A103609 (2 * n)).toNat * A363930 n
+
+end
+
+end A380273.P7364514785157538568
 
 /-!
 # A380274: Sum of cubes of coefficients of q in the q-factorials.

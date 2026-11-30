@@ -6170,6 +6170,78 @@ end
 end A138553.P17261072214554542215
 
 /-!
+# A138554: Minimal value of sum k_i when sum (k_i)^2 = n.
+
+The programs for A138554, there is no canonical definition to state claims against.
+-/
+
+/-! ## A138554.P9735842975711302489
+
+`A007953(A055016(n)^A304042(n))`
+-/
+
+namespace A138554.P9735842975711302489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007953 (SequenceMachineLib.roundAway ((A055016 n : ℚ) ^ (A304042 n : ℤ))).toNat
+
+end
+
+end A138554.P9735842975711302489
+
+/-! ## A138554.P15366834998442755011
+
+`A326746(A055016(n)^A304042(n))`
+-/
+
+namespace A138554.P15366834998442755011
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A326746 (SequenceMachineLib.roundAway ((A055016 n : ℚ) ^ (A304042 n : ℤ))).toNat
+
+end
+
+end A138554.P15366834998442755011
+
+/-! ## A138554.P2970095779485717367
+
+`∑{digits}[A259372(n), #]%A014418(A270181(n))`
+-/
+
+namespace A138554.P2970095779485717367
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A259372 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod ((((SequenceMachineLib.digits10 (f1 n).natAbs).map fun (x : ℕ) => x).sum : ℕ) : ℤ) (A014418 (A270181 n).toNat)
+
+end
+
+end A138554.P2970095779485717367
+
+/-! ## A138554.P3498752216203889092
+
+`A000038(∑[A000040(n+1)]+1)-A064877(n)+n`
+-/
+
+namespace A138554.P3498752216203889092
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000040 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (∑ j ∈ Finset.range (n + 1), f1 j + 1).toNat - A064877 n + (n : ℤ)
+
+end
+
+end A138554.P3498752216203889092
+
+/-!
 # A138557: Expansion of eta(q)^2 * eta(q^4)^2 * eta(q^10)^7 / (eta(q^2)^3 * eta(q^5)^2 * eta(q^20)^2) in powers of q.
 
 The programs for A138557, the canonical program `A138557.P2808803708478524220` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A138557 has offset 1).

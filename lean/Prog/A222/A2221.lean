@@ -50,10 +50,11 @@ import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C004
 import Seq.B002.C007
 import Seq.B003.C001
-import Seq.B003.C002
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C000
@@ -3975,6 +3976,87 @@ end
 end A222153.P10936669560381111478
 
 /-!
+# A222154: Numbers m such that there are at least 3 distinct triples (k, k+m, k+2m) of squares.
+
+The programs for A222154, there is no canonical definition to state claims against.
+-/
+
+/-! ## A222154.P4747661283483482496
+
+`gcd(4, A226858(n+4))*A177021(n+1)`
+-/
+
+namespace A222154.P4747661283483482496
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Int.gcd 4 (A226858 (n + 4)) : ℤ) * A177021 (n + 1)
+
+end
+
+end A222154.P4747661283483482496
+
+/-! ## A222154.P10577941596055178604
+
+`A174571(A051642(n))*A177021(n+1)`
+-/
+
+namespace A222154.P10577941596055178604
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174571 (A051642 n).toNat * A177021 (n + 1)
+
+end
+
+end A222154.P10577941596055178604
+
+/-! ## A222154.P8966767421991400693
+
+`A174571(A146360(n+1))*A177021(n+1)`
+-/
+
+namespace A222154.P8966767421991400693
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174571 (A146360 (n + 1)).toNat * A177021 (n + 1)
+
+end
+
+end A222154.P8966767421991400693
+
+/-! ## A222154.P3484582748883309560
+
+`A174571(A255207(n+1))*A177021(n+1)`
+-/
+
+namespace A222154.P3484582748883309560
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A174571 (A255207 (n + 1)).toNat * A177021 (n + 1)
+
+end
+
+end A222154.P3484582748883309560
+
+/-! ## A222154.P3649859661877102477
+
+`A107279(A024365(n+1))²*A177021(n+1)`
+-/
+
+namespace A222154.P3649859661877102477
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A107279 (A024365 (n + 1)).toNat ^ 2 * A177021 (n + 1)
+
+end
+
+end A222154.P3649859661877102477
+
+/-!
 # A222156: Number of n X 4 arrays with each row a permutation of 1..4 having at least as many downsteps as the preceding row, with rows in lexicographically nondecreasing order.
 
 The programs for A222156, there is no canonical definition to state claims against.
@@ -6175,6 +6257,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222184.P12314836742669151225
+
+/-!
+# A222185: Least prime q with q^(p-1) == 1 (mod p^2), where p = A222184(n).
+
+The programs for A222185, there is no canonical definition to state claims against.
+-/
+
+/-! ## A222185.P8984351105140467489
+
+`A250206(A222184(n+1)*A352884(n+1))`
+-/
+
+namespace A222185.P8984351105140467489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250206 (A222184 (n + 1) * A352884 (n + 1)).toNat
+
+end
+
+end A222185.P8984351105140467489
+
+/-! ## A222185.P8108819582842171322
+
+`A001222(A105269(n+1))*A250206(2*A222184(n+1))`
+-/
+
+namespace A222185.P8108819582842171322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A105269 (n + 1)).toNat * A250206 (2 * A222184 (n + 1)).toNat
+
+end
+
+end A222185.P8108819582842171322
 
 /-!
 # A222187: Number of toroidal n X 2 binary arrays, allowing rotation and/or reflection of the rows and/or the columns.

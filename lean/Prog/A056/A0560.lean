@@ -104,7 +104,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -8988,6 +8988,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A056062.P11539426932571119733
+
+/-!
+# A056063: Coefficients in power series of autocorrelation function of a spin s=1/2 particle in Heisenberg chain at infinite temperature.
+
+The programs for A056063, there is no canonical definition to state claims against.
+-/
+
+/-! ## A056063.P1016945067343393840
+
+`A245092(A304073(n+2)+A245114(n))`
+-/
+
+namespace A056063.P1016945067343393840
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245092 (A304073 (n + 2) + A245114 n).toNat
+
+end
+
+end A056063.P1016945067343393840
 
 /-!
 # A056064: The Kubelsky sequence: Jack Benny's reported age, sampled annually.

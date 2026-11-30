@@ -83,6 +83,7 @@ import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
+import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
@@ -4931,6 +4932,12 @@ namespace A341346
 /-- `((A003961(n+1+n+1-1)+1)/2)%3` -/
 def P5788273646476821717.Spec : Prop :=
   ∀ n, P5788273646476821717.a n = A341346 (n + 1)
+
+theorem P5788273646476821717.correct : P5788273646476821717.Spec := by
+  intro n
+  simp only [A341346, Nat.add_sub_cancel, A341346.P5788273646476821717.a, A341346.P16101358028309292209.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A048673, A048673.P12408119014961415605.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A341346
 

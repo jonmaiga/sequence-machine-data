@@ -87,6 +87,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -3471,6 +3472,162 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238133.P9462147573085453137
+
+/-!
+# A238134: Number of primes p < n with q = floor((n-p)/4) and prime(q) - q + 1 both prime.
+
+The programs for A238134, there is no canonical definition to state claims against.
+-/
+
+/-! ## A238134.P9803401779195834099
+
+`A238701(n+1)%A119840(n+1)`
+-/
+
+namespace A238134.P9803401779195834099
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A238701 (n + 1)) (A119840 (n + 1))
+
+end
+
+end A238134.P9803401779195834099
+
+/-! ## A238134.P14692750573643982949
+
+`A238701(A000142(n+1)/A000142(n))`
+-/
+
+namespace A238134.P14692750573643982949
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238701 (SequenceMachineLib.roundAway ((A000142 (n + 1) : ℚ) / (A000142 n : ℚ))).toNat
+
+end
+
+end A238134.P14692750573643982949
+
+/-! ## A238134.P15858215152573794097
+
+`A238701(1+n)%A000040(A008000(n))`
+-/
+
+namespace A238134.P15858215152573794097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A238701 (1 + n)) (A000040 (A008000 n).toNat)
+
+end
+
+end A238134.P15858215152573794097
+
+/-! ## A238134.P12576670200063321976
+
+`lcm(A087960(A238121(n)), A238701(n+1))`
+-/
+
+namespace A238134.P12576670200063321976
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A087960 (A238121 n).toNat) (A238701 (n + 1))
+
+end
+
+end A238134.P12576670200063321976
+
+/-! ## A238134.P11234295261916757631
+
+`A238701(n+1)+A000007(A036048(n+1))`
+-/
+
+namespace A238134.P11234295261916757631
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238701 (n + 1) + A000007 (A036048 (n + 1)).toNat
+
+end
+
+end A238134.P11234295261916757631
+
+/-! ## A238134.P15229242856949545343
+
+`A238701(n+1)+A000038(A175965(n+1))`
+-/
+
+namespace A238134.P15229242856949545343
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238701 (n + 1) + A000038 (A175965 (n + 1)).toNat
+
+end
+
+end A238134.P15229242856949545343
+
+/-! ## A238134.P5215267808174100396
+
+`A238701(n+1)+A010054(A001105(n+2))`
+-/
+
+namespace A238134.P5215267808174100396
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238701 (n + 1) + A010054 (A001105 (n + 2)).toNat
+
+end
+
+end A238134.P5215267808174100396
+
+/-! ## A238134.P10332405919738475977
+
+`A059897(A001844(n+4))*A238701(n+1)`
+-/
+
+namespace A238134.P10332405919738475977
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059897 (A001844 (n + 4)).toNat * A238701 (n + 1)
+
+end
+
+end A238134.P10332405919738475977
+
+/-! ## A238134.P14118315476129244096
+
+`A238701(n+1)%A261046(n)`
+-/
+
+namespace A238134.P14118315476129244096
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A238701 (n + 1)) (A261046 n)
+
+end
+
+end A238134.P14118315476129244096
+
+/-! ## A238134.P12603279550414831749
+
+`A238701(n+1)%A000664(n)`
+-/
+
+namespace A238134.P12603279550414831749
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A238701 (n + 1)) (A000664 n)
+
+end
+
+end A238134.P12603279550414831749
 
 /-!
 # A238136: Primes p such that p^4-p^3+1 and p^4-p^3-1 are also primes.

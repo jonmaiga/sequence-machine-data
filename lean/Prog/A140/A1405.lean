@@ -10625,6 +10625,87 @@ end
 end A140552.P7163427572667920200
 
 /-!
+# A140553: Primes p such that neither p - 210 nor p + 210 is prime.
+
+The programs for A140553, there is no canonical definition to state claims against.
+-/
+
+/-! ## A140553.P6685884805178199578
+
+`A006530(A140561(n+1)*A276086(n))`
+-/
+
+namespace A140553.P6685884805178199578
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (A140561 (n + 1) * A276086 n).toNat
+
+end
+
+end A140553.P6685884805178199578
+
+/-! ## A140553.P2946257480178250380
+
+`or(A127648(A274115(n)), A140561(n+1))`
+-/
+
+namespace A140553.P2946257480178250380
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A127648 (A274115 n).toNat) (A140561 (n + 1))
+
+end
+
+end A140553.P2946257480178250380
+
+/-! ## A140553.P988327927296219657
+
+`A140561(n+1)/A140581(A093005(3*n+2))`
+-/
+
+namespace A140553.P988327927296219657
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A140561 (n + 1) : ℚ) / (A140581 (A093005 (3 * n + 2)).toNat : ℚ)
+
+end
+
+end A140553.P988327927296219657
+
+/-! ## A140553.P7156675700087098786
+
+`or(A127648(A000079(n)), A140561(n+1))`
+-/
+
+namespace A140553.P7156675700087098786
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A127648 (A000079 n).toNat) (A140561 (n + 1))
+
+end
+
+end A140553.P7156675700087098786
+
+/-! ## A140553.P5045779275448874202
+
+`A140561(n+1)+A127648(A181141(n+1))`
+-/
+
+namespace A140553.P5045779275448874202
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140561 (n + 1) + A127648 (A181141 (n + 1)).toNat
+
+end
+
+end A140553.P5045779275448874202
+
+/-!
 # A140554: First differences of A066841.
 
 The programs for A140554, the canonical program `A140554.P9451811692602631358` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A140554 has offset 1).

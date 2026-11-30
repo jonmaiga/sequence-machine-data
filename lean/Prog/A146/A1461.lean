@@ -62,6 +62,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -72,6 +73,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -6603,6 +6605,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A146180.P971925995817347669
+
+/-!
+# A146181: Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 110-111-100 pattern in any orientation.
+
+The programs for A146181, there is no canonical definition to state claims against.
+-/
+
+/-! ## A146181.P17256614620272481048
+
+`∏{p}[A146233(n+1)², #]`
+-/
+
+namespace A146181.P17256614620272481048
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A146233 (n + 1) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A146181.P17256614620272481048
+
+/-! ## A146181.P15185146359030655187
+
+`A146233(a(n-2)+n)` with `a(0)=1, a(1)=1`
+-/
+
+namespace A146181.P15185146359030655187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
+  A146233 (a (n - 2) + (n : ℤ)).toNat
+
+end
+
+end A146181.P15185146359030655187
 
 /-!
 # A146182: Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 110-111-100 pattern in any orientation.

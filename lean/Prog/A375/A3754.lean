@@ -3962,6 +3962,87 @@ end
 end A375474.P6593484791700737152
 
 /-!
+# A375478: Irregular triangle read by rows in which row n lists the iterates of the phi(x) map from n to 1, where phi(x) is Euler's totient function (A000010).
+
+The programs for A375478, there is no canonical definition to state claims against.
+-/
+
+/-! ## A375478.P4323861530321273794
+
+`A246700(n+1)%A089142(n+3)`
+-/
+
+namespace A375478.P4323861530321273794
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A246700 (n + 1)) (A089142 (n + 3))
+
+end
+
+end A375478.P4323861530321273794
+
+/-! ## A375478.P11697210237850034592
+
+`A246700(A103124(n+2)%2+n)`
+-/
+
+namespace A375478.P11697210237850034592
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246700 (Int.tmod (A103124 (n + 2)) 2 + (n : ℤ)).toNat
+
+end
+
+end A375478.P11697210237850034592
+
+/-! ## A375478.P14003648918585298582
+
+`min(A027763(n+1), A246700(n+1))`
+-/
+
+namespace A375478.P14003648918585298582
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  min (A027763 (n + 1)) (A246700 (n + 1))
+
+end
+
+end A375478.P14003648918585298582
+
+/-! ## A375478.P2165970717356883506
+
+`min(A173927(n+1), A246700(n+1))`
+-/
+
+namespace A375478.P2165970717356883506
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  min (A173927 (n + 1)) (A246700 (n + 1))
+
+end
+
+end A375478.P2165970717356883506
+
+/-! ## A375478.P12187980969140914515
+
+`A010052(floor((n/2)²)²)*A246700(n+1)`
+-/
+
+namespace A375478.P12187980969140914515
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010052 (⌊((n : ℚ) / 2) ^ 2⌋ ^ 2).toNat * A246700 (n + 1)
+
+end
+
+end A375478.P12187980969140914515
+
+/-!
 # A375482: a(n) is the number of points (k, prime(k)) at integer distance from the point (n, prime(n)) for k < n (where prime(k) denotes the k-th prime number).
 
 The programs for A375482, there is no canonical definition to state claims against.

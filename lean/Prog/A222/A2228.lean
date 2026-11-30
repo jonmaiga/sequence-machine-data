@@ -30,6 +30,7 @@ import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
@@ -3486,6 +3487,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A222852.P13640188576248798262
+
+/-!
+# A222853: T(n,k)=Number of nXk 0..2 arrays with no more than floor(nXk/2) elements equal to at least one horizontal or vertical neighbor, with new values introduced in row major 0..2 order.
+
+The programs for A222853, there is no canonical definition to state claims against.
+-/
+
+/-! ## A222853.P5613137235548531669
+
+`A234041(A197805(n+1)^A071203(n+1))`
+-/
+
+namespace A222853.P5613137235548531669
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A234041 (SequenceMachineLib.roundAway ((A197805 (n + 1) : ℚ) ^ (A071203 (n + 1) : ℤ))).toNat
+
+end
+
+end A222853.P5613137235548531669
+
+/-! ## A222853.P15881062604406852157
+
+`A234041(A197805(n+1))%A141214(A234041(n))`
+-/
+
+namespace A222853.P15881062604406852157
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A234041 (A197805 (n + 1)).toNat) (A141214 (A234041 n).toNat)
+
+end
+
+end A222853.P15881062604406852157
 
 /-!
 # A222854: Number of n X n 0..1 arrays with every row and column least squares fitting to a nonnegative slope straight line, with a single point array taken as having zero slope.

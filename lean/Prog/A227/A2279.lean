@@ -5929,6 +5929,30 @@ theorem P12248958388698070839.correct : P12248958388698070839.Spec := by
 end A227972
 
 /-!
+# A227974: Minimum composite squarefree numbers k such that p(i)+n divides k-n, for n=1, 2, 3, 4,..., where p(i) are the prime factors of k .
+
+The programs for A227974, there is no canonical definition to state claims against.
+-/
+
+/-! ## A227974.P1603945612804504583
+
+`A382484(∑[A090874(n)])`
+-/
+
+namespace A227974.P1603945612804504583
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090874 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382484 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A227974.P1603945612804504583
+
+/-!
 # A227978: a(0)=1, a(1)=2; for n>1, a(n) = n*(2^n+4)/4.
 
 The programs for A227978, the canonical program `A227978.P8745630215526480970` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A227978 has offset 0).

@@ -14947,6 +14947,57 @@ end
 end A103491.P12505793973034951690
 
 /-!
+# A103492: Multiplicative suborder of 6 (mod 2n+1) = sord(6, 2n+1).
+
+The programs for A103492, there is no canonical definition to state claims against.
+-/
+
+/-! ## A103492.P3145395429302306097
+
+`A000265(2^n)*A026741(A070681(n))`
+-/
+
+namespace A103492.P3145395429302306097
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (2 ^ n) * A026741 (A070681 n).toNat
+
+end
+
+end A103492.P3145395429302306097
+
+/-! ## A103492.P1026441541108910166
+
+`and(A000203(2^(n+1)), A026741(A070681(n)))`
+-/
+
+namespace A103492.P1026441541108910166
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A000203 (2 ^ (n + 1))) (A026741 (A070681 n).toNat)
+
+end
+
+end A103492.P1026441541108910166
+
+/-! ## A103492.P10682537300844569002
+
+`A026741(A070681(n))%A000040(A003407(n))`
+-/
+
+namespace A103492.P10682537300844569002
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A026741 (A070681 n).toNat) (A000040 (A003407 n).toNat)
+
+end
+
+end A103492.P10682537300844569002
+
+/-!
 # A103493: Multiplicative suborder of 7 (mod n) = sord(7, n).
 
 The programs for A103493, there is no canonical definition to state claims against.

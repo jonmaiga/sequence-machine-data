@@ -2656,6 +2656,27 @@ end
 end A273228.P3919586584566159360
 
 /-!
+# A273229: Squares that remain squares if you decrease them by a repunit with the same number of digits.
+
+The programs for A273229, there is no canonical definition to state claims against.
+-/
+
+/-! ## A273229.P2327518784822797774
+
+`A000027(A048611(n+1)²)`
+-/
+
+namespace A273229.P2327518784822797774
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A048611 (n + 1) ^ 2).toNat
+
+end
+
+end A273229.P2327518784822797774
+
+/-!
 # A273230: Squares that remain squares if you decrease them by 3 times a repunit with the same number of digits.
 
 The programs for A273230, there is no canonical definition to state claims against.
@@ -5252,6 +5273,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273262.P3758144478628359295
+
+/-!
+# A273263: Irregular triangle read by rows: T(n,k) is the sum of the elements of the k-th column of the difference table of the divisors of n.
+
+The programs for A273263, there is no canonical definition to state claims against.
+-/
+
+/-! ## A273263.P14860867448465889286
+
+`A274533(n+1)%A249540(n+2)`
+-/
+
+namespace A273263.P14860867448465889286
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A274533 (n + 1)) (A249540 (n + 2))
+
+end
+
+end A273263.P14860867448465889286
+
+/-! ## A273263.P2299898663483161892
+
+`or(A016018(n)%2, A274533(n+1))`
+-/
+
+namespace A273263.P2299898663483161892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (Int.tmod (A016018 n) 2) (A274533 (n + 1))
+
+end
+
+end A273263.P2299898663483161892
+
+/-! ## A273263.P8820353793428063991
+
+`A274533(n+1)+A010051(A005898(n))`
+-/
+
+namespace A273263.P8820353793428063991
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A274533 (n + 1) + A010051 (A005898 n).toNat
+
+end
+
+end A273263.P8820353793428063991
+
+/-! ## A273263.P8071337765153508873
+
+`A057427(A344607(n))*A274533(n+1)`
+-/
+
+namespace A273263.P8071337765153508873
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A344607 n).toNat * A274533 (n + 1)
+
+end
+
+end A273263.P8071337765153508873
+
+/-! ## A273263.P9896086043956128412
+
+`A274533(n+1)%A005101(A001522(n))`
+-/
+
+namespace A273263.P9896086043956128412
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A274533 (n + 1)) (A005101 (A001522 n).toNat)
+
+end
+
+end A273263.P9896086043956128412
 
 /-!
 # A273264: Volume of unit n-ball, rounded to the nearest integer.

@@ -108,6 +108,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -4964,6 +4965,27 @@ end
 end A308257.P13583350653369208775
 
 /-!
+# A308259: a(n) is equal to the sum of the factorials of the digits of a(n-1), initial term is 3.
+
+The programs for A308259, there is no canonical definition to state claims against.
+-/
+
+/-! ## A308259.P8313164370733042331
+
+`A351328(n+4)%A347612(n+3)²`
+-/
+
+namespace A308259.P8313164370733042331
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A351328 (n + 4)) (A347612 (n + 3) ^ 2)
+
+end
+
+end A308259.P8313164370733042331
+
+/-!
 # A308260: a(n) = Product_{k=1..n, gcd(n,k) = 1} prime(k).
 
 The programs for A308260, there is no canonical definition to state claims against.
@@ -5963,6 +5985,102 @@ end
 end A308271.P3043233527456231272
 
 /-!
+# A308272: G.f. A(x) satisfies: A(x) = (1 + x) * A(x^2)*A(x^3)*A(x^5)* ... *A(x^prime(k))* ...
+
+The programs for A308272, there is no canonical definition to state claims against.
+-/
+
+/-! ## A308272.P16746864853194189615
+
+`A056926(∑[A321378(2*n)]²)`
+-/
+
+namespace A308272.P16746864853194189615
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321378 (2 * n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2).toNat
+
+end
+
+end A308272.P16746864853194189615
+
+/-! ## A308272.P18220999540026728108
+
+`∑[A321378(2*n)]%A087146(n+3)`
+-/
+
+namespace A308272.P18220999540026728108
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321378 (2 * n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A087146 (n + 3))
+
+end
+
+end A308272.P18220999540026728108
+
+/-! ## A308272.P8661674288068922903
+
+`∑[A321378(2*n)]%A046255(A000124(n))`
+-/
+
+namespace A308272.P8661674288068922903
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321378 (2 * n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A046255 (A000124 n).toNat)
+
+end
+
+end A308272.P8661674288068922903
+
+/-! ## A308272.P1087938858569845010
+
+`A014963(A330191(n+1))*∑[A321378(2*n)]`
+-/
+
+namespace A308272.P1087938858569845010
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A321378 (2 * n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (A330191 (n + 1)).toNat * (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A308272.P1087938858569845010
+
+/-! ## A308272.P5653838578927717770
+
+`∑[A321378(2*n)%A384390(n+1)]`
+-/
+
+namespace A308272.P5653838578927717770
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A321378 (2 * n)) (A384390 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A308272.P5653838578927717770
+
+/-!
 # A308273: Number of lattice paths from (0,0) to (n,n) that do not go above the diagonal x=y and consist of steps (h,v) with h, v prime or one.
 
 The programs for A308273, there is no canonical definition to state claims against.
@@ -6520,6 +6638,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A308282.P10896088944969475411
+
+/-!
+# A308283: G.f. A(x) satisfies: A(x) = (1/(1 - x)) * A(x^3)*A(x^5)*A(x^7)* ... *A(x^(2*k-1))* ...
+
+The programs for A308283, there is no canonical definition to state claims against.
+-/
+
+/-! ## A308283.P7855799412499522976
+
+`A325368(A000009(n)%A200775(n+1))`
+-/
+
+namespace A308283.P7855799412499522976
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325368 (Int.tmod (A000009 n) (A200775 (n + 1))).toNat
+
+end
+
+end A308283.P7855799412499522976
+
+/-! ## A308283.P14186893603968075694
+
+`A325368(A000009(n))%A265774(n+1)`
+-/
+
+namespace A308283.P14186893603968075694
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A325368 (A000009 n).toNat) (A265774 (n + 1))
+
+end
+
+end A308283.P14186893603968075694
+
+/-! ## A308283.P5193252177086266349
+
+`A000265(A011782(n))*A325368(A000009(n))`
+-/
+
+namespace A308283.P5193252177086266349
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A011782 n).toNat * A325368 (A000009 n).toNat
+
+end
+
+end A308283.P5193252177086266349
+
+/-! ## A308283.P7795111502720410352
+
+`A325368(lcm(A000009(n), A303912(n)))`
+-/
+
+namespace A308283.P7795111502720410352
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325368 (Int.lcm (A000009 n) (A303912 n))
+
+end
+
+end A308283.P7795111502720410352
 
 /-!
 # A308285: Coefficients in q-expansion of E_2^6, where E_2 is the Eisenstein series A006352.

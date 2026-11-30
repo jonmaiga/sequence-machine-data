@@ -11762,6 +11762,27 @@ def P5447263969143706570.Spec : Prop :=
 end A069153
 
 /-!
+# A069156: A certain class of stable matchings.
+
+The programs for A069156, there is no canonical definition to state claims against.
+-/
+
+/-! ## A069156.P2196881063569518373
+
+`A357271(A043316(n+1))`
+-/
+
+namespace A069156.P2196881063569518373
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357271 (A043316 (n + 1)).toNat
+
+end
+
+end A069156.P2196881063569518373
+
+/-!
 # A069157: Number of positive divisors of n that are divisible by the smallest prime that divides n.
 
 The programs for A069157, the canonical program `A069157.P2433626944177830795` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A069157 has offset 1).

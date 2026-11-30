@@ -9161,6 +9161,27 @@ def P14778017900581407214.Spec : Prop :=
 end A193383
 
 /-!
+# A193384: Norm of coefficients in g.f. C(x) that satisfies: C(x) = 1 + x/C(I*x).
+
+The programs for A193384, there is no canonical definition to state claims against.
+-/
+
+/-! ## A193384.P7550324261885162397
+
+`A129835(gcd(A129784(n+4), A129826(n)))`
+-/
+
+namespace A193384.P7550324261885162397
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129835 (Int.gcd (A129784 (n + 4)) (A129826 n))
+
+end
+
+end A193384.P7550324261885162397
+
+/-!
 # A193385: Expansion of e.g.f. cosh( x^2/2 )/ (1-x).
 
 The programs for A193385, there is no canonical definition to state claims against.

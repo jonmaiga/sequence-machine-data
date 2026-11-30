@@ -5114,6 +5114,66 @@ end
 end A286165.P6623146407979339071
 
 /-!
+# A286166: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 161", based on the 5-celled von Neumann neighborhood.
+
+The programs for A286166, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286166.P782350728429197296
+
+`∏{e}[Δ[3^n], A286174(#)]`
+-/
+
+namespace A286166.P782350728429197296
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 ^ n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (f2 (n + 1) : ℤ) - (f2 n : ℤ)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A286174 (Nat.factorization (f1 n).natAbs p)
+
+end
+
+end A286166.P782350728429197296
+
+/-! ## A286166.P3043419011357006448
+
+`A154470(A286174(n))`
+-/
+
+namespace A286166.P3043419011357006448
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A286174 n).toNat
+
+end
+
+end A286166.P3043419011357006448
+
+/-! ## A286166.P16166927238608998670
+
+`A286174(A129601(∑[n]))`
+-/
+
+namespace A286166.P16166927238608998670
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286174 (A129601 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A286166.P16166927238608998670
+
+/-!
 # A286167: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 165", based on the 5-celled von Neumann neighborhood.
 
 The programs for A286167, there is no canonical definition to state claims against.
@@ -7059,6 +7119,63 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A286197.P17246605574857316019
+
+/-!
+# A286198: Decimal representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 173", based on the 5-celled von Neumann neighborhood.
+
+The programs for A286198, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286198.P7735287750207637000
+
+`∏{e}[3^n, A287079(#)]`
+-/
+
+namespace A286198.P7735287750207637000
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  3 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n), A287079 (Nat.factorization (f1 n) p)
+
+end
+
+end A286198.P7735287750207637000
+
+/-! ## A286198.P11473972115599384874
+
+`A004183(A287079(n))`
+-/
+
+namespace A286198.P11473972115599384874
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004183 (A287079 n).toNat
+
+end
+
+end A286198.P11473972115599384874
+
+/-! ## A286198.P18338815854384999982
+
+`A287079(A163352(∑[n]))`
+-/
+
+namespace A286198.P18338815854384999982
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A287079 (A163352 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A286198.P18338815854384999982
 
 /-!
 # A286199: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 173", based on the 5-celled von Neumann neighborhood.

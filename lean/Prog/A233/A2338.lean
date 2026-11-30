@@ -63,6 +63,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -3551,6 +3552,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A233860.P8877431887747531459
+
+/-!
+# A233861: E.g.f. satisfies: A'(x) = Product_{n>=1} (1 + A(x)^n), where A(0) = 0.
+
+The programs for A233861, there is no canonical definition to state claims against.
+-/
+
+/-! ## A233861.P781129372937594723
+
+`A000027(A206397(n+1))`
+-/
+
+namespace A233861.P781129372937594723
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A206397 (n + 1)).toNat
+
+end
+
+end A233861.P781129372937594723
+
+/-! ## A233861.P14224986454133153657
+
+`A206397(n+1)^A157272(A000332(n))`
+-/
+
+namespace A233861.P14224986454133153657
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A206397 (n + 1) : ℚ) ^ (A157272 (A000332 n).toNat : ℤ)
+
+end
+
+end A233861.P14224986454133153657
+
+/-! ## A233861.P14915125813068353213
+
+`A206397(n+1)^A080941(A102900(n))`
+-/
+
+namespace A233861.P14915125813068353213
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A206397 (n + 1) : ℚ) ^ (A080941 (A102900 n).toNat : ℤ)
+
+end
+
+end A233861.P14915125813068353213
+
+/-! ## A233861.P5691782014869413615
+
+`A206397(n+1)+A007949(A038119(n+1))`
+-/
+
+namespace A233861.P5691782014869413615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A206397 (n + 1) + A007949 (A038119 (n + 1)).toNat
+
+end
+
+end A233861.P5691782014869413615
 
 /-!
 # A233862: Prime(k), where k is such that (1 + Sum_{i=1..k} prime(i)^2) / k is an integer.

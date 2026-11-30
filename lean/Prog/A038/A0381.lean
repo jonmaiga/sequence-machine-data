@@ -110,6 +110,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -6416,6 +6417,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A038146.P7552303357074798395
+
+/-!
+# A038147: Number of polyhexes with n cells.
+
+The programs for A038147, there is no canonical definition to state claims against.
+-/
+
+/-! ## A038147.P3817739306569873330
+
+`A038145(A001104(n+1))+A000228(n+1)`
+-/
+
+namespace A038147.P3817739306569873330
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038145 (A001104 (n + 1)).toNat + A000228 (n + 1)
+
+end
+
+end A038147.P3817739306569873330
+
+/-! ## A038147.P16601695901087449511
+
+`A004151(A038145(n+1)+A000228(n+1))`
+-/
+
+namespace A038147.P16601695901087449511
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A038145 (n + 1) + A000228 (n + 1)).toNat
+
+end
+
+end A038147.P16601695901087449511
+
+/-! ## A038147.P11618134086025813758
+
+`A004719(A038145(n+1)+A000228(n+1))`
+-/
+
+namespace A038147.P11618134086025813758
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004719 (A038145 (n + 1) + A000228 (n + 1)).toNat
+
+end
+
+end A038147.P11618134086025813758
+
+/-! ## A038147.P1803686710091116632
+
+`A038145(A007602(n+1))+A000228(n+1)`
+-/
+
+namespace A038147.P1803686710091116632
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038145 (A007602 (n + 1)).toNat + A000228 (n + 1)
+
+end
+
+end A038147.P1803686710091116632
+
+/-! ## A038147.P4942322079835835438
+
+`A028310(A038145(n+1)+A000228(n+1))`
+-/
+
+namespace A038147.P4942322079835835438
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A038145 (n + 1) + A000228 (n + 1)).toNat
+
+end
+
+end A038147.P4942322079835835438
 
 /-!
 # A038148: Number of 3-infinitary divisors of n: if n = Product p(i)^r(i) and d = Product p(i)^s(i), each s(i) has a digit a <= b in its ternary expansion everywhere that the corresponding r(i) has a digit b, then d is a 3-infinitary-divisor of n.

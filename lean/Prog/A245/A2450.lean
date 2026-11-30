@@ -2462,6 +2462,87 @@ def P1568685385822322345.Spec : Prop :=
 end A245024
 
 /-!
+# A245027: Divisors of 7^12 - 1.
+
+The programs for A245027, there is no canonical definition to state claims against.
+-/
+
+/-! ## A245027.P14082851489468344011
+
+`A351870(A245030(n+1))`
+-/
+
+namespace A245027.P14082851489468344011
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351870 (A245030 (n + 1)).toNat
+
+end
+
+end A245027.P14082851489468344011
+
+/-! ## A245027.P14386843943176362293
+
+`A245030(n+1)%A109100(n+1)`
+-/
+
+namespace A245027.P14386843943176362293
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A245030 (n + 1)) (A109100 (n + 1))
+
+end
+
+end A245027.P14386843943176362293
+
+/-! ## A245027.P13061447007915285194
+
+`gcd(C(2, A171343(n+1)), A245030(n+1))`
+-/
+
+namespace A245027.P13061447007915285194
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (Nat.choose 2 (A171343 (n + 1)).toNat : ℤ) (A245030 (n + 1))
+
+end
+
+end A245027.P13061447007915285194
+
+/-! ## A245027.P378650906740310847
+
+`A039982((8*n+1)²)*A245030(n+1)`
+-/
+
+namespace A245027.P378650906740310847
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A039982 ((8 * n + 1) ^ 2) * A245030 (n + 1)
+
+end
+
+end A245027.P378650906740310847
+
+/-! ## A245027.P3649004589784026235
+
+`A245030(n+1)+A000007(A242322(n+1))`
+-/
+
+namespace A245027.P3649004589784026235
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A245030 (n + 1) + A000007 (A242322 (n + 1)).toNat
+
+end
+
+end A245027.P3649004589784026235
+
+/-!
 # A245029: Divisors of 3^36 - 1.
 
 The programs for A245029, there is no canonical definition to state claims against.

@@ -18,6 +18,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -49,6 +50,7 @@ import Seq.B001.C011
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
 import Seq.B003.C000
@@ -567,6 +569,160 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A372815.P2914865540362380706
+
+/-!
+# A372818: Table read by antidiagonals: T(m,n) = number of 2-metered (m,n)-parking functions.
+
+The programs for A372818, there is no canonical definition to state claims against.
+-/
+
+/-! ## A372818.P15541551757512613390
+
+`A372819(A219209(n+1))`
+-/
+
+namespace A372818.P15541551757512613390
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372819 (A219209 (n + 1)).toNat
+
+end
+
+end A372818.P15541551757512613390
+
+/-! ## A372818.P17941193691638404720
+
+`A372820(n+1)%A128344(n+1)`
+-/
+
+namespace A372818.P17941193691638404720
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A372820 (n + 1)) (A128344 (n + 1))
+
+end
+
+end A372818.P17941193691638404720
+
+/-! ## A372818.P1081657929624496364
+
+`A372819(n+1)%A163797(n+1)`
+-/
+
+namespace A372818.P1081657929624496364
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A372819 (n + 1)) (A163797 (n + 1))
+
+end
+
+end A372818.P1081657929624496364
+
+/-! ## A372818.P8205965476001991918
+
+`A295658(C(n, floor(n/2)))*A372820(n+1)`
+-/
+
+namespace A372818.P8205965476001991918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A295658 (Nat.choose n ⌊(n : ℚ) / 2⌋.toNat) * A372820 (n + 1)
+
+end
+
+end A372818.P8205965476001991918
+
+/-!
+# A372819: Table read by antidiagonals: T(m,n) = number of 3-metered (m,n)-parking functions.
+
+The programs for A372819, there is no canonical definition to state claims against.
+-/
+
+/-! ## A372819.P7577686146749540915
+
+`and(A086839(n+1), A372820(n+1))`
+-/
+
+namespace A372819.P7577686146749540915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A086839 (n + 1)) (A372820 (n + 1))
+
+end
+
+end A372819.P7577686146749540915
+
+/-! ## A372819.P16885842196664036360
+
+`and(A140330(n+1), A372820(n+1))`
+-/
+
+namespace A372819.P16885842196664036360
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A140330 (n + 1)) (A372820 (n + 1))
+
+end
+
+end A372819.P16885842196664036360
+
+/-! ## A372819.P15569598288587339680
+
+`A372820(n+1)%A270929(comp[∑[n]])`
+-/
+
+namespace A372819.P15569598288587339680
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A372820 (n + 1)) (A270929 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n))
+
+end
+
+end A372819.P15569598288587339680
+
+/-! ## A372819.P3137625818370971345
+
+`A372820(n+1)+A102683(A058710(n))`
+-/
+
+namespace A372819.P3137625818370971345
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372820 (n + 1) + A102683 (A058710 n).toNat
+
+end
+
+end A372819.P3137625818370971345
+
+/-! ## A372819.P14499593595422039108
+
+`A372820(n+1)+A185013(A000330(n))`
+-/
+
+namespace A372819.P14499593595422039108
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A372820 (n + 1) + A185013 (A000330 n).toNat
+
+end
+
+end A372819.P14499593595422039108
 
 /-!
 # A372820: Table read by antidiagonals: T(m,n) = number of 4-metered (m,n)-parking functions.

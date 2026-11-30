@@ -9634,6 +9634,27 @@ def P5097625850497820261.Spec : Prop :=
 end A359796
 
 /-!
+# A359797: Cogrowth sequence of the lamplighter group Z_2 wr Z where wr denotes the wreath product.
+
+The programs for A359797, there is no canonical definition to state claims against.
+-/
+
+/-! ## A359797.P18177578089334278373
+
+`A053165(A081085(n)-A002002(n))`
+-/
+
+namespace A359797.P18177578089334278373
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A053165 (A081085 n - A002002 n).toNat
+
+end
+
+end A359797.P18177578089334278373
+
+/-!
 # A359798: Cogrowth sequence of the group Z wr Z where wr denotes the wreath product.
 
 The programs for A359798, there is no canonical definition to state claims against.

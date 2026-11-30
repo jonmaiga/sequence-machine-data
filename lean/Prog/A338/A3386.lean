@@ -965,6 +965,42 @@ end
 end A338621.P5756118290959327127
 
 /-!
+# A338622: Irregular table read by rows: The number of k-faced polyhedra, where k>=4, formed when the five Platonic solids, in the order tetrahedron, octahedron, cube, icosahedron, dodecahedron, are internally cut by all the planes defined by any three of their vertices.
+
+The programs for A338622, there is no canonical definition to state claims against.
+-/
+
+/-! ## A338622.P10616094192999204878
+
+`A046523(A027642(n)*A282512(n+1))`
+-/
+
+namespace A338622.P10616094192999204878
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046523 (A027642 n * A282512 (n + 1)).toNat
+
+end
+
+end A338622.P10616094192999204878
+
+/-! ## A338622.P7098080731469595125
+
+`A348173(A027642(n)*A282512(n+1))`
+-/
+
+namespace A338622.P7098080731469595125
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A348173 (A027642 n * A282512 (n + 1)).toNat
+
+end
+
+end A338622.P7098080731469595125
+
+/-!
 # A338623: a(n) is the length of the longest block of consecutive terms appearing twice (possibly with overlap) among the first n terms of the Thue-Morse sequence (A010060).
 
 The programs for A338623, the canonical program `A338623.P15101146364006255465` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A338623 has offset 1).

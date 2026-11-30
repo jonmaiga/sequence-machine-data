@@ -3511,6 +3511,72 @@ def P16624160015241266636.Spec : Prop :=
 end A377844
 
 /-!
+# A377845: Numbers that have more than one odd exponent larger than 1 in their prime factorization.
+
+The programs for A377845, there is no canonical definition to state claims against.
+-/
+
+/-! ## A377845.P3230915740478895893
+
+`A391504(A062399(n+1))`
+-/
+
+namespace A377845.P3230915740478895893
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391504 (A062399 (n + 1)).toNat
+
+end
+
+end A377845.P3230915740478895893
+
+/-! ## A377845.P18416682267413209495
+
+`A250248(A391504(n+1))`
+-/
+
+namespace A377845.P18416682267413209495
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A250248 (A391504 (n + 1)).toNat
+
+end
+
+end A377845.P18416682267413209495
+
+/-! ## A377845.P9847346793985147692
+
+`A391504(n+1)%A384701(n+4)²`
+-/
+
+namespace A377845.P9847346793985147692
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A391504 (n + 1)) (A384701 (n + 4) ^ 2)
+
+end
+
+end A377845.P9847346793985147692
+
+/-! ## A377845.P12574589363285885771
+
+`A391504(n+1)+A000007(A000108(n))`
+-/
+
+namespace A377845.P12574589363285885771
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391504 (n + 1) + A000007 (A000108 n).toNat
+
+end
+
+end A377845.P12574589363285885771
+
+/-!
 # A377846: Powerful numbers that are not divisible by the cubes of more than one distinct prime.
 
 The programs for A377846, there is no canonical definition to state claims against.

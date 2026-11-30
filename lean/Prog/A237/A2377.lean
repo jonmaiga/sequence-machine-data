@@ -42,7 +42,7 @@ import Seq.B004.C000
 import Seq.B004.C002
 import Seq.B005.C000
 import Seq.B005.C002
-import Seq.B006.C000
+import Seq.B006.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -66,7 +66,6 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
-import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 
@@ -1567,6 +1566,27 @@ def P15050872534020740302.Spec : Prop :=
   ∀ n, P15050872534020740302.a n = A237719 (n + 1)
 
 end A237719
+
+/-!
+# A237721: Number of primes p <= n with floor( sqrt(n-p) ) a square.
+
+The programs for A237721, there is no canonical definition to state claims against.
+-/
+
+/-! ## A237721.P12935035916864412892
+
+`A001222(A000043(n+1))*A000720(n+1)-A237819(n+1)`
+-/
+
+namespace A237721.P12935035916864412892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A000043 (n + 1)).toNat * A000720 (n + 1) - A237819 (n + 1)
+
+end
+
+end A237721.P12935035916864412892
 
 /-!
 # A237722: Number of (n+1)X(n+1) 0..2 arrays with the maximum plus the upper median minus the lower median of every 2X2 subblock differing from its horizontal and vertical neighbors by exactly one.

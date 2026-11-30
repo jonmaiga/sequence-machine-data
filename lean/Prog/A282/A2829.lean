@@ -29,6 +29,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C050
+import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C005
@@ -501,6 +502,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A282905.P11445800753244495039
+
+/-!
+# A282906: Expansion of 1/(1 - Sum_{j>=1} x^(Sum_{i=1..j} prime(i))).
+
+The programs for A282906, there is no canonical definition to state claims against.
+-/
+
+/-! ## A282906.P17280581962348015566
+
+`A398833(A001222(2^n))`
+-/
+
+namespace A282906.P17280581962348015566
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398833 (A001222 (2 ^ n)).toNat
+
+end
+
+end A282906.P17280581962348015566
+
+/-! ## A282906.P12886341044877072190
+
+`A398833(n)%A326131(n+1)`
+-/
+
+namespace A282906.P12886341044877072190
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A398833 n) (A326131 (n + 1))
+
+end
+
+end A282906.P12886341044877072190
+
+/-! ## A282906.P10101159636025322798
+
+`gcd(3, A087663(n+5))*A398833(n)`
+-/
+
+namespace A282906.P10101159636025322798
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Int.gcd 3 (A087663 (n + 5)) : ℤ) * A398833 n
+
+end
+
+end A282906.P10101159636025322798
+
+/-! ## A282906.P236522940748673291
+
+`A398833(n)+A000007(A209100(n+1))`
+-/
+
+namespace A282906.P236522940748673291
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398833 n + A000007 (A209100 (n + 1)).toNat
+
+end
+
+end A282906.P236522940748673291
+
+/-! ## A282906.P9150035203270249234
+
+`A398833(n)+A164292(A070815(n+1))`
+-/
+
+namespace A282906.P9150035203270249234
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A398833 n + A164292 (A070815 (n + 1)).toNat
+
+end
+
+end A282906.P9150035203270249234
 
 /-!
 # A282907: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 525", based on the 5-celled von Neumann neighborhood.

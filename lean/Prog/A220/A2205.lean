@@ -3135,6 +3135,42 @@ end
 end A220531.P14525546692370410228
 
 /-!
+# A220532: T(n,k)=Equals two maps: number of nXk binary arrays indicating the locations of corresponding elements equal to exactly two of their horizontal, vertical and antidiagonal neighbors in a random 0..3 nXk array.
+
+The programs for A220532, there is no canonical definition to state claims against.
+-/
+
+/-! ## A220532.P11544894180320568256
+
+`A154470(A221188(n+1))`
+-/
+
+namespace A220532.P11544894180320568256
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A221188 (n + 1)).toNat
+
+end
+
+end A220532.P11544894180320568256
+
+/-! ## A220532.P3104136212331418721
+
+`A221188(A000005(2^n))`
+-/
+
+namespace A220532.P3104136212331418721
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A221188 (A000005 (2 ^ n)).toNat
+
+end
+
+end A220532.P3104136212331418721
+
+/-!
 # A220534: Equals one maps: number of nX3 binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal, diagonal and antidiagonal neighbors in a random 0..1 nX3 array.
 
 The programs for A220534, there is no canonical definition to state claims against.
@@ -3653,6 +3689,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220544.P3394146545222787448
+
+/-!
+# A220545: T(n,k)=Equals one maps: number of nXk binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal and vertical neighbors in a random 0..2 nXk array.
+
+The programs for A220545, there is no canonical definition to state claims against.
+-/
+
+/-! ## A220545.P6801814619594963985
+
+`A004151(A220751(n+1))`
+-/
+
+namespace A220545.P6801814619594963985
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004151 (A220751 (n + 1)).toNat
+
+end
+
+end A220545.P6801814619594963985
+
+/-! ## A220545.P1480275940123694817
+
+`A220751(∑[∑[A111332(n)]])`
+-/
+
+namespace A220545.P1480275940123694817
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111332 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220751 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A220545.P1480275940123694817
+
+/-! ## A220545.P6855115763721068886
+
+`A023443(A220751(n+1)+1)`
+-/
+
+namespace A220545.P6855115763721068886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A220751 (n + 1) + 1).toNat
+
+end
+
+end A220545.P6855115763721068886
+
+/-! ## A220545.P13263450904748138920
+
+`A023444(A220751(n+1)+2)`
+-/
+
+namespace A220545.P13263450904748138920
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023444 (A220751 (n + 1) + 2).toNat
+
+end
+
+end A220545.P13263450904748138920
+
+/-! ## A220545.P17137221008008243683
+
+`A289207(A220751(n+1)+2)`
+-/
+
+namespace A220545.P17137221008008243683
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289207 (A220751 (n + 1) + 2).toNat
+
+end
+
+end A220545.P17137221008008243683
 
 /-!
 # A220546: Number of ways to reciprocally link elements of an n X n array either to themselves or to exactly one horizontal, vertical or antidiagonal neighbor.

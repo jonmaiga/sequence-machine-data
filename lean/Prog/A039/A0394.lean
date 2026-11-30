@@ -3342,6 +3342,78 @@ end
 end A039435.P5419703456853775303
 
 /-!
+# A039436: Numbers whose base-10 representation has the same nonzero number of 7's and 9's.
+
+The programs for A039436, there is no canonical definition to state claims against.
+-/
+
+/-! ## A039436.P14659579252573139106
+
+`A043259(A077168(n))`
+-/
+
+namespace A039436.P14659579252573139106
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A043259 (A077168 n).toNat
+
+end
+
+end A039436.P14659579252573139106
+
+/-! ## A039436.P18232766183736470027
+
+`A044039(record[A077168(n)])`
+-/
+
+namespace A039436.P18232766183736470027
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077168 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044039 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+
+end
+
+end A039436.P18232766183736470027
+
+/-! ## A039436.P3830678157470066067
+
+`A341729(A043259(n+1))`
+-/
+
+namespace A039436.P3830678157470066067
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A341729 (A043259 (n + 1)).toNat
+
+end
+
+end A039436.P3830678157470066067
+
+/-! ## A039436.P12416944453198903692
+
+`record[A044039(A318153(n+1))]`
+-/
+
+namespace A039436.P12416944453198903692
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044039 (A318153 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)
+
+end
+
+end A039436.P12416944453198903692
+
+/-!
 # A039437: Numbers whose base-10 representation has the same nonzero number of 8's and 9's.
 
 The programs for A039437, there is no canonical definition to state claims against.
@@ -3741,6 +3813,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A039445.P3358485156993939758
+
+/-!
+# A039446: Numbers whose base-11 representation has the same nonzero number of 0's and 9's.
+
+The programs for A039446, there is no canonical definition to state claims against.
+-/
+
+/-! ## A039446.P7397509196138479787
+
+`A171397(∑[A015161(n)]*A039401(n+1))`
+-/
+
+namespace A039446.P7397509196138479787
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015161 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A171397 ((∑ j ∈ Finset.range (n + 1), f1 j) * A039401 (n + 1)).toNat
+
+end
+
+end A039446.P7397509196138479787
+
+/-! ## A039446.P5982420997202598310
+
+`A171397(A044004(n+1))^A007318(A015161(n))`
+-/
+
+namespace A039446.P5982420997202598310
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A171397 (A044004 (n + 1)).toNat : ℚ) ^ (A007318 (A015161 n).toNat : ℤ)
+
+end
+
+end A039446.P5982420997202598310
+
+/-! ## A039446.P12315389929561709439
+
+`A007318(A015161(n)²)*A171397(A044004(n+1))`
+-/
+
+namespace A039446.P12315389929561709439
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 (A015161 n ^ 2).toNat * A171397 (A044004 (n + 1)).toNat
+
+end
+
+end A039446.P12315389929561709439
 
 /-!
 # A039447: Numbers whose base-11 representation has the same nonzero number of 0's and 10's.

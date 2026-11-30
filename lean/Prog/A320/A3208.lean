@@ -97,6 +97,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -4758,6 +4759,100 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A320881.P6696831952337286483
+
+/-!
+# A320882: Primes p such that repeated application of A062028 (add sum of digits) yields two other primes in a row: p, A062028(p) and A062028(A062028(p)) are all prime.
+
+The programs for A320882, there is no canonical definition to state claims against.
+-/
+
+/-! ## A320882.P11689017204653046365
+
+`A028310(∪[A048524(n+1), A048525(n+1)])`
+-/
+
+namespace A320882.P11689017204653046365
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048524 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048525 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A320882.P11689017204653046365
+
+/-! ## A320882.P1836177245188710246
+
+`A039653(∪[A048524(n+1), A048525(n+1)])`
+-/
+
+namespace A320882.P1836177245188710246
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048524 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048525 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A039653 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A320882.P1836177245188710246
+
+/-! ## A320882.P13102272121894091862
+
+`A129527(∪[A048524(n+1), A048525(n+1)])`
+-/
+
+namespace A320882.P13102272121894091862
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048524 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048525 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A129527 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A320882.P13102272121894091862
+
+/-! ## A320882.P13764407908906907002
+
+`A327498(∪[A048524(n+1), A048525(n+1)])`
+-/
+
+namespace A320882.P13764407908906907002
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048524 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048525 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327498 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A320882.P13764407908906907002
 
 /-!
 # A320883: 3-smooth numbers of the form (ab+1)(ac+1), a > b > c > 0.

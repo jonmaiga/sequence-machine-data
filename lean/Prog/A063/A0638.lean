@@ -38,6 +38,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -75,11 +76,11 @@ import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -3616,6 +3617,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A063850.P17993758633019852404
+
+/-!
+# A063851: Triangle T(n,k) (n >= 3, k = 1..n-2) read by rows giving number of nonisomorphic nondegenerate oriented matroids with n points in n-k dimensions.
+
+The programs for A063851, there is no canonical definition to state claims against.
+-/
+
+/-! ## A063851.P6196895997568590269
+
+`A154440(A222317(n+3))`
+-/
+
+namespace A063851.P6196895997568590269
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154440 (A222317 (n + 3)).toNat
+
+end
+
+end A063851.P6196895997568590269
+
+/-! ## A063851.P5815509725260722082
+
+`A002265(4*A222317(n+3))`
+-/
+
+namespace A063851.P5815509725260722082
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002265 (4 * A222317 (n + 3)).toNat
+
+end
+
+end A063851.P5815509725260722082
+
+/-! ## A063851.P14215904344344876183
+
+`A110656(8*A222317(n+3))`
+-/
+
+namespace A063851.P14215904344344876183
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A110656 (8 * A222317 (n + 3)).toNat
+
+end
+
+end A063851.P14215904344344876183
+
+/-! ## A063851.P14370192861891440108
+
+`A222317(n+3)%A222313(2*(n+2))`
+-/
+
+namespace A063851.P14370192861891440108
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A222317 (n + 3)) (A222313 (2 * (n + 2)))
+
+end
+
+end A063851.P14370192861891440108
+
+/-! ## A063851.P2491443640042781279
+
+`A057427(A270995(n))*A222317(n+3)`
+-/
+
+namespace A063851.P2491443640042781279
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A270995 n).toNat * A222317 (n + 3)
+
+end
+
+end A063851.P2491443640042781279
 
 /-!
 # A063852: Number of nonisomorphic nondegenerate oriented matroids with n points in dimensions 2 through n-1.

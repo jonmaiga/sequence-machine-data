@@ -73,7 +73,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C015
-import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -5129,6 +5128,27 @@ end
 end A157536.P12373711839677267715
 
 /-!
+# A157538: Half the number of length n integer sequences with sum zero and sum of squares 72.
+
+The programs for A157538, there is no canonical definition to state claims against.
+-/
+
+/-! ## A157538.P10626040834944598071
+
+`A000027(lcm(A157534(n+2), A157535(n+2)))`
+-/
+
+namespace A157538.P10626040834944598071
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (Int.lcm (A157534 (n + 2)) (A157535 (n + 2)))
+
+end
+
+end A157538.P10626040834944598071
+
+/-!
 # A157542: Half the number of length n integer sequences with sum zero and sum of squares 200.
 
 The programs for A157542, there is no canonical definition to state claims against.
@@ -5298,6 +5318,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A157556.P2064393961665462628
+
+/-!
+# A157558: Half the number of length n integer sequences with sum zero and sum of squares 1352.
+
+The programs for A157558, there is no canonical definition to state claims against.
+-/
+
+/-! ## A157558.P4506405567017195585
+
+`A157545(n+2)*A259367(A001096(n))`
+-/
+
+namespace A157558.P4506405567017195585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A157545 (n + 2) * A259367 (A001096 n).toNat
+
+end
+
+end A157558.P4506405567017195585
+
+/-! ## A157558.P13050117921166753819
+
+`A157545(n+2)*A259367(n)/A014963(A110731(2^n))`
+-/
+
+namespace A157558.P13050117921166753819
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A157545 (n + 2) * A259367 n : ℚ) / (A014963 (A110731 (2 ^ n)).toNat : ℚ)
+
+end
+
+end A157558.P13050117921166753819
 
 /-!
 # A157560: Half the number of length n integer sequences with sum zero and sum of squares 1568.

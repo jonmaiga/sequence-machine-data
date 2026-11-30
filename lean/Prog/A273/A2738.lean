@@ -5246,6 +5246,27 @@ end
 end A273865.P10268186948116180908
 
 /-!
+# A273866: Coefficients a(k,m) of polynomials a{k}(h) appearing in the product Product_{k >= 1} (1 - a{k}(h)*x^k) = 1 - h*x/(1-x).
+
+The programs for A273866, there is no canonical definition to state claims against.
+-/
+
+/-! ## A273866.P17787191190397238585
+
+`A071202(A028310(n))%A385739(n+1)`
+-/
+
+namespace A273866.P17787191190397238585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A071202 (A028310 n).toNat) (A385739 (n + 1))
+
+end
+
+end A273866.P17787191190397238585
+
+/-!
 # A273868: Numbers k such that 10^k - 9^(k+1) is prime.
 
 The programs for A273868, there is no canonical definition to state claims against.

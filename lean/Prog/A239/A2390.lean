@@ -78,6 +78,7 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -1476,30 +1477,29 @@ end A239017.P3180980404509209397
 /-!
 # A239018: Non-primitive words on {1,2,3}.
 
-The programs for A239018, there is no canonical definition to state claims against.
+The programs for A239018, the canonical program `A239018.P12242242400328988881` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239018 has offset 1).
+
+The definition of A239018 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 135 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A239018.P12242242400328988881
 
 `∩[A007932(n+1), A239019(n+1)]`
+
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
-namespace A239018.P12242242400328988881
-noncomputable section
+namespace A239018
 
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007932 (n + 1)
+/-- `∩[A007932(n+1), A239019(n+1)]` -/
+def P12242242400328988881.Spec : Prop :=
+  ∀ n, (P12242242400328988881.a n : ℤ) = A239018 (n + 1)
 
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A239019 (n + 1)
+theorem P12242242400328988881.correct : P12242242400328988881.Spec := by
+  intro n
+  simp only [A239018, Nat.add_sub_cancel]
 
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A239018.P12242242400328988881
+end A239018
 
 /-! ## A239018.P735656563086303523
 
@@ -1523,6 +1523,14 @@ end
 
 end A239018.P735656563086303523
 
+namespace A239018
+
+/-- `∩[A007090(A023705(n+1)), A239019(n+1)]` -/
+def P735656563086303523.Spec : Prop :=
+  ∀ n, (P735656563086303523.a n : ℤ) = A239018 (n + 1)
+
+end A239018
+
 /-! ## A239018.P17417819768238670146
 
 `A007090(∩[A023705(n+1), A321513(n+1)])`
@@ -1544,6 +1552,41 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A239018.P17417819768238670146
+
+namespace A239018
+
+/-- `A007090(∩[A023705(n+1), A321513(n+1)])` -/
+def P17417819768238670146.Spec : Prop :=
+  ∀ n, P17417819768238670146.a n = A239018 (n + 1)
+
+end A239018
+
+/-!
+# A239019: Numbers which are not primitive words over the alphabet {0,...,9} (when written in base 10).
+
+The programs for A239019, the canonical program `A239019.P9482424271055956090` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A239019 has offset 1).
+
+The definition of A239019 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 108 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+-/
+
+/-! ## A239019.P9482424271055956090
+
+`A028310(∪[A020338(n+1), A074842(n+1)])`
+
+The canonical program, it is in `Seq.B007.C000`.
+-/
+
+namespace A239019
+
+/-- `A028310(∪[A020338(n+1), A074842(n+1)])` -/
+def P9482424271055956090.Spec : Prop :=
+  ∀ n, P9482424271055956090.a n = A239019 (n + 1)
+
+theorem P9482424271055956090.correct : P9482424271055956090.Spec := by
+  intro n
+  simp only [A239019, Nat.add_sub_cancel]
+
+end A239019
 
 /-!
 # A239023: Number of n X n 0..2 arrays with no element equal to the sum of elements to its left or one plus the sum of the elements above it, modulo 3.
@@ -7032,6 +7075,90 @@ def P7641445360296780164.Spec : Prop :=
   ∀ n, P7641445360296780164.a n = A239065 (n + 1)
 
 end A239065
+
+/-!
+# A239066: Triangle read by rows: row n lists the smallest positive ideal multigrade of degree n, or 2n+2 zeros if none.
+
+The programs for A239066, there is no canonical definition to state claims against.
+-/
+
+/-! ## A239066.P11881230931083873530
+
+`∑{e}[2^A239067(n+1), #]`
+-/
+
+namespace A239066.P11881230931083873530
+noncomputable section
+
+def f1 : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (A239067 (n + 1) : ℤ)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (SequenceMachineLib.roundAway (f1 n)).natAbs, Nat.factorization (SequenceMachineLib.roundAway (f1 n)).natAbs p
+
+end
+
+end A239066.P11881230931083873530
+
+/-! ## A239066.P41006551206380750
+
+`A382152(A239067(n+1))`
+-/
+
+namespace A239066.P41006551206380750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A382152 (A239067 (n + 1)).toNat
+
+end
+
+end A239066.P41006551206380750
+
+/-! ## A239066.P4813204032335725181
+
+`A048766(A239067(n+1)^3)`
+-/
+
+namespace A239066.P4813204032335725181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048766 (A239067 (n + 1) ^ 3).toNat
+
+end
+
+end A239066.P4813204032335725181
+
+/-! ## A239066.P13401888097292002636
+
+`A134914(A239067(n+1)^3)`
+-/
+
+namespace A239066.P13401888097292002636
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A134914 (A239067 (n + 1) ^ 3).toNat
+
+end
+
+end A239066.P13401888097292002636
+
+/-! ## A239066.P4988244517473469749
+
+`A239067(n+1)%A324792(n)`
+-/
+
+namespace A239066.P4988244517473469749
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A239067 (n + 1)) (A324792 n)
+
+end
+
+end A239066.P4988244517473469749
 
 /-!
 # A239071: Numbers k such that k+x+y is a triangular number (A000217), where x and y are the two triangular numbers nearest to k.

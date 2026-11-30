@@ -21,6 +21,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -44,6 +45,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -7000,6 +7002,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A048377.P15728835641457126586
+
+/-!
+# A048378: Divisible by the concatenation of its first digit-differences (leading zeros allowed).
+
+The programs for A048378, there is no canonical definition to state claims against.
+-/
+
+/-! ## A048378.P10273484386386368925
+
+`A052126(89*A338640(n+1))`
+-/
+
+namespace A048378.P10273484386386368925
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052126 (89 * A338640 (n + 1)).toNat
+
+end
+
+end A048378.P10273484386386368925
+
+/-! ## A048378.P8453354426932781033
+
+`A141760(A152714(n))*A338640(n+1)`
+-/
+
+namespace A048378.P8453354426932781033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141760 (A152714 n).toNat * A338640 (n + 1)
+
+end
+
+end A048378.P8453354426932781033
+
+/-! ## A048378.P10896153725722578346
+
+`A338640(n+1)+A000038(A270300(n+1))`
+-/
+
+namespace A048378.P10896153725722578346
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338640 (n + 1) + A000038 (A270300 (n + 1)).toNat
+
+end
+
+end A048378.P10896153725722578346
+
+/-! ## A048378.P8738019310221309085
+
+`A391503(A005897(n+1))+A338640(n+1)`
+-/
+
+namespace A048378.P8738019310221309085
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391503 (A005897 (n + 1)).toNat + A338640 (n + 1)
+
+end
+
+end A048378.P8738019310221309085
+
+/-! ## A048378.P11100444385027627817
+
+`A338640(n+1)+A132440(A353389(n+1))`
+-/
+
+namespace A048378.P11100444385027627817
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338640 (n + 1) + A132440 (A353389 (n + 1)).toNat
+
+end
+
+end A048378.P11100444385027627817
 
 /-!
 # A048379: Apply the transformation 0->1->2->3->4->5->6->7->8->9->0 to digits of n.

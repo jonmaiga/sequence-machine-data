@@ -4678,7 +4678,7 @@ end A191229.P237109600758456392
 /-!
 # A191230: Positions of 0 in A191152; complement of A191231.
 
-The programs for A191230, the canonical program `A191230.P11104053836377727927` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191230 has offset 1).
+The programs for A191230, the canonical program `A191230.P11104053836377727927` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191230 has offset 1).
 
 The definition of A191230 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4687,7 +4687,7 @@ The definition of A191230 is `conjectured`: the Lean definition is a formula tha
 
 `comp[A191231(n+1)-1]+1`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A191230
@@ -6129,6 +6129,42 @@ def P8239879729440674052.Spec : Prop :=
   ∀ n, P8239879729440674052.a n = A191236 n
 
 end A191236
+
+/-!
+# A191237: Expansion of e.g.f. exp(x+x^3+x^5).
+
+The programs for A191237, there is no canonical definition to state claims against.
+-/
+
+/-! ## A191237.P5580957040910337120
+
+`A004179(A118395(n)+A052787(n))`
+-/
+
+namespace A191237.P5580957040910337120
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004179 (A118395 n + A052787 n).toNat
+
+end
+
+end A191237.P5580957040910337120
+
+/-! ## A191237.P416425342756103064
+
+`A026741(A118395(n)+A052787(n))`
+-/
+
+namespace A191237.P416425342756103064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 (A118395 n + A052787 n).toNat
+
+end
+
+end A191237.P416425342756103064
 
 /-!
 # A191238: Triangle T(n,k) = coefficient of x^n in expansion of (x+x^3+x^5)^k.

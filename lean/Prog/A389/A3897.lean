@@ -167,6 +167,87 @@ end
 end A389704.P8845727802280722860
 
 /-!
+# A389706: Triangle read by rows: numerators of the almost-Riordan array ( 3*(7 - 4*x + sqrt(1 - 8*x))/(24 - 48*x + 16*x^2 + (3*x - 3)*(1 - 4*x - sqrt(1 - 8*x))) | 24/(24 - 48*x + 16*x^2 + (3*x - 3)*(1 - 4*x - sqrt(1 - 8*x))), (1 - 4*x - sqrt(1 - 8*x))/(8*x) ).
+
+The programs for A389706, there is no canonical definition to state claims against.
+-/
+
+/-! ## A389706.P5333568079895402489
+
+`A072088(A389739(n))`
+-/
+
+namespace A389706.P5333568079895402489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072088 (A389739 n).toNat
+
+end
+
+end A389706.P5333568079895402489
+
+/-! ## A389706.P8854158307517308156
+
+`A389739(n)%A389768(n+1)`
+-/
+
+namespace A389706.P8854158307517308156
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A389739 n) (A389768 (n + 1))
+
+end
+
+end A389706.P8854158307517308156
+
+/-! ## A389706.P9857161115842937728
+
+`A389739(abs(C(A373746(n), n)-n))`
+-/
+
+namespace A389706.P9857161115842937728
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389739 |(Nat.choose (A373746 n).toNat n : ℤ) - (n : ℤ)|.toNat
+
+end
+
+end A389706.P9857161115842937728
+
+/-! ## A389706.P10625680689467512352
+
+`A389739(n)+col(A119033(2*(n+1)))/2`
+-/
+
+namespace A389706.P10625680689467512352
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A389739 n : ℚ) + (SequenceMachineLib.triCol (A119033 (2 * (n + 1))).toNat : ℚ) / 2
+
+end
+
+end A389706.P10625680689467512352
+
+/-! ## A389706.P13829462292109534400
+
+`A389709(C(n+1, lcm(2, n+2)/2)/(n+1))*A389739(n)`
+-/
+
+namespace A389706.P13829462292109534400
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A389709 (SequenceMachineLib.roundAway ((Nat.choose (n + 1) (SequenceMachineLib.roundAway ((Nat.lcm 2 (n + 2) : ℚ) / 2)).toNat : ℚ) / (n + 1 : ℚ))).toNat * A389739 n
+
+end
+
+end A389706.P13829462292109534400
+
+/-!
 # A389707: Triangle read by rows: denominators of the almost-Riordan array ( 3*(7 - 4*x + sqrt(1 - 8*x))/(24 - 48*x + 16*x^2 + (3*x - 3)*(1 - 4*x - sqrt(1 - 8*x))) | 24/(24 - 48*x + 16*x^2 + (3*x - 3)*(1 - 4*x - sqrt(1 - 8*x))), (1 - 4*x - sqrt(1 - 8*x))/(8*x) ).
 
 The programs for A389707, there is no canonical definition to state claims against.

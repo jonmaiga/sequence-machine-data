@@ -8064,6 +8064,93 @@ def P10065196858938309904.Spec : Prop :=
 end A366579
 
 /-!
+# A366580: Number of distinct prime divisors of 3^n + 1.
+
+The programs for A366580, there is no canonical definition to state claims against.
+-/
+
+/-! ## A366580.P9519428533005848187
+
+`A001222(A366577(n)%A113945(n+1))`
+-/
+
+namespace A366580.P9519428533005848187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (Int.tmod (A366577 n) (A113945 (n + 1))).toNat
+
+end
+
+end A366580.P9519428533005848187
+
+/-! ## A366580.P18357187992110118292
+
+`A001222(A366577(n))%A242894(A366655(n))`
+-/
+
+namespace A366580.P18357187992110118292
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A001222 (A366577 n).toNat) (A242894 (A366655 n).toNat)
+
+end
+
+end A366580.P18357187992110118292
+
+/-! ## A366580.P6636804145106066749
+
+`A001222(A366577(n))%A187645(n+1)`
+-/
+
+namespace A366580.P6636804145106066749
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A001222 (A366577 n).toNat) (A187645 (n + 1))
+
+end
+
+end A366580.P6636804145106066749
+
+/-! ## A366580.P14540924508293237410
+
+`A001222(A366577(n)²)/2`
+-/
+
+namespace A366580.P14540924508293237410
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A001222 (A366577 n ^ 2).toNat : ℚ) / 2
+
+end
+
+end A366580.P14540924508293237410
+
+/-! ## A366580.P6246413689648157680
+
+`∑{e}[A002110(∑{e}[A366577(n), #]), #]`
+-/
+
+namespace A366580.P6246413689648157680
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366577 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002110 (∑ p ∈ Nat.primeFactors (f2 n).natAbs, Nat.factorization (f2 n).natAbs p)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ p ∈ Nat.primeFactors (f1 n).natAbs, Nat.factorization (f1 n).natAbs p
+
+end
+
+end A366580.P6246413689648157680
+
+/-!
 # A366581: a(n) = phi(p(n)), where phi is Euler's totient function (A000010) and p(n) is the number of partitions of n (A000041).
 
 The programs for A366581, there is no canonical definition to state claims against.

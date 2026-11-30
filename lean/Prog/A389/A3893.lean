@@ -34,7 +34,6 @@ import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C005
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C013
@@ -188,6 +187,60 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A389305.P14341120694374015337
+
+/-!
+# A389306: Row sums of triangle A387098.
+
+The programs for A389306, there is no canonical definition to state claims against.
+-/
+
+/-! ## A389306.P9030121845802267136
+
+`A028310(A162229(n+1)+A002464(n+1))`
+-/
+
+namespace A389306.P9030121845802267136
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A162229 (n + 1) + A002464 (n + 1)).toNat
+
+end
+
+end A389306.P9030121845802267136
+
+/-! ## A389306.P8597142062483862760
+
+`∏{p}[(A002464(n+1)+1)², #]`
+-/
+
+namespace A389306.P8597142062483862760
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (A002464 (n + 1) + 1) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A389306.P8597142062483862760
+
+/-! ## A389306.P2781516457870329914
+
+`A002464(A065667(n+1))+1`
+-/
+
+namespace A389306.P2781516457870329914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002464 (A065667 (n + 1)).toNat + 1
+
+end
+
+end A389306.P2781516457870329914
 
 /-!
 # A389308: Lexicographically earliest sequence, where a(n+1) - a(n) is unique and if a(i) = a(n+1), i <= n, then the minimal n+1 - i is also unique.

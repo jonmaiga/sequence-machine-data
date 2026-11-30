@@ -67,6 +67,7 @@ import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C002
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
@@ -85,7 +86,6 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -97,6 +97,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5509,6 +5510,120 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
 end
 
 end A167973.P11313838862763218277
+
+/-!
+# A167974: Signature sequence of Phi^6 = 17.944271909999..., where Phi is the golden ratio 1.6180339887499... .
+
+The programs for A167974, there is no canonical definition to state claims against.
+-/
+
+/-! ## A167974.P660236106468363350
+
+`A025682(∑[n+1])%A139774(n+1)+1`
+-/
+
+namespace A167974.P660236106468363350
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A025682 (∑ j ∈ Finset.range (n + 1), f1 j)) (A139774 (n + 1)) + 1
+
+end
+
+end A167974.P660236106468363350
+
+/-! ## A167974.P16534590044611445816
+
+`A025682(∑[n+1])+A001222(A139774(n+1))`
+-/
+
+namespace A167974.P16534590044611445816
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025682 (∑ j ∈ Finset.range (n + 1), f1 j) + A001222 (A139774 (n + 1)).toNat
+
+end
+
+end A167974.P16534590044611445816
+
+/-! ## A167974.P14994708482507736983
+
+`A025682(∑[1+n])+A001222(A173040(n+1))`
+-/
+
+namespace A167974.P14994708482507736983
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1 + n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025682 (∑ j ∈ Finset.range (n + 1), f1 j) + A001222 (A173040 (n + 1)).toNat
+
+end
+
+end A167974.P14994708482507736983
+
+/-! ## A167974.P418932345750242638
+
+`A025682(∑[n+1])+A373153(A113482(n+1))+1`
+-/
+
+namespace A167974.P418932345750242638
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025682 (∑ j ∈ Finset.range (n + 1), f1 j) + (A373153 (A113482 (n + 1)).toNat + 1)
+
+end
+
+end A167974.P418932345750242638
+
+/-! ## A167974.P11955766361052130777
+
+`A025682(∑[n+1])+A001221(A037126(n²+1)²)`
+-/
+
+namespace A167974.P11955766361052130777
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025682 (∑ j ∈ Finset.range (n + 1), f1 j) + A001221 (A037126 (n ^ 2 + 1) ^ 2).toNat
+
+end
+
+end A167974.P11955766361052130777
+
+/-! ## A167974.P6048972340365583312
+
+`A025682(∑[n+1])+A001222(A139773(n+1))`
+-/
+
+namespace A167974.P6048972340365583312
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025682 (∑ j ∈ Finset.range (n + 1), f1 j) + A001222 (A139773 (n + 1)).toNat
+
+end
+
+end A167974.P6048972340365583312
 
 /-!
 # A167975: Signature sequence of Phi^7 = 29.034441853749..., where Phi is the golden ratio 1.6180339887499... .

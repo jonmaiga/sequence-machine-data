@@ -66,6 +66,7 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
@@ -5859,6 +5860,84 @@ end
 end A241475.P17538118669828832155
 
 /-!
+# A241476: Least positive primitive root g < prime(n) modulo prime(n) with g - 1 a square, or 0 if such a number g does not exist.
+
+The programs for A241476, there is no canonical definition to state claims against.
+-/
+
+/-! ## A241476.P3924695770372959881
+
+`A002034(∏{d}[A242277(n+1), #])`
+-/
+
+namespace A241476.P3924695770372959881
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242277 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002034 (∏ d ∈ Nat.divisors (f1 n).natAbs, d)
+
+end
+
+end A241476.P3924695770372959881
+
+/-! ## A241476.P6961671058886959383
+
+`A014963(∏{d}[A242277(n+1), #])`
+-/
+
+namespace A241476.P6961671058886959383
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242277 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (∏ d ∈ Nat.divisors (f1 n).natAbs, d)
+
+end
+
+end A241476.P6961671058886959383
+
+/-! ## A241476.P13941796526199063705
+
+`A019554(∏{d}[A242277(n+1), #])`
+-/
+
+namespace A241476.P13941796526199063705
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242277 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A019554 (∏ d ∈ Nat.divisors (f1 n).natAbs, d)
+
+end
+
+end A241476.P13941796526199063705
+
+/-! ## A241476.P15525275586053635406
+
+`A020639(∏{d}[A242277(n+1), #²])`
+-/
+
+namespace A241476.P15525275586053635406
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A242277 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (∏ d ∈ Nat.divisors (f1 n).natAbs, d ^ 2)
+
+end
+
+end A241476.P15525275586053635406
+
+/-!
 # A241478: a(n) = 4^n*(n/4 + binomial(n-1/2, -1/2)).
 
 The programs for A241478, the canonical program `A241478.P14446686761118758760` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A241478 has offset 0).
@@ -6558,6 +6637,87 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A241481.P11609538579093061233
+
+/-!
+# A241482: Least fundamental discriminant D > 1 such that the first n primes p have (D/p) >= 0.
+
+The programs for A241482, there is no canonical definition to state claims against.
+-/
+
+/-! ## A241482.P10054664118597418345
+
+`A014683(4*A090983(n+1))`
+-/
+
+namespace A241482.P10054664118597418345
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014683 (4 * A090983 (n + 1)).toNat
+
+end
+
+end A241482.P10054664118597418345
+
+/-! ## A241482.P685134867714862243
+
+`A028310(4*A090983(n+1))`
+-/
+
+namespace A241482.P685134867714862243
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (4 * A090983 (n + 1)).toNat
+
+end
+
+end A241482.P685134867714862243
+
+/-! ## A241482.P12272255392774193530
+
+`A037449(4*A090983(n+1))`
+-/
+
+namespace A241482.P12272255392774193530
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A037449 (4 * A090983 (n + 1)).toNat
+
+end
+
+end A241482.P12272255392774193530
+
+/-! ## A241482.P719614526837347050
+
+`A038608(4*A090983(n+1))`
+-/
+
+namespace A241482.P719614526837347050
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038608 (4 * A090983 (n + 1)).toNat
+
+end
+
+end A241482.P719614526837347050
+
+/-! ## A241482.P15797077108872845975
+
+`A078898(8*A090983(n+1))`
+-/
+
+namespace A241482.P15797077108872845975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078898 (8 * A090983 (n + 1)).toNat
+
+end
+
+end A241482.P15797077108872845975
 
 /-!
 # A241483: Primes p such that p+2, p+4, p+6, p+8, p+10 and p+12 are all semiprime.

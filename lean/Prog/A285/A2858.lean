@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -45,7 +46,6 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
@@ -102,6 +102,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -2583,6 +2584,63 @@ end
 end A285818.P2509312422481381199
 
 /-!
+# A285819: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 97", based on the 5-celled von Neumann neighborhood.
+
+The programs for A285819, there is no canonical definition to state claims against.
+-/
+
+/-! ## A285819.P9956502479399832969
+
+`A287760(A091536(n)+n)`
+-/
+
+namespace A285819.P9956502479399832969
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A287760 (A091536 n + (n : ℤ)).toNat
+
+end
+
+end A285819.P9956502479399832969
+
+/-! ## A285819.P1992994362636509685
+
+`∏{e}[A287705(n), A287760(#)]`
+-/
+
+namespace A285819.P1992994362636509685
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A287705 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, A287760 (Nat.factorization (f1 n).natAbs p)
+
+end
+
+end A285819.P1992994362636509685
+
+/-! ## A285819.P111814230524785294
+
+`A287760(n)%Δ[A078845(n+3)]`
+-/
+
+namespace A285819.P111814230524785294
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078845 (n + 3)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A287760 n) (f1 (n + 1) - f1 n)
+
+end
+
+end A285819.P111814230524785294
+
+/-!
 # A285820: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 99", based on the 5-celled von Neumann neighborhood.
 
 The programs for A285820, there is no canonical definition to state claims against.
@@ -3585,6 +3643,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A285842.P7680119683651668041
+
+/-!
+# A285844: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 115", based on the 5-celled von Neumann neighborhood.
+
+The programs for A285844, there is no canonical definition to state claims against.
+-/
+
+/-! ## A285844.P274878858685684089
+
+`A285948(n)%A002149(n²)`
+-/
+
+namespace A285844.P274878858685684089
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A285948 n) (A002149 (n ^ 2))
+
+end
+
+end A285844.P274878858685684089
+
+/-! ## A285844.P15409469926173824359
+
+`A285948(C(2, A196356(2*n+3))+n)`
+-/
+
+namespace A285844.P15409469926173824359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285948 (Nat.choose 2 (A196356 (2 * n + 3)).toNat + n)
+
+end
+
+end A285844.P15409469926173824359
+
+/-! ## A285844.P9757812193710094933
+
+`A285948(n)+A000007(A016116(n))`
+-/
+
+namespace A285844.P9757812193710094933
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285948 n + A000007 (A016116 n).toNat
+
+end
+
+end A285844.P9757812193710094933
+
+/-! ## A285844.P2131294355856987369
+
+`A285948(n)+A055668(A164015(n))`
+-/
+
+namespace A285844.P2131294355856987369
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A285948 n + A055668 (A164015 n).toNat
+
+end
+
+end A285844.P2131294355856987369
 
 /-!
 # A285845: Powers (A001597) that are also cyclops numbers (A134808).

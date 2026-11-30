@@ -66,6 +66,7 @@ import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
 import Seq.B003.C004
+import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C000
@@ -88,6 +89,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -9251,6 +9253,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A033472.P11994283762729535427
+
+/-!
+# A033473: Numerator of (2*n+1)!*8*Bernoulli(2*n,1/2).
+
+The programs for A033473, there is no canonical definition to state claims against.
+-/
+
+/-! ## A033473.P1144426175540938902
+
+`A238163(n*A238015(n))`
+-/
+
+namespace A033473.P1144426175540938902
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238163 ((n : ℤ) * A238015 n).toNat
+
+end
+
+end A033473.P1144426175540938902
+
+/-! ## A033473.P12248304964152135725
+
+`A238163(n)%A238163(n+2)²`
+-/
+
+namespace A033473.P12248304964152135725
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A238163 n) (A238163 (n + 2) ^ 2)
+
+end
+
+end A033473.P12248304964152135725
+
+/-! ## A033473.P9230770937631820901
+
+`A238163(n)*A322820(A072828(n+1))`
+-/
+
+namespace A033473.P9230770937631820901
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A238163 n * A322820 (A072828 (n + 1)).toNat
+
+end
+
+end A033473.P9230770937631820901
 
 /-!
 # A033475: Denominator of Bernoulli(2n,1/4).

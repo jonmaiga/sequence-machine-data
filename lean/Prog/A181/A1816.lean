@@ -5436,6 +5436,27 @@ end
 end A181636.P9391605759810199132
 
 /-!
+# A181638: Numbers n such that bigomega(n) = reversal(n).
+
+The programs for A181638, there is no canonical definition to state claims against.
+-/
+
+/-! ## A181638.P6221553492489596908
+
+`A000027((n+3)*A285435(n+1))`
+-/
+
+namespace A181638.P6221553492489596908
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 ((n + 3 : ℤ) * A285435 (n + 1)).toNat
+
+end
+
+end A181638.P6221553492489596908
+
+/-!
 # A181639: Numbers n such that omega(n) = digit-reverse(n).
 
 The programs for A181639, there is no canonical definition to state claims against.
@@ -11213,6 +11234,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A181693.P6544782132846469180
+
+/-!
+# A181694: Array read by rows in which row n lists the numbers that are in the same "y" level in the primes (version 2).
+
+The programs for A181694, there is no canonical definition to state claims against.
+-/
+
+/-! ## A181694.P7554183978737057909
+
+`A085229(A085229(n+2))-A040000(A174127(n))`
+-/
+
+namespace A181694.P7554183978737057909
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085229 (A085229 (n + 2)).toNat - A040000 (A174127 n).toNat
+
+end
+
+end A181694.P7554183978737057909
+
+/-! ## A181694.P17204026396255900033
+
+`A085229(A085229(n+2))-A000005(A100662(n+1))`
+-/
+
+namespace A181694.P17204026396255900033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085229 (A085229 (n + 2)).toNat - A000005 (A100662 (n + 1)).toNat
+
+end
+
+end A181694.P17204026396255900033
+
+/-! ## A181694.P2560980655737826100
+
+`A085229(A085229(n+2))-A020639(A142584(n+1))`
+-/
+
+namespace A181694.P2560980655737826100
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085229 (A085229 (n + 2)).toNat - A020639 (A142584 (n + 1)).toNat
+
+end
+
+end A181694.P2560980655737826100
+
+/-! ## A181694.P2858020246146708743
+
+`A085229(A085229(n+2))-A020639(A222955(n+1))`
+-/
+
+namespace A181694.P2858020246146708743
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085229 (A085229 (n + 2)).toNat - A020639 (A222955 (n + 1)).toNat
+
+end
+
+end A181694.P2858020246146708743
+
+/-! ## A181694.P11580995713809717067
+
+`A085229(A085229(n+2))-A020639(A068799(n+1))`
+-/
+
+namespace A181694.P11580995713809717067
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A085229 (A085229 (n + 2)).toNat - A020639 (A068799 (n + 1)).toNat
+
+end
+
+end A181694.P11580995713809717067
 
 /-!
 # A181697: Length of the complete Cunningham chain of the first kind starting with prime(n).

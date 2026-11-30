@@ -13832,6 +13832,57 @@ end
 end A287492.P10333815903821719077
 
 /-!
+# A287493: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 283", based on the 5-celled von Neumann neighborhood.
+
+The programs for A287493, there is no canonical definition to state claims against.
+-/
+
+/-! ## A287493.P10710649640712804467
+
+`A056926(A287752(n)²)`
+-/
+
+namespace A287493.P10710649640712804467
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 (A287752 n ^ 2).toNat
+
+end
+
+end A287493.P10710649640712804467
+
+/-! ## A287493.P3487159749819254195
+
+`A287752(A129394(n²))`
+-/
+
+namespace A287493.P3487159749819254195
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A287752 (A129394 (n ^ 2)).toNat
+
+end
+
+end A287493.P3487159749819254195
+
+/-! ## A287493.P18300133281847895124
+
+`A262689(A287752(n)²)`
+-/
+
+namespace A287493.P18300133281847895124
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262689 (A287752 n ^ 2).toNat
+
+end
+
+end A287493.P18300133281847895124
+
+/-!
 # A287494: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 286", based on the 5-celled von Neumann neighborhood.
 
 The programs for A287494, there is no canonical definition to state claims against.
@@ -13932,6 +13983,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A287495.P14178236837821923080
+
+/-!
+# A287496: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 286", based on the 5-celled von Neumann neighborhood.
+
+The programs for A287496, there is no canonical definition to state claims against.
+-/
+
+/-! ## A287496.P16677124021098022950
+
+`A287756(A062399(n))`
+-/
+
+namespace A287496.P16677124021098022950
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A287756 (A062399 n).toNat
+
+end
+
+end A287496.P16677124021098022950
+
+/-! ## A287496.P14372694484805782914
+
+`A154470(A287756(n))`
+-/
+
+namespace A287496.P14372694484805782914
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A287756 n).toNat
+
+end
+
+end A287496.P14372694484805782914
 
 /-!
 # A287497: Number of maximal matchings in the n-web graph.

@@ -94,6 +94,7 @@ import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
+import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -8666,6 +8667,165 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A091579.P8136389510666214260
+
+/-!
+# A091580: Number of partitions of n into decimal palindromes.
+
+The programs for A091580, there is no canonical definition to state claims against.
+-/
+
+/-! ## A091580.P427735032232380382
+
+`A088669(A000196(n²))`
+-/
+
+namespace A091580.P427735032232380382
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088669 (A000196 (n ^ 2)).toNat
+
+end
+
+end A091580.P427735032232380382
+
+/-! ## A091580.P1231075908613204841
+
+`A164660(n)²*A088669(n)`
+-/
+
+namespace A091580.P1231075908613204841
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A164660 n ^ 2 * A088669 n
+
+end
+
+end A091580.P1231075908613204841
+
+/-! ## A091580.P1376453928037072500
+
+`A088669(n)+A000122((1-n)²+2)`
+-/
+
+namespace A091580.P1376453928037072500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088669 n + A000122 ((1 - (n : ℤ)) ^ 2 + 2).toNat
+
+end
+
+end A091580.P1376453928037072500
+
+/-! ## A091580.P3476647521663301429
+
+`A088669(n)%A333980((1-n)²+1)`
+-/
+
+namespace A091580.P3476647521663301429
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A088669 n) (A333980 ((1 - (n : ℤ)) ^ 2 + 1).toNat)
+
+end
+
+end A091580.P3476647521663301429
+
+/-! ## A091580.P17851576483985043182
+
+`A088669(n)+A080224(A002061(n))`
+-/
+
+namespace A091580.P17851576483985043182
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088669 n + A080224 (A002061 n).toNat
+
+end
+
+end A091580.P17851576483985043182
+
+/-! ## A091580.P11416416577975867842
+
+`A088669(n)+A000007(A325685(n))`
+-/
+
+namespace A091580.P11416416577975867842
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088669 n + A000007 (A325685 n).toNat
+
+end
+
+end A091580.P11416416577975867842
+
+/-! ## A091580.P8895685737073122330
+
+`A088669(n)*A152157(A000384(n))`
+-/
+
+namespace A091580.P8895685737073122330
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088669 n * A152157 (A000384 n).toNat
+
+end
+
+end A091580.P8895685737073122330
+
+/-! ## A091580.P6753569172448774846
+
+`A110270(A144834(2*n+5))+A088669(n)`
+-/
+
+namespace A091580.P6753569172448774846
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A110270 (A144834 (2 * n + 5)).toNat + A088669 n
+
+end
+
+end A091580.P6753569172448774846
+
+/-! ## A091580.P18049982204396974919
+
+`A088669(n)+A000035(∑[2*n])`
+-/
+
+namespace A091580.P18049982204396974919
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2 * n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088669 n + A000035 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A091580.P18049982204396974919
+
+/-! ## A091580.P17491797011783867598
+
+`A088669(n)%A088144(A049092(n+1))`
+-/
+
+namespace A091580.P17491797011783867598
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A088669 n) (A088144 (A049092 (n + 1)).toNat)
+
+end
+
+end A091580.P17491797011783867598
 
 /-!
 # A091582: Number of partitions of the n-th decimal palindrome.

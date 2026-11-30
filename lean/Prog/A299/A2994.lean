@@ -50,6 +50,7 @@ import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -59,6 +60,7 @@ import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B003.C003
 import Seq.B004.C000
+import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B005.C001
 import Seq.B006.C000
@@ -82,6 +84,7 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 
@@ -2863,6 +2866,87 @@ end
 end A299441.P13723767965689597983
 
 /-!
+# A299442: Lexicographically earliest sequence of distinct positive terms such that, for any n > 1, if prime(k) is the greatest prime factor of a(n) then k divides a(n+1) (where prime(k) denotes the k-th prime).
+
+The programs for A299442, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299442.P3633981854932866695
+
+`A281873(A299440(n+1))`
+-/
+
+namespace A299442.P3633981854932866695
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A281873 (A299440 (n + 1)).toNat
+
+end
+
+end A299442.P3633981854932866695
+
+/-! ## A299442.P3564003374152015140
+
+`A299440(n+1)%A000040(A299267(n))`
+-/
+
+namespace A299442.P3564003374152015140
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A299440 (n + 1)) (A000040 (A299267 n).toNat)
+
+end
+
+end A299442.P3564003374152015140
+
+/-! ## A299442.P1330228035998600690
+
+`A072411(A242366(n+1))*A299440(n+1)`
+-/
+
+namespace A299442.P1330228035998600690
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A072411 (A242366 (n + 1)).toNat * A299440 (n + 1)
+
+end
+
+end A299442.P1330228035998600690
+
+/-! ## A299442.P17983250504810534662
+
+`A082067(A362778(n+1))*A299440(n+1)`
+-/
+
+namespace A299442.P17983250504810534662
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082067 (A362778 (n + 1)).toNat * A299440 (n + 1)
+
+end
+
+end A299442.P17983250504810534662
+
+/-! ## A299442.P6723111951025952079
+
+`A124766(A299438(n+3))*A299440(n+1)`
+-/
+
+namespace A299442.P6723111951025952079
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124766 (A299438 (n + 3)).toNat * A299440 (n + 1)
+
+end
+
+end A299442.P6723111951025952079
+
+/-!
 # A299443: Expansion of (x^4 + 2*x^3 + 7*x^2 - 6*x + 1)^(-1/2).
 
 The programs for A299443, the canonical program `A299443.P5285742674954670239` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A299443 has offset 0).
@@ -3763,6 +3847,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A299464.P12139345577660760980
+
+/-!
+# A299465: T(n,k)=Number of nXk 0..1 arrays with every element equal to 1, 2, 3, 5, 6 or 8 king-move adjacent elements, with upper left element zero.
+
+The programs for A299465, there is no canonical definition to state claims against.
+-/
+
+/-! ## A299465.P16639060192612584108
+
+`A059995(10*A300108(n+1))`
+-/
+
+namespace A299465.P16639060192612584108
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A059995 (10 * A300108 (n + 1)).toNat
+
+end
+
+end A299465.P16639060192612584108
+
+/-! ## A299465.P10366193981805533597
+
+`A300108(n+1)%A232327(n)`
+-/
+
+namespace A299465.P10366193981805533597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A300108 (n + 1)) (A232327 n)
+
+end
+
+end A299465.P10366193981805533597
+
+/-! ## A299465.P13230399778173693368
+
+`A300108(C(A328617(n+1), n))`
+-/
+
+namespace A299465.P13230399778173693368
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300108 (Nat.choose (A328617 (n + 1)).toNat n)
+
+end
+
+end A299465.P13230399778173693368
+
+/-! ## A299465.P18209799902329869892
+
+`A300108(n+1)^A185203(n)!`
+-/
+
+namespace A299465.P18209799902329869892
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A300108 (n + 1) ^ Nat.factorial (A185203 n).toNat
+
+end
+
+end A299465.P18209799902329869892
 
 /-!
 # A299472: a(n) is the sum of all divisors of all numbers k whose associated largest Dyck path contains the point (n,n) in the diagram of the symmetric representation of sigma(k) described in A237593, or 0 if no such k exists.

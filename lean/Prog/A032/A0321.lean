@@ -5134,6 +5134,60 @@ end
 end A032137.P3167197065988612064
 
 /-!
+# A032138: Shifts left under "CFJ" (necklace, size, labeled) transform.
+
+The programs for A032138, there is no canonical definition to state claims against.
+-/
+
+/-! ## A032138.P7358045838704791018
+
+`A014684(A032151(n+1))`
+-/
+
+namespace A032138.P7358045838704791018
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014684 (A032151 (n + 1)).toNat
+
+end
+
+end A032138.P7358045838704791018
+
+/-! ## A032138.P6598214576086961894
+
+`A032151(∑[A305962(n)^15])`
+-/
+
+namespace A032138.P6598214576086961894
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A305962 n ^ 15
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032151 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A032138.P6598214576086961894
+
+/-! ## A032138.P9489975397621038478
+
+`A023443(A032151(n+1)+1)`
+-/
+
+namespace A032138.P9489975397621038478
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023443 (A032151 (n + 1) + 1).toNat
+
+end
+
+end A032138.P9489975397621038478
+
+/-!
 # A032139: "CFK" (necklace, size, unlabeled) transform of 2,2,2,2...
 
 The programs for A032139, there is no canonical definition to state claims against.

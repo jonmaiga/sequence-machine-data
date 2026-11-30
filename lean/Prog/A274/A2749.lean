@@ -6097,6 +6097,42 @@ end
 end A274941.P6964797947132499337
 
 /-!
+# A274944: Numbers with at least three digits and with the property that the sum of the squares of the first and last digits equals the number obtained when the first and last digits are deleted.
+
+The programs for A274944, there is no canonical definition to state claims against.
+-/
+
+/-! ## A274944.P8931411789863650975
+
+`A127518(A274945(n+1))`
+-/
+
+namespace A274944.P8931411789863650975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127518 (A274945 (n + 1)).toNat
+
+end
+
+end A274944.P8931411789863650975
+
+/-! ## A274944.P12168977494504283250
+
+`A274945(A032551(n+2))`
+-/
+
+namespace A274944.P12168977494504283250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A274945 (A032551 (n + 2)).toNat
+
+end
+
+end A274944.P12168977494504283250
+
+/-!
 # A274946: Boyd's Pisot-like sequence F(0,5,11).
 
 The programs for A274946, the canonical program `A274946.P8191381547070518280` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A274946 has offset 0).

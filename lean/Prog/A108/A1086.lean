@@ -39,6 +39,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -110,6 +111,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -3457,6 +3459,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108613.P9583639101068976012
+
+/-!
+# A108614: Semiprimes with non-semiprimes digits (no digits 4,6,9 in semiprimes).
+
+The programs for A108614, there is no canonical definition to state claims against.
+-/
+
+/-! ## A108614.P5494334273249147252
+
+`A137167(n+4)+A000007(A038754(n))`
+-/
+
+namespace A108614.P5494334273249147252
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137167 (n + 4) + A000007 (A038754 n).toNat
+
+end
+
+end A108614.P5494334273249147252
+
+/-! ## A108614.P15597498229893069932
+
+`A000265(A000079(n))*A137167(n+4)`
+-/
+
+namespace A108614.P15597498229893069932
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A000079 n).toNat * A137167 (n + 4)
+
+end
+
+end A108614.P15597498229893069932
+
+/-! ## A108614.P11071095662144117696
+
+`A137167(n+4)%A179913(A078812(n))`
+-/
+
+namespace A108614.P11071095662144117696
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A137167 (n + 4)) (A179913 (A078812 n).toNat)
+
+end
+
+end A108614.P11071095662144117696
+
+/-! ## A108614.P8647506502646599255
+
+`A137167(n+4)+A007949(A116636(n+1))`
+-/
+
+namespace A108614.P8647506502646599255
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137167 (n + 4) + A007949 (A116636 (n + 1)).toNat
+
+end
+
+end A108614.P8647506502646599255
+
+/-! ## A108614.P13177343145956696187
+
+`A137167(n+4)+A007949(A280321(3*n))`
+-/
+
+namespace A108614.P13177343145956696187
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A137167 (n + 4) + A007949 (A280321 (3 * n)).toNat
+
+end
+
+end A108614.P13177343145956696187
 
 /-!
 # A108616: 3-column rectangular array of near-right obtuse triangles.
@@ -10200,6 +10283,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A108651.P7111603983572464095
+
+/-!
+# A108652: Self-erasure surviving numbers.
+
+The programs for A108652, there is no canonical definition to state claims against.
+-/
+
+/-! ## A108652.P5490159571078025211
+
+`and(A140665(n+1), A387415(n+1))`
+-/
+
+namespace A108652.P5490159571078025211
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A140665 (n + 1)) (A387415 (n + 1))
+
+end
+
+end A108652.P5490159571078025211
+
+/-! ## A108652.P3082084757320404585
+
+`and(A140665(n+1), A387418(n+1))`
+-/
+
+namespace A108652.P3082084757320404585
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A140665 (n + 1)) (A387418 (n + 1))
+
+end
+
+end A108652.P3082084757320404585
+
+/-! ## A108652.P7958486112345879581
+
+`A140665(n+1)%A002378(A000726(n))`
+-/
+
+namespace A108652.P7958486112345879581
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A140665 (n + 1)) (A002378 (A000726 n).toNat)
+
+end
+
+end A108652.P7958486112345879581
+
+/-! ## A108652.P2770700431654163650
+
+`or(A140665(n+1), A378448(A063008(n)))`
+-/
+
+namespace A108652.P2770700431654163650
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A140665 (n + 1)) (A378448 (A063008 n).toNat)
+
+end
+
+end A108652.P2770700431654163650
+
+/-! ## A108652.P12741947294635487267
+
+`A140665(n+1)+A037808(A096504(n+1))`
+-/
+
+namespace A108652.P12741947294635487267
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A140665 (n + 1) + A037808 (A096504 (n + 1)).toNat
+
+end
+
+end A108652.P12741947294635487267
 
 /-!
 # A108656: Least a(n)>0 such that a(n-2)*n^2+a(n-1)*n+a(n) is a prime.

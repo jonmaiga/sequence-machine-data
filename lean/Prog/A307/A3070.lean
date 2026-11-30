@@ -6203,6 +6203,90 @@ def P12206854163864679496.Spec : Prop :=
 end A307089
 
 /-!
+# A307090: Number triangle T(n,k) = Sum_{j=0..n-k} (-1)^j * binomial(k,2*j) * binomial(n-k,2*j).
+
+The programs for A307090, there is no canonical definition to state claims against.
+-/
+
+/-! ## A307090.P17919929668590920919
+
+`∏{p}[A016116(n), #-A119326(n)]`
+-/
+
+namespace A307090.P17919929668590920919
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A016116 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, ((p : ℤ) - A119326 n)
+
+end
+
+end A307090.P17919929668590920919
+
+/-! ## A307090.P6370599676089359563
+
+`A000034(A031936(n+1))-A119326(n)`
+-/
+
+namespace A307090.P6370599676089359563
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A031936 (n + 1)).toNat - A119326 n
+
+end
+
+end A307090.P6370599676089359563
+
+/-! ## A307090.P16165816828935580101
+
+`A000005(A068853(n+1))-A119326(n)`
+-/
+
+namespace A307090.P16165816828935580101
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A068853 (n + 1)).toNat - A119326 n
+
+end
+
+end A307090.P16165816828935580101
+
+/-! ## A307090.P13176289272431635598
+
+`A020639(A077257(n+1))-A119326(n)`
+-/
+
+namespace A307090.P13176289272431635598
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (A077257 (n + 1)).toNat - A119326 n
+
+end
+
+end A307090.P13176289272431635598
+
+/-! ## A307090.P9047203693319907800
+
+`A000005(A401057(n+5))-A119326(n)`
+-/
+
+namespace A307090.P9047203693319907800
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000005 (A401057 (n + 5)).toNat - A119326 n
+
+end
+
+end A307090.P9047203693319907800
+
+/-!
 # A307091: a(n) = Sum_{k=0..floor(n/2)} (-1)^k * binomial(n,2*k)^2.
 
 The programs for A307091, the canonical program `A307091.P15675114652294758449` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A307091 has offset 0).

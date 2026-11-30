@@ -6029,6 +6029,42 @@ end
 end A162874.P9018626189597868919
 
 /-!
+# A162875: Twin primes p and r such that p - 1, p + 1 and r + 1 are cubefree.
+
+The programs for A162875, there is no canonical definition to state claims against.
+-/
+
+/-! ## A162875.P16734019954622949629
+
+`A007967(A166564(n+1))`
+-/
+
+namespace A162875.P16734019954622949629
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007967 (A166564 (n + 1)).toNat
+
+end
+
+end A162875.P16734019954622949629
+
+/-! ## A162875.P5922110210907195679
+
+`A166564(A365822(n+1))`
+-/
+
+namespace A162875.P5922110210907195679
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A166564 (A365822 (n + 1)).toNat
+
+end
+
+end A162875.P5922110210907195679
+
+/-!
 # A162876: Twin prime pairs p, p+2 such that p-1 and p+3 are both squarefree.
 
 The programs for A162876, there is no canonical definition to state claims against.

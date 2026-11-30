@@ -11,23 +11,28 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C033
+import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C042
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C005
 import Seq.B003.C000
+import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B004.C000
 import Seq.B005.C000
@@ -44,6 +49,8 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -410,6 +417,246 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A016403.P16388720995236108601
+
+/-!
+# A016404: 413th cyclotomic polynomial.
+
+The programs for A016404, there is no canonical definition to state claims against.
+-/
+
+/-! ## A016404.P14161359993101054484
+
+`A016428(n+14)^p?[A000982(n+4)-8]`
+-/
+
+namespace A016404.P14161359993101054484
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000982 (n + 4) - 8
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) : ℤ)
+
+end
+
+end A016404.P14161359993101054484
+
+/-! ## A016404.P4850417818082009167
+
+`A016428(n+14)^A209297(A052905(n))`
+-/
+
+namespace A016404.P4850417818082009167
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A209297 (A052905 n).toNat : ℤ)
+
+end
+
+end A016404.P4850417818082009167
+
+/-! ## A016404.P6398411136744368523
+
+`A016428(n+14)^A005408(A050030(n+1))`
+-/
+
+namespace A016404.P6398411136744368523
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A005408 (A050030 (n + 1)).toNat : ℤ)
+
+end
+
+end A016404.P6398411136744368523
+
+/-! ## A016404.P13399768943181430571
+
+`A016428(n+14)^A005408(A050042(n+1))`
+-/
+
+namespace A016404.P13399768943181430571
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A005408 (A050042 (n + 1)).toNat : ℤ)
+
+end
+
+end A016404.P13399768943181430571
+
+/-! ## A016404.P9593852887891678536
+
+`A016428(n+14)^A238554(A004976(n+1))`
+-/
+
+namespace A016404.P9593852887891678536
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A238554 (A004976 (n + 1)).toNat : ℤ)
+
+end
+
+end A016404.P9593852887891678536
+
+/-! ## A016404.P3897664719122314378
+
+`A016428(n+14)^A000290(A079317(n))`
+-/
+
+namespace A016404.P3897664719122314378
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A000290 (A079317 n).toNat : ℤ)
+
+end
+
+end A016404.P3897664719122314378
+
+/-! ## A016404.P7157552905561730982
+
+`A016428(n+14)^A000290(A023163(n+2))`
+-/
+
+namespace A016404.P7157552905561730982
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A000290 (A023163 (n + 2)).toNat : ℤ)
+
+end
+
+end A016404.P7157552905561730982
+
+/-! ## A016404.P13332686448428430895
+
+`A016428(n+14)^A005408(A032438(n))`
+-/
+
+namespace A016404.P13332686448428430895
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A005408 (A032438 n).toNat : ℤ)
+
+end
+
+end A016404.P13332686448428430895
+
+/-! ## A016404.P11257207467099576892
+
+`A016428(n+14)^A005408(A077043(n))`
+-/
+
+namespace A016404.P11257207467099576892
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A005408 (A077043 n).toNat : ℤ)
+
+end
+
+end A016404.P11257207467099576892
+
+/-! ## A016404.P8724319859021165959
+
+`A016428(n+14)^A005408(A084684(n))`
+-/
+
+namespace A016404.P8724319859021165959
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A005408 (A084684 n).toNat : ℤ)
+
+end
+
+end A016404.P8724319859021165959
+
+/-! ## A016404.P9939648843117055627
+
+`A016428(n+14)^A212311(A212306(n+1))`
+-/
+
+namespace A016404.P9939648843117055627
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A212311 (A212306 (n + 1)).toNat : ℤ)
+
+end
+
+end A016404.P9939648843117055627
+
+/-! ## A016404.P10509447267832262475
+
+`A001511(A339972(n))*A016428(n+14)`
+-/
+
+namespace A016404.P10509447267832262475
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001511 (A339972 n).toNat * A016428 (n + 14)
+
+end
+
+end A016404.P10509447267832262475
+
+/-! ## A016404.P11037206168380530925
+
+`A016428(n+14)^A326053(2*A152749(n)+1)`
+-/
+
+namespace A016404.P11037206168380530925
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A326053 (2 * A152749 n + 1).toNat : ℤ)
+
+end
+
+end A016404.P11037206168380530925
+
+/-! ## A016404.P12071874083465645711
+
+`A016428(n+14)^A005408(A050046(n+1))`
+-/
+
+namespace A016404.P12071874083465645711
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A005408 (A050046 (n + 1)).toNat : ℤ)
+
+end
+
+end A016404.P12071874083465645711
+
+/-! ## A016404.P8518339978271679232
+
+`A016428(n+14)^A235119(lt[A014963(n+1), n])`
+-/
+
+namespace A016404.P8518339978271679232
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014963 (n + 1)
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A016428 (n + 14) : ℚ) ^ (A235119 (SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n) : ℤ)
+
+end
+
+end A016404.P8518339978271679232
 
 /-!
 # A016405: 418th cyclotomic polynomial.

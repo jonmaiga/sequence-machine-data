@@ -11,6 +11,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -61,6 +62,7 @@ import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
+import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
@@ -88,6 +90,7 @@ import Seq.Opaque.C015
 import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
+import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
@@ -2619,6 +2622,186 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A207830.P678237965637260195
+
+/-!
+# A207831: Square array such that T[n+1,k] = | T[n,k] +- T[n,k+1] |, filling antidiagonals with the smallest possible positive integers not occurring earlier.
+
+The programs for A207831, there is no canonical definition to state claims against.
+-/
+
+/-! ## A207831.P5469571810838605626
+
+`A207826(A261224(2*n+5)-2)`
+-/
+
+namespace A207831.P5469571810838605626
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207826 (A261224 (2 * n + 5) - 2).toNat
+
+end
+
+end A207831.P5469571810838605626
+
+/-! ## A207831.P15958267200074568359
+
+`A207826(n+1)+A151878(n+10)`
+-/
+
+namespace A207831.P15958267200074568359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207826 (n + 1) + A151878 (n + 10)
+
+end
+
+end A207831.P15958267200074568359
+
+/-! ## A207831.P7017900122481607750
+
+`A207826(n+1)+char[A044712(n+1)]`
+-/
+
+namespace A207831.P7017900122481607750
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044712 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207826 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A207831.P7017900122481607750
+
+/-! ## A207831.P10378741267434609368
+
+`A207826(n+1)+char[A260335(n+1)]`
+-/
+
+namespace A207831.P10378741267434609368
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260335 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207826 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A207831.P10378741267434609368
+
+/-! ## A207831.P16240663640084649170
+
+`or(char[A208902(n+1)], A207826(n+1))`
+-/
+
+namespace A207831.P16240663640084649170
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A208902 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A207826 (n + 1))
+
+end
+
+end A207831.P16240663640084649170
+
+/-! ## A207831.P5534691346654572367
+
+`or(char[A260363(n+1)], A207826(n+1))`
+-/
+
+namespace A207831.P5534691346654572367
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260363 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A207826 (n + 1))
+
+end
+
+end A207831.P5534691346654572367
+
+/-! ## A207831.P5500065654506265014
+
+`or(char[A260364(n+1)], A207826(n+1))`
+-/
+
+namespace A207831.P5500065654506265014
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A260364 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A207826 (n + 1))
+
+end
+
+end A207831.P5500065654506265014
+
+/-! ## A207831.P10474776327724753326
+
+`A207826(n+1)+char[A000040(n+22)]`
+-/
+
+namespace A207831.P10474776327724753326
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000040 (n + 22)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207826 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A207831.P10474776327724753326
+
+/-! ## A207831.P14035164945144555581
+
+`A008327(A003056(n))*A207826(n+1)`
+-/
+
+namespace A207831.P14035164945144555581
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008327 (A003056 n).toNat * A207826 (n + 1)
+
+end
+
+end A207831.P14035164945144555581
+
+/-! ## A207831.P16540808166601849429
+
+`A007318(A069283(n))*A207826(n+1)`
+-/
+
+namespace A207831.P16540808166601849429
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 (A069283 n).toNat * A207826 (n + 1)
+
+end
+
+end A207831.P16540808166601849429
 
 /-!
 # A207832: Numbers x such that 20*x^2 + 1 is a perfect square.

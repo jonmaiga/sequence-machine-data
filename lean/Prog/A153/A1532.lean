@@ -6589,6 +6589,294 @@ end
 end A153239.P11494366129640548323
 
 /-!
+# A153240: Balance of general trees as ordered by A014486, variant A.
+
+The programs for A153240, there is no canonical definition to state claims against.
+-/
+
+/-! ## A153240.P3287308234008924951
+
+`A153241(n)%A001333(n)`
+-/
+
+namespace A153240.P3287308234008924951
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A153241 n) (A001333 n)
+
+end
+
+end A153240.P3287308234008924951
+
+/-! ## A153240.P7388944794448742682
+
+`A360480(A046644(n+1))+A153241(n)`
+-/
+
+namespace A153240.P7388944794448742682
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A360480 (A046644 (n + 1)).toNat + A153241 n
+
+end
+
+end A153240.P7388944794448742682
+
+/-! ## A153240.P7856837026369834323
+
+`A132199(A005823(n+2))*A153241(n)`
+-/
+
+namespace A153240.P7856837026369834323
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A132199 (A005823 (n + 2)).toNat * A153241 n
+
+end
+
+end A153240.P7856837026369834323
+
+/-! ## A153240.P15951400474717697847
+
+`A353154(A060632(n))+A153241(n)`
+-/
+
+namespace A153240.P15951400474717697847
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353154 (A060632 n).toNat + A153241 n
+
+end
+
+end A153240.P15951400474717697847
+
+/-! ## A153240.P11697087089864094679
+
+`A001221(A153210(2*n+1))*A153241(n)`
+-/
+
+namespace A153240.P11697087089864094679
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A153210 (2 * n + 1)).toNat * A153241 n
+
+end
+
+end A153240.P11697087089864094679
+
+/-! ## A153240.P4507723909801291623
+
+`A153241(n)%A000501(n)`
+-/
+
+namespace A153240.P4507723909801291623
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A153241 n) (A000501 n)
+
+end
+
+end A153240.P4507723909801291623
+
+/-! ## A153240.P17549075865504051081
+
+`A153241(n)%A000055(n)`
+-/
+
+namespace A153240.P17549075865504051081
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A153241 n) (A000055 n)
+
+end
+
+end A153240.P17549075865504051081
+
+/-! ## A153240.P3633552763968450234
+
+`A153241(n)+A010054(A006512(n+1))`
+-/
+
+namespace A153240.P3633552763968450234
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153241 n + A010054 (A006512 (n + 1)).toNat
+
+end
+
+end A153240.P3633552763968450234
+
+/-! ## A153240.P5257709839849317334
+
+`A153241(A215406(A014486(n)))`
+-/
+
+namespace A153240.P5257709839849317334
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153241 (A215406 (A014486 n).toNat).toNat
+
+end
+
+end A153240.P5257709839849317334
+
+/-! ## A153240.P17800480023847706502
+
+`A153241(n)+A010054(A003368(n+1))`
+-/
+
+namespace A153240.P17800480023847706502
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153241 n + A010054 (A003368 (n + 1)).toNat
+
+end
+
+end A153240.P17800480023847706502
+
+/-! ## A153240.P8577636354485134571
+
+`A153241(n)+A023533(A003368(n+1)+n)`
+-/
+
+namespace A153240.P8577636354485134571
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153241 n + A023533 (A003368 (n + 1) + (n : ℤ)).toNat
+
+end
+
+end A153240.P8577636354485134571
+
+/-! ## A153240.P353576792248362563
+
+`A057427(eq[2, A153241(n)])*A153241(n)`
+-/
+
+namespace A153240.P353576792248362563
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153241 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n) * A153241 n
+
+end
+
+end A153240.P353576792248362563
+
+/-! ## A153240.P7886433732516490401
+
+`A153241(A105523(2*n)+n)`
+-/
+
+namespace A153240.P7886433732516490401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153241 (A105523 (2 * n) + (n : ℤ)).toNat
+
+end
+
+end A153240.P7886433732516490401
+
+/-! ## A153240.P7125383105491991047
+
+`A153241(eq[1, A153241(n)])*A153241(n)`
+-/
+
+namespace A153240.P7125383105491991047
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153241 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153241 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n) * A153241 n
+
+end
+
+end A153240.P7125383105491991047
+
+/-! ## A153240.P16825237885379574736
+
+`min(A080068(n), A153241(n))`
+-/
+
+namespace A153240.P16825237885379574736
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  min (A080068 n) (A153241 n)
+
+end
+
+end A153240.P16825237885379574736
+
+/-! ## A153240.P18334601834485882181
+
+`min(A014137(n), A153241(n))`
+-/
+
+namespace A153240.P18334601834485882181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  min (A014137 n) (A153241 n)
+
+end
+
+end A153240.P18334601834485882181
+
+/-! ## A153240.P5936463474799641564
+
+`min(A014138(n), A153241(n))`
+-/
+
+namespace A153240.P5936463474799641564
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  min (A014138 n) (A153241 n)
+
+end
+
+end A153240.P5936463474799641564
+
+/-! ## A153240.P8952203971422726359
+
+`A153241(A014137(n)-A014138(n))+A153241(n)`
+-/
+
+namespace A153240.P8952203971422726359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153241 (A014137 n - A014138 n).toNat + A153241 n
+
+end
+
+end A153240.P8952203971422726359
+
+/-!
 # A153242: Positions of general trees in A014486 whose degree is not one.
 
 The programs for A153242, there is no canonical definition to state claims against.

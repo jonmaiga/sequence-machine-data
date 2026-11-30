@@ -9211,6 +9211,63 @@ end
 end A260460.P1924502591430336628
 
 /-!
+# A260463: a(n) is the smallest number not already in the sequence such that a(n)^2 begins with n.
+
+The programs for A260463, there is no canonical definition to state claims against.
+-/
+
+/-! ## A260463.P14381924661024241325
+
+`A018851(n+1)%A099969(n)`
+-/
+
+namespace A260463.P14381924661024241325
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A018851 (n + 1)) (A099969 n)
+
+end
+
+end A260463.P14381924661024241325
+
+/-! ## A260463.P14144892363268768318
+
+`A018851(C(A328617(n+1), n))`
+-/
+
+namespace A260463.P14144892363268768318
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 (Nat.choose (A328617 (n + 1)).toNat n)
+
+end
+
+end A260463.P14144892363268768318
+
+/-! ## A260463.P8743569134065076512
+
+`∑[Δ[A018851(n)]%A138174(n+3)]`
+-/
+
+namespace A260463.P8743569134065076512
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f2 (n + 1) - f2 n) (A138174 (n + 3))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A260463.P8743569134065076512
+
+/-!
 # A260464: Number of chains in the poset of even-sized subsets of {1,2,...,n} ordered by inclusion.
 
 The programs for A260464, there is no canonical definition to state claims against.

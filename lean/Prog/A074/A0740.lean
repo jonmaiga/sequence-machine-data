@@ -1827,6 +1827,72 @@ end
 end A074036.P15039539846195788087
 
 /-!
+# A074037: Sum of the composites between the smallest prime factor of n and the largest prime factor of n.
+
+The programs for A074037, there is no canonical definition to state claims against.
+-/
+
+/-! ## A074037.P3134472929105835428
+
+`A057427(n*(12*n+3))*A101256(A226040(n))`
+-/
+
+namespace A074037.P3134472929105835428
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (n * (12 * n + 3)) * A101256 (A226040 n).toNat
+
+end
+
+end A074037.P3134472929105835428
+
+/-! ## A074037.P13586191799794495275
+
+`A101256(A226040(n))^A014963(A063581(n))`
+-/
+
+namespace A074037.P13586191799794495275
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A101256 (A226040 n).toNat : ℚ) ^ (A014963 (A063581 n).toNat : ℤ)
+
+end
+
+end A074037.P13586191799794495275
+
+/-! ## A074037.P12058108770226800734
+
+`A007318(A144269(n+1))*A101256(A226040(n))`
+-/
+
+namespace A074037.P12058108770226800734
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007318 (A144269 (n + 1)).toNat * A101256 (A226040 n).toNat
+
+end
+
+end A074037.P12058108770226800734
+
+/-! ## A074037.P13637028641854398782
+
+`A101256(A226040(n))%A000005(A002419(n+1))`
+-/
+
+namespace A074037.P13637028641854398782
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A101256 (A226040 n).toNat) (A000005 (A002419 (n + 1)).toNat)
+
+end
+
+end A074037.P13637028641854398782
+
+/-!
 # A074038: If n is the k-th single (i.e., non-twin) prime then a(n) = k, otherwise a(n) = 0.
 
 The programs for A074038, there is no canonical definition to state claims against.

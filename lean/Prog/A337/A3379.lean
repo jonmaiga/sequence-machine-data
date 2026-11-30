@@ -9496,6 +9496,27 @@ end
 end A337988.P9875288544446026646
 
 /-!
+# A337991: Triangle read by rows: T(n,m) = Sum_{i=1..n} C(n,i-m)*C(n+m-i,i-1)*C(n+m-i,m)/n, with T(0,0)=1.
+
+The programs for A337991, there is no canonical definition to state claims against.
+-/
+
+/-! ## A337991.P2128911942504782942
+
+`A177151(A193920(n))%A090790(n+1)`
+-/
+
+namespace A337991.P2128911942504782942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A177151 (A193920 n).toNat) (A090790 (n + 1))
+
+end
+
+end A337991.P2128911942504782942
+
+/-!
 # A337992: a(n) = Sum_{k=0..n} (n+1)*2^(n+k)*hypergeom([-n, k-n+1], [2], 1/2). Row sums of A337617.
 
 The programs for A337992, there is no canonical definition to state claims against.

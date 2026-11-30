@@ -102,6 +102,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import SequenceMachineLib.Triangle
 
 /-!
 # A358001: Numbers whose number of divisors is coprime to 210.
@@ -1063,6 +1064,84 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A358013.P13699551553837812017
+
+/-!
+# A358014: Expansion of e.g.f. 1/(1 - x^3 * (exp(x) - 1)).
+
+The programs for A358014, there is no canonical definition to state claims against.
+-/
+
+/-! ## A358014.P4496777969445239345
+
+`row(∑{#}[A292891(n), #])`
+-/
+
+namespace A358014.P4496777969445239345
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292891 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A358014.P4496777969445239345
+
+/-! ## A358014.P11919048743349210580
+
+`row(∑{#}[A356892(n), #])`
+-/
+
+namespace A358014.P11919048743349210580
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356892 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A358014.P11919048743349210580
+
+/-! ## A358014.P2187728597488969283
+
+`row(∑{#}[A356950(n), #])`
+-/
+
+namespace A358014.P2187728597488969283
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A356950 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A358014.P2187728597488969283
+
+/-! ## A358014.P5383306021528963996
+
+`row(∑{#}[A376293(n), #])`
+-/
+
+namespace A358014.P5383306021528963996
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376293 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A358014.P5383306021528963996
 
 /-!
 # A358015: a(n) = DedekindPsi(n*2^(-k))*2^(j-1) where k = valuation(n, 2) and j = k if 4 divides n and otherwise 0.
@@ -5107,6 +5186,76 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A358062.P2327291252447632463
+
+/-!
+# A358063: Expansion of e.g.f. exp( x * exp(-x^3) ).
+
+The programs for A358063, there is no canonical definition to state claims against.
+-/
+
+/-! ## A358063.P6154234240718053030
+
+`A367722(A055648(n))`
+-/
+
+namespace A358063.P6154234240718053030
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367722 (A055648 n).toNat
+
+end
+
+end A358063.P6154234240718053030
+
+/-! ## A358063.P4884867444813542275
+
+`or(char[A181877(n+1)], A367722(n))`
+-/
+
+namespace A358063.P4884867444813542275
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A181877 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A367722 n)
+
+end
+
+end A358063.P4884867444813542275
+
+/-! ## A358063.P1361259186085205287
+
+`A367722(n)+A223591(n+1)%2`
+-/
+
+namespace A358063.P1361259186085205287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A367722 n + Int.tmod (A223591 (n + 1)) 2
+
+end
+
+end A358063.P1361259186085205287
+
+/-! ## A358063.P9856829726730975639
+
+`A367722(n)%A332316(3*n+1)`
+-/
+
+namespace A358063.P9856829726730975639
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A367722 n) (A332316 (3 * n + 1))
+
+end
+
+end A358063.P9856829726730975639
 
 /-!
 # A358064: Expansion of e.g.f. 1/(1 - x * exp(x^2)).

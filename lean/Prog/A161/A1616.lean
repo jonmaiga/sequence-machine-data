@@ -77,12 +77,10 @@ import Seq.Opaque.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C004
 import Seq.Opaque.C005
-import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
-import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -10693,6 +10691,30 @@ end
 end A161677.P12293589679423878625
 
 /-!
+# A161679: Number of reduced words of length n in the Weyl group A_44.
+
+The programs for A161679, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161679.P9394543598997739331
+
+`∑[A010690(A255843(3*n+4))*A161668(n)]`
+-/
+
+namespace A161679.P9394543598997739331
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010690 (A255843 (3 * n + 4)).toNat * A161668 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161679.P9394543598997739331
+
+/-!
 # A161680: a(n) = binomial(n,2): number of size-2 subsets of {0,1,...,n} that contain no consecutive integers.
 
 The programs for A161680, the canonical program `A161680.P17206074215489759881` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A161680 has offset 0).
@@ -11946,4 +11968,25 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161698.P18192069545507974349
+
+/-!
+# A161699: Number of reduced words of length n in the Weyl group B_6.
+
+The programs for A161699, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161699.P3270596359532149463
+
+`A128084(A379096(n+1))%A056119(A266946(n+1))`
+-/
+
+namespace A161699.P3270596359532149463
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A128084 (A379096 (n + 1)).toNat) (A056119 (A266946 (n + 1)).toNat)
+
+end
+
+end A161699.P3270596359532149463
 

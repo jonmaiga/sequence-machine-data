@@ -68,6 +68,7 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
+import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
@@ -1475,6 +1476,102 @@ theorem P5750135604737806173.correct : P5750135604737806173.Spec := by
   simp only [A101407]
 
 end A101407
+
+/-!
+# A101408: Primes p such that p+1000 or p-1000 are also primes.
+
+The programs for A101408, there is no canonical definition to state claims against.
+-/
+
+/-! ## A101408.P11944404964439600889
+
+`p?[A000040(n+1)-A118880(A052224(n+1))]`
+-/
+
+namespace A101408.P11944404964439600889
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000040 (n + 1) - A118880 (A052224 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A101408.P11944404964439600889
+
+/-! ## A101408.P11688076578790036618
+
+`p?[A004139(n+1)-A118880(A052224(n+1))]`
+-/
+
+namespace A101408.P11688076578790036618
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004139 (n + 1) - A118880 (A052224 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A101408.P11688076578790036618
+
+/-! ## A101408.P15389179514085978739
+
+`p?[A008578(n+1)-A118880(A052224(n+1))]`
+-/
+
+namespace A101408.P15389179514085978739
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008578 (n + 1) - A118880 (A052224 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A101408.P15389179514085978739
+
+/-! ## A101408.P17597225652256172113
+
+`p?[A065091(n+1)-A118880(A052224(n+1))]`
+-/
+
+namespace A101408.P17597225652256172113
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065091 (n + 1) - A118880 (A052224 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A101408.P17597225652256172113
+
+/-! ## A101408.P11217984627773099471
+
+`p?[A193339(n+1)-A118880(A052224(n+1))]`
+-/
+
+namespace A101408.P11217984627773099471
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A193339 (n + 1) - A118880 (A052224 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A101408.P11217984627773099471
 
 /-!
 # A101410: Divisors of 100K, reversed.

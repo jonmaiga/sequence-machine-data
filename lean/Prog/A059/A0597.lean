@@ -106,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -11991,6 +11992,75 @@ def P1790470149379995627.Spec : Prop :=
   ∀ n, P1790470149379995627.a n = A059794 (n + 1)
 
 end A059794
+
+/-!
+# A059796: Degrees of irreducible representations of symmetric group S_14.
+
+The programs for A059796, there is no canonical definition to state claims against.
+-/
+
+/-! ## A059796.P3850940608668820127
+
+`A060717(A242474(∑[and(1, n+1)]))`
+-/
+
+namespace A059796.P3850940608668820127
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.land 1 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060717 (A242474 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A059796.P3850940608668820127
+
+/-! ## A059796.P9331535566394891234
+
+`A060717(A008619(n))+A000038(A005496(n))`
+-/
+
+namespace A059796.P9331535566394891234
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060717 (A008619 n).toNat + A000038 (A005496 n).toNat
+
+end
+
+end A059796.P9331535566394891234
+
+/-! ## A059796.P3515409429860347083
+
+`A060717(A008619(n))+A000038(A060717(n+1))`
+-/
+
+namespace A059796.P3515409429860347083
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060717 (A008619 n).toNat + A000038 (A060717 (n + 1)).toNat
+
+end
+
+end A059796.P3515409429860347083
+
+/-! ## A059796.P5542692481757537988
+
+`A060717(A008619(n))%A008619(A060717(n+3))`
+-/
+
+namespace A059796.P5542692481757537988
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A060717 (A008619 n).toNat) (A008619 (A060717 (n + 3)).toNat)
+
+end
+
+end A059796.P5542692481757537988
 
 /-!
 # A059797: Second in a series of arrays counting standard tableaux by partition type.

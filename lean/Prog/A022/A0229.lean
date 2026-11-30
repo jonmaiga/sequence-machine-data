@@ -98,6 +98,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5443,6 +5444,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A022935.P1219834460835669049
+
+/-!
+# A022936: a(n) = a(n-1) + c(n-1) for n >= 2, a( ) increasing, given a(1)=4; where c( ) is complement of a( ).
+
+The programs for A022936, there is no canonical definition to state claims against.
+-/
+
+/-! ## A022936.P15572292451077194037
+
+`A232749(A022937(n+2)-A157928(n))`
+-/
+
+namespace A022936.P15572292451077194037
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A232749 (A022937 (n + 2) - A157928 n).toNat
+
+end
+
+end A022936.P15572292451077194037
 
 /-!
 # A022937: a(n) = a(n-1) + c(n-1) for n >= 2, a( ) increasing, given a(1)=5; where c( ) is complement of a( ).

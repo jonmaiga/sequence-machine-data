@@ -2817,6 +2817,93 @@ end
 end A104841.P13017876252083278350
 
 /-!
+# A104842: Position of the first sequence of n subsequent digits of Pi which form a prime.
+
+The programs for A104842, there is no canonical definition to state claims against.
+-/
+
+/-! ## A104842.P11428534072289880090
+
+`A118759(A198344(n+1))`
+-/
+
+namespace A104842.P11428534072289880090
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A198344 (n + 1)).toNat
+
+end
+
+end A104842.P11428534072289880090
+
+/-! ## A104842.P11256048756145338967
+
+`A198344(∑[∑[A151722(n)]])`
+-/
+
+namespace A104842.P11256048756145338967
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151722 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198344 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A104842.P11256048756145338967
+
+/-! ## A104842.P5763665567277918844
+
+`A000188(A198344(n+1)²)`
+-/
+
+namespace A104842.P5763665567277918844
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A198344 (n + 1) ^ 2).toNat
+
+end
+
+end A104842.P5763665567277918844
+
+/-! ## A104842.P15248566797638990359
+
+`A000194(A198344(n+1)²)`
+-/
+
+namespace A104842.P15248566797638990359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A198344 (n + 1) ^ 2).toNat
+
+end
+
+end A104842.P15248566797638990359
+
+/-! ## A104842.P17539388517080663381
+
+`A000196(A198344(n+1)²)`
+-/
+
+namespace A104842.P17539388517080663381
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A198344 (n + 1) ^ 2).toNat
+
+end
+
+end A104842.P17539388517080663381
+
+/-!
 # A104852: Prime numbers q such that q^2 = 2*prime(n) + n for some n.
 
 The programs for A104852, there is no canonical definition to state claims against.

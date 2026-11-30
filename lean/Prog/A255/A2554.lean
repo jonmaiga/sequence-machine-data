@@ -5243,6 +5243,87 @@ def P15720010118822621105.Spec : Prop :=
 end A255447
 
 /-!
+# A255448: Number of ON cells after n generations of the odd-rule cellular automaton defined by OddRule 345 when started with a single ON cell.
+
+The programs for A255448, there is no canonical definition to state claims against.
+-/
+
+/-! ## A255448.P16130485932512629107
+
+`A255445(n*2^floor(2*n/3))`
+-/
+
+namespace A255448.P16130485932512629107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A255445 (SequenceMachineLib.roundAway ((n : ℚ) * (2 : ℚ) ^ (⌊2 * ((n : ℚ) / 3)⌋ : ℤ))).toNat
+
+end
+
+end A255448.P16130485932512629107
+
+/-! ## A255448.P17383800266412525942
+
+`A118759(A255445(n))`
+-/
+
+namespace A255448.P17383800266412525942
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A255445 n).toNat
+
+end
+
+end A255448.P17383800266412525942
+
+/-! ## A255448.P8753485974642840184
+
+`A000188(A255445(n)²)`
+-/
+
+namespace A255448.P8753485974642840184
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A255445 n ^ 2).toNat
+
+end
+
+end A255448.P8753485974642840184
+
+/-! ## A255448.P8845403441422441011
+
+`A000194(A255445(n)²)`
+-/
+
+namespace A255448.P8845403441422441011
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000194 (A255445 n ^ 2).toNat
+
+end
+
+end A255448.P8845403441422441011
+
+/-! ## A255448.P7197564438329524534
+
+`A000196(A255445(n)²)`
+-/
+
+namespace A255448.P7197564438329524534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A255445 n ^ 2).toNat
+
+end
+
+end A255448.P7197564438329524534
+
+/-!
 # A255449: a(n) = A255448(2^n-1).
 
 The programs for A255449, the canonical program `A255449.P14876289545977208972` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255449 has offset 0).

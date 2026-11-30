@@ -3234,6 +3234,87 @@ end
 end A344935.P7624942445829248265
 
 /-!
+# A344937: a(n) is the largest k such that when strings of zeros of lengths t = 1..k are inserted between every pair of adjacent digits of prime(n), the resulting numbers are all primes.
+
+The programs for A344937, there is no canonical definition to state claims against.
+-/
+
+/-! ## A344937.P4496721905394261602
+
+`and(-A099973(n), A290174(n+5))`
+-/
+
+namespace A344937.P4496721905394261602
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (-A099973 n) (A290174 (n + 5))
+
+end
+
+end A344937.P4496721905394261602
+
+/-! ## A344937.P9498329203906834115
+
+`A290174(n+5)%A263706(n+1)`
+-/
+
+namespace A344937.P9498329203906834115
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A290174 (n + 5)) (A263706 (n + 1))
+
+end
+
+end A344937.P9498329203906834115
+
+/-! ## A344937.P12856204427705028376
+
+`A358318(n+5)-A099973(n)%2`
+-/
+
+namespace A344937.P12856204427705028376
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358318 (n + 5) - Int.tmod (A099973 n) 2
+
+end
+
+end A344937.P12856204427705028376
+
+/-! ## A344937.P4890755009788739708
+
+`A358318(n+5)+A358272(A058697(n))`
+-/
+
+namespace A344937.P4890755009788739708
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358318 (n + 5) + A358272 (A058697 n).toNat
+
+end
+
+end A344937.P4890755009788739708
+
+/-! ## A344937.P6556092734592942592
+
+`A358318(n+5)+A341931(A111332(n))`
+-/
+
+namespace A344937.P6556092734592942592
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358318 (n + 5) + A341931 (A111332 n).toNat
+
+end
+
+end A344937.P6556092734592942592
+
+/-!
 # A344939: The part of n left of the radix point when written in base Pi using a greedy algorithm representation.
 
 The programs for A344939, there is no canonical definition to state claims against.

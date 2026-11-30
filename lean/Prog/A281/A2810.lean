@@ -101,6 +101,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -5597,6 +5598,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A281033.P10388289188199500201
+
+/-!
+# A281034: T(n,k)=Number of nXk 0..1 arrays with no element equal to more than three of its king-move neighbors, with the exception of exactly one element, and with new values introduced in order 0 sequentially upwards.
+
+The programs for A281034, there is no canonical definition to state claims against.
+-/
+
+/-! ## A281034.P6354506626596409700
+
+`A118759(A282441(n+1))`
+-/
+
+namespace A281034.P6354506626596409700
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A282441 (n + 1)).toNat
+
+end
+
+end A281034.P6354506626596409700
+
+/-! ## A281034.P17213782046759152497
+
+`A282441(A000005(2^n))`
+-/
+
+namespace A281034.P17213782046759152497
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282441 (A000005 (2 ^ n)).toNat
+
+end
+
+end A281034.P17213782046759152497
+
+/-! ## A281034.P14918592669928478517
+
+`A000196(A282441(n+1)²)`
+-/
+
+namespace A281034.P14918592669928478517
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A282441 (n + 1) ^ 2).toNat
+
+end
+
+end A281034.P14918592669928478517
+
+/-! ## A281034.P10282692821273702071
+
+`A094683(A282441(n+1)²)`
+-/
+
+namespace A281034.P10282692821273702071
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094683 (A282441 (n + 1) ^ 2).toNat
+
+end
+
+end A281034.P10282692821273702071
 
 /-!
 # A281035: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 310", based on the 5-celled von Neumann neighborhood.

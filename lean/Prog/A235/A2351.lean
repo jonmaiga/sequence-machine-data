@@ -32,6 +32,7 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
@@ -5841,6 +5842,279 @@ def P15497388622190830656.Spec : Prop :=
   ∀ n, (P15497388622190830656.a n : ℤ) = A235156 (n + 1)
 
 end A235156
+
+/-!
+# A235160: Primes which have one or more occurrences of exactly eight different digits.
+
+The programs for A235160, there is no canonical definition to state claims against.
+-/
+
+/-! ## A235160.P1449605365994084407
+
+`A074665(n+1)+char[A222154(n+1)]`
+-/
+
+namespace A235160.P1449605365994084407
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222154 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074665 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A235160.P1449605365994084407
+
+/-! ## A235160.P14232670880114940824
+
+`A074665(n+1)+char[A345771(n+1)]`
+-/
+
+namespace A235160.P14232670880114940824
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A345771 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074665 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A235160.P14232670880114940824
+
+/-! ## A235160.P14538151512935215580
+
+`A074665(n+1)+char[A089981(n+2)]`
+-/
+
+namespace A235160.P14538151512935215580
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089981 (n + 2)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074665 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A235160.P14538151512935215580
+
+/-! ## A235160.P6454606934743923204
+
+`A074665(n+1)+char[A078849(3*(n+1))]`
+-/
+
+namespace A235160.P6454606934743923204
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078849 (3 * (n + 1))
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074665 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A235160.P6454606934743923204
+
+/-! ## A235160.P5175330005503988299
+
+`or(A074665(n+1), A132393(A279329(n)))`
+-/
+
+namespace A235160.P5175330005503988299
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A074665 (n + 1)) (A132393 (A279329 n).toNat)
+
+end
+
+end A235160.P5175330005503988299
+
+/-! ## A235160.P16918449032122224793
+
+`A074665(n+1)+A045701(A050361(n+1))`
+-/
+
+namespace A235160.P16918449032122224793
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074665 (n + 1) + A045701 (A050361 (n + 1)).toNat
+
+end
+
+end A235160.P16918449032122224793
+
+/-! ## A235160.P2801511643840043476
+
+`A074665(n+1)+A048142(A050361(2*(n+1)))`
+-/
+
+namespace A235160.P2801511643840043476
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074665 (n + 1) + A048142 (A050361 (2 * (n + 1))).toNat
+
+end
+
+end A235160.P2801511643840043476
+
+/-!
+# A235161: Primes which have one or more occurrences of exactly nine different digits.
+
+The programs for A235161, there is no canonical definition to state claims against.
+-/
+
+/-! ## A235161.P15835131499219913614
+
+`A073643(n+1)+char[A061335(n+1)]`
+-/
+
+namespace A235161.P15835131499219913614
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A061335 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073643 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A235161.P15835131499219913614
+
+/-! ## A235161.P17956333606153322925
+
+`A073643(n+1)+char[A022521(n+4)]`
+-/
+
+namespace A235161.P17956333606153322925
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A022521 (n + 4)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073643 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A235161.P17956333606153322925
+
+/-! ## A235161.P5563328629166083851
+
+`A073643(n+1)+char[A107891(n+4)]`
+-/
+
+namespace A235161.P5563328629166083851
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A107891 (n + 4)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073643 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A235161.P5563328629166083851
+
+/-! ## A235161.P9591546702563969568
+
+`A073643(n+1)+char[A319598(n+5)]`
+-/
+
+namespace A235161.P9591546702563969568
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319598 (n + 5)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073643 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A235161.P9591546702563969568
+
+/-! ## A235161.P3999433309204624626
+
+`A073643(n+1)+char[A258807(2*n+5)]`
+-/
+
+namespace A235161.P3999433309204624626
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A258807 (2 * n + 5)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073643 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A235161.P3999433309204624626
+
+/-! ## A235161.P16826715506499186550
+
+`A073643(n+1)%A003824(n+1)`
+-/
+
+namespace A235161.P16826715506499186550
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A073643 (n + 1)) (A003824 (n + 1))
+
+end
+
+end A235161.P16826715506499186550
+
+/-! ## A235161.P14974377571004172792
+
+`A073643(n+1)%A258364(n)`
+-/
+
+namespace A235161.P14974377571004172792
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A073643 (n + 1)) (A258364 (n + 45))
+
+end
+
+end A235161.P14974377571004172792
+
+/-! ## A235161.P12250524322334076994
+
+`A073643(n+1)%A221286(n)`
+-/
+
+namespace A235161.P12250524322334076994
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A073643 (n + 1)) (A221286 n)
+
+end
+
+end A235161.P12250524322334076994
 
 /-!
 # A235162: Decimal expansion of (sqrt(33) + 1) / 2.

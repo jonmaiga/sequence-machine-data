@@ -85,8 +85,8 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -5873,6 +5873,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A279175.P8458490429442645791
+
+/-!
+# A279176: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 147", based on the 5-celled von Neumann neighborhood.
+
+The programs for A279176, there is no canonical definition to state claims against.
+-/
+
+/-! ## A279176.P16858628401239125478
+
+`∏{p}[A279876(n)², #]`
+-/
+
+namespace A279176.P16858628401239125478
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A279876 n ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A279176.P16858628401239125478
+
+/-! ## A279176.P4637267979438635874
+
+`∏{e}[5^n, A279876(#)]`
+-/
+
+namespace A279176.P4637267979438635874
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  5 ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n), A279876 (Nat.factorization (f1 n) p)
+
+end
+
+end A279176.P4637267979438635874
+
+/-! ## A279176.P6427403402897522171
+
+`A115060(A279876(n))`
+-/
+
+namespace A279176.P6427403402897522171
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115060 (A279876 n).toNat
+
+end
+
+end A279176.P6427403402897522171
+
+/-! ## A279176.P7850745653456871071
+
+`A007947(A279876(n)²)`
+-/
+
+namespace A279176.P7850745653456871071
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007947 (A279876 n ^ 2).toNat
+
+end
+
+end A279176.P7850745653456871071
+
+/-! ## A279176.P4801648491103717998
+
+`A052410(A279876(n)²)`
+-/
+
+namespace A279176.P4801648491103717998
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A052410 (A279876 n ^ 2).toNat
+
+end
+
+end A279176.P4801648491103717998
 
 /-!
 # A279177: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 149", based on the 5-celled von Neumann neighborhood.

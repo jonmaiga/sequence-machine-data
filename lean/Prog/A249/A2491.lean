@@ -84,6 +84,7 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
@@ -7650,6 +7651,64 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249170.P956686533649416560
+
+/-!
+# A249171: T(n,k)=Number of length n+6 0..k arrays with every seven consecutive terms having four times the sum of some three elements equal to three times the sum of the remaining four.
+
+The programs for A249171, there is no canonical definition to state claims against.
+-/
+
+/-! ## A249171.P15275440717278786278
+
+`A249172(A004736(n+1)^A322356(n+1))`
+-/
+
+namespace A249171.P15275440717278786278
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249172 (SequenceMachineLib.roundAway ((A004736 (n + 1) : ℚ) ^ (A322356 (n + 1) : ℤ))).toNat
+
+end
+
+end A249171.P15275440717278786278
+
+/-! ## A249171.P3915238027307259747
+
+`A249172(A004736(n+1))%A249237(n+1)`
+-/
+
+namespace A249171.P3915238027307259747
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A249172 (A004736 (n + 1)).toNat) (A249237 (n + 1))
+
+end
+
+end A249171.P3915238027307259747
+
+/-! ## A249171.P17845941800594350629
+
+`A249172((C(comp[∑[n]]-n, 2)-n)%A031673(n+1))`
+-/
+
+namespace A249171.P17845941800594350629
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249172 (Int.tmod ((Nat.choose ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - (n : ℤ)).toNat 2 : ℤ) - (n : ℤ)) (A031673 (n + 1))).toNat
+
+end
+
+end A249171.P17845941800594350629
 
 /-!
 # A249172: Number of length 1+6 0..n arrays with every seven consecutive terms having four times the sum of some three elements equal to three times the sum of the remaining four.

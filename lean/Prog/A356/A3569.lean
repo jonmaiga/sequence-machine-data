@@ -90,6 +90,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -2852,6 +2853,72 @@ end
 end A356949.P14218879986402146753
 
 /-!
+# A356951: E.g.f. satisfies log(A(x)) = x^2/2 * (exp(x) - 1) * A(x).
+
+The programs for A356951, there is no canonical definition to state claims against.
+-/
+
+/-! ## A356951.P16736334022083230920
+
+`A014682(2*A375715(n))`
+-/
+
+namespace A356951.P16736334022083230920
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014682 (2 * A375715 n).toNat
+
+end
+
+end A356951.P16736334022083230920
+
+/-! ## A356951.P10222651084842807107
+
+`A375715(A052426(n+1)-1)`
+-/
+
+namespace A356951.P10222651084842807107
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A375715 (A052426 (n + 1) - 1).toNat
+
+end
+
+end A356951.P10222651084842807107
+
+/-! ## A356951.P13685561710038449932
+
+`A375715(n)%A128344(2*n+1)`
+-/
+
+namespace A356951.P13685561710038449932
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A375715 n) (A128344 (2 * n + 1))
+
+end
+
+end A356951.P13685561710038449932
+
+/-! ## A356951.P11978609181718418735
+
+`A364449(A211422(n))*A375715(n)`
+-/
+
+namespace A356951.P11978609181718418735
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A364449 (A211422 n).toNat * A375715 n
+
+end
+
+end A356951.P11978609181718418735
+
+/-!
 # A356953: Least nonzero starting number in the first run of exactly n consecutive numbers having the same number of prime factors counted with multiplicity, or -1 if no such number exists.
 
 The programs for A356953, there is no canonical definition to state claims against.
@@ -2907,6 +2974,87 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A356954.P9208776018600041949
+
+/-!
+# A356955: MM-numbers of multisets of multisets, each covering an initial interval. Products of primes indexed by elements of A055932.
+
+The programs for A356955, there is no canonical definition to state claims against.
+-/
+
+/-! ## A356955.P5169435126016313177
+
+`A316470(n+2)/A001227(A073522(n+1))`
+-/
+
+namespace A356955.P5169435126016313177
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A316470 (n + 2) : ℚ) / (A001227 (A073522 (n + 1)).toNat : ℚ)
+
+end
+
+end A356955.P5169435126016313177
+
+/-! ## A356955.P8187143238611352538
+
+`A004526(A316470(n+2))%A352434(3*n+5)`
+-/
+
+namespace A356955.P8187143238611352538
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A004526 (A316470 (n + 2)).toNat) (A352434 (3 * n + 5))
+
+end
+
+end A356955.P8187143238611352538
+
+/-! ## A356955.P1561647086537771694
+
+`A036445(A316470(n+2))`
+-/
+
+namespace A356955.P1561647086537771694
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A036445 (A316470 (n + 2)).toNat
+
+end
+
+end A356955.P1561647086537771694
+
+/-! ## A356955.P11310908053530312572
+
+`A316470(n+2)/A216022(A327329(n+1))`
+-/
+
+namespace A356955.P11310908053530312572
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A316470 (n + 2) : ℚ) / (A216022 (A327329 (n + 1)).toNat : ℚ)
+
+end
+
+end A356955.P11310908053530312572
+
+/-! ## A356955.P15197430712949595624
+
+`A316470(n+2)/A293223(A000043(n+1))`
+-/
+
+namespace A356955.P15197430712949595624
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A316470 (n + 2) : ℚ) / (A293223 (A000043 (n + 1)).toNat : ℚ)
+
+end
+
+end A356955.P15197430712949595624
 
 /-!
 # A356956: Numbers k such that the k-th composition in standard order is a gapless interval (in increasing order).

@@ -642,6 +642,42 @@ end
 end A149414.P17759966253726607256
 
 /-!
+# A149415: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 1), (-1, 0, 1), (-1, 1, 0), (1, 0, 1), (1, 1, -1)}.
+
+The programs for A149415, there is no canonical definition to state claims against.
+-/
+
+/-! ## A149415.P17758074899006079987
+
+`A004184(A149416(n))`
+-/
+
+namespace A149415.P17758074899006079987
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004184 (A149416 n).toNat
+
+end
+
+end A149415.P17758074899006079987
+
+/-! ## A149415.P9340565164988713415
+
+`A149416(A073789(n))`
+-/
+
+namespace A149415.P9340565164988713415
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A149416 (A073789 n).toNat
+
+end
+
+end A149415.P9340565164988713415
+
+/-!
 # A149417: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, 0), (-1, 1, 1), (1, 0, -1), (1, 0, 1), (1, 1, -1)}.
 
 The programs for A149417, there is no canonical definition to state claims against.
@@ -4108,6 +4144,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A149495.P6371090771251995422
+
+/-!
+# A149496: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, -1, 0), (-1, 0, -1), (0, -1, -1), (1, 1, 1)}.
+
+The programs for A149496, there is no canonical definition to state claims against.
+-/
+
+/-! ## A149496.P16309385790383534735
+
+`A149497(A073789(n))`
+-/
+
+namespace A149496.P16309385790383534735
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A149497 (A073789 n).toNat
+
+end
+
+end A149496.P16309385790383534735
+
+/-! ## A149496.P10117992636361621547
+
+`A154470(A149497(n))`
+-/
+
+namespace A149496.P10117992636361621547
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A149497 n).toNat
+
+end
+
+end A149496.P10117992636361621547
 
 /-!
 # A149498: Number of walks within N^3 (the first octant of Z^3) starting at (0,0,0) and consisting of n steps taken from {(-1, -1, -1), (-1, -1, 0), (-1, 1, -1), (1, -1, -1), (1, 1, 1)}.

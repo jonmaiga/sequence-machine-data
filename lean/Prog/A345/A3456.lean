@@ -258,6 +258,138 @@ end
 end A345606.P77541868363500451
 
 /-!
+# A345607: Numbers that are the sum of seven fifth powers in four or more ways.
+
+The programs for A345607, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345607.P2015143235662017383
+
+`A346281(or(1, A151878(n))+n)`
+-/
+
+namespace A345607.P2015143235662017383
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346281 (Int.lor 1 (A151878 n) + (n : ℤ)).toNat
+
+end
+
+end A345607.P2015143235662017383
+
+/-! ## A345607.P2842191445252285814
+
+`A151878(n)!*A346281(n+1)`
+-/
+
+namespace A345607.P2842191445252285814
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.factorial (A151878 n).toNat : ℤ) * A346281 (n + 1)
+
+end
+
+end A345607.P2842191445252285814
+
+/-! ## A345607.P3660858787715629107
+
+`lcm(A151878(∑[n%3])!, A346281(n+1))`
+-/
+
+namespace A345607.P3660858787715629107
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n % 3
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (Nat.factorial (A151878 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat : ℤ) (A346281 (n + 1))
+
+end
+
+end A345607.P3660858787715629107
+
+/-! ## A345607.P16602282759882575246
+
+`A346281(n+1)%A346259(∑[n+3]+1)`
+-/
+
+namespace A345607.P16602282759882575246
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 3
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A346281 (n + 1)) (A346259 (∑ j ∈ Finset.range (n + 1), f1 j + 1))
+
+end
+
+end A345607.P16602282759882575246
+
+/-! ## A345607.P4001852641806610547
+
+`A346281(n+1)+A000007(A140513(n))`
+-/
+
+namespace A345607.P4001852641806610547
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346281 (n + 1) + A000007 (A140513 n).toNat
+
+end
+
+end A345607.P4001852641806610547
+
+/-! ## A345607.P6124626052602456508
+
+`A346281(n+1)+A209229(A139272(n))`
+-/
+
+namespace A345607.P6124626052602456508
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346281 (n + 1) + A209229 (A139272 n).toNat
+
+end
+
+end A345607.P6124626052602456508
+
+/-! ## A345607.P16356886375229090992
+
+`A088840(A001844(n))*A346281(n+1)`
+-/
+
+namespace A345607.P16356886375229090992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088840 (A001844 n).toNat * A346281 (n + 1)
+
+end
+
+end A345607.P16356886375229090992
+
+/-! ## A345607.P10413573104788332988
+
+`A346281(n+1)+A000007(A216956(n+1))`
+-/
+
+namespace A345607.P10413573104788332988
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346281 (n + 1) + A000007 (A216956 (n + 1)).toNat
+
+end
+
+end A345607.P10413573104788332988
+
+/-!
 # A345608: Numbers that are the sum of seven fifth powers in five or more ways.
 
 The programs for A345608, there is no canonical definition to state claims against.
@@ -708,6 +840,42 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A345617.P1301078287280661465
+
+/-!
+# A345618: Numbers that are the sum of eight fifth powers in ten or more ways.
+
+The programs for A345618, there is no canonical definition to state claims against.
+-/
+
+/-! ## A345618.P7262271540674850283
+
+`A346335(n+1)^C(n, 5)!`
+-/
+
+namespace A345618.P7262271540674850283
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346335 (n + 1) ^ Nat.factorial (Nat.choose n 5)
+
+end
+
+end A345618.P7262271540674850283
+
+/-! ## A345618.P17629104162645236524
+
+`A346335(A292125(n+1))`
+-/
+
+namespace A345618.P17629104162645236524
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A346335 (A292125 (n + 1)).toNat
+
+end
+
+end A345618.P17629104162645236524
 
 /-!
 # A345619: Numbers that are the sum of nine fifth powers in two or more ways.

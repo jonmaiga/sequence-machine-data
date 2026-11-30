@@ -52,6 +52,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C014
 import Seq.Opaque.C016
 import Seq.Opaque.C018
@@ -3576,4 +3577,40 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A388293.P11846900484291751409
+
+/-!
+# A388299: a(n) is the least base b >= 2 such that the base-b representation of n is the base-10 representation of a prime.
+
+The programs for A388299, there is no canonical definition to state claims against.
+-/
+
+/-! ## A388299.P593449970959953854
+
+`A386929(n+2)+A010054(A192823(n+1))`
+-/
+
+namespace A388299.P593449970959953854
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A386929 (n + 2) + A010054 (A192823 (n + 1)).toNat
+
+end
+
+end A388299.P593449970959953854
+
+/-! ## A388299.P12306876884788695139
+
+`A390675(A386954(n+1))+A386929(n+2)`
+-/
+
+namespace A388299.P12306876884788695139
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A390675 (A386954 (n + 1)).toNat + A386929 (n + 2)
+
+end
+
+end A388299.P12306876884788695139
 

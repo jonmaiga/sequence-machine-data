@@ -9970,6 +9970,87 @@ end
 end A057694.P9166835212433178037
 
 /-!
+# A057696: Number of letters in n in Brazilian Portuguese (not counting spaces).
+
+The programs for A057696, there is no canonical definition to state claims against.
+-/
+
+/-! ## A057696.P8080833265345966295
+
+`A283431(A057697(n)²)`
+-/
+
+namespace A057696.P8080833265345966295
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A283431 (A057697 n ^ 2).toNat
+
+end
+
+end A057696.P8080833265345966295
+
+/-! ## A057696.P9515030374000996775
+
+`A057697(n)%A057702(3*n)`
+-/
+
+namespace A057696.P9515030374000996775
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A057697 n) (A057702 (3 * n))
+
+end
+
+end A057696.P9515030374000996775
+
+/-! ## A057696.P13143697601716468803
+
+`A057697(n)*A057979(A118658(n))`
+-/
+
+namespace A057696.P13143697601716468803
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057697 n * A057979 (A118658 n).toNat
+
+end
+
+end A057696.P13143697601716468803
+
+/-! ## A057696.P16474280984086729325
+
+`A057697(n)%A031292(A007865(n))`
+-/
+
+namespace A057696.P16474280984086729325
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A057697 n) (A031292 (A007865 n).toNat)
+
+end
+
+end A057696.P16474280984086729325
+
+/-! ## A057696.P4675125741637622474
+
+`A057697(n)+A000122(A061248(n+1))`
+-/
+
+namespace A057696.P4675125741637622474
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057697 n + A000122 (A061248 (n + 1)).toNat
+
+end
+
+end A057696.P4675125741637622474
+
+/-!
 # A057697: Number of characters in n (including spaces) in Brazilian Portuguese.
 
 The programs for A057697, there is no canonical definition to state claims against.

@@ -6,6 +6,7 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C010
+import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C016
@@ -170,6 +171,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A385305.P4364407504366740177
+
+/-!
+# A385306: Expansion of e.g.f. 1/(1 - 2 * sin(x))^(1/2).
+
+The programs for A385306, there is no canonical definition to state claims against.
+-/
+
+/-! ## A385306.P598586856567527155
+
+`A195134(A001096(n))`
+-/
+
+namespace A385306.P598586856567527155
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A195134 (A001096 n).toNat
+
+end
+
+end A385306.P598586856567527155
+
+/-! ## A385306.P14500087767530538954
+
+`A026741(2*A195134(n))`
+-/
+
+namespace A385306.P14500087767530538954
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A026741 (2 * A195134 n).toNat
+
+end
+
+end A385306.P14500087767530538954
 
 /-!
 # A385307: Expansion of e.g.f. 1/(1 - 3 * sin(x))^(1/3).
@@ -2164,6 +2201,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A385351.P8061588668712286901
+
+/-!
+# A385352: Number of sums i^2 + j^2 that occur more than once for 1 <= i <= j <= n.
+
+The programs for A385352, there is no canonical definition to state claims against.
+-/
+
+/-! ## A385352.P10793822528992993319
+
+`A061790(n+1)%A343577(n)`
+-/
+
+namespace A385352.P10793822528992993319
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A061790 (n + 1)) (A343577 n)
+
+end
+
+end A385352.P10793822528992993319
+
+/-! ## A385352.P11427868256682703293
+
+`A001221(A000079(n))*A061790(n+1)`
+-/
+
+namespace A385352.P11427868256682703293
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A000079 n).toNat * A061790 (n + 1)
+
+end
+
+end A385352.P11427868256682703293
+
+/-! ## A385352.P10662153997060871623
+
+`lcm(A011596(A210736(n)), A061790(n+1))`
+-/
+
+namespace A385352.P10662153997060871623
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A011596 (A210736 n).toNat) (A061790 (n + 1))
+
+end
+
+end A385352.P10662153997060871623
+
+/-! ## A385352.P2875288204175414176
+
+`A057427(A000769(n+1))*A061790(n+1)`
+-/
+
+namespace A385352.P2875288204175414176
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A000769 (n + 1)).toNat * A061790 (n + 1)
+
+end
+
+end A385352.P2875288204175414176
+
+/-! ## A385352.P8530732827817174366
+
+`A057427(A159065(n+1))*A061790(n+1)`
+-/
+
+namespace A385352.P8530732827817174366
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A159065 (n + 1)).toNat * A061790 (n + 1)
+
+end
+
+end A385352.P8530732827817174366
 
 /-!
 # A385355: Triangular array read by rows: T(n,k) is the number of n X n matrices A over GF(2) such that the dimension of the null space of A^n is equal to k, n>=0, 0<=k<=n.

@@ -71,11 +71,11 @@ import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
@@ -3311,6 +3311,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A188842.P2088781820665416845
+
+/-!
+# A188843: T(n,k) is the number of n X k binary arrays without the pattern 0 1 diagonally or vertically.
+
+The programs for A188843, there is no canonical definition to state claims against.
+-/
+
+/-! ## A188843.P2211138308211167509
+
+`A224038(A038722(n+1)^A146671(n+1))`
+-/
+
+namespace A188843.P2211138308211167509
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224038 (SequenceMachineLib.roundAway ((A038722 (n + 1) : ℚ) ^ (A146671 (n + 1) : ℤ))).toNat
+
+end
+
+end A188843.P2211138308211167509
+
+/-! ## A188843.P18152049365396816405
+
+`A224038(A038722(n+1))/A146671(A146671(n+1)²)`
+-/
+
+namespace A188843.P18152049365396816405
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A224038 (A038722 (n + 1)).toNat : ℚ) / (A146671 (A146671 (n + 1) ^ 2).toNat : ℚ)
+
+end
+
+end A188843.P18152049365396816405
 
 /-!
 # A188844: Number of n X n binary arrays without the pattern 0 0 1 vertically, antidiagonally or horizontally.

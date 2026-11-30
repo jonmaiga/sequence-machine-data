@@ -60,7 +60,8 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
-import Seq.Opaque.C022
+import Seq.Opaque.C021
+import Seq.Opaque.C023
 
 /-!
 # A044600: Numbers n such that string 4,0 occurs in the base 8 representation of n but not of n+1.
@@ -5029,21 +5030,6 @@ end A044694.P3233550145889358077
 
 The programs for A044695, there is no canonical definition to state claims against.
 -/
-
-/-! ## A044695.P15839973373162870225
-
-`-1+A044315(n+1)`
--/
-
-namespace A044695.P15839973373162870225
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  -1 + A044315 (n + 1)
-
-end
-
-end A044695.P15839973373162870225
 
 /-! ## A044695.P7526312163203747639
 

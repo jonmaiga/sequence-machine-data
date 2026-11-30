@@ -97,6 +97,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
+import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
@@ -2973,6 +2974,81 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A152631.P7620697875802347222
+
+/-!
+# A152632: Number of permutations of floor(i*5/3), i=0..n-1, with all sums of 7 adjacent terms unique.
+
+The programs for A152632, there is no canonical definition to state claims against.
+-/
+
+/-! ## A152632.P3852210237226014950
+
+`A152640(record[A048379(n)])`
+-/
+
+namespace A152632.P3852210237226014950
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A048379 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152640 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat
+
+end
+
+end A152632.P3852210237226014950
+
+/-! ## A152632.P2071628395449378594
+
+`A000027(A152640(n+1))`
+-/
+
+namespace A152632.P2071628395449378594
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A152640 (n + 1)).toNat
+
+end
+
+end A152632.P2071628395449378594
+
+/-!
+# A152634: Number of permutations of floor(i*6/5), i=0..n-1, with all sums of 7 adjacent terms unique.
+
+The programs for A152634, there is no canonical definition to state claims against.
+-/
+
+/-! ## A152634.P17148296644736038144
+
+`A152639(A199343(n))`
+-/
+
+namespace A152634.P17148296644736038144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A152639 (A199343 n).toNat
+
+end
+
+end A152634.P17148296644736038144
+
+/-! ## A152634.P5094396943078529331
+
+`A000027(A152639(n+1))`
+-/
+
+namespace A152634.P5094396943078529331
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A152639 (n + 1)).toNat
+
+end
+
+end A152634.P5094396943078529331
 
 /-!
 # A152635: Number of permutations of floor(i*7/2), i=0..n-1, with all sums of 7 adjacent terms unique.

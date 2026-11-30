@@ -5884,6 +5884,33 @@ def P12365125306037762432.Spec : Prop :=
 end A202156
 
 /-!
+# A202158: a(n) = smallest k having at least three prime divisors d such that (d + n) | (k + n).
+
+The programs for A202158, there is no canonical definition to state claims against.
+-/
+
+/-! ## A202158.P18083525242024835198
+
+`A029591(∏{p}[n+1, #]^∑{p}[n+1, ceil(n/#)])`
+-/
+
+namespace A202158.P18083525242024835198
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029591 (SequenceMachineLib.roundAway (((∏ p ∈ Nat.primeFactors (f1 n), p : ℕ) : ℚ) ^ (∑ p ∈ Nat.primeFactors (f2 n), ⌈(n : ℚ) / (p : ℚ)⌉ : ℤ))).toNat
+
+end
+
+end A202158.P18083525242024835198
+
+/-!
 # A202161: Number of n X n 0..3 arrays with every row and column running average nondecreasing rightwards and downwards but some diagonal running average having a decrease.
 
 The programs for A202161, there is no canonical definition to state claims against.

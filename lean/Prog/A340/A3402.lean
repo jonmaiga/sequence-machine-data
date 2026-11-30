@@ -4713,6 +4713,133 @@ def P1303334194964460589.Spec : Prop :=
 end A340266
 
 /-!
+# A340268: Composite numbers k>1 such that (s-1) | (d-1) for each d | k, where s = lpf(k) = A020639(k).
+
+The programs for A340268, there is no canonical definition to state claims against.
+-/
+
+/-! ## A340268.P11803855891309672489
+
+`A340058(n+1)%97`
+-/
+
+namespace A340268.P11803855891309672489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A340058 (n + 1)) 97
+
+end
+
+end A340268.P11803855891309672489
+
+/-! ## A340268.P12785903578716598954
+
+`A340058(A130696(n+2))`
+-/
+
+namespace A340268.P12785903578716598954
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A340058 (A130696 (n + 2)).toNat
+
+end
+
+end A340268.P12785903578716598954
+
+/-! ## A340268.P3536355197524265733
+
+`A304042(n)*A340058(n+1)`
+-/
+
+namespace A340268.P3536355197524265733
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304042 n * A340058 (n + 1)
+
+end
+
+end A340268.P3536355197524265733
+
+/-! ## A340268.P9118741705322732695
+
+`or(char[A198275(n)], A340058(n+1))`
+-/
+
+namespace A340268.P9118741705322732695
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A198275 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A340058 (n + 1))
+
+end
+
+end A340268.P9118741705322732695
+
+/-! ## A340268.P15730965099313057292
+
+`or(char[A090798(n+1)], A340058(n+1))`
+-/
+
+namespace A340268.P15730965099313057292
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A090798 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A340058 (n + 1))
+
+end
+
+end A340268.P15730965099313057292
+
+/-! ## A340268.P3319392987012157900
+
+`or(char[A212723(n+1)], A340058(n+1))`
+-/
+
+namespace A340268.P3319392987012157900
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212723 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A340058 (n + 1))
+
+end
+
+end A340268.P3319392987012157900
+
+/-! ## A340268.P12609928442213728218
+
+`or(char[A261184(n+1)], A340058(n+1))`
+-/
+
+namespace A340268.P12609928442213728218
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A261184 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A340058 (n + 1))
+
+end
+
+end A340268.P12609928442213728218
+
+/-!
 # A340269: Numbers k > 1 such that lpf(k)-1 does not divide d-1 for at least one divisor d of k, where lpf(k) is the least prime factor of k (A020639).
 
 The programs for A340269, there is no canonical definition to state claims against.

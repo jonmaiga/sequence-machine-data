@@ -6,6 +6,7 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C011
 import Seq.B000.C014
+import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C022
 import Seq.B000.C023
@@ -30,6 +31,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C016
 import Seq.Opaque.C018
 import Seq.Opaque.C019
@@ -1139,6 +1141,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A154052.P7810406724222357988
+
+/-!
+# A154097: A rational based combinatorial triangular sequence: f(n) = Product[Prime[a]*k + Prime[b],{k,0,n}]; a = 2; b = 1; t(n,m) = Denominator[f(n)/(f(n-m)*f(m))].
+
+The programs for A154097, there is no canonical definition to state claims against.
+-/
+
+/-! ## A154097.P8695620493256564826
+
+`A089898(A202906(n+1)%A305416(n+1))`
+-/
+
+namespace A154097.P8695620493256564826
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089898 (Int.tmod (A202906 (n + 1)) (A305416 (n + 1))).toNat
+
+end
+
+end A154097.P8695620493256564826
+
+/-! ## A154097.P11714748501305066306
+
+`A089898(A202906(n+1))%A153714(n+4)`
+-/
+
+namespace A154097.P11714748501305066306
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A089898 (A202906 (n + 1)).toNat) (A153714 (n + 4))
+
+end
+
+end A154097.P11714748501305066306
 
 /-!
 # A154099: Maximal number of primes in intervals of size n containing the n-th prime.

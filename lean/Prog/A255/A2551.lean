@@ -8,6 +8,7 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
+import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -68,6 +69,7 @@ import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B005.C001
 import Seq.B005.C002
+import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
@@ -75,6 +77,7 @@ import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
+import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
@@ -2593,6 +2596,336 @@ def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
 end
 
 end A255133.P9326642776932719558
+
+/-!
+# A255134: First differences of A097764.
+
+The programs for A255134, there is no canonical definition to state claims against.
+-/
+
+/-! ## A255134.P9013738420652871956
+
+`A000038(A059268(n))+Δ[A097764(n+1)]`
+-/
+
+namespace A255134.P9013738420652871956
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A059268 n).toNat + (f1 (n + 1) - f1 n)
+
+end
+
+end A255134.P9013738420652871956
+
+/-! ## A255134.P7862189435219905815
+
+`A000038(A280271(n))+Δ[A097764(n+1)]`
+-/
+
+namespace A255134.P7862189435219905815
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A280271 n).toNat + (f1 (n + 1) - f1 n)
+
+end
+
+end A255134.P7862189435219905815
+
+/-! ## A255134.P5840833983067643972
+
+`A000038(A064950(n+1))+Δ[A097764(n+1)]`
+-/
+
+namespace A255134.P5840833983067643972
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A064950 (n + 1)).toNat + (f1 (n + 1) - f1 n)
+
+end
+
+end A255134.P5840833983067643972
+
+/-! ## A255134.P6684736873429873311
+
+`Δ[A185014(A155946(n+1))+A097764(n+1)]`
+-/
+
+namespace A255134.P6684736873429873311
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185014 (A155946 (n + 1)).toNat + A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A255134.P6684736873429873311
+
+/-! ## A255134.P14413381990434474969
+
+`A000038(A352462(n+1))+Δ[A097764(n+1)]`
+-/
+
+namespace A255134.P14413381990434474969
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A352462 (n + 1)).toNat + (f1 (n + 1) - f1 n)
+
+end
+
+end A255134.P14413381990434474969
+
+/-! ## A255134.P17854113118904534742
+
+`Δ[A097764(n+1)]*A019425(2*A059268(n))`
+-/
+
+namespace A255134.P17854113118904534742
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (f1 (n + 1) - f1 n) * A019425 (2 * A059268 n).toNat
+
+end
+
+end A255134.P17854113118904534742
+
+/-! ## A255134.P699907577675505661
+
+`A000038(A046523(n+1)²)+Δ[A097764(n+1)]`
+-/
+
+namespace A255134.P699907577675505661
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A046523 (n + 1) ^ 2).toNat + (f1 (n + 1) - f1 n)
+
+end
+
+end A255134.P699907577675505661
+
+/-! ## A255134.P1642771663236056765
+
+`Δ[A097764(n+1)]%A034302(n+1)`
+-/
+
+namespace A255134.P1642771663236056765
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (n + 1) - f1 n) (A034302 (n + 1))
+
+end
+
+end A255134.P1642771663236056765
+
+/-! ## A255134.P8409215853542439719
+
+`A011765(A331662(n+1))+Δ[A097764(n+1)]`
+-/
+
+namespace A255134.P8409215853542439719
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A011765 (A331662 (n + 1)).toNat + (f1 (n + 1) - f1 n)
+
+end
+
+end A255134.P8409215853542439719
+
+/-! ## A255134.P13018905266269613906
+
+`Δ[A097764(n+1)]*A057427(A307107(n+1))`
+-/
+
+namespace A255134.P13018905266269613906
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (f1 (n + 1) - f1 n) * A057427 (A307107 (n + 1)).toNat
+
+end
+
+end A255134.P13018905266269613906
+
+/-! ## A255134.P4096934271452365023
+
+`Δ[A097764(n+1)%A097764(A116954(n+1))]`
+-/
+
+namespace A255134.P4096934271452365023
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A097764 (n + 1)) (A097764 (A116954 (n + 1)).toNat)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A255134.P4096934271452365023
+
+/-! ## A255134.P15894775518855023886
+
+`A000038(A062584(n))+Δ[A097764(n+1)]`
+-/
+
+namespace A255134.P15894775518855023886
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A062584 n).toNat + (f1 (n + 1) - f1 n)
+
+end
+
+end A255134.P15894775518855023886
+
+/-! ## A255134.P12665008770497176169
+
+`Δ[A097764(n+1)]%A006995(A139614(n))`
+-/
+
+namespace A255134.P12665008770497176169
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (n + 1) - f1 n) (A006995 (A139614 n).toNat)
+
+end
+
+end A255134.P12665008770497176169
+
+/-! ## A255134.P3662947964670075836
+
+`Δ[A097764(n+1)+A040011(A088557(n+1))]`
+-/
+
+namespace A255134.P3662947964670075836
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1) + A040011 (A088557 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A255134.P3662947964670075836
+
+/-! ## A255134.P13529424017908164103
+
+`Δ[A097764(n+1)]*A010052(n*n)`
+-/
+
+namespace A255134.P13529424017908164103
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (f1 (n + 1) - f1 n) * A010052 (n * n)
+
+end
+
+end A255134.P13529424017908164103
+
+/-! ## A255134.P550799718153375503
+
+`Δ[A097764(A010052(n*n)+n)]`
+-/
+
+namespace A255134.P550799718153375503
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (A010052 (n * n) + (n : ℤ)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A255134.P550799718153375503
+
+/-! ## A255134.P15749997895309914175
+
+`Δ[A097764(n+1)+A010052(n²)]`
+-/
+
+namespace A255134.P15749997895309914175
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1) + A010052 (n ^ 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A255134.P15749997895309914175
+
+/-! ## A255134.P1871306430323500727
+
+`A000038(A046523((n+1)²))+Δ[A097764(n+1)]`
+-/
+
+namespace A255134.P1871306430323500727
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097764 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000038 (A046523 ((n + 1) ^ 2)).toNat + (f1 (n + 1) - f1 n)
+
+end
+
+end A255134.P1871306430323500727
 
 /-!
 # A255135: Dimensions where the volume of an L^p unit ball is maximized.

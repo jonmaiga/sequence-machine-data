@@ -87,6 +87,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -980,6 +981,90 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A279722.P7914915142471301045
+
+/-!
+# A279723: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 193", based on the 5-celled von Neumann neighborhood.
+
+The programs for A279723, there is no canonical definition to state claims against.
+-/
+
+/-! ## A279723.P6282237667345607886
+
+`A282268(n)+C(A185246(2*n), 120)`
+-/
+
+namespace A279723.P6282237667345607886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282268 n + (Nat.choose (A185246 (2 * n)).toNat 120 : ℤ)
+
+end
+
+end A279723.P6282237667345607886
+
+/-! ## A279723.P16740179760935620543
+
+`A282268(n)+A185246(A186747(n))`
+-/
+
+namespace A279723.P16740179760935620543
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282268 n + A185246 (A186747 n).toNat
+
+end
+
+end A279723.P16740179760935620543
+
+/-! ## A279723.P4948114247458773860
+
+`A282268(n)+A185246(A266499(n))`
+-/
+
+namespace A279723.P4948114247458773860
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282268 n + A185246 (A266499 n).toNat
+
+end
+
+end A279723.P4948114247458773860
+
+/-! ## A279723.P9497930885203407747
+
+`A282268(n)+A185284(A317624(n))`
+-/
+
+namespace A279723.P9497930885203407747
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282268 n + A185284 (A317624 n).toNat
+
+end
+
+end A279723.P9497930885203407747
+
+/-! ## A279723.P7891877558039705467
+
+`A282268(n)-A185284(∑[A186747(n)])`
+-/
+
+namespace A279723.P7891877558039705467
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A186747 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A282268 n - A185284 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A279723.P7891877558039705467
 
 /-!
 # A279724: Transpose of array A257943.

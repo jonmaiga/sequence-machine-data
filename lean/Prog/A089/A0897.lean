@@ -87,6 +87,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -96,6 +97,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -6098,6 +6100,75 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A089753.P18213912323367294162
+
+/-!
+# A089754: Smallest prime ending (least significant side) in n if possible else beginning in n.
+
+The programs for A089754, there is no canonical definition to state claims against.
+-/
+
+/-! ## A089754.P15396991183448488629
+
+`A062584(A077342(n+1))%record[A062584(n²)]`
+-/
+
+namespace A089754.P15396991183448488629
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062584 (n ^ 2)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A062584 (A077342 (n + 1)).toNat) (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n))
+
+end
+
+end A089754.P15396991183448488629
+
+/-! ## A089754.P182916923881351183
+
+`A062584(A077342(n+1))+A000038(A048162(n))`
+-/
+
+namespace A089754.P182916923881351183
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062584 (A077342 (n + 1)).toNat + A000038 (A048162 n).toNat
+
+end
+
+end A089754.P182916923881351183
+
+/-! ## A089754.P15538883536833849442
+
+`A040001(A108411(n))*A062584(A077342(n+1))`
+-/
+
+namespace A089754.P15538883536833849442
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040001 (A108411 n).toNat * A062584 (A077342 (n + 1)).toNat
+
+end
+
+end A089754.P15538883536833849442
+
+/-! ## A089754.P1846732884524711634
+
+`A062584(A077342(n+1))+A000038(A163673(n+1))`
+-/
+
+namespace A089754.P1846732884524711634
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062584 (A077342 (n + 1)).toNat + A000038 (A163673 (n + 1)).toNat
+
+end
+
+end A089754.P1846732884524711634
 
 /-!
 # A089755: a(1)=11; for n>1, a(n) is the smallest prime not occurring earlier beginning with a(n-1) without its first digit. Single-digit primes are not allowed unless they arise from the previous term as multi-digit number with leading zero(s) (i.e., a(n-1) has 0 as second digit) which are remembered for the subsequent left-truncations.

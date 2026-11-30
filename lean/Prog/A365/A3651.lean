@@ -3,6 +3,7 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
+import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
@@ -17,6 +18,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C027
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -41,6 +43,7 @@ import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
+import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C007
@@ -72,6 +75,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -85,6 +89,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import SequenceMachineLib.Triangle
 
 /-!
 # A365101: Number of distinct residues of x^n (mod n^4), x=0..n^4-1.
@@ -1897,6 +1902,52 @@ end
 end A365143.P3421654156485179141
 
 /-!
+# A365144: Numbers having each digit once and whose 4th power has each digit four times.
+
+The programs for A365144, there is no canonical definition to state claims against.
+-/
+
+/-! ## A365144.P7017648767252936159
+
+`A114260(n+1)+char[15]`
+-/
+
+namespace A365144.P7017648767252936159
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  15
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A114260 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A365144.P7017648767252936159
+
+/-! ## A365144.P17717242578495017983
+
+`A114260(lt[col(n)!, n+1])`
+-/
+
+namespace A365144.P17717242578495017983
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (SequenceMachineLib.triCol n)
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A114260 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
+
+end
+
+end A365144.P17717242578495017983
+
+/-!
 # A365145: Lexicographically least increasing sequence of triprimes (A014612) whose first differences are triprimes.
 
 The programs for A365145, there is no canonical definition to state claims against.
@@ -2075,6 +2126,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A365150.P11983791674652034014
+
+/-!
+# A365151: G.f. satisfies A(x) = ( 1 + x*A(x)^2 / (1 - x*A(x))^3 )^2.
+
+The programs for A365151, there is no canonical definition to state claims against.
+-/
+
+/-! ## A365151.P12341102161261869250
+
+`A028310(A371585(n))`
+-/
+
+namespace A365151.P12341102161261869250
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A371585 n).toNat
+
+end
+
+end A365151.P12341102161261869250
 
 /-!
 # A365153: G.f. satisfies A(x) = ( 1 + x*A(x)^2*(1 + x*A(x)) )^2.
@@ -3064,6 +3136,147 @@ def P395614453932531011.Spec : Prop :=
   ∀ n, P395614453932531011.a n = A365171 (n + 1)
 
 end A365171
+
+/-!
+# A365172: The sum of divisors d of n such that gcd(d, n/d) is a square.
+
+The programs for A365172, there is no canonical definition to state claims against.
+-/
+
+/-! ## A365172.P12836652230347929021
+
+`A400390(A124859(n+1))*A400453(n+1)`
+-/
+
+namespace A365172.P12836652230347929021
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400390 (A124859 (n + 1)).toNat * A400453 (n + 1)
+
+end
+
+end A365172.P12836652230347929021
+
+/-! ## A365172.P13443605922914136606
+
+`A400453(n+1)%A083629(A003557(n+1))`
+-/
+
+namespace A365172.P13443605922914136606
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A400453 (n + 1)) (A083629 (A003557 (n + 1)).toNat)
+
+end
+
+end A365172.P13443605922914136606
+
+/-! ## A365172.P2364515499071892661
+
+`A161957(n+1)%2*A400453(n+1)`
+-/
+
+namespace A365172.P2364515499071892661
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A161957 (n + 1)) 2 * A400453 (n + 1)
+
+end
+
+end A365172.P2364515499071892661
+
+/-! ## A365172.P9189703647775307338
+
+`A400453(n+1)+A336642(A046143(3*n+4))`
+-/
+
+namespace A365172.P9189703647775307338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400453 (n + 1) + A336642 (A046143 (3 * n + 4)).toNat
+
+end
+
+end A365172.P9189703647775307338
+
+/-! ## A365172.P9227858726964786343
+
+`A400453(n+1)^(A169585(A045619(2*n+3))+1)`
+-/
+
+namespace A365172.P9227858726964786343
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A400453 (n + 1) : ℚ) ^ (A169585 (A045619 (2 * n + 3)).toNat + 1 : ℤ)
+
+end
+
+end A365172.P9227858726964786343
+
+/-! ## A365172.P7801335961443981246
+
+`A400453(n+1)%A161957(n+2)`
+-/
+
+namespace A365172.P7801335961443981246
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A400453 (n + 1)) (A161957 (n + 2))
+
+end
+
+end A365172.P7801335961443981246
+
+/-! ## A365172.P7218135977651426292
+
+`A400453(n+1)-A229467(n+1)²%3+1`
+-/
+
+namespace A365172.P7218135977651426292
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400453 (n + 1) - Int.tmod (A229467 (n + 1) ^ 2) 3 + 1
+
+end
+
+end A365172.P7218135977651426292
+
+/-! ## A365172.P18293231441140718331
+
+`A000188(A400453(n+1)²)`
+-/
+
+namespace A365172.P18293231441140718331
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A400453 (n + 1) ^ 2).toNat
+
+end
+
+end A365172.P18293231441140718331
+
+/-! ## A365172.P5071197362598107992
+
+`A400453(n+1)%A008000(A034296(n))`
+-/
+
+namespace A365172.P5071197362598107992
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A400453 (n + 1)) (A008000 (A034296 n).toNat)
+
+end
+
+end A365172.P5071197362598107992
 
 /-!
 # A365173: The number of divisors d of n such that gcd(d, n/d) is an exponentially odd number (A268335).

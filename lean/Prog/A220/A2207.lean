@@ -78,6 +78,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import SequenceMachineLib.Triangle
 
 /-!
 # A220700: a(0)=0, a(1)=0; for n>1, a(n) = a(n-1) + (n+3)*a(n-2) + 1.
@@ -5278,6 +5279,48 @@ end
 end A220785.P12264758754293580886
 
 /-!
+# A220786: T(n,k)=Agreement numbers: number of nXk arrays of the count of horizontal and vertical neighbors equal to the corresponding element in a random 0..3 nXk array.
+
+The programs for A220786, there is no canonical definition to state claims against.
+-/
+
+/-! ## A220786.P271347380696144674
+
+`row(∑{#}[A220800(n+1), #])`
+-/
+
+namespace A220786.P271347380696144674
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220800 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A220786.P271347380696144674
+
+/-! ## A220786.P15197001689847876014
+
+`A220800(A193897(∑[n]))`
+-/
+
+namespace A220786.P15197001689847876014
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220800 (A193897 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A220786.P15197001689847876014
+
+/-!
 # A220789: Numbers n such that 2*prime(n)^2 - 1 is not prime.
 
 The programs for A220789, the canonical program `A220789.P11787529782239741960` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A220789 has offset 1).
@@ -5557,6 +5600,60 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A220793.P13640930295221239382
+
+/-!
+# A220794: T(n,k)=Equals two maps: number of nXk binary arrays indicating the locations of corresponding elements equal to exactly two of their horizontal, diagonal and antidiagonal neighbors in a random 0..2 nXk array.
+
+The programs for A220794, there is no canonical definition to state claims against.
+-/
+
+/-! ## A220794.P5221176117764514311
+
+`A220959(n+1)%p?[50*(n+1)²+1]`
+-/
+
+namespace A220794.P5221176117764514311
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  50 * (n + 1) ^ 2 + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A220959 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).Prime) n) : ℤ)
+
+end
+
+end A220794.P5221176117764514311
+
+/-! ## A220794.P2493641932432087613
+
+`A100981(A220959(n+1))`
+-/
+
+namespace A220794.P2493641932432087613
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A100981 (A220959 (n + 1)).toNat
+
+end
+
+end A220794.P2493641932432087613
+
+/-! ## A220794.P7178359068839292315
+
+`A220959(A000005(2^n))`
+-/
+
+namespace A220794.P7178359068839292315
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A220959 (A000005 (2 ^ n)).toNat
+
+end
+
+end A220794.P7178359068839292315
 
 /-!
 # A220795: Equals two maps: number of 2Xn binary arrays indicating the locations of corresponding elements equal to exactly two of their horizontal, diagonal and antidiagonal neighbors in a random 0..2 2Xn array.

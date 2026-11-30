@@ -96,11 +96,48 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
-import Seq.Opaque.C023
+import Seq.Opaque.C022
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
+
+/-!
+# A099400: Square root of a(n) contains the n-th prime as a string of digits to the immediate right of the decimal point (excluding leading zeros).
+
+The programs for A099400, there is no canonical definition to state claims against.
+-/
+
+/-! ## A099400.P16536246732381764483
+
+`A034057(A000040(n+1)%A112633(n+1))`
+-/
+
+namespace A099400.P16536246732381764483
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A034057 (Int.tmod (A000040 (n + 1)) (A112633 (n + 1))).toNat
+
+end
+
+end A099400.P16536246732381764483
+
+/-! ## A099400.P5710738414982815749
+
+`A034057(A000040(n+1))%A153753(n+1)`
+-/
+
+namespace A099400.P5710738414982815749
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A034057 (A000040 (n + 1)).toNat) (A153753 (n + 1))
+
+end
+
+end A099400.P5710738414982815749
 
 /-!
 # A099406: Decimal part of 1/a(n) starts with the n-th prime (leading zeros excluded).

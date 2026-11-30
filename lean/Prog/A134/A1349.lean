@@ -62,6 +62,7 @@ import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B003.C000
 import Seq.B003.C001
+import Seq.B003.C003
 import Seq.B003.C004
 import Seq.B004.C000
 import Seq.B004.C001
@@ -69,6 +70,7 @@ import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -85,7 +87,6 @@ import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
-import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
@@ -10821,6 +10822,93 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A134983.P5995408518401096127
+
+/-!
+# A134984: The atomic numbers of the periodic table of the elements, read downwards along 32 columns.
+
+The programs for A134984, there is no canonical definition to state claims against.
+-/
+
+/-! ## A134984.P16720677429292574773
+
+`A138724(∑[∑[A015161(n)]])`
+-/
+
+namespace A134984.P16720677429292574773
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A015161 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138724 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A134984.P16720677429292574773
+
+/-! ## A134984.P10779586216718276757
+
+`A233286(2^n)+A138724(n+1)`
+-/
+
+namespace A134984.P10779586216718276757
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A233286 (2 ^ n) + A138724 (n + 1)
+
+end
+
+end A134984.P10779586216718276757
+
+/-! ## A134984.P6858486011333362359
+
+`A138724(n+1)*A353682(2^n)`
+-/
+
+namespace A134984.P6858486011333362359
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138724 (n + 1) * A353682 (2 ^ n)
+
+end
+
+end A134984.P6858486011333362359
+
+/-! ## A134984.P7074574769739346220
+
+`A138724(n+1)%(A116431(n)+3)`
+-/
+
+namespace A134984.P7074574769739346220
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A138724 (n + 1)) (A116431 n + 3)
+
+end
+
+end A134984.P7074574769739346220
+
+/-! ## A134984.P12338302077590314772
+
+`A138724(n+1)+val(A046903(3*n+1), 2)`
+-/
+
+namespace A134984.P12338302077590314772
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A138724 (n + 1) + (SequenceMachineLib.valuation (A046903 (3 * n + 1)).toNat 2 : ℤ)
+
+end
+
+end A134984.P12338302077590314772
 
 /-!
 # A134985: Numbers k such that (k-1)^(k+1) - k^k is prime.

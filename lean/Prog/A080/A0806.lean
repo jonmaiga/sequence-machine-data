@@ -41,6 +41,7 @@ import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B001.C000
@@ -535,6 +536,42 @@ def P12126526815691563984.Spec : Prop :=
   ∀ n, P12126526815691563984.a n = A080600 n
 
 end A080600
+
+/-!
+# A080602: Number of positions of the Rubik's cube at a distance of n moves from the solved state, in the quarter-turn metric.
+
+The programs for A080602, there is no canonical definition to state claims against.
+-/
+
+/-! ## A080602.P13940048879769631905
+
+`A000027(A333299(n))`
+-/
+
+namespace A080602.P13940048879769631905
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A333299 n).toNat
+
+end
+
+end A080602.P13940048879769631905
+
+/-! ## A080602.P13710488513743829308
+
+`A333299(n^A365443(n))`
+-/
+
+namespace A080602.P13710488513743829308
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333299 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A365443 n : ℤ))).toNat
+
+end
+
+end A080602.P13710488513743829308
 
 /-!
 # A080603: Primes such that deleting some digit yields a prime.

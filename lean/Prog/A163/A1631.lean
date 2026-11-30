@@ -3967,6 +3967,96 @@ def P4034622461045389520.Spec : Prop :=
 end A163116
 
 /-!
+# A163117: The pairs of central digits of all primes with an even number of digits.
+
+The programs for A163117, there is no canonical definition to state claims against.
+-/
+
+/-! ## A163117.P12760189635928992018
+
+`Δ[A067112(n+4)]*A333768(2*n+3)`
+-/
+
+namespace A163117.P12760189635928992018
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067112 (n + 4)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (f1 (n + 1) - f1 n) * A333768 (2 * n + 3)
+
+end
+
+end A163117.P12760189635928992018
+
+/-! ## A163117.P14651833343421629469
+
+`A033308(n+4)+A010815(A345861(n+1))`
+-/
+
+namespace A163117.P14651833343421629469
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A033308 (n + 4) + A010815 (A345861 (n + 1)).toNat
+
+end
+
+end A163117.P14651833343421629469
+
+/-! ## A163117.P7449982013216648804
+
+`Δ[A067112(n+4)]%A194320(A067112(n+4))`
+-/
+
+namespace A163117.P7449982013216648804
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067112 (n + 4)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (f1 (n + 1) - f1 n) (A194320 (A067112 (n + 4)).toNat)
+
+end
+
+end A163117.P7449982013216648804
+
+/-! ## A163117.P4003751353646021465
+
+`A033308(n+4)/A231867(A231867(2*n+3))`
+-/
+
+namespace A163117.P4003751353646021465
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A033308 (n + 4) : ℚ) / (A231867 (A231867 (2 * n + 3)).toNat : ℚ)
+
+end
+
+end A163117.P4003751353646021465
+
+/-! ## A163117.P14121206262772907334
+
+`Δ[A333768(2*n+3)+A067112(n+4)]`
+-/
+
+namespace A163117.P14121206262772907334
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A333768 (2 * n + 3) + A067112 (n + 4)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A163117.P14121206262772907334
+
+/-!
 # A163118: Absolute values of the first differences of A163117.
 
 The programs for A163118, there is no canonical definition to state claims against.

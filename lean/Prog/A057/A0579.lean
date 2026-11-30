@@ -71,6 +71,7 @@ import Seq.B004.C004
 import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -6830,6 +6831,42 @@ def P12674719482136827175.Spec : Prop :=
   ∀ n, P12674719482136827175.a n = A057948 (n + 1)
 
 end A057948
+
+/-!
+# A057949: Numbers with more than one factorization into S-primes. See A054520 and A057948 for definition.
+
+The programs for A057949, there is no canonical definition to state claims against.
+-/
+
+/-! ## A057949.P10407930692406093217
+
+`A154470(A057950(n+1))`
+-/
+
+namespace A057949.P10407930692406093217
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A154470 (A057950 (n + 1)).toNat
+
+end
+
+end A057949.P10407930692406093217
+
+/-! ## A057949.P14723018071975571571
+
+`A057950(A000005(5^n))`
+-/
+
+namespace A057949.P14723018071975571571
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057950 (A000005 (5 ^ n)).toNat
+
+end
+
+end A057949.P14723018071975571571
 
 /-!
 # A057950: Numbers primitive with respect to having more than one factorization into S-primes. See related sequences for definition.

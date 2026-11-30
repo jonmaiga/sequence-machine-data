@@ -6092,6 +6092,27 @@ def P9622126764603522280.Spec : Prop :=
 end A082928
 
 /-!
+# A082929: Primes not of form A080435(i)+A080435(j).
+
+The programs for A082929, there is no canonical definition to state claims against.
+-/
+
+/-! ## A082929.P8912522095557117531
+
+`A106989(A187713(n+1))%A014960(A139832(n+1))`
+-/
+
+namespace A082929.P8912522095557117531
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A106989 (A187713 (n + 1)).toNat) (A014960 (A139832 (n + 1)).toNat)
+
+end
+
+end A082929.P8912522095557117531
+
+/-!
 # A082930: Even elements of A080435.
 
 The programs for A082930, there is no canonical definition to state claims against.

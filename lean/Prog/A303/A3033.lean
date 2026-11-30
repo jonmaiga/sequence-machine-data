@@ -88,6 +88,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -4450,6 +4451,87 @@ end
 end A303377.P15419523886656548422
 
 /-!
+# A303378: Array read by antidiagonals: T(m,n) = total domination number of the m X n king graph.
+
+The programs for A303378, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303378.P6184252756061066690
+
+`A000224(A244580(n+1)%A381372(n+1))`
+-/
+
+namespace A303378.P6184252756061066690
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000224 (Int.tmod (A244580 (n + 1)) (A381372 (n + 1))).toNat
+
+end
+
+end A303378.P6184252756061066690
+
+/-! ## A303378.P14943533001707649131
+
+`A051059(A244580(n+1))%A245100(2*n+3)`
+-/
+
+namespace A303378.P14943533001707649131
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A051059 (A244580 (n + 1)).toNat) (A245100 (2 * n + 3))
+
+end
+
+end A303378.P14943533001707649131
+
+/-! ## A303378.P3582162489456678615
+
+`A000224(A244580(n+1))%A300121(2*n+3)`
+-/
+
+namespace A303378.P3582162489456678615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A000224 (A244580 (n + 1)).toNat) (A300121 (2 * n + 3))
+
+end
+
+end A303378.P3582162489456678615
+
+/-! ## A303378.P7500366461954742459
+
+`A244580(A244580(A071562(A245100(A244580(n+1)))))`
+-/
+
+namespace A303378.P7500366461954742459
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A244580 (A244580 (A071562 (A245100 (A244580 (n + 1)).toNat).toNat).toNat).toNat
+
+end
+
+end A303378.P7500366461954742459
+
+/-! ## A303378.P9416717797494512207
+
+`A000224(A244580(n+1)%A099971(n+1))`
+-/
+
+namespace A303378.P9416717797494512207
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000224 (Int.tmod (A244580 (n + 1)) (A099971 (n + 1))).toNat
+
+end
+
+end A303378.P9416717797494512207
+
+/-!
 # A303381: Expansion of Product_{n>=1} ((1 + (8*x)^n)/(1 - (8*x)^n))^(1/8).
 
 The programs for A303381, there is no canonical definition to state claims against.
@@ -4469,6 +4551,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303381.P8687426583722419122
+
+/-!
+# A303382: Expansion of Product_{n>=1} ((1 + 8*x^n)/(1 - 8*x^n))^(1/8).
+
+The programs for A303382, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303382.P8425846388319713111
+
+`A303443(A001096(n))`
+-/
+
+namespace A303382.P8425846388319713111
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A303443 (A001096 n).toNat
+
+end
+
+end A303382.P8425846388319713111
+
+/-! ## A303382.P2908526322931415557
+
+`A001281(2*A303443(n))`
+-/
+
+namespace A303382.P2908526322931415557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001281 (2 * A303443 n).toNat
+
+end
+
+end A303382.P2908526322931415557
 
 /-!
 # A303383: Total volume of all cubes with side length q such that n = p + q and p <= q.
@@ -5478,6 +5596,45 @@ end
 end A303386.P1539452762160808977
 
 /-!
+# A303387: Expansion of Product_{k>=1} ((1 - 4*x^k)/(1 + 4*x^k))^(1/4).
+
+The programs for A303387, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303387.P16483628833423879893
+
+`A303490(n)%p?[gcd(2, n)^(n+1)-1]`
+-/
+
+namespace A303387.P16483628833423879893
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.gcd 2 n ^ (n + 1) : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A303490 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A303387.P16483628833423879893
+
+/-! ## A303387.P5830369275973317173
+
+`A303490(A001096(n))`
+-/
+
+namespace A303387.P5830369275973317173
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A303490 (A001096 n).toNat
+
+end
+
+end A303387.P5830369275973317173
+
+/-!
 # A303389: Number of ways to write n as a*(a+1)/2 + b*(b+1)/2 + 5^c + 5^d, where a,b,c,d are nonnegative integers with a <= b and c <= d.
 
 The programs for A303389, there is no canonical definition to state claims against.
@@ -5686,6 +5843,45 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A303395.P3443096571278414075
+
+/-!
+# A303396: Expansion of Product_{k>=1} ((1 - 8*x^k)/(1 + 8*x^k))^(1/8).
+
+The programs for A303396, there is no canonical definition to state claims against.
+-/
+
+/-! ## A303396.P4469168183049925235
+
+`A303491(n)%p?[gcd(2, n)^(n+1)-1]`
+-/
+
+namespace A303396.P4469168183049925235
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.gcd 2 n ^ (n + 1) : ℤ) - 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A303491 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A303396.P4469168183049925235
+
+/-! ## A303396.P5405275209121263287
+
+`A303491(A001096(n))`
+-/
+
+namespace A303396.P5405275209121263287
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A303491 (A001096 n).toNat
+
+end
+
+end A303396.P5405275209121263287
 
 /-!
 # A303397: Expansion of Product_{k>=1} (1 - 2*x^k)/(1 + 2*x^k).

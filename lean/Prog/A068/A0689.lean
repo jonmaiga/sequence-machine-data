@@ -33,6 +33,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -9952,6 +9953,72 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A068955.P1433791004081702278
+
+/-!
+# A068956: Number of distinct prime factors of n^n - (n-1)^(n-1).
+
+The programs for A068956, there is no canonical definition to state claims against.
+-/
+
+/-! ## A068956.P11483110370558984197
+
+`A237420(A007904(n))+A099072(A068957(n+2))`
+-/
+
+namespace A068956.P11483110370558984197
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A237420 (A007904 n).toNat + A099072 (A068957 (n + 2)).toNat
+
+end
+
+end A068956.P11483110370558984197
+
+/-! ## A068956.P7462049156087082804
+
+`A032741(A059665(n+1))*A099072(A068957(n+2))`
+-/
+
+namespace A068956.P7462049156087082804
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032741 (A059665 (n + 1)).toNat * A099072 (A068957 (n + 2)).toNat
+
+end
+
+end A068956.P7462049156087082804
+
+/-! ## A068956.P3021077277402485067
+
+`A000188(A213049(n+1))*A099072(A068957(n+2))`
+-/
+
+namespace A068956.P3021077277402485067
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000188 (A213049 (n + 1)).toNat * A099072 (A068957 (n + 2)).toNat
+
+end
+
+end A068956.P3021077277402485067
+
+/-! ## A068956.P8016256841250589178
+
+`A099072(A068957(n+2)%A100028(n+1))`
+-/
+
+namespace A068956.P8016256841250589178
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A099072 (Int.tmod (A068957 (n + 2)) (A100028 (n + 1))).toNat
+
+end
+
+end A068956.P8016256841250589178
 
 /-!
 # A068957: Number of prime divisors of n^n - (n-1)^(n-1), counted with multiplicity.

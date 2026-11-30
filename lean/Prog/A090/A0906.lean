@@ -1978,6 +1978,72 @@ def P11400251009918983478.Spec : Prop :=
 end A090614
 
 /-!
+# A090615: Smallest member of sociable quadruples.
+
+The programs for A090615, there is no canonical definition to state claims against.
+-/
+
+/-! ## A090615.P4721743416213974377
+
+`A003416(A077168(n)+2)`
+-/
+
+namespace A090615.P4721743416213974377
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003416 (A077168 n + 2).toNat
+
+end
+
+end A090615.P4721743416213974377
+
+/-! ## A090615.P15347464689800312973
+
+`A010052(A005897(3*n+1))+A003416(n+3)`
+-/
+
+namespace A090615.P15347464689800312973
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010052 (A005897 (3 * n + 1)).toNat + A003416 (n + 3)
+
+end
+
+end A090615.P15347464689800312973
+
+/-! ## A090615.P7467034311434532111
+
+`A003416(A382083(n+1))`
+-/
+
+namespace A090615.P7467034311434532111
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003416 (A382083 (n + 1)).toNat
+
+end
+
+end A090615.P7467034311434532111
+
+/-! ## A090615.P9105898184811535820
+
+`A003416(n+3)%A119478(A003557(n+3))`
+-/
+
+namespace A090615.P9105898184811535820
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A003416 (n + 3)) (A119478 (A003557 (n + 3)).toNat)
+
+end
+
+end A090615.P9105898184811535820
+
+/-!
 # A090616: Exponent of highest power of 4 dividing n!.
 
 The programs for A090616, the canonical program `A090616.P15930574233409721932` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090616 has offset 0).
@@ -7123,6 +7189,57 @@ def P3686190520816441089.Spec : Prop :=
   ∀ n, P3686190520816441089.a n = A090650 (n + 1)
 
 end A090650
+
+/-!
+# A090651: Perpetual calendar sequence: There are 14 basic year calendars, 7 for normal years and 7 for leap years. This sequence identifies the calendars for years 1901 through 2099, when it reinitializes because 2100 is not a leap year.
+
+The programs for A090651, there is no canonical definition to state claims against.
+-/
+
+/-! ## A090651.P17056119260715371054
+
+`A127376(A116386(2*n+1)+n)`
+-/
+
+namespace A090651.P17056119260715371054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127376 (A116386 (2 * n + 1) + (n : ℤ)).toNat
+
+end
+
+end A090651.P17056119260715371054
+
+/-! ## A090651.P4799973077717840216
+
+`A127376(A112820(n+1)+1)`
+-/
+
+namespace A090651.P4799973077717840216
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127376 (A112820 (n + 1) + 1).toNat
+
+end
+
+end A090651.P4799973077717840216
+
+/-! ## A090651.P11094639300166285635
+
+`A127376(A112820(n+2))`
+-/
+
+namespace A090651.P11094639300166285635
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A127376 (A112820 (n + 2)).toNat
+
+end
+
+end A090651.P11094639300166285635
 
 /-!
 # A090652: Numbers all of whose prime factors end in 7.

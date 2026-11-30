@@ -1264,6 +1264,61 @@ end
 end A084821.P3451646538232915601
 
 /-!
+# A084822: Signature sequence of x, where x=0.577284608955710564894... (A084823) is the unique number between 0 and 1 having the property that the signature sequence of x is equal to the continued fraction expansion of x.
+
+The programs for A084822, there is no canonical definition to state claims against.
+-/
+
+/-! ## A084822.P7328974629002664871
+
+`A023116(n+1)%72`
+-/
+
+namespace A084822.P7328974629002664871
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A023116 (n + 1)) 72
+
+end
+
+end A084822.P7328974629002664871
+
+/-! ## A084822.P11137702625420951362
+
+`or(char[A247602(3*n+1)], A023116(n+1))`
+-/
+
+namespace A084822.P11137702625420951362
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A247602 (3 * n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ) (A023116 (n + 1))
+
+end
+
+end A084822.P11137702625420951362
+
+/-! ## A084822.P15174684298058260409
+
+`A023116(n+1)*A138138(A259936(n+1))`
+-/
+
+namespace A084822.P15174684298058260409
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023116 (n + 1) * A138138 (A259936 (n + 1)).toNat
+
+end
+
+end A084822.P15174684298058260409
+
+/-!
 # A084829: Best packing of m>1 equal spheres in a sphere setting a new density record.
 
 The programs for A084829, there is no canonical definition to state claims against.

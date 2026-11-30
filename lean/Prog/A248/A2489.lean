@@ -26,6 +26,7 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C037
 import Seq.B000.C039
@@ -2835,6 +2836,168 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A248940.P15265840233558735523
+
+/-!
+# A248941: Wrecker ball sequence starting with 17.
+
+The programs for A248941, there is no canonical definition to state claims against.
+-/
+
+/-! ## A248941.P636079342640945504
+
+`A248942(n)+A174971(A118638(n+1))`
+-/
+
+namespace A248941.P636079342640945504
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248942 n + A174971 (A118638 (n + 1)).toNat
+
+end
+
+end A248941.P636079342640945504
+
+/-! ## A248941.P8822036445676772076
+
+`A248942(n)-A122553(A189111(n+1))`
+-/
+
+namespace A248941.P8822036445676772076
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248942 n - A122553 (A189111 (n + 1)).toNat
+
+end
+
+end A248941.P8822036445676772076
+
+/-! ## A248941.P7356755654847675916
+
+`A248942(n)-A248955(A139957(n+1))`
+-/
+
+namespace A248941.P7356755654847675916
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248942 n - A248955 (A139957 (n + 1)).toNat
+
+end
+
+end A248941.P7356755654847675916
+
+/-! ## A248941.P10548735699898073806
+
+`A248942(n)-A248955(A139978(n+1))`
+-/
+
+namespace A248941.P10548735699898073806
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248942 n - A248955 (A139978 (n + 1)).toNat
+
+end
+
+end A248941.P10548735699898073806
+
+/-! ## A248941.P8653035692962090046
+
+`A248942(n)-A122553(A302010(n+1))`
+-/
+
+namespace A248941.P8653035692962090046
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248942 n - A122553 (A302010 (n + 1)).toNat
+
+end
+
+end A248941.P8653035692962090046
+
+/-!
+# A248942: Wrecker ball sequence starting with 20.
+
+The programs for A248942, there is no canonical definition to state claims against.
+-/
+
+/-! ## A248942.P4342328841778962520
+
+`A248941(n)+A122553(A118638(n+1))`
+-/
+
+namespace A248942.P4342328841778962520
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248941 n + A122553 (A118638 (n + 1)).toNat
+
+end
+
+end A248942.P4342328841778962520
+
+/-! ## A248942.P1362850238905327816
+
+`A248941(n)+A122553(A189111(n+1))`
+-/
+
+namespace A248942.P1362850238905327816
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248941 n + A122553 (A189111 (n + 1)).toNat
+
+end
+
+end A248942.P1362850238905327816
+
+/-! ## A248942.P11555510088966563941
+
+`A248955(A139957(n+1))+A248941(n)`
+-/
+
+namespace A248942.P11555510088966563941
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248955 (A139957 (n + 1)).toNat + A248941 n
+
+end
+
+end A248942.P11555510088966563941
+
+/-! ## A248942.P459333359693182736
+
+`A248955(A139978(n+1))+A248941(n)`
+-/
+
+namespace A248942.P459333359693182736
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A248955 (A139978 (n + 1)).toNat + A248941 n
+
+end
+
+end A248942.P459333359693182736
+
+/-! ## A248942.P4354821611650979023
+
+`A248941(n)%A177736(2*n+3)+3`
+-/
+
+namespace A248942.P4354821611650979023
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A248941 n) (A177736 (2 * n + 3)) + 3
+
+end
+
+end A248942.P4354821611650979023
 
 /-!
 # A248943: Sum of squares of diagonals of a parallelogram (but not rectangle or rhombus) with integer sides and diagonals and their GCD is 1.

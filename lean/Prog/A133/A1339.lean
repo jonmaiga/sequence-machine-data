@@ -7195,6 +7195,34 @@ def P4830320113480117772.Spec : Prop :=
 end A133985
 
 /-!
+# A133986: Consecutive prime pairs which after concatenation are prime (ascending or descending order).
+
+The programs for A133986, there is no canonical definition to state claims against.
+-/
+
+/-! ## A133986.P3154982370217781276
+
+`A020639(∪[A030461(n+1), A088784(n+1)])`
+-/
+
+namespace A133986.P3154982370217781276
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030461 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A088784 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020639 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A133986.P3154982370217781276
+
+/-!
 # A133987: a(n) = A005704( (3^n + (-1)^n - 2)/4 ), where A005704(n) = number of partitions of 3n into powers of 3.
 
 The programs for A133987, the canonical program `A133987.P12300878041056720244` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A133987 has offset 0).

@@ -1924,6 +1924,87 @@ end
 end A294824.P11473767062309578501
 
 /-!
+# A294825: Number of permutations of [n] avoiding {2431, 1324, 1342}.
+
+The programs for A294825, there is no canonical definition to state claims against.
+-/
+
+/-! ## A294825.P3226355104245550885
+
+`A004719(A080937(n))+A000588(n)`
+-/
+
+namespace A294825.P3226355104245550885
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004719 (A080937 n).toNat + A000588 n
+
+end
+
+end A294825.P3226355104245550885
+
+/-! ## A294825.P8958942127107164801
+
+`A065883(A080937(n)+A000588(n))`
+-/
+
+namespace A294825.P8958942127107164801
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A065883 (A080937 n + A000588 n).toNat
+
+end
+
+end A294825.P8958942127107164801
+
+/-! ## A294825.P17317115466374853635
+
+`A080937(n)+A000588(A087051(n))`
+-/
+
+namespace A294825.P17317115466374853635
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A080937 n + A000588 (A087051 n).toNat
+
+end
+
+end A294825.P17317115466374853635
+
+/-! ## A294825.P18406917100565157205
+
+`A325978(A080937(n)+A000588(n))`
+-/
+
+namespace A294825.P18406917100565157205
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325978 (A080937 n + A000588 n).toNat
+
+end
+
+end A294825.P18406917100565157205
+
+/-! ## A294825.P6873797443794922214
+
+`A000588(n)+A001222(A065017(n+1))*A080937(n)`
+-/
+
+namespace A294825.P6873797443794922214
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000588 n + A001222 (A065017 (n + 1)).toNat * A080937 n
+
+end
+
+end A294825.P6873797443794922214
+
+/-!
 # A294826: Numerators of the partial sums of the reciprocals of twice the heptagonal numbers (k + 1)*(5*k + 2) = A135706(k+1) = 2*A000566(k+1), for k >= 0.
 
 The programs for A294826, there is no canonical definition to state claims against.

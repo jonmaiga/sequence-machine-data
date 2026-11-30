@@ -16653,6 +16653,50 @@ end
 end A134596.P13942830421520684131
 
 /-!
+# A134597: a(n) gives the maximal value of A075053(m) for any n-digit number m.
+
+The programs for A134597, there is no canonical definition to state claims against.
+-/
+
+/-! ## A134597.P13836882733752213582
+
+`A076730(comp[10*n])`
+-/
+
+namespace A134597.P13836882733752213582
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  10 * n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076730 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n)
+
+end
+
+end A134597.P13836882733752213582
+
+/-! ## A134597.P8976705097050535028
+
+`A076730(n+1)+char[7]`
+-/
+
+namespace A134597.P8976705097050535028
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  7
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A076730 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A134597.P8976705097050535028
+
+/-!
 # A134599: Sum of digital sums (base 3) of the prime factors of n.
 
 The programs for A134599, there is no canonical definition to state claims against.

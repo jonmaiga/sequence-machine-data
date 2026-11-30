@@ -64,6 +64,7 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -72,6 +73,7 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
 import Seq.B004.C003
+import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
@@ -546,6 +548,87 @@ def P18281775490721693244.Spec : Prop :=
   ∀ n, P18281775490721693244.a n = A103604 n
 
 end A103604
+
+/-!
+# A103605: Pythagorean triples in increasing order of perimeter (a+b+c). If two successive perimeters are equals, then in order of decreasing areas; each triple [a(i), a(j), a(k)] (with k multiple of 3, j=k-1, i=k-2) in increasing order.
+
+The programs for A103605, there is no canonical definition to state claims against.
+-/
+
+/-! ## A103605.P732418080179511170
+
+`A376608(n+1)%A096746(n+4)`
+-/
+
+namespace A103605.P732418080179511170
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A376608 (n + 1)) (A096746 (n + 4))
+
+end
+
+end A103605.P732418080179511170
+
+/-! ## A103605.P2944233044946211901
+
+`A376608(n+1)+A070109(A048162(n))`
+-/
+
+namespace A103605.P2944233044946211901
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376608 (n + 1) + A070109 (A048162 n).toNat
+
+end
+
+end A103605.P2944233044946211901
+
+/-! ## A103605.P8347432568239541291
+
+`A376608(n+1)+A000007(A376582(n))`
+-/
+
+namespace A103605.P8347432568239541291
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376608 (n + 1) + A000007 (A376582 n).toNat
+
+end
+
+end A103605.P8347432568239541291
+
+/-! ## A103605.P3184005192179267116
+
+`A376608(n+1)+A341619(A376634(n))`
+-/
+
+namespace A103605.P3184005192179267116
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A376608 (n + 1) + A341619 (A376634 n).toNat
+
+end
+
+end A103605.P3184005192179267116
+
+/-! ## A103605.P16895534288406935921
+
+`A376608(n+1)^A318829(A337353(n))`
+-/
+
+namespace A103605.P16895534288406935921
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A376608 (n + 1) : ℚ) ^ (A318829 (A337353 n).toNat : ℤ)
+
+end
+
+end A103605.P16895534288406935921
 
 /-!
 # A103607: Write down the semiprimes but omit any semiprime (such as 46 or 69) that is the concatenation of consecutive semiprimes.

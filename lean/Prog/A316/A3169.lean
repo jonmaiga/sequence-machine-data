@@ -78,6 +78,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1400,6 +1401,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A316931.P9327483464574004056
+
+/-!
+# A316932: T(n,k)=Number of nXk 0..1 arrays with every element unequal to 0, 2, 3, 4, 5, 6 or 7 king-move adjacent elements, with upper left element zero.
+
+The programs for A316932, there is no canonical definition to state claims against.
+-/
+
+/-! ## A316932.P50659540969223064
+
+`A317703(A010894(n)!+n)`
+-/
+
+namespace A316932.P50659540969223064
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A317703 (Nat.factorial (A010894 (n + 21)).toNat + n)
+
+end
+
+end A316932.P50659540969223064
+
+/-! ## A316932.P17919892757584308476
+
+`A317703(n+1)^A062513(n+2)`
+-/
+
+namespace A316932.P17919892757584308476
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A317703 (n + 1) : ℚ) ^ (A062513 (n + 2) : ℤ)
+
+end
+
+end A316932.P17919892757584308476
+
+/-! ## A316932.P10285737585975054322
+
+`A317703(n+1)%A233117(n+1)`
+-/
+
+namespace A316932.P10285737585975054322
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A317703 (n + 1)) (A233117 (n + 1))
+
+end
+
+end A316932.P10285737585975054322
 
 /-!
 # A316933: Cumulative sums of A316918.

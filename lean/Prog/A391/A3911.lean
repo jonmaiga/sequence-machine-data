@@ -36,6 +36,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
+import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B001.C014
@@ -2825,6 +2826,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A391154.P2921596711015678803
+
+/-!
+# A391155: Triangle read by rows: T(n,k) is the number of nonisomorphic magmas with n elements whose center contains k elements.
+
+The programs for A391155, there is no canonical definition to state claims against.
+-/
+
+/-! ## A391155.P4711078535814229714
+
+`A391161(n)^A176307(n)²`
+-/
+
+namespace A391155.P4711078535814229714
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A391161 n : ℚ) ^ (A176307 n ^ 2 : ℤ)
+
+end
+
+end A391155.P4711078535814229714
+
+/-! ## A391155.P17158726289523240955
+
+`A391161(n)^A176339(n)²`
+-/
+
+namespace A391155.P17158726289523240955
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A391161 n : ℚ) ^ (A176339 n ^ 2 : ℤ)
+
+end
+
+end A391155.P17158726289523240955
+
+/-! ## A391155.P1456440926726981398
+
+`A391161(A141769(n+1)-1)`
+-/
+
+namespace A391155.P1456440926726981398
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391161 (A141769 (n + 1) - 1).toNat
+
+end
+
+end A391155.P1456440926726981398
 
 /-!
 # A391156: Number of nonisomorphic magmas with n elements and empty center.

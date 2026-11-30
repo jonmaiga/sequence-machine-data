@@ -102,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -4134,6 +4135,42 @@ end
 end A273949.P8716497124559773186
 
 /-!
+# A273950: Prime factors of generalized Fermat numbers of the form 12^(2^m) + 1 with m >= 0.
+
+The programs for A273950, there is no canonical definition to state claims against.
+-/
+
+/-! ## A273950.P8131311044135648615
+
+`A078752(A078783(3*n+2)^A350910(n+1))`
+-/
+
+namespace A273950.P8131311044135648615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A078752 (SequenceMachineLib.roundAway ((A078783 (3 * n + 2) : ℚ) ^ (A350910 (n + 1) : ℤ))).toNat
+
+end
+
+end A273950.P8131311044135648615
+
+/-! ## A273950.P219451507067472406
+
+`A078752(A078783(3*n+2))%A078798(3*n+5)`
+-/
+
+namespace A273950.P219451507067472406
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A078752 (A078783 (3 * n + 2)).toNat) (A078798 (3 * n + 5))
+
+end
+
+end A273950.P219451507067472406
+
+/-!
 # A273952: E.g.f. A(x) satisfies: A( sqrt( A(x^2*exp(-x)) ) ) = x, where A(x) = Sum_{n>=1} a(n)*x^n/(2^(n-1)*(n-1)!).
 
 The programs for A273952, there is no canonical definition to state claims against.
@@ -7307,6 +7344,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A273994.P3343371244083717841
+
+/-!
+# A273996: Number of endofunctions on [n] whose cycle lengths are factorials.
+
+The programs for A273996, there is no canonical definition to state claims against.
+-/
+
+/-! ## A273996.P1068726676858743344
+
+`A028310(A060912(n))`
+-/
+
+namespace A273996.P1068726676858743344
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A060912 n).toNat
+
+end
+
+end A273996.P1068726676858743344
+
+/-! ## A273996.P1402102056445882117
+
+`A007948(A209319(n))`
+-/
+
+namespace A273996.P1402102056445882117
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007948 (A209319 n).toNat
+
+end
+
+end A273996.P1402102056445882117
 
 /-!
 # A273997: Number of endofunctions on [n] whose cycle lengths are squares.

@@ -738,6 +738,42 @@ end
 end A286404.P17996020579521215221
 
 /-!
+# A286405: Decimal representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 181", based on the 5-celled von Neumann neighborhood.
+
+The programs for A286405, there is no canonical definition to state claims against.
+-/
+
+/-! ## A286405.P6100590281913707304
+
+`A286505(n)%(3^2^n)`
+-/
+
+namespace A286405.P6100590281913707304
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A286505 n) (3 ^ 2 ^ n : ℤ)
+
+end
+
+end A286405.P6100590281913707304
+
+/-! ## A286405.P566234311891777628
+
+`A286505(A004891(n+1))`
+-/
+
+namespace A286405.P566234311891777628
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286505 (A004891 (n + 1)).toNat
+
+end
+
+end A286405.P566234311891777628
+
+/-!
 # A286407: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 182", based on the 5-celled von Neumann neighborhood.
 
 The programs for A286407, there is no canonical definition to state claims against.

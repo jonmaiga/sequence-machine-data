@@ -114,6 +114,70 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 /-!
+# A074301: Numbers n such that (i) the largest prime factor of n is not a palindrome and (ii) the sum of the factorials of the digits of n is equal to the largest prime factor of n reversed.
+
+The programs for A074301, there is no canonical definition to state claims against.
+-/
+
+/-! ## A074301.P16627174568514939872
+
+`A111185(∑[∑[A111332(n)]])`
+-/
+
+namespace A074301.P16627174568514939872
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111332 n
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111185 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A074301.P16627174568514939872
+
+/-! ## A074301.P12211343618145294060
+
+`A111185(n+1)%A053170(comp[∑[n]])`
+-/
+
+namespace A074301.P12211343618145294060
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A111185 (n + 1)) (A053170 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n))
+
+end
+
+end A074301.P12211343618145294060
+
+/-! ## A074301.P3293322869695378711
+
+`A111185(n+1)+A008683(A173961(n+1))`
+-/
+
+namespace A074301.P3293322869695378711
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A111185 (n + 1) + A008683 (A173961 (n + 1)).toNat
+
+end
+
+end A074301.P3293322869695378711
+
+/-!
 # A074302: Sum of squares of digits of n is equal to the largest prime factor of n.
 
 The programs for A074302, there is no canonical definition to state claims against.
@@ -2349,6 +2413,12 @@ namespace A074320
 def P18140995354292199897.Spec : Prop :=
   ∀ n, P18140995354292199897.a n = A074320 (n + 1)
 
+theorem P18140995354292199897.correct : P18140995354292199897.Spec := by
+  intro n
+  simp only [A074320, Nat.add_sub_cancel, A074320.P18140995354292199897.a, A074320.P9286289642036818430.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A046665, A046665.P1080562192971006030.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A074320
 
 /-! ## A074320.P1315974400772659480
@@ -2371,6 +2441,12 @@ namespace A074320
 /-- `2*A006530(n+1)-A046665(n+1)` -/
 def P1315974400772659480.Spec : Prop :=
   ∀ n, P1315974400772659480.a n = A074320 (n + 1)
+
+theorem P1315974400772659480.correct : P1315974400772659480.Spec := by
+  intro n
+  simp only [A074320, Nat.add_sub_cancel, A074320.P1315974400772659480.a, A074320.P9286289642036818430.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A046665, A046665.P1080562192971006030.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A074320
 
@@ -11378,6 +11454,34 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A074379.P13302141752085641097
+
+/-!
+# A074380: Sarrus numbers n (A001567) which satisfy mu(n) = -1 and which are not Super-Poulet numbers (A050217).
+
+The programs for A074380, there is no canonical definition to state claims against.
+-/
+
+/-! ## A074380.P4264910774607129315
+
+`A000027(∩[A215672(n+1), A306487(n+1)])`
+-/
+
+namespace A074380.P4264910774607129315
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215672 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A306487 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A074380.P4264910774607129315
 
 /-!
 # A074381: (p-1)/2 mod 2, where p is the n-th prime for which p+2 is also prime; i.e., a(n)=0 if p==1 (mod 4), a(n)=1 if p==3 (mod 4).

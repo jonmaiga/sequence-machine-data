@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C012
 import Seq.B000.C013
@@ -52,6 +53,7 @@ import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B004.C002
+import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C001
@@ -4408,6 +4410,135 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A279358.P6044309119336578315
+
+/-!
+# A279360: Expansion of Product_{k>=1} (1+2*x^(k^2)).
+
+The programs for A279360, there is no canonical definition to state claims against.
+-/
+
+/-! ## A279360.P12993897084025934001
+
+`A289813(A279368(n))%p?[A008262(n)]`
+-/
+
+namespace A279360.P12993897084025934001
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008262 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A289813 (A279368 n).toNat) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A279360.P12993897084025934001
+
+/-! ## A279360.P16087018175665996340
+
+`A289831(A279368(n))%A095904(n+1)`
+-/
+
+namespace A279360.P16087018175665996340
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A289831 (A279368 n).toNat) (A095904 (n + 1))
+
+end
+
+end A279360.P16087018175665996340
+
+/-! ## A279360.P15910022392399558918
+
+`A289813(A279368(n))+C(n, A350630(n+1))`
+-/
+
+namespace A279360.P15910022392399558918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289813 (A279368 n).toNat + (Nat.choose n (A350630 (n + 1)).toNat : ℤ)
+
+end
+
+end A279360.P15910022392399558918
+
+/-! ## A279360.P402472087081441077
+
+`A289831(A279368(n))+A000007(A008079(n))`
+-/
+
+namespace A279360.P402472087081441077
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289831 (A279368 n).toNat + A000007 (A008079 n).toNat
+
+end
+
+end A279360.P402472087081441077
+
+/-! ## A279360.P2643795445789037331
+
+`A289831(A279368(n))+A130706(A008079(n)+1)²`
+-/
+
+namespace A279360.P2643795445789037331
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A289831 (A279368 n).toNat + A130706 (A008079 n + 1).toNat ^ 2
+
+end
+
+end A279360.P2643795445789037331
+
+/-! ## A279360.P17353285902026033920
+
+`A289831(A279368(n))^(A159075(A008079(n)+1)+1)`
+-/
+
+namespace A279360.P17353285902026033920
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A289831 (A279368 n).toNat : ℚ) ^ (A159075 (A008079 n + 1).toNat + 1 : ℤ)
+
+end
+
+end A279360.P17353285902026033920
+
+/-! ## A279360.P389336958241896610
+
+`A038500(A127973(n))*A289813(A279368(n))`
+-/
+
+namespace A279360.P389336958241896610
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A038500 (A127973 n).toNat * A289813 (A279368 n).toNat
+
+end
+
+end A279360.P389336958241896610
+
+/-! ## A279360.P4560362245657092969
+
+`A001222(A267252(n+1))*A289813(A279368(n))`
+-/
+
+namespace A279360.P4560362245657092969
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A267252 (n + 1)).toNat * A289813 (A279368 n).toNat
+
+end
+
+end A279360.P4560362245657092969
 
 /-!
 # A279361: Exponential transform of the triangular numbers.

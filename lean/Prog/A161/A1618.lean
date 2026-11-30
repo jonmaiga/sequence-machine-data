@@ -95,6 +95,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 
@@ -8857,6 +8858,54 @@ end
 end A161857.P2503386171772522696
 
 /-!
+# A161858: Number of reduced words of length n in the Weyl group B_12.
+
+The programs for A161858, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161858.P1508831989719987395
+
+`∑[A309785(A270061(n))+A161776(n)]`
+-/
+
+namespace A161858.P1508831989719987395
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A309785 (A270061 n).toNat + A161776 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161858.P1508831989719987395
+
+/-!
+# A161859: Number of reduced words of length n in the Weyl group B_13.
+
+The programs for A161859, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161859.P11175444127083298960
+
+`∑[A005135(A005135(n))*A161858(n)]`
+-/
+
+namespace A161859.P11175444127083298960
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005135 (A005135 n).toNat * A161858 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161859.P11175444127083298960
+
+/-!
 # A161860: Squares which are anagrams of cubes.
 
 The programs for A161860, there is no canonical definition to state claims against.
@@ -9031,6 +9080,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161861.P5673449680580681863
+
+/-!
+# A161862: Number of reduced words of length n in the Weyl group B_14.
+
+The programs for A161862, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161862.P15391308393139648950
+
+`∑[A161859(n^A319101(n+1))]`
+-/
+
+namespace A161862.P15391308393139648950
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161859 (SequenceMachineLib.roundAway ((n : ℚ) ^ (A319101 (n + 1) : ℤ))).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161862.P15391308393139648950
 
 /-!
 # A161864: Numbers n such that n^2 + n + 5 and n^2 + n - 5 are both prime.
@@ -9609,6 +9682,126 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161875.P5436549699604204591
+
+/-!
+# A161876: Number of reduced words of length n in the Weyl group B_16.
+
+The programs for A161876, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161876.P9808256793090558350
+
+`∑[A005135(A005135(n))*A161875(n)]`
+-/
+
+namespace A161876.P9808256793090558350
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005135 (A005135 n).toNat * A161875 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161876.P9808256793090558350
+
+/-!
+# A161877: Number of reduced words of length n in the Weyl group B_17.
+
+The programs for A161877, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161877.P9289301215399629252
+
+`∑[A031424(A031429(n+1))*A161876(n)]`
+-/
+
+namespace A161877.P9289301215399629252
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A031424 (A031429 (n + 1)).toNat * A161876 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161877.P9289301215399629252
+
+/-!
+# A161878: Number of reduced words of length n in the Weyl group B_18.
+
+The programs for A161878, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161878.P7332868349776084392
+
+`∑[A161877(n)+A011737(A185284(n+2))]`
+-/
+
+namespace A161878.P7332868349776084392
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161877 n + A011737 (A185284 (n + 2)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161878.P7332868349776084392
+
+/-!
+# A161879: Number of reduced words of length n in the Weyl group B_19.
+
+The programs for A161879, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161879.P1264565620019467101
+
+`∑[A161878(n)+A011737(A185284(n))]`
+-/
+
+namespace A161879.P1264565620019467101
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161878 n + A011737 (A185284 n).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161879.P1264565620019467101
+
+/-!
+# A161880: Number of reduced words of length n in the Weyl group B_20.
+
+The programs for A161880, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161880.P3417955745115426785
+
+`∑[A185284(A359893(2*(n+1)))+A161879(n)]`
+-/
+
+namespace A161880.P3417955745115426785
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185284 (A359893 (2 * (n + 1))).toNat + A161879 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161880.P3417955745115426785
 
 /-!
 # A161881: a(n) = Sum_{k=0..n-1} {[x^k] A(x)^(n-k)} * {[x^(n-k-1)] A(x)^(k+1)} for n>0, with a(0)=1, where g.f. A(x) = Sum_{n>=0} a(n)*x^n.
@@ -11260,4 +11453,28 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A161897.P17277063368267084652
+
+/-!
+# A161899: Number of reduced words of length n in the Weyl group B_21.
+
+The programs for A161899, there is no canonical definition to state claims against.
+-/
+
+/-! ## A161899.P217332772089890036
+
+`∑[A161880(n)+A161696(A161868(n+1))]`
+-/
+
+namespace A161899.P217332772089890036
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A161880 n + A161696 (A161868 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A161899.P217332772089890036
 

@@ -4610,6 +4610,57 @@ end
 end A039836.P17356769597793861939
 
 /-!
+# A039837: Number of partitions satisfying cn(0,5) <= cn(1,5) and cn(0,5) <= cn(4,5).
+
+The programs for A039837, there is no canonical definition to state claims against.
+-/
+
+/-! ## A039837.P17411249922421182529
+
+`A039838(A055645(n))`
+-/
+
+namespace A039837.P17411249922421182529
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A039838 (A055645 n).toNat
+
+end
+
+end A039837.P17411249922421182529
+
+/-! ## A039837.P10553163245043321833
+
+`A039838(n)%A001262(A076739(n))`
+-/
+
+namespace A039837.P10553163245043321833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A039838 n) (A001262 (A076739 n).toNat)
+
+end
+
+end A039837.P10553163245043321833
+
+/-! ## A039837.P10707119045317079401
+
+`A039838(n)*A368330(A039795(n+1))`
+-/
+
+namespace A039837.P10707119045317079401
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A039838 n * A368330 (A039795 (n + 1)).toNat
+
+end
+
+end A039837.P10707119045317079401
+
+/-!
 # A039839: Number of partitions satisfying cn(0,5) <= cn(1,5) + cn(4,5).
 
 The programs for A039839, there is no canonical definition to state claims against.

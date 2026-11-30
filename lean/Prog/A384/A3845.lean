@@ -3565,6 +3565,27 @@ end
 end A384558.P815401554835710807
 
 /-!
+# A384559: The sum of the exponential unitary (or e-unitary) divisors of n that are exponentially odd numbers (A268335).
+
+The programs for A384559, there is no canonical definition to state claims against.
+-/
+
+/-! ## A384559.P7081308685377860768
+
+`A361810(A331737(n+1))`
+-/
+
+namespace A384559.P7081308685377860768
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361810 (A331737 (n + 1)).toNat
+
+end
+
+end A384559.P7081308685377860768
+
+/-!
 # A384561: One fourth of the number of permutations of [n] with |p(i+1) - p(i)| >= 2, for i = 1..(n-1) and n appears at position i = 1 or i = n.
 
 The programs for A384561, the canonical program `A384561.P5420392690080599210` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A384561 has offset 5).

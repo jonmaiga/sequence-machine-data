@@ -2030,6 +2030,34 @@ end
 end A109417.P621833084361610022
 
 /-!
+# A109418: Primes not in A109416.
+
+The programs for A109418, there is no canonical definition to state claims against.
+-/
+
+/-! ## A109418.P5311752183868488279
+
+`A087572(∪[A215388(n+1), A215391(n+1)])`
+-/
+
+namespace A109418.P5311752183868488279
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215388 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A215391 (n + 1)
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A087572 (SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n)
+
+end
+
+end A109418.P5311752183868488279
+
+/-!
 # A109419: Primes in both A108702 and A109416.
 
 The programs for A109419, there is no canonical definition to state claims against.

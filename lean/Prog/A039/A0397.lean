@@ -11117,6 +11117,63 @@ def P12013345117351745319.Spec : Prop :=
 end A039734
 
 /-!
+# A039735: Triangle read by rows: T(n,k) = number of nonisomorphic unlabeled planar graphs with n >= 1 nodes and 0 <= k <= 3n-6 edges.
+
+The programs for A039735, there is no canonical definition to state claims against.
+-/
+
+/-! ## A039735.P17049861574490912327
+
+`A008406(A348553(n))*A009001(A013611(n))`
+-/
+
+namespace A039735.P17049861574490912327
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008406 (A348553 n).toNat * A009001 (A013611 n).toNat
+
+end
+
+end A039735.P17049861574490912327
+
+/-! ## A039735.P11882815525282581251
+
+`A000265(A034583(n))*A008406(A348553(n))`
+-/
+
+namespace A039735.P11882815525282581251
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A034583 n).toNat * A008406 (A348553 n).toNat
+
+end
+
+end A039735.P11882815525282581251
+
+/-! ## A039735.P2855082065648429150
+
+`A008406(lt[A370073(n+1), A139250(n)])`
+-/
+
+namespace A039735.P2855082065648429150
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A370073 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139250 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008406 (SequenceMachineLib.nth (fun j => f1 j < f2 j) n)
+
+end
+
+end A039735.P2855082065648429150
+
+/-!
 # A039736: a(n) = number of primes q<p having (p mod q) = 2, where p = n-th prime.
 
 The programs for A039736, the canonical program `A039736.P7194080173085563073` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A039736 has offset 1).

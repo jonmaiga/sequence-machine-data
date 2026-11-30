@@ -91,6 +91,7 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
+import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -4213,6 +4214,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A125034.P7854547517470303365
+
+/-!
+# A125045: Odd primes generated recursively: a(1) = 3, a(n) = Min {p is prime; p divides Q+2}, where Q is the product of previous terms in the sequence.
+
+The programs for A125045, there is no canonical definition to state claims against.
+-/
+
+/-! ## A125045.P6562215262884690601
+
+`A000265(A093179(n))`
+-/
+
+namespace A125045.P6562215262884690601
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A093179 n).toNat
+
+end
+
+end A125045.P6562215262884690601
+
+/-! ## A125045.P10764152774264577579
+
+`A000010(A050922(n))+1`
+-/
+
+namespace A125045.P10764152774264577579
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000010 (A050922 n).toNat + 1
+
+end
+
+end A125045.P10764152774264577579
 
 /-!
 # A125046: Partial sums of A003095.

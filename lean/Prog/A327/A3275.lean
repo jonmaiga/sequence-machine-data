@@ -2684,6 +2684,57 @@ end
 end A327523.P17466224495454496914
 
 /-!
+# A327524: Number of factorizations of the n-th uniform number A072774(n) into uniform numbers > 1.
+
+The programs for A327524, there is no canonical definition to state claims against.
+-/
+
+/-! ## A327524.P6051643117975540290
+
+`A006530(A001055(A072774(n+1))!)`
+-/
+
+namespace A327524.P6051643117975540290
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A006530 (Nat.factorial (A001055 (A072774 (n + 1)).toNat).toNat)
+
+end
+
+end A327524.P6051643117975540290
+
+/-! ## A327524.P15235280610589236172
+
+`A001222(5^A001055(A072774(n+1)))`
+-/
+
+namespace A327524.P15235280610589236172
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (SequenceMachineLib.roundAway ((5 : ℚ) ^ (A001055 (A072774 (n + 1)).toNat : ℤ))).toNat
+
+end
+
+end A327524.P15235280610589236172
+
+/-! ## A327524.P7245090200951101937
+
+`A001055(A072774(n+1)%A106429(n+1))`
+-/
+
+namespace A327524.P7245090200951101937
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001055 (Int.tmod (A072774 (n + 1)) (A106429 (n + 1))).toNat
+
+end
+
+end A327524.P7245090200951101937
+
+/-!
 # A327525: Number of factorizations of A302569(n), the n-th number that is 1, prime, or whose prime indices are pairwise coprime.
 
 The programs for A327525, there is no canonical definition to state claims against.
@@ -5049,6 +5100,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A327538.P731527056180102880
+
+/-!
+# A327539: Starting from n: as long as the decimal representation starts with a positive even number, divide the largest such prefix by 2; a(n) corresponds to the final value.
+
+The programs for A327539, there is no canonical definition to state claims against.
+-/
+
+/-! ## A327539.P3181704811396587975
+
+`A107128(A106617(n))%A123176(n+1)`
+-/
+
+namespace A327539.P3181704811396587975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A107128 (A106617 n).toNat) (A123176 (n + 1))
+
+end
+
+end A327539.P3181704811396587975
+
+/-! ## A327539.P11889721116986313272
+
+`A000034(A033580(n))*A107128(A106617(n))`
+-/
+
+namespace A327539.P11889721116986313272
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A033580 n).toNat * A107128 (A106617 n).toNat
+
+end
+
+end A327539.P11889721116986313272
+
+/-! ## A327539.P11037915806880043289
+
+`A001222(A069798(n+1))*A107128(A106617(n))`
+-/
+
+namespace A327539.P11037915806880043289
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A069798 (n + 1)).toNat * A107128 (A106617 n).toNat
+
+end
+
+end A327539.P11037915806880043289
 
 /-!
 # A327540: Number of factorizations of A327534(n), the n-th number that is 1, prime, or whose prime indices are relatively prime, into numbers > 1 satisfying the same conditions.

@@ -1191,6 +1191,57 @@ end
 end A137314.P17494233715023929904
 
 /-!
+# A137315: a(n) is the least number m such that any finite group of order at least m has at least n automorphisms.
+
+The programs for A137315, there is no canonical definition to state claims against.
+-/
+
+/-! ## A137315.P5726027086463277532
+
+`A139795(n+1)%225`
+-/
+
+namespace A137315.P5726027086463277532
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A139795 (n + 1)) 225
+
+end
+
+end A137315.P5726027086463277532
+
+/-! ## A137315.P9672853930502930103
+
+`A139795(A233279(n)+1)`
+-/
+
+namespace A137315.P9672853930502930103
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A139795 (A233279 n + 1).toNat
+
+end
+
+end A137315.P9672853930502930103
+
+/-! ## A137315.P3060060361864627125
+
+`A296891(A139795(n+1))`
+-/
+
+namespace A137315.P3060060361864627125
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A296891 (A139795 (n + 1)).toNat
+
+end
+
+end A137315.P3060060361864627125
+
+/-!
 # A137317: Array T(n,m) = 1 + (n+m-2) mod 26, 1 <= n,m <= 26, read by rows or columns.
 
 The programs for A137317, there is no canonical definition to state claims against.

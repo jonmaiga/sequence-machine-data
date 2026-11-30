@@ -2309,6 +2309,102 @@ end
 end A073620.P13201658544380518649
 
 /-!
+# A073621: Smallest composite number which is a sum of n distinct composite numbers.
+
+The programs for A073621, there is no canonical definition to state claims against.
+-/
+
+/-! ## A073621.P14109622423171955340
+
+`∑[A068631(n+1)%A369355(n+1)]`
+-/
+
+namespace A073621.P14109622423171955340
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A068631 (n + 1)) (A369355 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A073621.P14109622423171955340
+
+/-! ## A073621.P14193636250268868626
+
+`∑[A068631(n+1)]%A386967(n+3)`
+-/
+
+namespace A073621.P14193636250268868626
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A068631 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (∑ j ∈ Finset.range (n + 1), f1 j) (A386967 (n + 3))
+
+end
+
+end A073621.P14193636250268868626
+
+/-! ## A073621.P4304681888151662517
+
+`∑[A068631(n+1)%A240897(n+1)]`
+-/
+
+namespace A073621.P4304681888151662517
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A068631 (n + 1)) (A240897 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A073621.P4304681888151662517
+
+/-! ## A073621.P4296834583986075626
+
+`∑[A068631(n+1)%A179800(n+1)]`
+-/
+
+namespace A073621.P4296834583986075626
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A068631 (n + 1)) (A179800 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A073621.P4296834583986075626
+
+/-! ## A073621.P7255330027680783217
+
+`A056926(∑[A068631(n+1)]²)`
+-/
+
+namespace A073621.P7255330027680783217
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A068631 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A056926 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2).toNat
+
+end
+
+end A073621.P7255330027680783217
+
+/-!
 # A073627: a(1)=a(2)=1; for n > 2, a(n) is the smallest integer such that a(n) > a(n-1) and a(n)+a(n-1) is prime.
 
 The programs for A073627, the canonical program `A073627.P13490953195107515830` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A073627 has offset 1).
@@ -5047,6 +5143,42 @@ def P14220611264467039325.Spec : Prop :=
   ∀ n, (P14220611264467039325.a n : ℤ) = A073645 (n + 1)
 
 end A073645
+
+/-!
+# A073646: Least number formed by concatenating the prime factors of n in base 10.
+
+The programs for A073646, there is no canonical definition to state claims against.
+-/
+
+/-! ## A073646.P8867172813298432121
+
+`A004185(A037276(n+1)%A083617(n+1))`
+-/
+
+namespace A073646.P8867172813298432121
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004185 (Int.tmod (A037276 (n + 1)) (A083617 (n + 1))).toNat
+
+end
+
+end A073646.P8867172813298432121
+
+/-! ## A073646.P10848928253060030999
+
+`A000034((4*n)²)*A004185(A084797(n+1))`
+-/
+
+namespace A073646.P10848928253060030999
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 ((4 * n) ^ 2) * A004185 (A084797 (n + 1)).toNat
+
+end
+
+end A073646.P10848928253060030999
 
 /-!
 # A073648: Middle members of prime triples {p, p+2, p+6}.

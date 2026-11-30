@@ -12411,6 +12411,27 @@ def P7357819154766665212.Spec : Prop :=
 end A014477
 
 /-!
+# A014478: Inverse of 469th cyclotomic polynomial.
+
+The programs for A014478, there is no canonical definition to state claims against.
+-/
+
+/-! ## A014478.P1351895164237412077
+
+`A329614(A123983(n+1))-A055642(A130482(n))`
+-/
+
+namespace A014478.P1351895164237412077
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329614 (A123983 (n + 1)).toNat - A055642 (A130482 n).toNat
+
+end
+
+end A014478.P1351895164237412077
+
+/-!
 # A014479: Exponential generating function = (1+2*x)/(1-2*x)^3.
 
 The programs for A014479, the canonical program `A014479.P10325531686254012501` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014479 has offset 0).

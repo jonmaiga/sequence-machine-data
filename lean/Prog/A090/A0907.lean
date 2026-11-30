@@ -9957,6 +9957,27 @@ end
 end A090764.P15879590355124953967
 
 /-!
+# A090767: Numbers of the form 3*x*y*z + 2(x*y + y*z + z*x) + (x + y + z) for x, y, z positive integers.
+
+The programs for A090767, there is no canonical definition to state claims against.
+-/
+
+/-! ## A090767.P6178694090302211009
+
+`A057354(A277870(n+1))%A277877(n+2)`
+-/
+
+namespace A090767.P6178694090302211009
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A057354 (A277870 (n + 1)).toNat) (A277877 (n + 2))
+
+end
+
+end A090767.P6178694090302211009
+
+/-!
 # A090768: a(n) = 4*7^(n^2+2n+1)*Product_{j=1..n} (49^j-1).
 
 The programs for A090768, there is no canonical definition to state claims against.

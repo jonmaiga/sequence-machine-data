@@ -90,6 +90,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 /-!
@@ -5522,6 +5523,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A231274.P6574965675977741573
+
+/-!
+# A231277: G.f.: sqrt( Sum_{n>=0} x^n * Product_{k=1..n} (2*k - x) / (1 - 2*k*x) ).
+
+The programs for A231277, there is no canonical definition to state claims against.
+-/
+
+/-! ## A231277.P15802069147554504353
+
+`∏{p}[A002991(3*n)², #]`
+-/
+
+namespace A231277.P15802069147554504353
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002991 (3 * n) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A231277.P15802069147554504353
 
 /-!
 # A231278: Not necessarily palindromic primes of which initial and terminal digits are identical, as written in base 3.

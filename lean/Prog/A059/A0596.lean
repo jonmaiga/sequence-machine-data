@@ -10724,6 +10724,102 @@ end
 end A059685.P16845128753858986830
 
 /-!
+# A059686: Grimm numbers (1): a(n) = largest k so that for each m in {n+1, n+2, ..., n+k} there corresponds a different prime factor p_m.
+
+The programs for A059686, there is no canonical definition to state claims against.
+-/
+
+/-! ## A059686.P7979848980042423262
+
+`A101083(n+1)%A174681(n+1)`
+-/
+
+namespace A059686.P7979848980042423262
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A101083 (n + 1)) (A174681 (n + 1))
+
+end
+
+end A059686.P7979848980042423262
+
+/-! ## A059686.P2445961281334517886
+
+`A101083(n+1)+val(A134413(n+1), 7)`
+-/
+
+namespace A059686.P2445961281334517886
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101083 (n + 1) + (SequenceMachineLib.valuation (A134413 (n + 1)).toNat 7 : ℤ)
+
+end
+
+end A059686.P2445961281334517886
+
+/-! ## A059686.P1360433391277204570
+
+`A101083(n+1)+A000007(A008000(n))`
+-/
+
+namespace A059686.P1360433391277204570
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101083 (n + 1) + A000007 (A008000 n).toNat
+
+end
+
+end A059686.P1360433391277204570
+
+/-! ## A059686.P12037093480450983
+
+`A101083(n+1)+A000007(A123050(n))`
+-/
+
+namespace A059686.P12037093480450983
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101083 (n + 1) + A000007 (A123050 n).toNat
+
+end
+
+end A059686.P12037093480450983
+
+/-! ## A059686.P1098474161412120619
+
+`A101083(n+1)+A000007(A260526(n))`
+-/
+
+namespace A059686.P1098474161412120619
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101083 (n + 1) + A000007 (A260526 n).toNat
+
+end
+
+end A059686.P1098474161412120619
+
+/-! ## A059686.P17058280233050166561
+
+`A101083(n+1)+A000007(A062687(n+1))`
+-/
+
+namespace A059686.P17058280233050166561
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101083 (n + 1) + A000007 (A062687 (n + 1)).toNat
+
+end
+
+end A059686.P17058280233050166561
+
+/-!
 # A059689: List consisting of all functions from [1,2,3,...,n] into [1,2,3,...,n] for n=1,2,3,... (written out in full) in lexicographic order.
 
 The programs for A059689, there is no canonical definition to state claims against.

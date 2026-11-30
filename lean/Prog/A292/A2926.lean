@@ -80,6 +80,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C001
 import Seq.B006.C002
+import Seq.B007.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -100,6 +101,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -9296,6 +9298,102 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A292661.P8029561202218814094
+
+/-!
+# A292662: Rank of n*sqrt(5) when all the numbers h*sqrt(2), j*sqrt(3), k*sqrt(5), for h>=1, j>=1, k>=1, are jointly ranked.
+
+The programs for A292662, there is no canonical definition to state claims against.
+-/
+
+/-! ## A292662.P10035599237073944720
+
+`A032766(A109260(1+n))%A080739(n)²`
+-/
+
+namespace A292662.P10035599237073944720
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A032766 (A109260 (1 + n)).toNat) (A080739 n ^ 2)
+
+end
+
+end A292662.P10035599237073944720
+
+/-! ## A292662.P290605458765393003
+
+`A032766(A109260(n+1)%A109226(n+1))`
+-/
+
+namespace A292662.P290605458765393003
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032766 (Int.tmod (A109260 (n + 1)) (A109226 (n + 1))).toNat
+
+end
+
+end A292662.P290605458765393003
+
+/-! ## A292662.P10861674497980083510
+
+`A032766(A109260(n+1))+C(n, A327347(n+1))`
+-/
+
+namespace A292662.P10861674497980083510
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032766 (A109260 (n + 1)).toNat + (Nat.choose n (A327347 (n + 1)).toNat : ℤ)
+
+end
+
+end A292662.P10861674497980083510
+
+/-! ## A292662.P17682510184776638015
+
+`A032766(A109260(n+1))+A000007(A114042(n+1))`
+-/
+
+namespace A292662.P17682510184776638015
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032766 (A109260 (n + 1)).toNat + A000007 (A114042 (n + 1)).toNat
+
+end
+
+end A292662.P17682510184776638015
+
+/-! ## A292662.P4716484164959523191
+
+`A032766(A109260(n+1))*A350070(A002269(n+1))`
+-/
+
+namespace A292662.P4716484164959523191
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032766 (A109260 (n + 1)).toNat * A350070 (A002269 (n + 1)).toNat
+
+end
+
+end A292662.P4716484164959523191
+
+/-! ## A292662.P8624955757680766443
+
+`A003842(A245921(n))*A032766(A109260(n+1))`
+-/
+
+namespace A292662.P8624955757680766443
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003842 (A245921 n).toNat * A032766 (A109260 (n + 1)).toNat
+
+end
+
+end A292662.P8624955757680766443
 
 /-!
 # A292663: Rank of n*(e-1) when all the numbers j*(e-1) and k*e, for j>=1, k>=1, are jointly ranked.

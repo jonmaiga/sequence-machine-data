@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -98,6 +99,10 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A380500: Table T(n,k) = phi(phi(prime(n)^k)), n >= 1, k >= 0, read by upwards antidiagonals, where phi = A000010.
@@ -3267,6 +3272,12 @@ namespace A380539
 /-- `A381031(n+1)+A053669(n+1)` -/
 def P8827818534366433387.Spec : Prop :=
   ∀ n, P8827818534366433387.a n = A380539 (n + 1)
+
+theorem P8827818534366433387.correct : P8827818534366433387.Spec := by
+  intro n
+  simp only [A380539, Nat.add_sub_cancel, A380539.P8827818534366433387.a, A380539.P4896797955037958579.a, A053669, A053669.P10326959857469451860.f1, A053669.P10326959857469451860.a, A284723, A284723.P7103496907226521250.a, A381031, A381031.P16437040381512720752.a, A355001, A355001.P13923031846872073139.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A355442, A355442.P1744756958463337526.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A276086, A276086.P2628529171982043184.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A380539
 

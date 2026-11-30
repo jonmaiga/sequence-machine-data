@@ -1061,6 +1061,162 @@ end
 end A266913.P12295871255552626457
 
 /-!
+# A266916: Multiply and add: distinct numbers a*b + c*d + e*f + g*h + i*j where a..j are permutations of 0..9.
+
+The programs for A266916, there is no canonical definition to state claims against.
+-/
+
+/-! ## A266916.P5472678925333063918
+
+`A124389(n)%2+59+n`
+-/
+
+namespace A266916.P5472678925333063918
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A124389 n) 2 + 59 + (n : ℤ)
+
+end
+
+end A266916.P5472678925333063918
+
+/-! ## A266916.P8697105812166211138
+
+`A212157(1+n)²+n+59`
+-/
+
+namespace A266916.P8697105812166211138
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212157 (1 + n) ^ 2 + (n : ℤ) + 59
+
+end
+
+end A266916.P8697105812166211138
+
+/-! ## A266916.P8019000321318122202
+
+`gcd(60, 120*A031132(n+2))+n`
+-/
+
+namespace A266916.P8019000321318122202
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd 60 (120 * A031132 (n + 2)) + n
+
+end
+
+end A266916.P8019000321318122202
+
+/-! ## A266916.P14986636932141892288
+
+`59%A257118(3*n+4)+n+1`
+-/
+
+namespace A266916.P14986636932141892288
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod 59 (A257118 (3 * n + 4)) + (n + 1 : ℤ)
+
+end
+
+end A266916.P14986636932141892288
+
+/-! ## A266916.P7907461901221583261
+
+`A040870(A096162(n))+n`
+-/
+
+namespace A266916.P7907461901221583261
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040870 (A096162 n).toNat + (n : ℤ)
+
+end
+
+end A266916.P7907461901221583261
+
+/-! ## A266916.P10587803316393447823
+
+`A040870(A119620(n))+n`
+-/
+
+namespace A266916.P10587803316393447823
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040870 (A119620 n).toNat + (n : ℤ)
+
+end
+
+end A266916.P10587803316393447823
+
+/-! ## A266916.P15841732799642519545
+
+`A040870(A126075(n))+n`
+-/
+
+namespace A266916.P15841732799642519545
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040870 (A126075 n).toNat + (n : ℤ)
+
+end
+
+end A266916.P15841732799642519545
+
+/-! ## A266916.P6298772781753676341
+
+`A094681(A094681(n+4))+56`
+-/
+
+namespace A266916.P6298772781753676341
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A094681 (A094681 (n + 4)).toNat + 56
+
+end
+
+end A266916.P6298772781753676341
+
+/-! ## A266916.P375599397371289698
+
+`A040870(A269457(n))+n`
+-/
+
+namespace A266916.P375599397371289698
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A040870 (A269457 n).toNat + (n : ℤ)
+
+end
+
+end A266916.P375599397371289698
+
+/-! ## A266916.P16225677127700344838
+
+`A327374(n+5)`
+-/
+
+namespace A266916.P16225677127700344838
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327374 (n + 5)
+
+end
+
+end A266916.P16225677127700344838
+
+/-!
 # A266918: Perfect power Löschian numbers.
 
 The programs for A266918, there is no canonical definition to state claims against.

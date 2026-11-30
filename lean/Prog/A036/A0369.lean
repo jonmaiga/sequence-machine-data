@@ -5070,6 +5070,42 @@ end
 end A036928.P11262309982502774940
 
 /-!
+# A036929: Smallest n-digit prime containing only digits 0 and 1, or 0 if no such prime exists.
+
+The programs for A036929, there is no canonical definition to state claims against.
+-/
+
+/-! ## A036929.P4189414198352094356
+
+`A168586(A000005(5^n))`
+-/
+
+namespace A036929.P4189414198352094356
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168586 (A000005 (5 ^ n)).toNat
+
+end
+
+end A036929.P4189414198352094356
+
+/-! ## A036929.P4600700126289909615
+
+`A168586(n+1)+A145377(A064061(n))`
+-/
+
+namespace A036929.P4600700126289909615
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168586 (n + 1) + A145377 (A064061 n).toNat
+
+end
+
+end A036929.P4600700126289909615
+
+/-!
 # A036932: Smallest n-digit prime containing only digits 1 and 5, or 0 if no such prime exists.
 
 The programs for A036932, there is no canonical definition to state claims against.

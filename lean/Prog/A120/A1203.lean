@@ -97,6 +97,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2406,6 +2407,75 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A120312.P15060700660613744308
+
+/-!
+# A120315: Combinatorial prime formulas. This sequence gives the coefficients a(n) of combinatorial sum formulas of n-th primes or lesser: prime(n) = 2^(n-5)/(n-1)! Sum_{i=1..n} a(i) * C(n-1,i-1) * (1-(n-i)/2).
+
+The programs for A120315, there is no canonical definition to state claims against.
+-/
+
+/-! ## A120315.P10670718877004549349
+
+`A014684(A119362(n+1))`
+-/
+
+namespace A120315.P10670718877004549349
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014684 (A119362 (n + 1)).toNat
+
+end
+
+end A120315.P10670718877004549349
+
+/-! ## A120315.P15818968798293888549
+
+`row(A000217(A119362(1+n)))`
+-/
+
+namespace A120315.P15818968798293888549
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (A000217 (A119362 (1 + n)).toNat).toNat
+
+end
+
+end A120315.P15818968798293888549
+
+/-! ## A120315.P13642227159510805475
+
+`A119362(∑[A308256(n+1)!])`
+-/
+
+namespace A120315.P13642227159510805475
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (A308256 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A119362 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A120315.P13642227159510805475
+
+/-! ## A120315.P12211822483944448876
+
+`A119362(n+1)^A119326(A119342(n))`
+-/
+
+namespace A120315.P12211822483944448876
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A119362 (n + 1) : ℚ) ^ (A119326 (A119342 n).toNat : ℤ)
+
+end
+
+end A120315.P12211822483944448876
 
 /-!
 # A120319: RF(3): refactorable numbers with smallest prime factor 3.

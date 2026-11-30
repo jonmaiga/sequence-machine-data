@@ -6230,6 +6230,42 @@ def P14557604425197733762.Spec : Prop :=
 end A103848
 
 /-!
+# A103852: Numbers n such that 2*P(n)+1, 2*P(n+1)+1, and 2*P(n+2)-1 are also consecutive primes with P(n+1)=P(n)+6 and P(n+2)=P(n+1)+2 with P(i)=i-th prime.
+
+The programs for A103852, there is no canonical definition to state claims against.
+-/
+
+/-! ## A103852.P7884718395017273409
+
+`A205006(A103851(n+2))`
+-/
+
+namespace A103852.P7884718395017273409
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A205006 (A103851 (n + 2)).toNat
+
+end
+
+end A103852.P7884718395017273409
+
+/-! ## A103852.P4888624875351606950
+
+`A103851(A032551(n+2)+1)`
+-/
+
+namespace A103852.P4888624875351606950
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A103851 (A032551 (n + 2) + 1).toNat
+
+end
+
+end A103852.P4888624875351606950
+
+/-!
 # A103854: Positive integers n such that n^6 + 1 is semiprime.
 
 The programs for A103854, there is no canonical definition to state claims against.

@@ -3181,6 +3181,30 @@ theorem P8820482652183458268.correct : P8820482652183458268.Spec := by
 end A164916
 
 /-!
+# A164917: Smallest number of steps to reach prime(n) by applying the map x->A060308(x) starting from any member of A164368.
+
+The programs for A164917, there is no canonical definition to state claims against.
+-/
+
+/-! ## A164917.P4665311277196671374
+
+`A089263(record[and(2*n, -n)])%A132300(n+5)`
+-/
+
+namespace A164917.P4665311277196671374
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (2 * n : ℤ) (-(n : ℤ))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A089263 (f1 (SequenceMachineLib.nth (fun j => ∀ l < j, f1 l < f1 j) n)).toNat) (A132300 (n + 5))
+
+end
+
+end A164917.P4665311277196671374
+
+/-!
 # A164919: Number of simple connected cubic nonhamiltonian graphs on 2n nodes.
 
 The programs for A164919, there is no canonical definition to state claims against.

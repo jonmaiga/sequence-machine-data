@@ -29,6 +29,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C037
+import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -40,6 +41,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -83,7 +85,6 @@ import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
-import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
@@ -3297,6 +3298,162 @@ def P3136645184064202540.Spec : Prop :=
   ∀ n, P3136645184064202540.a n = A084432 (n + 1)
 
 end A084432
+
+/-!
+# A084433: Numbers whose cyclic permutations have GCD > 1.
+
+The programs for A084433, there is no canonical definition to state claims against.
+-/
+
+/-! ## A084433.P1315169184337393039
+
+`C(A365379(n), A005585(n+2))+A084434(n+1)`
+-/
+
+namespace A084433.P1315169184337393039
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (A365379 n).toNat (A005585 (n + 2)).toNat : ℤ) + A084434 (n + 1)
+
+end
+
+end A084433.P1315169184337393039
+
+/-! ## A084433.P3867194317765781303
+
+`A391736(C(1+A084434(1+n), 2))`
+-/
+
+namespace A084433.P3867194317765781303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A391736 (Nat.choose (1 + A084434 (1 + n)).toNat 2)
+
+end
+
+end A084433.P3867194317765781303
+
+/-! ## A084433.P15166249293394519119
+
+`C(A278807(n+1), A027764(3*(n+1)))+A084434(n+1)`
+-/
+
+namespace A084433.P15166249293394519119
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (A278807 (n + 1)).toNat (A027764 (3 * (n + 1))).toNat : ℤ) + A084434 (n + 1)
+
+end
+
+end A084433.P15166249293394519119
+
+/-! ## A084433.P8466778594698383376
+
+`C(A278807(n+1), A095669(2*(n+2)))+A084434(n+1)`
+-/
+
+namespace A084433.P8466778594698383376
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (A278807 (n + 1)).toNat (A095669 (2 * (n + 2))).toNat : ℤ) + A084434 (n + 1)
+
+end
+
+end A084433.P8466778594698383376
+
+/-! ## A084433.P1845134843755200061
+
+`C(A278807(n+1), A145128(2*(n+2)))+A084434(n+1)`
+-/
+
+namespace A084433.P1845134843755200061
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (A278807 (n + 1)).toNat (A145128 (2 * (n + 2))).toNat : ℤ) + A084434 (n + 1)
+
+end
+
+end A084433.P1845134843755200061
+
+/-! ## A084433.P5277427803184676374
+
+`C(n, A215031(n+1))+A084434(n+1)`
+-/
+
+namespace A084433.P5277427803184676374
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose n (A215031 (n + 1)).toNat : ℤ) + A084434 (n + 1)
+
+end
+
+end A084433.P5277427803184676374
+
+/-! ## A084433.P2410640257786605567
+
+`C(A352978(n+1), A069656(n+5))+A084434(n+1)`
+-/
+
+namespace A084433.P2410640257786605567
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (A352978 (n + 1)).toNat (A069656 (n + 5)).toNat : ℤ) + A084434 (n + 1)
+
+end
+
+end A084433.P2410640257786605567
+
+/-! ## A084433.P8505375716623692338
+
+`C(A365379(n+3), A257199(n+5))+A084434(n+1)`
+-/
+
+namespace A084433.P8505375716623692338
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (A365379 (n + 3)).toNat (A257199 (n + 5)).toNat : ℤ) + A084434 (n + 1)
+
+end
+
+end A084433.P8505375716623692338
+
+/-! ## A084433.P10389121461414982775
+
+`A185013(A180001(n+1))+A084434(n+1)`
+-/
+
+namespace A084433.P10389121461414982775
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185013 (A180001 (n + 1)).toNat + A084434 (n + 1)
+
+end
+
+end A084433.P10389121461414982775
+
+/-! ## A084433.P16768673430928326648
+
+`A115859(A048764(2*(n+2)))+A084434(n+1)`
+-/
+
+namespace A084433.P16768673430928326648
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115859 (A048764 (2 * (n + 2))).toNat + A084434 (n + 1)
+
+end
+
+end A084433.P16768673430928326648
 
 /-!
 # A084434: Numbers whose digit permutations have GCD > 1.

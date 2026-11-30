@@ -5612,6 +5612,27 @@ def P980913225020346130.Spec : Prop :=
 end A287992
 
 /-!
+# A287996: Position of second occurrence of first n terms in A287108.
+
+The programs for A287996, there is no canonical definition to state claims against.
+-/
+
+/-! ## A287996.P16871891524506395777
+
+`A018007(A227177(2*(n+1)))%A177201(3*n+5)`
+-/
+
+namespace A287996.P16871891524506395777
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A018007 (A227177 (2 * (n + 1))).toNat) (A177201 (3 * n + 5))
+
+end
+
+end A287996.P16871891524506395777
+
+/-!
 # A287997: Expansion of 1/((1-x)(1-x^3)(1-x^5) ... (1-x^13)).
 
 The programs for A287997, there is no canonical definition to state claims against.

@@ -9047,6 +9047,42 @@ end
 end A133167.P8164250710881755336
 
 /-!
+# A133169: Transposition classes of Latin trades of size n.
+
+The programs for A133169, there is no canonical definition to state claims against.
+-/
+
+/-! ## A133169.P7470887696209195033
+
+`A133175(A077168(n))`
+-/
+
+namespace A133169.P7470887696209195033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A133175 (A077168 n).toNat
+
+end
+
+end A133169.P7470887696209195033
+
+/-! ## A133169.P11681104247149126569
+
+`A106612(A133175(n+1))`
+-/
+
+namespace A133169.P11681104247149126569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106612 (A133175 (n + 1)).toNat
+
+end
+
+end A133169.P11681104247149126569
+
+/-!
 # A133171: Isotopy classes of Latin trades of size n.
 
 The programs for A133171, there is no canonical definition to state claims against.

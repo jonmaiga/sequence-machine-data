@@ -30,6 +30,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
@@ -58,14 +59,16 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
-import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
+import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
+import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
@@ -302,6 +305,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249211.P9967114377703849980
+
+/-!
+# A249212: T(n,k)=Number of length n+6 0..k arrays with no seven consecutive terms having five times the sum of any two elements equal to two times the sum of the remaining five.
+
+The programs for A249212, there is no canonical definition to state claims against.
+-/
+
+/-! ## A249212.P13802758325551893043
+
+`A249319(∑[C(n, ceil(n/2)+2)!])`
+-/
+
+namespace A249212.P13802758325551893043
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (Nat.choose n (⌈(n : ℚ) / 2⌉ + 2).toNat)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249319 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A249212.P13802758325551893043
 
 /-!
 # A249213: Number of length 1+6 0..n arrays with no seven consecutive terms having five times the sum of any two elements equal to two times the sum of the remaining five.
@@ -3014,6 +3041,57 @@ end
 end A249254.P9190938831731324027
 
 /-!
+# A249255: T(n,k)=Number of length n+6 0..k arrays with every seven consecutive terms having five times the sum of some two elements equal to two times the sum of the remaining five.
+
+The programs for A249255, there is no canonical definition to state claims against.
+-/
+
+/-! ## A249255.P6140021425414690308
+
+`A249256(A004736(n+1)^A322356(n+1))`
+-/
+
+namespace A249255.P6140021425414690308
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A249256 (SequenceMachineLib.roundAway ((A004736 (n + 1) : ℚ) ^ (A322356 (n + 1) : ℤ))).toNat
+
+end
+
+end A249255.P6140021425414690308
+
+/-! ## A249255.P17911666589702391018
+
+`A249256(A004736(n+1))%A156117(n+1)`
+-/
+
+namespace A249255.P17911666589702391018
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A249256 (A004736 (n + 1)).toNat) (A156117 (n + 1))
+
+end
+
+end A249255.P17911666589702391018
+
+/-! ## A249255.P15477172681423423078
+
+`A010873(A087691(n+1))*A249256(A004736(n+1))`
+-/
+
+namespace A249255.P15477172681423423078
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A010873 (A087691 (n + 1)).toNat * A249256 (A004736 (n + 1)).toNat
+
+end
+
+end A249255.P15477172681423423078
+
+/-!
 # A249256: Number of length 1+6 0..n arrays with every seven consecutive terms having five times the sum of some two elements equal to two times the sum of the remaining five.
 
 The programs for A249256, there is no canonical definition to state claims against.
@@ -4045,6 +4123,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A249275.P1536892635090753204
+
+/-!
+# A249277: Denominators of fractions appearing in a generalization of Carleman's inequality.
+
+The programs for A249277, there is no canonical definition to state claims against.
+-/
+
+/-! ## A249277.P6028907817804299093
+
+`A000027(A272109(n)/2^n)`
+-/
+
+namespace A249277.P6028907817804299093
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (SequenceMachineLib.roundAway ((A272109 n : ℚ) / (2 ^ n : ℚ))).toNat
+
+end
+
+end A249277.P6028907817804299093
+
+/-! ## A249277.P13719376423437524159
+
+`A028310(A272109(n)/2^n)`
+-/
+
+namespace A249277.P13719376423437524159
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (SequenceMachineLib.roundAway ((A272109 n : ℚ) / (2 ^ n : ℚ))).toNat
+
+end
+
+end A249277.P13719376423437524159
 
 /-!
 # A249278: Lexicographically earliest permutation of the nonnegative integers such that the parity of the first digit of a(n+1) equals that of a(n)'s last digit.

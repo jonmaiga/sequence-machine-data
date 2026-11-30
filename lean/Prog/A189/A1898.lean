@@ -6650,6 +6650,48 @@ end
 end A189871.P9417839026801703755
 
 /-!
+# A189872: Number of ways to place n nonattacking composite pieces queen + leaper[4,5] on an n X n chessboard.
+
+The programs for A189872, there is no canonical definition to state claims against.
+-/
+
+/-! ## A189872.P10715272238836000864
+
+`A189881(n+1)%p?[floor(2^n+3^(n-1))]`
+-/
+
+namespace A189872.P10715272238836000864
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(2 ^ n : ℚ) + (3 : ℚ) ^ ((n : ℤ) - 1 : ℤ)⌋
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A189881 (n + 1)) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))
+
+end
+
+end A189872.P10715272238836000864
+
+/-! ## A189872.P16026579526923347261
+
+`A189881(∑[A213217(n)])`
+-/
+
+namespace A189872.P16026579526923347261
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A213217 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A189881 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A189872.P16026579526923347261
+
+/-!
 # A189877: Number of ways to place n nonattacking composite pieces queen + rider[2,4] on an n X n chessboard.
 
 The programs for A189877, there is no canonical definition to state claims against.

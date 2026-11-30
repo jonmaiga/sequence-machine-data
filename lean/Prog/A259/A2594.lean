@@ -25,6 +25,7 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
+import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -76,6 +77,7 @@ import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
+import Seq.Opaque.C009
 import Seq.Opaque.C010
 import Seq.Opaque.C011
 import Seq.Opaque.C012
@@ -2038,6 +2040,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A259426.P14674519142974496579
+
+/-!
+# A259429: With a(1) = 1, a(n) is the smallest number not already in the sequence such that the arithmetic mean of two neighboring terms is a cube.
+
+The programs for A259429, there is no canonical definition to state claims against.
+-/
+
+/-! ## A259429.P17675100785152549723
+
+`A126950(A032551(n+2))`
+-/
+
+namespace A259429.P17675100785152549723
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A126950 (A032551 (n + 2)).toNat
+
+end
+
+end A259429.P17675100785152549723
+
+/-! ## A259429.P12618285939058571850
+
+`A126950(n+1)^A015113(ceil(xor(1, n²)/4))`
+-/
+
+namespace A259429.P12618285939058571850
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A126950 (n + 1) : ℚ) ^ (A015113 ⌈(Nat.xor 1 (n ^ 2) : ℚ) / 4⌉.toNat : ℤ)
+
+end
+
+end A259429.P12618285939058571850
+
+/-! ## A259429.P5789823266819031278
+
+`A126950(n+1)/A040688(A007583(n))`
+-/
+
+namespace A259429.P5789823266819031278
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A126950 (n + 1) : ℚ) / (A040688 (A007583 n).toNat : ℚ)
+
+end
+
+end A259429.P5789823266819031278
 
 /-!
 # A259430: a(n) is the arithmetic mean of the first n terms in A073883.
@@ -4762,6 +4815,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A259472.P2282175886353472646
+
+/-!
+# A259475: Array read by antidiagonals: row n gives coefficients of Taylor series expansion of 1/F_{n+1}(t), where F_i(t) is a Fibonacci polynomial defined by F_0=1, F_1=1, F_{i+1} = F_i-t*F_{i-1}.
+
+The programs for A259475, there is no canonical definition to state claims against.
+-/
+
+/-! ## A259475.P17510888320188617073
+
+`A361952(n)%A046002(n+1)`
+-/
+
+namespace A259475.P17510888320188617073
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A361952 n) (A046002 (n + 1))
+
+end
+
+end A259475.P17510888320188617073
+
+/-! ## A259475.P6619465084910376738
+
+`A361952(n)+A000007(A016826(n))`
+-/
+
+namespace A259475.P6619465084910376738
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361952 n + A000007 (A016826 n).toNat
+
+end
+
+end A259475.P6619465084910376738
+
+/-! ## A259475.P17190695796013943678
+
+`A361952(n)+A000007(A322770(n))`
+-/
+
+namespace A259475.P17190695796013943678
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A361952 n + A000007 (A322770 n).toNat
+
+end
+
+end A259475.P17190695796013943678
+
+/-! ## A259475.P13479284076743776866
+
+`A185116(A016802(n))*A361952(n)`
+-/
+
+namespace A259475.P13479284076743776866
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A185116 (A016802 n).toNat * A361952 n
+
+end
+
+end A259475.P13479284076743776866
+
+/-! ## A259475.P2043874306972223095
+
+`A101025(A361950(n))*A361952(n)`
+-/
+
+namespace A259475.P2043874306972223095
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A101025 (A361950 n).toNat * A361952 n
+
+end
+
+end A259475.P2043874306972223095
 
 /-!
 # A259477: Triangle of numbers where T(n,k) is the number of k-dimensional faces on a partially truncated n-dimensional simplex, 0 <= k <= n.

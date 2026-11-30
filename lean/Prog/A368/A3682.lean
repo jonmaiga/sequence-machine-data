@@ -13,6 +13,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
@@ -77,7 +78,6 @@ import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
-import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
 import Seq.Opaque.C008
@@ -4913,6 +4913,30 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A368285.P12910613245921692915
+
+/-!
+# A368286: Expansion of e.g.f. exp(-x) / (1 + 2*log(1 - x)).
+
+The programs for A368286, there is no canonical definition to state claims against.
+-/
+
+/-! ## A368286.P9311390669301698871
+
+`∏{p}[A081216(1+n)², #]`
+-/
+
+namespace A368286.P9311390669301698871
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A081216 (1 + n) ^ 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f1 n).natAbs, p
+
+end
+
+end A368286.P9311390669301698871
 
 /-!
 # A368287: Expansion of e.g.f. exp(-2*x) / (1 + 2*log(1 - x)).

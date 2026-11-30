@@ -28,6 +28,7 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -3855,6 +3856,57 @@ def P12140334946441678544.Spec : Prop :=
   ∀ n, P12140334946441678544.a n = A027022 (n + 1)
 
 end A027022
+
+/-!
+# A027023: Tribonacci array: triangular array T read by rows: T(n,0)=1 for n >= 0, T(n,1) = T(n,2n) = 1 for n >= 1, T(n,2)=1 for n >= 2 and for n >= 3, T(n,k) = T(n-1,k-3) + T(n-1,k-2) + T(n-1,k-1) for 3 <= k <= 2n-1.
+
+The programs for A027023, there is no canonical definition to state claims against.
+-/
+
+/-! ## A027023.P16568720568413759282
+
+`A168056(A027052(n)^A008835(n+1))`
+-/
+
+namespace A027023.P16568720568413759282
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168056 (SequenceMachineLib.roundAway ((A027052 n : ℚ) ^ (A008835 (n + 1) : ℤ))).toNat
+
+end
+
+end A027023.P16568720568413759282
+
+/-! ## A027023.P18016765528275295104
+
+`A168056(A027052(n))%A391796(n+1)`
+-/
+
+namespace A027023.P18016765528275295104
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A168056 (A027052 n).toNat) (A391796 (n + 1))
+
+end
+
+end A027023.P18016765528275295104
+
+/-! ## A027023.P410796813251946005
+
+`A168056(A027052(n)%A334877(n))`
+-/
+
+namespace A027023.P410796813251946005
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A168056 (Int.tmod (A027052 n) (A334877 n)).toNat
+
+end
+
+end A027023.P410796813251946005
 
 /-!
 # A027024: a(n) = T(n,n+2), T given by A027023.

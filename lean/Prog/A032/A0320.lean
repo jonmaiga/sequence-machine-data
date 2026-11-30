@@ -3886,6 +3886,66 @@ end
 end A032041.P7655881651823362475
 
 /-!
+# A032042: Shifts left under "BFJ" (reversible, size, labeled) transform.
+
+The programs for A032042, there is no canonical definition to state claims against.
+-/
+
+/-! ## A032042.P16929399207304116491
+
+`A032056(∑[(1-∑{digits}[n+2, #]+n)²])`
+-/
+
+namespace A032042.P16929399207304116491
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (1 - ((((SequenceMachineLib.digits10 (f2 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) + (n : ℤ)) ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A032056 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A032042.P16929399207304116491
+
+/-! ## A032042.P519942385429409299
+
+`A032056(n+1)^(1-∑{digits}[n+2, #]+n)²`
+-/
+
+namespace A032042.P519942385429409299
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A032056 (n + 1) : ℚ) ^ ((1 - ((((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℕ) : ℤ) + (n : ℤ)) ^ 2 : ℤ)
+
+end
+
+end A032042.P519942385429409299
+
+/-! ## A032042.P17243237514273450547
+
+`A288469(A032056(n+1))`
+-/
+
+namespace A032042.P17243237514273450547
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A288469 (A032056 (n + 1)).toNat
+
+end
+
+end A032042.P17243237514273450547
+
+/-!
 # A032043: "BFK" (reversible, size, unlabeled) transform of 2,2,2,2...
 
 The programs for A032043, there is no canonical definition to state claims against.

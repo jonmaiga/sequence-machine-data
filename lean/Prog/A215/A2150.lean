@@ -2906,6 +2906,72 @@ def P16665162623592760992.Spec : Prop :=
 end A215008
 
 /-!
+# A215009: Numbers which are "easy" to key on a computer numpad.
+
+The programs for A215009, there is no canonical definition to state claims against.
+-/
+
+/-! ## A215009.P11933840543666979649
+
+`A118759(A281943(n+1))`
+-/
+
+namespace A215009.P11933840543666979649
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A281943 (n + 1)).toNat
+
+end
+
+end A215009.P11933840543666979649
+
+/-! ## A215009.P9245991654884973072
+
+`A000196(A281943(n+1)²)`
+-/
+
+namespace A215009.P9245991654884973072
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000196 (A281943 (n + 1) ^ 2).toNat
+
+end
+
+end A215009.P9245991654884973072
+
+/-! ## A215009.P11340006656140194570
+
+`and(A281943(n+1), A359082(n+1))`
+-/
+
+namespace A215009.P11340006656140194570
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A281943 (n + 1)) (A359082 (n + 1))
+
+end
+
+end A215009.P11340006656140194570
+
+/-! ## A215009.P12307453909941799311
+
+`A281943(n+1)%A005231(A068763(n))`
+-/
+
+namespace A215009.P12307453909941799311
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A281943 (n + 1)) (A005231 (A068763 n).toNat)
+
+end
+
+end A215009.P12307453909941799311
+
+/-!
 # A215011: a(n) = least k>0 such that triangular(n) divides Fibonacci(k).
 
 The programs for A215011, there is no canonical definition to state claims against.

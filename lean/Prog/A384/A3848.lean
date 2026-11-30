@@ -68,6 +68,7 @@ import Seq.Opaque.C007
 import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C011
 import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
@@ -1181,6 +1182,42 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A384825.P5514128522033905792
+
+/-!
+# A384826: G.f. A(x) satisfies 1/x^41 = Sum_{n=-oo..+oo} A(x)^n * x^n * (1 - x^n)^(n+12).
+
+The programs for A384826, there is no canonical definition to state claims against.
+-/
+
+/-! ## A384826.P7964653676466278385
+
+`A304529(2*A357226(n))`
+-/
+
+namespace A384826.P7964653676466278385
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304529 (2 * A357226 n).toNat
+
+end
+
+end A384826.P7964653676466278385
+
+/-! ## A384826.P928247668943784925
+
+`A357226(A109485(n)+n)`
+-/
+
+namespace A384826.P928247668943784925
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A357226 (A109485 n + (n : ℤ)).toNat
+
+end
+
+end A384826.P928247668943784925
 
 /-!
 # A384827: G.f. A(x) satisfies -1/x^55 = Sum_{n=-oo..+oo} A(x)^n * x^n * (1 - x^n)^(n+14).

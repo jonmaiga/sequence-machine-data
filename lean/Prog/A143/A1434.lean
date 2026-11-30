@@ -102,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
 set_option linter.unusedSimpArgs false
@@ -2928,6 +2929,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A143426.P13172440877390474985
+
+/-!
+# A143428: a(n)=least prime == -1 mod 6 such that q(n)*(q(n)+a(n))-1 and q(n)*(q(n)+a(n))+1 are twin primes with q(i)=i-th prime == 1 mod 6.
+
+The programs for A143428, there is no canonical definition to state claims against.
+-/
+
+/-! ## A143428.P16386564844371717791
+
+`A082466(A002476(n+1))^A010894(n)!`
+-/
+
+namespace A143428.P16386564844371717791
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082466 (A002476 (n + 1)).toNat ^ Nat.factorial (A010894 (n + 21)).toNat
+
+end
+
+end A143428.P16386564844371717791
+
+/-! ## A143428.P5339365180202126876
+
+`A082466(A002476(n+1)%A245372(n+1))`
+-/
+
+namespace A143428.P5339365180202126876
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082466 (Int.tmod (A002476 (n + 1)) (A245372 (n + 1))).toNat
+
+end
+
+end A143428.P5339365180202126876
+
+/-! ## A143428.P2145463087093791864
+
+`A082466(A002476(n+1))+A000038(A000125(n))`
+-/
+
+namespace A143428.P2145463087093791864
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A082466 (A002476 (n + 1)).toNat + A000038 (A000125 n).toNat
+
+end
+
+end A143428.P2145463087093791864
+
+/-! ## A143428.P17632616372882789597
+
+`A000045(A010894(n)!)*A082466(A002476(n+1))`
+-/
+
+namespace A143428.P17632616372882789597
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000045 (Nat.factorial (A010894 (n + 21)).toNat) * A082466 (A002476 (n + 1)).toNat
+
+end
+
+end A143428.P17632616372882789597
+
+/-! ## A143428.P10542828312819913649
+
+`A082466(A002476(n+1))%A130058(n+5)`
+-/
+
+namespace A143428.P10542828312819913649
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A082466 (A002476 (n + 1)).toNat) (A130058 (n + 5))
+
+end
+
+end A143428.P10542828312819913649
 
 /-!
 # A143429: Least a(n) prime == 1 mod 6 such that q(n)*(q(n)+a(n))-1 is prime with q(i)=i-th prime == -1 mod 6.
@@ -6371,6 +6453,87 @@ def P7542152434077016785.Spec : Prop :=
 end A143452
 
 /-!
+# A143453: Square array A(n,k) of numbers of length n ternary words with at least k 0-digits between any other digits (n,k >= 0), read by antidiagonals.
+
+The programs for A143453, there is no canonical definition to state claims against.
+-/
+
+/-! ## A143453.P9184469896132997434
+
+`A064988(A141539(n))+A000007(A125892(n+1))`
+-/
+
+namespace A143453.P9184469896132997434
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064988 (A141539 n).toNat + A000007 (A125892 (n + 1)).toNat
+
+end
+
+end A143453.P9184469896132997434
+
+/-! ## A143453.P18034838547039313538
+
+`A064988(A141539(n))+A000007(A204991(n+1))`
+-/
+
+namespace A143453.P18034838547039313538
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A064988 (A141539 n).toNat + A000007 (A204991 (n + 1)).toNat
+
+end
+
+end A143453.P18034838547039313538
+
+/-! ## A143453.P7485880000883948318
+
+`A001222(A117387(n))*A064988(A141539(n))`
+-/
+
+namespace A143453.P7485880000883948318
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001222 (A117387 n).toNat * A064988 (A141539 n).toNat
+
+end
+
+end A143453.P7485880000883948318
+
+/-! ## A143453.P362039666532891660
+
+`A064988(A141539(n))^A001221(A000079(n))`
+-/
+
+namespace A143453.P362039666532891660
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A064988 (A141539 n).toNat : ℚ) ^ (A001221 (A000079 n).toNat : ℤ)
+
+end
+
+end A143453.P362039666532891660
+
+/-! ## A143453.P17239749612381817812
+
+`A064988(A141539(n))%A000040(A002445(n))`
+-/
+
+namespace A143453.P17239749612381817812
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A064988 (A141539 n).toNat) (A000040 (A002445 n).toNat)
+
+end
+
+end A143453.P17239749612381817812
+
+/-!
 # A143454: Expansion of 1/(x^k*(1 - x - 3*x^(k+1))) for k=3.
 
 The programs for A143454, the canonical program `A143454.P6317735602270532277` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A143454 has offset 0).
@@ -8636,6 +8799,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A143474.P1137792640950054513
+
+/-!
+# A143476: Denominator of the coefficient of z^(2n) in the Stirling-like asymptotic expansion of the hyperfactorial function A002109.
+
+The programs for A143476, there is no canonical definition to state claims against.
+-/
+
+/-! ## A143476.P11319917628745934708
+
+`gcd(A318711(n²), A318711(n))`
+-/
+
+namespace A143476.P11319917628745934708
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A318711 (n ^ 2)) (A318711 n)
+
+end
+
+end A143476.P11319917628745934708
 
 /-!
 # A143477: Kolakoski Fan.

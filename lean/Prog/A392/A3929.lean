@@ -55,6 +55,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -885,6 +886,42 @@ end
 end A392915.P4133330581765484559
 
 /-!
+# A392916: Expansion of e.g.f. 1/(1 + LambertW(-x*log(1-x)^2)).
+
+The programs for A392916, there is no canonical definition to state claims against.
+-/
+
+/-! ## A392916.P11185442506628283336
+
+`A392830(A306360(n+1)-1)`
+-/
+
+namespace A392916.P11185442506628283336
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392830 (A306360 (n + 1) - 1).toNat
+
+end
+
+end A392916.P11185442506628283336
+
+/-! ## A392916.P12345447399304663058
+
+`A392830(n)+A000007(A301737(n))`
+-/
+
+namespace A392916.P12345447399304663058
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A392830 n + A000007 (A301737 n).toNat
+
+end
+
+end A392916.P12345447399304663058
+
+/-!
 # A392918: Expansion of e.g.f. -LambertW(x*log(1-x)^3).
 
 The programs for A392918, there is no canonical definition to state claims against.
@@ -1349,7 +1386,7 @@ end A392924.P11335309740836984159
 /-!
 # A392926: Numbers that are neither squarefree nor squareful, with at least 1 repeated exponent of prime power factors.
 
-The programs for A392926, the canonical program `A392926.P589853381726803686` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392926 has offset 1).
+The programs for A392926, the canonical program `A392926.P589853381726803686` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392926 has offset 1).
 
 The definition of A392926 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9864 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1358,7 +1395,7 @@ The definition of A392926 is `conjectured`: the Lean definition is a formula tha
 
 `filter[A392288(1+n), A389905(#)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B008.C001`.
 -/
 
 namespace A392926

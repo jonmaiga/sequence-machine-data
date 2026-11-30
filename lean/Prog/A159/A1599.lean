@@ -133,6 +133,42 @@ end
 end A159900.P15841342954579822911
 
 /-!
+# A159901: Concatenation of the first n squarefree numbers A005117.
+
+The programs for A159901, there is no canonical definition to state claims against.
+-/
+
+/-! ## A159901.P3954244197517108416
+
+`A000027(A262574(n+1))`
+-/
+
+namespace A159901.P3954244197517108416
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A262574 (n + 1)).toNat
+
+end
+
+end A159901.P3954244197517108416
+
+/-! ## A159901.P1644957386932726999
+
+`A262574(A062934(n+1)+1)`
+-/
+
+namespace A159901.P1644957386932726999
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A262574 (A062934 (n + 1) + 1).toNat
+
+end
+
+end A159901.P1644957386932726999
+
+/-!
 # A159902: Concatenation of the first n terms of A144338.
 
 The programs for A159902, there is no canonical definition to state claims against.

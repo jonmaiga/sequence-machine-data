@@ -7018,6 +7018,176 @@ end
 end A338572.P11400569588420422069
 
 /-!
+# A338573: Array read by ascending antidiagonals: T(m,n) (m, n >= 1) is the minimum number of unit resistors needed to produce resistance m/n.
+
+The programs for A338573, there is no canonical definition to state claims against.
+-/
+
+/-! ## A338573.P4971733832380693126
+
+`A113881(n+1)%14`
+-/
+
+namespace A338573.P4971733832380693126
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A113881 (n + 1)) 14
+
+end
+
+end A338573.P4971733832380693126
+
+/-! ## A338573.P2535617993841116545
+
+`A113881((n+1)^ceil(n/98))`
+-/
+
+namespace A338573.P2535617993841116545
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113881 (SequenceMachineLib.roundAway ((n + 1 : ℚ) ^ (⌈(n : ℚ) / 98⌉ : ℤ))).toNat
+
+end
+
+end A338573.P2535617993841116545
+
+/-! ## A338573.P15695220736256210782
+
+`and(79, A113881(∑[char[∑[n]]]²-n))`
+-/
+
+namespace A338573.P15695220736256210782
+noncomputable section
+
+def f3 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f3 j
+
+open Classical in
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  if ∃ j, f2 j = n then 1 else 0
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land 79 (A113881 ((∑ j ∈ Finset.range (n + 1), f1 j) ^ 2 - n))
+
+end
+
+end A338573.P15695220736256210782
+
+/-! ## A338573.P2375841431258990282
+
+`A002377(A113881(n+1))`
+-/
+
+namespace A338573.P2375841431258990282
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002377 (A113881 (n + 1)).toNat
+
+end
+
+end A338573.P2375841431258990282
+
+/-! ## A338573.P3021880310175461161
+
+`A067080(A113881(1+n))`
+-/
+
+namespace A338573.P3021880310175461161
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067080 (A113881 (1 + n)).toNat
+
+end
+
+end A338573.P3021880310175461161
+
+/-! ## A338573.P9145313583760494551
+
+`A029730(A113881(n+1)+1)`
+-/
+
+namespace A338573.P9145313583760494551
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A029730 (A113881 (n + 1) + 1).toNat
+
+end
+
+end A338573.P9145313583760494551
+
+/-! ## A338573.P4554812882518623144
+
+`A106039(A113881(n+1)+1)`
+-/
+
+namespace A338573.P4554812882518623144
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106039 (A113881 (n + 1) + 1).toNat
+
+end
+
+end A338573.P4554812882518623144
+
+/-! ## A338573.P2539273024679795936
+
+`gcd(A113881(n+1), A320824(n))`
+-/
+
+namespace A338573.P2539273024679795936
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A113881 (n + 1)) (A320824 n)
+
+end
+
+end A338573.P2539273024679795936
+
+/-! ## A338573.P9527123152768926425
+
+`A113881(n+1)+char[A113857(n)]`
+-/
+
+namespace A338573.P9527123152768926425
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113857 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A113881 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A338573.P9527123152768926425
+
+/-! ## A338573.P4373474549936393376
+
+`and(A113881(n+1), A166118(n+1))`
+-/
+
+namespace A338573.P4373474549936393376
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A113881 (n + 1)) (A166118 (n + 1))
+
+end
+
+end A338573.P4373474549936393376
+
+/-!
 # A338575: Number of even permutations on n letters that have a root.
 
 The programs for A338575, there is no canonical definition to state claims against.
@@ -8020,6 +8190,105 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A338585.P82703117864479929
+
+/-!
+# A338587: Numerators of resistance values < 1 ohm that can be obtained from a network of exactly 7 one-ohm resistors, but not from any network with fewer than 7 one-ohm resistors. Denominators are in A338597.
+
+The programs for A338587, there is no canonical definition to state claims against.
+-/
+
+/-! ## A338587.P14557313783815413428
+
+`A338580(n+1)%20`
+-/
+
+namespace A338587.P14557313783815413428
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A338580 (n + 1)) 20
+
+end
+
+end A338587.P14557313783815413428
+
+/-! ## A338587.P10158190469866996773
+
+`A338580(n*floor(n/30)!+1)`
+-/
+
+namespace A338587.P10158190469866996773
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A338580 (n * Nat.factorial ⌊(n : ℚ) / 30⌋.toNat + 1)
+
+end
+
+end A338587.P10158190469866996773
+
+/-! ## A338587.P9605255505905055682
+
+`A004441(A338580(n+1))`
+-/
+
+namespace A338587.P9605255505905055682
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A004441 (A338580 (n + 1)).toNat
+
+end
+
+end A338587.P9605255505905055682
+
+/-! ## A338587.P16450697356856269596
+
+`A000041(C(n, 64))*A338580(n+1)`
+-/
+
+namespace A338587.P16450697356856269596
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000041 (Nat.choose n 64) * A338580 (n + 1)
+
+end
+
+end A338587.P16450697356856269596
+
+/-! ## A338587.P3287325672555181923
+
+`lcm(A008683(∏{e}[n²+2, #]), A338580(n+1))`
+-/
+
+namespace A338587.P3287325672555181923
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2 + 2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A008683 (∏ p ∈ Nat.primeFactors (f1 n), Nat.factorization (f1 n) p)) (A338580 (n + 1))
+
+end
+
+end A338587.P3287325672555181923
+
+/-! ## A338587.P1571856697362929837
+
+`A007318(a(A001221(n)))*A338580(n+1)` with `a(0)=1`
+-/
+
+namespace A338587.P1571856697362929837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
+  A007318 (a (A001221 n).toNat).toNat * A338580 (n + 1)
+
+end
+
+end A338587.P1571856697362929837
 
 /-!
 # A338588: a(n)/A002939(n+1) is the Kirchhoff index of the disjoint union of two complete graphs each on n and n+1 vertices with the empty graph on n+1 vertices.

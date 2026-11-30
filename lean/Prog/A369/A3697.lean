@@ -10,6 +10,7 @@ import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -17,6 +18,7 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C027
 import Seq.B000.C031
 import Seq.B000.C035
 import Seq.B000.C036
@@ -1853,6 +1855,87 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1] fun n a =>
 end
 
 end A369727.P6263198465479263667
+
+/-!
+# A369728: Maximal coefficient of (1 - x) * (1 - x^4) * (1 - x^9) * ... * (1 - x^(n^2)).
+
+The programs for A369728, there is no canonical definition to state claims against.
+-/
+
+/-! ## A369728.P9805852471580592192
+
+`A369986(n)%A358730(n+2)`
+-/
+
+namespace A369728.P9805852471580592192
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A369986 n) (A358730 (n + 2))
+
+end
+
+end A369728.P9805852471580592192
+
+/-! ## A369728.P7560658904092985431
+
+`A369986(n)+A000007(A030032(n))`
+-/
+
+namespace A369728.P7560658904092985431
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369986 n + A000007 (A030032 n).toNat
+
+end
+
+end A369728.P7560658904092985431
+
+/-! ## A369728.P9304161320839690233
+
+`A369986(n)+A186681(A000383(n))`
+-/
+
+namespace A369728.P9304161320839690233
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369986 n + A186681 (A000383 n).toNat
+
+end
+
+end A369728.P9304161320839690233
+
+/-! ## A369728.P13661776602580893463
+
+`A369986(n)+A369965(A074048(n))`
+-/
+
+namespace A369728.P13661776602580893463
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369986 n + A369965 (A074048 n).toNat
+
+end
+
+end A369728.P13661776602580893463
+
+/-! ## A369728.P719935569690251563
+
+`A158388(A003242(n))*A369986(n)`
+-/
+
+namespace A369728.P719935569690251563
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A158388 (A003242 n).toNat * A369986 n
+
+end
+
+end A369728.P719935569690251563
 
 /-!
 # A369729: Number of solutions to +- 1 +- 3 +- 5 +- 7 +- ... +- (4*n-3) = 1.
@@ -5100,6 +5183,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A369762.P3774703165327274979
+
+/-!
+# A369764: Maximal coefficient of (1 - x) * (1 - x^8) * (1 - x^27) * ... * (1 - x^(n^3)).
+
+The programs for A369764, there is no canonical definition to state claims against.
+-/
+
+/-! ## A369764.P10188220001656838994
+
+`A122079(A369987(n))`
+-/
+
+namespace A369764.P10188220001656838994
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A122079 (A369987 n).toNat
+
+end
+
+end A369764.P10188220001656838994
+
+/-! ## A369764.P11118819734757122004
+
+`A369987(n)+A000007(A160235(n))`
+-/
+
+namespace A369764.P11118819734757122004
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369987 n + A000007 (A160235 n).toNat
+
+end
+
+end A369764.P11118819734757122004
+
+/-! ## A369764.P5057302655238857118
+
+`A369987(n)+A000007(A189560(n))`
+-/
+
+namespace A369764.P5057302655238857118
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369987 n + A000007 (A189560 n).toNat
+
+end
+
+end A369764.P5057302655238857118
+
+/-! ## A369764.P17958524020705762470
+
+`A369987(n)+A000007(A369728(2*n))`
+-/
+
+namespace A369764.P17958524020705762470
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369987 n + A000007 (A369728 (2 * n)).toNat
+
+end
+
+end A369764.P17958524020705762470
+
+/-! ## A369764.P915730640599104477
+
+`A369987(n)+A000007(A369986(2*n+1))`
+-/
+
+namespace A369764.P915730640599104477
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A369987 n + A000007 (A369986 (2 * n + 1)).toNat
+
+end
+
+end A369764.P915730640599104477
 
 /-!
 # A369765: Maximal coefficient of (1 + x) * (1 + x^2) * (1 + x^3) * (1 + x^5) * ... * (1 + x^prime(n-1)).

@@ -9283,6 +9283,92 @@ end
 end A071359.P1785234381874422480
 
 /-!
+# A071360: Smallest n-digit prime with strictly decreasing digits.
+
+The programs for A071360, there is no canonical definition to state claims against.
+-/
+
+/-! ## A071360.P12419145793719899654
+
+`or(n*(1-char[∏{p}[n, #]]), A108491(n+1))`
+-/
+
+namespace A071360.P12419145793719899654
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∏ p ∈ Nat.primeFactors (f2 n), p
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor ((n : ℤ) * (1 - ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ))) (A108491 (n + 1))
+
+end
+
+end A071360.P12419145793719899654
+
+/-! ## A071360.P16141533145585840555
+
+`A108491(A209638(n))`
+-/
+
+namespace A071360.P16141533145585840555
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A108491 (A209638 n).toNat
+
+end
+
+end A071360.P16141533145585840555
+
+/-!
+# A071362: Smallest n-digit prime with strictly increasing digits.
+
+The programs for A071362, there is no canonical definition to state claims against.
+-/
+
+/-! ## A071362.P10112911737125700881
+
+`A108471(n+1)+char[8]`
+-/
+
+namespace A071362.P10112911737125700881
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  8
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A108471 (n + 1) + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A071362.P10112911737125700881
+
+/-! ## A071362.P12092975136123872017
+
+`A108471(gcd((n+1)/and(n+1, -(n+1)), ∑{p}[n+1, (n+1)/#])+n)`
+-/
+
+namespace A071362.P12092975136123872017
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A108471 (Int.gcd (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (Int.land (n + 1 : ℤ) (-(n + 1 : ℤ)) : ℚ))) (SequenceMachineLib.roundAway (∑ p ∈ Nat.primeFactors (f1 n), (n + 1 : ℚ) / (p : ℚ))) + n)
+
+end
+
+end A071362.P12092975136123872017
+
+/-!
 # A071364: Smallest number with same sequence of exponents in canonical prime factorization as n.
 
 The programs for A071364, there is no canonical definition to state claims against.

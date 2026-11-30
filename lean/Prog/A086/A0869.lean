@@ -87,6 +87,7 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -17202,6 +17203,27 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A086995.P10398788317804130695
+
+/-!
+# A086996: Decimal expansion of e (A001113) written in base 2.
+
+The programs for A086996, there is no canonical definition to state claims against.
+-/
+
+/-! ## A086996.P5521270165901378551
+
+`A007088(A073212(n)-A000796(n))`
+-/
+
+namespace A086996.P5521270165901378551
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A007088 (A073212 n - A000796 (n + 1)).toNat
+
+end
+
+end A086996.P5521270165901378551
 
 /-!
 # A086997: Number of 1's in binary representation of n-th decimal digit in expansion of e.

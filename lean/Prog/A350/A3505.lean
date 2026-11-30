@@ -7201,6 +7201,151 @@ def P15362793342760885388.Spec : Prop :=
 end A350595
 
 /-!
+# A350597: Irregular triangle read by rows in which row n lists the partial sums of shell numbers and respective number of electrons for all occupied shells of the n-th element of the periodic table of the elements where electron configurations are ordered according to Madelung's rule.
+
+The programs for A350597, there is no canonical definition to state claims against.
+-/
+
+/-! ## A350597.P10505292101513837921
+
+`A335105(n+1)%26`
+-/
+
+namespace A350597.P10505292101513837921
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A335105 (n + 1)) 26
+
+end
+
+end A350597.P10505292101513837921
+
+/-! ## A350597.P14252580551165090467
+
+`A008684(A335105(n+1))`
+-/
+
+namespace A350597.P14252580551165090467
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008684 (A335105 (n + 1)).toNat
+
+end
+
+end A350597.P14252580551165090467
+
+/-! ## A350597.P14419495979510671490
+
+`A335105(A118759(n+1))`
+-/
+
+namespace A350597.P14419495979510671490
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335105 (A118759 (n + 1)).toNat
+
+end
+
+end A350597.P14419495979510671490
+
+/-! ## A350597.P10605228044548638232
+
+`A002837(A335105(n+1)+1)`
+-/
+
+namespace A350597.P10605228044548638232
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002837 (A335105 (n + 1) + 1).toNat
+
+end
+
+end A350597.P10605228044548638232
+
+/-! ## A350597.P17941623282733110804
+
+`A335105(n+1)^A178334(n)`
+-/
+
+namespace A350597.P17941623282733110804
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A335105 (n + 1) : ℚ) ^ (A178334 n : ℤ)
+
+end
+
+end A350597.P17941623282733110804
+
+/-! ## A350597.P711388731952262274
+
+`or(A025439(n), A335105(n+1))`
+-/
+
+namespace A350597.P711388731952262274
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A025439 n) (A335105 (n + 1))
+
+end
+
+end A350597.P711388731952262274
+
+/-! ## A350597.P9871889926180368821
+
+`or(A015899(n)², A335105(n+1))`
+-/
+
+namespace A350597.P9871889926180368821
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A015899 n ^ 2) (A335105 (n + 1))
+
+end
+
+end A350597.P9871889926180368821
+
+/-! ## A350597.P4818502589230074991
+
+`A335105(n+1)+char[A017510(n)]`
+-/
+
+namespace A350597.P4818502589230074991
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A017510 n
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A335105 (n + 1) + ((if ∃ j, f1 j = (n : ℤ) then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A350597.P4818502589230074991
+
+/-! ## A350597.P7549168168216959982
+
+`A335105(n+1)^A000045(ceil(n/98))`
+-/
+
+namespace A350597.P7549168168216959982
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A335105 (n + 1) : ℚ) ^ (A000045 ⌈(n : ℚ) / 98⌉.toNat : ℤ)
+
+end
+
+end A350597.P7549168168216959982
+
+/-!
 # A350599: Number of ways to partition the set of vertices of a convex n-gon into non-intersecting directed polygons.
 
 The programs for A350599, there is no canonical definition to state claims against.

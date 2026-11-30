@@ -24,12 +24,14 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C049
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -49,7 +51,9 @@ import Seq.B004.C001
 import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -75,7 +79,6 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
-import SequenceMachineLib.Triangle
 
 /-!
 # A028600: Expansion of (theta_3(z)*theta_3(8z)+theta_2(z)*theta_2(8z))^4.
@@ -673,6 +676,90 @@ end
 end A028606.P9201230068151871129
 
 /-!
+# A028607: Expansion of (theta_3(z)*theta_3(10z)+theta_2(z)*theta_2(10z))^3.
+
+The programs for A028607, there is no canonical definition to state claims against.
+-/
+
+/-! ## A028607.P6902536988328995084
+
+`A028615(A120634(n))%Δ[A163342(n)]`
+-/
+
+namespace A028607.P6902536988328995084
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A163342 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028615 (A120634 n).toNat) (f1 (n + 1) - f1 n)
+
+end
+
+end A028607.P6902536988328995084
+
+/-! ## A028607.P9209210337059682667
+
+`A028615(A120634(n)%A163342(n+1))`
+-/
+
+namespace A028607.P9209210337059682667
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028615 (Int.tmod (A120634 n) (A163342 (n + 1))).toNat
+
+end
+
+end A028607.P9209210337059682667
+
+/-! ## A028607.P5776790406360852272
+
+`A028615(A120634(n))+A000007(A017979(n))`
+-/
+
+namespace A028607.P5776790406360852272
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028615 (A120634 n).toNat + A000007 (A017979 n).toNat
+
+end
+
+end A028607.P5776790406360852272
+
+/-! ## A028607.P13675955414021779934
+
+`A028615(A120634(n))+A000007(A304942(n))`
+-/
+
+namespace A028607.P13675955414021779934
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028615 (A120634 n).toNat + A000007 (A304942 n).toNat
+
+end
+
+end A028607.P13675955414021779934
+
+/-! ## A028607.P9604800919819818257
+
+`A009194(A214878(n))*A028615(A120634(n))`
+-/
+
+namespace A028607.P9604800919819818257
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A009194 (A214878 n).toNat * A028615 (A120634 n).toNat
+
+end
+
+end A028607.P9604800919819818257
+
+/-!
 # A028608: Expansion of (theta_3(z)*theta_3(10z)+theta_2(z)*theta_2(10z))^4.
 
 The programs for A028608, there is no canonical definition to state claims against.
@@ -1082,6 +1169,87 @@ end
 end A028614.P1447145349727890091
 
 /-!
+# A028615: Expansion of (theta_3(z)*theta_3(12z)+theta_2(z)*theta_2(12z))^3.
+
+The programs for A028615, there is no canonical definition to state claims against.
+-/
+
+/-! ## A028615.P15760259142459505960
+
+`A028639(A120634(n)%A028755(n+1))`
+-/
+
+namespace A028615.P15760259142459505960
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028639 (Int.tmod (A120634 n) (A028755 (n + 1))).toNat
+
+end
+
+end A028615.P15760259142459505960
+
+/-! ## A028615.P13382671171958377191
+
+`A028639(A120634(n))%A177804(n+1)`
+-/
+
+namespace A028615.P13382671171958377191
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028639 (A120634 n).toNat) (A177804 (n + 1))
+
+end
+
+end A028615.P13382671171958377191
+
+/-! ## A028615.P17435189008457705724
+
+`A000034(A195321(n))*A028639(A120634(n))`
+-/
+
+namespace A028615.P17435189008457705724
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A195321 n).toNat * A028639 (A120634 n).toNat
+
+end
+
+end A028615.P17435189008457705724
+
+/-! ## A028615.P8179083237824211227
+
+`A028623(A159966(n))/A006519(A383355(n))`
+-/
+
+namespace A028615.P8179083237824211227
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A028623 (A159966 n).toNat : ℚ) / (A006519 (A383355 n).toNat : ℚ)
+
+end
+
+end A028615.P8179083237824211227
+
+/-! ## A028615.P5045612695157266063
+
+`A028623(A159966(n))%A000040(A020695(n))`
+-/
+
+namespace A028615.P5045612695157266063
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028623 (A159966 n).toNat) (A000040 (A020695 n).toNat)
+
+end
+
+end A028615.P5045612695157266063
+
+/-!
 # A028616: Expansion of (theta_3(z)*theta_3(12z)+theta_2(z)*theta_2(12z))^4.
 
 The programs for A028616, there is no canonical definition to state claims against.
@@ -1408,6 +1576,135 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028622.P16328510255856651385
+
+/-!
+# A028623: Expansion of (theta_3(z)*theta_3(14z)+theta_2(z)*theta_2(14z))^3.
+
+The programs for A028623, there is no canonical definition to state claims against.
+-/
+
+/-! ## A028623.P5055012040901162636
+
+`A028631(A120634(n)%p?[A008177(n)])`
+-/
+
+namespace A028623.P5055012040901162636
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A008177 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028631 (Int.tmod (A120634 n) (f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n))).toNat
+
+end
+
+end A028623.P5055012040901162636
+
+/-! ## A028623.P14492320039014036714
+
+`A028631(A120634(n))+A000007(A028330(n))`
+-/
+
+namespace A028623.P14492320039014036714
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028631 (A120634 n).toNat + A000007 (A028330 n).toNat
+
+end
+
+end A028623.P14492320039014036714
+
+/-! ## A028623.P15458719608426553685
+
+`A000034(A342274(n))*A028631(A120634(n))`
+-/
+
+namespace A028623.P15458719608426553685
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000034 (A342274 n).toNat * A028631 (A120634 n).toNat
+
+end
+
+end A028623.P15458719608426553685
+
+/-! ## A028623.P4550399402599972343
+
+`A028631(A120634(n))*A091258(A027862(n+1))`
+-/
+
+namespace A028623.P4550399402599972343
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028631 (A120634 n).toNat * A091258 (A027862 (n + 1)).toNat
+
+end
+
+end A028623.P4550399402599972343
+
+/-! ## A028623.P17265279778143185857
+
+`A028631(A120634(n))*A056226(A056212(n+1))`
+-/
+
+namespace A028623.P17265279778143185857
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028631 (A120634 n).toNat * A056226 (A056212 (n + 1)).toNat
+
+end
+
+end A028623.P17265279778143185857
+
+/-! ## A028623.P2321583080799077464
+
+`A001221(A160494(n+1))*A028631(A120634(n))`
+-/
+
+namespace A028623.P2321583080799077464
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A160494 (n + 1)).toNat * A028631 (A120634 n).toNat
+
+end
+
+end A028623.P2321583080799077464
+
+/-! ## A028623.P17277488356039306054
+
+`A028631(A120634(n))+A007814(A153377(n+1))`
+-/
+
+namespace A028623.P17277488356039306054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028631 (A120634 n).toNat + A007814 (A153377 (n + 1)).toNat
+
+end
+
+end A028623.P17277488356039306054
+
+/-! ## A028623.P13531761241659562849
+
+`A028631(A120634(n))^A060044(A038500(n+1))²`
+-/
+
+namespace A028623.P13531761241659562849
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A028631 (A120634 n).toNat : ℚ) ^ (A060044 (A038500 (n + 1)).toNat ^ 2 : ℤ)
+
+end
+
+end A028623.P13531761241659562849
 
 /-!
 # A028624: Expansion of (theta_3(z)*theta_3(14z)+theta_2(z)*theta_2(14z))^4.
@@ -2321,23 +2618,29 @@ end A028640.P10686873979283627470
 /-!
 # A028641: Expansion of theta_3(q) * theta_3(q^19) + theta_2(q) * theta_2(q^19) in powers of q.
 
-The programs for A028641, there is no canonical definition to state claims against.
+The programs for A028641, the canonical program `A028641.P1682886195086187544` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028641 has offset 0).
+
+The definition of A028641 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A028641.P1682886195086187544
 
 `gcd(2, T(n-1,k+1))*A035171(n)` with `a(0)=1`
+
+The canonical program, it is in `Seq.B007.C000`.
 -/
 
-namespace A028641.P1682886195086187544
-noncomputable section
+namespace A028641
 
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  (Int.gcd 2 (SequenceMachineLib.triUpRight a n) : ℤ) * A035171 n
+/-- `gcd(2, T(n-1,k+1))*A035171(n)` -/
+def P1682886195086187544.Spec : Prop :=
+  ∀ n, P1682886195086187544.a n = A028641 n
 
-end
+theorem P1682886195086187544.correct : P1682886195086187544.Spec := by
+  intro n
+  simp only [A028641]
 
-end A028641.P1682886195086187544
+end A028641
 
 /-! ## A028641.P13791089646457567183
 
@@ -2354,6 +2657,14 @@ end
 
 end A028641.P13791089646457567183
 
+namespace A028641
+
+/-- `A022073(n)%A040342(n)` -/
+def P13791089646457567183.Spec : Prop :=
+  ∀ n, P13791089646457567183.a n = A028641 n
+
+end A028641
+
 /-! ## A028641.P13670610726119059802
 
 `A033731(4*n)`
@@ -2368,6 +2679,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028641.P13670610726119059802
+
+namespace A028641
+
+/-- `A033731(4*n)` -/
+def P13670610726119059802.Spec : Prop :=
+  ∀ n, P13670610726119059802.a n = A028641 n
+
+end A028641
 
 /-! ## A028641.P3004228978900354309
 
@@ -2384,6 +2703,14 @@ end
 
 end A028641.P3004228978900354309
 
+namespace A028641
+
+/-- `A033731(A008574(n))-A000007(n)` -/
+def P3004228978900354309.Spec : Prop :=
+  ∀ n, P3004228978900354309.a n = A028641 n
+
+end A028641
+
 /-! ## A028641.P7785348088343723983
 
 `A035171(A008574(n))*A040000(n)`
@@ -2398,6 +2725,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028641.P7785348088343723983
+
+namespace A028641
+
+/-- `A035171(A008574(n))*A040000(n)` -/
+def P7785348088343723983.Spec : Prop :=
+  ∀ n, P7785348088343723983.a n = A028641 n
+
+end A028641
 
 /-! ## A028641.P4724023172134024475
 
@@ -2414,6 +2749,14 @@ end
 
 end A028641.P4724023172134024475
 
+namespace A028641
+
+/-- `A035171(A008574(n))*A036453(n+1)` -/
+def P4724023172134024475.Spec : Prop :=
+  ∀ n, P4724023172134024475.a n = A028641 n
+
+end A028641
+
 /-! ## A028641.P10476125986019987777
 
 `A033731(A008574(n)+A000007(n))+A000007(n)`
@@ -2429,53 +2772,67 @@ end
 
 end A028641.P10476125986019987777
 
+namespace A028641
+
+/-- `A033731(A008574(n)+A000007(n))+A000007(n)` -/
+def P10476125986019987777.Spec : Prop :=
+  ∀ n, P10476125986019987777.a n = A028641 n
+
+end A028641
+
 /-!
 # A028642: Expansion of (theta_3(z)*theta_3(19z) + theta_2(z)*theta_2(19z))^2.
 
-The programs for A028642, there is no canonical definition to state claims against.
+The programs for A028642, the canonical program `A028642.P10872637354643920535` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028642 has offset 0).
+
+The definition of A028642 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1024 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A028642.P10872637354643920535
 
 `∑{#}[n, A028641(#)*A028641(n-#)]`
+
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
-namespace A028642.P10872637354643920535
-noncomputable section
+namespace A028642
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
+/-- `∑{#}[n, A028641(#)*A028641(n-#)]` -/
+def P10872637354643920535.Spec : Prop :=
+  ∀ n, P10872637354643920535.a n = A028642 n
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), A028641 k * A028641 (n - k)
+theorem P10872637354643920535.correct : P10872637354643920535.Spec := by
+  intro n
+  simp only [A028642]
 
-end
-
-end A028642.P10872637354643920535
+end A028642
 
 /-!
 # A028644: Expansion of (theta_3(z)*theta_3(19z) + theta_2(z)*theta_2(19z))^4.
 
-The programs for A028644, there is no canonical definition to state claims against.
+The programs for A028644, the canonical program `A028644.P14001608310389930881` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028644 has offset 0).
+
+The definition of A028644 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1024 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A028644.P14001608310389930881
 
 `∑{#}[n, A028642(#)*A028642(n-#)]`
+
+The canonical program, it is in `Seq.B009.C000`.
 -/
 
-namespace A028644.P14001608310389930881
-noncomputable section
+namespace A028644
 
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
+/-- `∑{#}[n, A028642(#)*A028642(n-#)]` -/
+def P14001608310389930881.Spec : Prop :=
+  ∀ n, P14001608310389930881.a n = A028644 n
 
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ k ∈ Finset.range (f1 n + 1), A028642 k * A028642 (n - k)
+theorem P14001608310389930881.correct : P14001608310389930881.Spec := by
+  intro n
+  simp only [A028644]
 
-end
-
-end A028644.P14001608310389930881
+end A028644
 
 /-! ## A028644.P18179250919569612918
 
@@ -2491,6 +2848,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028644.P18179250919569612918
+
+namespace A028644
+
+/-- `A195208(A009858(n+1))` -/
+def P18179250919569612918.Spec : Prop :=
+  ∀ n, P18179250919569612918.a n = A028644 n
+
+end A028644
 
 /-! ## A028644.P5817007159458022852
 
@@ -2512,6 +2877,14 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028644.P5817007159458022852
+
+namespace A028644
+
+/-- `A000118(lt[A236932(n), 13])` -/
+def P5817007159458022852.Spec : Prop :=
+  ∀ n, P5817007159458022852.a n = A028644 n
+
+end A028644
 
 /-!
 # A028645: Expansion of (theta_3(z)*theta_3(20z)+theta_2(z)*theta_2(20z)).
@@ -2827,6 +3200,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A028650.P9219853008552831039
+
+/-!
+# A028651: Expansion of (theta_3(z)*theta_3(21z)+theta_2(z)*theta_2(21z))^3.
+
+The programs for A028651, there is no canonical definition to state claims against.
+-/
+
+/-! ## A028651.P11600170988487989824
+
+`A028655(A014601(n)+A010894(2*n+1))`
+-/
+
+namespace A028651.P11600170988487989824
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028655 (A014601 n + A010894 (2 * n + 1 + 21)).toNat
+
+end
+
+end A028651.P11600170988487989824
+
+/-! ## A028651.P16679261594203243569
+
+`A028647(A042948(n)+A010894(2*n+1))`
+-/
+
+namespace A028651.P16679261594203243569
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028647 (A042948 n + A010894 (2 * n + 1 + 21)).toNat
+
+end
+
+end A028651.P16679261594203243569
+
+/-! ## A028651.P2495296399397147618
+
+`A028655(A014601(n))%A000203(A120937(n))`
+-/
+
+namespace A028651.P2495296399397147618
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A028655 (A014601 n).toNat) (A000203 (A120937 n).toNat)
+
+end
+
+end A028651.P2495296399397147618
 
 /-!
 # A028652: Expansion of (theta_3(z)*theta_3(21z)+theta_2(z)*theta_2(21z))^4.

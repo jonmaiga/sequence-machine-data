@@ -18,6 +18,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
@@ -63,6 +64,7 @@ import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
 import Seq.B004.C001
@@ -1028,6 +1030,84 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A347818.P15409933022731936331
+
+/-!
+# A347819: Minimal elements for the base-10 representations of the primes greater than 10.
+
+The programs for A347819, there is no canonical definition to state claims against.
+-/
+
+/-! ## A347819.P13298951320013390955
+
+`p?[or(A016210(n), A108871(n+1))]`
+-/
+
+namespace A347819.P13298951320013390955
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A016210 n) (A108871 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A347819.P13298951320013390955
+
+/-! ## A347819.P9290911476576171741
+
+`p?[or(A025426(n), A108871(n+1))]`
+-/
+
+namespace A347819.P9290911476576171741
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A025426 n) (A108871 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A347819.P9290911476576171741
+
+/-! ## A347819.P7766831919787260129
+
+`p?[or(A102677(n), A108871(n+1))]`
+-/
+
+namespace A347819.P7766831919787260129
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A102677 n) (A108871 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A347819.P7766831919787260129
+
+/-! ## A347819.P10058472721830052683
+
+`p?[or(A108871(n+1), A293162(n))]`
+-/
+
+namespace A347819.P10058472721830052683
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.lor (A108871 (n + 1)) (A293162 n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A347819.P10058472721830052683
 
 /-!
 # A347823: Triangle read by rows: T(n,k) = (n+k+1)*binomial(n,k), 0 <= k <= n.
@@ -8342,6 +8422,45 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A347878.P15717433708364923228
+
+/-!
+# A347879: The nearest common ancestor of n and sigma(n) in the Doudna tree (A005940).
+
+The programs for A347879, there is no canonical definition to state claims against.
+-/
+
+/-! ## A347879.P9970779445556600760
+
+`A053438(A347380(n+1))^Δ[A077342(n+1)]`
+-/
+
+namespace A347879.P9970779445556600760
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A077342 (n + 1)
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A053438 (A347380 (n + 1)).toNat : ℚ) ^ (f1 (n + 1) - f1 n : ℤ)
+
+end
+
+end A347879.P9970779445556600760
+
+/-! ## A347879.P2731860745574729128
+
+`A053438(A347380(n+1))^A001221(A000079(n))`
+-/
+
+namespace A347879.P2731860745574729128
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A053438 (A347380 (n + 1)).toNat : ℚ) ^ (A001221 (A000079 n).toNat : ℤ)
+
+end
+
+end A347879.P2731860745574729128
 
 /-!
 # A347880: Numbers k such that A342926(k) is a multiple of 3.

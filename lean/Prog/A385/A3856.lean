@@ -49,6 +49,7 @@ import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
+import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
@@ -1599,6 +1600,66 @@ def P10637871430907468520.Spec : Prop :=
   ∀ n, P10637871430907468520.a n = A385623 n
 
 end A385623
+
+/-!
+# A385624: Antidiagonal sums of the array defined in A385623.
+
+The programs for A385624, there is no canonical definition to state claims against.
+-/
+
+/-! ## A385624.P6403302238968023337
+
+`∑[A136613(n)%A398971(n+1)]`
+-/
+
+namespace A385624.P6403302238968023337
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A136613 n) (A398971 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A385624.P6403302238968023337
+
+/-! ## A385624.P2468607667942628931
+
+`∑[A151878(A114614(n+1))+A136613(n)]`
+-/
+
+namespace A385624.P2468607667942628931
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A151878 (A114614 (n + 1)).toNat + A136613 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A385624.P2468607667942628931
+
+/-! ## A385624.P2771677971208151220
+
+`∑[A136613(n)%A330309(n+1)]`
+-/
+
+namespace A385624.P2771677971208151220
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A136613 n) (A330309 (n + 1))
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A385624.P2771677971208151220
 
 /-!
 # A385625: Sum of the divisors d of n with an odd number of primes not exceeding d.

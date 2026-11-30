@@ -72,6 +72,7 @@ import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
+import Seq.Opaque.C004
 import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
@@ -86,7 +87,6 @@ import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C018
-import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
@@ -767,6 +767,48 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A207014.P6173846609891587809
+
+/-!
+# A207015: T(n,k)=Number of nXk 0..2 arrays avoiding the patterns z z+1 z or z z-1 z in any row or column.
+
+The programs for A207015, there is no canonical definition to state claims against.
+-/
+
+/-! ## A207015.P11866064321106664687
+
+`A207228(A084193(∑[n]))`
+-/
+
+namespace A207015.P11866064321106664687
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207228 (A084193 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A207015.P11866064321106664687
+
+/-! ## A207015.P16405063569232715853
+
+`A207235(A177878(∑[n]))`
+-/
+
+namespace A207015.P16405063569232715853
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A207235 (A177878 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A207015.P16405063569232715853
 
 /-!
 # A207016: a(1) = 3 , for n > 1 a(n) is the least number greater than a(n-1) such that the Hamming distance D(a(n-1),a(n)) = 3.

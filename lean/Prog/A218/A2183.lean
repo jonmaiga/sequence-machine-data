@@ -5671,6 +5671,27 @@ end
 end A218378.P7621441321246424417
 
 /-!
+# A218379: Number of partitions of n into pentagonal parts.
+
+The programs for A218379, there is no canonical definition to state claims against.
+-/
+
+/-! ## A218379.P18065075403748174480
+
+`A325358(A335520(3*n+5)+A057355(n))`
+-/
+
+namespace A218379.P18065075403748174480
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325358 (A335520 (3 * n + 5) + A057355 n).toNat
+
+end
+
+end A218379.P18065075403748174480
+
+/-!
 # A218380: Number of partitions of n into distinct pentagonal parts.
 
 The programs for A218380, there is no canonical definition to state claims against.

@@ -100,7 +100,6 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 
@@ -1843,6 +1842,60 @@ def P11513808191788555167.Spec : Prop :=
   ∀ n, P11513808191788555167.a n = A226917 (n + 2)
 
 end A226917
+
+/-!
+# A226919: Asymptotic number of completely symmetric polynomials of degree n up to momentum conservation in the limit as the number of particles increases.
+
+The programs for A226919, there is no canonical definition to state claims against.
+-/
+
+/-! ## A226919.P2042779967515105718
+
+`A307316(∑{digits}[n, #])`
+-/
+
+namespace A226919.P2042779967515105718
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A307316 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A226919.P2042779967515105718
+
+/-! ## A226919.P14948586680703589811
+
+`A307316(n)%350`
+-/
+
+namespace A226919.P14948586680703589811
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A307316 n) 350
+
+end
+
+end A226919.P14948586680703589811
+
+/-! ## A226919.P11630688863014035272
+
+`A106608(A307316(n))`
+-/
+
+namespace A226919.P11630688863014035272
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A106608 (A307316 n).toNat
+
+end
+
+end A226919.P11630688863014035272
 
 /-!
 # A226920: Array read by antidiagonals: T(n,k) = number of completely symmetric polynomials of degree k up to momentum conservation for n particles (n >= 4, k >= 0).

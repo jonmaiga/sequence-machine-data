@@ -11269,6 +11269,60 @@ end
 end A065750.P4228372153010872366
 
 /-!
+# A065751: Numbers whose decimal representations consist of nested and /or concatenated ordered pairs 0-9, 1-8, 2-7, 3-6 and 4-5.
+
+The programs for A065751, there is no canonical definition to state claims against.
+-/
+
+/-! ## A065751.P7902765852973595325
+
+`A284811(A098892(n+1))+A000038(A092647(n+3))`
+-/
+
+namespace A065751.P7902765852973595325
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284811 (A098892 (n + 1)).toNat + A000038 (A092647 (n + 3)).toNat
+
+end
+
+end A065751.P7902765852973595325
+
+/-! ## A065751.P16180534231397357394
+
+`A284811(A098892(n+1))+A000038(A174073(n))`
+-/
+
+namespace A065751.P16180534231397357394
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284811 (A098892 (n + 1)).toNat + A000038 (A174073 n).toNat
+
+end
+
+end A065751.P16180534231397357394
+
+/-! ## A065751.P4543079843512709208
+
+`A284811(∑[A267338(n+1)!])`
+-/
+
+namespace A065751.P4543079843512709208
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Nat.factorial (A267338 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A284811 (∑ j ∈ Finset.range (n + 1), f1 j)
+
+end
+
+end A065751.P4543079843512709208
+
+/-!
 # A065753: Second column of A065747.
 
 The programs for A065753, there is no canonical definition to state claims against.

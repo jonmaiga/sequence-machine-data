@@ -1471,6 +1471,42 @@ def P5332591218437986072.Spec : Prop :=
 end A356529
 
 /-!
+# A356530: Expansion of e.g.f. Product_{k>0} 1/(1 - (k * x)^k)^(1/k^k).
+
+The programs for A356530, there is no canonical definition to state claims against.
+-/
+
+/-! ## A356530.P4012391609691413729
+
+`A028310(A356560(n))`
+-/
+
+namespace A356530.P4012391609691413729
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (A356560 n).toNat
+
+end
+
+end A356530.P4012391609691413729
+
+/-! ## A356530.P7657137835446839869
+
+`A002322(A356560(n)+1)`
+-/
+
+namespace A356530.P7657137835446839869
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A002322 (A356560 n + 1).toNat
+
+end
+
+end A356530.P7657137835446839869
+
+/-!
 # A356531: Primes p == 1 (mod 23) which are norms of elements in the 23rd cyclotomic field.
 
 The programs for A356531, there is no canonical definition to state claims against.

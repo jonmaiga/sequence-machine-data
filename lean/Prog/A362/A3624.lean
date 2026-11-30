@@ -5341,6 +5341,150 @@ end
 end A362470.P9764096089505260314
 
 /-!
+# A362471: a(n) is the smallest number of 1's used in expressing n as a calculation containing only decimal repunits and operators +, -, * and /.
+
+The programs for A362471, there is no canonical definition to state claims against.
+-/
+
+/-! ## A362471.P16778928455962547397
+
+`A362626(C(A350723(n+1), 7)+n+1)`
+-/
+
+namespace A362471.P16778928455962547397
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362626 (Nat.choose (A350723 (n + 1)).toNat 7 + (n + 1))
+
+end
+
+end A362471.P16778928455962547397
+
+/-! ## A362471.P16947264636036180799
+
+`A362626(1+n)+A000007(A051890(n))`
+-/
+
+namespace A362471.P16947264636036180799
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362626 (1 + n) + A000007 (A051890 n).toNat
+
+end
+
+end A362471.P16947264636036180799
+
+/-! ## A362471.P11698714290797283996
+
+`A362626(1+n)%A085104(A008000(n))`
+-/
+
+namespace A362471.P11698714290797283996
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A362626 (1 + n)) (A085104 (A008000 n).toNat)
+
+end
+
+end A362471.P11698714290797283996
+
+/-! ## A362471.P10546622727416189185
+
+`A362626(n+1)+A010815(A272409(n+2))`
+-/
+
+namespace A362471.P10546622727416189185
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362626 (n + 1) + A010815 (A272409 (n + 2)).toNat
+
+end
+
+end A362471.P10546622727416189185
+
+/-! ## A362471.P8632048668759501389
+
+`A362626(n+1)+A343023(A033428(n+2))`
+-/
+
+namespace A362471.P8632048668759501389
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362626 (n + 1) + A343023 (A033428 (n + 2)).toNat
+
+end
+
+end A362471.P8632048668759501389
+
+/-! ## A362471.P15000414422700756496
+
+`A362626(n+1)+A000122(A112796(n+3))`
+-/
+
+namespace A362471.P15000414422700756496
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362626 (n + 1) + A000122 (A112796 (n + 3)).toNat
+
+end
+
+end A362471.P15000414422700756496
+
+/-! ## A362471.P5128894687367447405
+
+`A030597(A349983(n+1))*A362626(n+1)`
+-/
+
+namespace A362471.P5128894687367447405
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A030597 (A349983 (n + 1)).toNat * A362626 (n + 1)
+
+end
+
+end A362471.P5128894687367447405
+
+/-! ## A362471.P4147020274593395558
+
+`A362626(n+1)+A000007(∑[4*n]+1)`
+-/
+
+namespace A362471.P4147020274593395558
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  4 * n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362626 (n + 1) + A000007 (∑ j ∈ Finset.range (n + 1), f1 j + 1)
+
+end
+
+end A362471.P4147020274593395558
+
+/-! ## A362471.P3471714341027248868
+
+`A362626(n+1)+A260728(A005893(n))`
+-/
+
+namespace A362471.P3471714341027248868
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A362626 (n + 1) + A260728 (A005893 n).toNat
+
+end
+
+end A362471.P3471714341027248868
+
+/-!
 # A362472: E.g.f. satisfies A(x) = exp(x + x^3 * A(x)^3).
 
 The programs for A362472, the canonical program `A362472.P14975881390132369165` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362472 has offset 0).

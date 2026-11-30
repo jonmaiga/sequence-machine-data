@@ -99,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Seq.Opaque.C024
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4734,6 +4735,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A238653.P17227766073112705923
+
+/-!
+# A238654: T(n,k)=Number of (n+2)X(k+2) 0..1 arrays with no element equal to all horizontal neighbors or equal to all vertical neighbors, and new values 0..1 introduced in row major order.
+
+The programs for A238654, there is no canonical definition to state claims against.
+-/
+
+/-! ## A238654.P13025567585844209586
+
+`(A207808(n+1)/2)%A097271(3*n+4)`
+-/
+
+namespace A238654.P13025567585844209586
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway ((A207808 (n + 1) : ℚ) / 2)) (A097271 (3 * n + 4))
+
+end
+
+end A238654.P13025567585844209586
+
+/-! ## A238654.P445808666043669838
+
+`A207808(n+1)/A001227(A001632(n+1))`
+-/
+
+namespace A238654.P445808666043669838
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A207808 (n + 1) : ℚ) / (A001227 (A001632 (n + 1)).toNat : ℚ)
+
+end
+
+end A238654.P445808666043669838
+
+/-! ## A238654.P7733869077781311525
+
+`A207808(n+1)/A000005(A006794(n+1))`
+-/
+
+namespace A238654.P7733869077781311525
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A207808 (n + 1) : ℚ) / (A000005 (A006794 (n + 1)).toNat : ℚ)
+
+end
+
+end A238654.P7733869077781311525
+
+/-! ## A238654.P1322371395386362254
+
+`A207808(n+1)/A001227(A069246(n+1))`
+-/
+
+namespace A238654.P1322371395386362254
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A207808 (n + 1) : ℚ) / (A001227 (A069246 (n + 1)).toNat : ℚ)
+
+end
+
+end A238654.P1322371395386362254
+
+/-! ## A238654.P7736873421490353995
+
+`A207808(n+1)/A020639(A291804(n+1))`
+-/
+
+namespace A238654.P7736873421490353995
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A207808 (n + 1) : ℚ) / (A020639 (A291804 (n + 1)).toNat : ℚ)
+
+end
+
+end A238654.P7736873421490353995
 
 /-!
 # A238658: Number of partitions of n having population standard deviation < 2.

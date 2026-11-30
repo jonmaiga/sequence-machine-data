@@ -5726,6 +5726,42 @@ end
 end A241184.P5727160548273756968
 
 /-!
+# A241185: Triangle read by rows: T(n,k) (0 <= k <= n) arises from the star algorithm for the "Just"- or J-version of the n-coin group testing game.
+
+The programs for A241185, there is no canonical definition to state claims against.
+-/
+
+/-! ## A241185.P472035813991733915
+
+`A222819(A239849(n+1)%A279901(n+1))`
+-/
+
+namespace A241185.P472035813991733915
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A222819 (Int.tmod (A239849 (n + 1)) (A279901 (n + 1))).toNat
+
+end
+
+end A241185.P472035813991733915
+
+/-! ## A241185.P9998293075209522611
+
+`A222819(A239849(n+1))%A360667(3*n+1)`
+-/
+
+namespace A241185.P9998293075209522611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A222819 (A239849 (n + 1)).toNat) (A360667 (3 * n + 1))
+
+end
+
+end A241185.P9998293075209522611
+
+/-!
 # A241187: Triangle read by rows: T(n,k) (0 <= k <= n) = denominator of Integral_{x=0..n} binomial(x,k).
 
 The programs for A241187, there is no canonical definition to state claims against.

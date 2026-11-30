@@ -7,12 +7,14 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
+import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -24,6 +26,7 @@ import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
+import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
@@ -696,6 +699,312 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A385921.P18189196045425562137
+
+/-!
+# A385925: a(n) = denominator q of the fraction p/q that minimizes |m/n - p/q | with m/n != p/q, where p is 1 or prime, q is prime, q < n, and m ranges from 1 to n - 1, with this rule to ensure uniqueness: if for given n there is more than one minimizing triple (m, p, q), then choose the least such m, then least q, then least p.
+
+The programs for A385925, there is no canonical definition to state claims against.
+-/
+
+/-! ## A385925.P11724744619151203261
+
+`and(A107392(n), A394354(n+3))`
+-/
+
+namespace A385925.P11724744619151203261
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A107392 n) (A394354 (n + 3))
+
+end
+
+end A385925.P11724744619151203261
+
+/-! ## A385925.P10362624784748709589
+
+`and(A107464(n), A394354(n+3))`
+-/
+
+namespace A385925.P10362624784748709589
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A107464 n) (A394354 (n + 3))
+
+end
+
+end A385925.P10362624784748709589
+
+/-! ## A385925.P16559467768030405458
+
+`A394354(n+3)%A005567(n)`
+-/
+
+namespace A385925.P16559467768030405458
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394354 (n + 3)) (A005567 n)
+
+end
+
+end A385925.P16559467768030405458
+
+/-! ## A385925.P16925834931201605377
+
+`and(A107953(n), A394354(n+3))`
+-/
+
+namespace A385925.P16925834931201605377
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A107953 n) (A394354 (n + 3))
+
+end
+
+end A385925.P16925834931201605377
+
+/-! ## A385925.P5624542910631832554
+
+`and(A107954(n), A394354(n+3))`
+-/
+
+namespace A385925.P5624542910631832554
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A107954 n) (A394354 (n + 3))
+
+end
+
+end A385925.P5624542910631832554
+
+/-! ## A385925.P15253902025846836904
+
+`and(A107955(n), A394354(n+3))`
+-/
+
+namespace A385925.P15253902025846836904
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A107955 n) (A394354 (n + 3))
+
+end
+
+end A385925.P15253902025846836904
+
+/-! ## A385925.P8826569115607492843
+
+`A071321(36*A394354(n+3))`
+-/
+
+namespace A385925.P8826569115607492843
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A071321 (36 * A394354 (n + 3)).toNat
+
+end
+
+end A385925.P8826569115607492843
+
+/-! ## A385925.P7721914506683869949
+
+`gcd(A245678(n+3), A394354(n+3))`
+-/
+
+namespace A385925.P7721914506683869949
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A245678 (n + 3)) (A394354 (n + 3))
+
+end
+
+end A385925.P7721914506683869949
+
+/-! ## A385925.P2681409179648914489
+
+`A060067(A394354(n+3))`
+-/
+
+namespace A385925.P2681409179648914489
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A060067 (A394354 (n + 3)).toNat
+
+end
+
+end A385925.P2681409179648914489
+
+/-! ## A385925.P4414806220120632413
+
+`A394354(n+3)%A001550(n)`
+-/
+
+namespace A385925.P4414806220120632413
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394354 (n + 3)) (A001550 n)
+
+end
+
+end A385925.P4414806220120632413
+
+/-! ## A385925.P9831543499870461178
+
+`and(A164291(n+2), A394354(n+3))`
+-/
+
+namespace A385925.P9831543499870461178
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A164291 (n + 2)) (A394354 (n + 3))
+
+end
+
+end A385925.P9831543499870461178
+
+/-! ## A385925.P17487394850551176200
+
+`and(A130567(n+1), A394354(n+3))`
+-/
+
+namespace A385925.P17487394850551176200
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A130567 (n + 1)) (A394354 (n + 3))
+
+end
+
+end A385925.P17487394850551176200
+
+/-! ## A385925.P1782293861219437118
+
+`and(A198693(n), A394354(n+3))`
+-/
+
+namespace A385925.P1782293861219437118
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A198693 n) (A394354 (n + 3))
+
+end
+
+end A385925.P1782293861219437118
+
+/-! ## A385925.P13330491326251800715
+
+`and(A281482(n), A394354(n+3))`
+-/
+
+namespace A385925.P13330491326251800715
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A281482 n) (A394354 (n + 3))
+
+end
+
+end A385925.P13330491326251800715
+
+/-! ## A385925.P15160289955870811549
+
+`and(A093069(n+1), A394354(n+3))`
+-/
+
+namespace A385925.P15160289955870811549
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A093069 (n + 1)) (A394354 (n + 3))
+
+end
+
+end A385925.P15160289955870811549
+
+/-! ## A385925.P11004561319611138303
+
+`and(A093112(n+1), A394354(n+3))`
+-/
+
+namespace A385925.P11004561319611138303
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A093112 (n + 1)) (A394354 (n + 3))
+
+end
+
+end A385925.P11004561319611138303
+
+/-! ## A385925.P6739995331065876075
+
+`and(A198694(n), A394354(n+3))`
+-/
+
+namespace A385925.P6739995331065876075
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A198694 n) (A394354 (n + 3))
+
+end
+
+end A385925.P6739995331065876075
+
+/-! ## A385925.P13620342465164915751
+
+`and(A198695(n), A394354(n+3))`
+-/
+
+namespace A385925.P13620342465164915751
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.land (A198695 n) (A394354 (n + 3))
+
+end
+
+end A385925.P13620342465164915751
+
+/-! ## A385925.P16538135347942422254
+
+`A394354(n+3)%A000917(n)`
+-/
+
+namespace A385925.P16538135347942422254
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A394354 (n + 3)) (A000917 n)
+
+end
+
+end A385925.P16538135347942422254
+
+/-! ## A385925.P7859676267143047181
+
+`A051696(A394354(n+3))`
+-/
+
+namespace A385925.P7859676267143047181
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A051696 (A394354 (n + 3)).toNat
+
+end
+
+end A385925.P7859676267143047181
 
 /-!
 # A385926: a(n) = numerator p of the prime-fraction p/q that most closely approximates m/n as in A385925.

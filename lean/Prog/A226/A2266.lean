@@ -42,6 +42,7 @@ import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
+import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C004
 import Seq.B002.C005
@@ -58,6 +59,7 @@ import Seq.B005.C000
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B008.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -77,6 +79,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -1278,6 +1281,132 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A226624.P16953343953295659746
+
+/-!
+# A226626: Irregular array read by rows. a(n) is the number of odd elements in the primitive Collatz-like 3x-k cycle associated with A226623(n).
+
+The programs for A226626, there is no canonical definition to state claims against.
+-/
+
+/-! ## A226626.P2202346489904033609
+
+`A020915(A226625(n+1))%(A099260(n)+1)²`
+-/
+
+namespace A226626.P2202346489904033609
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A020915 (A226625 (n + 1)).toNat) ((A099260 n + 1) ^ 2)
+
+end
+
+end A226626.P2202346489904033609
+
+/-! ## A226626.P11093510154765848462
+
+`A025439(A123731(n))+A020915(A226625(n+1))`
+-/
+
+namespace A226626.P11093510154765848462
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025439 (A123731 n).toNat + A020915 (A226625 (n + 1)).toNat
+
+end
+
+end A226626.P11093510154765848462
+
+/-! ## A226626.P12226473969798336573
+
+`A020915(A226625(n+1))%A002246(A099260(n))`
+-/
+
+namespace A226626.P12226473969798336573
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A020915 (A226625 (n + 1)).toNat) (A002246 (A099260 n).toNat)
+
+end
+
+end A226626.P12226473969798336573
+
+/-! ## A226626.P4325349652008672562
+
+`A020915(A226625(n+1))*A057427(A303590(n+1))`
+-/
+
+namespace A226626.P4325349652008672562
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020915 (A226625 (n + 1)).toNat * A057427 (A303590 (n + 1)).toNat
+
+end
+
+end A226626.P4325349652008672562
+
+/-! ## A226626.P14471198615471125708
+
+`A020915(A226625(n+1))*A046225(A099260(n)+1-n)`
+-/
+
+namespace A226626.P14471198615471125708
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020915 (A226625 (n + 1)).toNat * A046225 (A099260 n + 1 - (n : ℤ)).toNat
+
+end
+
+end A226626.P14471198615471125708
+
+/-! ## A226626.P5509449519801635923
+
+`(A354370(n+3)*n)%2+A020915(A226625(n+1))`
+-/
+
+namespace A226626.P5509449519801635923
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A354370 (n + 3) * (n : ℤ)) 2 + A020915 (A226625 (n + 1)).toNat
+
+end
+
+end A226626.P5509449519801635923
+
+/-! ## A226626.P18259672231568603328
+
+`A020915(A226625(n+1))+A000038(A242093(n))`
+-/
+
+namespace A226626.P18259672231568603328
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020915 (A226625 (n + 1)).toNat + A000038 (A242093 n).toNat
+
+end
+
+end A226626.P18259672231568603328
+
+/-! ## A226626.P6655212590951198294
+
+`A020915(A226625(n+1))*A211487(A325323(n+2))`
+-/
+
+namespace A226626.P6655212590951198294
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020915 (A226625 (n + 1)).toNat * A211487 (A325323 (n + 2)).toNat
+
+end
+
+end A226626.P6655212590951198294
 
 /-!
 # A226628: Index of the first element of row n of A226623.

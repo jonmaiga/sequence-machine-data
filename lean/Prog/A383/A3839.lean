@@ -2120,6 +2120,42 @@ end
 end A383923.P16171951560643477843
 
 /-!
+# A383924: Primes of the form (m^(p^2) - 1)/(m^p - 1) with a prime p, sorted with respect to the value of m^p.
+
+The programs for A383924, there is no canonical definition to state claims against.
+-/
+
+/-! ## A383924.P10457267355451782302
+
+`A331806(A383923(n+1)^A008284(n+1))`
+-/
+
+namespace A383924.P10457267355451782302
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A331806 (SequenceMachineLib.roundAway ((A383923 (n + 1) : ℚ) ^ (A008284 (n + 1) : ℤ))).toNat
+
+end
+
+end A383924.P10457267355451782302
+
+/-! ## A383924.P6474892137262640518
+
+`A331806(A383923(n+1))%A105656(3*n+4)`
+-/
+
+namespace A383924.P6474892137262640518
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A331806 (A383923 (n + 1)).toNat) (A105656 (3 * n + 4))
+
+end
+
+end A383924.P6474892137262640518
+
+/-!
 # A383925: Primes of the form (m^(p^2) - 1)/(m^p - 1) with prime p and integer m >= 2.
 
 The programs for A383925, there is no canonical definition to state claims against.

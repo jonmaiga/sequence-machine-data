@@ -4,12 +4,14 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
+import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C017
 import Seq.B000.C019
@@ -32,6 +34,7 @@ import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
+import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C010
@@ -45,27 +48,37 @@ import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B003.C000
 import Seq.B003.C002
+import Seq.B003.C004
 import Seq.B003.C005
 import Seq.B004.C000
+import Seq.B004.C001
+import Seq.B004.C003
 import Seq.B005.C000
 import Seq.B005.C001
+import Seq.B006.C001
+import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
+import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C002
 import Seq.Opaque.C003
 import Seq.Opaque.C004
+import Seq.Opaque.C005
 import Seq.Opaque.C006
 import Seq.Opaque.C007
+import Seq.Opaque.C008
 import Seq.Opaque.C009
 import Seq.Opaque.C010
+import Seq.Opaque.C012
 import Seq.Opaque.C013
 import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -850,6 +863,87 @@ end
 end A044209.P9450308016515682966
 
 /-!
+# A044210: Numbers k such that string 2,7 occurs in the base 8 representation of k but not of k-1.
+
+The programs for A044210, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044210.P13974565416402343309
+
+`A044590(n+1)+A000035(A037165(n+1))`
+-/
+
+namespace A044210.P13974565416402343309
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044590 (n + 1) + A000035 (A037165 (n + 1)).toNat
+
+end
+
+end A044210.P13974565416402343309
+
+/-! ## A044210.P8222379821760809534
+
+`A044590(n+1)+A000035(A046020(n+1))`
+-/
+
+namespace A044210.P8222379821760809534
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044590 (n + 1) + A000035 (A046020 (n + 1)).toNat
+
+end
+
+end A044210.P8222379821760809534
+
+/-! ## A044210.P4120846857592711422
+
+`A054977(A001248(n+1))+A044590(n+1)`
+-/
+
+namespace A044210.P4120846857592711422
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A001248 (n + 1)).toNat + A044590 (n + 1)
+
+end
+
+end A044210.P4120846857592711422
+
+/-! ## A044210.P18152506832489215540
+
+`A054977(A092269(n+1))+A044590(n+1)`
+-/
+
+namespace A044210.P18152506832489215540
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A092269 (n + 1)).toNat + A044590 (n + 1)
+
+end
+
+end A044210.P18152506832489215540
+
+/-! ## A044210.P5718445188603407236
+
+`A044590(n+1)+A000035(A306190(n+1))`
+-/
+
+namespace A044210.P5718445188603407236
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044590 (n + 1) + A000035 (A306190 (n + 1)).toNat
+
+end
+
+end A044210.P5718445188603407236
+
+/-!
 # A044211: Numbers n such that string 3,0 occurs in the base 8 representation of n but not of n-1.
 
 The programs for A044211, there is no canonical definition to state claims against.
@@ -1259,6 +1353,87 @@ end
 end A044217.P6232729564395019535
 
 /-!
+# A044218: Numbers k such that string 3,7 occurs in the base 8 representation of k but not of k-1.
+
+The programs for A044218, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044218.P5334982338708653978
+
+`(A044598(n+1)+1)%A096517(n+1)`
+-/
+
+namespace A044218.P5334982338708653978
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A044598 (n + 1) + 1) (A096517 (n + 1))
+
+end
+
+end A044218.P5334982338708653978
+
+/-! ## A044218.P15038948915190804611
+
+`A327939(A300951(n))+A044598(n+1)`
+-/
+
+namespace A044218.P15038948915190804611
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A327939 (A300951 n).toNat + A044598 (n + 1)
+
+end
+
+end A044218.P15038948915190804611
+
+/-! ## A044218.P5177921744206151298
+
+`A044598(n+1)+A001221(A050968(n+1))`
+-/
+
+namespace A044218.P5177921744206151298
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044598 (n + 1) + A001221 (A050968 (n + 1)).toNat
+
+end
+
+end A044218.P5177921744206151298
+
+/-! ## A044218.P17239167497236882378
+
+`A044598(n+1)+A001065(A145049(n+1))`
+-/
+
+namespace A044218.P17239167497236882378
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044598 (n + 1) + A001065 (A145049 (n + 1)).toNat
+
+end
+
+end A044218.P17239167497236882378
+
+/-! ## A044218.P16230800145016271044
+
+`A057979(A298299(n+1))+A044598(n+1)`
+-/
+
+namespace A044218.P16230800145016271044
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057979 (A298299 (n + 1)).toNat + A044598 (n + 1)
+
+end
+
+end A044218.P16230800145016271044
+
+/-!
 # A044219: Numbers n such that string 4,0 occurs in the base 8 representation of n but not of n-1.
 
 The programs for A044219, there is no canonical definition to state claims against.
@@ -1432,6 +1607,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A044221.P14344401910491785797
+
+/-!
+# A044222: Numbers n such that string 4,3 occurs in the base 8 representation of n but not of n-1.
+
+The programs for A044222, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044222.P6662198581175343908
+
+`(A044602(n+1)+1)%A346024(n+1)`
+-/
+
+namespace A044222.P6662198581175343908
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A044602 (n + 1) + 1) (A346024 (n + 1))
+
+end
+
+end A044222.P6662198581175343908
+
+/-! ## A044222.P5991472070853587913
+
+`A044602(n+1)+A007318(A185284(n))`
+-/
+
+namespace A044222.P5991472070853587913
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044602 (n + 1) + A007318 (A185284 n).toNat
+
+end
+
+end A044222.P5991472070853587913
+
+/-! ## A044222.P1855780593370245263
+
+`A044602(n+1)+A001222(A140708(n+1))`
+-/
+
+namespace A044222.P1855780593370245263
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044602 (n + 1) + A001222 (A140708 (n + 1)).toNat
+
+end
+
+end A044222.P1855780593370245263
+
+/-! ## A044222.P859034387592002037
+
+`A044602(n+1)+A001221(A346024(n+1))`
+-/
+
+namespace A044222.P859034387592002037
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044602 (n + 1) + A001221 (A346024 (n + 1)).toNat
+
+end
+
+end A044222.P859034387592002037
+
+/-! ## A044222.P18101417268995342689
+
+`A304465(A098412(2*n+1))+A044602(n+1)`
+-/
+
+namespace A044222.P18101417268995342689
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304465 (A098412 (2 * n + 1)).toNat + A044602 (n + 1)
+
+end
+
+end A044222.P18101417268995342689
 
 /-!
 # A044223: Numbers n such that string 4,4 occurs in the base 8 representation of n but not of n-1.
@@ -1776,6 +2032,87 @@ end
 end A044229.P6318272325470794847
 
 /-!
+# A044230: Numbers n such that string 5,3 occurs in the base 8 representation of n but not of n-1.
+
+The programs for A044230, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044230.P8302217335904602583
+
+`A054977(A091351(n))+A044610(n+1)`
+-/
+
+namespace A044230.P8302217335904602583
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A091351 n).toNat + A044610 (n + 1)
+
+end
+
+end A044230.P8302217335904602583
+
+/-! ## A044230.P17277781628923202763
+
+`A054977(A276076(n))+A044610(n+1)`
+-/
+
+namespace A044230.P17277781628923202763
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A276076 n).toNat + A044610 (n + 1)
+
+end
+
+end A044230.P17277781628923202763
+
+/-! ## A044230.P12041933329193990028
+
+`A044610(n+1)-A057428(A000217(3*n+1))`
+-/
+
+namespace A044230.P12041933329193990028
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044610 (n + 1) - A057428 (A000217 (3 * n + 1)).toNat
+
+end
+
+end A044230.P12041933329193990028
+
+/-! ## A044230.P5481222253067095165
+
+`A057168(A044229(n+1)-1)-A057428(A091351(n))`
+-/
+
+namespace A044230.P5481222253067095165
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057168 (A044229 (n + 1) - 1).toNat - A057428 (A091351 n).toNat
+
+end
+
+end A044230.P5481222253067095165
+
+/-! ## A044230.P6491565531355903587
+
+`A054977(A168659(n+1))+A044610(n+1)`
+-/
+
+namespace A044230.P6491565531355903587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A168659 (n + 1)).toNat + A044610 (n + 1)
+
+end
+
+end A044230.P6491565531355903587
+
+/-!
 # A044231: Numbers n such that string 5,4 occurs in the base 8 representation of n but not of n-1.
 
 The programs for A044231, there is no canonical definition to state claims against.
@@ -1927,6 +2264,102 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A044233.P11492556173487077386
+
+/-!
+# A044234: Numbers n such that string 5,7 occurs in the base 8 representation of n but not of n-1.
+
+The programs for A044234, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044234.P18335841941179449260
+
+`A044614(n+1)-(A114367(n)+1)%2+1`
+-/
+
+namespace A044234.P18335841941179449260
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044614 (n + 1) - Int.tmod (A114367 n + 1) 2 + 1
+
+end
+
+end A044234.P18335841941179449260
+
+/-! ## A044234.P1844839335499975388
+
+`A044614(1+n)+A001222(A114367(n))`
+-/
+
+namespace A044234.P1844839335499975388
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044614 (1 + n) + A001222 (A114367 n).toNat
+
+end
+
+end A044234.P1844839335499975388
+
+/-! ## A044234.P4053118892692957948
+
+`A044614(n+1)+A001222(A141465(n+1))`
+-/
+
+namespace A044234.P4053118892692957948
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044614 (n + 1) + A001222 (A141465 (n + 1)).toNat
+
+end
+
+end A044234.P4053118892692957948
+
+/-! ## A044234.P15594414199997691975
+
+`A044614(n+1)+A001222(A168171(n+1))`
+-/
+
+namespace A044234.P15594414199997691975
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044614 (n + 1) + A001222 (A168171 (n + 1)).toNat
+
+end
+
+end A044234.P15594414199997691975
+
+/-! ## A044234.P2232623312799724833
+
+`A044614(n+1)-A010051(A114367(n)+1)+1`
+-/
+
+namespace A044234.P2232623312799724833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044614 (n + 1) - A010051 (A114367 n + 1).toNat + 1
+
+end
+
+end A044234.P2232623312799724833
+
+/-! ## A044234.P8695702179996212833
+
+`A062157(A070161(n+1))+A044614(n+1)`
+-/
+
+namespace A044234.P8695702179996212833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A062157 (A070161 (n + 1)).toNat + A044614 (n + 1)
+
+end
+
+end A044234.P8695702179996212833
 
 /-!
 # A044235: Numbers n such that string 6,0 occurs in the base 8 representation of n but not of n-1.
@@ -3265,6 +3698,105 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A044257.P844061699764096397
+
+/-!
+# A044258: Numbers n such that string 0,7 occurs in the base 9 representation of n but not of n-1.
+
+The programs for A044258, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044258.P12178044397508204764
+
+`A054977((n+5)²)+A044638(n+1)`
+-/
+
+namespace A044258.P12178044397508204764
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 ((n + 5) ^ 2) + A044638 (n + 1)
+
+end
+
+end A044258.P12178044397508204764
+
+/-! ## A044258.P14340347740376423758
+
+`A074206(A023262(abs(1-n)+1))+A044638(n+1)`
+-/
+
+namespace A044258.P14340347740376423758
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A074206 (A023262 (|1 - (n : ℤ)| + 1).toNat).toNat + A044638 (n + 1)
+
+end
+
+end A044258.P14340347740376423758
+
+/-! ## A044258.P2750662552728136657
+
+`A329888(A074822(abs(1-n)+1))+A044638(n+1)`
+-/
+
+namespace A044258.P2750662552728136657
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A329888 (A074822 (|1 - (n : ℤ)| + 1).toNat).toNat + A044638 (n + 1)
+
+end
+
+end A044258.P2750662552728136657
+
+/-! ## A044258.P617508265556407143
+
+`A304720(A304721(n+1))+A044638(n+1)`
+-/
+
+namespace A044258.P617508265556407143
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A304720 (A304721 (n + 1)).toNat + A044638 (n + 1)
+
+end
+
+end A044258.P617508265556407143
+
+/-! ## A044258.P277114301184789587
+
+`A044638(n+1)-A033999(A224499(n+1))`
+-/
+
+namespace A044258.P277114301184789587
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044638 (n + 1) - A033999 (A224499 (n + 1)).toNat
+
+end
+
+end A044258.P277114301184789587
+
+/-! ## A044258.P4451566232797022885
+
+`A212993(runs[A212993(n)])+A044638(n+1)`
+-/
+
+namespace A044258.P4451566232797022885
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212993 n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A212993 (SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) (n + 1) - SequenceMachineLib.nth (fun j => j = 0 ∨ f1 j ≠ f1 (j - 1)) n) + A044638 (n + 1)
+
+end
+
+end A044258.P4451566232797022885
 
 /-!
 # A044259: Numbers n such that string 0,8 occurs in the base 9 representation of n but not of n-1.
@@ -4608,6 +5140,249 @@ end
 end A044270.P351745986277400784
 
 /-!
+# A044271: Numbers n such that string 2,2 occurs in the base 9 representation of n but not of n-1.
+
+The programs for A044271, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044271.P13190570306887062196
+
+`(A044291(Δ[n²])/2)%A326234(A044291(Δ[n²])/2)`
+-/
+
+namespace A044271.P13190570306887062196
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway ((A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / 2)) (A326234 (SequenceMachineLib.roundAway ((A044291 ((f2 (n + 1) : ℤ) - (f2 n : ℤ)).toNat : ℚ) / 2)).toNat)
+
+end
+
+end A044271.P13190570306887062196
+
+/-! ## A044271.P13778666432946125925
+
+`A044291(Δ[n²])/2*A054024(A112998(n+1))`
+-/
+
+namespace A044271.P13778666432946125925
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / 2 * (A054024 (A112998 (n + 1)).toNat : ℚ)
+
+end
+
+end A044271.P13778666432946125925
+
+/-! ## A044271.P17970926891798128633
+
+`(A044291(Δ[n²])/2)%A249212(n+1)`
+-/
+
+namespace A044271.P17970926891798128633
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (SequenceMachineLib.roundAway ((A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / 2)) (A249212 (n + 1))
+
+end
+
+end A044271.P17970926891798128633
+
+/-! ## A044271.P4521944358223494518
+
+`A000035(A120350(n+3))+A044291(Δ[n²])/2`
+-/
+
+namespace A044271.P4521944358223494518
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000035 (A120350 (n + 3)).toNat : ℚ) + (A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / 2
+
+end
+
+end A044271.P4521944358223494518
+
+/-! ## A044271.P12043727566544938811
+
+`A358842((2*n+3)²)+A044291(Δ[n²])/2`
+-/
+
+namespace A044271.P12043727566544938811
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A358842 ((2 * n + 3) ^ 2) : ℚ) + (A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / 2
+
+end
+
+end A044271.P12043727566544938811
+
+/-! ## A044271.P11325591069047560438
+
+`A044291(Δ[n²])/A088873(A087880(n+1))`
+-/
+
+namespace A044271.P11325591069047560438
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / (A088873 (A087880 (n + 1)).toNat : ℚ)
+
+end
+
+end A044271.P11325591069047560438
+
+/-! ## A044271.P15818029055137784390
+
+`A044291(Δ[n²])/2*A032742(A095073(n+1))`
+-/
+
+namespace A044271.P15818029055137784390
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / 2 * (A032742 (A095073 (n + 1)).toNat : ℚ)
+
+end
+
+end A044271.P15818029055137784390
+
+/-! ## A044271.P15369480333650272369
+
+`A044291(2*n+1)/A035214(∑[n])`
+-/
+
+namespace A044271.P15369480333650272369
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A044291 (2 * n + 1) : ℚ) / (A035214 (∑ j ∈ Finset.range (n + 1), f1 j) : ℚ)
+
+end
+
+end A044271.P15369480333650272369
+
+/-! ## A044271.P8798156043420310068
+
+`A044291(Δ[n²])/A000034(A061068(n+1))`
+-/
+
+namespace A044271.P8798156043420310068
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / (A000034 (A061068 (n + 1)).toNat : ℚ)
+
+end
+
+end A044271.P8798156043420310068
+
+/-! ## A044271.P14926705434681121638
+
+`A028310(A044291(Δ[n²])/2)`
+-/
+
+namespace A044271.P14926705434681121638
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A028310 (SequenceMachineLib.roundAway ((A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / 2)).toNat
+
+end
+
+end A044271.P14926705434681121638
+
+/-! ## A044271.P8674282304917197334
+
+`A044291(Δ[n²])/A020639(A294873(2*(n+1)))`
+-/
+
+namespace A044271.P8674282304917197334
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / (A020639 (A294873 (2 * (n + 1))).toNat : ℚ)
+
+end
+
+end A044271.P8674282304917197334
+
+/-! ## A044271.P13173304910380125191
+
+`A044291(Δ[n²])/A020639(A039720(2*(n+1)))`
+-/
+
+namespace A044271.P13173304910380125191
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / (A020639 (A039720 (2 * (n + 1))).toNat : ℚ)
+
+end
+
+end A044271.P13173304910380125191
+
+/-! ## A044271.P4092558947218445466
+
+`A044291(Δ[n²])/A040001(2*(n+1)²)`
+-/
+
+namespace A044271.P4092558947218445466
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A044291 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat : ℚ) / (A040001 (2 * (n + 1) ^ 2) : ℚ)
+
+end
+
+end A044271.P4092558947218445466
+
+/-!
 # A044272: Numbers k such that string 2,3 occurs in the base 9 representation of k but not of k-1.
 
 The programs for A044272, there is no canonical definition to state claims against.
@@ -4914,6 +5689,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A044275.P15602331752214293875
+
+/-!
+# A044276: Numbers n such that string 2,7 occurs in the base 9 representation of n but not of n-1.
+
+The programs for A044276, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044276.P15364580257648400836
+
+`A044656(n+1)+A097479(n)!`
+-/
+
+namespace A044276.P15364580257648400836
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044656 (n + 1) + (Nat.factorial (A097479 n).toNat : ℤ)
+
+end
+
+end A044276.P15364580257648400836
+
+/-! ## A044276.P17292951493197756937
+
+`A054977(A270613(n+1))+A044656(n+1)`
+-/
+
+namespace A044276.P17292951493197756937
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A270613 (n + 1)).toNat + A044656 (n + 1)
+
+end
+
+end A044276.P17292951493197756937
+
+/-! ## A044276.P8311530090742763790
+
+`A097479(n*A097479(n))+A044656(n+1)`
+-/
+
+namespace A044276.P8311530090742763790
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A097479 ((n : ℤ) * A097479 n).toNat + A044656 (n + 1)
+
+end
+
+end A044276.P8311530090742763790
+
+/-! ## A044276.P11677506831201294980
+
+`A319021(A044275(n+1)-2)+A097479(n)!`
+-/
+
+namespace A044276.P11677506831201294980
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A319021 (A044275 (n + 1) - 2).toNat + (Nat.factorial (A097479 n).toNat : ℤ)
+
+end
+
+end A044276.P11677506831201294980
+
+/-! ## A044276.P16238049350545977828
+
+`A054977(A000070(n))+A044656(n+1)`
+-/
+
+namespace A044276.P16238049350545977828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A054977 (A000070 n).toNat + A044656 (n + 1)
+
+end
+
+end A044276.P16238049350545977828
 
 /-!
 # A044277: Numbers k such that the string 2,8 occurs in the base 9 representation of k but not of k-1.
@@ -5801,6 +6657,87 @@ end
 end A044285.P14988778997116227318
 
 /-!
+# A044286: Numbers k such that the string 3,8 occurs in the base 9 representation of k but not of k-1.
+
+The programs for A044286, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044286.P5097610443118748196
+
+`A044666(n+1)+A042974(A094816(n))`
+-/
+
+namespace A044286.P5097610443118748196
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044666 (n + 1) + A042974 (A094816 n).toNat
+
+end
+
+end A044286.P5097610443118748196
+
+/-! ## A044286.P9119438727775155752
+
+`A044666(n+1)+A007318(A185284(n))`
+-/
+
+namespace A044286.P9119438727775155752
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044666 (n + 1) + A007318 (A185284 n).toNat
+
+end
+
+end A044286.P9119438727775155752
+
+/-! ## A044286.P1434104953358927424
+
+`A044666(n+1)+A001511(A069127(n+1))`
+-/
+
+namespace A044286.P1434104953358927424
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044666 (n + 1) + A001511 (A069127 (n + 1)).toNat
+
+end
+
+end A044286.P1434104953358927424
+
+/-! ## A044286.P15759646665768863609
+
+`A057427(A212360(n+1))+A044666(n+1)`
+-/
+
+namespace A044286.P15759646665768863609
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A212360 (n + 1)).toNat + A044666 (n + 1)
+
+end
+
+end A044286.P15759646665768863609
+
+/-! ## A044286.P7963961459111505428
+
+`A044666(n+1)+A001055(A069802(n+5))`
+-/
+
+namespace A044286.P7963961459111505428
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044666 (n + 1) + A001055 (A069802 (n + 5)).toNat
+
+end
+
+end A044286.P7963961459111505428
+
+/-!
 # A044287: Numbers n such that string 4,0 occurs in the base 9 representation of n but not of n-1.
 
 The programs for A044287, there is no canonical definition to state claims against.
@@ -6160,6 +7097,87 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A044293.P11214091094805047753
+
+/-!
+# A044294: Numbers n such that string 4,7 occurs in the base 9 representation of n but not of n-1.
+
+The programs for A044294, there is no canonical definition to state claims against.
+-/
+
+/-! ## A044294.P12353987771457911650
+
+`(A044674(n+1)+1)%A244074(3*n+4)`
+-/
+
+namespace A044294.P12353987771457911650
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A044674 (n + 1) + 1) (A244074 (3 * n + 4))
+
+end
+
+end A044294.P12353987771457911650
+
+/-! ## A044294.P6869055824868823409
+
+`A049559(A087980(n+1))+A044674(n+1)`
+-/
+
+namespace A044294.P6869055824868823409
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A049559 (A087980 (n + 1)).toNat + A044674 (n + 1)
+
+end
+
+end A044294.P6869055824868823409
+
+/-! ## A044294.P12107113482026716273
+
+`A044674(n+1)+A000035(A185005(n+1))`
+-/
+
+namespace A044294.P12107113482026716273
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044674 (n + 1) + A000035 (A185005 (n + 1)).toNat
+
+end
+
+end A044294.P12107113482026716273
+
+/-! ## A044294.P17063793040978347887
+
+`A044674(n+1)+A000035(A185006(n+1))`
+-/
+
+namespace A044294.P17063793040978347887
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044674 (n + 1) + A000035 (A185006 (n + 1)).toNat
+
+end
+
+end A044294.P17063793040978347887
+
+/-! ## A044294.P10985257889024585828
+
+`A044674(n+1)+A000035(A185007(n+1))`
+-/
+
+namespace A044294.P10985257889024585828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A044674 (n + 1) + A000035 (A185007 (n + 1)).toNat
+
+end
+
+end A044294.P10985257889024585828
 
 /-!
 # A044295: Numbers n such that string 4,8 occurs in the base 9 representation of n but not of n-1.

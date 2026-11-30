@@ -8,7 +8,7 @@ import Seq.B004.C000
 import Seq.B004.C001
 import Seq.B005.C002
 import Seq.Opaque.C001
-import Seq.Opaque.C004
+import Seq.Opaque.C005
 
 /-!
 # A070400: a(n) = 6^n mod 37.

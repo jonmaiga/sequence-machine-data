@@ -7373,6 +7373,42 @@ end
 end A025094.P4675391547812971532
 
 /-!
+# A025095: s(1)t(n) + s(2)t(n-1) + ... + s(k)t(n-k+1), where k = [ n/2 ], s = (Lucas numbers), t = A001950 (upper Wythoff sequence).
+
+The programs for A025095, there is no canonical definition to state claims against.
+-/
+
+/-! ## A025095.P534058772628779276
+
+`A114327(C(A025119(n+1)+1, 2))`
+-/
+
+namespace A025095.P534058772628779276
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A114327 (Nat.choose (A025119 (n + 1) + 1).toNat 2)
+
+end
+
+end A025095.P534058772628779276
+
+/-! ## A025095.P11559954187198069999
+
+`A025119(n+1)*A175851(A091465(n))`
+-/
+
+namespace A025095.P11559954187198069999
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A025119 (n + 1) * A175851 (A091465 n).toNat
+
+end
+
+end A025095.P11559954187198069999
+
+/-!
 # A025096: a(n) = s(1)*t(n) + s(2)*t(n-1) + ... + s(k)*t(n-k+1), where k = floor(n/2), s = A000032, t = A023533.
 
 The programs for A025096, there is no canonical definition to state claims against.

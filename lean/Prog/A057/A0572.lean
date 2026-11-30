@@ -294,6 +294,42 @@ end
 end A057203.P16735974843259360508
 
 /-!
+# A057204: Primes congruent to 1 mod 6 generated recursively. Initial prime is 7. The next term is p(n) = Min_{p is prime; p divides 4Q^2+3; p mod 6 = 1}, where Q is the product of previous entries of the sequence.
+
+The programs for A057204, there is no canonical definition to state claims against.
+-/
+
+/-! ## A057204.P7773141236599846967
+
+`A124988(n+1)%A124989(lcm(2, n+1))`
+-/
+
+namespace A057204.P7773141236599846967
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A124988 (n + 1)) (A124989 (Nat.lcm 2 (n + 1)))
+
+end
+
+end A057204.P7773141236599846967
+
+/-! ## A057204.P3064756897791038933
+
+`A124988(n+1)^A007318(A026021(n))`
+-/
+
+namespace A057204.P3064756897791038933
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A124988 (n + 1) : ℚ) ^ (A007318 (A026021 n).toNat : ℤ)
+
+end
+
+end A057204.P3064756897791038933
+
+/-!
 # A057205: Primes congruent to 3 modulo 4 generated recursively: a(n) = Min_{p, prime; p mod 4 = 3; p|4Q-1}, where Q is the product of all previous terms in the sequence. The initial term is 3.
 
 The programs for A057205, there is no canonical definition to state claims against.
@@ -313,6 +349,45 @@ def a : ℕ → ℤ := SequenceMachineLib.rec [3] fun n a =>
 end
 
 end A057205.P14359138564192681613
+
+/-!
+# A057207: a(1)=5, a(n) is the smallest prime dividing 4*Q^2 + 1 where Q is the product of all previous terms in the sequence.
+
+The programs for A057207, there is no canonical definition to state claims against.
+-/
+
+/-! ## A057207.P16711650316984013106
+
+`A124986(∑[A254414(n)^n])`
+-/
+
+namespace A057207.P16711650316984013106
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A254414 n ^ n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124986 (∑ j ∈ Finset.range (n + 1), f1 j).toNat
+
+end
+
+end A057207.P16711650316984013106
+
+/-! ## A057207.P9941969367274550853
+
+`A001221(A125045(n+1))*A124986(n+1)`
+-/
+
+namespace A057207.P9941969367274550853
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A125045 (n + 1)).toNat * A124986 (n + 1)
+
+end
+
+end A057207.P9941969367274550853
 
 /-!
 # A057209: n!^n *sum_{k=1 to n}[1/k^k].
@@ -4971,6 +5046,57 @@ end
 end A057270.P11900449134360830781
 
 /-!
+# A057271: Triangle T(n,k) of number of digraphs with a source and a sink on n labeled nodes and k arcs, k=0,1,..,n*(n-1).
+
+The programs for A057271, there is no canonical definition to state claims against.
+-/
+
+/-! ## A057271.P11543858718041645478
+
+`ceil(log(cosh(A057275(n+1))))`
+-/
+
+namespace A057271.P11543858718041645478
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈Real.log (Real.cosh (A057275 (n + 1) : ℝ))⌉
+
+end
+
+end A057271.P11543858718041645478
+
+/-! ## A057271.P4456591316063236939
+
+`A089854(A057275(n+1))`
+-/
+
+namespace A057271.P4456591316063236939
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A089854 (A057275 (n + 1)).toNat
+
+end
+
+end A057271.P4456591316063236939
+
+/-! ## A057271.P15815828502333191865
+
+`A057275(A187829(n+1))`
+-/
+
+namespace A057271.P15815828502333191865
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057275 (A187829 (n + 1)).toNat
+
+end
+
+end A057271.P15815828502333191865
+
+/-!
 # A057274: Triangle T(n,k) of the number of digraphs with a source on n labeled nodes with k arcs, k=0..n*(n-1).
 
 The programs for A057274, there is no canonical definition to state claims against.
@@ -5375,6 +5501,27 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 end
 
 end A057284.P2781570512183100623
+
+/-!
+# A057285: Numbers n such that n | 12^n + 11^n + 10^n + 9^n + 8^n + 7^n + 6^n + 5^n + 4^n.
+
+The programs for A057285, there is no canonical definition to state claims against.
+-/
+
+/-! ## A057285.P11406247764036446258
+
+`A057287(A043316(n+1))`
+-/
+
+namespace A057285.P11406247764036446258
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057287 (A043316 (n + 1)).toNat
+
+end
+
+end A057285.P11406247764036446258
 
 /-!
 # A057286: Numbers k such that k | 11^k + 10^k + 9^k + 8^k + 7^k + 6^k + 5^k + 4^k + 3^k.

@@ -97,6 +97,7 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C016
 import Seq.Opaque.C017
+import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
@@ -3938,6 +3939,87 @@ def P6906131798881390811.Spec : Prop :=
 end A351439
 
 /-!
+# A351441: Lexicographically earliest infinite sequence such that a(i) = a(j) => A003557(i) = A003557(j) and A351450(i) = A351450(j) for all i, j >= 1.
+
+The programs for A351441, there is no canonical definition to state claims against.
+-/
+
+/-! ## A351441.P7385340386088258238
+
+`A366294(n+1)%A359693(n+1)`
+-/
+
+namespace A351441.P7385340386088258238
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A366294 (n + 1)) (A359693 (n + 1))
+
+end
+
+end A351441.P7385340386088258238
+
+/-! ## A351441.P16418039204429094500
+
+`A366294(n+1)+A366289(A077552(n))`
+-/
+
+namespace A351441.P16418039204429094500
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366294 (n + 1) + A366289 (A077552 n).toNat
+
+end
+
+end A351441.P16418039204429094500
+
+/-! ## A351441.P4272633241987088364
+
+`A366294(n+1)%A002808(A011782(n))`
+-/
+
+namespace A351441.P4272633241987088364
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A366294 (n + 1)) (A002808 (A011782 n).toNat)
+
+end
+
+end A351441.P4272633241987088364
+
+/-! ## A351441.P1963785223224275036
+
+`A366294(n+1)+A010054(A000285(n+2))`
+-/
+
+namespace A351441.P1963785223224275036
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366294 (n + 1) + A010054 (A000285 (n + 2)).toNat
+
+end
+
+end A351441.P1963785223224275036
+
+/-! ## A351441.P12116233780584065813
+
+`A366294(n+1)+A364988(A201362(n+4))`
+-/
+
+namespace A351441.P12116233780584065813
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366294 (n + 1) + A364988 (A201362 (n + 4)).toNat
+
+end
+
+end A351441.P12116233780584065813
+
+/-!
 # A351442: a(n) = A003958(sigma(n)), where A003958 is multiplicative with a(p^e) = (p-1)^e and sigma is the sum of divisors function.
 
 The programs for A351442, the canonical program `A351442.P14048376927472810043` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A351442 has offset 1).
@@ -6016,6 +6098,12 @@ namespace A351456
 def P14404205943566299103.Spec : Prop :=
   ∀ n, P14404205943566299103.a n = A351456 (n + 1)
 
+theorem P14404205943566299103.correct : P14404205943566299103.Spec := by
+  intro n
+  simp only [A351456, Nat.add_sub_cancel, A351456.P14404205943566299103.a, A351456.P7640681049922300523.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003958, A003958.P196685604458257440.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A339905, A339905.P13500807193007316440.a, A351457, A351457.P4852068756587702856.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A125131, A125131.P14592714030717739392.f1, A125131.P14592714030717739392.a, A120007, A120007.P17212889191585270917.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A061397, A061397.P17730824645895443051.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A351456
 
 /-! ## A351456.P12026428809911355765
@@ -6127,6 +6215,12 @@ namespace A351456
 def P13533468603098659225.Spec : Prop :=
   ∀ n, P13533468603098659225.a n = A351456 (n + 1)
 
+theorem P13533468603098659225.correct : P13533468603098659225.Spec := by
+  intro n
+  simp only [A351456, Nat.add_sub_cancel, A351456.P13533468603098659225.a, A351456.P7640681049922300523.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003958, A003958.P196685604458257440.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A351457, A351457.P4852068756587702856.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A125131, A125131.P14592714030717739392.f1, A125131.P14592714030717739392.a, A339905, A339905.P13500807193007316440.a, A120007, A120007.P17212889191585270917.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A061397, A061397.P17730824645895443051.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A351456
 
 /-! ## A351456.P11013834059721393752
@@ -6149,6 +6243,12 @@ namespace A351456
 /-- `A351445(A003961(n+1))+A339905(n+1)` -/
 def P11013834059721393752.Spec : Prop :=
   ∀ n, P11013834059721393752.a n = A351456 (n + 1)
+
+theorem P11013834059721393752.correct : P11013834059721393752.Spec := by
+  intro n
+  simp only [A351456, Nat.add_sub_cancel, A351456.P11013834059721393752.a, A351456.P7640681049922300523.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003958, A003958.P196685604458257440.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A339905, A339905.P13500807193007316440.a, A351445, A351445.P15142338061005417043.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A125131, A125131.P14592714030717739392.f1, A125131.P14592714030717739392.a, A120007, A120007.P17212889191585270917.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A061397, A061397.P17730824645895443051.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A351456
 
@@ -6803,6 +6903,162 @@ def P6567980017454607956.Spec : Prop :=
   ∀ n, P6567980017454607956.a n = A351460 (n + 1)
 
 end A351460
+
+/-!
+# A351461: Lexicographically earliest infinite sequence such that a(i) = a(j) => A206787(i) = A206787(j) and A336651(i) = A336651(j) for all i, j >= 1.
+
+The programs for A351461, there is no canonical definition to state claims against.
+-/
+
+/-! ## A351461.P4572909696778498901
+
+`A351037(1+n)+A000007(A099627(n))`
+-/
+
+namespace A351461.P4572909696778498901
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A351037 (1 + n) + A000007 (A099627 n).toNat
+
+end
+
+end A351461.P4572909696778498901
+
+/-! ## A351461.P10880261646989103077
+
+`A379971(A027865(n))+A351037(n+1)`
+-/
+
+namespace A351461.P10880261646989103077
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A379971 (A027865 n).toNat + A351037 (n + 1)
+
+end
+
+end A351461.P10880261646989103077
+
+/-! ## A351461.P474229107539736486
+
+`A351037(1+n)%A252532(A016969(n))`
+-/
+
+namespace A351461.P474229107539736486
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A351037 (1 + n)) (A252532 (A016969 n).toNat)
+
+end
+
+end A351461.P474229107539736486
+
+/-! ## A351461.P11256962817614400507
+
+`A001065(A006512(2*(n+1)))*A351037(n+1)`
+-/
+
+namespace A351461.P11256962817614400507
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001065 (A006512 (2 * (n + 1))).toNat * A351037 (n + 1)
+
+end
+
+end A351461.P11256962817614400507
+
+/-! ## A351461.P222632989473606644
+
+`A001221(A240680(3*n+1))*A351037(n+1)`
+-/
+
+namespace A351461.P222632989473606644
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A001221 (A240680 (3 * n + 1)).toNat * A351037 (n + 1)
+
+end
+
+end A351461.P222632989473606644
+
+/-! ## A351461.P5035815678089276177
+
+`A292269(A007522(3*n+4))*A351037(n+1)`
+-/
+
+namespace A351461.P5035815678089276177
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A292269 (A007522 (3 * n + 4)).toNat * A351037 (n + 1)
+
+end
+
+end A351461.P5035815678089276177
+
+/-! ## A351461.P6757922759865594294
+
+`A014577(A000290(n))*A351037(n+1)`
+-/
+
+namespace A351461.P6757922759865594294
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014577 (A000290 n).toNat * A351037 (n + 1)
+
+end
+
+end A351461.P6757922759865594294
+
+/-! ## A351461.P642050854393292042
+
+`A351037(n+1)/A051340(A002061(n))`
+-/
+
+namespace A351461.P642050854393292042
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A351037 (n + 1) : ℚ) / (A051340 (A002061 n).toNat : ℚ)
+
+end
+
+end A351461.P642050854393292042
+
+/-! ## A351461.P3140207136003731746
+
+`A067029(A084758(n+1))*A351037(n+1)`
+-/
+
+namespace A351461.P3140207136003731746
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A067029 (A084758 (n + 1)).toNat * A351037 (n + 1)
+
+end
+
+end A351461.P3140207136003731746
+
+/-! ## A351461.P11179685340676102653
+
+`A351037(n+1)%A301939(n+1)`
+-/
+
+namespace A351461.P11179685340676102653
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A351037 (n + 1)) (A301939 (n + 1))
+
+end
+
+end A351461.P11179685340676102653
 
 /-!
 # A351462: Multiplicative, with a(p^k) = a(p^k-1) + 2 for any k > 0 and p prime.

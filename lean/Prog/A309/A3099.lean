@@ -3044,6 +3044,94 @@ end
 end A309950.P752279119478327327
 
 /-!
+# A309951: Irregular triangular array, read by rows: T(n,k) is the sum of the products of multinomial coefficients (n_1 + n_2 + n_3 + ...)!/(n_1! * n_2! * n_3! * ...) taken k at a time, where (n_1, n_2, n_3, ...) runs over all integer partitions of n (n >= 0, 0 <= k <= A000041(n)).
+
+The programs for A309951, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309951.P11877309556222410299
+
+`A325305(n)+A131575(2^(comp[∑[n]]-n))`
+-/
+
+namespace A309951.P11877309556222410299
+noncomputable section
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A325305 n + A131575 (SequenceMachineLib.roundAway ((2 : ℚ) ^ ((SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ x) n : ℤ) - (n : ℤ) : ℤ))).toNat
+
+end
+
+end A309951.P11877309556222410299
+
+/-! ## A309951.P16713142907260778557
+
+`A325305(n)%A229402(A167499(n))`
+-/
+
+namespace A309951.P16713142907260778557
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A325305 n) (A229402 (A167499 n).toNat)
+
+end
+
+end A309951.P16713142907260778557
+
+/-! ## A309951.P11083599744795332704
+
+`A000265(A060546(n))*A325305(n)`
+-/
+
+namespace A309951.P11083599744795332704
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000265 (A060546 n).toNat * A325305 n
+
+end
+
+end A309951.P11083599744795332704
+
+/-! ## A309951.P4812065681512324260
+
+`A325305(n)^A325305(A244464(n))`
+-/
+
+namespace A309951.P4812065681512324260
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A325305 n : ℚ) ^ (A325305 (A244464 (n + 11)).toNat : ℤ)
+
+end
+
+end A309951.P4812065681512324260
+
+/-! ## A309951.P4614582323316918391
+
+`A325305(n)^A325305(A244454(n+1))`
+-/
+
+namespace A309951.P4614582323316918391
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A325305 n : ℚ) ^ (A325305 (A244454 (n + 1)).toNat : ℤ)
+
+end
+
+end A309951.P4614582323316918391
+
+/-!
 # A309952: XOR contraction of binary representation of n.
 
 The programs for A309952, the canonical program `A309952.P7635460485295262952` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A309952 has offset 0).
@@ -6525,6 +6613,64 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A309984.P667419684167210103
+
+/-!
+# A309985: Maximum determinant of an n X n Latin square.
+
+The programs for A309985, there is no canonical definition to state claims against.
+-/
+
+/-! ## A309985.P8076232021881652168
+
+`A328030(∑{digits}[n, #])`
+-/
+
+namespace A309985.P8076232021881652168
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328030 ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum
+
+end
+
+end A309985.P8076232021881652168
+
+/-! ## A309985.P5523994492428903111
+
+`A328030(n)+char[10]`
+-/
+
+namespace A309985.P5523994492428903111
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  10
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A328030 n + ((if ∃ j, f1 j = n then 1 else 0 : ℕ) : ℤ)
+
+end
+
+end A309985.P5523994492428903111
+
+/-! ## A309985.P13636781742385689088
+
+`A358331(n)+A328030(n)`
+-/
+
+namespace A309985.P13636781742385689088
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A358331 n + A328030 n
+
+end
+
+end A309985.P13636781742385689088
 
 /-!
 # A309986: Convolution of A270913 and A008485.

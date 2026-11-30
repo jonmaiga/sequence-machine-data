@@ -9159,3 +9159,39 @@ end
 
 end A239298.P13315357544123267521
 
+/-!
+# A239299: Number of words of length n over the alphabet {0,...,n-1} that are 1234-avoiding.
+
+The programs for A239299, there is no canonical definition to state claims against.
+-/
+
+/-! ## A239299.P3209911469328574837
+
+`A000027(A239300(n))`
+-/
+
+namespace A239299.P3209911469328574837
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000027 (A239300 n).toNat
+
+end
+
+end A239299.P3209911469328574837
+
+/-! ## A239299.P14781336781029236709
+
+`A239300(A348808(n)+n)`
+-/
+
+namespace A239299.P14781336781029236709
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A239300 (A348808 n + (n : ℤ)).toNat
+
+end
+
+end A239299.P14781336781029236709
+

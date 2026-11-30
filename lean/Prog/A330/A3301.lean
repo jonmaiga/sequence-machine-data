@@ -417,6 +417,75 @@ end
 end A330109.P11555358627401475408
 
 /-!
+# A330110: BII-numbers of lexicographically normalized set-systems.
+
+The programs for A330110, there is no canonical definition to state claims against.
+-/
+
+/-! ## A330110.P13136659555943951619
+
+`A018851(A330123(n+1)²)`
+-/
+
+namespace A330110.P13136659555943951619
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A018851 (A330123 (n + 1) ^ 2).toNat
+
+end
+
+end A330110.P13136659555943951619
+
+/-! ## A330110.P12111796014643447010
+
+`A330123(n+1)%A035244(n)`
+-/
+
+namespace A330110.P12111796014643447010
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A330123 (n + 1)) (A035244 n)
+
+end
+
+end A330110.P12111796014643447010
+
+/-! ## A330110.P9713976253441964131
+
+`A003056(∑{#}[A330123(n+1), #])`
+-/
+
+namespace A330110.P9713976253441964131
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A330123 (n + 1)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003056 (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A330110.P9713976253441964131
+
+/-! ## A330110.P10801584214512715058
+
+`A118759(A330123(n+1)-n)+n`
+-/
+
+namespace A330110.P10801584214512715058
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A118759 (A330123 (n + 1) - (n : ℤ)).toNat + (n : ℤ)
+
+end
+
+end A330110.P10801584214512715058
+
+/-!
 # A330112: Beatty sequence for e^x, where 1/e^x + sech(x) = 1.
 
 The programs for A330112, the canonical program `A330112.P9514999970066696842` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330112 has offset 1).

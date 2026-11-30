@@ -17,6 +17,7 @@ import Seq.B000.C017
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C033
@@ -4178,6 +4179,87 @@ end
 end A365342.P6153739876049928406
 
 /-!
+# A365344: a(0) = 0; for n > 0, a(n) is the largest distance squared on a square spiral between a(n-1) and any previous occurrence of a(n-1). If a(n-1) has not previously occurred then a(n) = 0.
+
+The programs for A365344, there is no canonical definition to state claims against.
+-/
+
+/-! ## A365344.P1789518102544222185
+
+`A366543(n)%A003064(n)`
+-/
+
+namespace A365344.P1789518102544222185
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A366543 n) (A003064 n)
+
+end
+
+end A365344.P1789518102544222185
+
+/-! ## A365344.P10063169715129363195
+
+`lcm(A123271(n+2), A366543(n))`
+-/
+
+namespace A365344.P10063169715129363195
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.lcm (A123271 (n + 2)) (A366543 n)
+
+end
+
+end A365344.P10063169715129363195
+
+/-! ## A365344.P7027722775059244997
+
+`A366543(n/A123271(n+2)²)`
+-/
+
+namespace A365344.P7027722775059244997
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366543 (SequenceMachineLib.roundAway ((n : ℚ) / (A123271 (n + 2) ^ 2 : ℚ))).toNat
+
+end
+
+end A365344.P7027722775059244997
+
+/-! ## A365344.P10383300248315134738
+
+`A003415(A181848(n+1))*A366543(n)`
+-/
+
+namespace A365344.P10383300248315134738
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A003415 (A181848 (n + 1)).toNat * A366543 n
+
+end
+
+end A365344.P10383300248315134738
+
+/-! ## A365344.P5295067386094596236
+
+`A366543(n)+A154272(A027916(3*n+2))`
+-/
+
+namespace A365344.P5295067386094596236
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366543 n + A154272 (A027916 (3 * n + 2)).toNat
+
+end
+
+end A365344.P5295067386094596236
+
+/-!
 # A365345: The number of divisors of the smallest square divisible by n.
 
 The programs for A365345, the canonical program `A365345.P13783101688852051196` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365345 has offset 1).
@@ -7804,6 +7886,57 @@ def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
 end
 
 end A365394.P8911333426521587702
+
+/-!
+# A365395: Lexicographically earliest infinite sequence such that a(i) = a(j) => A365425(i) = A365425(j) and A365427(i) = A365427(j) for all i, j >= 0.
+
+The programs for A365395, there is no canonical definition to state claims against.
+-/
+
+/-! ## A365395.P9003422607567889750
+
+`A366792(n*A117401(n))`
+-/
+
+namespace A365395.P9003422607567889750
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366792 ((n : ℤ) * A117401 n).toNat
+
+end
+
+end A365395.P9003422607567889750
+
+/-! ## A365395.P4683416319068727007
+
+`A366792(n)%A045544(n+1)`
+-/
+
+namespace A365395.P4683416319068727007
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A366792 n) (A045544 (n + 1))
+
+end
+
+end A365395.P4683416319068727007
+
+/-! ## A365395.P8551447613200726753
+
+`A366792(n)+A053399(A022166(n))`
+-/
+
+namespace A365395.P8551447613200726753
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A366792 n + A053399 (A022166 n).toNat
+
+end
+
+end A365395.P8551447613200726753
 
 /-!
 # A365396: Inverse permutation to A243571.

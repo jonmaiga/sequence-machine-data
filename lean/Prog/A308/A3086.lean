@@ -1496,6 +1496,117 @@ end
 end A308620.P3778647177798022731
 
 /-!
+# A308621: Number of ways to write n as a*(a+1)/2 + b*(b+1)/2 + 2^c*5^(3d) with a,b,c,d nonnegative integers.
+
+The programs for A308621, there is no canonical definition to state claims against.
+-/
+
+/-! ## A308621.P10406642554441171061
+
+`A308623(A000194((1+n)²))`
+-/
+
+namespace A308621.P10406642554441171061
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A308623 (A000194 ((1 + n) ^ 2)).toNat
+
+end
+
+end A308621.P10406642554441171061
+
+/-! ## A308621.P1339908785491948608
+
+`A308623(n+1)+A000007((n+1)²)`
+-/
+
+namespace A308621.P1339908785491948608
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A308623 (n + 1) + A000007 ((n + 1) ^ 2)
+
+end
+
+end A308621.P1339908785491948608
+
+/-! ## A308621.P2368438702355000496
+
+`A308623(n+1)%A001961((n+2)²)`
+-/
+
+namespace A308621.P2368438702355000496
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A308623 (n + 1)) (A001961 ((n + 2) ^ 2))
+
+end
+
+end A308621.P2368438702355000496
+
+/-! ## A308621.P836257560914086864
+
+`A057427(A000265((n+1)²+1))*A308623(n+1)`
+-/
+
+namespace A308621.P836257560914086864
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A057427 (A000265 ((n + 1) ^ 2 + 1)).toNat * A308623 (n + 1)
+
+end
+
+end A308621.P836257560914086864
+
+/-! ## A308621.P4236399630800733325
+
+`gcd(A008683(A257851(n)), A308623(n+1))`
+-/
+
+namespace A308621.P4236399630800733325
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A008683 (A257851 n).toNat) (A308623 (n + 1))
+
+end
+
+end A308621.P4236399630800733325
+
+/-! ## A308621.P17117183215618050176
+
+`gcd(A218488(n+1), A308623(n+1))`
+-/
+
+namespace A308621.P17117183215618050176
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  Int.gcd (A218488 (n + 1)) (A308623 (n + 1))
+
+end
+
+end A308621.P17117183215618050176
+
+/-! ## A308621.P8149772670845336833
+
+`A308623(n+1)%A002189(n)`
+-/
+
+namespace A308621.P8149772670845336833
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A308623 (n + 1)) (A002189 n)
+
+end
+
+end A308621.P8149772670845336833
+
+/-!
 # A308622: a(n) = nearest integer to f(n), where f(0) = f(1) = 1, f(n) = (n-f(n-1))/f(n-2).
 
 The programs for A308622, there is no canonical definition to state claims against.

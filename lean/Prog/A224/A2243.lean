@@ -436,6 +436,48 @@ end
 end A224309.P991514709989036696
 
 /-!
+# A224310: T(n,k)=Number of nXk 0..2 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
+
+The programs for A224310, there is no canonical definition to state claims against.
+-/
+
+/-! ## A224310.P9093639372004126743
+
+`row(∑{#}[A224374(n+1), #])`
+-/
+
+namespace A224310.P9093639372004126743
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224374 (n + 1)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.triRow (∑ k ∈ Finset.range (f1 n + 1).toNat, k)
+
+end
+
+end A224310.P9093639372004126743
+
+/-! ## A224310.P11865869595916699765
+
+`A224374(A084193(∑[n]))`
+-/
+
+namespace A224310.P11865869595916699765
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A224374 (A084193 (∑ j ∈ Finset.range (n + 1), f1 j)).toNat
+
+end
+
+end A224310.P11865869595916699765
+
+/-!
 # A224311: Number of 3Xn 0..2 arrays with diagonals and rows unimodal and antidiagonals nondecreasing.
 
 The programs for A224311, there is no canonical definition to state claims against.

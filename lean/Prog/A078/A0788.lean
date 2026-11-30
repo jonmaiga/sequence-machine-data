@@ -416,6 +416,101 @@ end
 end A078804.P11456192334236657269
 
 /-!
+# A078805: Triangular array T given by T(n,k) = number of 01-words of length n having exactly k 1's, every runlength of 1's odd and initial letter 0.
+
+The programs for A078805, there is no canonical definition to state claims against.
+-/
+
+/-! ## A078805.P1386773794755584470
+
+`A286180(comp[∑[n-1]]%A170808(n+1))`
+-/
+
+namespace A078805.P1386773794755584470
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A286180 (Int.tmod (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n : ℤ) (A170808 (n + 1))).toNat
+
+end
+
+end A078805.P1386773794755584470
+
+/-! ## A078805.P11898322024000704453
+
+`A286180(comp[∑[n-1]])%A269303(2*(n+2))`
+-/
+
+namespace A078805.P11898322024000704453
+noncomputable section
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  (n : ℤ) - 1
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f2 j
+
+open Classical in
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A286180 (SequenceMachineLib.nth (fun x => ∀ j, f1 j ≠ (x : ℤ)) n)) (A269303 (2 * (n + 2)))
+
+end
+
+end A078805.P11898322024000704453
+
+/-! ## A078805.P6891273513945682362
+
+`A073266(A038722(n+1))%A180581(n)`
+-/
+
+namespace A078805.P6891273513945682362
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A073266 (A038722 (n + 1)).toNat) (A180581 n)
+
+end
+
+end A078805.P6891273513945682362
+
+/-! ## A078805.P5482171075600947909
+
+`A073266(A038722(n+1))+A000038(A000032(n))`
+-/
+
+namespace A078805.P5482171075600947909
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073266 (A038722 (n + 1)).toNat + A000038 (A000032 n).toNat
+
+end
+
+end A078805.P5482171075600947909
+
+/-! ## A078805.P13968640280135327462
+
+`A073266(A038722(n+1)%A170808(n+2))`
+-/
+
+namespace A078805.P13968640280135327462
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A073266 (Int.tmod (A038722 (n + 1)) (A170808 (n + 2))).toNat
+
+end
+
+end A078805.P13968640280135327462
+
+/-!
 # A078806: Triangular array T given by T(n,k)= number of 01-words of length n having exactly k 1's, every runlength of 1's odd and initial letter 1.
 
 The programs for A078806, there is no canonical definition to state claims against.
