@@ -2,6 +2,7 @@
   "oi": 24419,
   "ps": [
     {
+      "a": "Vladimir Reshetnikov",
       "d": "2026-10-28",
       "ix": "∑{#}[floor(n/2), #!*(n-#)!]",
       "mt": 70,

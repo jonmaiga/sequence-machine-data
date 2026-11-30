@@ -2,6 +2,7 @@
   "oi": 108038,
   "ps": [
     {
+      "a": "Rigoberto Florez",
       "d": "2026-10-25",
       "ix": "A000045(col(n))*A000045(row(n)-col(n)+2)+A000045(col(n)+1)*A000045(row(n)-col(n))",
       "mt": 10000,

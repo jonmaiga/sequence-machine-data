@@ -2,6 +2,7 @@
   "oi": 60797,
   "ps": [
     {
+      "a": "Labos Elemer",
       "d": "2021-11-30",
       "ix": "floor(sqrt(A002110(n)))",
       "mt": 54,

@@ -2,6 +2,7 @@
   "oi": 355996,
   "ps": [
     {
+      "a": "Seiichi Manyama",
       "d": "2026-10-25",
       "ix": "(row(n)+1)!/((col(n)+1)!*floor((row(n)+1)/(col(n)+1))!)",
       "mt": 2415,

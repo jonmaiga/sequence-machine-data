@@ -2,6 +2,7 @@
   "oi": 7689,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Robert G. Wilson v",
       "d": "2021-11-01",
       "ix": "2^n+3^n",
       "mt": 210,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane, Robert G. Wilson v",
       "d": "2022-08-30",
       "ix": "ogf((2-5x)/(1-5x+6x^2))",
       "mt": 210,
@@ -37,6 +39,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane, Robert G. Wilson v",
       "d": "2026-11-27",
       "ix": "5*a(n-1)-6*a(n-2)",
       "mt": 210,

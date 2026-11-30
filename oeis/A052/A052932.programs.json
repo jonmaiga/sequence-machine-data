@@ -2,6 +2,7 @@
   "oi": 52932,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2022-08-31",
       "ix": "ogf((1-x)/(1-2x-x^4+x^5))",
       "mt": 320,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "G. C. Greubel",
       "d": "2025-05-04",
       "ix": "2*a(n-1)+a(n-4)-a(n-5)",
       "mt": 320,

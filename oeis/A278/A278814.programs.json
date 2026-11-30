@@ -2,6 +2,7 @@
   "oi": 278814,
   "ps": [
     {
+      "a": "Mohammad K. Azarian",
       "d": "2025-04-20",
       "ix": "ceil(sqrt(3*n+1))",
       "mt": 10000,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Charles R Greathouse IV",
       "d": "2025-04-20",
       "ix": "A000196(3*n)+1",
       "mt": 3334,

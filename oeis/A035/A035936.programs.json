@@ -2,6 +2,7 @@
   "oi": 35936,
   "ps": [
     {
+      "a": "Vladimir Pletser",
       "d": "2025-04-20",
       "ix": "floor((n+1)^(3/2))-floor(n^(3/2))",
       "mt": 10000,

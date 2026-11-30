@@ -2,6 +2,7 @@
   "oi": 190960,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2022-08-31",
       "ix": "ogf(x/(1-3x+6x^2))",
       "mt": 259,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-10-13",
       "ix": "3*a(n-1)-6*a(n-2)",
       "mt": 258,

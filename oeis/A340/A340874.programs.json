@@ -2,6 +2,7 @@
   "oi": 340874,
   "ps": [
     {
+      "a": "J. M. Bergot and Robert Israel",
       "d": "2026-10-18",
       "ix": "sqrt(A117330(A340869(n+1)))",
       "mt": 53,

@@ -2,6 +2,7 @@
   "oi": 317302,
   "ps": [
     {
+      "a": "Omar E. Pol",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n)-2)*(col(n)-1)*col(n)/2+col(n)",
       "mt": 85,

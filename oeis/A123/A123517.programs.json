@@ -2,6 +2,7 @@
   "oi": 123517,
   "ps": [
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-25",
       "ix": "floor((row(n)+1)/(col(n)+1)+1/2)-floor((row(n)+1)/(col(n)+1+1/2))",
       "mt": 1275,
@@ -43,6 +44,7 @@
       ]
     },
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-25",
       "ix": "floor((row(n)+1)/(col(n)+1)+1/2)-floor((row(n)+1)/(col(n)+1+1/2))*1",
       "mt": 1275,

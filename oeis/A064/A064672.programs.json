@@ -2,6 +2,7 @@
   "oi": 64672,
   "ps": [
     {
+      "a": "Jean-François Alcover",
       "d": "2026-10-19",
       "ix": "a(floor(sqrt(n)))+a(n-floor(sqrt(n))²)",
       "mt": 10000,

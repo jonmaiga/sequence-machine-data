@@ -2,6 +2,7 @@
   "oi": 190979,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2022-08-30",
       "ix": "ogf(x/(1-9x+2x^2))",
       "mt": 108,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2021-10-01",
       "ix": "9*a(n-1)-2*a(n-2)",
       "mt": 108,

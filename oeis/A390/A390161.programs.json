@@ -2,6 +2,7 @@
   "oi": 390161,
   "ps": [
     {
+      "a": "Andrew Howroyd",
       "d": "2026-10-25",
       "ix": "ceil(C(row(n)+1, col(n)+1)*2^(col(n)+1)/(2*(row(n)+1)+1))",
       "mt": 10000,

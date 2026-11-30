@@ -2,6 +2,7 @@
   "oi": 17969,
   "ps": [
     {
+      "a": "Vincenzo Librandi",
       "d": "2025-04-20",
       "ix": "ceil(sqrt(21^n))",
       "mt": 76,

@@ -2,6 +2,7 @@
   "oi": 113331,
   "ps": [
     {
+      "a": "Philippe Deléham and Paul D. Hanna",
       "d": "2026-10-29",
       "ix": "∑{#}[n, 6^#*A111146(C(n+1, 2)+#)]",
       "mt": 67,

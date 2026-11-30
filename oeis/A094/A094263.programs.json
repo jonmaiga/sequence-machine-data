@@ -2,6 +2,7 @@
   "oi": 94263,
   "ps": [
     {
+      "a": "Amarnath Murthy",
       "d": "2026-10-25",
       "ix": "((row(n)+1)^(col(n)+1))%(col(n)+1)",
       "mt": 1000,
@@ -28,6 +29,7 @@
       ]
     },
     {
+      "a": "Amarnath Murthy",
       "d": "2026-10-25",
       "ix": "((row(n)-col(n))^(col(n)+1))%(col(n)+1)",
       "mt": 1000,

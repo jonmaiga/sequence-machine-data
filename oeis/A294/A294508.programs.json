@@ -2,6 +2,7 @@
   "oi": 294508,
   "ps": [
     {
+      "a": "Jonathan Sondow and Robert G. Wilson v",
       "d": "2026-10-25",
       "ix": "A000720((row(n)+1)*(col(n)+1))-A000720(row(n)+1)*A000720(col(n)+1)",
       "mt": 105,

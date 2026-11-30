@@ -2,6 +2,7 @@
   "oi": 337302,
   "ps": [
     {
+      "a": "Andrew Howroyd and Eduard I. Vatutin",
       "d": "2021-11-30",
       "ix": "A000316(floor(n/2))",
       "mt": 72,
@@ -17,6 +18,7 @@
       ]
     },
     {
+      "a": "Eduard I. Vatutin",
       "d": "2025-04-13",
       "ix": "A337303(n)/n!",
       "mt": 42,

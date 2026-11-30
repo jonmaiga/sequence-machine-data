@@ -2,6 +2,7 @@
   "oi": 274586,
   "ps": [
     {
+      "a": "Cynthia Miaina Rasamimanananivo and Max Alekseyev",
       "d": "2026-10-18",
       "ix": "A274585(n+1)+A092867(n+1)-1",
       "mt": 50,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Cynthia Miaina Rasamimanananivo and Max Alekseyev",
       "d": "2026-10-18",
       "ix": "A092866(n+1)+A092867(n+1)+3*(n+1)-1",
       "mt": 50,

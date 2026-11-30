@@ -2,6 +2,7 @@
   "oi": 265652,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-25",
       "ix": "A000203(row(n)+1)+A000203(col(n)+1)-A000203(gcd(row(n)+1, col(n)+1))",
       "mt": 7875,
@@ -35,6 +36,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A000203(row(n)+1)+A245093(C(row(n)+1, 2)+col(n)+1)-A132442(C(row(n)+1, 2)+col(n)+1)",
       "mt": 7875,

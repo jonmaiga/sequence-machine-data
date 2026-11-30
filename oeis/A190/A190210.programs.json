@@ -2,6 +2,7 @@
   "oi": 190210,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-18",
       "ix": "floor((n+1)*(sqrt(8)+1/sqrt(8)))-floor((n+1)*sqrt(8))-floor((n+1)/sqrt(8))",
       "mt": 10000,

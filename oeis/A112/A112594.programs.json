@@ -2,6 +2,7 @@
   "oi": 112594,
   "ps": [
     {
+      "a": "Daniel E. Severin",
       "d": "2025-04-13",
       "ix": "n+2*floor(sqrt(n))",
       "mt": 10000,

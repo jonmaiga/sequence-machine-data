@@ -2,6 +2,7 @@
   "oi": 47778,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-18",
       "ix": "a(n-1)*2^(1+floor(log2(n+1)))+n+1",
       "mt": 64,

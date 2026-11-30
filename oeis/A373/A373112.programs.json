@@ -2,6 +2,7 @@
   "oi": 373112,
   "ps": [
     {
+      "a": "Byron Avery",
       "d": "2026-10-18",
       "ix": "floor(log2(floor(e^(n+1))))+1",
       "mt": 230,

@@ -2,6 +2,7 @@
   "oi": 62139,
   "ps": [
     {
+      "a": "Werner Schulte",
       "d": "2026-10-25",
       "ix": "(row(n)+col(n)+2)*T(n-1,k)-T(n-1,k-1)",
       "mt": 2280,
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "(-1)^col(n)*row(n)!*C(row(n)+2, row(n)-col(n))/col(n)!",
       "mt": 1910,

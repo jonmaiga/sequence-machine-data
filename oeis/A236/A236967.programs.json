@@ -2,6 +2,7 @@
   "oi": 236967,
   "ps": [
     {
+      "a": "Ilya Lopatin and Juri-Stepan Gerasimov",
       "d": "2022-08-30",
       "ix": "ogf((1+6x+9x^2)/(1-6x+9x^2))",
       "mt": 204,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Elmo R. Oliveira",
       "d": "2026-10-28",
       "ix": "6*a(n-1)-9*a(n-2)",
       "mt": 203,

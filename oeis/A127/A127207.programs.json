@@ -2,6 +2,7 @@
   "oi": 127207,
   "ps": [
     {
+      "a": "Miklos Kristof",
       "d": "2026-10-18",
       "ix": "round(sqrt((1+sqrt(5))/2)^(n+1))",
       "mt": 46,

@@ -2,6 +2,7 @@
   "oi": 58577,
   "ps": [
     {
+      "a": "Harry J. Smith",
       "d": "2021-11-01",
       "ix": "floor(exp(sqrt(n+1)))",
       "mt": 2000,
@@ -18,6 +19,7 @@
       ]
     },
     {
+      "a": "Avi Peretz",
       "d": "2026-10-18",
       "ix": "floor(e^sqrt(n+1))",
       "mt": 2000,

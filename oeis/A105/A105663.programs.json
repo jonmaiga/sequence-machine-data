@@ -2,6 +2,7 @@
   "oi": 105663,
   "ps": [
     {
+      "a": "Zak Seidov",
       "d": "2021-11-01",
       "ix": "abs(floor(n*cos(n)))",
       "mt": 10000,

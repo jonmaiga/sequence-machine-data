@@ -2,6 +2,7 @@
   "oi": 79186,
   "ps": [
     {
+      "a": "Christian van den Bosch",
       "d": "2025-04-12",
       "ix": "n^n²-n^n*(n²-n)^((n²-n)/2)",
       "mt": 11,

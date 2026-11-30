@@ -2,6 +2,7 @@
   "oi": 214604,
   "ps": [
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "2*A000290(A094727(C(row(n)+1, 2)+col(n)+1))-A214661(C(row(n)+1, 2)+col(n)+1)",
       "mt": 10000,
@@ -41,6 +42,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A214661(C(row(n)+1, 2)+col(n)+1)+2*A025581(C(row(n)+2, 2)+col(n)+1)",
       "mt": 9859,
@@ -79,6 +81,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A176271(C(row(n)+col(n)+1, 2)+row(n)+1)",
       "mt": 2626,

@@ -2,6 +2,7 @@
   "oi": 111246,
   "ps": [
     {
+      "a": "Ji Young Choi",
       "d": "2026-10-29",
       "ix": "T(n-1,k-1)+(col(n)+1)*T(n-1,k)-C(row(n), 3)*T(row(n)-4, col(n)-1)",
       "mt": 64,

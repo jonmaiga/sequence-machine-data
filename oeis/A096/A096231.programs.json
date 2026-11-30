@@ -2,6 +2,7 @@
   "oi": 96231,
   "ps": [
     {
+      "a": "Bellovin, Kennedy, Stansifer, Wong",
       "d": "2026-10-20",
       "ix": "ogf((1+3x+4x^2+3x^3+x^4)/(1-x^2-x^3))",
       "mt": 816,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Bellovin, Kennedy, Stansifer, Wong",
       "d": "2021-11-06",
       "ix": "a(n-2)+a(n-3)",
       "mt": 816,

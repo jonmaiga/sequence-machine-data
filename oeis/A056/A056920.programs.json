@@ -2,6 +2,7 @@
   "oi": 56920,
   "ps": [
     {
+      "a": "Aleksandar Petojevic",
       "d": "2021-12-11",
       "ix": "a(n-1)-floor(n/2)*a(n-2)",
       "mt": 141,

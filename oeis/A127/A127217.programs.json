@@ -2,6 +2,7 @@
   "oi": 127217,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2026-10-18",
       "ix": "round(sqrt(ϕ)^(n+1)/sqrt(5))",
       "mt": 48,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Miklos Kristof",
       "d": "2026-10-18",
       "ix": "round(sqrt((1+sqrt(5))/2)^(n+1)/sqrt(5))",
       "mt": 48,
@@ -50,6 +52,7 @@
       ]
     },
     {
+      "a": "Miklos Kristof",
       "d": "2026-10-20",
       "ix": "round(sqrt((1+sqrt(5))/2)^(n+1)/sqrt(5))*a(1)",
       "mt": 48,

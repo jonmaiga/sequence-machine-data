@@ -2,6 +2,7 @@
   "oi": 89463,
   "ps": [
     {
+      "a": "Paul D. Hanna",
       "d": "2026-10-25",
       "ix": "3*(row(n)-col(n)+3)^(row(n)-col(n)-1)*C(row(n), col(n))",
       "mt": 1275,

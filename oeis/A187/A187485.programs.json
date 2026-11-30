@@ -2,6 +2,7 @@
   "oi": 187485,
   "ps": [
     {
+      "a": "Hans J. H. Tuenter",
       "d": "2026-10-18",
       "ix": "floor(ceil((n+1)/2)*ϕ)+floor((n+1)/2)",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 190185,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2025-04-20",
       "ix": "contfrac[sqrt(1+sqrt(2/3)+sqrt(1+2*sqrt(2/3)))]",
       "mt": 95,

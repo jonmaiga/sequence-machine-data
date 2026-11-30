@@ -2,6 +2,7 @@
   "oi": 62445,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2025-04-20",
       "ix": "floor(log(n!)^(1+log(1+log(1+n))))",
       "mt": 70,

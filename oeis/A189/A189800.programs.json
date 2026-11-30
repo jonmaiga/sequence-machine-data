@@ -2,6 +2,7 @@
   "oi": 189800,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2022-08-31",
       "ix": "ogf(x/(1-6x-8x^2))",
       "mt": 119,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2021-11-06",
       "ix": "6*a(n-1)+8*a(n-2)",
       "mt": 119,

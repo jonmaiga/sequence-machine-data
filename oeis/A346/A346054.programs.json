@@ -2,6 +2,7 @@
   "oi": 346054,
   "ps": [
     {
+      "a": "Greg Dresden and Ziyao Geng",
       "d": "2026-10-28",
       "ix": "ogf((1-x)/(1-x-3x^2-5x^3+4x^4))",
       "mt": 239,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Greg Dresden and Ziyao Geng",
       "d": "2021-10-01",
       "ix": "a(n-1)+3*a(n-2)+5*a(n-3)-4*a(n-4)",
       "mt": 239,

@@ -2,6 +2,7 @@
   "oi": 74867,
   "ps": [
     {
+      "a": "Hieronymus Fischer",
       "d": "2025-04-13",
       "ix": "a(n-1)+a(n-2)-10*(floor(a(n-1)/10)+floor(a(n-2)/10))",
       "mt": 10000,

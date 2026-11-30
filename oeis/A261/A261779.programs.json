@@ -2,6 +2,7 @@
   "oi": 261779,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2021-11-01",
       "ix": "ceil(n!/(n+1))",
       "mt": 70,

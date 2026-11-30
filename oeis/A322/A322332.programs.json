@@ -2,6 +2,7 @@
   "oi": 322332,
   "ps": [
     {
+      "a": "James E Davis",
       "d": "2021-10-01",
       "ix": "round(2*sqrt(a(n-1)*a(n-2)))",
       "mt": 252,

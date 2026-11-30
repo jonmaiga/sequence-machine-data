@@ -2,6 +2,7 @@
   "oi": 136649,
   "ps": [
     {
+      "a": "Paul D. Hanna and Vladeta Jovovic",
       "d": "2026-10-28",
       "ix": "∑{#}[n, C(n, #)*C(2^#, #)]",
       "mt": 20,

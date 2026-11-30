@@ -2,6 +2,7 @@
   "oi": 268833,
   "ps": [
     {
+      "a": "Antti Karttunen",
       "d": "2026-10-29",
       "ix": "A101080(C(row(n)-col(n)+A003188(col(n)+A006068(row(n)-col(n)))+1, 2)+row(n)-col(n))",
       "mt": 2146,
@@ -41,6 +42,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen",
       "d": "2026-10-29",
       "ix": "A101080(C(row(n)-col(n)+A003188(col(n)+A006068(row(n)-col(n)))+1, 2)+A003188(col(n)+A006068(row(n)-col(n))))",
       "mt": 2146,

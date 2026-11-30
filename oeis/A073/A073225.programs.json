@@ -2,6 +2,7 @@
   "oi": 73225,
   "ps": [
     {
+      "a": "Michael Somos",
       "d": "2021-11-01",
       "ix": "ceil(n^n/n!)",
       "mt": 57,

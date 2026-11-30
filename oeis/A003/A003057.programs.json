@@ -2,6 +2,7 @@
   "oi": 3057,
   "ps": [
     {
+      "a": "Antonio G. Astudillo",
       "d": "2026-10-18",
       "ix": "round(sqrt(2*(n+1)))+1",
       "mt": 10000,

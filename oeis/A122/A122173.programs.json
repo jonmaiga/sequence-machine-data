@@ -2,6 +2,7 @@
   "oi": 122173,
   "ps": [
     {
+      "a": "Gary W. Adamson and Roger L. Bagula",
       "d": "2026-10-18",
       "ix": "ogf((1-8x+19x^2-15x^3+x^4+x^5)/(1-3x-6x^2+30x^3-34x^4+12x^5-x^6))",
       "mt": 200,

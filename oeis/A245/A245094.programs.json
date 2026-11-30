@@ -2,6 +2,7 @@
   "oi": 245094,
   "ps": [
     {
+      "a": "Jean-François Alcover",
       "d": "2026-10-20",
       "ix": "a(n-1)+6-3*n%2",
       "mt": 10000,
@@ -32,6 +33,7 @@
       ]
     },
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((1+x+x^2+3x^3+3x^4+3x^5-x^6-4x^7+2x^8)/(1-x-x^2+x^3))",
       "mt": 10000,
@@ -52,9 +54,13 @@
         "2",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2025-05-04",
       "ix": "a(n-1)+a(n-2)-a(n-3)",
       "mt": 10000,
@@ -83,7 +89,10 @@
         "a",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2022-05-29",

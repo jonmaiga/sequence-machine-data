@@ -2,6 +2,7 @@
   "oi": 301421,
   "ps": [
     {
+      "a": "Gregory Gerard Wojnar",
       "d": "2026-10-28",
       "ix": "ogf((1-x-5x^2-10x^3-10x^4-5x^5-x^6)/(1-7x-9x^2-5x^3+5x^4+9x^5+5x^6+x^7))",
       "mt": 110,
@@ -24,7 +25,10 @@
         "-1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     }
   ]
 }

@@ -2,6 +2,7 @@
   "oi": 7538,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Simon Plouffe",
       "d": "2026-10-18",
       "ix": "floor((n+1)*(1+sqrt(3)))-floor(n*(1+sqrt(3)))",
       "mt": 10000,

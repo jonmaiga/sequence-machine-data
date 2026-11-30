@@ -2,6 +2,7 @@
   "oi": 136637,
   "ps": [
     {
+      "a": "Vladeta Jovovic and Paul D. Hanna",
       "d": "2026-10-28",
       "ix": "∑{#}[n, C(n, #)*C(2^#*3^(n-#), n)]",
       "mt": 16,

@@ -2,6 +2,7 @@
   "oi": 130237,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2025-04-20",
       "ix": "n*floor(log(3/2+n*sqrt(5))/log((1+sqrt(5))/2))",
       "mt": 10000,

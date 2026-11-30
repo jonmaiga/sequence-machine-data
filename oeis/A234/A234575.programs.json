@@ -2,6 +2,7 @@
   "oi": 234575,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "row(n)+1-col(n)*floor((row(n)+1)/(col(n)+1))",
       "mt": 10000,
@@ -31,6 +32,7 @@
       ]
     },
     {
+      "a": "Alex Ratushnyak",
       "d": "2026-10-25",
       "ix": "floor((row(n)+1)/(col(n)+1))+(row(n)+1)%(col(n)+1)",
       "mt": 10000,
@@ -63,6 +65,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A048158(C(row(n)+1, 2)+col(n)+1)+A010766(C(row(n)+1, 2)+col(n)+1)",
       "mt": 10000,

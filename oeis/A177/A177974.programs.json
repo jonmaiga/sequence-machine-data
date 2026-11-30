@@ -2,6 +2,7 @@
   "oi": 177974,
   "ps": [
     {
+      "a": "Roger L. Bagula",
       "d": "2026-10-25",
       "ix": "row(n)!/(row(n)-col(n))!+row(n)!/col(n)!-row(n)!",
       "mt": 2485,
@@ -36,6 +37,7 @@
       ]
     },
     {
+      "a": "Seiichi Manyama",
       "d": "2026-10-29",
       "ix": "A155162(C(row(n)+1, 2)+col(n))-row(n)!",
       "mt": 2485,

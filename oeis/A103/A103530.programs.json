@@ -2,6 +2,7 @@
   "oi": 103530,
   "ps": [
     {
+      "a": "N. J. A. Sloane, David Applegate and Philippe Deléham",
       "d": "2021-11-24",
       "ix": "2^(n+1)-A103529(n+1)",
       "mt": 62,

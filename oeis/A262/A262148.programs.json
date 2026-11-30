@@ -2,6 +2,7 @@
   "oi": 262148,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2025-05-04",
       "ix": "49*a(n-6)",
       "mt": 350,
@@ -19,9 +20,13 @@
         "a",
         "*"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((56+56x+392x^2+392x^3+56x^4+392x^5)/(1-49x^6))",
       "mt": 346,
@@ -42,7 +47,10 @@
         "392",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     }
   ]
 }

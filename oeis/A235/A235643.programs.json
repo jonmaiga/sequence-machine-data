@@ -2,6 +2,7 @@
   "oi": 235643,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((16-28x)/(1-6x+7x^2))",
       "mt": 154,
@@ -14,9 +15,13 @@
         "-28",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2021-10-01",
       "ix": "6*a(n-1)-7*a(n-2)",
       "mt": 154,
@@ -36,6 +41,9 @@
         "a",
         "*",
         "sub"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {

@@ -2,6 +2,7 @@
   "oi": 206344,
   "ps": [
     {
+      "a": "Nathaniel Johnston",
       "d": "2026-10-18",
       "ix": "floor((n+1)/2)^(n+1)",
       "mt": 65,

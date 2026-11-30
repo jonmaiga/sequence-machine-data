@@ -2,6 +2,7 @@
   "oi": 52534,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2022-08-30",
       "ix": "ogf((1-x^2)/(1-2x-x^2+x^3))",
       "mt": 285,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2025-04-13",
       "ix": "2*a(n-1)+a(n-2)-a(n-3)",
       "mt": 285,
@@ -52,6 +54,7 @@
       ]
     },
     {
+      "a": "Vladimir Kruchinin",
       "d": "2021-11-01",
       "ix": "A006054(n+2)-A006054(n)",
       "mt": 285,

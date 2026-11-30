@@ -2,6 +2,7 @@
   "oi": 6153,
   "ps": [
     {
+      "a": "Simon Plouffe and N. J. A. Sloane",
       "d": "2026-10-28",
       "ix": "n!*∑{#}[n, (n-#)^#/#!]",
       "mt": 62,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Simon Plouffe and N. J. A. Sloane",
       "d": "2026-10-28",
       "ix": "∑{#}[n, #!*#^(n-#)*C(n, #)]",
       "mt": 62,

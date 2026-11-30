@@ -2,6 +2,7 @@
   "oi": 343208,
   "ps": [
     {
+      "a": "Scott R. Shannon and Zach J. Shannon",
       "d": "2026-10-28",
       "ix": "∑{#}[n, (#+1)*A001168(#+1)*C(n, #)]",
       "mt": 25,

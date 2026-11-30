@@ -2,6 +2,7 @@
   "oi": 298015,
   "ps": [
     {
+      "a": "Chaim Goodman-Strauss and N. J. A. Sloane",
       "d": "2026-10-28",
       "ix": "ogf((1+3x+6x^2+13x^3+15x^4+6x^5+4x^6+9x^7-3x^10)/(1-2x^3+x^6))",
       "mt": 10000,

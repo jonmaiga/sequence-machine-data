@@ -2,6 +2,7 @@
   "oi": 335964,
   "ps": [
     {
+      "a": "Michael A. Allen",
       "d": "2026-10-29",
       "ix": "T(n-1,k)+T(row(n)-3, col(n)-1)+T(row(n)-4, col(n)-2)",
       "mt": 78,

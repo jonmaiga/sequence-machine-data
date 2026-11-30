@@ -2,6 +2,7 @@
   "oi": 368928,
   "ps": [
     {
+      "a": "Gus Wiseman",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*C(C(row(n), 2), row(n)-col(n))",
       "mt": 1326,

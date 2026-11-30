@@ -2,6 +2,7 @@
   "oi": 398374,
   "ps": [
     {
+      "a": "Alexander Krivilev",
       "d": "2026-08-12",
       "ix": "a(n-1)*(2*n-2^ceil(log2(n)))",
       "mt": 85,

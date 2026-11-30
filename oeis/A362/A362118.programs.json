@@ -2,6 +2,7 @@
   "oi": 362118,
   "ps": [
     {
+      "a": "Michael S. Branicky and N. J. A. Sloane",
       "d": "2026-10-19",
       "ix": "(10^((n+1)*(n+2)/2)-1)/9",
       "mt": 13,

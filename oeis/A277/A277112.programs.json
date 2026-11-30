@@ -2,6 +2,7 @@
   "oi": 277112,
   "ps": [
     {
+      "a": "Paulo Romero Zanconato Pinto",
       "d": "2026-10-19",
       "ix": "floor(n*(1+sqrt(5))/π)",
       "mt": 10000,

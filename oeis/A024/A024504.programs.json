@@ -2,6 +2,7 @@
   "oi": 24504,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2021-11-01",
       "ix": "floor(C(2*n, n)/2^(n+1))",
       "mt": 136,

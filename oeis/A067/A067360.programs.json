@@ -2,6 +2,7 @@
   "oi": 67360,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf(8/(1-30x+289x^2))",
       "mt": 81,
@@ -13,9 +14,13 @@
         "8",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2025-04-12",
       "ix": "30*a(n-1)-289*a(n-2)",
       "mt": 81,
@@ -36,7 +41,10 @@
         "*",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2021-11-01",

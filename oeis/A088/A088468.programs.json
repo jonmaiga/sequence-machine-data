@@ -2,6 +2,7 @@
   "oi": 88468,
   "ps": [
     {
+      "a": "Michael Somos",
       "d": "2021-11-02",
       "ix": "a(floor(n/2))+a(floor(n/3))",
       "mt": 10000,

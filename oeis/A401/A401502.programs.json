@@ -2,6 +2,7 @@
   "oi": 401502,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2026-11-10",
       "ix": "(row(n)+col(n)-1)*(T(n-1,k-1)+2*T(n-1,k)-(row(n)+col(n)-2)*T(n-2,k))",
       "mt": 1507,
@@ -37,6 +38,7 @@
       ]
     },
     {
+      "a": "Peter Luschny",
       "d": "2026-11-10",
       "ix": "A401501(C(row(n)+1, 2)+row(n)-col(n))",
       "mt": 45,

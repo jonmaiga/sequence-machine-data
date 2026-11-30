@@ -2,6 +2,7 @@
   "oi": 385608,
   "ps": [
     {
+      "a": "Paolo Xausa",
       "d": "2025-08-23",
       "ix": "2*floor(n/3)+floor(n/6)-A000120(floor(n/3))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 221183,
   "ps": [
     {
+      "a": "Gary W. Adamson and N. J. A. Sloane",
       "d": "2021-10-01",
       "ix": "A006530(2*a(n-1)+a(n-2))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 60016,
   "ps": [
     {
+      "a": "N. J. A. Sloane",
       "d": "2026-10-29",
       "ix": "T(row(n)-(col(n)+1), col(n))+T(row(n)-(col(n)+1), col(n)-1)",
       "mt": 10000,

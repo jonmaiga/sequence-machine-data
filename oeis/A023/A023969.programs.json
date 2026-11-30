@@ -2,6 +2,7 @@
   "oi": 23969,
   "ps": [
     {
+      "a": "Ridouane Oudra",
       "d": "2021-11-01",
       "ix": "floor(2*sqrt(n))%2",
       "mt": 10000,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane, Olivier Gérard",
       "d": "2025-04-13",
       "ix": "round(sqrt(n))-floor(sqrt(n))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 7302,
   "ps": [
     {
+      "a": "Ramasamy Chandramouli",
       "d": "2026-10-25",
       "ix": "A000120(xor(n, 3*n))",
       "mt": 2731,

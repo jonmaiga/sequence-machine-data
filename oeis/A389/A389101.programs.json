@@ -2,6 +2,7 @@
   "oi": 389101,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "gcd((row(n)-col(n))^col(n), col(n))",
       "mt": 4823,
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "gcd(row(n)^col(n), col(n))",
       "mt": 1710,

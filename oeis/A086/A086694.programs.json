@@ -2,6 +2,7 @@
   "oi": 86694,
   "ps": [
     {
+      "a": "Ralf Stephan",
       "d": "2026-10-20",
       "ix": "1-floor(log2(4*(n+2)/3))+floor(log2(n+2))",
       "mt": 10000,

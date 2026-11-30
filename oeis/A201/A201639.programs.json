@@ -2,6 +2,7 @@
   "oi": 201639,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "T(n-1,k-1)+4*T(n-1,k)+4*T(n-1,k+1)",
       "mt": 6555,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Vladimir Kruchinin",
       "d": "2026-10-25",
       "ix": "(col(n)+1)*2^(row(n)-col(n))*C(2*(row(n)+1), row(n)-col(n))/(row(n)+1)",
       "mt": 6328,

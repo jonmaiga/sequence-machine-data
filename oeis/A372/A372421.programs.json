@@ -2,6 +2,7 @@
   "oi": 372421,
   "ps": [
     {
+      "a": "Paolo Xausa and Pontus von Brömssen",
       "d": "2026-10-20",
       "ix": "a(n-1)*(a(n-1)+1)/2+n",
       "mt": 11,
@@ -30,6 +31,7 @@
       ]
     },
     {
+      "a": "Paolo Xausa and Pontus von Brömssen",
       "d": "2025-04-13",
       "ix": "A000217(a(n-1))+n",
       "mt": 7,

@@ -2,6 +2,7 @@
   "oi": 5909,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2022-07-28",
       "ix": "floor(ϕ*a(n-1))+floor(ϕ*a(n-2))",
       "mt": 275,

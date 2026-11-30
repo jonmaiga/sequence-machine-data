@@ -2,6 +2,7 @@
   "oi": 327672,
   "ps": [
     {
+      "a": "Vaclav Kotesovec",
       "d": "2026-10-19",
       "ix": "(1+floor(sqrt(n)))*(6*n-floor(sqrt(n))-2*floor(sqrt(n))²)/6",
       "mt": 10000,

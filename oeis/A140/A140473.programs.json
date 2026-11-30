@@ -2,6 +2,7 @@
   "oi": 140473,
   "ps": [
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2026-10-19",
       "ix": "a(floor(2*n/3))+a(floor(n/3))",
       "mt": 76,

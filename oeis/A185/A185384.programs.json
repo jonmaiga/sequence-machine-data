@@ -2,6 +2,7 @@
   "oi": 185384,
   "ps": [
     {
+      "a": "Emanuele Munarini",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*A000045(2*row(n)-col(n)+1)",
       "mt": 10000,
@@ -29,6 +30,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "A122070(C(row(n)+1, 2)+row(n)-col(n))",
       "mt": 9870,

@@ -2,6 +2,7 @@
   "oi": 144441,
   "ps": [
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2026-10-25",
       "ix": "(4*(row(n)+1)-4*(col(n)+1)+1)*T(n-1,k-1)+(4*(col(n)+1)-3)*T(n-1,k)+4*T(n-2,k-1)",
       "mt": 1275,

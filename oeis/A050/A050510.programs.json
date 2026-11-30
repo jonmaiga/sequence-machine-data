@@ -2,6 +2,7 @@
   "oi": 50510,
   "ps": [
     {
+      "a": "Wesley Ivan Hurt",
       "d": "2026-10-20",
       "ix": "n*round(n*(1+sqrt(5))/2)*round(round(n*(1+sqrt(5))/2)*(1+sqrt(5))/2)",
       "mt": 10000,
@@ -42,6 +43,7 @@
       ]
     },
     {
+      "a": "Klaus Strassburger",
       "d": "2026-10-18",
       "ix": "n*A007067(n)*A007067(A007067(n))",
       "mt": 6181,

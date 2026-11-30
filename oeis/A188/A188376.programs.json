@@ -2,6 +2,7 @@
   "oi": 188376,
   "ps": [
     {
+      "a": "Vincenzo Librandi",
       "d": "2026-10-18",
       "ix": "2*floor((n+1)*1/sqrt(2))+n+1",
       "mt": 10000,

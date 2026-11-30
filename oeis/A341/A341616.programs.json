@@ -2,6 +2,7 @@
   "oi": 341616,
   "ps": [
     {
+      "a": "Jens Rasmussen",
       "d": "2026-10-25",
       "ix": "A000045(row(n)-col(n)+1)*A000032(row(n)-col(n)+1+col(n))",
       "mt": 55,
@@ -34,6 +35,7 @@
       ]
     },
     {
+      "a": "Jens Rasmussen",
       "d": "2026-10-25",
       "ix": "A000045(2*(row(n)-col(n)+1)+col(n))-(-1)^(row(n)-col(n)+1)*A000045(col(n))",
       "mt": 55,

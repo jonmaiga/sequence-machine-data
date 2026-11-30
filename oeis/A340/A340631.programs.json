@@ -2,6 +2,7 @@
   "oi": 340631,
   "ps": [
     {
+      "a": "Eugene Fiorini, Max C. Lind, Andrew Woldar, Wing Hong Tony Wong",
       "d": "2026-10-28",
       "ix": "ogf((7+16x-23x^2-10x^3+12x^4)/(1-x-x^2+x^3))",
       "mt": 10000,

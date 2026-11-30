@@ -2,6 +2,7 @@
   "oi": 291665,
   "ps": [
     {
+      "a": "Vladimir Shevelev",
       "d": "2021-10-01",
       "ix": "C(n+1, 2^floor(log2(n+1)))",
       "mt": 358,

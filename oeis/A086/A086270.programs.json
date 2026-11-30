@@ -2,6 +2,7 @@
   "oi": 86270,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "(col(n)+1)*C(row(n)-col(n)+1, 2)+row(n)-col(n)+1",
       "mt": 10000,

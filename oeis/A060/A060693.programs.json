@@ -2,6 +2,7 @@
   "oi": 60693,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-25",
       "ix": "C(2*row(n)-col(n), row(n))*C(row(n), col(n))/(row(n)-col(n)+1)",
       "mt": 9080,
@@ -37,6 +38,7 @@
       ]
     },
     {
+      "a": "Peter Luschny",
       "d": "2026-10-29",
       "ix": "A104684(C(row(n)+1, 2)+col(n))/(row(n)-col(n)+1)",
       "mt": 9080,

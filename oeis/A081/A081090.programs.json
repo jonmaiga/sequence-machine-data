@@ -2,6 +2,7 @@
   "oi": 81090,
   "ps": [
     {
+      "a": "Hans Havermann and Paul D. Hanna",
       "d": "2025-04-13",
       "ix": "a(n-2)*(a(n-1)²+1)",
       "mt": 8,

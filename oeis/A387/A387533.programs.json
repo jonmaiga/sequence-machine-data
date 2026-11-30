@@ -2,6 +2,7 @@
   "oi": 387533,
   "ps": [
     {
+      "a": "Scott R. Shannon and N. J. A. Sloane",
       "d": "2025-10-11",
       "ix": "A000040(n+1)^A000796(n)",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 204250,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n)+1)*(col(n)+1)+row(n)",
       "mt": 10000,
@@ -29,6 +30,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "(col(n)+1)*(row(n)-col(n))+col(n)+1+row(n)",
       "mt": 10000,
@@ -59,6 +61,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "(col(n)+1)*(row(n)-col(n)+1)+col(n)+1+row(n)-col(n)+1-2",
       "mt": 10000,
@@ -98,6 +101,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n)+1)*(col(n)+1)+row(n)-col(n)+1+col(n)+1-2",
       "mt": 10000,

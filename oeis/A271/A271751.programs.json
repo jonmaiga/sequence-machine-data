@@ -2,6 +2,7 @@
   "oi": 271751,
   "ps": [
     {
+      "a": "Wesley Ivan Hurt",
       "d": "2025-04-13",
       "ix": "abs(n-10*round(n/10))",
       "mt": 10000,

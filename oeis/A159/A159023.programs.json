@@ -2,6 +2,7 @@
   "oi": 159023,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2025-04-13",
       "ix": "a(n-1)+floor(sqrt(a(n-1)))",
       "mt": 10000,

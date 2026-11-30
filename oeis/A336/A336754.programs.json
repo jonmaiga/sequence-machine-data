@@ -2,6 +2,7 @@
   "oi": 336754,
   "ps": [
     {
+      "a": "Paolo Xausa",
       "d": "2026-10-18",
       "ix": "3*ceil(2*sqrt(n+1+round(sqrt(n+1))))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 84097,
   "ps": [
     {
+      "a": "Robert G. Wilson v",
       "d": "2026-10-25",
       "ix": "1/2*((1+sqrt(row(n)-col(n)))^col(n)+(1-sqrt(row(n)-col(n)))^col(n))",
       "mt": 10000,

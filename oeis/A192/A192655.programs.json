@@ -2,6 +2,7 @@
   "oi": 192655,
   "ps": [
     {
+      "a": "Amiram Eldar",
       "d": "2025-10-11",
       "ix": "sqrt(A065738(n))",
       "mt": 169,
@@ -16,6 +17,7 @@
       ]
     },
     {
+      "a": "Emanuele Munarini",
       "d": "2026-10-19",
       "ix": "floor(sqrt(C(2*n, n)))",
       "mt": 136,

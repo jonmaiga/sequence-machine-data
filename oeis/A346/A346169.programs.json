@@ -2,6 +2,7 @@
   "oi": 346169,
   "ps": [
     {
+      "a": "Treanungkur Mal",
       "d": "2025-04-13",
       "ix": "floor(cosh(n+1)-cosh(n))",
       "mt": 200,

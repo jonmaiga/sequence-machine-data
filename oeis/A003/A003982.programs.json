@@ -2,6 +2,7 @@
   "oi": 3982,
   "ps": [
     {
+      "a": "Ridouane Oudra",
       "d": "2025-04-13",
       "ix": "floor(sqrt(2*n+1))-floor(sqrt(2*n))",
       "mt": 10000,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Michael Somos",
       "d": "2026-10-25",
       "ix": "A010052(2*n+1)",
       "mt": 5000,

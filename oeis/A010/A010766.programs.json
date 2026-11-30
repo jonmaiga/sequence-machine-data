@@ -2,6 +2,7 @@
   "oi": 10766,
   "ps": [
     {
+      "a": "Robert Israel",
       "d": "2026-10-29",
       "ix": "1+T(row(n)-(col(n)+1), col(n))",
       "mt": 10000,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "(row(n)+1-A048158(C(row(n)+1, 2)+col(n)+1))/(col(n)+1)",
       "mt": 10000,

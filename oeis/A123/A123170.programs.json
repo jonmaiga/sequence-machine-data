@@ -2,6 +2,7 @@
   "oi": 123170,
   "ps": [
     {
+      "a": "Benoit Cloitre",
       "d": "2025-04-20",
       "ix": "contfrac[3*tanh(1/sqrt(2))/sqrt(2)]",
       "mt": 47,

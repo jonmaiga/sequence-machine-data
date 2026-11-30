@@ -2,6 +2,7 @@
   "oi": 343773,
   "ps": [
     {
+      "a": "Gennady Eremin, Sergey Kirgizov",
       "d": "2021-11-24",
       "ix": "A214649(n+1)",
       "mt": 298,
@@ -16,6 +17,7 @@
       ]
     },
     {
+      "a": "Gennady Eremin, Sergey Kirgizov",
       "d": "2021-11-01",
       "ix": "A100223(n+2)",
       "mt": 298,
@@ -30,6 +32,7 @@
       ]
     },
     {
+      "a": "Gennady Eremin, Sergey Kirgizov",
       "d": "2021-11-25",
       "ix": "(-1)^n*A007440(n+1)",
       "mt": 298,
@@ -49,6 +52,7 @@
       ]
     },
     {
+      "a": "Gennady Eremin, Sergey Kirgizov",
       "d": "2026-10-20",
       "ix": "((2*n+1)*a(n-1)-5*(n-1)*a(n-2))/(n+2)",
       "mt": 289,
@@ -87,6 +91,7 @@
       ]
     },
     {
+      "a": "Gennady Eremin, Sergey Kirgizov",
       "d": "2026-10-28",
       "ix": "∑{#}[floor(n/2), (-1)^#*C(n, 2*#)*A000108(#)]",
       "mt": 219,
@@ -116,6 +121,7 @@
       ]
     },
     {
+      "a": "Gennady Eremin, Sergey Kirgizov",
       "d": "2021-11-01",
       "ix": "A107587(n)-A343386(n)",
       "mt": 218,
@@ -131,6 +137,7 @@
       ]
     },
     {
+      "a": "Gennady Eremin, Sergey Kirgizov",
       "d": "2021-12-06",
       "ix": "2*A107587(n)-A001006(n)",
       "mt": 217,
@@ -148,6 +155,7 @@
       ]
     },
     {
+      "a": "Gennady Eremin, Sergey Kirgizov",
       "d": "2021-12-06",
       "ix": "A001006(n)-2*A343386(n)",
       "mt": 217,

@@ -2,6 +2,7 @@
   "oi": 397034,
   "ps": [
     {
+      "a": "Nayanesh Reddy Galiveeti",
       "d": "2026-10-19",
       "ix": "floor((n+1)²/2-(n+1)²/log(n+2)+n+1)",
       "mt": 10000,

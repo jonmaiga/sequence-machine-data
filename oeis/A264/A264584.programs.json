@@ -2,6 +2,7 @@
   "oi": 264584,
   "ps": [
     {
+      "a": "R. H. Hardin",
       "d": "2025-05-04",
       "ix": "a(n-3)+a(n-4)+2*a(n-5)-a(n-9)-a(n-10)",
       "mt": 746,
@@ -43,9 +44,13 @@
         "a",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((x+x^3-x^7-x^8)/(1-x^3-x^4-2x^5+x^9+x^10))",
       "mt": 745,
@@ -73,7 +78,10 @@
         "-1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2021-11-24",

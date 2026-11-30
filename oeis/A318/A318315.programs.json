@@ -2,6 +2,7 @@
   "oi": 318315,
   "ps": [
     {
+      "a": "Antti Karttunen and Andrew Howroyd",
       "d": "2026-10-19",
       "ix": "val(A318314(n+1), 2)",
       "mt": 10000,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen and Andrew Howroyd",
       "d": "2026-10-18",
       "ix": "A007814(A318314(n+1))",
       "mt": 255,

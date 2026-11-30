@@ -2,6 +2,7 @@
   "oi": 324350,
   "ps": [
     {
+      "a": "Antti Karttunen",
       "d": "2026-10-25",
       "ix": "gcd(A276086(col(n)), A276086(row(n)-col(n)))",
       "mt": 7260,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen",
       "d": "2026-10-25",
       "ix": "gcd(A276086(row(n)-col(n)), A276086(col(n)))",
       "mt": 7260,

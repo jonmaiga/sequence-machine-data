@@ -2,6 +2,7 @@
   "oi": 113025,
   "ps": [
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "2*(2*row(n)-1)*T(n-1,k-1)+T(n-2,k)",
       "mt": 1483,
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "C(row(n)+col(n), 2*col(n))*(2*col(n))!/col(n)!",
       "mt": 665,

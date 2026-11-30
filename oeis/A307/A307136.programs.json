@@ -2,6 +2,7 @@
   "oi": 307136,
   "ps": [
     {
+      "a": "Paolo Xausa",
       "d": "2026-10-18",
       "ix": "ceil(2*sqrt(n+1+round(sqrt(n+1))))",
       "mt": 10000,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Wolfdieter Lang",
       "d": "2025-04-13",
       "ix": "ceil(2*sqrt(A000037(n+1)))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 146963,
   "ps": [
     {
+      "a": "Philippe Deléham and Klaus Brockhaus",
       "d": "2022-08-30",
       "ix": "ogf((1-3x)/(1-6x+2x^2))",
       "mt": 134,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham and Klaus Brockhaus",
       "d": "2025-04-13",
       "ix": "6*a(n-1)-2*a(n-2)",
       "mt": 134,
@@ -45,6 +47,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "∑{#}[n, A098158(C(n+1, 2)+#)*3^(2*#)*7^(n-#)]/3^n",
       "mt": 82,

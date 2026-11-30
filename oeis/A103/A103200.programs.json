@@ -2,6 +2,7 @@
   "oi": 103200,
   "ps": [
     {
+      "a": "Pierre CAMI and Gerald McGarvey",
       "d": "2025-04-12",
       "ix": "3+8*a(n-2)-a(n-4)",
       "mt": 224,
@@ -30,6 +31,7 @@
       ]
     },
     {
+      "a": "K. S. Bhanu and M. N. Deshpande",
       "d": "2021-10-01",
       "ix": "a(n-4)+sqrt(60*a(n-2)²+60*a(n-2)+1)",
       "mt": 112,
@@ -67,6 +69,7 @@
       ]
     },
     {
+      "a": "Pierre CAMI and Gerald McGarvey",
       "d": "2026-10-28",
       "ix": "ogf((1+x+x^2)/(1-x-8x^2+8x^3+x^4-x^5))",
       "mt": 224,
@@ -83,7 +86,10 @@
         "1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2026-10-31",

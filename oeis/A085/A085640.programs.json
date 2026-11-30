@@ -2,6 +2,7 @@
   "oi": 85640,
   "ps": [
     {
+      "a": "Creighton Dement",
       "d": "2026-10-28",
       "ix": "ogf((1+3x+3x^2-x^3)/(1-4x-6x^2-4x^3+x^4))",
       "mt": 139,
@@ -18,7 +19,10 @@
         "-1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     }
   ]
 }

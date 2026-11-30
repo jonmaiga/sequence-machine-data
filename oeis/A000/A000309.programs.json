@@ -2,6 +2,7 @@
   "oi": 309,
   "ps": [
     {
+      "a": "N. J. A. Sloane and Robert G. Wilson v",
       "d": "2021-10-01",
       "ix": "2^(n-1)*A000139(n)",
       "mt": 94,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane and Robert G. Wilson v",
       "d": "2026-10-19",
       "ix": "4*a(n-1)*C(3*n, 3)/C(2*n+2, 3)",
       "mt": 89,
@@ -52,6 +54,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane and Robert G. Wilson v",
       "d": "2025-04-13",
       "ix": "2^n*(3*n)!/((n+1)!*(2*n+1)!)",
       "mt": 23,

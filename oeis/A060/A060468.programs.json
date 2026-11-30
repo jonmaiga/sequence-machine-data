@@ -2,6 +2,7 @@
   "oi": 60468,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2021-11-01",
       "ix": "A025591(4*n)",
       "mt": 87,
@@ -10,9 +11,13 @@
         "n",
         "*",
         "A025591"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {
+      "a": "Henry Bottomley",
       "d": "2021-11-01",
       "ix": "A063865(4*n)",
       "mt": 87,
@@ -21,9 +26,13 @@
         "n",
         "*",
         "A063865"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {
+      "a": "Henry Bottomley",
       "d": "2021-11-01",
       "ix": "A063867(4*n)",
       "mt": 87,
@@ -32,6 +41,9 @@
         "n",
         "*",
         "A063867"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {

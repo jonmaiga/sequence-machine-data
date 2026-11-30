@@ -2,6 +2,7 @@
   "oi": 7731,
   "ps": [
     {
+      "a": "N. J. A. Sloane",
       "d": "2021-10-01",
       "ix": "a(floor(n/2))+a(floor(n/3))+a(floor(n/6))",
       "mt": 10000,

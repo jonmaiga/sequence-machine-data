@@ -2,6 +2,7 @@
   "oi": 55096,
   "ps": [
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-25",
       "ix": "(row(n)+2)²+(col(n)+1)²",
       "mt": 10000,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A133819(C(row(n)+1, 2)+col(n)+1)+A140978(C(row(n)+1, 2)+col(n)+1)",
       "mt": 10000,

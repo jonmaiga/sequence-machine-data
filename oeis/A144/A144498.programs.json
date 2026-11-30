@@ -2,6 +2,7 @@
   "oi": 144498,
   "ps": [
     {
+      "a": "David Applegate and N. J. A. Sloane",
       "d": "2021-11-01",
       "ix": "A001515(n+1)-A001515(n)",
       "mt": 60,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "David Applegate and N. J. A. Sloane",
       "d": "2025-04-13",
       "ix": "A144301(n+2)-A144301(n+1)",
       "mt": 60,

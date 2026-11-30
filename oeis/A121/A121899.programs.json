@@ -2,6 +2,7 @@
   "oi": 121899,
   "ps": [
     {
+      "a": "Mohammad K. Azarian",
       "d": "2021-10-01",
       "ix": "ceil((π+e)*sqrt(n))",
       "mt": 10000,

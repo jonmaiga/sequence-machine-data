@@ -2,6 +2,7 @@
   "oi": 66667,
   "ps": [
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "(row(n)+col(n)+1)*T(n-1,k)-T(n-1,k-1)",
       "mt": 2282,
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "2*row(n)*T(n-1,k)-T(n-1,k-1)-row(n)*(row(n)-1)*T(n-2,k)",
       "mt": 2282,
@@ -55,6 +57,7 @@
       ]
     },
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "(-1)^col(n)*C(row(n), col(n))*(row(n)+1)!/(col(n)+1)!",
       "mt": 1853,

@@ -2,6 +2,7 @@
   "oi": 243594,
   "ps": [
     {
+      "a": "Annette Kim",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*row(n)^col(n)",
       "mt": 52,

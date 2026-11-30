@@ -2,6 +2,7 @@
   "oi": 143392,
   "ps": [
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2026-10-19",
       "ix": "a(n-1)²-2*a(n-1)-a(n-2)²+2*a(n-2)",
       "mt": 14,

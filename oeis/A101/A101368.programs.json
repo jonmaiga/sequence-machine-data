@@ -2,6 +2,7 @@
   "oi": 101368,
   "ps": [
     {
+      "a": "Floor van Lamoen",
       "d": "2025-04-20",
       "ix": "5*a(n-1)-a(n-2)-1",
       "mt": 149,
@@ -28,6 +29,7 @@
       ]
     },
     {
+      "a": "M. Benito, O. Ciaurri and E. Fernandez",
       "d": "2026-10-19",
       "ix": "(1+a(n-1)+a(n-1)²)/a(n-2)",
       "mt": 76,

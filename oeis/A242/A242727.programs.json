@@ -2,6 +2,7 @@
   "oi": 242727,
   "ps": [
     {
+      "a": "Wesley Ivan Hurt and Antonio Osorio",
       "d": "2026-10-28",
       "ix": "ogf((1+4x+11x^2+17x^3+12x^4+9x^5+2x^6)/(1-3x+3x^2-3x^3+6x^4-6x^5+3x^6-3x^7+3x^8-x^9))",
       "mt": 10000,
@@ -32,6 +33,7 @@
       ]
     },
     {
+      "a": "Wesley Ivan Hurt and Antonio Osorio",
       "d": "2021-11-25",
       "ix": "A238328(n+1)-A239667(n+1)-A241084(n+1)-A238702(n+1)",
       "mt": 10000,

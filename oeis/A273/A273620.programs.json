@@ -2,6 +2,7 @@
   "oi": 273620,
   "ps": [
     {
+      "a": "Peter Kagey",
       "d": "2026-10-25",
       "ix": "floor(sqrt(col(n)+1)*floor((row(n)-col(n)+1)/sqrt(col(n)+1)+1))",
       "mt": 10000,

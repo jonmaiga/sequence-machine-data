@@ -2,6 +2,7 @@
   "oi": 329854,
   "ps": [
     {
+      "a": "Werner Schulte",
       "d": "2026-10-25",
       "ix": "((row(n)-col(n))*(row(n)+col(n)-1)+2)/2",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 356463,
   "ps": [
     {
+      "a": "Greg Dresden and Ding Hao",
       "d": "2022-09-14",
       "ix": "ogf((3-8x+x^2)/(1-4x+x^2+x^3))",
       "mt": 178,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Greg Dresden and Ding Hao",
       "d": "2025-04-12",
       "ix": "4*a(n-1)-a(n-2)-a(n-3)",
       "mt": 178,

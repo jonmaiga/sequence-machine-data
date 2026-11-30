@@ -2,6 +2,7 @@
   "oi": 286517,
   "ps": [
     {
+      "a": "Bernd C. Kellner and Jonathan Sondow",
       "d": "2026-10-18",
       "ix": "A144845(2*(n+1))/A144845(2*(n+1)+1)",
       "mt": 1000,

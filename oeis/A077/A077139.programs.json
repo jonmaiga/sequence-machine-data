@@ -2,6 +2,7 @@
   "oi": 77139,
   "ps": [
     {
+      "a": "Amarnath Murthy",
       "d": "2021-10-01",
       "ix": "lcm(n+1, a(n-1))/gcd(n+1, a(n-1))",
       "mt": 339,

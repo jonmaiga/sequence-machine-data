@@ -2,6 +2,7 @@
   "oi": 112358,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-29",
       "ix": "C(row(n), col(n))*(A008949(C(row(n)+2, 2)+col(n))+1)/2",
       "mt": 66,

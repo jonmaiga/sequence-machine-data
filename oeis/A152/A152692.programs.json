@@ -2,6 +2,7 @@
   "oi": 152692,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2025-04-20",
       "ix": "n*(3^n-2^n-1)",
       "mt": 205,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2025-04-13",
       "ix": "n*3^n-n*2^n-n",
       "mt": 205,
@@ -49,6 +51,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-10-20",
       "ix": "n*3^n-n*2^n-n*1",
       "mt": 205,
@@ -76,6 +79,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-10-20",
       "ix": "n*3^n-n*2^n-n*1^n",
       "mt": 205,
@@ -105,6 +109,7 @@
       ]
     },
     {
+      "a": "R. J. Mathar",
       "d": "2026-11-27",
       "ix": "ogf((8x^2-42x^3+72x^4-42x^5)/(1-12x+58x^2-144x^3+193x^4-132x^5+36x^6))",
       "mt": 203,

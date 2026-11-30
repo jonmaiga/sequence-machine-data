@@ -2,6 +2,7 @@
   "oi": 184675,
   "ps": [
     {
+      "a": "Mircea Merca",
       "d": "2026-10-18",
       "ix": "n+1+floor(sqrt(4*(n+1)+1))",
       "mt": 10000,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-18",
       "ix": "n+1+floor(sqrt(n+1)+sqrt(n+2))",
       "mt": 10000,

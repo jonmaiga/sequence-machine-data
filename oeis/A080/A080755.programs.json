@@ -2,6 +2,7 @@
   "oi": 80755,
   "ps": [
     {
+      "a": "Benoit Cloitre and N. J. A. Sloane",
       "d": "2026-10-18",
       "ix": "ceil((n+1)*(1+1/sqrt(2)))",
       "mt": 10000,

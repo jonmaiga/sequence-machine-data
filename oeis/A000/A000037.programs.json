@@ -2,6 +2,7 @@
   "oi": 37,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Simon Plouffe",
       "d": "2026-10-18",
       "ix": "n+1+floor(1/2+sqrt(n+1))",
       "mt": 10000,

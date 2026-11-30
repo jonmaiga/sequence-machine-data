@@ -2,6 +2,7 @@
   "oi": 156732,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-25",
       "ix": "(row(n)-2*col(n))²/(row(n)+2)*C(row(n)+2, col(n)+1)",
       "mt": 1326,
@@ -36,6 +37,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula",
       "d": "2026-10-25",
       "ix": "(row(n)-2*col(n))²/(row(n)-col(n)+1)*C(row(n)+1, col(n)+1)",
       "mt": 1326,

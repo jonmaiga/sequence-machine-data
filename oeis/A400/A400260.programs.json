@@ -2,6 +2,7 @@
   "oi": 400260,
   "ps": [
     {
+      "a": "Antti Karttunen",
       "d": "2026-10-28",
       "ix": "val(A327859(col(n)), A000040(1+row(n)-col(n)))",
       "mt": 10000,

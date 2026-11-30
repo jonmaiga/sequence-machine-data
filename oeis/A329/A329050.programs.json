@@ -2,6 +2,7 @@
   "oi": 329050,
   "ps": [
     {
+      "a": "Antti Karttunen and Peter Munn",
       "d": "2026-10-25",
       "ix": "A000040(col(n)+1)^2^(row(n)-col(n))",
       "mt": 45,
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen and Peter Munn",
       "d": "2026-10-29",
       "ix": "A329332(C(2^col(n)+2^(row(n)-col(n))+1, 2)+2^col(n))",
       "mt": 21,

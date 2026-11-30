@@ -2,6 +2,7 @@
   "oi": 52984,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2022-08-30",
       "ix": "ogf((1-2x)/(1-5x+2x^2))",
       "mt": 153,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2021-11-06",
       "ix": "5*a(n-1)-2*a(n-2)",
       "mt": 152,
@@ -45,6 +47,7 @@
       ]
     },
     {
+      "a": "Irene Sermon",
       "d": "2025-04-13",
       "ix": "(a(n-1)²+2^n)/a(n-2)",
       "mt": 78,

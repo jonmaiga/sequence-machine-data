@@ -2,6 +2,7 @@
   "oi": 93850,
   "ps": [
     {
+      "a": "Amarnath Murthy",
       "d": "2026-10-25",
       "ix": "10^row(n)-1+(col(n)+1)*floor(9*10^row(n)/(row(n)+2))",
       "mt": 5050,

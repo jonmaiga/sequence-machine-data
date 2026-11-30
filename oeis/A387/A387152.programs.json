@@ -2,6 +2,7 @@
   "oi": 387152,
   "ps": [
     {
+      "a": "Natalia L. Skirrow",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n)-1)*T(n-1,k)+T(n-1,k-1)-(row(n)-col(n)-2)*T(n-2,k-1)",
       "mt": 2629,

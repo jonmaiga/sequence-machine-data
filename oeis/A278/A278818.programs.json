@@ -2,6 +2,7 @@
   "oi": 278818,
   "ps": [
     {
+      "a": "Jon E. Schoenfield",
       "d": "2025-04-20",
       "ix": "ceil(sqrt(2*n+1))²-n",
       "mt": 10000,

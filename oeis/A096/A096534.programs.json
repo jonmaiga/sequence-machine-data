@@ -2,6 +2,7 @@
   "oi": 96534,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2021-11-06",
       "ix": "(a(n-1)+a(n-2))%(n+1)",
       "mt": 10000,

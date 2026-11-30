@@ -2,6 +2,7 @@
   "oi": 91512,
   "ps": [
     {
+      "a": "Ralf Stephan and Labos Elemer",
       "d": "2026-10-18",
       "ix": "(n+1)*(val(n+1, 2)+1)",
       "mt": 10000,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Ralf Stephan and Labos Elemer",
       "d": "2023-05-16",
       "ix": "A069895(n+1)/2",
       "mt": 10000,
@@ -40,6 +42,7 @@
       ]
     },
     {
+      "a": "Ralf Stephan and Labos Elemer",
       "d": "2021-11-24",
       "ix": "(n+1)*A001511(n+1)",
       "mt": 10000,

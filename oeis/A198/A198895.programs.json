@@ -2,6 +2,7 @@
   "oi": 198895,
   "ps": [
     {
+      "a": "Petros Hadjicostas",
       "d": "2026-10-29",
       "ix": "(col(n)+1)*T(n-1,k)+(row(n)-col(n)+1)*T(row(n)-1, col(n)-2)",
       "mt": 52,

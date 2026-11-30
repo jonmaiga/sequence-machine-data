@@ -2,6 +2,7 @@
   "oi": 90583,
   "ps": [
     {
+      "a": "Hugo Pfoertner",
       "d": "2025-04-20",
       "ix": "round(sqrt((2*n+1/3)*π)*n^n/exp(n))",
       "mt": 57,

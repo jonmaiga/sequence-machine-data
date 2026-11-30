@@ -2,6 +2,7 @@
   "oi": 188037,
   "ps": [
     {
+      "a": "Felix Fröhlich",
       "d": "2026-10-19",
       "ix": "floor((n+1)*sqrt(2))-1-floor(n*sqrt(2))",
       "mt": 10000,

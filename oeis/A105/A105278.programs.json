@@ -2,6 +2,7 @@
   "oi": 105278,
   "ps": [
     {
+      "a": "Ron L.J. van den Burg",
       "d": "2026-10-29",
       "ix": "A089231(C(row(n)+1, 2)+row(n)+1-col(n))",
       "mt": 2278,
@@ -28,6 +29,7 @@
       ]
     },
     {
+      "a": "Miklos Kristof",
       "d": "2026-10-25",
       "ix": "C(row(n)+1, col(n)+1)*row(n)!/col(n)!",
       "mt": 1912,

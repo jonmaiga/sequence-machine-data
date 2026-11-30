@@ -2,6 +2,7 @@
   "oi": 238803,
   "ps": [
     {
+      "a": "Joerg Arndt and Alois P. Heinz",
       "d": "2026-10-20",
       "ix": "((2*n-1)*a(n-1)+n*(n-2)*a(n-2))/(n-1)",
       "mt": 111,
@@ -40,6 +41,7 @@
       ]
     },
     {
+      "a": "Joerg Arndt and Alois P. Heinz",
       "d": "2026-10-29",
       "ix": "A238802(C(2*n+1, 2)+n)",
       "mt": 26,

@@ -2,6 +2,7 @@
   "oi": 52582,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2026-10-19",
       "ix": "2*n*n!",
       "mt": 69,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Alois P. Heinz",
       "d": "2025-04-13",
       "ix": "2*A001563(n)",
       "mt": 69,
@@ -35,6 +37,7 @@
       ]
     },
     {
+      "a": "Michael Somos",
       "d": "2025-04-13",
       "ix": "A001339(n)-A007808(n)",
       "mt": 69,

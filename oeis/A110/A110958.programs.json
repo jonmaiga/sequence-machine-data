@@ -2,6 +2,7 @@
   "oi": 110958,
   "ps": [
     {
+      "a": "James C. McMahon",
       "d": "2026-10-28",
       "ix": "floor(exp(n+1)-exp(n))-A000045(n)",
       "mt": 230,

@@ -2,6 +2,7 @@
   "oi": 62452,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2025-04-20",
       "ix": "round(log(n^n)^(1+log(1+log(1+n))))",
       "mt": 57,

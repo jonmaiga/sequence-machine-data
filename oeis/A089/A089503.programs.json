@@ -2,6 +2,7 @@
   "oi": 89503,
   "ps": [
     {
+      "a": "Stefano Negro",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*C(2*(row(n)+1), col(n))*col(n)!",
       "mt": 1481,

@@ -2,6 +2,7 @@
   "oi": 336302,
   "ps": [
     {
+      "a": "William Phoenix Marcum",
       "d": "2026-10-25",
       "ix": "(n+1)²%ceil(sqrt(n+1))",
       "mt": 10000,

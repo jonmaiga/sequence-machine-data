@@ -2,6 +2,7 @@
   "oi": 236312,
   "ps": [
     {
+      "a": "Alex Ratushnyak",
       "d": "2021-11-01",
       "ix": "floor((n+e)²)",
       "mt": 10000,

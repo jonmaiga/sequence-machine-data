@@ -2,6 +2,7 @@
   "oi": 52560,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2021-11-01",
       "ix": "3*n!",
       "mt": 70,
@@ -17,6 +18,7 @@
       ]
     },
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2026-10-13",
       "ix": "n*a(n-1)",
       "mt": 70,

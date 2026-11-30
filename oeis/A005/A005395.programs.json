@@ -2,6 +2,7 @@
   "oi": 5395,
   "ps": [
     {
+      "a": "Wesley Ivan Hurt",
       "d": "2025-04-12",
       "ix": "ceil(sqrt(2*π)*n^(n+1/2)/e^n)",
       "mt": 57,

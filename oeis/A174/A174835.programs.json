@@ -2,6 +2,7 @@
   "oi": 174835,
   "ps": [
     {
+      "a": "Richard Choulet",
       "d": "2025-04-12",
       "ix": "a(abs(floor(n/5-a(n-2))))",
       "mt": 9999,

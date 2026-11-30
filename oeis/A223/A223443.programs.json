@@ -2,6 +2,7 @@
   "oi": 223443,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((28-64x+8x^2)/(1-6x+8x^2))",
       "mt": 164,
@@ -15,9 +16,13 @@
         "8",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "R. H. Hardin",
       "d": "2025-04-12",
       "ix": "6*a(n-1)-8*a(n-2)",
       "mt": 164,
@@ -39,7 +44,10 @@
         "*",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2021-12-23",

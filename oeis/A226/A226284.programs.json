@@ -2,6 +2,7 @@
   "oi": 226284,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2026-10-19",
       "ix": "floor((n+1)/2)!*floor((n+2)/2)!*C(floor((n+1)/2), 3)*C(floor((n+2)/2), 3)",
       "mt": 77,

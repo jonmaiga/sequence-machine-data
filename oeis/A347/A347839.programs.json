@@ -2,6 +2,7 @@
   "oi": 347839,
   "ps": [
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "4^col(n)*(2+3*(row(n)-col(n))+3*floor((row(n)-col(n)+1)/3))",
       "mt": 55,
@@ -40,6 +41,7 @@
       ]
     },
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "4^col(n)*A347838(row(n)-col(n)+1)",
       "mt": 55,

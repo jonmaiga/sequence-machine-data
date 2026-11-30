@@ -2,6 +2,7 @@
   "oi": 54893,
   "ps": [
     {
+      "a": "Hieronymus Fischer",
       "d": "2022-10-19",
       "ix": "a(floor(n/4))+floor(n/4)",
       "mt": 10000,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Henry Bottomley",
       "d": "2021-11-01",
       "ix": "(n-A053737(n))/3",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 225050,
   "ps": [
     {
+      "a": "Ravichandran Subramanian",
       "d": "2026-10-19",
       "ix": "2*C(3*n, n)-C(2*n, n)",
       "mt": 110,

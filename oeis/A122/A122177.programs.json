@@ -2,6 +2,7 @@
   "oi": 122177,
   "ps": [
     {
+      "a": "Paul D. Hanna",
       "d": "2026-10-25",
       "ix": "C(col(n)*(col(n)+1)/2+row(n)-col(n)+2, row(n)-col(n))",
       "mt": 5497,
@@ -37,6 +38,7 @@
       ]
     },
     {
+      "a": "Paul D. Hanna",
       "d": "2026-10-25",
       "ix": "C((col(n)+1)*(col(n)+2)/2+row(n)-col(n)-(col(n)+1)+2, row(n)-col(n))",
       "mt": 5497,

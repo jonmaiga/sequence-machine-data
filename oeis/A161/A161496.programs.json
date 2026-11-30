@@ -2,6 +2,7 @@
   "oi": 161496,
   "ps": [
     {
+      "a": "Gerson Washiski Barbosa",
       "d": "2025-04-13",
       "ix": "floor((A000043(n+1)-1)/4)",
       "mt": 51,

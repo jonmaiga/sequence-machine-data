@@ -2,6 +2,7 @@
   "oi": 293676,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2021-11-01",
       "ix": "round(e*A000045(n))",
       "mt": 479,

@@ -2,6 +2,7 @@
   "oi": 78633,
   "ps": [
     {
+      "a": "Mambetov Timur and Takenov Nurdin",
       "d": "2026-10-18",
       "ix": "2*(n+1)+ceil(2*sqrt(n+1))",
       "mt": 10000,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Tanya Khovanova",
       "d": "2026-10-18",
       "ix": "(4*(n+1)+A027709(n+1))/2",
       "mt": 10000,

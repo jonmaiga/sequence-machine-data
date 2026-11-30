@@ -2,6 +2,7 @@
   "oi": 157638,
   "ps": [
     {
+      "a": "Werner Schulte",
       "d": "2026-10-29",
       "ix": "C(row(n), col(n))*A022166(C(row(n)+1, 2)+col(n))",
       "mt": 645,
@@ -29,6 +30,7 @@
       ]
     },
     {
+      "a": "Andrew Howroyd",
       "d": "2026-10-25",
       "ix": "row(n)!*A005329(row(n))/(col(n)!*A005329(col(n))*(row(n)-col(n))!*A005329(row(n)-col(n)))",
       "mt": 276,

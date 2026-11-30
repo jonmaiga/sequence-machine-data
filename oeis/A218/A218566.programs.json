@@ -2,6 +2,7 @@
   "oi": 218566,
   "ps": [
     {
+      "a": "M. F. Hasler",
       "d": "2026-10-25",
       "ix": "row(n)*C(row(n), col(n))*col(n)!*A093883(col(n)+1)",
       "mt": 28,

@@ -2,6 +2,7 @@
   "oi": 259222,
   "ps": [
     {
+      "a": "Ehren Metcalfe",
       "d": "2026-10-25",
       "ix": "2^(col(n)+2)+A001911(row(n)-col(n)+1)*A000045(col(n)+4)+A234933(row(n)-col(n)+2)",
       "mt": 480,
@@ -37,7 +38,10 @@
         "A234933",
         "+"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     }
   ]
 }

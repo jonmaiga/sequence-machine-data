@@ -2,6 +2,7 @@
   "oi": 94442,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "T(n-1,k)+2*T(n-1,k-1)+T(n-2,k)-T(n-2,k-1)-T(row(n)-2, col(n)-2)",
       "mt": 10000,
@@ -35,6 +36,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "A000045(row(n)+2-col(n))*C(row(n), col(n))",
       "mt": 10000,

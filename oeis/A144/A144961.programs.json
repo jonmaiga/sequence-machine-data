@@ -2,6 +2,7 @@
   "oi": 144961,
   "ps": [
     {
+      "a": "Nathaniel Johnston",
       "d": "2026-10-31",
       "ix": "A000045(max(col(n)-1, 1))*A000931(row(n)-col(n))",
       "mt": 10000,

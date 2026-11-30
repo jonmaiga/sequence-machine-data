@@ -2,6 +2,7 @@
   "oi": 331504,
   "ps": [
     {
+      "a": "Washington Bomfim",
       "d": "2026-10-19",
       "ix": "C(C(n+1, 2), floor((n+1)*n/4))",
       "mt": 23,

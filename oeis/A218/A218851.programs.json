@@ -2,6 +2,7 @@
   "oi": 218851,
   "ps": [
     {
+      "a": "Benoit Cloitre",
       "d": "2026-10-19",
       "ix": "2*floor((n+1+sin(n+1)/(2*sin(1/2)))*log(n+1))+1",
       "mt": 56,

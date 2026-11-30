@@ -2,6 +2,7 @@
   "oi": 355266,
   "ps": [
     {
+      "a": "Peter Luschny and Mélika Tebni",
       "d": "2026-10-29",
       "ix": "A000110(col(n))*A130534(C(row(n)+1, 2)+col(n))",
       "mt": 2354,

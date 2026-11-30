@@ -2,6 +2,7 @@
   "oi": 369690,
   "ps": [
     {
+      "a": "Peter Munn and Michael De Vlieger",
       "d": "2026-10-31",
       "ix": "max(A119288(n+1), A053669(n+1))",
       "mt": 10000,

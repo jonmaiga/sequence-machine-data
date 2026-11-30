@@ -2,6 +2,7 @@
   "oi": 271654,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2021-11-11",
       "ix": "∑{d}[n+1, C(n, #-1)]",
       "mt": 273,

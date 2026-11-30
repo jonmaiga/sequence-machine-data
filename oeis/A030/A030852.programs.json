@@ -2,6 +2,7 @@
   "oi": 30852,
   "ps": [
     {
+      "a": "Vincenzo Librandi",
       "d": "2026-10-18",
       "ix": "floor(exp(19/20)*(n+1)!)",
       "mt": 69,

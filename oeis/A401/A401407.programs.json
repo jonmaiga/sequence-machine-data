@@ -2,6 +2,7 @@
   "oi": 401407,
   "ps": [
     {
+      "a": "Leandro Hector Gallego and Jianing Song",
       "d": "2026-10-28",
       "ix": "A008836(n+1)*A101455(n+1)",
       "mt": 9999,

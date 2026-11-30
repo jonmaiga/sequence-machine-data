@@ -2,6 +2,7 @@
   "oi": 357498,
   "ps": [
     {
+      "a": "Tamas Sandor Nagy",
       "d": "2026-10-29",
       "ix": "A357431(C(row(n)+1, 2)+col(n)+1)/(row(n)+1-col(n))",
       "mt": 9870,

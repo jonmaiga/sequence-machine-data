@@ -2,6 +2,7 @@
   "oi": 122586,
   "ps": [
     {
+      "a": "Peter C. Heinig",
       "d": "2026-10-19",
       "ix": "floor((n+1)/3^floor(log(n+1)/log(3)))",
       "mt": 10000,

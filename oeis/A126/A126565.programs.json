@@ -2,6 +2,7 @@
   "oi": 126565,
   "ps": [
     {
+      "a": "Rick L. Shepherd",
       "d": "2025-04-13",
       "ix": "ceil(sin(n)*cos(n))",
       "mt": 10000,

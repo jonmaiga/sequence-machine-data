@@ -2,6 +2,7 @@
   "oi": 258468,
   "ps": [
     {
+      "a": "Carlos Eduardo Olivieri",
       "d": "2026-10-25",
       "ix": "lcm(n+1, n+1-A000005(n+1))",
       "mt": 10000,

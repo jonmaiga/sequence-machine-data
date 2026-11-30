@@ -2,6 +2,7 @@
   "oi": 190973,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2022-08-30",
       "ix": "ogf(x/(1-7x+4x^2))",
       "mt": 126,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2021-11-06",
       "ix": "7*a(n-1)-4*a(n-2)",
       "mt": 126,
@@ -45,6 +47,7 @@
       ]
     },
     {
+      "a": "Giorgio Balzarotti",
       "d": "2026-10-19",
       "ix": "((7/2+1/2*sqrt(33))^n-(7/2-1/2*sqrt(33))^n)/sqrt(33)",
       "mt": 125,

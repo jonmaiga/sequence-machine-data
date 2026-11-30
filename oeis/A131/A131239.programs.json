@@ -2,6 +2,7 @@
   "oi": 131239,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-25",
       "ix": "3*C(row(n), col(n))-2*C(floor((row(n)+col(n))/2), col(n))",
       "mt": 5151,
@@ -34,6 +35,7 @@
       ]
     },
     {
+      "a": "Gary W. Adamson",
       "d": "2026-10-29",
       "ix": "3*A007318(C(row(n)+1, 2)+col(n))-2*A046854(C(row(n)+1, 2)+col(n))",
       "mt": 5151,

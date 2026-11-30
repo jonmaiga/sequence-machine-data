@@ -2,6 +2,7 @@
   "oi": 171997,
   "ps": [
     {
+      "a": "Roger L. Bagula",
       "d": "2025-05-04",
       "ix": "a(n-1)+a(n-2)-floor(a(n-2)/2)-floor(a(n-5)/2)",
       "mt": 1659,

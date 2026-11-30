@@ -2,6 +2,7 @@
   "oi": 253203,
   "ps": [
     {
+      "a": "Tom Edgar and Zak Seidov",
       "d": "2021-11-24",
       "ix": "A256244(n+1)²",
       "mt": 80,
@@ -17,6 +18,7 @@
       ]
     },
     {
+      "a": "Tom Edgar and Zak Seidov",
       "d": "2026-10-18",
       "ix": "n+1+2*A256243(n+1)",
       "mt": 80,

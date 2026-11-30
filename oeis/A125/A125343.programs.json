@@ -2,6 +2,7 @@
   "oi": 125343,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((1-x^2-8x^3)/(1-6x+x^2+4x^3))",
       "mt": 133,
@@ -17,9 +18,13 @@
         "-8",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2025-04-12",
       "ix": "6*a(n-1)-a(n-2)-4*a(n-3)",
       "mt": 133,
@@ -47,7 +52,10 @@
         "*",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     }
   ]
 }

@@ -2,6 +2,7 @@
   "oi": 346467,
   "ps": [
     {
+      "a": "Antti Karttunen and Thomas Ordowski",
       "d": "2021-11-24",
       "ix": "A346466(n+1)*A346481(n+1)",
       "mt": 10000,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen and Thomas Ordowski",
       "d": "2025-04-13",
       "ix": "A002322(A027642(n))",
       "mt": 30,

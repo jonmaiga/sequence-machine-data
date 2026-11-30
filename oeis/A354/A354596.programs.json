@@ -2,6 +2,7 @@
   "oi": 354596,
   "ps": [
     {
+      "a": "David Lovler",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))²+(2*col(n)-4)*floor((row(n)-col(n))/2)²",
       "mt": 5151,

@@ -2,6 +2,7 @@
   "oi": 212450,
   "ps": [
     {
+      "a": "Mohammad K. Azarian",
       "d": "2026-10-18",
       "ix": "ceil(n+1+log(n+1))",
       "mt": 10000,

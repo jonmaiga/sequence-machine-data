@@ -2,6 +2,7 @@
   "oi": 64194,
   "ps": [
     {
+      "a": "Guillaume Hanrot and Paul Zimmermann",
       "d": "2026-10-18",
       "ix": "a(floor((n+1)/2)-1)+2*a(ceil((n+1)/2)-1)",
       "mt": 10000,
@@ -35,6 +36,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane",
       "d": "2024-12-07",
       "ix": "2*A268514(n)+1",
       "mt": 10000,

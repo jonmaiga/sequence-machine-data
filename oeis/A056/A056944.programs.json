@@ -2,6 +2,7 @@
   "oi": 56944,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-19",
       "ix": "2*n-floor((sqrt(8*n+1)-1)/2)*ceil((sqrt(8*n+1)-1)/2)",
       "mt": 10000,

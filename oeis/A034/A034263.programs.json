@@ -2,6 +2,7 @@
   "oi": 34263,
   "ps": [
     {
+      "a": "Clark Kimberling, Barry E. Williams",
       "d": "2026-10-28",
       "ix": "ogf((1+3x)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))",
       "mt": 10000,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-19",
       "ix": "(4*n+5)*C(n+4, 4)/5",
       "mt": 10000,
@@ -48,6 +50,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling, Barry E. Williams",
       "d": "2026-10-19",
       "ix": "C(n+4, 4)*(4*n+5)/5",
       "mt": 10000,
@@ -73,6 +76,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling, Barry E. Williams",
       "d": "2026-10-20",
       "ix": "(1+n)*(2+n)*(3+n)*(4+n)*(4*n+5)/120",
       "mt": 10000,

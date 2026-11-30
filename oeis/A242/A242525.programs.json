@@ -2,6 +2,7 @@
   "oi": 242525,
   "ps": [
     {
+      "a": "Andrew Howroyd",
       "d": "2026-10-28",
       "ix": "ogf((1-x^2+x^3+x^4-x^5-x^6)/(1-x-x^2-x^4-x^5))",
       "mt": 389,
@@ -22,9 +23,13 @@
         "-1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Andrew Howroyd",
       "d": "2025-05-04",
       "ix": "a(n-1)+a(n-2)+a(n-4)+a(n-5)",
       "mt": 389,
@@ -56,7 +61,10 @@
         "a",
         "+"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2022-05-22",

@@ -2,6 +2,7 @@
   "oi": 309974,
   "ps": [
     {
+      "a": "Altug Alkan and Rémy Sigrist",
       "d": "2026-10-18",
       "ix": "round((2*(n+1)-a(n-1)-a(n-2))/a(n-3))",
       "mt": 10000,

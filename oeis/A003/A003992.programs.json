@@ -2,6 +2,7 @@
   "oi": 3992,
   "ps": [
     {
+      "a": "Marc LeBrun",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))^col(n)",
       "mt": 4823,

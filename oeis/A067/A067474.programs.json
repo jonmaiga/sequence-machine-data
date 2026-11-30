@@ -2,6 +2,7 @@
   "oi": 67474,
   "ps": [
     {
+      "a": "Rick L. Shepherd",
       "d": "2026-10-18",
       "ix": "ceil(sqrt(4*10^n))²",
       "mt": 100,

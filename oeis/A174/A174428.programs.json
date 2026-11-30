@@ -2,6 +2,7 @@
   "oi": 174428,
   "ps": [
     {
+      "a": "Juri-Stepan Gerasimov",
       "d": "2026-10-25",
       "ix": "A000203(row(n)+1)%(col(n)+1)",
       "mt": 10000,

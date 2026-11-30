@@ -2,6 +2,7 @@
   "oi": 394813,
   "ps": [
     {
+      "a": "Husiev Andrii Alekseevich",
       "d": "2026-10-29",
       "ix": "A395021(C(2*(row(n)+1), 2)+2*(row(n)+1)-2*(col(n)+1)+1)",
       "mt": 21,

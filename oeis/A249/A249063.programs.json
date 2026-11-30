@@ -2,6 +2,7 @@
   "oi": 249063,
   "ps": [
     {
+      "a": "Oussama Moutaoikil",
       "d": "2021-11-25",
       "ix": "floor(cos(n+1)*A000720(n+1))",
       "mt": 10000,

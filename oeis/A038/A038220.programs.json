@@ -2,6 +2,7 @@
   "oi": 38220,
   "ps": [
     {
+      "a": "Zagros Lalo",
       "d": "2026-10-25",
       "ix": "3*T(n-1,k)+2*T(n-1,k-1)",
       "mt": 10000,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Charles R Greathouse IV",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*3^(row(n)-col(n))*2^col(n)",
       "mt": 10000,

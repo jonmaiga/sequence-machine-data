@@ -2,6 +2,7 @@
   "oi": 140474,
   "ps": [
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2025-04-20",
       "ix": "a(n-a(n-1))+a(floor(n/8))",
       "mt": 83,

@@ -2,6 +2,7 @@
   "oi": 64780,
   "ps": [
     {
+      "a": "Rayhan Ahmed",
       "d": "2026-08-12",
       "ix": "floor(exp(n+1))-ceil(exp(n))+1",
       "mt": 230,

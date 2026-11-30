@@ -2,6 +2,7 @@
   "oi": 368745,
   "ps": [
     {
+      "a": "Peter Bala",
       "d": "2026-10-25",
       "ix": "1/(row(n)+1-col(n))*C(row(n), col(n))*C(2*row(n), row(n))",
       "mt": 6836,

@@ -2,6 +2,7 @@
   "oi": 180250,
   "ps": [
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2022-08-31",
       "ix": "ogf(x/(1-5x-10x^2))",
       "mt": 124,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2025-04-13",
       "ix": "5*a(n-1)+10*a(n-2)",
       "mt": 124,
@@ -46,6 +48,7 @@
       ]
     },
     {
+      "a": "Rolf Pleisch",
       "d": "2026-10-18",
       "ix": "((5+sqrt(65))^n-(5-sqrt(65))^n)/(2^n*sqrt(65))",
       "mt": 90,

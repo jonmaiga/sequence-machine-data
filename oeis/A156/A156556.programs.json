@@ -2,6 +2,7 @@
   "oi": 156556,
   "ps": [
     {
+      "a": "Paolo P. Lava and Giorgio Balzarotti",
       "d": "2026-10-28",
       "ix": "∑{#}[n-1, (n^(#+1))%(n+#+1)]",
       "mt": 57,

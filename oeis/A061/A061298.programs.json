@@ -2,6 +2,7 @@
   "oi": 61298,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-25",
       "ix": "(3*col(n)^(row(n)-col(n))-(col(n)-2)^(row(n)-col(n)))/2",
       "mt": 4772,

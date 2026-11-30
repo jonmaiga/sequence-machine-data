@@ -2,6 +2,7 @@
   "oi": 97045,
   "ps": [
     {
+      "a": "Rick L. Shepherd",
       "d": "2022-04-07",
       "ix": "a(n-1)-a(floor(sqrt(n+1))-1)",
       "mt": 10000,

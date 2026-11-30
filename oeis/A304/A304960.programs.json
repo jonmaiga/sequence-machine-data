@@ -2,6 +2,7 @@
   "oi": 304960,
   "ps": [
     {
+      "a": "Franck Maminirina Ramaharo",
       "d": "2026-11-27",
       "ix": "ogf((12-108x)/(1-23x+90x^2))",
       "mt": 79,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Franck Maminirina Ramaharo",
       "d": "2025-04-12",
       "ix": "(108*18^n+48*5^n)/13",
       "mt": 79,
@@ -44,6 +46,7 @@
       ]
     },
     {
+      "a": "Franck Maminirina Ramaharo",
       "d": "2021-10-01",
       "ix": "18*a(n-1)-48*5^(n-1)",
       "mt": 79,

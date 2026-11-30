@@ -2,6 +2,7 @@
   "oi": 225473,
   "ps": [
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-29",
       "ix": "A225467(C(row(n)+1, 2)+col(n))*col(n)!",
       "mt": 1303,

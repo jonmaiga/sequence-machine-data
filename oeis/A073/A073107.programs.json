@@ -2,6 +2,7 @@
   "oi": 73107,
   "ps": [
     {
+      "a": "Werner Schulte",
       "d": "2026-10-25",
       "ix": "row(n)*T(n-1,k)+C(row(n), col(n))",
       "mt": 2485,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Werner Schulte",
       "d": "2026-10-25",
       "ix": "A000522(row(n)-col(n))*C(row(n), col(n))",
       "mt": 2485,

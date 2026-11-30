@@ -2,6 +2,7 @@
   "oi": 338089,
   "ps": [
     {
+      "a": "Pontus von Brömssen",
       "d": "2025-05-04",
       "ix": "a(n-1)+a(n-2)+a(n-3)-2*a(n-5)",
       "mt": 21,
@@ -37,7 +38,10 @@
         "*",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2022-08-20",

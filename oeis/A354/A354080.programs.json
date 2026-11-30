@@ -2,6 +2,7 @@
   "oi": 354080,
   "ps": [
     {
+      "a": "Stefano Spezia",
       "d": "2022-09-14",
       "ix": "ogf((1+3x)/(1-x-x^2-x^3))",
       "mt": 378,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Greg Dresden and Veda Garigipati",
       "d": "2025-04-13",
       "ix": "a(n-1)+a(n-2)+a(n-3)",
       "mt": 378,

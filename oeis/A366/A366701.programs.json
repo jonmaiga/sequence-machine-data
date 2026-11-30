@@ -2,6 +2,7 @@
   "oi": 366701,
   "ps": [
     {
+      "a": "Stefano Spezia",
       "d": "2025-04-20",
       "ix": "round(n*log(3/2)/log(2))",
       "mt": 10000,

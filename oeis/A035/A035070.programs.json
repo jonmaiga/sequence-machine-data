@@ -2,6 +2,7 @@
   "oi": 35070,
   "ps": [
     {
+      "a": "Patrick De Geest",
       "d": "2026-10-18",
       "ix": "ceil(sqrt(3*10^(n+1)))",
       "mt": 99,

@@ -2,6 +2,7 @@
   "oi": 153894,
   "ps": [
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2021-11-01",
       "ix": "5*2^n-1",
       "mt": 330,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "R. J. Mathar",
       "d": "2022-08-30",
       "ix": "ogf((4-3x)/(1-3x+2x^2))",
       "mt": 330,
@@ -37,6 +39,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-11-24",
       "ix": "2*a(n-1)+1",
       "mt": 330,
@@ -57,6 +60,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2021-11-01",
       "ix": "A052549(n+1)",
       "mt": 330,

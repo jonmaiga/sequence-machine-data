@@ -2,6 +2,7 @@
   "oi": 193242,
   "ps": [
     {
+      "a": "Alexander R. Povolotsky",
       "d": "2021-10-01",
       "ix": "(C(n, floor(n/2))+2)^n",
       "mt": 20,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Alexander R. Povolotsky",
       "d": "2021-11-01",
       "ix": "(A051920(n)+1)^n",
       "mt": 20,
@@ -39,6 +41,7 @@
       ]
     },
     {
+      "a": "Alexander R. Povolotsky",
       "d": "2021-11-01",
       "ix": "(A001405(n)+2)^n",
       "mt": 20,

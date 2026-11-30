@@ -2,6 +2,7 @@
   "oi": 112774,
   "ps": [
     {
+      "a": "Jonathan Vos Post and Ray Chandler",
       "d": "2021-11-24",
       "ix": "2*A003627(n+1)",
       "mt": 10000,
@@ -18,6 +19,7 @@
       ]
     },
     {
+      "a": "Jonathan Vos Post and Ray Chandler",
       "d": "2025-04-12",
       "ix": "6*A024893(n+1)+4",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 176163,
   "ps": [
     {
+      "a": "José María Grau Ribas",
       "d": "2026-10-28",
       "ix": "floor(1/n²*a(n-1)²)",
       "mt": 12,

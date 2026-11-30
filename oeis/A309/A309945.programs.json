@@ -2,6 +2,7 @@
   "oi": 309945,
   "ps": [
     {
+      "a": "Wesley Ivan Hurt",
       "d": "2026-10-19",
       "ix": "n-floor(sqrt(2*(n+1)-2))",
       "mt": 10000,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Zhandos Mambetali",
       "d": "2026-10-18",
       "ix": "floor(n+1-sqrt(2*(n+1)-1))",
       "mt": 10000,

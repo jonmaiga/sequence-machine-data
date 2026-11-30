@@ -2,6 +2,7 @@
   "oi": 81954,
   "ps": [
     {
+      "a": "Amarnath Murthy",
       "d": "2026-10-25",
       "ix": "2^(row(n)+1-col(n))*3^col(n)",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 24501,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2021-10-01",
       "ix": "floor(C(3*n, n)/C(2*n, n))",
       "mt": 110,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-19",
       "ix": "floor(C(4*n, 2*n)/C(4*n, n))",
       "mt": 68,

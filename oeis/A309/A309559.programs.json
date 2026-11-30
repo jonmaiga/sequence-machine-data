@@ -2,6 +2,7 @@
   "oi": 309559,
   "ps": [
     {
+      "a": "Philip K Hotchkiss",
       "d": "2026-10-25",
       "ix": "1+row(n)+col(n)²/2-col(n)/2+col(n)*(row(n)-col(n))",
       "mt": 10000,

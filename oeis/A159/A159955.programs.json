@@ -2,6 +2,7 @@
   "oi": 159955,
   "ps": [
     {
+      "a": "William Walkington",
       "d": "2026-10-25",
       "ix": "(n+floor(n/3))%3",
       "mt": 10000,

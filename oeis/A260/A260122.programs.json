@@ -2,6 +2,7 @@
   "oi": 260122,
   "ps": [
     {
+      "a": "Ilya Gutkovskiy",
       "d": "2026-10-18",
       "ix": "floor(sqrt(A002109(n+1)))",
       "mt": 14,

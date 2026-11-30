@@ -2,6 +2,7 @@
   "oi": 66320,
   "ps": [
     {
+      "a": "Christian G. Bower",
       "d": "2026-10-25",
       "ix": "C(row(n)+1, col(n))*col(n)^col(n)*(row(n)+1-col(n))^(row(n)+1-col(n)-1)",
       "mt": 1653,

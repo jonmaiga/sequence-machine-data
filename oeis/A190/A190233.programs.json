@@ -2,6 +2,7 @@
   "oi": 190233,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-18",
       "ix": "floor((n+1)*(sin(π/8)+cos(π/8)))-floor((n+1)*cos(π/8))-floor((n+1)*sin(π/8))",
       "mt": 10000,

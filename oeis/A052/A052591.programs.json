@@ -2,6 +2,7 @@
   "oi": 52591,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2025-04-20",
       "ix": "(1/4*(-1)^(1-n)+1/2*n+1/4)*n!",
       "mt": 70,
@@ -36,6 +37,7 @@
       ]
     },
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-19",
       "ix": "(n+1)!-A052558(n)",
       "mt": 69,

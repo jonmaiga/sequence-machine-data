@@ -2,6 +2,7 @@
   "oi": 365638,
   "ps": [
     {
+      "a": "Thomas Scheuerle",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*col(n)!*2^(C(row(n), 2)-C(col(n), 2))",
       "mt": 45,
@@ -34,6 +35,7 @@
       ]
     },
     {
+      "a": "Peter Luschny",
       "d": "2026-10-29",
       "ix": "A008279(C(row(n)+1, 2)+col(n))*A117260(C(row(n)+1, 2)+col(n))",
       "mt": 45,

@@ -2,6 +2,7 @@
   "oi": 108756,
   "ps": [
     {
+      "a": "Petros Hadjicostas",
       "d": "2026-10-29",
       "ix": "T(n-1,k-1)+2*T(n-2,k)-T(row(n)-4, col(n))",
       "mt": 10000,
@@ -30,6 +31,7 @@
       ]
     },
     {
+      "a": "Paul Barry",
       "d": "2026-10-25",
       "ix": "C(floor((row(n)+col(n)+1)/2)+col(n), floor((row(n)+col(n))/2-col(n)))",
       "mt": 10000,

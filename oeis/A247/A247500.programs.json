@@ -2,6 +2,7 @@
   "oi": 247500,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "row(n)!/col(n)!*C(row(n)+2, col(n)+1)/(row(n)+2)",
       "mt": 2282,
@@ -35,6 +36,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A105278(C(row(n)+1, 2)+col(n)+1)/(row(n)+1-col(n))",
       "mt": 2282,
@@ -66,6 +68,7 @@
       ]
     },
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "row(n)!*C(row(n)+1, col(n))/(col(n)+1)!",
       "mt": 1913,

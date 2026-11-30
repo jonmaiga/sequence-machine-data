@@ -2,6 +2,7 @@
   "oi": 97971,
   "ps": [
     {
+      "a": "Emeric Deutsch and Ira M. Gessel",
       "d": "2025-04-13",
       "ix": "2*A006157(n+2)",
       "mt": 68,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Emeric Deutsch and Ira M. Gessel",
       "d": "2026-10-20",
       "ix": "(n+2)!*(2*(n+2)-1)/3",
       "mt": 67,

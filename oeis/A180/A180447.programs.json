@@ -2,6 +2,7 @@
   "oi": 180447,
   "ps": [
     {
+      "a": "William A. Tedeschi",
       "d": "2025-04-20",
       "ix": "floor((sqrt(24*n+1)+1)/6)",
       "mt": 10000,

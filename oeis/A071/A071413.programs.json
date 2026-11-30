@@ -2,6 +2,7 @@
   "oi": 71413,
   "ps": [
     {
+      "a": "Reinhard Zumkeller",
       "d": "2021-10-01",
       "ix": "a(floor(n/2))+n*(-1)^n",
       "mt": 10000,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-25",
       "ix": "a(floor(n/2))+n*(-1)^(n%2)",
       "mt": 10000,

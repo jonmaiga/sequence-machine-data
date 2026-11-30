@@ -2,6 +2,7 @@
   "oi": 208357,
   "ps": [
     {
+      "a": "Panayotis Vlamos and Antonios Panayotopoulos",
       "d": "2021-12-05",
       "ix": "A005315(n+2)²",
       "mt": 27,
@@ -17,6 +18,7 @@
       ]
     },
     {
+      "a": "Hunter Hogan",
       "d": "2026-10-28",
       "ix": "A005316(2*(n+1)+1)²",
       "mt": 27,

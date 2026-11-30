@@ -2,6 +2,7 @@
   "oi": 180222,
   "ps": [
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2022-08-31",
       "ix": "ogf(x/(1-4x-8x^2))",
       "mt": 137,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2025-04-13",
       "ix": "4*a(n-1)+8*a(n-2)",
       "mt": 137,
@@ -46,6 +48,7 @@
       ]
     },
     {
+      "a": "R. J. Mathar",
       "d": "2022-06-25",
       "ix": "2^(n-1)*A002605(n)",
       "mt": 137,
@@ -64,6 +67,7 @@
       ]
     },
     {
+      "a": "Nathaniel Johnston",
       "d": "2026-10-18",
       "ix": "(-1)^(n+1)*A174443(n)",
       "mt": 137,

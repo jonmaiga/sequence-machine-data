@@ -2,6 +2,7 @@
   "oi": 351263,
   "ps": [
     {
+      "a": "Pontus von Brömssen",
       "d": "2026-10-29",
       "ix": "A059441(C(row(n)+1, 2)+col(n)+1)*2^((row(n)+1)*col(n)/2)",
       "mt": 267,

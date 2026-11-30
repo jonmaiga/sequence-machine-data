@@ -2,6 +2,7 @@
   "oi": 277044,
   "ps": [
     {
+      "a": "Colin Barker and Charles R Greathouse IV",
       "d": "2026-10-28",
       "ix": "ogf((16x^3+80x^4+56x^5+64x^6+24x^7)/(1-x-4x^2+4x^3+6x^4-6x^5-4x^6+4x^7+x^8-x^9))",
       "mt": 10000,

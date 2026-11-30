@@ -2,6 +2,7 @@
   "oi": 130777,
   "ps": [
     {
+      "a": "Paul Barry",
       "d": "2026-10-25",
       "ix": "(-1)^C(row(n)-col(n)+1, 2)*C(floor((row(n)+col(n))/2), col(n))",
       "mt": 10000,
@@ -37,6 +38,7 @@
       ]
     },
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "(-1)^(row(n)-col(n))*T(n-1,k)+1/2*(1+(-1)^(row(n)-col(n)))*T(n-1,k-1)",
       "mt": 10000,

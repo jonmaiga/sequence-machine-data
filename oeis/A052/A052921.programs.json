@@ -2,6 +2,7 @@
   "oi": 52921,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2022-08-30",
       "ix": "ogf((1-x)/(1-3x+2x^2-x^3))",
       "mt": 274,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2021-10-01",
       "ix": "3*a(n-1)-2*a(n-2)+a(n-3)",
       "mt": 274,
@@ -52,6 +54,7 @@
       ]
     },
     {
+      "a": "Michael Somos",
       "d": "2021-12-06",
       "ix": "A000931(3*n+5)",
       "mt": 274,

@@ -2,6 +2,7 @@
   "oi": 80342,
   "ps": [
     {
+      "a": "Rick L. Shepherd",
       "d": "2026-10-18",
       "ix": "ceil(log(n+1)/log(3))",
       "mt": 10000,

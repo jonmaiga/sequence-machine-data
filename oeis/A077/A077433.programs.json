@@ -2,6 +2,7 @@
   "oi": 77433,
   "ps": [
     {
+      "a": "Reinhard Zumkeller",
       "d": "2024-09-18",
       "ix": "floor(A077430(n+1)/2)",
       "mt": 10000,

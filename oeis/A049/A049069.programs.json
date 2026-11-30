@@ -2,6 +2,7 @@
   "oi": 49069,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Clark Kimberling, Michael Somos",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n)+1)*col(n)*2^(col(n)-1)+1",
       "mt": 10000,

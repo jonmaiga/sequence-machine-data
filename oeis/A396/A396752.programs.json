@@ -2,6 +2,7 @@
   "oi": 396752,
   "ps": [
     {
+      "a": "Aitzaz Imtiaz",
       "d": "2026-08-12",
       "ix": "n*floor(sqrt(n))",
       "mt": 10000,

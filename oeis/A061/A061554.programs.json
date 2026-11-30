@@ -2,6 +2,7 @@
   "oi": 61554,
   "ps": [
     {
+      "a": "Peter Bala",
       "d": "2026-10-25",
       "ix": "C(row(n), floor((row(n)-col(n))/2))",
       "mt": 10000,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-25",
       "ix": "C(col(n)+row(n)-col(n), floor((row(n)-col(n))/2))",
       "mt": 10000,

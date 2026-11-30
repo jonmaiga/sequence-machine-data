@@ -2,6 +2,7 @@
   "oi": 395328,
   "ps": [
     {
+      "a": "Eric W. Weisstein",
       "d": "2026-10-18",
       "ix": "1+ceil(log2(n+2))+ceil(log2(n+3))",
       "mt": 10000,

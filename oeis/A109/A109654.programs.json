@@ -2,6 +2,7 @@
   "oi": 109654,
   "ps": [
     {
+      "a": "Charles R Greathouse IV and Danny Rorabaugh",
       "d": "2026-10-25",
       "ix": "A000040(floor((n+1)*ϕ²))",
       "mt": 3820,

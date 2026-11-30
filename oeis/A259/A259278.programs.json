@@ -2,6 +2,7 @@
   "oi": 259278,
   "ps": [
     {
+      "a": "Ayse Pelin Ozcan and Feyza Duman",
       "d": "2026-10-28",
       "ix": "ogf(1/(1-x-x^6-x^7))",
       "mt": 743,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Ayse Pelin Ozcan and Feyza Duman",
       "d": "2025-05-04",
       "ix": "a(n-1)+a(n-6)+a(n-7)",
       "mt": 743,

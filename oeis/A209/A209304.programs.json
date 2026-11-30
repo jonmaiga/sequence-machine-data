@@ -2,6 +2,7 @@
   "oi": 209304,
   "ps": [
     {
+      "a": "Boris Putievskiy",
       "d": "2026-10-25",
       "ix": "col(n)+1+4*(row(n)-col(n))",
       "mt": 10000,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Boris Putievskiy",
       "d": "2026-10-25",
       "ix": "col(n)+1+4*(row(n)-col(n)+1)-4",
       "mt": 10000,

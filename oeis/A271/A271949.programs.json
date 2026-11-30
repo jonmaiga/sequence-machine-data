@@ -2,6 +2,7 @@
   "oi": 271949,
   "ps": [
     {
+      "a": "Vladimir Shevelev and Peter J. C. Moses",
       "d": "2026-10-19",
       "ix": "(a(n-1)*a(n-10)+a(n-5)*a(n-6))/a(n-11)",
       "mt": 87,

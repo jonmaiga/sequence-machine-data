@@ -2,6 +2,7 @@
   "oi": 390791,
   "ps": [
     {
+      "a": "Seiichi Manyama",
       "d": "2026-10-28",
       "ix": "ogf((6-26x-4x^2)/(1-21x+26x^2-44x^3+8x^4))",
       "mt": 77,
@@ -17,7 +18,10 @@
         "-4",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     }
   ]
 }

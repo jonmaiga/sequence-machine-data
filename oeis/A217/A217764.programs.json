@@ -2,6 +2,7 @@
   "oi": 217764,
   "ps": [
     {
+      "a": "Ross La Haye",
       "d": "2026-10-25",
       "ix": "floor((col(n)+2)/2)*3^(row(n)-col(n))-floor((col(n)+1)/2)*2^(row(n)-col(n))",
       "mt": 10000,

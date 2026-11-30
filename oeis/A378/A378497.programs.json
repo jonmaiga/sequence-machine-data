@@ -2,6 +2,7 @@
   "oi": 378497,
   "ps": [
     {
+      "a": "Jonathan Shadrach Gilbert",
       "d": "2026-10-18",
       "ix": "floor(7/18*4^(n+1))",
       "mt": 166,

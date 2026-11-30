@@ -2,6 +2,7 @@
   "oi": 10758,
   "ps": [
     {
+      "a": "Sean A. Irvine",
       "d": "2026-10-28",
       "ix": "∑{#}[floor(n/2)-(1+floor(n/4)), C(n-(#+1+floor(n/4)), #+1+floor(n/4))]",
       "mt": 408,

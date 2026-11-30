@@ -2,6 +2,7 @@
   "oi": 348407,
   "ps": [
     {
+      "a": "Stefano Spezia",
       "d": "2022-08-31",
       "ix": "ogf((4-3x-6x^2)/(1-3x+4x^3))",
       "mt": 325,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Paul Curtz and Thomas Scheuerle",
       "d": "2025-04-12",
       "ix": "2^(n+2)+A113861(n+1)",
       "mt": 325,
@@ -42,6 +44,7 @@
       ]
     },
     {
+      "a": "Stefano Spezia",
       "d": "2025-04-13",
       "ix": "3*a(n-1)-4*a(n-3)",
       "mt": 324,
@@ -69,6 +72,7 @@
       ]
     },
     {
+      "a": "Paul Curtz and Thomas Scheuerle",
       "d": "2025-04-13",
       "ix": "2^(n+2)+n*2^n-A045883(n)",
       "mt": 324,
@@ -94,6 +98,7 @@
       ]
     },
     {
+      "a": "Paul Curtz and Thomas Scheuerle",
       "d": "2025-04-13",
       "ix": "2^(n+2)+n*2^n-round((3*n+1)*2^n/9)",
       "mt": 323,
@@ -129,6 +134,7 @@
       ]
     },
     {
+      "a": "Paul Curtz and Thomas Scheuerle",
       "d": "2026-10-19",
       "ix": "((n+1)*3*2^(n+1)+29*2^n+(-1)^n)/9",
       "mt": 322,

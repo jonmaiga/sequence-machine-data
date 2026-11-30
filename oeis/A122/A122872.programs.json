@@ -2,6 +2,7 @@
   "oi": 122872,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-25",
       "ix": "row(n)-col(n)+1+col(n)*2^floor(log2(row(n)-col(n)+1))",
       "mt": 78,
@@ -35,6 +36,7 @@
       ]
     },
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-25",
       "ix": "row(n)-col(n)+1+col(n)*A053644(row(n)-col(n)+1)",
       "mt": 78,

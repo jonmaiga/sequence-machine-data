@@ -2,6 +2,7 @@
   "oi": 233295,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-25",
       "ix": "2^col(n)*(C(row(n), col(n))+3*C(row(n), col(n)+1)+2*C(row(n), col(n)+2))",
       "mt": 10000,
@@ -43,6 +44,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "2^col(n)*A125165(C(row(n)+1, 2)+col(n))",
       "mt": 10000,

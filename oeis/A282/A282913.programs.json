@@ -2,6 +2,7 @@
   "oi": 282913,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2025-05-04",
       "ix": "a(n-1)+16*a(n-4)-16*a(n-5)",
       "mt": 331,
@@ -31,9 +32,13 @@
         "*",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((1+2x+4x^2+6x^3-4x^4+2x^5)/(1-x-16x^4+16x^5))",
       "mt": 330,
@@ -53,7 +58,10 @@
         "2",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2021-11-01",

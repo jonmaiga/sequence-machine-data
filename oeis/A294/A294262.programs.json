@@ -2,6 +2,7 @@
   "oi": 294262,
   "ps": [
     {
+      "a": "Jean-François Alcover and Paul Curtz",
       "d": "2026-10-28",
       "ix": "ogf((1-2x-x^2)/(1-3x-5x^2-x^3))",
       "mt": 161,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Jean-François Alcover and Paul Curtz",
       "d": "2025-04-12",
       "ix": "4*a(n-1)+a(n-2)+2*(-1)^n",
       "mt": 161,
@@ -53,6 +55,7 @@
       ]
     },
     {
+      "a": "Jean-François Alcover and Paul Curtz",
       "d": "2021-10-01",
       "ix": "3*a(n-1)+5*a(n-2)+a(n-3)",
       "mt": 161,
@@ -85,6 +88,7 @@
       ]
     },
     {
+      "a": "Jean-François Alcover and Paul Curtz",
       "d": "2021-11-01",
       "ix": "A005252(3*n)",
       "mt": 161,
@@ -99,6 +103,7 @@
       ]
     },
     {
+      "a": "Jean-François Alcover and Paul Curtz",
       "d": "2026-10-25",
       "ix": "(A000045(3*n+1)+(-1)^n)/2",
       "mt": 160,
@@ -123,6 +128,7 @@
       ]
     },
     {
+      "a": "Jean-François Alcover and Paul Curtz",
       "d": "2025-04-13",
       "ix": "A110679(n)-A001076(n)",
       "mt": 160,
@@ -139,6 +145,7 @@
       ]
     },
     {
+      "a": "Jean-François Alcover and Paul Curtz",
       "d": "2026-10-28",
       "ix": "∑{#}[floor(3*n/4), C(3*n-2*#, 2*#)]",
       "mt": 136,

@@ -2,6 +2,7 @@
   "oi": 360033,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-25",
       "ix": "2^col(n)*(row(n)-col(n)+1)-A001045(col(n))",
       "mt": 10000,

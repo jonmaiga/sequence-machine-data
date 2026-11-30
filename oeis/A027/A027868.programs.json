@@ -2,6 +2,7 @@
   "oi": 27868,
   "ps": [
     {
+      "a": "Hieronymus Fischer",
       "d": "2025-04-12",
       "ix": "floor(n/5)+a(floor(n/5))",
       "mt": 10000,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Warut Roonguthai",
       "d": "2021-11-01",
       "ix": "(n-A053824(n))/4",
       "mt": 10000,

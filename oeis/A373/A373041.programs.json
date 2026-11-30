@@ -2,6 +2,7 @@
   "oi": 373041,
   "ps": [
     {
+      "a": "Andrés Sancho and Hugo Pfoertner",
       "d": "2026-10-18",
       "ix": "(A373051(n+5)-A373051(n+4))/2",
       "mt": 9996,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Andrés Sancho and Hugo Pfoertner",
       "d": "2026-10-18",
       "ix": "(A123323(n+5)-3*A023022(n+5))/2",
       "mt": 9996,

@@ -2,6 +2,7 @@
   "oi": 190306,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-18",
       "ix": "n+1+floor((n+1)*cosh(1))+floor((n+1)/tanh(1))",
       "mt": 10000,

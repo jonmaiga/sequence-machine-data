@@ -2,6 +2,7 @@
   "oi": 125605,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-25",
       "ix": "(T(n-1,k-1)+T(n-1,k))/gcd(T(n-1,k-1), T(n-1,k))",
       "mt": 5151,

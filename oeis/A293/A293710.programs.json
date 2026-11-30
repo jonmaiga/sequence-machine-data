@@ -2,6 +2,7 @@
   "oi": 293710,
   "ps": [
     {
+      "a": "S. Arolkar and Y S Valaulikar",
       "d": "2026-10-18",
       "ix": "ogf(x^2/(1-4x-4x^2-x^3))",
       "mt": 148,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "S. Arolkar and Y S Valaulikar",
       "d": "2025-04-20",
       "ix": "4*a(n-1)+4*a(n-2)+a(n-3)",
       "mt": 148,

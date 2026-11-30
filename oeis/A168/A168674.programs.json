@@ -2,6 +2,7 @@
   "oi": 168674,
   "ps": [
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2022-08-31",
       "ix": "ogf((4x-2x^2)/(1-2x+x^3))",
       "mt": 477,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2021-11-01",
       "ix": "2*A001610(n)",
       "mt": 477,
@@ -36,6 +38,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2025-04-13",
       "ix": "2*a(n-1)-a(n-3)",
       "mt": 476,

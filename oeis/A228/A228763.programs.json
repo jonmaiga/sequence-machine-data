@@ -2,6 +2,7 @@
   "oi": 228763,
   "ps": [
     {
+      "a": "Yeshwant Shivrai Valaulikar",
       "d": "2026-10-19",
       "ix": "a(n-1)+a(n-2)+a(n-1)*a(n-2)",
       "mt": 13,
@@ -34,6 +35,7 @@
       ]
     },
     {
+      "a": "Bruno Berselli",
       "d": "2026-10-25",
       "ix": "2^A000032(n)-1",
       "mt": 13,

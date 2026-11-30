@@ -2,6 +2,7 @@
   "oi": 49581,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-25",
       "ix": "abs(row(n)-2*col(n))",
       "mt": 10000,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Peter Luschny",
       "d": "2026-10-31",
       "ix": "max(col(n), row(n)-col(n))-min(col(n), row(n)-col(n))",
       "mt": 10000,

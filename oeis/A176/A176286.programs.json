@@ -2,6 +2,7 @@
   "oi": 176286,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-25",
       "ix": "row(n)^4-(row(n)-col(n))^4-col(n)^4+1",
       "mt": 5151,
@@ -32,6 +33,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula",
       "d": "2026-10-25",
       "ix": "1+2*col(n)*(row(n)-col(n))*(col(n)²-row(n)*col(n)+2*row(n)²)",
       "mt": 5151,

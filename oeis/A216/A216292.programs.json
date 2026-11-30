@@ -2,6 +2,7 @@
   "oi": 216292,
   "ps": [
     {
+      "a": "Charles R Greathouse IV",
       "d": "2021-11-25",
       "ix": "floor(A078494(n+1)/10)",
       "mt": 10000,

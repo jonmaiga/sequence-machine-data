@@ -2,6 +2,7 @@
   "oi": 97482,
   "ps": [
     {
+      "a": "Gerald McGarvey",
       "d": "2025-04-13",
       "ix": "floor(sqrt(a(n-2)*a(n-1)))+3",
       "mt": 10000,

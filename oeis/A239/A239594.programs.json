@@ -2,6 +2,7 @@
   "oi": 239594,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((4+3x+x^3+x^4-x^5)/(1-x^2-x^5))",
       "mt": 1081,
@@ -21,9 +22,13 @@
         "-1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "R. H. Hardin",
       "d": "2021-11-06",
       "ix": "a(n-2)+a(n-5)",
       "mt": 1081,
@@ -43,6 +48,9 @@
         "sub",
         "a",
         "+"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {

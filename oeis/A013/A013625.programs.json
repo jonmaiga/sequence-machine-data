@@ -2,6 +2,7 @@
   "oi": 13625,
   "ps": [
     {
+      "a": "Ranjan Kumar Dhani",
       "d": "2026-10-28",
       "ix": "7*T(n-1,k-1)+4*T(n-1,k)",
       "mt": 4904,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Ranjan Kumar Dhani",
       "d": "2026-10-28",
       "ix": "C(row(n), col(n))*7^col(n)*4^(row(n)-col(n))",
       "mt": 4904,

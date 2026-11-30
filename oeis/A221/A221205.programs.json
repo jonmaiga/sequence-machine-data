@@ -2,6 +2,7 @@
   "oi": 221205,
   "ps": [
     {
+      "a": "Vladimir Pletser",
       "d": "2021-11-30",
       "ix": "round(sqrt(A006880(n)))",
       "mt": 30,

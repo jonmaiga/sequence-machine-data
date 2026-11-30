@@ -2,6 +2,7 @@
   "oi": 87413,
   "ps": [
     {
+      "a": "Charles R Greathouse IV",
       "d": "2026-10-19",
       "ix": "a(n-1)+C(3*(n+1), n+1)/3",
       "mt": 109,

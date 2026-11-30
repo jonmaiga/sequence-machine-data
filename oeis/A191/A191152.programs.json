@@ -2,6 +2,7 @@
   "oi": 191152,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-20",
       "ix": "floor(4*(n+1)*e)-2*floor(2*(n+1)*e)",
       "mt": 10000,

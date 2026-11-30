@@ -2,6 +2,7 @@
   "oi": 50504,
   "ps": [
     {
+      "a": "Enrique Pérez Herrero",
       "d": "2021-11-01",
       "ix": "floor((n+1)*log(n+1))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 258782,
   "ps": [
     {
+      "a": "Eli Sadoff",
       "d": "2021-11-01",
       "ix": "round(log2(n!))",
       "mt": 70,
@@ -16,6 +17,7 @@
       ]
     },
     {
+      "a": "Michel Marcus",
       "d": "2025-04-20",
       "ix": "round(log(n!)/log(2))",
       "mt": 70,

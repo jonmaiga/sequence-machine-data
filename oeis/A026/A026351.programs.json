@@ -2,6 +2,7 @@
   "oi": 26351,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Clark Kimberling",
       "d": "2025-04-20",
       "ix": "floor(n*ϕ)+1",
       "mt": 10000,

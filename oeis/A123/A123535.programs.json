@@ -2,6 +2,7 @@
   "oi": 123535,
   "ps": [
     {
+      "a": "Jonathan Vos Post",
       "d": "2026-10-20",
       "ix": "a(floor(n/3))+a(floor(2*n/3))+n+1",
       "mt": 10000,

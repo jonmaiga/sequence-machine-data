@@ -2,6 +2,7 @@
   "oi": 379604,
   "ps": [
     {
+      "a": "Darío Clavijo",
       "d": "2026-10-18",
       "ix": "ceil((n+1)/floor(sqrt(n+1)))",
       "mt": 10000,

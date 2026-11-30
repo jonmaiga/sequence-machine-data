@@ -2,6 +2,7 @@
   "oi": 350297,
   "ps": [
     {
+      "a": "Robert B Fowler",
       "d": "2026-10-25",
       "ix": "row(n)!*(row(n)-1)^col(n)/col(n)!",
       "mt": 45,
@@ -29,6 +30,7 @@
       ]
     },
     {
+      "a": "Peter Luschny",
       "d": "2026-10-29",
       "ix": "C(row(n), col(n))*A350269(C(row(n)+1, 2)+col(n))",
       "mt": 45,

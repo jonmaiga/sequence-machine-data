@@ -2,6 +2,7 @@
   "oi": 280814,
   "ps": [
     {
+      "a": "Jon E. Schoenfield",
       "d": "2026-10-25",
       "ix": "floor((n+1+(n+1)%2+(n+1+1/2)*sqrt(2))/4)",
       "mt": 69,
@@ -30,7 +31,10 @@
         "/",
         "floor"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2026-11-01",

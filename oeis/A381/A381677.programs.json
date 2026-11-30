@@ -2,6 +2,7 @@
   "oi": 381677,
   "ps": [
     {
+      "a": "Juan Martin Rodriguez",
       "d": "2026-10-19",
       "ix": "floor(a(n-1)*3/2)",
       "mt": 563,

@@ -2,6 +2,7 @@
   "oi": 22924,
   "ps": [
     {
+      "a": "Bernard Schott",
       "d": "2026-11-10",
       "ix": "floor((n+1)*log(2)/log(3))-floor(n*log(2)/log(3))",
       "mt": 10000,

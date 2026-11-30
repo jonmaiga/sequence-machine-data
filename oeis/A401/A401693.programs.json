@@ -2,6 +2,7 @@
   "oi": 401693,
   "ps": [
     {
+      "a": "Alper Ferudun and Hunter Hogan",
       "d": "2026-11-10",
       "ix": "∑{#}[n, (1+min(#+1-(n+1)%2, n+1-(#+1)))*A000108(#+1)]",
       "mt": 171,
@@ -39,6 +40,7 @@
       ]
     },
     {
+      "a": "Alper Ferudun and Hunter Hogan",
       "d": "2026-11-10",
       "ix": "A014140(n+1)-2*A014140(floor(n/2))-(1+(-1)^(n+1))/2",
       "mt": 171,
@@ -73,6 +75,7 @@
       ]
     },
     {
+      "a": "Alper Ferudun and Hunter Hogan",
       "d": "2026-11-10",
       "ix": "a(n-2)+2*A014137(n+1)-2*A014137(floor(n/2))-A000108(n+1)",
       "mt": 171,

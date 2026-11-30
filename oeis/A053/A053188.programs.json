@@ -2,6 +2,7 @@
   "oi": 53188,
   "ps": [
     {
+      "a": "Paolo Xausa",
       "d": "2026-10-28",
       "ix": "abs(round(sqrt(n))²-n)",
       "mt": 10000,

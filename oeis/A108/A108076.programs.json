@@ -2,6 +2,7 @@
   "oi": 108076,
   "ps": [
     {
+      "a": "David Wasserman",
       "d": "2026-10-29",
       "ix": "A071946(C(row(n)+1, 2)+row(n)-col(n))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 176777,
   "ps": [
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2025-04-13",
       "ix": "2^n-n*(n-3)",
       "mt": 333,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-10-28",
       "ix": "ogf((1-x-5x^2+7x^3)/(1-5x+9x^2-7x^3+2x^4))",
       "mt": 332,
@@ -45,6 +47,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-11-24",
       "ix": "5*a(n-1)-9*a(n-2)+7*a(n-3)-2*a(n-4)",
       "mt": 331,

@@ -2,6 +2,7 @@
   "oi": 207976,
   "ps": [
     {
+      "a": "Michael Somos",
       "d": "2026-10-20",
       "ix": "floor(exp(log(a(n-1))*(n+1)/n))",
       "mt": 33,

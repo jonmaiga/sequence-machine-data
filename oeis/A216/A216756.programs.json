@@ -2,6 +2,7 @@
   "oi": 216756,
   "ps": [
     {
+      "a": "Arkadiusz Wesolowski",
       "d": "2025-04-20",
       "ix": "floor(exp(exp(n/exp(γ))))",
       "mt": 10,

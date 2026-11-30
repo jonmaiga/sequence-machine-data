@@ -2,6 +2,7 @@
   "oi": 184814,
   "ps": [
     {
+      "a": "Michel Marcus",
       "d": "2026-10-18",
       "ix": "n+1+floor((n+1)*sqrt(2/5))+floor((n+1)*sqrt(3/5))",
       "mt": 10000,

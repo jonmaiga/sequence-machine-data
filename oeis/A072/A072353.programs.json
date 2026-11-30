@@ -2,6 +2,7 @@
   "oi": 72353,
   "ps": [
     {
+      "a": "Hans J. H. Tuenter",
       "d": "2026-10-19",
       "ix": "floor((n+1)*log(10)/log(ϕ)+log(5)/(2*log(ϕ)))",
       "mt": 9002,

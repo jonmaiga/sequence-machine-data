@@ -2,6 +2,7 @@
   "oi": 349039,
   "ps": [
     {
+      "a": "Rémy Sigrist",
       "d": "2026-10-25",
       "ix": "col(n)²-col(n)*(row(n)-col(n))+(row(n)-col(n))²",
       "mt": 10000,
@@ -33,6 +34,7 @@
       ]
     },
     {
+      "a": "Rémy Sigrist",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))²-(row(n)-col(n))*col(n)+col(n)²",
       "mt": 10000,

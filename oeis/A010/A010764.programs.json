@@ -2,6 +2,7 @@
   "oi": 10764,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Simon Plouffe",
       "d": "2026-10-19",
       "ix": "floor((n+3)/2)%floor((n+3)/3)",
       "mt": 10000,
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane, Simon Plouffe",
       "d": "2026-10-28",
       "ix": "ogf((x^3+x^4-x^5-x^6+x^7+2x^8-2x^10)/(1-x^2-x^3+x^5))",
       "mt": 10000,

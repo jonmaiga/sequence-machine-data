@@ -2,6 +2,7 @@
   "oi": 51631,
   "ps": [
     {
+      "a": "Charlie Neder",
       "d": "2026-10-25",
       "ix": "C(row(n)+2, col(n)+1)-3*C(row(n), col(n))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 330892,
   "ps": [
     {
+      "a": "Robert G. Wilson v",
       "d": "2026-10-25",
       "ix": "(col(n)-2)*(row(n)-col(n))*(row(n)-col(n)-1)/2+row(n)-col(n)",
       "mt": 78,

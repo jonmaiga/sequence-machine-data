@@ -2,6 +2,7 @@
   "oi": 255463,
   "ps": [
     {
+      "a": "N. J. A. Sloane and Doron Zeilberger",
       "d": "2022-08-30",
       "ix": "ogf((1-x)/(1-7x+12x^2))",
       "mt": 166,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane and Doron Zeilberger",
       "d": "2026-10-13",
       "ix": "3*4^n-2*3^n",
       "mt": 166,
@@ -42,6 +44,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane and Doron Zeilberger",
       "d": "2025-04-13",
       "ix": "A255462(2^n-1)",
       "mt": 14,

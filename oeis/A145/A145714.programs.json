@@ -2,6 +2,7 @@
   "oi": 145714,
   "ps": [
     {
+      "a": "Vladimir Shevelev",
       "d": "2021-11-25",
       "ix": "ceil(sqrt(2*A145701(n+1)))",
       "mt": 43,

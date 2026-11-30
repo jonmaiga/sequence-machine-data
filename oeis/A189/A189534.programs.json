@@ -2,6 +2,7 @@
   "oi": 189534,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2026-10-18",
       "ix": "n+1+floor((n+1)/asin(3/5))+floor((n+1)*asin(4/5)/asin(3/5))",
       "mt": 10000,

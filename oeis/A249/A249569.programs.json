@@ -2,6 +2,7 @@
   "oi": 249569,
   "ps": [
     {
+      "a": "Arkadiusz Wesolowski",
       "d": "2026-10-18",
       "ix": "a(n-a(n-1))+a(n-a(a(n-2)-1))",
       "mt": 10000,

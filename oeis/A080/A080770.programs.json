@@ -2,6 +2,7 @@
   "oi": 80770,
   "ps": [
     {
+      "a": "Benoit Cloitre",
       "d": "2026-10-19",
       "ix": "floor(e*(n+4)!)-(n+4)*(n+3)*(n+2)*(n+1)*floor(e*n!)",
       "mt": 66,

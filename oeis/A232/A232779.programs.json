@@ -2,6 +2,7 @@
   "oi": 232779,
   "ps": [
     {
+      "a": "Jeffrey Shallit",
       "d": "2021-10-01",
       "ix": "n+a(floor(log2(n)))",
       "mt": 61,

@@ -2,6 +2,7 @@
   "oi": 114763,
   "ps": [
     {
+      "a": "Amarnath Murthy",
       "d": "2021-10-01",
       "ix": "floor(sqrt(5)*10^n)²",
       "mt": 50,

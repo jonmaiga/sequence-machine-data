@@ -2,6 +2,7 @@
   "oi": 89800,
   "ps": [
     {
+      "a": "Mikael Aaltonen",
       "d": "2025-04-13",
       "ix": "2*(floor(sqrt(n+1)+1/2)-floor(sqrt(n)+1/2))",
       "mt": 10000,

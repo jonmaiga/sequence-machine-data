@@ -2,6 +2,7 @@
   "oi": 373547,
   "ps": [
     {
+      "a": "Stefano Spezia",
       "d": "2026-10-25",
       "ix": "4^col(n)*C(row(n)+col(n), row(n)-col(n))",
       "mt": 8997,
@@ -30,6 +31,7 @@
       ]
     },
     {
+      "a": "Stefano Spezia",
       "d": "2026-10-29",
       "ix": "A000302(col(n))*A085478(C(row(n)+1, 2)+col(n))",
       "mt": 8997,

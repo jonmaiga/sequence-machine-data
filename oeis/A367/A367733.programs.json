@@ -2,6 +2,7 @@
   "oi": 367733,
   "ps": [
     {
+      "a": "Julia Zimmerman",
       "d": "2026-10-19",
       "ix": "n+1+floor(n/9)+floor(n/81)*10",
       "mt": 10000,

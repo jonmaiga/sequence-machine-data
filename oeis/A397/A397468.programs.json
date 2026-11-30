@@ -2,6 +2,7 @@
   "oi": 397468,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2026-08-15",
       "ix": "A000040(floor((n+1)*sqrt(3)))",
       "mt": 5774,

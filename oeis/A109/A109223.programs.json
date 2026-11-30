@@ -2,6 +2,7 @@
   "oi": 109223,
   "ps": [
     {
+      "a": "Paul Barry",
       "d": "2026-10-25",
       "ix": "C(floor((row(n)+col(n))/2)+col(n), 2*col(n))",
       "mt": 10000,
@@ -29,6 +30,7 @@
       ]
     },
     {
+      "a": "Johannes W. Meijer",
       "d": "2026-10-29",
       "ix": "A065941(C(row(n)+col(n)+1, 2)+row(n)-col(n))",
       "mt": 2626,

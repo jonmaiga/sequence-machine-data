@@ -2,6 +2,7 @@
   "oi": 78588,
   "ps": [
     {
+      "a": "Chai Wah Wu",
       "d": "2026-10-25",
       "ix": "(n+floor(n*sqrt(5)))%2",
       "mt": 10000,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Michel Dekking",
       "d": "2025-04-12",
       "ix": "round(ϕ*n)-floor(ϕ*n)",
       "mt": 10000,

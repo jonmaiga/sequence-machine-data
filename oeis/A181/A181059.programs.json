@@ -2,6 +2,7 @@
   "oi": 181059,
   "ps": [
     {
+      "a": "Jonathan D. B. Hodgson",
       "d": "2021-11-01",
       "ix": "floor(sin(n)-cos(n))",
       "mt": 10000,

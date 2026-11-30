@@ -2,6 +2,7 @@
   "oi": 282997,
   "ps": [
     {
+      "a": "Thomas Ordowski and Altug Alkan",
       "d": "2021-11-25",
       "ix": "A128780(n+1)^4+(A128780(n+1)+1)^4",
       "mt": 10000,

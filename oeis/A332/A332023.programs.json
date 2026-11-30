@@ -2,6 +2,7 @@
   "oi": 332023,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "C(row(n)+2, 3)+C(col(n)+1, 2)+C(col(n), 1)",
       "mt": 55,
@@ -32,6 +33,7 @@
       ]
     },
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "1/6*(3*col(n)²+9*col(n)+(row(n)+1)*(row(n)+2)*row(n))",
       "mt": 55,

@@ -2,6 +2,7 @@
   "oi": 2793,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Robert G. Wilson v",
       "d": "2026-10-19",
       "ix": "2*n*a(n-1)-(n-1)²*a(n-2)",
       "mt": 67,

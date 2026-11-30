@@ -2,6 +2,7 @@
   "oi": 260374,
   "ps": [
     {
+      "a": "Charles R Greathouse IV",
       "d": "2026-10-19",
       "ix": "abs(n!-round(sqrt(n!))²)",
       "mt": 70,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Otis Tweneboah, Pratik Koirala, Eugene Fiorini, Nathan Fox",
       "d": "2022-03-02",
       "ix": "abs(n!-A260373(n))",
       "mt": 70,

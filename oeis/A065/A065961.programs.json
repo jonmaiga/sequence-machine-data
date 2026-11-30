@@ -2,6 +2,7 @@
   "oi": 65961,
   "ps": [
     {
+      "a": "Len Smiley and George E. Antoniou",
       "d": "2021-11-01",
       "ix": "(3*(n+1))!/6",
       "mt": 23,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Len Smiley and George E. Antoniou",
       "d": "2026-10-19",
       "ix": "(3*(n+1)-1)!*(n+1)/2",
       "mt": 23,

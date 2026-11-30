@@ -2,6 +2,7 @@
   "oi": 14246,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-19",
       "ix": "floor(e*(n+1))-floor(e/(e-1)*(n+1))",
       "mt": 10000,

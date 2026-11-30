@@ -2,6 +2,7 @@
   "oi": 353354,
   "ps": [
     {
+      "a": "Antti Karttunen and Peter Munn",
       "d": "2022-04-29",
       "ix": "∑{d}[n+1, A332823(#)]",
       "mt": 10000,
@@ -18,6 +19,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen and Peter Munn",
       "d": "2022-04-29",
       "ix": "A353328(n+1)-A353329(n+1)",
       "mt": 10000,
@@ -37,6 +39,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen and Peter Munn",
       "d": "2022-04-29",
       "ix": "A353328(n+1)-A353328(A003961(n+1))",
       "mt": 1535,

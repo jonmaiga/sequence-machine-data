@@ -2,6 +2,7 @@
   "oi": 123004,
   "ps": [
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2022-08-30",
       "ix": "ogf(x/(1-2x-25x^2))",
       "mt": 129,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2021-10-01",
       "ix": "2*a(n-1)+25*a(n-2)",
       "mt": 129,
@@ -45,6 +47,7 @@
       ]
     },
     {
+      "a": "Rolf Pleisch",
       "d": "2021-10-01",
       "ix": "((1+sqrt(26))^n-(1-sqrt(26))^n)/(2*sqrt(26))",
       "mt": 128,

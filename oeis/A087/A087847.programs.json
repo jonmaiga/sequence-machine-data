@@ -2,6 +2,7 @@
   "oi": 87847,
   "ps": [
     {
+      "a": "Charles R Greathouse IV",
       "d": "2026-10-18",
       "ix": "a(abs(n+1-a(n-1))-1)+a(a(a(abs(n+1-a(n-4))-1)-1)-1)",
       "mt": 10000,

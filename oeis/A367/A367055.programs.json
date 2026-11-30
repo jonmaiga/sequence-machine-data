@@ -2,6 +2,7 @@
   "oi": 367055,
   "ps": [
     {
+      "a": "Mithra Karamchedu and Sophia Pi",
       "d": "2026-10-25",
       "ix": "A000120(col(n))+A000120(row(n))",
       "mt": 10000,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Mithra Karamchedu and Sophia Pi",
       "d": "2026-10-25",
       "ix": "A000120(row(n))+A000120(col(n))",
       "mt": 10000,

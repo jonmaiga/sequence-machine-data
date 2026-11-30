@@ -2,6 +2,7 @@
   "oi": 199591,
   "ps": [
     {
+      "a": "Arkadiusz Wesolowski",
       "d": "2021-11-01",
       "ix": "5^2^n+1",
       "mt": 8,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Arkadiusz Wesolowski",
       "d": "2026-11-24",
       "ix": "(a(n-1)-1)²+1",
       "mt": 8,

@@ -2,6 +2,7 @@
   "oi": 52906,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2026-10-18",
       "ix": "ogf((1-x^2)/(1-3x-x^2))",
       "mt": 193,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "G. C. Greubel",
       "d": "2023-09-05",
       "ix": "3*a(n-1)+a(n-2)",
       "mt": 193,

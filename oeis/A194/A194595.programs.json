@@ -2,6 +2,7 @@
   "oi": 194595,
   "ps": [
     {
+      "a": "Susanne Wienand",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))^3+C(row(n), col(n))*C(row(n), col(n)+1)*C(row(n)+1, col(n)+1)",
       "mt": 2016,
@@ -38,7 +39,10 @@
         "*",
         "+"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2022-10-07",

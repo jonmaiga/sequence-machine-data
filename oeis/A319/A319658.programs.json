@@ -2,6 +2,7 @@
   "oi": 319658,
   "ps": [
     {
+      "a": "Philipp O. Tsvetkov",
       "d": "2026-10-28",
       "ix": "ogf((1+2x-2x^2+x^3-x^4+x^5-x^6+x^7-x^8+x^13-x^14)/(1-x))",
       "mt": 10000,
@@ -26,7 +27,10 @@
         "-1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     }
   ]
 }

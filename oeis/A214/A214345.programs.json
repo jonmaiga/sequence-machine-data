@@ -2,6 +2,7 @@
   "oi": 214345,
   "ps": [
     {
+      "a": "Yasir Karamelghani Gasmallah",
       "d": "2022-08-31",
       "ix": "ogf((5-3x+3x^2-x^3)/(1-2x+2x^3-x^4))",
       "mt": 10000,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Guenther Schrack",
       "d": "2025-04-12",
       "ix": "4*(n+1)+a(n-2)",
       "mt": 10000,
@@ -46,6 +48,7 @@
       ]
     },
     {
+      "a": "Yasir Karamelghani Gasmallah",
       "d": "2026-10-20",
       "ix": "(2*n*(n+4)+3*(-1)^n+7)/2",
       "mt": 10000,

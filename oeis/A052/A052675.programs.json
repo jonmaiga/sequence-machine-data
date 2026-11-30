@@ -2,6 +2,7 @@
   "oi": 52675,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2026-10-20",
       "ix": "5*n*a(n-1)",
       "mt": 51,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "R. J. Mathar",
       "d": "2025-04-13",
       "ix": "n!*A005054(n)",
       "mt": 51,

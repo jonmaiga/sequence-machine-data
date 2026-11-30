@@ -2,6 +2,7 @@
   "oi": 88917,
   "ps": [
     {
+      "a": "Antti Karttunen and Jon Maiga",
       "d": "2021-11-01",
       "ix": "1-A316829(n)",
       "mt": 10000,
@@ -16,6 +17,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen and Jon Maiga",
       "d": "2021-11-01",
       "ix": "2-A105220(n)",
       "mt": 10000,
@@ -30,6 +32,7 @@
       ]
     },
     {
+      "a": "Benoit Cloitre",
       "d": "2025-04-13",
       "ix": "A001850(n)-3*floor(A001850(n)/3)",
       "mt": 133,

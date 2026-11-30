@@ -2,6 +2,7 @@
   "oi": 50155,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "A039599(C(row(n)+2, 2)+col(n)+1)",
       "mt": 9859,
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "a": "Paul Barry",
       "d": "2026-10-25",
       "ix": "(2*col(n)+3)*C(2*row(n)+2, row(n)+col(n)+2)/(row(n)+col(n)+3)",
       "mt": 9316,
@@ -65,6 +67,7 @@
       ]
     },
     {
+      "a": "Paul Barry",
       "d": "2026-10-25",
       "ix": "C(2*row(n)+2, row(n)+col(n)+2)-C(2*row(n)+2, row(n)+col(n)+3)",
       "mt": 9316,

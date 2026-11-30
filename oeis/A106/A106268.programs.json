@@ -2,6 +2,7 @@
   "oi": 106268,
   "ps": [
     {
+      "a": "Paul Barry",
       "d": "2026-10-25",
       "ix": "(0^(row(n)-col(n))+C(2*(row(n)-col(n)), row(n)-col(n)))/2",
       "mt": 9316,

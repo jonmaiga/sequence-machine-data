@@ -2,6 +2,7 @@
   "oi": 239075,
   "ps": [
     {
+      "a": "Joerg Arndt and Alois P. Heinz",
       "d": "2026-10-28",
       "ix": "ogf((1-x)/(1-2x-2x^4+x^7))",
       "mt": 296,

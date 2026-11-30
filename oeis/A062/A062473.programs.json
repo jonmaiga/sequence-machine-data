@@ -2,6 +2,7 @@
   "oi": 62473,
   "ps": [
     {
+      "a": "Olivier Gérard",
       "d": "2026-10-18",
       "ix": "floor(log((n+1)!)^(1+log(n+1)))",
       "mt": 69,

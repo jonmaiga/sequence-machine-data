@@ -2,6 +2,7 @@
   "oi": 240734,
   "ps": [
     {
+      "a": "Kival Ngaokrajang",
       "d": "2025-04-13",
       "ix": "floor(6^n/(2+sqrt(5))^n)",
       "mt": 129,

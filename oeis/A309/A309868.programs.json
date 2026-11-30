@@ -2,6 +2,7 @@
   "oi": 309868,
   "ps": [
     {
+      "a": "Peter Dolland and Alois P. Heinz",
       "d": "2026-10-29",
       "ix": "∑{#}[n, A309865(C(n+1, 2)+#)-1]",
       "mt": 11,

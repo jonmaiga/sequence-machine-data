@@ -2,6 +2,7 @@
   "oi": 190613,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-28",
       "ix": "∑{#}[n-1, (-1)^(n-floor(n/(#+1)))*floor(n/(#+1))]",
       "mt": 1025,

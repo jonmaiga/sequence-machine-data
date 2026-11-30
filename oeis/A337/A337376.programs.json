@@ -2,6 +2,7 @@
   "oi": 337376,
   "ps": [
     {
+      "a": "Antti Karttunen, Michael De Vlieger and Peter Munn",
       "d": "2025-04-12",
       "ix": "A005940(1+n)/A337375(n)",
       "mt": 8192,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen, Michael De Vlieger and Peter Munn",
       "d": "2025-04-12",
       "ix": "A319626(A005940(1+n))",
       "mt": 240,

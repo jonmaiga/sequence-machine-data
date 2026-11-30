@@ -2,6 +2,7 @@
   "oi": 97325,
   "ps": [
     {
+      "a": "Wesley Ivan Hurt",
       "d": "2026-10-20",
       "ix": "ceil(5*n/6)-floor(5*n/6)",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 112326,
   "ps": [
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-25",
       "ix": "2^(col(n)+1)*C(2*(row(n)+1)-(col(n)+1), row(n)+1)",
       "mt": 47,
@@ -37,6 +38,7 @@
       ]
     },
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-25",
       "ix": "2^(col(n)+1)*C(2*(row(n)+1)-(col(n)+1), row(n)+1-(col(n)+1))",
       "mt": 47,

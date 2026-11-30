@@ -2,6 +2,7 @@
   "oi": 134892,
   "ps": [
     {
+      "a": "Mohammad K. Azarian",
       "d": "2021-11-01",
       "ix": "ceil((n+1)*exp(sin(n+1)))",
       "mt": 10000,

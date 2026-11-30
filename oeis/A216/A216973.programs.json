@@ -2,6 +2,7 @@
   "oi": 216973,
   "ps": [
     {
+      "a": "Peter Bala",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))*C(row(n), col(n))",
       "mt": 10000,

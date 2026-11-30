@@ -2,6 +2,7 @@
   "oi": 309397,
   "ps": [
     {
+      "a": "Amiram Eldar and Thomas Ordowski",
       "d": "2021-11-26",
       "ix": "gcd((n+2)², A001008(n+1))",
       "mt": 72,

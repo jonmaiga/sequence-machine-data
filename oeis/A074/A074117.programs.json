@@ -2,6 +2,7 @@
   "oi": 74117,
   "ps": [
     {
+      "a": "Andrew Howroyd",
       "d": "2026-10-18",
       "ix": "3^ceil(n*log(10)/log(3))",
       "mt": 100,

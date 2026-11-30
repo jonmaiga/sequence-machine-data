@@ -2,6 +2,7 @@
   "oi": 125231,
   "ps": [
     {
+      "a": "Gary W. Adamson",
       "d": "2026-10-25",
       "ix": "ceil((col(n)+1)/2)*C(row(n), col(n))",
       "mt": 73,

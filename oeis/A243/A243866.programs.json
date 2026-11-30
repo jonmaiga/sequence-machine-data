@@ -2,6 +2,7 @@
   "oi": 243866,
   "ps": [
     {
+      "a": "Christopher Hunt Gribble",
       "d": "2026-10-25",
       "ix": "floor((col(n)+2)/2)*floor((row(n)-col(n)+2)/2)",
       "mt": 9870,

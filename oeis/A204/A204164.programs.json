@@ -2,6 +2,7 @@
   "oi": 204164,
   "ps": [
     {
+      "a": "Boris Putievskiy",
       "d": "2026-10-18",
       "ix": "ceil((sqrt(8*(n+1)+1)-1)/4)",
       "mt": 10000,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "floor((col(n)+1+row(n)-col(n)+1)/2)",
       "mt": 10000,
@@ -53,6 +55,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "floor((row(n)-col(n)+1+col(n)+1)/2)",
       "mt": 10000,

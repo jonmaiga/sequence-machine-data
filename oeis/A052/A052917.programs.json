@@ -2,6 +2,7 @@
   "oi": 52917,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2022-08-31",
       "ix": "ogf(1/(1-3x-x^4))",
       "mt": 208,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2021-10-01",
       "ix": "3*a(n-1)+a(n-4)",
       "mt": 208,

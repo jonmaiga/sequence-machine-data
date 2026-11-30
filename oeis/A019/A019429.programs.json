@@ -2,6 +2,7 @@
   "oi": 19429,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2025-04-20",
       "ix": "contfrac[tan(1/6)]",
       "mt": 45,
@@ -18,6 +19,7 @@
       ]
     },
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((5x+x^2+6x^3-x^4+x^5)/(1-2x^2+x^4))",
       "mt": 10000,
@@ -36,9 +38,13 @@
         "1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2025-05-04",
       "ix": "2*a(n-2)-a(n-4)",
       "mt": 10000,
@@ -61,7 +67,10 @@
         "a",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2026-10-29",

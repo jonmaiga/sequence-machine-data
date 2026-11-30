@@ -2,6 +2,7 @@
   "oi": 292783,
   "ps": [
     {
+      "a": "Ilya Gutkovskiy",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))^col(n)*A001147(col(n))",
       "mt": 66,

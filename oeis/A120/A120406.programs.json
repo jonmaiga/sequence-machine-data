@@ -2,6 +2,7 @@
   "oi": 120406,
   "ps": [
     {
+      "a": "David Callan",
       "d": "2026-10-25",
       "ix": "2*C(row(n), col(n))²*C(2*row(n)+2, row(n))/C(2*row(n)+2, 2*col(n)+1)",
       "mt": 3777,

@@ -2,6 +2,7 @@
   "oi": 262227,
   "ps": [
     {
+      "a": "Michel Marcus",
       "d": "2026-10-29",
       "ix": "(A060187(C(row(n)+1, 2)+col(n)+1)-(-1)^col(n)*C(row(n), col(n)))/2",
       "mt": 55,

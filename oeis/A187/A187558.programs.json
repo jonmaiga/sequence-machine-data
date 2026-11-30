@@ -2,6 +2,7 @@
   "oi": 187558,
   "ps": [
     {
+      "a": "Emanuele Munarini",
       "d": "2026-10-29",
       "ix": "A048994(C(row(n)+1, 2)+col(n))*A048994(C(row(n)+2, 2)+col(n)+1)",
       "mt": 496,
@@ -36,6 +37,7 @@
       ]
     },
     {
+      "a": "Emanuele Munarini",
       "d": "2026-10-29",
       "ix": "A132393(C(row(n)+1, 2)+col(n))*A132393(C(row(n)+2, 2)+col(n)+1)",
       "mt": 496,

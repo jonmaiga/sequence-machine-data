@@ -2,6 +2,7 @@
   "oi": 275151,
   "ps": [
     {
+      "a": "Manuel López Holgueras",
       "d": "2026-10-18",
       "ix": "3*a(n-1)+2*sqrt(2*a(n-1)*(a(n-1)-7))-7",
       "mt": 66,
@@ -40,6 +41,7 @@
       ]
     },
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((8-31x+9x^2)/(1-7x+7x^2-x^3))",
       "mt": 130,
@@ -54,9 +56,13 @@
         "9",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2025-04-12",
       "ix": "7*a(n-1)-7*a(n-2)+a(n-3)",
       "mt": 130,
@@ -83,7 +89,10 @@
         "a",
         "+"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2022-07-24",

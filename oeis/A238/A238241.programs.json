@@ -2,6 +2,7 @@
   "oi": 238241,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "T(n-1,k-1)+2*T(n-1,k)+T(n-2,k)-2*T(row(n)-3, col(n))-T(row(n)-4, col(n))",
       "mt": 10000,
@@ -39,6 +40,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "A037027(C(row(n)+col(n)+2, 2)+2*col(n)+1)",
       "mt": 2925,

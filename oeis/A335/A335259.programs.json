@@ -2,6 +2,7 @@
   "oi": 335259,
   "ps": [
     {
+      "a": "Dennis P. Walsh",
       "d": "2026-10-25",
       "ix": "(col(n)+1)^ceil((row(n)+1)/(col(n)+1))",
       "mt": 78,

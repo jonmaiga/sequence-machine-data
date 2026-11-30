@@ -2,6 +2,7 @@
   "oi": 83704,
   "ps": [
     {
+      "a": "Benoit Cloitre",
       "d": "2026-10-20",
       "ix": "n*(n-3)/2+ceil(n/sqrt(3))",
       "mt": 10000,

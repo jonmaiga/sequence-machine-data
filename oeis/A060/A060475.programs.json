@@ -2,6 +2,7 @@
   "oi": 60475,
   "ps": [
     {
+      "a": "Johannes W. Meijer",
       "d": "2026-10-29",
       "ix": "A076732(C(row(n)+1, 2)+col(n)+1)/(col(n)+1)",
       "mt": 2551,
@@ -30,6 +31,7 @@
       ]
     },
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-29",
       "ix": "A047920(C(row(n)+1, 2)+col(n))/(row(n)-col(n))!",
       "mt": 2485,

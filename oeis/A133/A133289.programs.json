@@ -2,6 +2,7 @@
   "oi": 133289,
   "ps": [
     {
+      "a": "Tom Copeland",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*A084358(row(n)-col(n))",
       "mt": 1711,

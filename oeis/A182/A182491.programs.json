@@ -2,6 +2,7 @@
   "oi": 182491,
   "ps": [
     {
+      "a": "Geoffrey Critzer",
       "d": "2026-10-25",
       "ix": "(row(n)+1)*(col(n)+1)+(row(n)+1)*row(n)+(col(n)+1)*col(n)",
       "mt": 10000,

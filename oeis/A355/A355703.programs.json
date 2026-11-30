@@ -2,6 +2,7 @@
   "oi": 355703,
   "ps": [
     {
+      "a": "Christoph B. Kassir",
       "d": "2022-09-14",
       "ix": "C(n+1, floor(log(n+1)))",
       "mt": 10000,

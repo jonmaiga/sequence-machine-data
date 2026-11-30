@@ -2,6 +2,7 @@
   "oi": 27437,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Allan C. Wechsler",
       "d": "2021-11-01",
       "ix": "floor(e*2^n)",
       "mt": 331,

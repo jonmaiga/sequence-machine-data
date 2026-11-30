@@ -2,6 +2,7 @@
   "oi": 72024,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-25",
       "ix": "((col(n)+1)^(row(n)-col(n))-(-col(n))^(row(n)-col(n)))/(2*col(n)+1)",
       "mt": 4675,
@@ -41,6 +42,7 @@
       ]
     },
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-29",
       "ix": "A060959(C(A002378(col(n))+row(n)-col(n)+1, 2)+A002378(col(n)))",
       "mt": 90,

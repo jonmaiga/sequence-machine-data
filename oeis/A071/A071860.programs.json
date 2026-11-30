@@ -2,6 +2,7 @@
   "oi": 71860,
   "ps": [
     {
+      "a": "Franz Vrabec",
       "d": "2026-10-18",
       "ix": "floor(sqrt(n+1))+floor(sqrt((n+1)/2))",
       "mt": 10000,

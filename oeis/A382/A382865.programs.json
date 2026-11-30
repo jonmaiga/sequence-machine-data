@@ -2,6 +2,7 @@
   "oi": 382865,
   "ps": [
     {
+      "a": "Federico Provvedi",
       "d": "2026-10-19",
       "ix": "xor(xor(xor(a(n-1), n-1), 2*n-1), 2*n)",
       "mt": 10000,

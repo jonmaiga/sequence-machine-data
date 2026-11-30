@@ -2,6 +2,7 @@
   "oi": 91339,
   "ps": [
     {
+      "a": "Martti V. A. Holopainen",
       "d": "2026-10-18",
       "ix": "a(n-1)*a(n-2)+n-1",
       "mt": 13,

@@ -2,6 +2,7 @@
   "oi": 207656,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((6+18x-18x^2-12x^3)/(1-3x+x^2+x^3))",
       "mt": 259,
@@ -17,9 +18,13 @@
         "-12",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "R. H. Hardin",
       "d": "2025-04-12",
       "ix": "3*a(n-1)-a(n-2)-a(n-3)",
       "mt": 259,
@@ -45,7 +50,10 @@
         "a",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2021-10-01",

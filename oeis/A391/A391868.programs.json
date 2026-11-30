@@ -2,6 +2,7 @@
   "oi": 391868,
   "ps": [
     {
+      "a": "Ali Sada and Michael S. Branicky",
       "d": "2026-10-18",
       "ix": "a(n-1)+A006893(n-1)",
       "mt": 12,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Ali Sada and Michael S. Branicky",
       "d": "2026-10-18",
       "ix": "a(n-1)+A007501(n-2)-1",
       "mt": 12,

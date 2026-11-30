@@ -2,6 +2,7 @@
   "oi": 360145,
   "ps": [
     {
+      "a": "Bernard Schott",
       "d": "2026-10-25",
       "ix": "3^col(n)*(row(n)+1)-2*A132894(col(n))",
       "mt": 66,
@@ -22,7 +23,10 @@
         "*",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     }
   ]
 }

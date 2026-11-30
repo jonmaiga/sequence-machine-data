@@ -2,6 +2,7 @@
   "oi": 365904,
   "ps": [
     {
+      "a": "Joan Llobera Querol",
       "d": "2026-10-25",
       "ix": "(row(n)+1)²-C(col(n)+1, 2)",
       "mt": 10000,

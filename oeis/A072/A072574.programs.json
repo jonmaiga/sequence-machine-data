@@ -2,6 +2,7 @@
   "oi": 72574,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-29",
       "ix": "T(row(n)-(col(n)+1), col(n))+(col(n)+1)*T(row(n)-(col(n)+1), col(n)-1)",
       "mt": 10000,
@@ -42,6 +43,7 @@
       ]
     },
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-29",
       "ix": "A000142(col(n)+1)*A060016(C(row(n)+1, 2)+col(n)+1)",
       "mt": 2484,

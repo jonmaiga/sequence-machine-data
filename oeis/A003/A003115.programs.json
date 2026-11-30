@@ -2,6 +2,7 @@
   "oi": 3115,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Herman P. Robinson",
       "d": "2025-04-12",
       "ix": "4^floor(n/2)*a(n-1)-a(n-2)",
       "mt": 26,
@@ -32,6 +33,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane, Herman P. Robinson",
       "d": "2025-04-12",
       "ix": "(4^(n-1)-5)*a(n-2)-4*a(n-4)",
       "mt": 26,

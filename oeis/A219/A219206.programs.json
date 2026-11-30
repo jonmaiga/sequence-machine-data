@@ -2,6 +2,7 @@
   "oi": 219206,
   "ps": [
     {
+      "a": "Paul D. Hanna",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))^col(n)",
       "mt": 341,

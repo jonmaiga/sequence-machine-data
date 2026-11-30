@@ -2,6 +2,7 @@
   "oi": 50029,
   "ps": [
     {
+      "a": "Petros Hadjicostas",
       "d": "2026-10-20",
       "ix": "a(2^ceil(log2(n))+2-(n+1)-1)+a(n-1)",
       "mt": 10000,

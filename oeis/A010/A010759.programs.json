@@ -2,6 +2,7 @@
   "oi": 10759,
   "ps": [
     {
+      "a": "Seiichi Manyama",
       "d": "2026-10-28",
       "ix": "∑{#}[floor(n/2)-floor((n+2)/4), C(n-(#+floor((n+2)/4)), #+floor((n+2)/4))]",
       "mt": 408,

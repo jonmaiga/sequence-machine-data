@@ -2,6 +2,7 @@
   "oi": 59545,
   "ps": [
     {
+      "a": "Stefan Steinerberger",
       "d": "2026-10-18",
       "ix": "floor(log(10)*(n+1))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 309006,
   "ps": [
     {
+      "a": "Christopher C. Capobianco",
       "d": "2025-04-13",
       "ix": "a(n-1)*a(n-2)-(a(n-1)+a(n-2))",
       "mt": 14,

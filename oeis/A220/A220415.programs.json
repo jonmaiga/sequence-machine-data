@@ -2,6 +2,7 @@
   "oi": 220415,
   "ps": [
     {
+      "a": "Boris Putievskiy",
       "d": "2026-10-25",
       "ix": "floor((col(n)+1)/(row(n)-col(n)+1))+floor((row(n)-col(n)+1)/(col(n)+1))",
       "mt": 9870,
@@ -41,6 +42,7 @@
       ]
     },
     {
+      "a": "Boris Putievskiy",
       "d": "2026-10-25",
       "ix": "floor((row(n)-col(n)+1)/(col(n)+1))+floor((col(n)+1)/(row(n)-col(n)+1))",
       "mt": 9870,
@@ -80,6 +82,7 @@
       ]
     },
     {
+      "a": "Boris Putievskiy",
       "d": "2021-11-25",
       "ix": "floor(A002260(n+1)/A004736(n+1))+floor(A004736(n+1)/A002260(n+1))",
       "mt": 9870,

@@ -2,6 +2,7 @@
   "oi": 51173,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "lcm(row(n)+1, col(n)+1)",
       "mt": 10000,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A051537(C(row(n)+1, 2)+col(n)+1)*A050873(C(row(n)+1, 2)+col(n)+1)",
       "mt": 10000,
@@ -59,6 +61,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A075362(C(row(n)+1, 2)+col(n)+1)/A050873(C(row(n)+1, 2)+col(n)+1)",
       "mt": 10000,

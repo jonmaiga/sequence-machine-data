@@ -2,6 +2,7 @@
   "oi": 356546,
   "ps": [
     {
+      "a": "Michael Somos",
       "d": "2026-10-25",
       "ix": "C(2*row(n), row(n))*C(row(n), col(n))",
       "mt": 6604,

@@ -2,6 +2,7 @@
   "oi": 329547,
   "ps": [
     {
+      "a": "Pablo Hueso Merino",
       "d": "2026-10-18",
       "ix": "floor((n+1)/2)+ceil(floor(sqrt(n+1))/2)",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 309876,
   "ps": [
     {
+      "a": "Peter Dolland and Alois P. Heinz",
       "d": "2026-10-29",
       "ix": "A309865(C(row(n)+1, 2)+col(n))-1",
       "mt": 71,
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "a": "Peter Dolland and Alois P. Heinz",
       "d": "2026-10-29",
       "ix": "A309858(C(row(n)+col(n)+1, 2)+row(n))-1",
       "mt": 53,

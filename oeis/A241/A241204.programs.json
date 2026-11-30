@@ -2,6 +2,7 @@
   "oi": 241204,
   "ps": [
     {
+      "a": "Ilya Lopatin and Juri-Stepan Gerasimov",
       "d": "2022-08-30",
       "ix": "ogf((1+4x+4x^2)/(1-4x+4x^2))",
       "mt": 322,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Colin Barker",
       "d": "2025-04-13",
       "ix": "4*a(n-1)-4*a(n-2)",
       "mt": 321,

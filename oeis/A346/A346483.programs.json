@@ -2,6 +2,7 @@
   "oi": 346483,
   "ps": [
     {
+      "a": "Mats Granvik and Antti Karttunen",
       "d": "2021-11-25",
       "ix": "A005171(n+1)+A346482(n+1)",
       "mt": 10000,

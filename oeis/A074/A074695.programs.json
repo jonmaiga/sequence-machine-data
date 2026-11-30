@@ -2,6 +2,7 @@
   "oi": 74695,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2021-11-01",
       "ix": "gcd(n+1, floor(sqrt(n+1))²)",
       "mt": 10000,

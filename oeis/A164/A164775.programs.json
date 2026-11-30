@@ -2,6 +2,7 @@
   "oi": 164775,
   "ps": [
     {
+      "a": "Hiroaki Yamanouchi",
       "d": "2026-10-18",
       "ix": "A180416(n+1)+ceil(sqrt(10^(n+1)))",
       "mt": 16,

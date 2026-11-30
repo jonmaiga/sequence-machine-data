@@ -2,6 +2,7 @@
   "oi": 4738,
   "ps": [
     {
+      "a": "Benoit Cloitre",
       "d": "2026-10-19",
       "ix": "floor(sqrt(n+1)+1/2)+1-abs(n-floor(sqrt(n+1)+1/2)²)",
       "mt": 10000,

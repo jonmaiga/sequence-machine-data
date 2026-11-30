@@ -2,6 +2,7 @@
   "oi": 285529,
   "ps": [
     {
+      "a": "Alois P. Heinz",
       "d": "2026-10-25",
       "ix": "(row(n)+1)*C(row(n), col(n))*2^C(row(n), 2)",
       "mt": 36,

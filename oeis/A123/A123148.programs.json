@@ -2,6 +2,7 @@
   "oi": 123148,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-25",
       "ix": "(-1)^(col(n)+1)*2^floor((row(n)-col(n)+1)/2)*C(floor((row(n)+col(n))/2), col(n))",
       "mt": 1326,
@@ -45,6 +46,7 @@
       ]
     },
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-29",
       "ix": "(-1)^(col(n)+1)*2^floor((row(n)-col(n)+1)/2)*A046854(C(row(n)+1, 2)+col(n))",
       "mt": 1326,

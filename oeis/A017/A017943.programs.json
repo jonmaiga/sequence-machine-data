@@ -2,6 +2,7 @@
   "oi": 17943,
   "ps": [
     {
+      "a": "Stefan Steinerberger",
       "d": "2021-11-30",
       "ix": "floor(13^(n/2))",
       "mt": 180,

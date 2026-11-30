@@ -2,6 +2,7 @@
   "oi": 65941,
   "ps": [
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "T(row(n)-2, col(n)-2)+T(n-1,k)",
       "mt": 10000,
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "a": "Len Smiley",
       "d": "2026-10-25",
       "ix": "C(row(n)-floor((col(n)+1)/2), floor(col(n)/2))",
       "mt": 10000,
@@ -55,6 +57,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2021-11-01",
       "ix": "abs(A108299(n))",
       "mt": 10000,
@@ -68,6 +71,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A108299(C(row(n)+1, 2)+col(n))*A087960(col(n))",
       "mt": 10000,
@@ -93,6 +97,7 @@
       ]
     },
     {
+      "a": "Johannes W. Meijer",
       "d": "2026-10-29",
       "ix": "A046854(C(row(n)+1, 2)+row(n)-col(n))",
       "mt": 9870,
@@ -117,6 +122,7 @@
       ]
     },
     {
+      "a": "Johannes W. Meijer",
       "d": "2026-10-29",
       "ix": "abs(A066170(C(row(n)+1, 2)+row(n)-col(n)))",
       "mt": 9870,

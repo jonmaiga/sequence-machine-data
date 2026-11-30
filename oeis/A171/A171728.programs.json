@@ -2,6 +2,7 @@
   "oi": 171728,
   "ps": [
     {
+      "a": "Charles R Greathouse IV",
       "d": "2026-10-18",
       "ix": "ceil(exp(exp(n-2))/log(2))",
       "mt": 8,

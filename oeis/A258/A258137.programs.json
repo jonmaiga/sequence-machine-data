@@ -2,6 +2,7 @@
   "oi": 258137,
   "ps": [
     {
+      "a": "Eric Angelini and Alois P. Heinz",
       "d": "2025-04-13",
       "ix": "2*abs(A099004(n+1))",
       "mt": 10000,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Eric Angelini and Alois P. Heinz",
       "d": "2025-04-13",
       "ix": "abs(A258136(n+2)-A258136(n+1))",
       "mt": 9999,

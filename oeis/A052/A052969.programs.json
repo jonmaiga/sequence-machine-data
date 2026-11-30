@@ -2,6 +2,7 @@
   "oi": 52969,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2022-08-31",
       "ix": "ogf((1-x)/(1-x-2x^2+x^4))",
       "mt": 359,

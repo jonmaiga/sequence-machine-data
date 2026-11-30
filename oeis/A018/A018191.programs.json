@@ -2,6 +2,7 @@
   "oi": 18191,
   "ps": [
     {
+      "a": "Alexander Stoimenow",
       "d": "2026-10-28",
       "ix": "∑{#}[n, C(n, #)*#!/floor(#/2)!]",
       "mt": 70,

@@ -2,6 +2,7 @@
   "oi": 100665,
   "ps": [
     {
+      "a": "Gerald McGarvey",
       "d": "2021-11-01",
       "ix": "round(sqrt(A000045(n)))",
       "mt": 481,

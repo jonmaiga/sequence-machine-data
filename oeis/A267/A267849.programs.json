@@ -2,6 +2,7 @@
   "oi": 267849,
   "ps": [
     {
+      "a": "Ken Joffaniel M. Gonzales",
       "d": "2026-10-25",
       "ix": "T(n-1,k)+(col(n)+2)*T(n-1,k-1)",
       "mt": 2480,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Ranjan Kumar Dhani",
       "d": "2026-10-25",
       "ix": "C(col(n)+2, 2)*row(n)!/(row(n)-col(n))!",
       "mt": 2425,

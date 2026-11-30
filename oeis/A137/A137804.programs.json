@@ -2,6 +2,7 @@
   "oi": 137804,
   "ps": [
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-19",
       "ix": "floor((n+1)*(4*sqrt(2)+9)/7)",
       "mt": 10000,

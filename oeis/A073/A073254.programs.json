@@ -2,6 +2,7 @@
   "oi": 73254,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "col(n)²-col(n)*row(n)+row(n)²",
       "mt": 10000,
@@ -26,6 +27,7 @@
       ]
     },
     {
+      "a": "Michael Somos",
       "d": "2026-10-25",
       "ix": "col(n)²+col(n)*(row(n)-col(n))+(row(n)-col(n))²",
       "mt": 10000,
@@ -57,6 +59,7 @@
       ]
     },
     {
+      "a": "Michael Somos",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))²+(row(n)-col(n))*col(n)+col(n)²",
       "mt": 10000,

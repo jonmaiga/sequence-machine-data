@@ -2,6 +2,7 @@
   "oi": 119502,
   "ps": [
     {
+      "a": "Joseph Biberstine",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))!",
       "mt": 2485,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Joseph Biberstine",
       "d": "2026-10-25",
       "ix": "(row(n)+1-(col(n)+1))!",
       "mt": 2485,
@@ -42,6 +44,7 @@
       ]
     },
     {
+      "a": "Joseph Biberstine",
       "d": "2026-10-29",
       "ix": "A025581(C(row(n)+1, 2)+col(n))!",
       "mt": 2485,

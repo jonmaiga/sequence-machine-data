@@ -2,6 +2,7 @@
   "oi": 54142,
   "ps": [
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "C(2*row(n)-col(n), col(n))",
       "mt": 10000,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-29",
       "ix": "A085478(C(row(n)+1, 2)+row(n)-col(n))",
       "mt": 9870,

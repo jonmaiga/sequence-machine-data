@@ -2,17 +2,22 @@
   "oi": 332101,
   "ps": [
     {
-      "d": "2026-10-31",
-      "ix": "2+round(n/log(2))",
+      "a": "M. F. Hasler",
+      "d": "2026-11-30",
+      "ix": "round(n/log(2))+2",
       "mt": 10000,
       "px": [
-        "2",
         "n",
         "2",
         "log",
         "/",
         "round",
+        "2",
         "+"
+      ],
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {

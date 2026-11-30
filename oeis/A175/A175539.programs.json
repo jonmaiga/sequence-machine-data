@@ -2,6 +2,7 @@
   "oi": 175539,
   "ps": [
     {
+      "a": "Benoit Cloitre",
       "d": "2021-11-06",
       "ix": "ceil(sqrt(2)*a(n-1))",
       "mt": 662,

@@ -2,6 +2,7 @@
   "oi": 339252,
   "ps": [
     {
+      "a": "Peter Kagey and Peter Luschny",
       "d": "2022-08-30",
       "ix": "ogf((1-x^2)/(1-4x+4x^2))",
       "mt": 325,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Peter Kagey and Peter Luschny",
       "d": "2025-04-20",
       "ix": "4*a(n-1)-4*a(n-2)",
       "mt": 324,
@@ -48,6 +50,7 @@
       ]
     },
     {
+      "a": "Peter Kagey and Peter Luschny",
       "d": "2026-10-29",
       "ix": "A207615(C(n+2, 2)+2)",
       "mt": 140,

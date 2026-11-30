@@ -2,6 +2,7 @@
   "oi": 183570,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2025-04-13",
       "ix": "n+floor(sqrt(n+1))",
       "mt": 10000,

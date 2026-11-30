@@ -2,6 +2,7 @@
   "oi": 71948,
   "ps": [
     {
+      "a": "N. J. A. Sloane",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n)+1)*C(2*row(n)+col(n)+1, col(n))/(row(n)+1)",
       "mt": 6215,

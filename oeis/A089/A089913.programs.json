@@ -2,6 +2,7 @@
   "oi": 89913,
   "ps": [
     {
+      "a": "Marc LeBrun",
       "d": "2026-10-25",
       "ix": "lcm(col(n)+1, row(n)-col(n)+1)/gcd(col(n)+1, row(n)-col(n)+1)",
       "mt": 5050,
@@ -39,6 +40,7 @@
       ]
     },
     {
+      "a": "Marc LeBrun",
       "d": "2026-10-25",
       "ix": "lcm(row(n)-col(n)+1, col(n)+1)/gcd(row(n)-col(n)+1, col(n)+1)",
       "mt": 5050,
@@ -76,6 +78,7 @@
       ]
     },
     {
+      "a": "Marc LeBrun",
       "d": "2026-10-25",
       "ix": "(col(n)+1)*(row(n)-col(n)+1)/gcd(col(n)+1, row(n)-col(n)+1)²",
       "mt": 5050,
@@ -114,6 +117,7 @@
       ]
     },
     {
+      "a": "Marc LeBrun",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n)+1)*(col(n)+1)/gcd(row(n)-col(n)+1, col(n)+1)²",
       "mt": 5050,

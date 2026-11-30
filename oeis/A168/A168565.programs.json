@@ -2,6 +2,7 @@
   "oi": 168565,
   "ps": [
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-10-25",
       "ix": "(3*A000040(n+2)-1)/2",
       "mt": 9999,

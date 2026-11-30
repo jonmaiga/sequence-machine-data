@@ -2,6 +2,7 @@
   "oi": 192678,
   "ps": [
     {
+      "a": "Emanuele Munarini",
       "d": "2021-11-30",
       "ix": "floor(sqrt(A000248(n)))",
       "mt": 82,

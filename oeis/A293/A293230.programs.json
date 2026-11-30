@@ -2,6 +2,7 @@
   "oi": 293230,
   "ps": [
     {
+      "a": "Antti Karttunen and Michael De Vlieger",
       "d": "2025-04-12",
       "ix": "A293520(n)+A293521(n)+A293522(n)",
       "mt": 50,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen and Michael De Vlieger",
       "d": "2026-10-20",
       "ix": "A293520(n)+A293518(n)+A293519(n)+A293522(n)",
       "mt": 50,
@@ -43,6 +45,7 @@
       ]
     },
     {
+      "a": "Antti Karttunen and Michael De Vlieger",
       "d": "2026-10-28",
       "ix": "∑{#}[2^(1+n)-1-2^n, abs(A293233(#+2^n))]",
       "mt": 11,

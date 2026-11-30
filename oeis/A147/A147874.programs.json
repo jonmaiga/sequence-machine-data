@@ -2,6 +2,7 @@
   "oi": 147874,
   "ps": [
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-10-13",
       "ix": "5*n²-2*n",
       "mt": 10000,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-10-18",
       "ix": "(5*(n+1)-7)*n",
       "mt": 10000,
@@ -42,6 +44,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2022-08-30",
       "ix": "ogf((3x+7x^2)/(1-3x+3x^2-x^3))",
       "mt": 10000,
@@ -61,6 +64,7 @@
       ]
     },
     {
+      "a": "Omar E. Pol",
       "d": "2021-11-01",
       "ix": "A193872(n)/4",
       "mt": 10000,
@@ -75,6 +79,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2025-04-20",
       "ix": "A131242(10*n+2)",
       "mt": 1000,

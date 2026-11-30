@@ -2,6 +2,7 @@
   "oi": 55775,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2025-04-13",
       "ix": "floor(n^n/n!)",
       "mt": 57,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Henry Bottomley",
       "d": "2025-04-13",
       "ix": "floor(A000312(n)/A000142(n))",
       "mt": 57,

@@ -2,6 +2,7 @@
   "oi": 4253,
   "ps": [
     {
+      "a": "Frans J. Faase, Per H. Lundow",
       "d": "2022-08-31",
       "ix": "ogf((1-x)/(1-5x+x^2))",
       "mt": 148,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Frans J. Faase, Per H. Lundow",
       "d": "2021-11-06",
       "ix": "5*a(n-1)-a(n-2)",
       "mt": 148,

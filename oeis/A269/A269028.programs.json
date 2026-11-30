@@ -2,6 +2,7 @@
   "oi": 269028,
   "ps": [
     {
+      "a": "Ilya Gutkovskiy",
       "d": "2026-10-28",
       "ix": "ogf((1-39x)/(1-40x+x^2))",
       "mt": 64,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Ilya Gutkovskiy",
       "d": "2021-11-06",
       "ix": "40*a(n-1)-a(n-2)",
       "mt": 64,
@@ -44,6 +46,7 @@
       ]
     },
     {
+      "a": "Ilya Gutkovskiy",
       "d": "2026-10-19",
       "ix": "cosh(n*log(20+sqrt(399)))-sqrt(19/21)*sinh(n*log(20+sqrt(399)))",
       "mt": 55,

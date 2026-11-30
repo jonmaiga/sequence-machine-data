@@ -2,6 +2,7 @@
   "oi": 52996,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2022-08-30",
       "ix": "ogf((1+x^2-x^3)/(1-3x+2x^2))",
       "mt": 332,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "L. Edson Jeffery",
       "d": "2021-11-06",
       "ix": "2*a(n-1)+1",
       "mt": 332,

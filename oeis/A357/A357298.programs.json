@@ -2,6 +2,7 @@
   "oi": 357298,
   "ps": [
     {
+      "a": "Ambrosio Valencia-Romero",
       "d": "2026-10-25",
       "ix": "1/2+1/2*(-1)^((row(n)+1)*(col(n)+1))",
       "mt": 10000,
@@ -33,6 +34,7 @@
       ]
     },
     {
+      "a": "Ambrosio Valencia-Romero",
       "d": "2026-10-29",
       "ix": "A358125(C(row(n)+1, 2)+col(n)+1)%3",
       "mt": 66,

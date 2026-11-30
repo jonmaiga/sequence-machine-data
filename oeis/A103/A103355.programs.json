@@ -2,6 +2,7 @@
   "oi": 103355,
   "ps": [
     {
+      "a": "Giovanni Teofilatto",
       "d": "2024-09-19",
       "ix": "n+1-floor(sqrt(A000040(n+1)))",
       "mt": 10000,

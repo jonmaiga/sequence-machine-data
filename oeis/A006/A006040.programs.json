@@ -2,6 +2,7 @@
   "oi": 6040,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Simon Plouffe",
       "d": "2025-04-20",
       "ix": "n²*a(n-1)+1",
       "mt": 42,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane, Simon Plouffe",
       "d": "2026-10-28",
       "ix": "∑{#}[n, (n!/(n-#)!)²]",
       "mt": 42,

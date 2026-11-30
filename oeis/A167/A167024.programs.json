@@ -2,6 +2,7 @@
   "oi": 167024,
   "ps": [
     {
+      "a": "Roger L. Bagula",
       "d": "2026-10-29",
       "ix": "C(row(n), col(n))*A008949(C(row(n)+1, 2)+col(n))",
       "mt": 5050,

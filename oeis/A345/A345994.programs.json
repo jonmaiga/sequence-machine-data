@@ -2,6 +2,7 @@
   "oi": 345994,
   "ps": [
     {
+      "a": "Antti Karttunen",
       "d": "2026-11-24",
       "ix": "(n+1)/A346596(n+1)",
       "mt": 10000,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Robert Dougherty-Bliss and N. J. A. Sloane",
       "d": "2026-10-31",
       "ix": "min(A345992(n+1), A345993(n+1))",
       "mt": 10000,

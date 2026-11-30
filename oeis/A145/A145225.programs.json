@@ -2,6 +2,7 @@
   "oi": 145225,
   "ps": [
     {
+      "a": "Abdullahi Umar",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*A000387(row(n)-col(n))",
       "mt": 2556,

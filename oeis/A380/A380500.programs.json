@@ -2,6 +2,7 @@
   "oi": 380500,
   "ps": [
     {
+      "a": "Michael De Vlieger",
       "d": "2026-10-25",
       "ix": "A000010(A000010(A000040(row(n)-col(n)+1)^col(n)))",
       "mt": 50,
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "a": "Michael De Vlieger",
       "d": "2026-10-25",
       "ix": "A010554(A000040(row(n)-col(n)+1)^col(n))",
       "mt": 40,

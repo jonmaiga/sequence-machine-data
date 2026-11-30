@@ -2,6 +2,7 @@
   "oi": 255238,
   "ps": [
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "1+floor(sqrt(row(n)²-col(n)²))",
       "mt": 66,

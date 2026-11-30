@@ -2,6 +2,7 @@
   "oi": 195009,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "col(n)^row(n)*A056040(row(n))",
       "mt": 1371,

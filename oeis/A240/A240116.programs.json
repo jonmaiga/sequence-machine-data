@@ -2,6 +2,7 @@
   "oi": 240116,
   "ps": [
     {
+      "a": "Nathaniel Johnston",
       "d": "2026-10-19",
       "ix": "ceil((n+5)/5*ceil((n+4)/4))",
       "mt": 10000,

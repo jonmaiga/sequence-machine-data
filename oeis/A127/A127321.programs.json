@@ -2,6 +2,7 @@
   "oi": 127321,
   "ps": [
     {
+      "a": "Ridouane Oudra",
       "d": "2025-04-13",
       "ix": "floor(sqrt(5/4+sqrt(24*n+1))-3/2)",
       "mt": 10000,

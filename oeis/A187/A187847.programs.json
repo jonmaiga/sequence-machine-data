@@ -2,6 +2,7 @@
   "oi": 187847,
   "ps": [
     {
+      "a": "Alois P. Heinz",
       "d": "2026-10-28",
       "ix": "∑{#}[floor(sqrt(n)), (-1)^#*C(floor(sqrt(n)), #)*(n-#)!]",
       "mt": 70,

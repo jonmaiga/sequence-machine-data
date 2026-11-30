@@ -2,6 +2,7 @@
   "oi": 355327,
   "ps": [
     {
+      "a": "Greg Dresden and Zijie He",
       "d": "2026-10-28",
       "ix": "ogf((1+x-4x^2+x^3+x^4)/(1-9x^2+7x^4-x^6))",
       "mt": 220,
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "a": "Greg Dresden and Zijie He",
       "d": "2025-05-04",
       "ix": "9*a(n-2)-7*a(n-4)+a(n-6)",
       "mt": 220,

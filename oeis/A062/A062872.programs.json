@@ -2,6 +2,7 @@
   "oi": 62872,
   "ps": [
     {
+      "a": "Olivier Gérard",
       "d": "2025-04-20",
       "ix": "round(sqrt(n!*n^n))",
       "mt": 37,

@@ -2,6 +2,7 @@
   "oi": 334414,
   "ps": [
     {
+      "a": "Aresh Pourkavoos",
       "d": "2025-04-13",
       "ix": "round((n+1)/ϕ²)-round(n/ϕ²)",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 356718,
   "ps": [
     {
+      "a": "Dario T. de Castro",
       "d": "2026-10-25",
       "ix": "A001222(col(n)!*(row(n)-col(n))!)",
       "mt": 45,

@@ -2,6 +2,7 @@
   "oi": 334244,
   "ps": [
     {
+      "a": "Pietro Tiaraju Giavarina dos Santos",
       "d": "2026-10-28",
       "ix": "ogf((1+15x+17x^2-x^3)/(1-64x^2-x^4+64x^6))",
       "mt": 111,

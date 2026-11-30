@@ -2,6 +2,7 @@
   "oi": 123262,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "T(n-1,k-1)+T(row(n)-2, col(n)-2)+T(row(n)-3, col(n)-2)",
       "mt": 91,

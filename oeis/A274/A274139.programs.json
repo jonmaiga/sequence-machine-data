@@ -2,6 +2,7 @@
   "oi": 274139,
   "ps": [
     {
+      "a": "Jean-François Alcover and Paul Curtz",
       "d": "2021-12-05",
       "ix": "2^((n+1)/2^val(n+1, 2))",
       "mt": 332,
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "a": "Jean-François Alcover and Paul Curtz",
       "d": "2025-04-13",
       "ix": "2^A000265(n+1)",
       "mt": 332,
@@ -40,6 +42,22 @@
       "tags": [
         "proven",
         "definition"
+      ]
+    },
+    {
+      "a": "Jean-François Alcover and Paul Curtz",
+      "d": "2026-08-13",
+      "ix": "2*A082392(n)²",
+      "mt": 332,
+      "px": [
+        "2",
+        "n",
+        "A082392",
+        "²",
+        "*"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {
@@ -249,18 +267,6 @@
         "xor",
         "/",
         "^"
-      ]
-    },
-    {
-      "d": "2026-08-13",
-      "ix": "2*A082392(n)²",
-      "mt": 332,
-      "px": [
-        "2",
-        "n",
-        "A082392",
-        "²",
-        "*"
       ]
     },
     {

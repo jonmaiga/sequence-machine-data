@@ -2,6 +2,7 @@
   "oi": 92810,
   "ps": [
     {
+      "a": "Paul Barry",
       "d": "2022-08-30",
       "ix": "ogf((1-3x)/(1-9x))",
       "mt": 105,
@@ -18,6 +19,7 @@
       ]
     },
     {
+      "a": "Vladimir Joseph Stephan Orlovsky",
       "d": "2026-10-25",
       "ix": "A000010(9^n)",
       "mt": 6,

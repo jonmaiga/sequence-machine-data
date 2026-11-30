@@ -2,6 +2,7 @@
   "oi": 77613,
   "ps": [
     {
+      "a": "Leroy Quet, Frank Ruskey and Dean Hickerson",
       "d": "2026-10-18",
       "ix": "floor((n+1)/2)*ceil((n+1)/2)*n!",
       "mt": 69,
@@ -29,6 +30,7 @@
       ]
     },
     {
+      "a": "Michel Marcus",
       "d": "2026-10-18",
       "ix": "A002620(n+1)*A000142(n)",
       "mt": 69,

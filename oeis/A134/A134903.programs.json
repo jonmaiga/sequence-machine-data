@@ -2,6 +2,7 @@
   "oi": 134903,
   "ps": [
     {
+      "a": "Mohammad K. Azarian",
       "d": "2026-10-18",
       "ix": "floor((n+1)*exp(-cos(n+1)))",
       "mt": 10000,

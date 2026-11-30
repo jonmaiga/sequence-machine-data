@@ -2,6 +2,7 @@
   "oi": 350037,
   "ps": [
     {
+      "a": "Sebastian F. Orellana",
       "d": "2022-02-16",
       "ix": "(n+1)²%round(sqrt(n+1))",
       "mt": 10000,

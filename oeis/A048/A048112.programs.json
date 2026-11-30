@@ -2,6 +2,7 @@
   "oi": 48112,
   "ps": [
     {
+      "a": "David Johnson-Davies",
       "d": "2025-04-20",
       "ix": "a(n-3)*(a(n-2)+a(n-1))",
       "mt": 18,

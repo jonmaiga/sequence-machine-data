@@ -2,6 +2,7 @@
   "oi": 260816,
   "ps": [
     {
+      "a": "Stanislav Sykora",
       "d": "2021-11-01",
       "ix": "floor(log(A000108(n)))",
       "mt": 173,
@@ -17,6 +18,7 @@
       ]
     },
     {
+      "a": "Robert Israel",
       "d": "2021-10-01",
       "ix": "floor(log(C(2*n, n)/(n+1)))",
       "mt": 136,

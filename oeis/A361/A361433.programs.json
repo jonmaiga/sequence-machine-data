@@ -2,6 +2,7 @@
   "oi": 361433,
   "ps": [
     {
+      "a": "Robert Israel",
       "d": "2026-10-20",
       "ix": "floor(sqrt((n+1)*(n+2)/2))-floor(sqrt(n*(n+1)/2))",
       "mt": 86,

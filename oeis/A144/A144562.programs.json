@@ -2,6 +2,7 @@
   "oi": 144562,
   "ps": [
     {
+      "a": "Vincenzo Librandi",
       "d": "2026-10-25",
       "ix": "2*(row(n)+1)*(col(n)+1)+row(n)+1+col(n)",
       "mt": 10000,
@@ -33,6 +34,7 @@
       ]
     },
     {
+      "a": "Vincenzo Librandi",
       "d": "2026-10-25",
       "ix": "2*(row(n)+1)*(col(n)+1)+row(n)+1+col(n)+1-1",
       "mt": 10000,

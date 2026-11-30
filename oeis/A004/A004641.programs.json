@@ -2,6 +2,7 @@
   "oi": 4641,
   "ps": [
     {
+      "a": "Peter J. Taylor",
       "d": "2026-10-18",
       "ix": "floor((n+1)*(sqrt(2)-1)+sqrt(1/2))-floor(n*(sqrt(2)-1)+sqrt(1/2))",
       "mt": 10000,

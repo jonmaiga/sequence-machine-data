@@ -2,6 +2,7 @@
   "oi": 120728,
   "ps": [
     {
+      "a": "Roger L. Bagula",
       "d": "2021-11-01",
       "ix": "floor(exp(n+1))%3",
       "mt": 230,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula",
       "d": "2026-10-18",
       "ix": "floor(exp(n+1))-3*floor(exp(n+1)/3)",
       "mt": 230,

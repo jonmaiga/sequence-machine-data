@@ -2,6 +2,7 @@
   "oi": 347823,
   "ps": [
     {
+      "a": "Jules Beauchamp",
       "d": "2026-10-25",
       "ix": "(row(n)+col(n)+1)*C(row(n), col(n))",
       "mt": 1326,

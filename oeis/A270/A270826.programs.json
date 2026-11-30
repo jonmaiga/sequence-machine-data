@@ -2,6 +2,7 @@
   "oi": 270826,
   "ps": [
     {
+      "a": "Michel Marcus",
       "d": "2026-10-18",
       "ix": "ceil(log((n+1)*sqrt(5))/log((sqrt(5)+1)/2))-2",
       "mt": 89,

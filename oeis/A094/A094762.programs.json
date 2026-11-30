@@ -2,6 +2,7 @@
   "oi": 94762,
   "ps": [
     {
+      "a": "Jean-Yves Tallet and N. J. A. Sloane",
       "d": "2026-10-25",
       "ix": "A000110(n+1)-2^n+1+n",
       "mt": 89,

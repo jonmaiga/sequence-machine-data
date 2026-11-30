@@ -2,6 +2,7 @@
   "oi": 55272,
   "ps": [
     {
+      "a": "Barry E. Williams",
       "d": "2022-08-30",
       "ix": "ogf((1-x)/(1-7x))",
       "mt": 119,
@@ -18,6 +19,7 @@
       ]
     },
     {
+      "a": "Charles R Greathouse IV",
       "d": "2026-10-20",
       "ix": "round(7^n*6/7)",
       "mt": 118,

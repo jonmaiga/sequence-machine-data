@@ -2,6 +2,7 @@
   "oi": 3095,
   "ps": [
     {
+      "a": "Michael Somos",
       "d": "2025-04-20",
       "ix": "1+a(n-1)²",
       "mt": 11,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane and Richard Stanley",
       "d": "2021-11-01",
       "ix": "a(n-1)²+1",
       "mt": 11,

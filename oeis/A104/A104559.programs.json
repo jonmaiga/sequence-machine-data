@@ -2,6 +2,7 @@
   "oi": 104559,
   "ps": [
     {
+      "a": "Paul D. Hanna and Emeric Deutsch",
       "d": "2026-10-29",
       "ix": "A104557(C(row(n)+1, 2)+col(n))/(row(n)-col(n))!",
       "mt": 55,

@@ -2,6 +2,7 @@
   "oi": 52537,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2026-10-18",
       "ix": "ogf((1-x)/(1-x-2x^3))",
       "mt": 439,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2021-11-06",
       "ix": "a(n-1)+2*a(n-3)",
       "mt": 439,

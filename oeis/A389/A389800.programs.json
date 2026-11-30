@@ -2,6 +2,7 @@
   "oi": 389800,
   "ps": [
     {
+      "a": "Stefano Spezia",
       "d": "2026-10-25",
       "ix": "A000045(row(n)-col(n))²+A000045(row(n)-col(n)+col(n))²",
       "mt": 10000,

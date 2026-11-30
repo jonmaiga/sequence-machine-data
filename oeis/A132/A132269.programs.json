@@ -2,6 +2,7 @@
   "oi": 132269,
   "ps": [
     {
+      "a": "Hieronymus Fischer",
       "d": "2021-10-01",
       "ix": "(1+n)*a(floor(n/2))",
       "mt": 10000,

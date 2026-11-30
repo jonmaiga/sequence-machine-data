@@ -2,6 +2,7 @@
   "oi": 380545,
   "ps": [
     {
+      "a": "Michel Eduardo Beleza Yamagishi",
       "d": "2026-10-18",
       "ix": "a(n-1)+A020481(n+2)",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 376868,
   "ps": [
     {
+      "a": "Charles R Greathouse IV",
       "d": "2025-04-13",
       "ix": "n!*4^C(n, 2)",
       "mt": 18,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Charles R Greathouse IV",
       "d": "2025-10-11",
       "ix": "n!*2^(n²-n)",
       "mt": 18,
@@ -42,6 +44,7 @@
       ]
     },
     {
+      "a": "Charles R Greathouse IV",
       "d": "2025-04-13",
       "ix": "A000142(n)*A053763(n)",
       "mt": 18,

@@ -2,6 +2,7 @@
   "oi": 161983,
   "ps": [
     {
+      "a": "Dennis P. Walsh",
       "d": "2026-10-19",
       "ix": "n+floor(sqrt(n))*(floor(sqrt(n))+1)",
       "mt": 10000,

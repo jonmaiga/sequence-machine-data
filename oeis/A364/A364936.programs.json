@@ -2,6 +2,7 @@
   "oi": 364936,
   "ps": [
     {
+      "a": "Nicholas Leonard",
       "d": "2026-10-18",
       "ix": "ceil(93*log(10)/log(n+2))",
       "mt": 50,

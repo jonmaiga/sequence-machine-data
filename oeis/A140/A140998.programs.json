@@ -2,6 +2,7 @@
   "oi": 140998,
   "ps": [
     {
+      "a": "Petros Hadjicostas",
       "d": "2026-10-29",
       "ix": "A140993(C(row(n)+1, 2)+row(n)-col(n)+1)",
       "mt": 91,

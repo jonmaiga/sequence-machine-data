@@ -2,6 +2,7 @@
   "oi": 52502,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2026-10-20",
       "ix": "(3*n-1)*(3*n-2)*a(n-1)",
       "mt": 33,
@@ -30,6 +31,7 @@
       ]
     },
     {
+      "a": "Ahmed Fares",
       "d": "2025-04-13",
       "ix": "(3*n)!/(3^n*n!)",
       "mt": 24,

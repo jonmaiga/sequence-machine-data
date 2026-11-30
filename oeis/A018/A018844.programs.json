@@ -2,6 +2,7 @@
   "oi": 18844,
   "ps": [
     {
+      "a": "Arkadiusz Wesolowski",
       "d": "2025-04-13",
       "ix": "sqrt(A206257(n+1)+2)",
       "mt": 69,

@@ -2,6 +2,7 @@
   "oi": 51125,
   "ps": [
     {
+      "a": "Charles R Greathouse IV",
       "d": "2026-10-31",
       "ix": "max(col(n)+1, row(n)-col(n)+1)",
       "mt": 10000,

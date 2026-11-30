@@ -2,6 +2,7 @@
   "oi": 108221,
   "ps": [
     {
+      "a": "Giovanni Teofilatto",
       "d": "2025-04-13",
       "ix": "ceil(sqrt(A108222(n+1)))",
       "mt": 10000,

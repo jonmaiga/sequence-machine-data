@@ -2,6 +2,7 @@
   "oi": 83377,
   "ps": [
     {
+      "a": "Werner S. Hürlimann",
       "d": "2026-10-18",
       "ix": "floor(sqrt(10^(n+1)/5))",
       "mt": 100,

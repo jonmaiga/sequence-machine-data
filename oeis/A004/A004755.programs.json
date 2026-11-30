@@ -2,6 +2,7 @@
   "oi": 4755,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-18",
       "ix": "n+1+2^(floor(log2(n+1))+1)",
       "mt": 10000,

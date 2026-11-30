@@ -2,6 +2,7 @@
   "oi": 132159,
   "ps": [
     {
+      "a": "Peter Bala",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n)+1)*T(n-1,k)+T(n-1,k-1)",
       "mt": 2415,
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "a": "Peter Bala",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*(row(n)-col(n)+1)!",
       "mt": 2415,
@@ -50,6 +52,7 @@
       ]
     },
     {
+      "a": "Sah Deepak Kumar Sureshprasad",
       "d": "2026-10-29",
       "ix": "A094587(C(row(n)+1, 2)+col(n))*A025581(C(row(n)+2, 2)+col(n))",
       "mt": 2415,

@@ -2,6 +2,7 @@
   "oi": 159335,
   "ps": [
     {
+      "a": "Leroy Quet",
       "d": "2026-10-25",
       "ix": "row(n)/gcd(row(n), C(row(n), col(n)))",
       "mt": 5151,

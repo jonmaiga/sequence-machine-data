@@ -2,6 +2,7 @@
   "oi": 305402,
   "ps": [
     {
+      "a": "Johannes W. Meijer",
       "d": "2026-10-29",
       "ix": "(-1)^col(n)*A001147(row(n)-col(n))*A084534(C(row(n)+1, 2)+col(n))",
       "mt": 1275,

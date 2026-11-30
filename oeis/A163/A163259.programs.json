@@ -2,6 +2,7 @@
   "oi": 163259,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n)+1)%C(row(n), col(n))",
       "mt": 10000,

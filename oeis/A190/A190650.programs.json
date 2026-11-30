@@ -2,6 +2,7 @@
   "oi": 190650,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2021-12-05",
       "ix": "(n+1)*a(floor(sqrt(n+1))-1)",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 315187,
   "ps": [
     {
+      "a": "Chai Wah Wu",
       "d": "2026-10-28",
       "ix": "ogf((1+5x+4x^2+4x^3+4x^4+5x^5+x^6)/(1-x-x^5+x^6))",
       "mt": 2404,
@@ -23,9 +24,13 @@
         "1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Chai Wah Wu",
       "d": "2025-05-04",
       "ix": "a(n-1)+a(n-5)-a(n-6)",
       "mt": 2404,
@@ -52,7 +57,10 @@
         "a",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2022-05-08",

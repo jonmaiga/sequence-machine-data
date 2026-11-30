@@ -2,6 +2,7 @@
   "oi": 109128,
   "ps": [
     {
+      "a": "David W. Cantrell",
       "d": "2026-10-25",
       "ix": "2*C(row(n), col(n))-1",
       "mt": 10000,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A014473(C(row(n)+1, 2)+col(n))+A007318(C(row(n)+1, 2)+col(n))",
       "mt": 10000,

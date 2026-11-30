@@ -2,6 +2,7 @@
   "oi": 76829,
   "ps": [
     {
+      "a": "Neil Fernandez",
       "d": "2026-10-18",
       "ix": "floor((n+2)*log(n+2)+log(log(n+2)))",
       "mt": 10000,

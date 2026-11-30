@@ -2,6 +2,7 @@
   "oi": 211418,
   "ps": [
     {
+      "a": "Peter Bala",
       "d": "2021-10-01",
       "ix": "n!*floor(n/30)!/(floor(n/2)!*floor(n/3)!*floor(n/5)!)",
       "mt": 70,

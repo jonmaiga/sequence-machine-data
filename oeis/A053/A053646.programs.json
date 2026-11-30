@@ -2,6 +2,7 @@
   "oi": 53646,
   "ps": [
     {
+      "a": "Peter Bala",
       "d": "2026-10-20",
       "ix": "a(1+floor(n/2)-1)+a(ceil(n/2)-1)",
       "mt": 10000,
@@ -33,6 +34,7 @@
       ]
     },
     {
+      "a": "Klaus Brockhaus",
       "d": "2026-10-31",
       "ix": "min(n+1-2^floor(log(n+1)/log(2)), 2*2^floor(log(n+1)/log(2))-(n+1))",
       "mt": 10000,

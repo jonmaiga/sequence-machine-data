@@ -2,6 +2,7 @@
   "oi": 247353,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2022-08-31",
       "ix": "ogf((1+3x+2x^2)/(1-3x^2-2x^3+x^4))",
       "mt": 347,
@@ -16,9 +17,13 @@
         "3",
         "2",
         "ogf"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2021-10-01",
       "ix": "3*a(n-2)+2*a(n-3)-a(n-4)",
       "mt": 347,
@@ -45,6 +50,9 @@
         "sub",
         "a",
         "sub"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {

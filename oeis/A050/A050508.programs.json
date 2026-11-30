@@ -2,6 +2,7 @@
   "oi": 50508,
   "ps": [
     {
+      "a": "Jean-François Alcover",
       "d": "2025-04-20",
       "ix": "n*round(n*ϕ)",
       "mt": 10000,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Klaus Strassburger",
       "d": "2025-04-20",
       "ix": "n*A007067(n)",
       "mt": 10000,

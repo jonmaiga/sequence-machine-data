@@ -2,6 +2,7 @@
   "oi": 295077,
   "ps": [
     {
+      "a": "Franck Maminirina Ramaharo",
       "d": "2026-10-19",
       "ix": "2*n*(n-1)+2^n-1",
       "mt": 333,
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "a": "Franck Maminirina Ramaharo",
       "d": "2026-11-24",
       "ix": "a(n-1)+A000079(n-1)+A008586(n-1)",
       "mt": 333,
@@ -53,6 +55,7 @@
       ]
     },
     {
+      "a": "Franck Maminirina Ramaharo",
       "d": "2026-10-28",
       "ix": "ogf((x+2x^2-7x^3)/(1-5x+9x^2-7x^3+2x^4))",
       "mt": 332,
@@ -75,6 +78,7 @@
       ]
     },
     {
+      "a": "Franck Maminirina Ramaharo",
       "d": "2026-11-24",
       "ix": "5*a(n-1)-9*a(n-2)+7*a(n-3)-2*a(n-4)",
       "mt": 331,

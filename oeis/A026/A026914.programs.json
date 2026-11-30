@@ -2,6 +2,7 @@
   "oi": 26914,
   "ps": [
     {
+      "a": "Christian Krause",
       "d": "2026-10-19",
       "ix": "C(n, floor(n/2))+3*C(n+4, floor(n/2)+2)-18",
       "mt": 268,

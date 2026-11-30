@@ -2,6 +2,7 @@
   "oi": 357367,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2026-10-25",
       "ix": "2*(row(n)+col(n)-1)*T(n-1,k-1)+(row(n)+2*col(n)-1)*T(n-1,k)",
       "mt": 1306,

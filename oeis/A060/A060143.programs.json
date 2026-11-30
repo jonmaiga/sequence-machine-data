@@ -2,6 +2,7 @@
   "oi": 60143,
   "ps": [
     {
+      "a": "William A. Tedeschi",
       "d": "2025-10-11",
       "ix": "floor(n*ϕ)-n",
       "mt": 10000,

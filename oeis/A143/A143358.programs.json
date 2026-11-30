@@ -2,6 +2,7 @@
   "oi": 143358,
   "ps": [
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-25",
       "ix": "2^col(n)*C(row(n), col(n))*C(row(n)-col(n), floor((row(n)-col(n))/2))",
       "mt": 1001,

@@ -2,6 +2,7 @@
   "oi": 146964,
   "ps": [
     {
+      "a": "Philippe Deléham and Klaus Brockhaus",
       "d": "2022-08-31",
       "ix": "ogf((1-4x)/(1-8x+9x^2))",
       "mt": 122,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham and Klaus Brockhaus",
       "d": "2021-10-01",
       "ix": "8*a(n-1)-9*a(n-2)",
       "mt": 122,
@@ -44,6 +46,7 @@
       ]
     },
     {
+      "a": "Al Hakanson",
       "d": "2025-04-12",
       "ix": "((4+sqrt(7))^n+(4-sqrt(7))^n)/2",
       "mt": 122,

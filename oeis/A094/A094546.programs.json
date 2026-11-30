@@ -2,6 +2,7 @@
   "oi": 94546,
   "ps": [
     {
+      "a": "Goran Kilibarda and Vladeta Jovovic",
       "d": "2026-10-28",
       "ix": "∑{#}[2^n-1-n, (#+n)!/n!*C(2^n-n-1, #)]",
       "mt": 7,

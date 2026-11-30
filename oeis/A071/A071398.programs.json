@@ -2,6 +2,7 @@
   "oi": 71398,
   "ps": [
     {
+      "a": "Rick L. Shepherd",
       "d": "2025-04-13",
       "ix": "round(5*n²*sqrt(3))",
       "mt": 10000,

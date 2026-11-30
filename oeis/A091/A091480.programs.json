@@ -2,6 +2,7 @@
   "oi": 91480,
   "ps": [
     {
+      "a": "Christian G. Bower",
       "d": "2026-10-25",
       "ix": "C(col(n)+1, 2)^(row(n)-col(n))",
       "mt": 61,

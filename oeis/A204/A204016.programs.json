@@ -2,6 +2,7 @@
   "oi": 204016,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-31",
       "ix": "max((col(n)+1)%(row(n)-col(n)+1), (row(n)-col(n)+1)%(col(n)+1))",
       "mt": 10000,
@@ -39,6 +40,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-31",
       "ix": "max((row(n)-col(n)+1)%(col(n)+1), (col(n)+1)%(row(n)-col(n)+1))",
       "mt": 10000,

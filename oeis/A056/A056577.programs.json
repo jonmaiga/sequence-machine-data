@@ -2,6 +2,7 @@
   "oi": 56577,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2025-04-13",
       "ix": "3^n-2^floor(log2(3^n))",
       "mt": 210,

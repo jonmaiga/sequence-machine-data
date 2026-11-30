@@ -2,6 +2,7 @@
   "oi": 339050,
   "ps": [
     {
+      "a": "Gary W. Adamson and Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "A000045(2*(col(n)+1)-1)*(row(n)+1-(col(n)+1))+A000045(2*(col(n)+1))",
       "mt": 10000,

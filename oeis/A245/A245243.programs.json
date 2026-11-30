@@ -2,6 +2,7 @@
   "oi": 245243,
   "ps": [
     {
+      "a": "Paul D. Hanna",
       "d": "2026-10-25",
       "ix": "C(row(n)²-col(n)², row(n)*col(n)-col(n)²)",
       "mt": 238,
@@ -31,6 +32,7 @@
       ]
     },
     {
+      "a": "Paul D. Hanna",
       "d": "2026-10-25",
       "ix": "C(row(n)², row(n)*col(n))*C(row(n)*col(n), col(n)²)/C(row(n)², col(n)²)",
       "mt": 128,
@@ -69,6 +71,7 @@
       ]
     },
     {
+      "a": "Paul D. Hanna",
       "d": "2026-10-25",
       "ix": "(row(n)²-col(n)²)!/((row(n)²-row(n)*col(n))!*(row(n)*col(n)-col(n)²)!)",
       "mt": 45,
@@ -110,6 +113,7 @@
       ]
     },
     {
+      "a": "Paul D. Hanna",
       "d": "2026-10-25",
       "ix": "((row(n)+col(n))*(row(n)-col(n)))!/((row(n)*(row(n)-col(n)))!*(col(n)*(row(n)-col(n)))!)",
       "mt": 45,

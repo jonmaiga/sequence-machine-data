@@ -2,6 +2,7 @@
   "oi": 329752,
   "ps": [
     {
+      "a": "Alois P. Heinz",
       "d": "2026-10-25",
       "ix": "a(floor(n/2))+n%2*floor(log2(2*n))²",
       "mt": 10000,

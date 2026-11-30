@@ -2,6 +2,7 @@
   "oi": 173741,
   "ps": [
     {
+      "a": "Franck Maminirina Ramaharo",
       "d": "2026-10-29",
       "ix": "5*A007318(C(row(n)+1, 2)+col(n))-4*A132044(C(row(n)+1, 2)+col(n))",
       "mt": 10000,

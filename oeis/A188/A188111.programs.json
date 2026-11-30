@@ -2,6 +2,7 @@
   "oi": 188111,
   "ps": [
     {
+      "a": "Vladimir Kruchinin",
       "d": "2026-10-29",
       "ix": "A037027(C(2*(row(n)+1)-(col(n)+1), 2)+row(n))*(col(n)+1)/(row(n)+1)",
       "mt": 2926,

@@ -2,6 +2,7 @@
   "oi": 240671,
   "ps": [
     {
+      "a": "Kival Ngaokrajang",
       "d": "2026-10-19",
       "ix": "floor(4^n/(2+2*cos(2*π/7))^n)",
       "mt": 167,

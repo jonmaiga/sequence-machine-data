@@ -2,6 +2,7 @@
   "oi": 300445,
   "ps": [
     {
+      "a": "Francesc Rosselló",
       "d": "2026-10-19",
       "ix": "a(floor((n+1)/2)-1)+a(ceil((n+1)/2)-1)+C(floor((n+1)/2), 2)*C(ceil((n+1)/2), 2)",
       "mt": 50,

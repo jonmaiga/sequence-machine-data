@@ -2,6 +2,7 @@
   "oi": 53187,
   "ps": [
     {
+      "a": "Mikael Aaltonen",
       "d": "2026-10-13",
       "ix": "floor(sqrt(n)+1/2)²",
       "mt": 10000,

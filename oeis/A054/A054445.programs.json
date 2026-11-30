@@ -2,6 +2,7 @@
   "oi": 54445,
   "ps": [
     {
+      "a": "Michael Somos",
       "d": "2026-10-25",
       "ix": "(col(n)+2)*C(2*(row(n)+1)-(col(n)+1), row(n)+1)/(row(n)+2)",
       "mt": 9316,

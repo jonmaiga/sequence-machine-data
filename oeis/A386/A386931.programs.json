@@ -2,6 +2,7 @@
   "oi": 386931,
   "ps": [
     {
+      "a": "Jean-Jacques Vaudroz",
       "d": "2025-10-11",
       "ix": "sqrt(A076115(n+1))",
       "mt": 10000,

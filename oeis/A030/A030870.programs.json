@@ -2,6 +2,7 @@
   "oi": 30870,
   "ps": [
     {
+      "a": "Simon Plouffe",
       "d": "2025-04-12",
       "ix": "floor(exp(8/19)*n!)",
       "mt": 70,

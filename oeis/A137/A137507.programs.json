@@ -2,6 +2,7 @@
   "oi": 137507,
   "ps": [
     {
+      "a": "Alexander R. Povolotsky",
       "d": "2025-06-07",
       "ix": "(n+10^floor(n/10))²-n²",
       "mt": 500,

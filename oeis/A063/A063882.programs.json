@@ -2,6 +2,7 @@
   "oi": 63882,
   "ps": [
     {
+      "a": "Theodor Schlickmann",
       "d": "2021-10-01",
       "ix": "a(n-a(n-1))+a(n-a(n-4))",
       "mt": 10000,

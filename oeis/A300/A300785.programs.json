@@ -2,6 +2,7 @@
   "oi": 300785,
   "ps": [
     {
+      "a": "Petro Kolosov",
       "d": "2026-10-25",
       "ix": "140*col(n)^3*(row(n)-col(n))^3-14*col(n)*(row(n)-col(n))+1",
       "mt": 10000,

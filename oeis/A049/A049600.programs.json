@@ -2,6 +2,7 @@
   "oi": 49600,
   "ps": [
     {
+      "a": "Theodore Kolokolnikov",
       "d": "2026-10-25",
       "ix": "2*T(n-1,k-1)+T(n-1,k)-T(n-2,k-1)",
       "mt": 10000,

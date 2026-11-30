@@ -2,6 +2,7 @@
   "oi": 210341,
   "ps": [
     {
+      "a": "Emanuele Munarini",
       "d": "2026-10-25",
       "ix": "A000045(row(n)-col(n)+2)^col(n)",
       "mt": 1009,
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "a": "Emanuele Munarini",
       "d": "2026-10-25",
       "ix": "A000045(row(n)+1-(col(n)+1)+2)^col(n)",
       "mt": 1009,

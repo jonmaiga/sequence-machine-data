@@ -2,6 +2,7 @@
   "oi": 136013,
   "ps": [
     {
+      "a": "Jack Preston",
       "d": "2025-04-13",
       "ix": "floor(n/2)+2*a(floor(n/2))",
       "mt": 10000,

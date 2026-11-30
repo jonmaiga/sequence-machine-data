@@ -2,6 +2,7 @@
   "oi": 62455,
   "ps": [
     {
+      "a": "Olivier Gérard",
       "d": "2022-11-02",
       "ix": "floor(log(n^n)^sqrt(n))",
       "mt": 57,

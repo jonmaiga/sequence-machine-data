@@ -2,6 +2,7 @@
   "oi": 182559,
   "ps": [
     {
+      "a": "Harvey P. Dale",
       "d": "2025-04-20",
       "ix": "2*a(n-2)+floor(sqrt(a(n-1)))",
       "mt": 663,
@@ -28,6 +29,7 @@
       ]
     },
     {
+      "a": "Alex Ratushnyak",
       "d": "2021-10-01",
       "ix": "a(n-2)*2+floor(sqrt(a(n-1)))",
       "mt": 663,

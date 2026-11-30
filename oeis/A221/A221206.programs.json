@@ -2,6 +2,7 @@
   "oi": 221206,
   "ps": [
     {
+      "a": "Vladimir Pletser",
       "d": "2026-10-18",
       "ix": "round(sqrt(10^(n+1)/log(10^(n+1))))",
       "mt": 100,

@@ -2,6 +2,7 @@
   "oi": 121746,
   "ps": [
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-19",
       "ix": "floor((n-1)/2)*a(n-1)+floor((n+1)/2)*a(n-2)",
       "mt": 83,

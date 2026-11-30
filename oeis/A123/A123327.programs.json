@@ -2,6 +2,7 @@
   "oi": 123327,
   "ps": [
     {
+      "a": "Paolo P. Lava and Giorgio Balzarotti",
       "d": "2023-08-08",
       "ix": "A000203(n+1)+A004125(n+1)",
       "mt": 10000,

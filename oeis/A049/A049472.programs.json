@@ -2,6 +2,7 @@
   "oi": 49472,
   "ps": [
     {
+      "a": "Thomas Kellar",
       "d": "2021-11-01",
       "ix": "floor(n/sqrt(2))",
       "mt": 10000,

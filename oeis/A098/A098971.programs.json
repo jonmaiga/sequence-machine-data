@@ -2,6 +2,7 @@
   "oi": 98971,
   "ps": [
     {
+      "a": "Benoit Cloitre",
       "d": "2025-04-20",
       "ix": "a(floor(n/2))+2*a(floor(n/4))",
       "mt": 10000,

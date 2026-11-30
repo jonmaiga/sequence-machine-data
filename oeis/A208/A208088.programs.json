@@ -2,6 +2,7 @@
   "oi": 208088,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((108+72x)/(1-x-x^2))",
       "mt": 469,
@@ -14,9 +15,13 @@
         "72",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "R. H. Hardin",
       "d": "2025-04-12",
       "ix": "a(n-1)+a(n-2)",
       "mt": 469,
@@ -33,7 +38,10 @@
         "a",
         "+"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2026-10-28",

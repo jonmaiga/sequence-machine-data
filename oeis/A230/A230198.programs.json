@@ -2,6 +2,7 @@
   "oi": 230198,
   "ps": [
     {
+      "a": "Mircea Merca",
       "d": "2026-10-18",
       "ix": "floor(n*1/7)+floor(n*1/8)-floor(1/8*(n+1))",
       "mt": 10000,

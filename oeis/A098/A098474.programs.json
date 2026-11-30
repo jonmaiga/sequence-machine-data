@@ -2,6 +2,7 @@
   "oi": 98474,
   "ps": [
     {
+      "a": "Paul Barry",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*C(2*col(n), col(n))/(col(n)+1)",
       "mt": 9452,

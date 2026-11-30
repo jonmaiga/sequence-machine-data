@@ -2,6 +2,7 @@
   "oi": 62456,
   "ps": [
     {
+      "a": "Olivier Gérard",
       "d": "2022-08-23",
       "ix": "round(log(n^n)^sqrt(n))",
       "mt": 57,

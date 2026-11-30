@@ -2,6 +2,7 @@
   "oi": 125552,
   "ps": [
     {
+      "a": "Artur Jasinski",
       "d": "2026-10-18",
       "ix": "floor(log((n+2)!)/log(3))",
       "mt": 68,

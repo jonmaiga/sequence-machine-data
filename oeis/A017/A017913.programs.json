@@ -2,6 +2,7 @@
   "oi": 17913,
   "ps": [
     {
+      "a": "Vincenzo Librandi",
       "d": "2025-04-20",
       "ix": "floor(sqrt(3^n))",
       "mt": 210,
@@ -18,6 +19,7 @@
       ]
     },
     {
+      "a": "Charles R Greathouse IV",
       "d": "2026-10-25",
       "ix": "A000196(3^n)",
       "mt": 9,

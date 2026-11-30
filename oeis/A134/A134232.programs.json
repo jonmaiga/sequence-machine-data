@@ -2,6 +2,7 @@
   "oi": 134232,
   "ps": [
     {
+      "a": "Alper Ferudun",
       "d": "2026-10-28",
       "ix": "(col(n)+1)*C(row(n), col(n))+(2*col(n)+1)*C(row(n), col(n)+1)",
       "mt": 55,

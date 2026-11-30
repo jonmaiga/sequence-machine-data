@@ -2,6 +2,7 @@
   "oi": 64724,
   "ps": [
     {
+      "a": "Robert G. Wilson v",
       "d": "2026-10-20",
       "ix": "floor((n+1)*2^sqrt(2)/(2^sqrt(2)-1))",
       "mt": 10000,

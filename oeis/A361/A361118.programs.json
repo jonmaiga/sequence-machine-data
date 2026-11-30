@@ -2,6 +2,7 @@
   "oi": 361118,
   "ps": [
     {
+      "a": "Scott R. Shannon, Rémy Sigrist and N. J. A. Sloane",
       "d": "2026-10-19",
       "ix": "gcd(A360519(n+1), A360519(n+2))",
       "mt": 10000,

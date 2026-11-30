@@ -2,6 +2,7 @@
   "oi": 380281,
   "ps": [
     {
+      "a": "Thomas Scheuerle",
       "d": "2026-10-29",
       "ix": "A103327(C(row(n)+1, 2)+col(n))*A173424(C(row(n)+1, 2)+col(n))",
       "mt": 1501,

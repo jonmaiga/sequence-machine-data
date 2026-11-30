@@ -2,6 +2,7 @@
   "oi": 380977,
   "ps": [
     {
+      "a": "Manfred Boergens",
       "d": "2026-10-29",
       "ix": "(col(n)+1)*A131689(C(row(n)+1, 2)+col(n))",
       "mt": 55,
@@ -28,6 +29,7 @@
       ]
     },
     {
+      "a": "Manfred Boergens",
       "d": "2026-10-29",
       "ix": "(col(n)+1)!*A048993(C(row(n)+1, 2)+col(n))",
       "mt": 55,

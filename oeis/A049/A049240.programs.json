@@ -2,6 +2,7 @@
   "oi": 49240,
   "ps": [
     {
+      "a": "Wesley Ivan Hurt",
       "d": "2026-10-18",
       "ix": "ceil(sqrt(n+1))-floor(sqrt(n+1))",
       "mt": 10000,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Wesley Ivan Hurt",
       "d": "2026-10-25",
       "ix": "(A000005(n+1)+1)%2",
       "mt": 10000,

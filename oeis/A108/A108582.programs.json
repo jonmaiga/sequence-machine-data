@@ -2,6 +2,7 @@
   "oi": 108582,
   "ps": [
     {
+      "a": "Boris Putievskiy",
       "d": "2026-10-18",
       "ix": "ceil(1/2*(sqrt(8*sqrt(n+1)+1)-1))",
       "mt": 10000,

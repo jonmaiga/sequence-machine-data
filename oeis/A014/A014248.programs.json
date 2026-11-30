@@ -2,6 +2,7 @@
   "oi": 14248,
   "ps": [
     {
+      "a": "G. C. Greubel",
       "d": "2026-10-20",
       "ix": "floor((n+1)*(sqrt(2)+sqrt(3)))-floor((n+1)*(sqrt(2)+sqrt(6)+2)/4)",
       "mt": 10000,

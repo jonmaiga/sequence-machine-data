@@ -2,6 +2,7 @@
   "oi": 357613,
   "ps": [
     {
+      "a": "F. Chapoton",
       "d": "2026-10-25",
       "ix": "C(2*row(n), col(n))*C(3*row(n)-col(n), 2*row(n))",
       "mt": 36,

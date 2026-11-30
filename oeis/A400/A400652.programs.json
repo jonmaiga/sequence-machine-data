@@ -2,6 +2,7 @@
   "oi": 400652,
   "ps": [
     {
+      "a": "Timijan Jay Privošnik",
       "d": "2026-10-26",
       "ix": "a(n-1)*a(floor(n/2))+n",
       "mt": 22,

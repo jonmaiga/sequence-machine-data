@@ -2,6 +2,7 @@
   "oi": 122886,
   "ps": [
     {
+      "a": "Gary W. Adamson and Roger L. Bagula",
       "d": "2025-05-04",
       "ix": "4*a(n-3)+11*a(n-6)-2*a(n-9)",
       "mt": 396,
@@ -42,6 +43,7 @@
       ]
     },
     {
+      "a": "Gary W. Adamson and Roger L. Bagula",
       "d": "2026-10-28",
       "ix": "ogf((x^2+x^3+x^4-3x^5-x^6+3x^7-2x^8)/(1-4x^3-11x^6+2x^9))",
       "mt": 394,

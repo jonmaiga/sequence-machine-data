@@ -2,6 +2,7 @@
   "oi": 253101,
   "ps": [
     {
+      "a": "N. J. A. Sloane and Doron Zeilberger",
       "d": "2026-10-28",
       "ix": "ogf((1-3x^2+4x^3)/(1-6x+9x^2-2x^3))",
       "mt": 175,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Colin Barker",
       "d": "2025-04-12",
       "ix": "6*a(n-1)-9*a(n-2)+2*a(n-3)",
       "mt": 174,
@@ -58,6 +60,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane and Doron Zeilberger",
       "d": "2025-04-13",
       "ix": "A253100(2^n-1)",
       "mt": 14,

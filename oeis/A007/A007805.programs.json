@@ -2,6 +2,7 @@
   "oi": 7805,
   "ps": [
     {
+      "a": "James A. Raymond, Clark Kimberling",
       "d": "2022-08-30",
       "ix": "ogf((1-x)/(1-18x+x^2))",
       "mt": 80,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "James A. Raymond, Clark Kimberling",
       "d": "2021-11-06",
       "ix": "18*a(n-1)-a(n-2)",
       "mt": 80,
@@ -42,6 +44,7 @@
       ]
     },
     {
+      "a": "Dean Hickerson",
       "d": "2025-04-12",
       "ix": "((2+sqrt(5))^(2*n+1)-(2-sqrt(5))^(2*n+1))/(2*sqrt(5))",
       "mt": 80,
@@ -79,6 +82,7 @@
       ]
     },
     {
+      "a": "James A. Raymond, Clark Kimberling",
       "d": "2025-04-20",
       "ix": "A001076(2*n+1)",
       "mt": 80,
@@ -96,6 +100,7 @@
       ]
     },
     {
+      "a": "James A. Raymond, Clark Kimberling",
       "d": "2026-10-25",
       "ix": "A000045(6*n+3)/2",
       "mt": 80,

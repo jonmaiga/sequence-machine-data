@@ -2,6 +2,7 @@
   "oi": 27709,
   "ps": [
     {
+      "a": "Jonathan Custance",
       "d": "2021-11-01",
       "ix": "2*ceil(2*sqrt(n))",
       "mt": 10000,

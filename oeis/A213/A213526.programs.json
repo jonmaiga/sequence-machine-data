@@ -2,6 +2,7 @@
   "oi": 213526,
   "ps": [
     {
+      "a": "Arkadiusz Wesolowski",
       "d": "2021-11-01",
       "ix": "and(n, 3*n)",
       "mt": 10000,

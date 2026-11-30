@@ -2,6 +2,7 @@
   "oi": 47932,
   "ps": [
     {
+      "a": "Ralf W. Grosse-Kunstleve",
       "d": "2026-10-18",
       "ix": "floor(3*(n+1)-sqrt(12*(n+1)-3))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 115338,
   "ps": [
     {
+      "a": "Giuseppe Coppoletta",
       "d": "2021-11-01",
       "ix": "A000045(floor(sqrt(n)))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 3619,
   "ps": [
     {
+      "a": "Michel Marcus",
       "d": "2026-10-19",
       "ix": "n+1+floor(log(n+2+floor(log(n+1))))",
       "mt": 10000,

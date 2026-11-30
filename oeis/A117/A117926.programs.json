@@ -2,6 +2,7 @@
   "oi": 117926,
   "ps": [
     {
+      "a": "Jonathan Vos Post",
       "d": "2021-11-01",
       "ix": "(n+1)^floor(sqrt(n+1))",
       "mt": 1088,

@@ -2,6 +2,7 @@
   "oi": 235803,
   "ps": [
     {
+      "a": "L. Edson Jeffery",
       "d": "2026-10-25",
       "ix": "1+sqrt(col(n))*((1+sqrt(col(n)))^(row(n)-col(n))-(1-sqrt(col(n)))^(row(n)-col(n)))/2",
       "mt": 66,

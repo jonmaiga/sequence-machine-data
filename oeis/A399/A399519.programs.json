@@ -2,6 +2,7 @@
   "oi": 399519,
   "ps": [
     {
+      "a": "M. F. Hasler",
       "d": "2026-10-28",
       "ix": "n+1-round(exp(round(log(n+1))))",
       "mt": 10000,

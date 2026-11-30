@@ -2,6 +2,7 @@
   "oi": 370770,
   "ps": [
     {
+      "a": "Andrew Howroyd",
       "d": "2026-10-29",
       "ix": "A370771(C(row(n)+1, 2)+col(n))+A370772(C(row(n)+1, 2)+col(n))-A370773(C(row(n)+1, 2)+col(n))",
       "mt": 542,

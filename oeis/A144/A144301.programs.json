@@ -2,6 +2,7 @@
   "oi": 144301,
   "ps": [
     {
+      "a": "David Applegate and N. J. A. Sloane",
       "d": "2021-10-01",
       "ix": "(2*n-3)*a(n-1)+a(n-2)",
       "mt": 62,

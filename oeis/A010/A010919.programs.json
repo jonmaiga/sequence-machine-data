@@ -2,6 +2,7 @@
   "oi": 10919,
   "ps": [
     {
+      "a": "Simon Plouffe and N. J. A. Sloane",
       "d": "2022-02-03",
       "ix": "floor(a(n-1)²/a(n-2))",
       "mt": 99,

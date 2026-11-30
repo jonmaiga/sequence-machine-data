@@ -2,6 +2,7 @@
   "oi": 49780,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-25",
       "ix": "row(n)*(row(n)+1)/2-col(n)*(col(n)+1)/2",
       "mt": 10000,
@@ -32,6 +33,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))*(2*col(n)+row(n)-col(n)+1)/2",
       "mt": 10000,

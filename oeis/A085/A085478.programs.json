@@ -2,6 +2,7 @@
   "oi": 85478,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-25",
       "ix": "2*T(n-1,k)+T(n-1,k-1)-T(n-2,k)",
       "mt": 10000,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-25",
       "ix": "C(row(n)+col(n), 2*col(n))",
       "mt": 10000,
@@ -44,6 +46,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-25",
       "ix": "C(row(n)+col(n), row(n)-col(n))",
       "mt": 10000,
@@ -66,6 +69,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-25",
       "ix": "(row(n)+col(n))!/((row(n)-col(n))!*(2*col(n))!)",
       "mt": 665,

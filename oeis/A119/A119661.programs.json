@@ -2,6 +2,7 @@
   "oi": 119661,
   "ps": [
     {
+      "a": "Alexander Adamchuk",
       "d": "2026-10-19",
       "ix": "floor(π/acos((n+1)/(n+2)))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 360665,
   "ps": [
     {
+      "a": "Thomas Scheuerle",
       "d": "2026-10-25",
       "ix": "((2*(row(n)-col(n))-1)*col(n)²+col(n))/2",
       "mt": 66,
@@ -31,6 +32,7 @@
       ]
     },
     {
+      "a": "Paul Curtz",
       "d": "2026-10-25",
       "ix": "col(n)*((2*(row(n)-col(n))-1)*col(n)+1)/2",
       "mt": 66,

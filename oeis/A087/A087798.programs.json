@@ -2,6 +2,7 @@
   "oi": 87798,
   "ps": [
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-28",
       "ix": "ogf((2-9x)/(1-9x-x^2))",
       "mt": 105,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Nikolay V. Kosinov and Dmitry V. Poljakov",
       "d": "2021-10-01",
       "ix": "9*a(n-1)+a(n-2)",
       "mt": 105,
@@ -44,6 +46,7 @@
       ]
     },
     {
+      "a": "Nikolay V. Kosinov and Dmitry V. Poljakov",
       "d": "2021-10-01",
       "ix": "((9+sqrt(85))/2)^n+((9-sqrt(85))/2)^n",
       "mt": 105,

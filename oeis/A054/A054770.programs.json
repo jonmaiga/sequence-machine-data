@@ -2,6 +2,7 @@
   "oi": 54770,
   "ps": [
     {
+      "a": "Antreas P. Hatzipolakis",
       "d": "2026-10-19",
       "ix": "floor((5+sqrt(5))/2*(n+1))-1",
       "mt": 10000,

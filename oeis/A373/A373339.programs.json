@@ -2,6 +2,7 @@
   "oi": 373339,
   "ps": [
     {
+      "a": "Julian Hatfield Iacoponi",
       "d": "2025-04-12",
       "ix": "n!/2-(n-2)*2^(n-2)",
       "mt": 70,
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "a": "Julian Hatfield Iacoponi",
       "d": "2024-12-13",
       "ix": "A000142(n)-A373340(n)",
       "mt": 70,

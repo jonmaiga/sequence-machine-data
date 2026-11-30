@@ -2,6 +2,7 @@
   "oi": 374648,
   "ps": [
     {
+      "a": "Vaclav Kotesovec",
       "d": "2024-09-16",
       "ix": "A355988(n)-A081125(n)",
       "mt": 86,
@@ -17,6 +18,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-19",
       "ix": "n!/floor(n/3)!-n!/floor(n/2)!",
       "mt": 70,

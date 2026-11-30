@@ -2,6 +2,7 @@
   "oi": 83652,
   "ps": [
     {
+      "a": "Reinhard Zumkeller",
       "d": "2025-04-13",
       "ix": "2+(n+1)*ceil(log2(n+1))-2^ceil(log2(n+1))",
       "mt": 10000,

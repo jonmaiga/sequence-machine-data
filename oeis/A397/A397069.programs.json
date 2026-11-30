@@ -2,6 +2,7 @@
   "oi": 397069,
   "ps": [
     {
+      "a": "James C. McMahon and Vincenzo Manto",
       "d": "2026-10-28",
       "ix": "∑{#}[2*A397068(n+1)-1-A397068(n+1), A000040(#+A397068(n+1))]",
       "mt": 75,
@@ -34,6 +35,7 @@
       ]
     },
     {
+      "a": "James C. McMahon and Vincenzo Manto",
       "d": "2026-08-13",
       "ix": "A161463(A397068(n+1))",
       "mt": 74,

@@ -2,6 +2,7 @@
   "oi": 80253,
   "ps": [
     {
+      "a": "Paul Boddington and Tim Honeywill",
       "d": "2026-10-28",
       "ix": "∑{#}[n, C(n, #)*2^(n-#)*A000670(n-#)]",
       "mt": 56,

@@ -2,6 +2,7 @@
   "oi": 214075,
   "ps": [
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "floor(A213998(C(row(n)+1, 2)+col(n))/A213999(C(row(n)+1, 2)+col(n)))",
       "mt": 10000,

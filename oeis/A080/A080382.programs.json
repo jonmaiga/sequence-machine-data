@@ -2,6 +2,7 @@
   "oi": 80382,
   "ps": [
     {
+      "a": "Labos Elemer",
       "d": "2026-10-25",
       "ix": "C(row(n), floor(row(n)/2))/gcd(C(row(n), floor(row(n)/2)), C(row(n), col(n)))",
       "mt": 10000,

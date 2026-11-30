@@ -2,6 +2,7 @@
   "oi": 59364,
   "ps": [
     {
+      "a": "Gerald McGarvey",
       "d": "2026-10-25",
       "ix": "row(n)*T(n-1,k-1)+(row(n)+1)*T(n-1,k)",
       "mt": 1909,

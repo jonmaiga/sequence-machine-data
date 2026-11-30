@@ -2,6 +2,7 @@
   "oi": 9963,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-25",
       "ix": "A000178(row(n))/(A000178(col(n))*A000178(row(n)-col(n)))",
       "mt": 153,

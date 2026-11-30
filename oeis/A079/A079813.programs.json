@@ -2,6 +2,7 @@
   "oi": 79813,
   "ps": [
     {
+      "a": "Branko Curgus",
       "d": "2026-10-18",
       "ix": "ceil(sqrt(n+1))-round(sqrt(n+1))",
       "mt": 10000,

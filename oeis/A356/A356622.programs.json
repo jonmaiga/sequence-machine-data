@@ -2,6 +2,7 @@
   "oi": 356622,
   "ps": [
     {
+      "a": "Greg Dresden and Aarnav Gogri",
       "d": "2022-09-14",
       "ix": "ogf((1-4x+x^2)/(1-9x+7x^2-x^3))",
       "mt": 110,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "Greg Dresden and Aarnav Gogri",
       "d": "2025-04-12",
       "ix": "9*a(n-1)-7*a(n-2)+a(n-3)",
       "mt": 110,
@@ -53,6 +55,7 @@
       ]
     },
     {
+      "a": "Greg Dresden and Aarnav Gogri",
       "d": "2022-09-14",
       "ix": "A355327(2*n)",
       "mt": 110,

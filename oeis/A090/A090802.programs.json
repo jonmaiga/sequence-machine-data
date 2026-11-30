@@ -2,6 +2,7 @@
   "oi": 90802,
   "ps": [
     {
+      "a": "Ross La Haye",
       "d": "2026-10-25",
       "ix": "col(n)!*C(row(n), col(n))*2^(row(n)-col(n))",
       "mt": 2552,
@@ -30,6 +31,7 @@
       ]
     },
     {
+      "a": "Ross La Haye",
       "d": "2026-10-29",
       "ix": "col(n)!*A038207(C(row(n)+1, 2)+col(n))",
       "mt": 2552,

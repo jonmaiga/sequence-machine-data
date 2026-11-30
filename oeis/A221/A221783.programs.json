@@ -2,6 +2,7 @@
   "oi": 221783,
   "ps": [
     {
+      "a": "Vaclav Kotesovec",
       "d": "2021-10-01",
       "ix": "5*a(n-2)+5*a(n-3)+a(n-5)",
       "mt": 238,
@@ -29,6 +30,9 @@
         "sub",
         "a",
         "+"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {

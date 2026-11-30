@@ -2,6 +2,7 @@
   "oi": 22554,
   "ps": [
     {
+      "a": "Yong Kong",
       "d": "2026-10-19",
       "ix": "floor(sqrt(n))*(n-1/6*(2*floor(sqrt(n))+5)*(floor(sqrt(n))-1))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 326714,
   "ps": [
     {
+      "a": "Sebastian Jeon and Tanya Khovanova",
       "d": "2026-10-18",
       "ix": "A007814(n+1)+A161680(n+1)",
       "mt": 10000,

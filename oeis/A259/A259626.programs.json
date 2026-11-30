@@ -2,6 +2,7 @@
   "oi": 259626,
   "ps": [
     {
+      "a": "Clark Kimberling and Peter J. C. Moses",
       "d": "2026-10-28",
       "ix": "ogf((1+2x+x^2-x^4-x^5-x^6-x^7-x^8)/(1-2x^2+x^6))",
       "mt": 955,

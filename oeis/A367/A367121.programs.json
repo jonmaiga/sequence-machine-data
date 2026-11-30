@@ -2,6 +2,7 @@
   "oi": 367121,
   "ps": [
     {
+      "a": "Scott R. Shannon and N. J. A. Sloane",
       "d": "2025-04-20",
       "ix": "A367122(n)-A334698(n+1)+1",
       "mt": 34,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Scott R. Shannon and N. J. A. Sloane",
       "d": "2025-04-12",
       "ix": "17/2*n^4+19*n^3+43/2*n²+14*n+4",
       "mt": 35,
@@ -53,7 +55,10 @@
         "4",
         "+"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2024-01-30",

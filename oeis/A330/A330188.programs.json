@@ -2,6 +2,7 @@
   "oi": 330188,
   "ps": [
     {
+      "a": "Sebastian F. Orellana",
       "d": "2026-10-18",
       "ix": "round((n+1)^atan((n+1)!))",
       "mt": 69,

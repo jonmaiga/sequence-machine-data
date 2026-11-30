@@ -2,6 +2,7 @@
   "oi": 235399,
   "ps": [
     {
+      "a": "Antonio Graciá Llorente",
       "d": "2021-11-06",
       "ix": "a(n-2)+9",
       "mt": 57,
@@ -16,6 +17,9 @@
         "a",
         "9",
         "+"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {

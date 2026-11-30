@@ -2,6 +2,7 @@
   "oi": 350834,
   "ps": [
     {
+      "a": "Greg Dresden and Tianle Tina Yao",
       "d": "2026-10-25",
       "ix": "A000045(n+1)*a(n-1)+A000045(n)*A000045(n-1)*a(n-2)",
       "mt": 18,

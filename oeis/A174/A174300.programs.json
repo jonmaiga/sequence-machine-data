@@ -2,6 +2,7 @@
   "oi": 174300,
   "ps": [
     {
+      "a": "Roger L. Bagula",
       "d": "2025-04-13",
       "ix": "ceil(n!*exp(-n))",
       "mt": 70,

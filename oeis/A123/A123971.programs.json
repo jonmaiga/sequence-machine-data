@@ -2,6 +2,7 @@
   "oi": 123971,
   "ps": [
     {
+      "a": "Gary W. Adamson and Roger L. Bagula",
       "d": "2026-10-25",
       "ix": "3*T(n-1,k)-T(n-1,k-1)-T(n-2,k)",
       "mt": 10000,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Gary W. Adamson and Roger L. Bagula",
       "d": "2026-10-29",
       "ix": "(-1)^row(n)*A126124(C(row(n)+1, 2)+col(n)+1)",
       "mt": 10000,

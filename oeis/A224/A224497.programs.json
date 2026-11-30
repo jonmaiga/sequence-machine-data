@@ -2,6 +2,7 @@
   "oi": 224497,
   "ps": [
     {
+      "a": "Peter Luschny",
       "d": "2021-10-01",
       "ix": "sqrt(floor(n/2)!*A224479(n))",
       "mt": 32,

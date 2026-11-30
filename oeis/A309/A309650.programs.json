@@ -2,6 +2,7 @@
   "oi": 309650,
   "ps": [
     {
+      "a": "Altug Alkan and Nathan Fox",
       "d": "2025-04-12",
       "ix": "a(n-a(n-2))+a(n-a(n-3))",
       "mt": 10000,

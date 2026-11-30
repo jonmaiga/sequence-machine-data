@@ -2,6 +2,7 @@
   "oi": 18819,
   "ps": [
     {
+      "a": "Alan Michael Gómez Calderón",
       "d": "2021-11-06",
       "ix": "a(n-2)+a(floor(n/2))",
       "mt": 10000,

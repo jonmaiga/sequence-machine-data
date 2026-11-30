@@ -2,6 +2,7 @@
   "oi": 50811,
   "ps": [
     {
+      "a": "Alonso del Arte",
       "d": "2026-10-20",
       "ix": "round(exp(π*sqrt(2*(n+1)/3))/(4*(n+1)*sqrt(3)))",
       "mt": 8057,

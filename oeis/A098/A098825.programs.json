@@ -2,6 +2,7 @@
   "oi": 98825,
   "ps": [
     {
+      "a": "Manfred Boergens",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*A000166(col(n))",
       "mt": 2623,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Vladeta Jovovic",
       "d": "2026-10-29",
       "ix": "A008290(C(row(n)+1, 2)+row(n)-col(n))",
       "mt": 2556,

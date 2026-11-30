@@ -2,6 +2,7 @@
   "oi": 199474,
   "ps": [
     {
+      "a": "Wesley Ivan Hurt",
       "d": "2026-10-20",
       "ix": "floor(ceil(sqrt(4*(n+1)))²/4)+floor(sqrt(4*(n+1)-2))-floor(sqrt(n+1)+1/2)-(n+1)+1",
       "mt": 76,
@@ -50,6 +51,7 @@
       ]
     },
     {
+      "a": "Wesley Ivan Hurt",
       "d": "2026-10-18",
       "ix": "A339399(2*(n+1))",
       "mt": 45,

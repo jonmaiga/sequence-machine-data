@@ -2,6 +2,7 @@
   "oi": 394938,
   "ps": [
     {
+      "a": "Eric W. Weisstein",
       "d": "2026-10-19",
       "ix": "floor(log2(2*(n+2)-1))+floor(log2(2*(n+2)-1-2^(floor(log2(2*(n+2)-2))-1)))+2",
       "mt": 10000,

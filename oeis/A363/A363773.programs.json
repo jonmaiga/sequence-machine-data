@@ -2,6 +2,7 @@
   "oi": 363773,
   "ps": [
     {
+      "a": "Evangelos G. Filothodoros",
       "d": "2026-10-28",
       "ix": "ogf((1-2x-2x^2)/(1-4x-x^2+4x^3))",
       "mt": 167,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Evangelos G. Filothodoros",
       "d": "2025-04-12",
       "ix": "1+A037481(n)",
       "mt": 167,
@@ -37,6 +39,7 @@
       ]
     },
     {
+      "a": "Evangelos G. Filothodoros",
       "d": "2025-04-13",
       "ix": "(4^(n+1)+(-1)^n+5)/10",
       "mt": 166,

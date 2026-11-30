@@ -2,6 +2,7 @@
   "oi": 393414,
   "ps": [
     {
+      "a": "Birhanu Gebrehanna Habtemariam",
       "d": "2026-10-28",
       "ix": "ogf((29-8x)/(1-x-x^2))",
       "mt": 473,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Birhanu Gebrehanna Habtemariam",
       "d": "2026-04-12",
       "ix": "a(n-1)+a(n-2)",
       "mt": 473,
@@ -42,6 +44,7 @@
       ]
     },
     {
+      "a": "Birhanu Gebrehanna Habtemariam",
       "d": "2026-10-25",
       "ix": "29*A000045(n+1)-8*A000045(n)",
       "mt": 473,

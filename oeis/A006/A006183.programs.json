@@ -2,6 +2,7 @@
   "oi": 6183,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Simon Plouffe",
       "d": "2025-04-12",
       "ix": "(n+1)*a(n-1)+(2-n)*a(n-2)",
       "mt": 70,

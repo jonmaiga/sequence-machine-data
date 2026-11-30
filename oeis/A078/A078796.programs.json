@@ -2,6 +2,7 @@
   "oi": 78796,
   "ps": [
     {
+      "a": "Benoit Cloitre",
       "d": "2026-10-18",
       "ix": "2*ceil((n+1)*ϕ)-ceil((n+1)*sqrt(5))",
       "mt": 10000,

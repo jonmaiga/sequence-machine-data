@@ -2,6 +2,7 @@
   "oi": 346517,
   "ps": [
     {
+      "a": "Alois P. Heinz",
       "d": "2026-10-31",
       "ix": "A322770(C(abs(col(n)-(row(n)-col(n)))+min(col(n), row(n)-col(n))+1, 2)+min(col(n), row(n)-col(n)))",
       "mt": 1326,
@@ -45,6 +46,7 @@
       ]
     },
     {
+      "a": "Alois P. Heinz",
       "d": "2026-10-25",
       "ix": "A045778(A002110(col(n))*A002110(row(n)-col(n)))",
       "mt": 21,

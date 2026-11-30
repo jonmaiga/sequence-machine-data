@@ -2,6 +2,7 @@
   "oi": 84231,
   "ps": [
     {
+      "a": "Ignacio Larrosa Cañestro",
       "d": "2026-11-27",
       "ix": "ogf((1+142x+x^2)/(1-195x+195x^2-x^3))",
       "mt": 44,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Ignacio Larrosa Cañestro",
       "d": "2021-10-01",
       "ix": "(floor((7/2+2*sqrt(3))*(97+56*sqrt(3))^n)-2)/4",
       "mt": 44,

@@ -2,6 +2,7 @@
   "oi": 6277,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Jeffrey Shallit",
       "d": "2021-11-06",
       "ix": "(a(n-1)+1)*a(n-2)",
       "mt": 14,

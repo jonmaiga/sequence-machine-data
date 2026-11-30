@@ -2,6 +2,7 @@
   "oi": 51499,
   "ps": [
     {
+      "a": "Stefano Spezia",
       "d": "2021-11-01",
       "ix": "round(tan(n)^3)",
       "mt": 10000,

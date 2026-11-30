@@ -2,6 +2,7 @@
   "oi": 89975,
   "ps": [
     {
+      "a": "Paul Boddington",
       "d": "2026-10-29",
       "ix": "T(n-1,k-1)+(row(n)-col(n))*T(n-2,k-1)+C(row(n)-col(n), 2)*T(row(n)-3, col(n)-1)",
       "mt": 78,

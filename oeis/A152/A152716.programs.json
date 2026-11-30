@@ -2,6 +2,7 @@
   "oi": 152716,
   "ps": [
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2026-10-31",
       "ix": "4^min(col(n), row(n)-col(n))",
       "mt": 10000,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2026-10-31",
       "ix": "4^min(row(n)-col(n), col(n))",
       "mt": 10000,
@@ -46,6 +48,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2021-11-01",
       "ix": "4^A004197(n)",
       "mt": 10000,
@@ -61,6 +64,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "A144464(C(row(n)+1, 2)+col(n))²",
       "mt": 10000,
@@ -83,6 +87,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula and Gary W. Adamson",
       "d": "2026-10-29",
       "ix": "4^A004197(C(row(n)+1, 2)+col(n))",
       "mt": 10000,

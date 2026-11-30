@@ -2,6 +2,7 @@
   "oi": 400621,
   "ps": [
     {
+      "a": "Christian Efrain Maldonado Sifuentes",
       "d": "2026-11-24",
       "ix": "(n+1)*ceil((n+1)/ϕ)+(n+1)*n/2",
       "mt": 10000,

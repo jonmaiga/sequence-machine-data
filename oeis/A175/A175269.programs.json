@@ -2,6 +2,7 @@
   "oi": 175269,
   "ps": [
     {
+      "a": "Zak Seidov",
       "d": "2021-10-01",
       "ix": "floor(2^sqrt(n))-floor(n^sqrt(2))",
       "mt": 10000,

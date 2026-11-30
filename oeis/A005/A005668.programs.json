@@ -2,6 +2,7 @@
   "oi": 5668,
   "ps": [
     {
+      "a": "N. J. A. Sloane, Simon Plouffe, R. K. Guy",
       "d": "2022-08-30",
       "ix": "ogf(x/(1-6x-x^2))",
       "mt": 128,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "N. J. A. Sloane, Simon Plouffe, R. K. Guy",
       "d": "2021-10-01",
       "ix": "6*a(n-1)+a(n-2)",
       "mt": 128,
@@ -42,6 +44,7 @@
       ]
     },
     {
+      "a": "Sergio Falcon",
       "d": "2026-10-28",
       "ix": "∑{#}[floor((n-1)/2), C(n-1-#, #)*6^(n-1-2*#)]",
       "mt": 128,

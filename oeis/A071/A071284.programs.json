@@ -2,6 +2,7 @@
   "oi": 71284,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2025-05-04",
       "ix": "a(n-10)",
       "mt": 10000,
@@ -21,7 +22,10 @@
         "sub",
         "a"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     }
   ]
 }

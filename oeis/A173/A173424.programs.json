@@ -2,6 +2,7 @@
   "oi": 173424,
   "ps": [
     {
+      "a": "Roger L. Bagula",
       "d": "2026-10-25",
       "ix": "A001147(row(n)-col(n))*A001147(col(n))",
       "mt": 1891,
@@ -23,6 +24,7 @@
       ]
     },
     {
+      "a": "Roger L. Bagula",
       "d": "2026-10-25",
       "ix": "(2*row(n)-2*col(n))!*(2*col(n))!/(2^row(n)*(row(n)-col(n))!*col(n)!)",
       "mt": 630,

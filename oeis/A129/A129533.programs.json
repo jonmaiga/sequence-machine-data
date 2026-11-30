@@ -2,6 +2,7 @@
   "oi": 129533,
   "ps": [
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-25",
       "ix": "1/2*col(n)*(col(n)+1)*C(row(n), col(n)+1)",
       "mt": 69,
@@ -32,6 +33,7 @@
       ]
     },
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-25",
       "ix": "C(col(n)+1, 2)*C(col(n)+row(n)-col(n), col(n)+1)",
       "mt": 69,
@@ -64,6 +66,7 @@
       ]
     },
     {
+      "a": "Emeric Deutsch",
       "d": "2026-10-25",
       "ix": "C(row(n)-col(n)+1, 2)*C(row(n)-col(n)+col(n), row(n)-col(n)+1)",
       "mt": 69,

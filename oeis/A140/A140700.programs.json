@@ -2,6 +2,7 @@
   "oi": 140700,
   "ps": [
     {
+      "a": "Mats Granvik and Gary W. Adamson",
       "d": "2021-11-24",
       "ix": "(n+1)*A069158(n+1)",
       "mt": 10000,

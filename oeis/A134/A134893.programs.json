@@ -2,6 +2,7 @@
   "oi": 134893,
   "ps": [
     {
+      "a": "Vincenzo Librandi",
       "d": "2021-11-01",
       "ix": "floor((n+1)*exp(sin(n+1)))",
       "mt": 10000,

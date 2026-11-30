@@ -2,6 +2,7 @@
   "oi": 196,
   "ps": [
     {
+      "a": "Arkadiusz Wesolowski",
       "d": "2021-11-01",
       "ix": "floor(sqrt(n))",
       "mt": 10000,
@@ -15,6 +16,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2025-04-13",
       "ix": "a(n-1)+floor(n/(a(n-1)+1)²)",
       "mt": 10000,
@@ -42,6 +44,7 @@
       ]
     },
     {
+      "a": "Wolfdieter Lang",
       "d": "2025-04-13",
       "ix": "sqrt(A048760(n))",
       "mt": 10000,

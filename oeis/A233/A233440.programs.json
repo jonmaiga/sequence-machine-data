@@ -2,6 +2,7 @@
   "oi": 233440,
   "ps": [
     {
+      "a": "Luis Manuel Rivera Martínez",
       "d": "2026-10-25",
       "ix": "row(n)*C(row(n), col(n))*A000757(col(n))",
       "mt": 496,

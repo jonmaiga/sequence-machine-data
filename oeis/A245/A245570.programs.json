@@ -2,6 +2,7 @@
   "oi": 245570,
   "ps": [
     {
+      "a": "L. Edson Jeffery",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n)+1)/gcd(row(n)-col(n)+1, 10^(col(n)+1))",
       "mt": 91,

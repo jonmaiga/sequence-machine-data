@@ -2,6 +2,7 @@
   "oi": 181685,
   "ps": [
     {
+      "a": "Florentin Smarandache",
       "d": "2026-10-19",
       "ix": "(n-2*floor(n/3))*6^(n+1)",
       "mt": 126,

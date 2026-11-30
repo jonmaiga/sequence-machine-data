@@ -2,6 +2,7 @@
   "oi": 79717,
   "ps": [
     {
+      "a": "Michael Joseph Halm",
       "d": "2025-04-13",
       "ix": "floor(A007416(n+1)/e+1/2)",
       "mt": 56,

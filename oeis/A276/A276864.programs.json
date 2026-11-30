@@ -2,6 +2,7 @@
   "oi": 276864,
   "ps": [
     {
+      "a": "Andrew Howroyd",
       "d": "2026-10-18",
       "ix": "2+floor((n+1)*sqrt(2))-floor(n*sqrt(2))",
       "mt": 10000,

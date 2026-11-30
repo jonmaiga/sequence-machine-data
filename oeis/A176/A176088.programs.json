@@ -2,6 +2,7 @@
   "oi": 176088,
   "ps": [
     {
+      "a": "Rick L. Shepherd",
       "d": "2026-10-25",
       "ix": "ceil(10^(row(n)-col(n))/(10^(col(n)+1)-1))",
       "mt": 58,

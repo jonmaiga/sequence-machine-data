@@ -2,6 +2,7 @@
   "oi": 126885,
   "ps": [
     {
+      "a": "Gary W. Adamson",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))*T(n-1,k-1)+col(n)+1",
       "mt": 66,

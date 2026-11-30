@@ -2,6 +2,7 @@
   "oi": 390434,
   "ps": [
     {
+      "a": "Aleks Zigon Tankosic",
       "d": "2026-10-25",
       "ix": "T(n-1,k-1)+(row(n)+col(n)-1)^3*T(n-1,k)",
       "mt": 468,

@@ -2,6 +2,7 @@
   "oi": 57054,
   "ps": [
     {
+      "a": "Vladeta Jovovic",
       "d": "2026-10-18",
       "ix": "round((n+1)*sqrt(2*(n+1)))",
       "mt": 10000,

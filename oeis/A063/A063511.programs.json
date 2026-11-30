@@ -2,6 +2,7 @@
   "oi": 63511,
   "ps": [
     {
+      "a": "Kevin Ryde",
       "d": "2021-11-01",
       "ix": "2^ceil(log2(log2(n+2)))",
       "mt": 10000,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-18",
       "ix": "a(floor(sqrt(n+1))-1)*2",
       "mt": 10000,

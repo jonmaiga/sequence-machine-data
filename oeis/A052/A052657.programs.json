@@ -2,6 +2,7 @@
   "oi": 52657,
   "ps": [
     {
+      "a": "Amiram Eldar",
       "d": "2021-11-02",
       "ix": "floor(n/2)*n!",
       "mt": 70,
@@ -19,22 +20,7 @@
       ]
     },
     {
-      "d": "2026-11-27",
-      "ix": "n!*A004526(n)",
-      "mt": 70,
-      "px": [
-        "n",
-        "!",
-        "n",
-        "A004526",
-        "*"
-      ],
-      "s": "oeis",
-      "tags": [
-        "proven"
-      ]
-    },
-    {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2026-10-19",
       "ix": "(2*n-1+(-1)^n)*n!/4",
       "mt": 69,

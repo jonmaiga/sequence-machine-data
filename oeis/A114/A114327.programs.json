@@ -2,6 +2,7 @@
   "oi": 114327,
   "ps": [
     {
+      "a": "Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "row(n)-2*col(n)",
       "mt": 10000,
@@ -20,6 +21,7 @@
       ]
     },
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-25",
       "ix": "row(n)-col(n)-col(n)",
       "mt": 10000,
@@ -40,6 +42,7 @@
       ]
     },
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-25",
       "ix": "row(n)-col(n)+1-(col(n)+1)",
       "mt": 10000,
@@ -64,6 +67,7 @@
       ]
     },
     {
+      "a": "Boris Putievskiy",
       "d": "2025-04-13",
       "ix": "A004736(n+1)-A002260(n+1)",
       "mt": 10000,

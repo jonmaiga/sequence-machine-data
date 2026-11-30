@@ -2,6 +2,7 @@
   "oi": 362353,
   "ps": [
     {
+      "a": "Harlan J. Brothers and Wolfdieter Lang",
       "d": "2026-10-25",
       "ix": "(-1)^(row(n)-col(n))*C(row(n), col(n))*(col(n)+3)^row(n)",
       "mt": 1522,

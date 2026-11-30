@@ -2,6 +2,7 @@
   "oi": 175214,
   "ps": [
     {
+      "a": "Ctibor O. Zizka",
       "d": "2026-10-18",
       "ix": "a(floor(sqrt(n+1))-1)+a(floor(sqrt(n))-1)",
       "mt": 10000,

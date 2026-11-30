@@ -2,6 +2,7 @@
   "oi": 52974,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2026-10-18",
       "ix": "ogf((1-2x)/(1-2x-x^2-x^3+2x^4))",
       "mt": 261,

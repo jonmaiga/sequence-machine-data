@@ -2,6 +2,7 @@
   "oi": 158923,
   "ps": [
     {
+      "a": "Daniel Forgues",
       "d": "2025-04-13",
       "ix": "a(n-1)+round(log(a(n-1)))",
       "mt": 10000,

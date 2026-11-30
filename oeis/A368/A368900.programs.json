@@ -2,6 +2,7 @@
   "oi": 368900,
   "ps": [
     {
+      "a": "David James Sycamore and Antti Karttunen",
       "d": "2024-09-16",
       "ix": "A368901(n+1)/A368901(n)",
       "mt": 10000,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "David James Sycamore and Antti Karttunen",
       "d": "2026-10-18",
       "ix": "A014963(A005940(n+1))",
       "mt": 240,

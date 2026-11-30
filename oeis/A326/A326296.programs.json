@@ -2,6 +2,7 @@
   "oi": 326296,
   "ps": [
     {
+      "a": "M. Ryan Julian Jr.",
       "d": "2026-10-25",
       "ix": "2*floor((col(n)+1)/2)*(row(n)+1-(col(n)+1))+ceil(col(n)²/2)",
       "mt": 1275,

@@ -2,6 +2,7 @@
   "oi": 78509,
   "ps": [
     {
+      "a": "Vladimir Baltic, Vladeta Jovovic",
       "d": "2025-04-20",
       "ix": "(n-1)*a(n-1)+(n-3)*a(n-2)+a(n-3)",
       "mt": 71,

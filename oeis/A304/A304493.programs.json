@@ -2,6 +2,7 @@
   "oi": 304493,
   "ps": [
     {
+      "a": "Ilya Gutkovskiy",
       "d": "2021-10-01",
       "ix": "a(n-a(floor(n/2)))+a(n-a(floor(n/4)))",
       "mt": 10000,

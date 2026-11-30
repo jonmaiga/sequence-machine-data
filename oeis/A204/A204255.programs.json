@@ -2,6 +2,7 @@
   "oi": 204255,
   "ps": [
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "1+(col(n)+1+row(n)-col(n)+1)%4",
       "mt": 10000,
@@ -30,6 +31,7 @@
       ]
     },
     {
+      "a": "Clark Kimberling",
       "d": "2026-10-25",
       "ix": "1+(row(n)-col(n)+1+col(n)+1)%4",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 143647,
   "ps": [
     {
+      "a": "Philippe Deléham, Klaus Brockhaus and R. J. Mathar",
       "d": "2022-08-30",
       "ix": "ogf((1-5x)/(1-10x+22x^2))",
       "mt": 122,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham, Klaus Brockhaus and R. J. Mathar",
       "d": "2021-10-01",
       "ix": "10*a(n-1)-22*a(n-2)",
       "mt": 121,
@@ -44,6 +46,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-29",
       "ix": "∑{#}[n, A098158(C(n+1, 2)+#)*5^(2*#)*3^(n-#)]/5^n",
       "mt": 66,

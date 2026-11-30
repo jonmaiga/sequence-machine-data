@@ -2,6 +2,7 @@
   "oi": 109042,
   "ps": [
     {
+      "a": "Mitch Harris",
       "d": "2026-10-25",
       "ix": "lcm(col(n), row(n)-col(n))",
       "mt": 10000,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Mitch Harris",
       "d": "2026-10-25",
       "ix": "lcm(row(n)-col(n), col(n))",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 97051,
   "ps": [
     {
+      "a": "Reinhard Zumkeller and Robert G. Wilson v",
       "d": "2026-10-18",
       "ix": "floor((n+1)/a(floor((n+1)/2)-1))",
       "mt": 10000,

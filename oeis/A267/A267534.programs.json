@@ -2,6 +2,7 @@
   "oi": 267534,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((4+4x+3x^2+5x^3+4x^4+x^5+2x^6+x^7)/(1-x-x^7+x^8))",
       "mt": 10000,
@@ -26,9 +27,13 @@
         "1",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2025-05-04",
       "ix": "a(n-1)+a(n-7)-a(n-8)",
       "mt": 10000,
@@ -56,7 +61,10 @@
         "a",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2022-02-03",

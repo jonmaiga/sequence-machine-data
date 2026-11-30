@@ -2,6 +2,7 @@
   "oi": 134558,
   "ps": [
     {
+      "a": "Ross La Haye",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))*T(n-1,k)+col(n)^(row(n)-col(n))",
       "mt": 58,

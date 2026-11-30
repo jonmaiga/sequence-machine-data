@@ -2,6 +2,7 @@
   "oi": 336017,
   "ps": [
     {
+      "a": "Andres Cicuttin",
       "d": "2021-10-01",
       "ix": "floor((π*n-floor(π*n))*n)",
       "mt": 10000,

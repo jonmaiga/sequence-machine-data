@@ -2,6 +2,7 @@
   "oi": 52913,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2022-08-30",
       "ix": "ogf((1-x)/(1-5x+2x^2))",
       "mt": 152,
@@ -19,6 +20,7 @@
       ]
     },
     {
+      "a": "G. C. Greubel",
       "d": "2021-11-06",
       "ix": "5*a(n-1)-2*a(n-2)",
       "mt": 152,
@@ -44,6 +46,7 @@
       ]
     },
     {
+      "a": "Hugo Pfoertner",
       "d": "2026-10-28",
       "ix": "∑{#}[2^(n+1)-1-2^n, A070871(#+2^n)]",
       "mt": 11,

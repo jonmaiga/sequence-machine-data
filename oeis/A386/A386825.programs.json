@@ -2,6 +2,7 @@
   "oi": 386825,
   "ps": [
     {
+      "a": "Enrique Navarrete",
       "d": "2026-10-25",
       "ix": "3^(row(n)-col(n))*C(2*row(n), row(n)-col(n))",
       "mt": 4465,

@@ -2,6 +2,7 @@
   "oi": 353211,
   "ps": [
     {
+      "a": "Lars Felix Lerner and Elias S. Cleusters",
       "d": "2022-05-29",
       "ix": "A101374(A000040(n+1))",
       "mt": 34,
@@ -17,6 +18,7 @@
       ]
     },
     {
+      "a": "Lars Felix Lerner and Elias S. Cleusters",
       "d": "2026-11-24",
       "ix": "(A000040(n+1)^4-A000040(n+1)²+2*A000040(n+1))/2",
       "mt": 34,

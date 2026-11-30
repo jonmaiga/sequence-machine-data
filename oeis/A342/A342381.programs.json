@@ -2,6 +2,7 @@
   "oi": 342381,
   "ps": [
     {
+      "a": "Peter Kagey",
       "d": "2026-10-25",
       "ix": "A000354(row(n)-col(n))*C(row(n), col(n))",
       "mt": 1891,

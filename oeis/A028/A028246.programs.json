@@ -2,6 +2,7 @@
   "oi": 28246,
   "ps": [
     {
+      "a": "Johannes W. Meijer",
       "d": "2026-10-25",
       "ix": "(col(n)+1)*T(n-1,k)+col(n)*T(n-1,k-1)",
       "mt": 2187,
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "a": "Tom Copeland",
       "d": "2026-10-29",
       "ix": "A141618(C(row(n)+1, 2)+col(n)+1)/C(row(n)+1, col(n))",
       "mt": 50,

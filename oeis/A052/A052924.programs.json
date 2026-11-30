@@ -2,6 +2,7 @@
   "oi": 52924,
   "ps": [
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2026-10-18",
       "ix": "ogf((1-x)/(1-3x-x^2))",
       "mt": 194,
@@ -21,6 +22,7 @@
       ]
     },
     {
+      "a": "INRIA Encyclopedia of Combinatorial Structures",
       "d": "2021-12-05",
       "ix": "3*a(n-1)+a(n-2)",
       "mt": 194,
@@ -44,6 +46,7 @@
       ]
     },
     {
+      "a": "Creighton Dement",
       "d": "2021-11-01",
       "ix": "A006190(n+1)-A006190(n)",
       "mt": 193,

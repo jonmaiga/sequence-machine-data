@@ -2,6 +2,7 @@
   "oi": 141618,
   "ps": [
     {
+      "a": "Tom Copeland",
       "d": "2026-10-29",
       "ix": "C(row(n)+1, col(n))*A028246(C(row(n)+1, 2)+col(n)+1)",
       "mt": 50,
@@ -33,6 +34,7 @@
       ]
     },
     {
+      "a": "Tom Copeland",
       "d": "2026-10-29",
       "ix": "C(row(n)+1, col(n))*A019538(C(row(n)+1, 2)+col(n)+1)/(col(n)+1)",
       "mt": 50,

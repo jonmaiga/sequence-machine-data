@@ -2,6 +2,7 @@
   "oi": 156644,
   "ps": [
     {
+      "a": "Mircea Merca",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))-C(row(n), col(n)+1)",
       "mt": 10000,

@@ -2,6 +2,7 @@
   "oi": 70833,
   "ps": [
     {
+      "a": "Sebastian Gutierrez and Sarah Kolitz",
       "d": "2026-10-28",
       "ix": "∑{#}[n, C(10*n, 10*#)]",
       "mt": 28,

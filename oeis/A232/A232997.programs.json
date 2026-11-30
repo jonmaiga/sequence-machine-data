@@ -2,6 +2,7 @@
   "oi": 232997,
   "ps": [
     {
+      "a": "Diego Lago Gómez",
       "d": "2026-08-12",
       "ix": "5^floor(n²/4)*(floor((n+1)/4)-floor(n/4)+1)",
       "mt": 24,

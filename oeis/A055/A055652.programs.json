@@ -2,6 +2,7 @@
   "oi": 55652,
   "ps": [
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-25",
       "ix": "col(n)^(row(n)-col(n))+(row(n)-col(n))^col(n)",
       "mt": 4773,
@@ -31,6 +32,7 @@
       ]
     },
     {
+      "a": "Henry Bottomley",
       "d": "2026-10-25",
       "ix": "(row(n)-col(n))^col(n)+col(n)^(row(n)-col(n))",
       "mt": 4773,

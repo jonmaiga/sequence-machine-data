@@ -2,6 +2,7 @@
   "oi": 72831,
   "ps": [
     {
+      "a": "Rick L. Shepherd",
       "d": "2025-04-13",
       "ix": "floor(log(n!)/log(2))+1",
       "mt": 70,

@@ -2,6 +2,7 @@
   "oi": 63694,
   "ps": [
     {
+      "a": "Vladeta Jovovic",
       "d": "2022-02-03",
       "ix": "n-2*a(floor(n/2))",
       "mt": 10000,
@@ -22,6 +23,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-25",
       "ix": "4*a(floor(n/4))+(n%4)%2",
       "mt": 10000,

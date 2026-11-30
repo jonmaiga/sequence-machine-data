@@ -2,6 +2,7 @@
   "oi": 5318,
   "ps": [
     {
+      "a": "Jean-François Alcover",
       "d": "2025-04-20",
       "ix": "2*a(n-1)-a(n-floor(sqrt(2)*sqrt(n-1)+1/2)-1)",
       "mt": 335,

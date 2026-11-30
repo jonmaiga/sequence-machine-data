@@ -2,6 +2,7 @@
   "oi": 38384,
   "ps": [
     {
+      "a": "Andrei Zabolotskii",
       "d": "2022-06-01",
       "ix": "A038381(n)-A038382(n)",
       "mt": 13,
@@ -11,6 +12,9 @@
         "n",
         "A038382",
         "sub"
+      ],
+      "tags": [
+        "oeis-conjecture"
       ]
     },
     {

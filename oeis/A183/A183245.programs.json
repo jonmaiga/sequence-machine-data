@@ -2,6 +2,7 @@
   "oi": 183245,
   "ps": [
     {
+      "a": "Colin Barker",
       "d": "2026-10-28",
       "ix": "ogf((9-34x+17x^2)/(1-7x+12x^2))",
       "mt": 165,
@@ -15,9 +16,13 @@
         "17",
         "ogf"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
+      "a": "Colin Barker",
       "d": "2025-04-12",
       "ix": "7*a(n-1)-12*a(n-2)",
       "mt": 165,
@@ -39,7 +44,10 @@
         "*",
         "sub"
       ],
-      "s": "oeis"
+      "s": "oeis",
+      "tags": [
+        "oeis-conjecture"
+      ]
     },
     {
       "d": "2026-10-30",

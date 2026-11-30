@@ -2,6 +2,7 @@
   "oi": 111062,
   "ps": [
     {
+      "a": "Franklin T. Adams-Watters",
       "d": "2026-10-25",
       "ix": "T(n-1,k-1)+T(n-1,k)+(col(n)+1)*T(n-1,k+1)",
       "mt": 1326,
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "a": "Philippe Deléham",
       "d": "2026-10-25",
       "ix": "C(row(n), col(n))*A000085(row(n)-col(n))",
       "mt": 1326,

@@ -2,6 +2,7 @@
   "oi": 51537,
   "ps": [
     {
+      "a": "N. J. A. Sloane and Amarnath Murthy",
       "d": "2026-10-25",
       "ix": "lcm(row(n)+1, col(n)+1)/gcd(row(n)+1, col(n)+1)",
       "mt": 10000,
@@ -33,6 +34,7 @@
       ]
     },
     {
+      "a": "Stefano Spezia",
       "d": "2026-11-24",
       "ix": "(row(n)+1)*(col(n)+1)/gcd(row(n)+1, col(n)+1)²",
       "mt": 10000,
@@ -64,6 +66,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A054531(C(row(n)+1, 2)+col(n)+1)*A164306(C(row(n)+1, 2)+col(n)+1)",
       "mt": 10000,
@@ -100,6 +103,7 @@
       ]
     },
     {
+      "a": "Reinhard Zumkeller",
       "d": "2026-10-29",
       "ix": "A051173(C(row(n)+1, 2)+col(n)+1)/A050873(C(row(n)+1, 2)+col(n)+1)",
       "mt": 10000,
