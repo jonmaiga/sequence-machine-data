@@ -889,6 +889,26 @@ namespace A211114
 def P3004967850577825527.Spec : Prop :=
   ∀ n, P3004967850577825527.a n = A211114 (n + 1)
 
+theorem P3004967850577825527.correct : P3004967850577825527.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A211114, Nat.add_sub_cancel, A211114.P3004967850577825527.a, A211114.P2054732456258266279.a, A211327, A211327.P8838324333516125472.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num
+    | m + 5 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 5) [9, 1, -26, 0, 20] [1, -2, -3, 6, 2, -4] [1] [1, -2, -3, 6, 2, -4] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega, show m + 5 - 5 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd, show m + 1 - 1 = m by omega, show m + 2 - 1 = m + 1 by omega, show m + 3 - 1 = m + 2 by omega, show m + 4 - 1 = m + 3 by omega, show m + 5 - 1 = m + 4 by omega, show m + 6 - 1 = m + 5 by omega]
+      try simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 3 = m + 1 by omega, show m + 1 < m + 4 by omega, show m + 4 - 4 = m by omega, show m < m + 4 by omega, show m + 5 - 1 = m + 4 by omega, show m + 4 < m + 5 by omega, show m + 5 - 2 = m + 3 by omega, show m + 3 < m + 5 by omega, show m + 5 - 3 = m + 2 by omega, show m + 2 < m + 5 by omega, show m + 5 - 4 = m + 1 by omega, show m + 1 < m + 5 by omega, ↓reduceIte]
+      try push_cast
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
+
 end A211114
 
 /-! ## A211114.P11633346188894632331
@@ -1015,6 +1035,25 @@ namespace A211116
 /-- `ogf((13-60x+53x^2+104x^3-159x^4-21x^5+83x^6+x^7-10x^8)/(1-7x+15x^2-x^3-33x^4+28x^5+12x^6-16x^7-x^8+2x^9))` -/
 def P14883021572090256994.Spec : Prop :=
   ∀ n, P14883021572090256994.a n = A211116 (n + 1)
+
+theorem P14883021572090256994.correct : P14883021572090256994.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A211116, Nat.add_sub_cancel, A211116.P14883021572090256994.a, A211116.P18323693905449606245.a, A211478, A211478.P11303630819243128147.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try norm_num
+    | m + 9 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 9) [13, -60, 53, 104, -159, -21, 83, 1, -10] [1, -7, 15, -1, -33, 28, 12, -16, -1, 2] [1] [1, -7, 15, -1, -33, 28, 12, -16, -1, 2] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 9 - 1 = m + 8 by omega, show m + 9 - 2 = m + 7 by omega, show m + 9 - 3 = m + 6 by omega, show m + 9 - 4 = m + 5 by omega, show m + 9 - 5 = m + 4 by omega, show m + 9 - 6 = m + 3 by omega, show m + 9 - 7 = m + 2 by omega, show m + 9 - 8 = m + 1 by omega, show m + 9 - 9 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      try simp only [add_assoc, Nat.reduceAdd, show m + 1 - 1 = m by omega, show m + 2 - 1 = m + 1 by omega, show m + 3 - 1 = m + 2 by omega, show m + 4 - 1 = m + 3 by omega, show m + 5 - 1 = m + 4 by omega, show m + 6 - 1 = m + 5 by omega, show m + 7 - 1 = m + 6 by omega, show m + 8 - 1 = m + 7 by omega, show m + 9 - 1 = m + 8 by omega, show m + 10 - 1 = m + 9 by omega]
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 9) [9, -40, 33, 68, -99, -13, 51, 1, -6] [1, -7, 15, -1, -33, 28, 12, -16, -1, 2] [1] [1, -7, 15, -1, -33, 28, 12, -16, -1, 2] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 9 - 1 = m + 8 by omega, show m + 9 - 2 = m + 7 by omega, show m + 9 - 3 = m + 6 by omega, show m + 9 - 4 = m + 5 by omega, show m + 9 - 5 = m + 4 by omega, show m + 9 - 6 = m + 3 by omega, show m + 9 - 7 = m + 2 by omega, show m + 9 - 8 = m + 1 by omega, show m + 9 - 9 = m by omega]
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
 
 end A211116
 
@@ -3055,6 +3094,25 @@ namespace A211155
 def P11034692237699239772.Spec : Prop :=
   ∀ n, P11034692237699239772.a n = A211155 n
 
+theorem P11034692237699239772.correct : P11034692237699239772.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A211155, Nat.add_sub_cancel, A211155.P11034692237699239772.a, A211155.P11427438594459195884.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 9 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 9) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 9 - 1 = m + 8 by omega, show m + 9 - 2 = m + 7 by omega, show m + 9 - 3 = m + 6 by omega, show m + 9 - 4 = m + 5 by omega, show m + 9 - 5 = m + 4 by omega, show m + 9 - 6 = m + 3 by omega, show m + 9 - 7 = m + 2 by omega, show m + 9 - 8 = m + 1 by omega, show m + 9 - 9 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+
 end A211155
 
 /-! ## A211155.P11427438594459195884
@@ -3454,7 +3512,7 @@ end A211157.P12969599283774073501
 /-!
 # A211158: Number of 2 X 2 matrices having all terms in {-n,...,0,..,n} and positive odd determinant.
 
-The programs for A211158, the canonical program `A211158.P10757789982355930020` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A211158 has offset 1).
+The programs for A211158, the canonical program `A211158.P13369559486829826620` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A211158 has offset 1).
 
 The definition of A211158 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3462,23 +3520,19 @@ The definition of A211158 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A211158.P13369559486829826620
 
 `ogf((20+64x+364x^2+256x^3+364x^4+64x^5+20x^6)/(1-x-4x^2+4x^3+6x^4-6x^5-4x^6+4x^7+x^8-x^9))`
+
+The canonical program, it is in `Seq.B000.C035`.
 -/
-
-namespace A211158.P13369559486829826620
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [20, 64, 364, 256, 364, 64, 20] [1, -1, -4, 4, 6, -6, -4, 4, 1, -1] n
-
-end
-
-end A211158.P13369559486829826620
 
 namespace A211158
 
 /-- `ogf((20+64x+364x^2+256x^3+364x^4+64x^5+20x^6)/(1-x-4x^2+4x^3+6x^4-6x^5-4x^6+4x^7+x^8-x^9))` -/
 def P13369559486829826620.Spec : Prop :=
   ∀ n, P13369559486829826620.a n = A211158 (n + 1)
+
+theorem P13369559486829826620.correct : P13369559486829826620.Spec := by
+  intro n
+  simp only [A211158, Nat.add_sub_cancel]
 
 end A211158
 
@@ -3503,20 +3557,64 @@ namespace A211158
 def P1365317677133814381.Spec : Prop :=
   ∀ n, P1365317677133814381.a n = A211158 (n + 1)
 
+theorem P1365317677133814381.correct : P1365317677133814381.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A211158, Nat.add_sub_cancel, A211158.P1365317677133814381.a, A211158.P13369559486829826620.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 9 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 9) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 9 - 1 = m + 8 by omega, show m + 9 - 2 = m + 7 by omega, show m + 9 - 3 = m + 6 by omega, show m + 9 - 4 = m + 5 by omega, show m + 9 - 5 = m + 4 by omega, show m + 9 - 6 = m + 3 by omega, show m + 9 - 7 = m + 2 by omega, show m + 9 - 8 = m + 1 by omega, show m + 9 - 9 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (ring_nf; omega) | linarith
+
 end A211158
 
 /-! ## A211158.P10757789982355930020
 
 `A211155(n+1)/2`
-
-The canonical program, it is in `Seq.B001.C009`.
 -/
+
+namespace A211158.P10757789982355930020
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A211155 (n + 1) : ℚ) / 2
+
+end
+
+end A211158.P10757789982355930020
 
 namespace A211158
 
 /-- `A211155(n+1)/2` -/
 def P10757789982355930020.Spec : Prop :=
   ∀ n, P10757789982355930020.a n = (A211158 (n + 1) : ℚ)
+
+theorem P10757789982355930020.correct : P10757789982355930020.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A211158, Nat.add_sub_cancel, A211158.P10757789982355930020.a, A211158.P13369559486829826620.a, A211155, A211155.P11427438594459195884.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try norm_num
+    | m + 9 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 9) [20, 64, 364, 256, 364, 64, 20] [1, -1, -4, 4, 6, -6, -4, 4, 1, -1] [1] [1, -1, -4, 4, 6, -6, -4, 4, 1, -1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 9 - 1 = m + 8 by omega, show m + 9 - 2 = m + 7 by omega, show m + 9 - 3 = m + 6 by omega, show m + 9 - 4 = m + 5 by omega, show m + 9 - 5 = m + 4 by omega, show m + 9 - 6 = m + 3 by omega, show m + 9 - 7 = m + 2 by omega, show m + 9 - 8 = m + 1 by omega, show m + 9 - 9 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd]
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
 
 end A211158
 
@@ -4335,6 +4433,35 @@ namespace A211164
 /-- `ogf((1+x-3x^2-x^3+2x^4)/(1-4x^2+4x^4))` -/
 def P13255633959872280452.Spec : Prop :=
   ∀ n, P13255633959872280452.a n = A211164 n
+
+theorem P13255633959872280452.correct : P13255633959872280452.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A211164, Nat.add_sub_cancel, A211164.P13255633959872280452.a, A211164.P831064942448002824.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 5 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 5) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 5 - 2 = m + 3 by omega, show m + 3 < m + 5 by omega, show m + 5 - 4 = m + 1 by omega, show m + 1 < m + 5 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 5) _ _ (by simp)]
+        simp only [show m + 5 - 2 = m + 3 by omega, show m + 3 < m + 5 by omega, show m + 5 - 4 = m + 1 by omega, show m + 1 < m + 5 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A211164
 

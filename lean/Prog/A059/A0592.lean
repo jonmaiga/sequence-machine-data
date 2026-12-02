@@ -2023,6 +2023,25 @@ namespace A059224
 def P2580941153960976684.Spec : Prop :=
   ∀ n, P2580941153960976684.a n = A059224 (n + 3)
 
+theorem P2580941153960976684.correct : P2580941153960976684.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A059224, Nat.add_sub_cancel, A059224.P2580941153960976684.a, A059224.P17600888059109192855.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+
 end A059224
 
 /-! ## A059224.P17181068420321185361
@@ -9799,6 +9818,35 @@ namespace A059270
 /-- `ogf((3x+3x^2)/(1-4x+6x^2-4x^3+x^4))` -/
 def P5604897869868841380.Spec : Prop :=
   ∀ n, P5604897869868841380.a n = A059270 n
+
+theorem P5604897869868841380.correct : P5604897869868841380.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A059270, Nat.add_sub_cancel, A059270.P5604897869868841380.a, A059270.P10030755250085824300.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 4 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 4) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 3 - 3 = m by omega, show m < m + 3 by omega, show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 3 = m + 1 by omega, show m + 1 < m + 4 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 4) _ _ (by simp)]
+        simp only [show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 3 = m + 1 by omega, show m + 1 < m + 4 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A059270
 

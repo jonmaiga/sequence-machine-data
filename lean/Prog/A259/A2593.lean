@@ -2313,6 +2313,25 @@ namespace A259319
 def P6936786859592005964.Spec : Prop :=
   ∀ n, P6936786859592005964.a n = A259319 (n + 1)
 
+theorem P6936786859592005964.correct : P6936786859592005964.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A259319, Nat.add_sub_cancel, A259319.P6936786859592005964.a, A259319.P1682613436391244870.a, A002309, A002309.P154968483691930350.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try norm_num
+    | m + 6 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 6) [2, 152, 460, 152, 2] [1, -6, 15, -20, 15, -6, 1] [1] [1, -6, 15, -20, 15, -6, 1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 6 - 1 = m + 5 by omega, show m + 6 - 2 = m + 4 by omega, show m + 6 - 3 = m + 3 by omega, show m + 6 - 4 = m + 2 by omega, show m + 6 - 5 = m + 1 by omega, show m + 6 - 6 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      try simp only [add_assoc, Nat.reduceAdd, show m + 1 - 1 = m by omega, show m + 2 - 1 = m + 1 by omega, show m + 3 - 1 = m + 2 by omega, show m + 4 - 1 = m + 3 by omega, show m + 5 - 1 = m + 4 by omega, show m + 6 - 1 = m + 5 by omega, show m + 7 - 1 = m + 6 by omega]
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 6) [1, 76, 230, 76, 1] [1, -6, 15, -20, 15, -6, 1] [1] [1, -6, 15, -20, 15, -6, 1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 6 - 1 = m + 5 by omega, show m + 6 - 2 = m + 4 by omega, show m + 6 - 3 = m + 3 by omega, show m + 6 - 4 = m + 2 by omega, show m + 6 - 5 = m + 1 by omega, show m + 6 - 6 = m by omega]
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
+
 end A259319
 
 /-! ## A259319.P1119773149948132293
@@ -3092,7 +3111,7 @@ end A259321
 /-!
 # A259322: Sum of sixth powers of odd numbers.
 
-The programs for A259322, the canonical program `A259322.P11218845558750286820` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A259322 has offset 1).
+The programs for A259322, the canonical program `A259322.P10467252803095574703` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A259322 has offset 1).
 
 The definition of A259322 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3100,15 +3119,40 @@ The definition of A259322 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A259322.P11218845558750286820
 
 `(n+1)*(192*(n+1)^6-336*(n+1)^4+196*(n+1)²-31)/21`
-
-The canonical program, it is in `Seq.B000.C040`.
 -/
+
+namespace A259322.P11218845558750286820
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n + 1 : ℤ) * ((192 * (n + 1) ^ 6 : ℤ) - (336 * (n + 1) ^ 4 : ℤ) + (196 * (n + 1) ^ 2 : ℤ) - 31) : ℚ) / 21
+
+end
+
+end A259322.P11218845558750286820
 
 namespace A259322
 
 /-- `(n+1)*(192*(n+1)^6-336*(n+1)^4+196*(n+1)²-31)/21` -/
 def P11218845558750286820.Spec : Prop :=
   ∀ n, P11218845558750286820.a n = (A259322 (n + 1) : ℚ)
+
+theorem P11218845558750286820.correct : P11218845558750286820.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n with
+    | 0 =>
+      simp [A259322, Nat.add_sub_cancel, A259322.P11218845558750286820.a, A259322.P10467252803095574703.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+      try norm_num
+    | m + 1 =>
+      have h1 := ih m (by omega)
+      simp only [A259322, Nat.add_sub_cancel, A259322.P11218845558750286820.a, A259322.P10467252803095574703.a, SequenceMachineLib.memo_apply] at h1 ⊢
+      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
+      push_cast at h1 ⊢
+      rw [← h1]
+      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
 
 end A259322
 
@@ -3327,30 +3371,30 @@ namespace A259322
 def P14166531501870155730.Spec : Prop :=
   ∀ n, (P14166531501870155730.a n : ℤ) = A259322 (n + 1)
 
+theorem P14166531501870155730.correct : P14166531501870155730.Spec := by
+  intro n
+  simp only [A259322, Nat.add_sub_cancel, A259322.P14166531501870155730.a, A259322.P10467252803095574703.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
 end A259322
 
 /-! ## A259322.P10467252803095574703
 
 `floor(a(n-1)+((2*n+1)*(2*n+1)²)²)` with `a(0)=1`
 
-`floor` is left out, it is the identity on integers.
+The canonical program, it is in `Seq.B000.C040`.
 -/
-
-namespace A259322.P10467252803095574703
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [1] fun n a =>
-  a (n - 1) + ((2 * n + 1) * (2 * n + 1) ^ 2) ^ 2
-
-end
-
-end A259322.P10467252803095574703
 
 namespace A259322
 
 /-- `floor(a(n-1)+((2*n+1)*(2*n+1)²)²)` -/
 def P10467252803095574703.Spec : Prop :=
   ∀ n, (P10467252803095574703.a n : ℤ) = A259322 (n + 1)
+
+theorem P10467252803095574703.correct : P10467252803095574703.Spec := by
+  intro n
+  simp only [A259322, Nat.add_sub_cancel]
 
 end A259322
 
@@ -3903,12 +3947,6 @@ namespace A259323
 /-- `A231305(2*n+1)+A231305(2*n+1)` -/
 def P1611450340299022021.Spec : Prop :=
   ∀ n, P1611450340299022021.a n = A259323 (n + 1)
-
-theorem P1611450340299022021.correct : P1611450340299022021.Spec := by
-  intro n
-  simp only [A259323, Nat.add_sub_cancel, A259323.P1611450340299022021.a, A259323.P9882511957773447944.a, A231305, A231305.P17830712245743144125.a, A259322, A259322.P11218845558750286820.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A259323
 

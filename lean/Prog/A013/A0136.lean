@@ -14354,7 +14354,7 @@ end A013653.P9737532376002659655
 /-!
 # A013654: Positive nonsquare integers k such that each term of the regular continued fraction of sqrt(k) divides k.
 
-The programs for A013654, the canonical program `A013654.P5500145216791519722` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A013654 has offset 1).
+The programs for A013654, the canonical program `A013654.P4312038314627909998` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A013654 has offset 1).
 
 The definition of A013654 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -14362,17 +14362,9 @@ The definition of A013654 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A013654.P4312038314627909998
 
 `ogf((2+6x)/(1-x-2x^2+2x^3+x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C002`.
 -/
-
-namespace A013654.P4312038314627909998
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [2, 6] [1, -1, -2, 2, 1, -1] n
-
-end
-
-end A013654.P4312038314627909998
 
 namespace A013654
 
@@ -14380,20 +14372,51 @@ namespace A013654
 def P4312038314627909998.Spec : Prop :=
   ∀ n, P4312038314627909998.a n = A013654 (n + 1)
 
+theorem P4312038314627909998.correct : P4312038314627909998.Spec := by
+  intro n
+  simp only [A013654, Nat.add_sub_cancel]
+
 end A013654
 
 /-! ## A013654.P5500145216791519722
 
 `(n+1)*(n+2+(1+(-1)^(n+1))/2)`
-
-The canonical program, it is in `Seq.B000.C002`.
 -/
+
+namespace A013654.P5500145216791519722
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n + 1 : ℚ) * ((n + 2 : ℚ) + (1 + (-1) ^ (n + 1) : ℚ) / 2)
+
+end
+
+end A013654.P5500145216791519722
 
 namespace A013654
 
 /-- `(n+1)*(n+2+(1+(-1)^(n+1))/2)` -/
 def P5500145216791519722.Spec : Prop :=
   ∀ n, P5500145216791519722.a n = (A013654 (n + 1) : ℚ)
+
+theorem P5500145216791519722.correct : P5500145216791519722.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A013654, Nat.add_sub_cancel, A013654.P5500145216791519722.a, A013654.P4312038314627909998.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 5 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 5) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega, show m + 5 - 5 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A013654
 
@@ -14875,6 +14898,35 @@ namespace A013655
 /-- `ogf((3-x)/(1-x-x^2))` -/
 def P7374209634553357411.Spec : Prop :=
   ∀ n, P7374209634553357411.a n = A013655 n
+
+theorem P7374209634553357411.correct : P7374209634553357411.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A013655, Nat.add_sub_cancel, A013655.P7374209634553357411.a, A013655.P8111097168935384148.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 2 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 2) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 2 - 1 = m + 1 by omega, show m + 1 < m + 2 by omega, show m + 2 - 2 = m by omega, show m < m + 2 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 2) _ _ (by simp)]
+        simp only [show m + 2 - 1 = m + 1 by omega, show m + 1 < m + 2 by omega, show m + 2 - 2 = m by omega, show m < m + 2 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A013655
 

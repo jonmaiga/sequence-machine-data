@@ -31,6 +31,7 @@ import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -1983,7 +1984,7 @@ end A216521.P11987394554632650878
 /-!
 # A216522: Integers of the form 2*x + 3*y with nonnegative x and y, with repetitions.
 
-The programs for A216522, the canonical program `A216522.P3465743372947743099` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A216522 has offset 0).
+The programs for A216522, the canonical program `A216522.P3465743372947743099` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A216522 has offset 0).
 
 The definition of A216522 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1992,7 +1993,7 @@ The definition of A216522 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor(sqrt(12*n+4))-2`
 
-The canonical program, it is in `Seq.B000.C035`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A216522
@@ -3293,7 +3294,7 @@ end A216537.P17024725942301059033
 /-!
 # A216540: a(n) = 13*a(n-1) - 65*a(n-2) + 156*a(n-3) - 182*a(n-4) + 91*a(n-5) - 13*a(n-6), with initial terms 0, 0, -1, -8, -45, -221.
 
-The programs for A216540, the canonical program `A216540.P7986032856998521823` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A216540 has offset 1).
+The programs for A216540, the canonical program `A216540.P7986032856998521823` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A216540 has offset 1).
 
 The definition of A216540 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3302,7 +3303,7 @@ The definition of A216540 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((-x^2+5x^3-6x^4)/(1-13x+65x^2-156x^3+182x^4-91x^5+13x^6))`
 
-The canonical program, it is in `Seq.B000.C035`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A216540
@@ -7820,7 +7821,7 @@ end A216596.P4512311880879001243
 /-!
 # A216597: a(n) = 13*a(n-1) - 65*a(n-2) + 156*a(n-3) - 182*a(n-4) + 91*a(n-5) - 13*a(n-6), with initial terms 0, -1, -5, -22, -91, -364.
 
-The programs for A216597, the canonical program `A216597.P12028470795658180353` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A216597 has offset 0).
+The programs for A216597, the canonical program `A216597.P12028470795658180353` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A216597 has offset 0).
 
 The definition of A216597 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7829,7 +7830,7 @@ The definition of A216597 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((-x+8x^2-22x^3+26x^4-13x^5)/(1-13x+65x^2-156x^3+182x^4-91x^5+13x^6))`
 
-The canonical program, it is in `Seq.B000.C035`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A216597

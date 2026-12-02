@@ -1386,6 +1386,35 @@ namespace A056308
 def P16687712238240013824.Spec : Prop :=
   ∀ n, P16687712238240013824.a n = A056308 n
 
+theorem P16687712238240013824.correct : P16687712238240013824.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A056308, Nat.add_sub_cancel, A056308.P16687712238240013824.a, A056308.P5326903351242616596.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 3 - 3 = m by omega, show m < m + 3 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 3) _ _ (by simp)]
+        simp only [show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 3 - 3 = m by omega, show m < m + 3 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+
 end A056308
 
 /-! ## A056308.P9415628952588659188
@@ -3122,7 +3151,7 @@ end A056322
 /-!
 # A056323: Number of reversible string structures with n beads using a maximum of four different colors.
 
-The programs for A056323, the canonical program `A056323.P14802106134183311547` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056323 has offset 0).
+The programs for A056323, the canonical program `A056323.P16194550187929031385` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056323 has offset 0).
 
 The definition of A056323 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3130,17 +3159,9 @@ The definition of A056323 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A056323.P16194550187929031385
 
 `ogf((1-4x-3x^2+14x^3-5x^4)/(1-5x+20x^3-16x^4))`
+
+The canonical program, it is in `Seq.B000.C011`.
 -/
-
-namespace A056323.P16194550187929031385
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -4, -3, 14, -5] [1, -5, 0, 20, -16] n
-
-end
-
-end A056323.P16194550187929031385
 
 namespace A056323
 
@@ -3148,20 +3169,52 @@ namespace A056323
 def P16194550187929031385.Spec : Prop :=
   ∀ n, P16194550187929031385.a n = A056323 n
 
+theorem P16194550187929031385.correct : P16194550187929031385.Spec := by
+  intro n
+  simp only [A056323]
+
 end A056323
 
 /-! ## A056323.P14802106134183311547
 
 `(A124303(n)+A305750(n))/2`
-
-The canonical program, it is in `Seq.B001.C002`.
 -/
+
+namespace A056323.P14802106134183311547
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A124303 n + A305750 n : ℚ) / 2
+
+end
+
+end A056323.P14802106134183311547
 
 namespace A056323
 
 /-- `(A124303(n)+A305750(n))/2` -/
 def P14802106134183311547.Spec : Prop :=
   ∀ n, P14802106134183311547.a n = (A056323 n : ℚ)
+
+theorem P14802106134183311547.correct : P14802106134183311547.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A056323, Nat.add_sub_cancel, A056323.P14802106134183311547.a, A056323.P16194550187929031385.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num
+    | m + 5 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 5) [1, -4, -3, 14, -5] [1, -5, 0, 20, -16] [1] [1, -5, 0, 20, -16] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd]
+      try simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 3 = m + 1 by omega, show m + 1 < m + 4 by omega, show m + 5 - 1 = m + 4 by omega, show m + 4 < m + 5 by omega, show m + 5 - 2 = m + 3 by omega, show m + 3 < m + 5 by omega, show m + 5 - 3 = m + 2 by omega, show m + 2 < m + 5 by omega, ↓reduceIte]
+      try push_cast
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
 
 end A056323
 
@@ -3269,7 +3322,7 @@ end A056323
 /-!
 # A056324: Number of reversible string structures with n beads using a maximum of five different colors.
 
-The programs for A056324, the canonical program `A056324.P15857874115330470588` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056324 has offset 0).
+The programs for A056324, the canonical program `A056324.P3919352081984765874` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056324 has offset 0).
 
 The definition of A056324 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3277,9 +3330,17 @@ The definition of A056324 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A056324.P15857874115330470588
 
 `(A056272(n)+A305751(n))/2`
-
-The canonical program, it is in `Seq.B001.C002`.
 -/
+
+namespace A056324.P15857874115330470588
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A056272 n + A305751 n : ℚ) / 2
+
+end
+
+end A056324.P15857874115330470588
 
 namespace A056324
 
@@ -3287,28 +3348,46 @@ namespace A056324
 def P15857874115330470588.Spec : Prop :=
   ∀ n, P15857874115330470588.a n = (A056324 n : ℚ)
 
+theorem P15857874115330470588.correct : P15857874115330470588.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A056324, Nat.add_sub_cancel, A056324.P15857874115330470588.a, A056324.P3919352081984765874.a, A056272, A056272.P14148074758174960228.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num
+    | m + 9 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 9) [1, -10, 25, 32, -196, 149, 225, -321, 85] [1, -11, 34, 16, -247, 317, 200, -610, 300] [1] [1, -11, 34, 16, -247, 317, 200, -610, 300] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 9 - 1 = m + 8 by omega, show m + 9 - 2 = m + 7 by omega, show m + 9 - 3 = m + 6 by omega, show m + 9 - 4 = m + 5 by omega, show m + 9 - 5 = m + 4 by omega, show m + 9 - 6 = m + 3 by omega, show m + 9 - 7 = m + 2 by omega, show m + 9 - 8 = m + 1 by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd]
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 9) [1, -10, 32, -37, 11] [1, -11, 41, -61, 30] [1, 0, -7, 0, 10] [1, -11, 34, 16, -247, 317, 200, -610, 300] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 9 - 1 = m + 8 by omega, show m + 9 - 2 = m + 7 by omega, show m + 9 - 3 = m + 6 by omega, show m + 9 - 4 = m + 5 by omega, show m + 9 - 5 = m + 4 by omega, show m + 9 - 6 = m + 3 by omega, show m + 9 - 7 = m + 2 by omega, show m + 9 - 8 = m + 1 by omega]
+      try simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 6 - 1 = m + 5 by omega, show m + 5 < m + 6 by omega, show m + 6 - 2 = m + 4 by omega, show m + 4 < m + 6 by omega, show m + 6 - 3 = m + 3 by omega, show m + 3 < m + 6 by omega, show m + 6 - 4 = m + 2 by omega, show m + 2 < m + 6 by omega, show m + 6 - 5 = m + 1 by omega, show m + 1 < m + 6 by omega, show m + 7 - 1 = m + 6 by omega, show m + 6 < m + 7 by omega, show m + 7 - 2 = m + 5 by omega, show m + 5 < m + 7 by omega, show m + 7 - 3 = m + 4 by omega, show m + 4 < m + 7 by omega, show m + 7 - 4 = m + 3 by omega, show m + 3 < m + 7 by omega, show m + 7 - 5 = m + 2 by omega, show m + 2 < m + 7 by omega, show m + 8 - 1 = m + 7 by omega, show m + 7 < m + 8 by omega, show m + 8 - 2 = m + 6 by omega, show m + 6 < m + 8 by omega, show m + 8 - 3 = m + 5 by omega, show m + 5 < m + 8 by omega, show m + 8 - 4 = m + 4 by omega, show m + 4 < m + 8 by omega, show m + 8 - 5 = m + 3 by omega, show m + 3 < m + 8 by omega, show m + 9 - 1 = m + 8 by omega, show m + 8 < m + 9 by omega, show m + 9 - 2 = m + 7 by omega, show m + 7 < m + 9 by omega, show m + 9 - 3 = m + 6 by omega, show m + 6 < m + 9 by omega, show m + 9 - 4 = m + 5 by omega, show m + 5 < m + 9 by omega, show m + 9 - 5 = m + 4 by omega, show m + 4 < m + 9 by omega, ↓reduceIte]
+      try push_cast
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
+
 end A056324
 
 /-! ## A056324.P3919352081984765874
 
 `ogf((1-10x+25x^2+32x^3-196x^4+149x^5+225x^6-321x^7+85x^8)/(1-11x+34x^2+16x^3-247x^4+317x^5+200x^6-610x^7+300x^8))`
+
+The canonical program, it is in `Seq.B000.C011`.
 -/
-
-namespace A056324.P3919352081984765874
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -10, 25, 32, -196, 149, 225, -321, 85] [1, -11, 34, 16, -247, 317, 200, -610, 300] n
-
-end
-
-end A056324.P3919352081984765874
 
 namespace A056324
 
 /-- `ogf((1-10x+25x^2+32x^3-196x^4+149x^5+225x^6-321x^7+85x^8)/(1-11x+34x^2+16x^3-247x^4+317x^5+200x^6-610x^7+300x^8))` -/
 def P3919352081984765874.Spec : Prop :=
   ∀ n, P3919352081984765874.a n = A056324 n
+
+theorem P3919352081984765874.correct : P3919352081984765874.Spec := by
+  intro n
+  simp only [A056324]
 
 end A056324
 
@@ -4046,7 +4125,7 @@ def P1387174606830476928.Spec : Prop :=
 
 theorem P1387174606830476928.correct : P1387174606830476928.Spec := by
   intro n
-  simp only [A056327, Nat.add_sub_cancel, A056327.P1387174606830476928.a, A056327.P11311420995062191100.a, A001998, A001998.P10252871859265119530.a, A005418, A005418.P14643345169787210303.a, A056323, A056323.P14802106134183311547.a, A056328, A056328.P13611939948640542517.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056327, Nat.add_sub_cancel, A056327.P1387174606830476928.a, A056327.P11311420995062191100.a, A001998, A001998.P10252871859265119530.a, A005418, A005418.P14643345169787210303.a, A056323, A056323.P16194550187929031385.a, A056328, A056328.P13611939948640542517.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
@@ -4078,7 +4157,7 @@ end A056327
 /-!
 # A056328: Number of reversible string structures with n beads using exactly four different colors.
 
-The programs for A056328, the canonical program `A056328.P13611939948640542517` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056328 has offset 1).
+The programs for A056328, the canonical program `A056328.P13611939948640542517` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056328 has offset 1).
 
 The definition of A056328 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4087,7 +4166,7 @@ The definition of A056328 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A056323(n+1)-A001998(n)`
 
-The canonical program, it is in `Seq.B002.C001`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A056328
@@ -4125,7 +4204,7 @@ def P2062912126449807984.Spec : Prop :=
 
 theorem P2062912126449807984.correct : P2062912126449807984.Spec := by
   intro n
-  simp only [A056328, Nat.add_sub_cancel, A056328.P2062912126449807984.a, A056328.P13611939948640542517.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A304974, A304974.P17883165039520731159.a, A320527, A320527.P1973516301187565761.a, A124303, A124303.P8489952751879569892.a, A182522, A182522.P14682687547002529594.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056328, Nat.add_sub_cancel, A056328.P2062912126449807984.a, A056328.P13611939948640542517.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, A304974, A304974.P17883165039520731159.a, A320527, A320527.P1973516301187565761.a, A182522, A182522.P14682687547002529594.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -4151,6 +4230,28 @@ namespace A056328
 /-- `ogf((x^3-2x^4+x^5+3x^6)/(1-8x+12x^2+44x^3-121x^4-12x^5+228x^6-144x^7))` -/
 def P8432690928332330123.Spec : Prop :=
   ∀ n, P8432690928332330123.a n = A056328 (n + 1)
+
+theorem P8432690928332330123.correct : P8432690928332330123.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A056328, Nat.add_sub_cancel, A056328.P8432690928332330123.a, A056328.P13611939948640542517.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num
+    | m + 7 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 7) [0, 0, 0, 1, -2, 1, 3] [1, -8, 12, 44, -121, -12, 228, -144] [1] [1, -8, 12, 44, -121, -12, 228, -144] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 7 - 1 = m + 6 by omega, show m + 7 - 2 = m + 5 by omega, show m + 7 - 3 = m + 4 by omega, show m + 7 - 4 = m + 3 by omega, show m + 7 - 5 = m + 2 by omega, show m + 7 - 6 = m + 1 by omega, show m + 7 - 7 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      try simp only [add_assoc, Nat.reduceAdd]
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 8) [1, -4, -3, 14, -5] [1, -5, 0, 20, -16] [1, -3, -3, 9] [1, -8, 12, 44, -121, -12, 228, -144] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 8 - 1 = m + 7 by omega, show m + 8 - 2 = m + 6 by omega, show m + 8 - 3 = m + 5 by omega, show m + 8 - 4 = m + 4 by omega, show m + 8 - 5 = m + 3 by omega, show m + 8 - 6 = m + 2 by omega, show m + 8 - 7 = m + 1 by omega]
+      try simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 3 = m + 1 by omega, show m + 1 < m + 4 by omega, show m + 4 - 4 = m by omega, show m < m + 4 by omega, show m + 5 - 1 = m + 4 by omega, show m + 4 < m + 5 by omega, show m + 5 - 3 = m + 2 by omega, show m + 2 < m + 5 by omega, show m + 5 - 4 = m + 1 by omega, show m + 1 < m + 5 by omega, show m + 6 - 1 = m + 5 by omega, show m + 5 < m + 6 by omega, show m + 6 - 3 = m + 3 by omega, show m + 3 < m + 6 by omega, show m + 6 - 4 = m + 2 by omega, show m + 2 < m + 6 by omega, show m + 7 - 1 = m + 6 by omega, show m + 6 < m + 7 by omega, show m + 7 - 3 = m + 4 by omega, show m + 4 < m + 7 by omega, show m + 7 - 4 = m + 3 by omega, show m + 3 < m + 7 by omega, ↓reduceIte]
+      try push_cast
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
 
 end A056328
 
@@ -4272,7 +4373,7 @@ def P18170623029844646975.Spec : Prop :=
 
 theorem P18170623029844646975.correct : P18170623029844646975.Spec := by
   intro n
-  simp only [A056328, Nat.add_sub_cancel, A056328.P18170623029844646975.a, A056328.P13611939948640542517.a, A001998, A001998.P10252871859265119530.a, A005418, A005418.P14643345169787210303.a, A056323, A056323.P14802106134183311547.a, A056327, A056327.P11311420995062191100.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056328, Nat.add_sub_cancel, A056328.P18170623029844646975.a, A056328.P13611939948640542517.a, A001998, A001998.P10252871859265119530.a, A005418, A005418.P14643345169787210303.a, A056323, A056323.P16194550187929031385.a, A056327, A056327.P11311420995062191100.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
@@ -4301,7 +4402,7 @@ def P155288898819951399.Spec : Prop :=
 
 theorem P155288898819951399.correct : P155288898819951399.Spec := by
   intro n
-  simp only [A056328, Nat.add_sub_cancel, A056328.P155288898819951399.a, A056328.P13611939948640542517.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056329, A056329.P340607529314105081.a, A056272, A056272.P14148074758174960228.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply]
+  simp only [A056328, Nat.add_sub_cancel, A056328.P155288898819951399.a, A056328.P13611939948640542517.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A056329, A056329.P340607529314105081.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -4310,7 +4411,7 @@ end A056328
 /-!
 # A056329: Number of reversible string structures with n beads using exactly five different colors.
 
-The programs for A056329, the canonical program `A056329.P340607529314105081` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056329 has offset 1).
+The programs for A056329, the canonical program `A056329.P340607529314105081` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056329 has offset 1).
 
 The definition of A056329 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4338,7 +4439,7 @@ def P13483802093334440477.Spec : Prop :=
 
 theorem P13483802093334440477.correct : P13483802093334440477.Spec := by
   intro n
-  simp only [A056329, Nat.add_sub_cancel, A056329.P13483802093334440477.a, A056329.P340607529314105081.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A304975, A304975.P8256716132214659542.a, A320528, A320528.P16363146703979691685.a, A056272, A056272.P14148074758174960228.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply]
+  simp only [A056329, Nat.add_sub_cancel, A056329.P13483802093334440477.a, A056329.P340607529314105081.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A304975, A304975.P8256716132214659542.a, A320528, A320528.P16363146703979691685.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -4348,7 +4449,7 @@ end A056329
 
 `A056324(n+1)-A056323(n+1)`
 
-The canonical program, it is in `Seq.B002.C001`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A056329
@@ -4435,7 +4536,7 @@ def P9749577636865410081.Spec : Prop :=
 
 theorem P9749577636865410081.correct : P9749577636865410081.Spec := by
   intro n
-  simp only [A056329, Nat.add_sub_cancel, A056329.P9749577636865410081.a, A056329.P340607529314105081.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056328, A056328.P13611939948640542517.a, A056272, A056272.P14148074758174960228.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply]
+  simp only [A056329, Nat.add_sub_cancel, A056329.P9749577636865410081.a, A056329.P340607529314105081.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A056328, A056328.P13611939948640542517.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -4472,7 +4573,7 @@ def P8297600823180219684.Spec : Prop :=
 
 theorem P8297600823180219684.correct : P8297600823180219684.Spec := by
   intro n
-  simp only [A056330, Nat.add_sub_cancel, A056330.P8297600823180219684.a, A056330.P14973779650105276918.a, A056324, A056324.P15857874115330470588.a, A056325, A056325.P5731177809760217490.a, A304976, A304976.P18139214290424027564.a, A320529, A320529.P15127051391972276130.a, A056272, A056272.P14148074758174960228.a, A056273, A056273.P13842352750268613856.a, A305751, A305751.P16351866337366111292.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
+  simp only [A056330, Nat.add_sub_cancel, A056330.P8297600823180219684.a, A056330.P14973779650105276918.a, A056324, A056324.P3919352081984765874.a, A056325, A056325.P5731177809760217490.a, A304976, A304976.P18139214290424027564.a, A320529, A320529.P15127051391972276130.a, A056273, A056273.P13842352750268613856.a, A305751, A305751.P16351866337366111292.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -4592,7 +4693,7 @@ def P17433330206035887088.Spec : Prop :=
 
 theorem P17433330206035887088.correct : P17433330206035887088.Spec := by
   intro n
-  simp only [A056330, Nat.add_sub_cancel, A056330.P17433330206035887088.a, A056330.P14973779650105276918.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056325, A056325.P5731177809760217490.a, A056329, A056329.P340607529314105081.a, A056272, A056272.P14148074758174960228.a, A056273, A056273.P13842352750268613856.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
+  simp only [A056330, Nat.add_sub_cancel, A056330.P17433330206035887088.a, A056330.P14973779650105276918.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A056325, A056325.P5731177809760217490.a, A056329, A056329.P340607529314105081.a, A056273, A056273.P13842352750268613856.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -4868,7 +4969,7 @@ def P15061306465898009718.Spec : Prop :=
 
 theorem P15061306465898009718.correct : P15061306465898009718.Spec := by
   intro n
-  simp only [A056331, Nat.add_sub_cancel, A056331.P15061306465898009718.a, A056331.P12816045283359095830.f1, A056331.P12816045283359095830.a, A005418, A005418.P14643345169787210303.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056337, A056337.P9761899805015618625.a, A056338, A056338.P9536420642399995847.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056331, Nat.add_sub_cancel, A056331.P15061306465898009718.a, A056331.P12816045283359095830.f1, A056331.P12816045283359095830.a, A005418, A005418.P14643345169787210303.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056337, A056337.P9761899805015618625.a, A056338, A056338.P9536420642399995847.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
@@ -4976,7 +5077,7 @@ def P15697338225144025349.Spec : Prop :=
 
 theorem P15697338225144025349.correct : P15697338225144025349.Spec := by
   intro n
-  simp only [A056332, Nat.add_sub_cancel, A056332.P15697338225144025349.a, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056338, A056338.P9536420642399995847.a, A056328, A056328.P13611939948640542517.a, A056323, A056323.P14802106134183311547.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056332, Nat.add_sub_cancel, A056332.P15697338225144025349.a, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056338, A056338.P9536420642399995847.a, A056328, A056328.P13611939948640542517.a, A056323, A056323.P16194550187929031385.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -5008,7 +5109,7 @@ end A056332
 /-!
 # A056333: Number of primitive (aperiodic) reversible string structures with n beads using a maximum of four different colors.
 
-The programs for A056333, the canonical program `A056333.P3348555914057923111` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056333 has offset 1).
+The programs for A056333, the canonical program `A056333.P3348555914057923111` is in `Seq.B002.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056333 has offset 1).
 
 The definition of A056333 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 168 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5036,7 +5137,7 @@ def P3178822228920496761.Spec : Prop :=
 
 theorem P3178822228920496761.correct : P3178822228920496761.Spec := by
   intro n
-  simp only [A056333, Nat.add_sub_cancel, A056333.P3178822228920496761.a, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056338, A056338.P9536420642399995847.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056333, Nat.add_sub_cancel, A056333.P3178822228920496761.a, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056338, A056338.P9536420642399995847.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -5065,7 +5166,7 @@ def P3431291800829778398.Spec : Prop :=
 
 theorem P3431291800829778398.correct : P3431291800829778398.Spec := by
   intro n
-  simp only [A056333, Nat.add_sub_cancel, A056333.P3431291800829778398.a, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056331, A056331.P12816045283359095830.f1, A056331.P12816045283359095830.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056337, A056337.P9761899805015618625.a, A056338, A056338.P9536420642399995847.a, A001998, A001998.P10252871859265119530.a, A005418, A005418.P14643345169787210303.a, A056323, A056323.P14802106134183311547.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056333, Nat.add_sub_cancel, A056333.P3431291800829778398.a, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056331, A056331.P12816045283359095830.f1, A056331.P12816045283359095830.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056337, A056337.P9761899805015618625.a, A056338, A056338.P9536420642399995847.a, A001998, A001998.P10252871859265119530.a, A005418, A005418.P14643345169787210303.a, A056323, A056323.P16194550187929031385.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
@@ -5075,7 +5176,7 @@ end A056333
 
 `A056332(n+1)+∑{d}[n+1, A008683(#)*A056328((n+1)/#)]`
 
-The canonical program, it is in `Seq.B003.C000`.
+The canonical program, it is in `Seq.B002.C001`.
 -/
 
 namespace A056333
@@ -5113,7 +5214,7 @@ def P1977986131641519813.Spec : Prop :=
 
 theorem P1977986131641519813.correct : P1977986131641519813.Spec := by
   intro n
-  simp only [A056333, Nat.add_sub_cancel, A056333.P1977986131641519813.a, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056339, A056339.P12728329773781981216.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A056329, A056329.P340607529314105081.a, A056324, A056324.P15857874115330470588.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A056272, A056272.P14148074758174960228.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply]
+  simp only [A056333, Nat.add_sub_cancel, A056333.P1977986131641519813.a, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056339, A056339.P12728329773781981216.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, A056329, A056329.P340607529314105081.a, A056324, A056324.P3919352081984765874.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -5142,7 +5243,7 @@ def P302993906596650922.Spec : Prop :=
 
 theorem P302993906596650922.correct : P302993906596650922.Spec := by
   intro n
-  simp only [A056333, Nat.add_sub_cancel, A056333.P302993906596650922.a, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056339, A056339.P12728329773781981216.a, A056340, A056340.P2506672570758264380.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A056330, A056330.P14973779650105276918.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056324, A056324.P15857874115330470588.a, A056325, A056325.P5731177809760217490.a, A056329, A056329.P340607529314105081.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A056272, A056272.P14148074758174960228.a, A056273, A056273.P13842352750268613856.a, A305751, A305751.P16351866337366111292.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
+  simp only [A056333, Nat.add_sub_cancel, A056333.P302993906596650922.a, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056339, A056339.P12728329773781981216.a, A056340, A056340.P2506672570758264380.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, A056330, A056330.P14973779650105276918.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056324, A056324.P3919352081984765874.a, A056325, A056325.P5731177809760217490.a, A056329, A056329.P340607529314105081.a, A056273, A056273.P13842352750268613856.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -5174,7 +5275,7 @@ end A056333
 /-!
 # A056334: Number of primitive (aperiodic) reversible string structures with n beads using a maximum of five different colors.
 
-The programs for A056334, the canonical program `A056334.P4039898044514616302` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056334 has offset 1).
+The programs for A056334, the canonical program `A056334.P4039898044514616302` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056334 has offset 1).
 
 The definition of A056334 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 146 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5202,7 +5303,7 @@ def P14674643074684392736.Spec : Prop :=
 
 theorem P14674643074684392736.correct : P14674643074684392736.Spec := by
   intro n
-  simp only [A056334, Nat.add_sub_cancel, A056334.P14674643074684392736.a, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056339, A056339.P12728329773781981216.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056272, A056272.P14148074758174960228.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply]
+  simp only [A056334, Nat.add_sub_cancel, A056334.P14674643074684392736.a, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056339, A056339.P12728329773781981216.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -5231,7 +5332,7 @@ def P9114869471365045308.Spec : Prop :=
 
 theorem P9114869471365045308.correct : P9114869471365045308.Spec := by
   intro n
-  simp only [A056334, Nat.add_sub_cancel, A056334.P9114869471365045308.a, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056338, A056338.P9536420642399995847.a, A056339, A056339.P12728329773781981216.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056328, A056328.P13611939948640542517.a, A056272, A056272.P14148074758174960228.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply]
+  simp only [A056334, Nat.add_sub_cancel, A056334.P9114869471365045308.a, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056338, A056338.P9536420642399995847.a, A056339, A056339.P12728329773781981216.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A056328, A056328.P13611939948640542517.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -5241,7 +5342,7 @@ end A056334
 
 `A056333(n+1)+∑{d}[n+1, A008683(#)*A056329((n+1)/#)]`
 
-The canonical program, it is in `Seq.B004.C000`.
+The canonical program, it is in `Seq.B003.C000`.
 -/
 
 namespace A056334
@@ -5305,7 +5406,7 @@ def P4808982660382600322.Spec : Prop :=
 
 theorem P4808982660382600322.correct : P4808982660382600322.Spec := by
   intro n
-  simp only [A056334, Nat.add_sub_cancel, A056334.P4808982660382600322.a, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056340, A056340.P2506672570758264380.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056328, A056328.P13611939948640542517.a, A056330, A056330.P14973779650105276918.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056272, A056272.P14148074758174960228.a, A056325, A056325.P5731177809760217490.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, A056273, A056273.P13842352750268613856.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
+  simp only [A056334, Nat.add_sub_cancel, A056334.P4808982660382600322.a, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056340, A056340.P2506672570758264380.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A056328, A056328.P13611939948640542517.a, A056330, A056330.P14973779650105276918.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056325, A056325.P5731177809760217490.a, A056273, A056273.P13842352750268613856.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -5383,7 +5484,7 @@ end A056334
 /-!
 # A056335: Number of primitive (aperiodic) reversible string structures with n beads using a maximum of six different colors.
 
-The programs for A056335, the canonical program `A056335.P9950610688762046191` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056335 has offset 1).
+The programs for A056335, the canonical program `A056335.P9950610688762046191` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056335 has offset 1).
 
 The definition of A056335 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 132 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5434,7 +5535,7 @@ def P17598264284750215903.Spec : Prop :=
 
 theorem P17598264284750215903.correct : P17598264284750215903.Spec := by
   intro n
-  simp only [A056335, Nat.add_sub_cancel, A056335.P17598264284750215903.a, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056330, A056330.P14973779650105276918.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056339, A056339.P12728329773781981216.a, A056340, A056340.P2506672570758264380.a, A056324, A056324.P15857874115330470588.a, A056325, A056325.P5731177809760217490.a, A056328, A056328.P13611939948640542517.a, A056329, A056329.P340607529314105081.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056272, A056272.P14148074758174960228.a, A056273, A056273.P13842352750268613856.a, A056323, A056323.P14802106134183311547.a, A305751, A305751.P16351866337366111292.a, A305752, A305752.P10592402963170447000.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056335, Nat.add_sub_cancel, A056335.P17598264284750215903.a, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056330, A056330.P14973779650105276918.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056339, A056339.P12728329773781981216.a, A056340, A056340.P2506672570758264380.a, A056324, A056324.P3919352081984765874.a, A056325, A056325.P5731177809760217490.a, A056328, A056328.P13611939948640542517.a, A056329, A056329.P340607529314105081.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056273, A056273.P13842352750268613856.a, A056323, A056323.P16194550187929031385.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -5444,7 +5545,7 @@ end A056335
 
 `A056334(n+1)+∑{d}[n+1, A008683(#)*A056330((n+1)/#)]`
 
-The canonical program, it is in `Seq.B005.C000`.
+The canonical program, it is in `Seq.B004.C000`.
 -/
 
 namespace A056335
@@ -5534,7 +5635,7 @@ def P15822306757035882349.Spec : Prop :=
 
 theorem P15822306757035882349.correct : P15822306757035882349.Spec := by
   intro n
-  simp only [A056335, Nat.add_sub_cancel, A056335.P15822306757035882349.a, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056330, A056330.P14973779650105276918.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056338, A056338.P9536420642399995847.a, A056339, A056339.P12728329773781981216.a, A056340, A056340.P2506672570758264380.a, A001998, A001998.P10252871859265119530.a, A056324, A056324.P15857874115330470588.a, A056325, A056325.P5731177809760217490.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056272, A056272.P14148074758174960228.a, A056273, A056273.P13842352750268613856.a, A056323, A056323.P14802106134183311547.a, A056328, A056328.P13611939948640542517.a, A305751, A305751.P16351866337366111292.a, A305752, A305752.P10592402963170447000.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056335, Nat.add_sub_cancel, A056335.P15822306757035882349.a, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056330, A056330.P14973779650105276918.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056338, A056338.P9536420642399995847.a, A056339, A056339.P12728329773781981216.a, A056340, A056340.P2506672570758264380.a, A001998, A001998.P10252871859265119530.a, A056324, A056324.P3919352081984765874.a, A056325, A056325.P5731177809760217490.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056273, A056273.P13842352750268613856.a, A056323, A056323.P16194550187929031385.a, A056328, A056328.P13611939948640542517.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -6225,7 +6326,7 @@ end A056337
 /-!
 # A056338: Number of primitive (aperiodic) reversible string structures with n beads using exactly four different colors.
 
-The programs for A056338, the canonical program `A056338.P9536420642399995847` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056338 has offset 1).
+The programs for A056338, the canonical program `A056338.P9536420642399995847` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056338 has offset 1).
 
 The definition of A056338 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A056332, A056333, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -6234,7 +6335,7 @@ The definition of A056338 is `conditional`: the Lean definition is an OEIS formu
 
 `A056333(n+1)-A056332(n+1)`
 
-The canonical program, it is in `Seq.B004.C000`.
+The canonical program, it is in `Seq.B003.C000`.
 -/
 
 namespace A056338
@@ -6275,7 +6376,7 @@ def P4323484332574398871.Spec : Prop :=
 
 theorem P4323484332574398871.correct : P4323484332574398871.Spec := by
   intro n
-  simp only [A056338, Nat.add_sub_cancel, A056338.P4323484332574398871.f1, A056338.P4323484332574398871.a, A056338.P9536420642399995847.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056338, Nat.add_sub_cancel, A056338.P4323484332574398871.f1, A056338.P4323484332574398871.a, A056338.P9536420642399995847.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -6353,7 +6454,7 @@ end A056338
 /-!
 # A056339: Number of primitive (aperiodic) reversible string structures with n beads using exactly five different colors.
 
-The programs for A056339, the canonical program `A056339.P12728329773781981216` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056339 has offset 1).
+The programs for A056339, the canonical program `A056339.P12728329773781981216` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056339 has offset 1).
 
 The definition of A056339 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A056333, A056334, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -6362,7 +6463,7 @@ The definition of A056339 is `conditional`: the Lean definition is an OEIS formu
 
 `A056334(n+1)-A056333(n+1)`
 
-The canonical program, it is in `Seq.B005.C000`.
+The canonical program, it is in `Seq.B004.C000`.
 -/
 
 namespace A056339
@@ -6403,7 +6504,7 @@ def P14805249735267325774.Spec : Prop :=
 
 theorem P14805249735267325774.correct : P14805249735267325774.Spec := by
   intro n
-  simp only [A056339, Nat.add_sub_cancel, A056339.P14805249735267325774.f1, A056339.P14805249735267325774.a, A056339.P12728329773781981216.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056272, A056272.P14148074758174960228.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply]
+  simp only [A056339, Nat.add_sub_cancel, A056339.P14805249735267325774.f1, A056339.P14805249735267325774.a, A056339.P12728329773781981216.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -6484,7 +6585,7 @@ def P4551405172379147232.Spec : Prop :=
 
 theorem P4551405172379147232.correct : P4551405172379147232.Spec := by
   intro n
-  simp only [A056339, Nat.add_sub_cancel, A056339.P4551405172379147232.a, A056339.P12728329773781981216.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056338, A056338.P9536420642399995847.a, A001998, A001998.P10252871859265119530.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056329, A056329.P340607529314105081.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056272, A056272.P14148074758174960228.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, SequenceMachineLib.memo_apply]
+  simp only [A056339, Nat.add_sub_cancel, A056339.P4551405172379147232.a, A056339.P12728329773781981216.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056338, A056338.P9536420642399995847.a, A001998, A001998.P10252871859265119530.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056329, A056329.P340607529314105081.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -6516,7 +6617,7 @@ end A056339
 /-!
 # A056340: Number of primitive (aperiodic) reversible string structures with n beads using exactly six different colors.
 
-The programs for A056340, the canonical program `A056340.P2506672570758264380` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056340 has offset 1).
+The programs for A056340, the canonical program `A056340.P2506672570758264380` is in `Seq.B005.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A056340 has offset 1).
 
 The definition of A056340 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A056334, A056335, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -6525,7 +6626,7 @@ The definition of A056340 is `conditional`: the Lean definition is an OEIS formu
 
 `A056335(n+1)-A056334(n+1)`
 
-The canonical program, it is in `Seq.B006.C000`.
+The canonical program, it is in `Seq.B005.C000`.
 -/
 
 namespace A056340
@@ -6566,7 +6667,7 @@ def P13723243170531498038.Spec : Prop :=
 
 theorem P13723243170531498038.correct : P13723243170531498038.Spec := by
   intro n
-  simp only [A056340, Nat.add_sub_cancel, A056340.P13723243170531498038.f1, A056340.P13723243170531498038.a, A056340.P2506672570758264380.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056330, A056330.P14973779650105276918.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056324, A056324.P15857874115330470588.a, A056325, A056325.P5731177809760217490.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056272, A056272.P14148074758174960228.a, A056273, A056273.P13842352750268613856.a, A056323, A056323.P14802106134183311547.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A305751, A305751.P16351866337366111292.a, A305752, A305752.P10592402963170447000.a, A001998, A001998.P10252871859265119530.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, SequenceMachineLib.memo_apply]
+  simp only [A056340, Nat.add_sub_cancel, A056340.P13723243170531498038.f1, A056340.P13723243170531498038.a, A056340.P2506672570758264380.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056330, A056330.P14973779650105276918.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056324, A056324.P3919352081984765874.a, A056325, A056325.P5731177809760217490.a, A056329, A056329.P340607529314105081.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056273, A056273.P13842352750268613856.a, A056323, A056323.P16194550187929031385.a, A056328, A056328.P13611939948640542517.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A305752, A305752.P10592402963170447000.a, A001998, A001998.P10252871859265119530.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -6673,7 +6774,7 @@ def P6855179446083984389.Spec : Prop :=
 
 theorem P6855179446083984389.correct : P6855179446083984389.Spec := by
   intro n
-  simp only [A056340, Nat.add_sub_cancel, A056340.P6855179446083984389.a, A056340.P2506672570758264380.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056339, A056339.P12728329773781981216.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056329, A056329.P340607529314105081.a, A056330, A056330.P14973779650105276918.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056325, A056325.P5731177809760217490.a, A056272, A056272.P14148074758174960228.a, A056273, A056273.P13842352750268613856.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
+  simp only [A056340, Nat.add_sub_cancel, A056340.P6855179446083984389.a, A056340.P2506672570758264380.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056339, A056339.P12728329773781981216.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056328, A056328.P13611939948640542517.a, A056329, A056329.P340607529314105081.a, A056330, A056330.P14973779650105276918.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A001998, A001998.P10252871859265119530.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A056325, A056325.P5731177809760217490.a, A056273, A056273.P13842352750268613856.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 
@@ -6702,7 +6803,7 @@ def P367725049988710203.Spec : Prop :=
 
 theorem P367725049988710203.correct : P367725049988710203.Spec := by
   intro n
-  simp only [A056340, Nat.add_sub_cancel, A056340.P367725049988710203.a, A056340.P2506672570758264380.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056338, A056338.P9536420642399995847.a, A056339, A056339.P12728329773781981216.a, A001998, A001998.P10252871859265119530.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056330, A056330.P14973779650105276918.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056323, A056323.P14802106134183311547.a, A056324, A056324.P15857874115330470588.a, A056325, A056325.P5731177809760217490.a, A056328, A056328.P13611939948640542517.a, A056272, A056272.P14148074758174960228.a, A056273, A056273.P13842352750268613856.a, A124303, A124303.P8489952751879569892.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
+  simp only [A056340, Nat.add_sub_cancel, A056340.P367725049988710203.a, A056340.P2506672570758264380.a, A056332, A056332.P657932963027548123.f1, A056332.P657932963027548123.a, A056334, A056334.P4039898044514616302.f1, A056334.P4039898044514616302.a, A056335, A056335.P9950610688762046191.f1, A056335.P9950610688762046191.a, A056338, A056338.P9536420642399995847.a, A056339, A056339.P12728329773781981216.a, A001998, A001998.P10252871859265119530.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A056329, A056329.P340607529314105081.a, A056330, A056330.P14973779650105276918.a, A056333, A056333.P3348555914057923111.f1, A056333.P3348555914057923111.a, A056323, A056323.P16194550187929031385.a, A056324, A056324.P3919352081984765874.a, A056325, A056325.P5731177809760217490.a, A056328, A056328.P13611939948640542517.a, A056273, A056273.P13842352750268613856.a, A305752, A305752.P10592402963170447000.a, SequenceMachineLib.memo_apply]
   try push_cast
   first | ring1 | ((try field_simp); ring_nf)
 

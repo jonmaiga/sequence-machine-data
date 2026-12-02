@@ -16641,7 +16641,7 @@ end A033274.P14147595224820791930
 /-!
 # A033275: Number of diagonal dissections of an n-gon into 3 regions.
 
-The programs for A033275, the canonical program `A033275.P13777409768056529883` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A033275 has offset 4).
+The programs for A033275, the canonical program `A033275.P11061895891489083749` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A033275 has offset 4).
 
 The definition of A033275 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16649,15 +16649,29 @@ The definition of A033275 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A033275.P13777409768056529883
 
 `C(n+5, 2)*C(n+1, 2)/3`
-
-The canonical program, it is in `Seq.B000.C007`.
 -/
+
+namespace A033275.P13777409768056529883
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (Nat.choose (n + 5) 2 * Nat.choose (n + 1) 2 : ℚ) / 3
+
+end
+
+end A033275.P13777409768056529883
 
 namespace A033275
 
 /-- `C(n+5, 2)*C(n+1, 2)/3` -/
 def P13777409768056529883.Spec : Prop :=
   ∀ n, P13777409768056529883.a n = (A033275 (n + 4) : ℚ)
+
+theorem P13777409768056529883.correct : P13777409768056529883.Spec := by
+  intro n
+  simp only [A033275, Nat.add_sub_cancel, A033275.P13777409768056529883.a, A033275.P11061895891489083749.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A033275
 
@@ -16913,23 +16927,19 @@ end A033275
 /-! ## A033275.P11061895891489083749
 
 `2*C(n+4, 4)-C(n+1, 2)-2*(n+1)`
+
+The canonical program, it is in `Seq.B000.C007`.
 -/
-
-namespace A033275.P11061895891489083749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 * Nat.choose (n + 4) 4 : ℤ) - (Nat.choose (n + 1) 2 : ℤ) - (2 * (n + 1) : ℤ)
-
-end
-
-end A033275.P11061895891489083749
 
 namespace A033275
 
 /-- `2*C(n+4, 4)-C(n+1, 2)-2*(n+1)` -/
 def P11061895891489083749.Spec : Prop :=
   ∀ n, P11061895891489083749.a n = A033275 (n + 4)
+
+theorem P11061895891489083749.correct : P11061895891489083749.Spec := by
+  intro n
+  simp only [A033275, Nat.add_sub_cancel]
 
 end A033275
 
@@ -17115,6 +17125,12 @@ namespace A033275
 /-- `((A000217(n+2)-2)²-1)/3` -/
 def P1747911809297095426.Spec : Prop :=
   ∀ n, P1747911809297095426.a n = (A033275 (n + 4) : ℚ)
+
+theorem P1747911809297095426.correct : P1747911809297095426.Spec := by
+  intro n
+  simp only [A033275, Nat.add_sub_cancel, A033275.P1747911809297095426.a, A033275.P11061895891489083749.a, A000217, A000217.P10269402890581615239.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A033275
 

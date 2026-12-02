@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -95,6 +96,10 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A341400: Number of nonnegative solutions to (x_1)^2 + (x_2)^2 + ... + (x_5)^2 <= n.
@@ -2857,7 +2862,7 @@ end A341439.P4610429355856701109
 /-!
 # A341441: Total number of triangles visible in a regular (2n+1)-gon with all diagonals drawn.
 
-The programs for A341441, the canonical program `A341441.P10761316837159518611` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A341441 has offset 1).
+The programs for A341441, the canonical program `A341441.P8455998882927043135` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A341441 has offset 1).
 
 The definition of A341441 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2865,17 +2870,9 @@ The definition of A341441 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A341441.P8455998882927043135
 
 `ogf((1+28x+63x^2-7x^3-20x^4-x^5)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
+
+The canonical program, it is in `Seq.B000.C047`.
 -/
-
-namespace A341441.P8455998882927043135
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 28, 63, -7, -20, -1] [1, -7, 21, -35, 35, -21, 7, -1] n
-
-end
-
-end A341441.P8455998882927043135
 
 namespace A341441
 
@@ -2883,20 +2880,51 @@ namespace A341441
 def P8455998882927043135.Spec : Prop :=
   ∀ n, P8455998882927043135.a n = A341441 (n + 1)
 
+theorem P8455998882927043135.correct : P8455998882927043135.Spec := by
+  intro n
+  simp only [A341441, Nat.add_sub_cancel]
+
 end A341441
 
 /-! ## A341441.P10761316837159518611
 
 `(n+1)*(2*(n+1)+1)*(2*(n+1)-1)*(2*(n+1)^3+21*(n+1)²-2*(n+1)+9)/90`
-
-The canonical program, it is in `Seq.B000.C047`.
 -/
+
+namespace A341441.P10761316837159518611
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((n + 1) * (2 * (n + 1) + 1) : ℤ) * ((2 * (n + 1) : ℤ) - 1) * ((2 * (n + 1) ^ 3 + 21 * (n + 1) ^ 2 : ℤ) - (2 * (n + 1) : ℤ) + 9) : ℚ) / 90
+
+end
+
+end A341441.P10761316837159518611
 
 namespace A341441
 
 /-- `(n+1)*(2*(n+1)+1)*(2*(n+1)-1)*(2*(n+1)^3+21*(n+1)²-2*(n+1)+9)/90` -/
 def P10761316837159518611.Spec : Prop :=
   ∀ n, P10761316837159518611.a n = (A341441 (n + 1) : ℚ)
+
+theorem P10761316837159518611.correct : P10761316837159518611.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A341441, Nat.add_sub_cancel, A341441.P10761316837159518611.a, A341441.P8455998882927043135.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 7 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 7) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 7 - 1 = m + 6 by omega, show m + 7 - 2 = m + 5 by omega, show m + 7 - 3 = m + 4 by omega, show m + 7 - 4 = m + 3 by omega, show m + 7 - 5 = m + 2 by omega, show m + 7 - 6 = m + 1 by omega, show m + 7 - 7 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A341441
 

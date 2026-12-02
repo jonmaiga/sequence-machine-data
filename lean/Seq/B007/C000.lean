@@ -12994,6 +12994,34 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 232 terms. -/
 def A079782.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A079783.P6763174202346084135
+
+`A000217(n)+A079781(n+1)*(n+1)`
+-/
+
+namespace A079783.P6763174202346084135
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000217 n + A079781 (n + 1) * (n + 1 : ℤ)
+
+end
+
+end A079783.P6763174202346084135
+
+noncomputable section
+
+/-- A079783: Sum of n-th row of triangle in A079784.
+
+Offset 1, canonical program `A079783.P6763174202346084135`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A079782, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A079783 (n : ℕ) : ℤ :=
+  A079783.P6763174202346084135.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A079782, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A079783.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A079784.P5096728212776403484
 
 `A079781(row(n)+1)+A002262(n)`
@@ -24148,40 +24176,6 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A270432, A270433, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
 def A270434.provenance : SequenceMachineLib.Provenance := .conditional
 
-/-! ## A283598.P301866308681776955
-
-`A283597(eq[1, A283597(n+2)-A283597(n+1)]+1)`
--/
-
-namespace A283598.P301866308681776955
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283597 (n + 2) - A283597 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283597 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1)
-
-end
-
-end A283598.P301866308681776955
-
-noncomputable section
-
-/-- A283598: Numbers k such that all three of 6*k+1, 6*(k+1)+1, and 6*(k+2)+1 are semiprimes.
-
-Offset 1, canonical program `A283598.P301866308681776955`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
-def A283598 (n : ℕ) : ℤ :=
-  A283598.P301866308681776955.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
-def A283598.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A000328.P3563522184609365216
 
 `A057655(n²)`
@@ -24866,14 +24860,14 @@ noncomputable section
 
 /-- A115334: Numbers d > 0 such that 3+2d and 3+4d are primes.
 
-Offset 1, canonical program `A115334.P13327990193341221868`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. -/
+Offset 1, canonical program `A115334.P13327990193341221868`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A206037, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A115334 (n : ℕ) : ℤ :=
   A115334.P13327990193341221868.a (n - 1)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. -/
-def A115334.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A206037, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A115334.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A126865.P4728750238819151182
 

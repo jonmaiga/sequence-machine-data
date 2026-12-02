@@ -2225,17 +2225,25 @@ end A339025.P11155582355466889447
 /-!
 # A339026: Number of pairs (x,y): 1 <= x < y <= n*n, such that x*y is a square.
 
-The programs for A339026, the canonical program `A339026.P11730030012353626513` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A339026 has offset 1).
+The programs for A339026, the canonical program `A339026.P11979477198654602493` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A339026 has offset 1).
 
-The definition of A339026 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A338894, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A339026 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A339026.P11730030012353626513
 
 `(A338894(n+1)-(n+1)²)/2`
-
-The canonical program, it is in `Seq.B006.C001`.
 -/
+
+namespace A339026.P11730030012353626513
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A338894 (n + 1) - ((n + 1) ^ 2 : ℤ) : ℚ) / 2
+
+end
+
+end A339026.P11730030012353626513
 
 namespace A339026
 
@@ -2292,6 +2300,12 @@ namespace A339026
 def P3393619570540943873.Spec : Prop :=
   ∀ n, P3393619570540943873.a n = (A339026 (n + 1) : ℚ)
 
+theorem P3393619570540943873.correct : P3393619570540943873.Spec := by
+  intro n
+  simp only [A339026, Nat.add_sub_cancel, A339026.P3393619570540943873.a, A339026.P11979477198654602493.a, A132189, A132189.P8063069834652726525.a, A132345, A132345.P9558372219206818084.a, A120486, A120486.P8098669589209827347.f1, A120486.P8098669589209827347.a, A000010, A000010.P4673923239450215316.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A339026
 
 /-! ## A339026.P6750583901001338946
@@ -2346,23 +2360,19 @@ end A339026
 /-! ## A339026.P11979477198654602493
 
 `A132345((n+1)²)`
+
+The canonical program, it is in `Seq.B005.C002`.
 -/
-
-namespace A339026.P11979477198654602493
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A132345 ((n + 1) ^ 2)
-
-end
-
-end A339026.P11979477198654602493
 
 namespace A339026
 
 /-- `A132345((n+1)²)` -/
 def P11979477198654602493.Spec : Prop :=
   ∀ n, P11979477198654602493.a n = A339026 (n + 1)
+
+theorem P11979477198654602493.correct : P11979477198654602493.Spec := by
+  intro n
+  simp only [A339026, Nat.add_sub_cancel]
 
 end A339026
 
@@ -4147,6 +4157,25 @@ namespace A339048
 /-- `ogf((9-16x+11x^2)/(1-3x+3x^2-x^3))` -/
 def P18091100068025749366.Spec : Prop :=
   ∀ n, P18091100068025749366.a n = A339048 n
+
+theorem P18091100068025749366.correct : P18091100068025749366.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A339048, Nat.add_sub_cancel, A339048.P18091100068025749366.a, A339048.P5604124551697449156.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A339048
 

@@ -785,34 +785,6 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A392608.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A355689.P15683903993202269668
-
-`A359156(n+1)-A359158(n+1)`
--/
-
-namespace A355689.P15683903993202269668
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A359156 (n + 1) - A359158 (n + 1)
-
-end
-
-end A355689.P15683903993202269668
-
-noncomputable section
-
-/-- A355689: Dirichlet inverse of A166486, characteristic function of numbers that are not multiples of 4.
-
-Offset 1, canonical program `A355689.P15683903993202269668`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A355689 (n : ℕ) : ℤ :=
-  A355689.P15683903993202269668.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A355689.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A356299.P6838311421198862720
 
 `gcd(A276086(n+1), A342001(n+1))`
@@ -1903,34 +1875,6 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A401911.provenance : SequenceMachineLib.Provenance := .assumedProven
-
-/-! ## A355750.P5981996292456239035
-
-`A062731(n+1)-A099777(n+1)`
--/
-
-namespace A355750.P5981996292456239035
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A062731 (n + 1) - A099777 (n + 1)
-
-end
-
-end A355750.P5981996292456239035
-
-noncomputable section
-
-/-- A355750: Sum of the divisors of 2n minus the number of divisors of 2n.
-
-Offset 1, canonical program `A355750.P5981996292456239035`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A355750 (n : ℕ) : ℤ :=
-  A355750.P5981996292456239035.a (n - 1)
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A355750.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A356006.P9495163879456603929
 
@@ -5134,6 +5078,34 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A365552.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A365859.P7072414971746195033
+
+`2*A365857(n+1)-A032198(n+1)`
+-/
+
+namespace A365859.P7072414971746195033
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A365857 (n + 1) - A032198 (n + 1)
+
+end
+
+end A365859.P7072414971746195033
+
+noncomputable section
+
+/-- A365859: Number of self-dual cyclic n-color compositions.
+
+Offset 1, canonical program `A365859.P7072414971746195033`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A032198, A365857, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+def A365859 (n : ℕ) : ℤ :=
+  A365859.P7072414971746195033.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A032198, A365857, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+def A365859.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A366370.P2794676469599154442
 
@@ -14627,34 +14599,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2500 terms. -/
 def A364085.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A365859.P7072414971746195033
-
-`2*A365857(n+1)-A032198(n+1)`
--/
-
-namespace A365859.P7072414971746195033
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A365857 (n + 1) - A032198 (n + 1)
-
-end
-
-end A365859.P7072414971746195033
-
-noncomputable section
-
-/-- A365859: Number of self-dual cyclic n-color compositions.
-
-Offset 1, canonical program `A365859.P7072414971746195033`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A032198, A365857, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
-def A365859 (n : ℕ) : ℤ :=
-  A365859.P7072414971746195033.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A032198, A365857, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
-def A365859.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A367514.P13078077602515412327
 

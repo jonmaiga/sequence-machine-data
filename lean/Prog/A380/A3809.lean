@@ -6048,7 +6048,7 @@ end A380995.P6039159044199161533
 /-!
 # A380996: a(n) is the number of vertices in the n-fold iterated barycentric subdivision of a triangle (or 2-simplex).
 
-The programs for A380996, the canonical program `A380996.P14981010916159585957` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A380996 has offset 0).
+The programs for A380996, the canonical program `A380996.P16409620632432053402` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A380996 has offset 0).
 
 The definition of A380996 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6056,17 +6056,9 @@ The definition of A380996 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A380996.P16409620632432053402
 
 `ogf((3-20x+22x^2)/(1-9x+20x^2-12x^3))`
+
+The canonical program, it is in `Seq.B000.C051`.
 -/
-
-namespace A380996.P16409620632432053402
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, -20, 22] [1, -9, 20, -12] n
-
-end
-
-end A380996.P16409620632432053402
 
 namespace A380996
 
@@ -6074,20 +6066,51 @@ namespace A380996
 def P16409620632432053402.Spec : Prop :=
   ∀ n, P16409620632432053402.a n = A380996 n
 
+theorem P16409620632432053402.correct : P16409620632432053402.Spec := by
+  intro n
+  simp only [A380996]
+
 end A380996
 
 /-! ## A380996.P14981010916159585957
 
 `(6^n+3*2^n)/2+1`
-
-The canonical program, it is in `Seq.B000.C051`.
 -/
+
+namespace A380996.P14981010916159585957
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (6 ^ n + 3 * 2 ^ n : ℚ) / 2 + 1
+
+end
+
+end A380996.P14981010916159585957
 
 namespace A380996
 
 /-- `(6^n+3*2^n)/2+1` -/
 def P14981010916159585957.Spec : Prop :=
   ∀ n, P14981010916159585957.a n = (A380996 n : ℚ)
+
+theorem P14981010916159585957.correct : P14981010916159585957.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A380996, Nat.add_sub_cancel, A380996.P14981010916159585957.a, A380996.P16409620632432053402.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A380996
 

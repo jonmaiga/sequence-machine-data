@@ -3835,7 +3835,7 @@ end A040995.P7196331845263919370
 /-!
 # A040996: Maximum number of distinct functions at the bottom of a Boolean (or Binary) Decision Diagram (or BDD) with negation by pointer complementation.
 
-The programs for A040996, the canonical program `A040996.P3148709121378466287` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A040996 has offset 0).
+The programs for A040996, the canonical program `A040996.P10333317501787170078` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A040996 has offset 0).
 
 The definition of A040996 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3843,9 +3843,17 @@ The definition of A040996 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A040996.P3148709121378466287
 
 `2^2^n*(2^2^n-1)/2`
-
-The canonical program, it is in `Seq.B000.C008`.
 -/
+
+namespace A040996.P3148709121378466287
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((2 ^ 2 ^ n : ℤ) * ((2 ^ 2 ^ n : ℤ) - 1) : ℚ) / 2
+
+end
+
+end A040996.P3148709121378466287
 
 namespace A040996
 
@@ -3853,28 +3861,30 @@ namespace A040996
 def P3148709121378466287.Spec : Prop :=
   ∀ n, P3148709121378466287.a n = (A040996 n : ℚ)
 
+theorem P3148709121378466287.correct : P3148709121378466287.Spec := by
+  intro n
+  simp only [A040996, Nat.add_sub_cancel, A040996.P3148709121378466287.a, A040996.P10333317501787170078.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A040996
 
 /-! ## A040996.P10333317501787170078
 
 `C(2^2^n, 2)`
+
+The canonical program, it is in `Seq.B000.C008`.
 -/
-
-namespace A040996.P10333317501787170078
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (2 ^ 2 ^ n) 2
-
-end
-
-end A040996.P10333317501787170078
 
 namespace A040996
 
 /-- `C(2^2^n, 2)` -/
 def P10333317501787170078.Spec : Prop :=
   ∀ n, (P10333317501787170078.a n : ℤ) = A040996 n
+
+theorem P10333317501787170078.correct : P10333317501787170078.Spec := by
+  intro n
+  simp only [A040996]
 
 end A040996
 

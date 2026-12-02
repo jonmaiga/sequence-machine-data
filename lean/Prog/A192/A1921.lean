@@ -225,7 +225,7 @@ end A192103.P11311617447465226878
 /-!
 # A192107: Sum of all the n-digit numbers whose digits are all odd.
 
-The programs for A192107, the canonical program `A192107.P3477325576336312519` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A192107 has offset 1).
+The programs for A192107, the canonical program `A192107.P5909596321076077655` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A192107 has offset 1).
 
 The definition of A192107 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -233,17 +233,9 @@ The definition of A192107 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A192107.P5909596321076077655
 
 `ogf(25/(1-55x+250x^2))`
+
+The canonical program, it is in `Seq.B000.C032`.
 -/
-
-namespace A192107.P5909596321076077655
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [25] [1, -55, 250] n
-
-end
-
-end A192107.P5909596321076077655
 
 namespace A192107
 
@@ -251,20 +243,51 @@ namespace A192107
 def P5909596321076077655.Spec : Prop :=
   ∀ n, P5909596321076077655.a n = A192107 (n + 1)
 
+theorem P5909596321076077655.correct : P5909596321076077655.Spec := by
+  intro n
+  simp only [A192107, Nat.add_sub_cancel]
+
 end A192107
 
 /-! ## A192107.P3477325576336312519
 
 `(10^(n+1)-1)*5^(n+2)/9`
-
-The canonical program, it is in `Seq.B000.C032`.
 -/
+
+namespace A192107.P3477325576336312519
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((10 ^ (n + 1) : ℤ) - 1) * (5 ^ (n + 2) : ℤ) : ℚ) / 9
+
+end
+
+end A192107.P3477325576336312519
 
 namespace A192107
 
 /-- `(10^(n+1)-1)*5^(n+2)/9` -/
 def P3477325576336312519.Spec : Prop :=
   ∀ n, P3477325576336312519.a n = (A192107 (n + 1) : ℚ)
+
+theorem P3477325576336312519.correct : P3477325576336312519.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A192107, Nat.add_sub_cancel, A192107.P3477325576336312519.a, A192107.P5909596321076077655.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 2 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 2) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (ring_nf; omega) | linarith
 
 end A192107
 

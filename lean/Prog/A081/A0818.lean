@@ -789,6 +789,25 @@ namespace A081808
 def P1421456121108328147.Spec : Prop :=
   ∀ n, P1421456121108328147.a n = A081808 (n + 1)
 
+theorem P1421456121108328147.correct : P1421456121108328147.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A081808, Nat.add_sub_cancel, A081808.P1421456121108328147.a, A081808.P2560799609935196517.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 1 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 1) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 1 - 1 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+
 end A081808
 
 /-! ## A081808.P2560799609935196517
@@ -4090,31 +4109,27 @@ end A081846.P11034804822384245789
 /-!
 # A081848: Number of numbers whose base-3/2 expansion (see A024629) has n digits.
 
-The programs for A081848, the canonical program `A081848.P16688892493849896551` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081848 has offset 1).
+The programs for A081848, the canonical program `A081848.P12470173039409493342` is in `Seq.B003.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081848 has offset 1).
 
-The definition of A081848 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 567 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A081848 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A073941, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A081848.P12470173039409493342
 
 `3*A073941(n+1)`
+
+The canonical program, it is in `Seq.B003.C001`.
 -/
-
-namespace A081848.P12470173039409493342
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * A073941 (n + 1)
-
-end
-
-end A081848.P12470173039409493342
 
 namespace A081848
 
 /-- `3*A073941(n+1)` -/
 def P12470173039409493342.Spec : Prop :=
   ∀ n, P12470173039409493342.a n = A081848 (n + 1)
+
+theorem P12470173039409493342.correct : P12470173039409493342.Spec := by
+  intro n
+  simp only [A081848, Nat.add_sub_cancel]
 
 end A081848
 
@@ -4144,19 +4159,23 @@ end A081848
 /-! ## A081848.P16688892493849896551
 
 `3*A005428(abs(1-n))`
-
-The canonical program, it is in `Seq.B002.C002`.
 -/
+
+namespace A081848.P16688892493849896551
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * A005428 |1 - (n : ℤ)|.toNat
+
+end
+
+end A081848.P16688892493849896551
 
 namespace A081848
 
 /-- `3*A005428(abs(1-n))` -/
 def P16688892493849896551.Spec : Prop :=
   ∀ n, P16688892493849896551.a n = A081848 (n + 1)
-
-theorem P16688892493849896551.correct : P16688892493849896551.Spec := by
-  intro n
-  simp only [A081848, Nat.add_sub_cancel]
 
 end A081848
 
@@ -9849,7 +9868,7 @@ end A081892
 /-!
 # A081893: Third binomial transform of C(n+2,2).
 
-The programs for A081893, the canonical program `A081893.P8338603206530705280` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081893 has offset 0).
+The programs for A081893, the canonical program `A081893.P2545912506774754099` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081893 has offset 0).
 
 The definition of A081893 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9857,17 +9876,9 @@ The definition of A081893 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A081893.P2545912506774754099
 
 `ogf((1-6x+9x^2)/(1-12x+48x^2-64x^3))`
+
+The canonical program, it is in `Seq.B000.C015`.
 -/
-
-namespace A081893.P2545912506774754099
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -6, 9] [1, -12, 48, -64] n
-
-end
-
-end A081893.P2545912506774754099
 
 namespace A081893
 
@@ -9875,20 +9886,51 @@ namespace A081893
 def P2545912506774754099.Spec : Prop :=
   ∀ n, P2545912506774754099.a n = A081893 n
 
+theorem P2545912506774754099.correct : P2545912506774754099.Spec := by
+  intro n
+  simp only [A081893]
+
 end A081893
 
 /-! ## A081893.P8338603206530705280
 
 `4^n*(n²+15*n+32)/32`
-
-The canonical program, it is in `Seq.B000.C015`.
 -/
+
+namespace A081893.P8338603206530705280
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (4 ^ n * (n ^ 2 + 15 * n + 32) : ℚ) / 32
+
+end
+
+end A081893.P8338603206530705280
 
 namespace A081893
 
 /-- `4^n*(n²+15*n+32)/32` -/
 def P8338603206530705280.Spec : Prop :=
   ∀ n, P8338603206530705280.a n = (A081893 n : ℚ)
+
+theorem P8338603206530705280.correct : P8338603206530705280.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A081893, Nat.add_sub_cancel, A081893.P8338603206530705280.a, A081893.P2545912506774754099.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A081893
 
@@ -9938,6 +9980,26 @@ namespace A081893
 /-- `A081910(n)+A002699(n)` -/
 def P4393734621597696381.Spec : Prop :=
   ∀ n, P4393734621597696381.a n = A081893 n
+
+theorem P4393734621597696381.correct : P4393734621597696381.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A081893, Nat.add_sub_cancel, A081893.P4393734621597696381.a, A081893.P2545912506774754099.a, A002699, A002699.P18223606466481159600.a, A081910, A081910.P17839993961558843368.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 3) [1, -6, 9] [1, -12, 48, -64] [1] [1, -12, 48, -64] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd]
+      try simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 2 - 1 = m + 1 by omega, show m + 1 < m + 2 by omega, show m + 2 - 2 = m by omega, show m < m + 2 by omega, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 3 - 3 = m by omega, show m < m + 3 by omega, ↓reduceIte]
+      try push_cast
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
 
 end A081893
 
@@ -10039,7 +10101,7 @@ end A081893
 /-!
 # A081894: Fourth binomial transform of C(n+2,2).
 
-The programs for A081894, the canonical program `A081894.P2906247629489649026` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081894 has offset 0).
+The programs for A081894, the canonical program `A081894.P4987128716718103943` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081894 has offset 0).
 
 The definition of A081894 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10047,17 +10109,9 @@ The definition of A081894 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A081894.P4987128716718103943
 
 `ogf((1-8x+16x^2)/(1-15x+75x^2-125x^3))`
+
+The canonical program, it is in `Seq.B000.C015`.
 -/
-
-namespace A081894.P4987128716718103943
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -8, 16] [1, -15, 75, -125] n
-
-end
-
-end A081894.P4987128716718103943
 
 namespace A081894
 
@@ -10065,20 +10119,51 @@ namespace A081894
 def P4987128716718103943.Spec : Prop :=
   ∀ n, P4987128716718103943.a n = A081894 n
 
+theorem P4987128716718103943.correct : P4987128716718103943.Spec := by
+  intro n
+  simp only [A081894]
+
 end A081894
 
 /-! ## A081894.P2906247629489649026
 
 `5^n*(n²+19*n+50)/50`
-
-The canonical program, it is in `Seq.B000.C015`.
 -/
+
+namespace A081894.P2906247629489649026
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (5 ^ n * (n ^ 2 + 19 * n + 50) : ℚ) / 50
+
+end
+
+end A081894.P2906247629489649026
 
 namespace A081894
 
 /-- `5^n*(n²+19*n+50)/50` -/
 def P2906247629489649026.Spec : Prop :=
   ∀ n, P2906247629489649026.a n = (A081894 n : ℚ)
+
+theorem P2906247629489649026.correct : P2906247629489649026.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A081894, Nat.add_sub_cancel, A081894.P2906247629489649026.a, A081894.P4987128716718103943.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A081894
 
@@ -10137,7 +10222,7 @@ end A081894
 /-!
 # A081895: Second binomial transform of binomial(n+3, 3).
 
-The programs for A081895, the canonical program `A081895.P15864551204590026820` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081895 has offset 0).
+The programs for A081895, the canonical program `A081895.P8906752910806719143` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081895 has offset 0).
 
 The definition of A081895 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10145,17 +10230,9 @@ The definition of A081895 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A081895.P8906752910806719143
 
 `ogf((1-6x+12x^2-8x^3)/(1-12x+54x^2-108x^3+81x^4))`
+
+The canonical program, it is in `Seq.B000.C015`.
 -/
-
-namespace A081895.P8906752910806719143
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -6, 12, -8] [1, -12, 54, -108, 81] n
-
-end
-
-end A081895.P8906752910806719143
 
 namespace A081895
 
@@ -10163,20 +10240,51 @@ namespace A081895
 def P8906752910806719143.Spec : Prop :=
   ∀ n, P8906752910806719143.a n = A081895 n
 
+theorem P8906752910806719143.correct : P8906752910806719143.Spec := by
+  intro n
+  simp only [A081895]
+
 end A081895
 
 /-! ## A081895.P15864551204590026820
 
 `3^n*(n^3+24*n²+137*n+162)/162`
-
-The canonical program, it is in `Seq.B000.C015`.
 -/
+
+namespace A081895.P15864551204590026820
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (3 ^ n * (n ^ 3 + 24 * n ^ 2 + 137 * n + 162) : ℚ) / 162
+
+end
+
+end A081895.P15864551204590026820
 
 namespace A081895
 
 /-- `3^n*(n^3+24*n²+137*n+162)/162` -/
 def P15864551204590026820.Spec : Prop :=
   ∀ n, P15864551204590026820.a n = (A081895 n : ℚ)
+
+theorem P15864551204590026820.correct : P15864551204590026820.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A081895, Nat.add_sub_cancel, A081895.P15864551204590026820.a, A081895.P8906752910806719143.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 4 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 4) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A081895
 
@@ -10232,7 +10340,7 @@ end A081895
 /-!
 # A081896: Third binomial transform of binomial(n+3, 3).
 
-The programs for A081896, the canonical program `A081896.P12839676594086095488` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081896 has offset 0).
+The programs for A081896, the canonical program `A081896.P969118991816542252` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081896 has offset 0).
 
 The definition of A081896 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10240,17 +10348,9 @@ The definition of A081896 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A081896.P969118991816542252
 
 `ogf((1-9x+27x^2-27x^3)/(1-16x+96x^2-256x^3+256x^4))`
+
+The canonical program, it is in `Seq.B000.C015`.
 -/
-
-namespace A081896.P969118991816542252
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -9, 27, -27] [1, -16, 96, -256, 256] n
-
-end
-
-end A081896.P969118991816542252
 
 namespace A081896
 
@@ -10258,20 +10358,51 @@ namespace A081896
 def P969118991816542252.Spec : Prop :=
   ∀ n, P969118991816542252.a n = A081896 n
 
+theorem P969118991816542252.correct : P969118991816542252.Spec := by
+  intro n
+  simp only [A081896]
+
 end A081896
 
 /-! ## A081896.P12839676594086095488
 
 `4^n*(n^3+33*n²+254*n+384)/384`
-
-The canonical program, it is in `Seq.B000.C015`.
 -/
+
+namespace A081896.P12839676594086095488
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (4 ^ n * (n ^ 3 + 33 * n ^ 2 + 254 * n + 384) : ℚ) / 384
+
+end
+
+end A081896.P12839676594086095488
 
 namespace A081896
 
 /-- `4^n*(n^3+33*n²+254*n+384)/384` -/
 def P12839676594086095488.Spec : Prop :=
   ∀ n, P12839676594086095488.a n = (A081896 n : ℚ)
+
+theorem P12839676594086095488.correct : P12839676594086095488.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A081896, Nat.add_sub_cancel, A081896.P12839676594086095488.a, A081896.P969118991816542252.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 4 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 4) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A081896
 
@@ -10330,7 +10461,7 @@ end A081896
 /-!
 # A081897: Fourth binomial transform of binomial(n+3, 3).
 
-The programs for A081897, the canonical program `A081897.P15015591819436053071` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081897 has offset 0).
+The programs for A081897, the canonical program `A081897.P3768825147406189092` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A081897 has offset 0).
 
 The definition of A081897 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10338,17 +10469,9 @@ The definition of A081897 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A081897.P3768825147406189092
 
 `ogf((1-12x+48x^2-64x^3)/(1-20x+150x^2-500x^3+625x^4))`
+
+The canonical program, it is in `Seq.B000.C015`.
 -/
-
-namespace A081897.P3768825147406189092
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -12, 48, -64] [1, -20, 150, -500, 625] n
-
-end
-
-end A081897.P3768825147406189092
 
 namespace A081897
 
@@ -10356,20 +10479,51 @@ namespace A081897
 def P3768825147406189092.Spec : Prop :=
   ∀ n, P3768825147406189092.a n = A081897 n
 
+theorem P3768825147406189092.correct : P3768825147406189092.Spec := by
+  intro n
+  simp only [A081897]
+
 end A081897
 
 /-! ## A081897.P15015591819436053071
 
 `5^n*(n^3+42*n²+407*n+750)/750`
-
-The canonical program, it is in `Seq.B000.C015`.
 -/
+
+namespace A081897.P15015591819436053071
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (5 ^ n * (n ^ 3 + 42 * n ^ 2 + 407 * n + 750) : ℚ) / 750
+
+end
+
+end A081897.P15015591819436053071
 
 namespace A081897
 
 /-- `5^n*(n^3+42*n²+407*n+750)/750` -/
 def P15015591819436053071.Spec : Prop :=
   ∀ n, P15015591819436053071.a n = (A081897 n : ℚ)
+
+theorem P15015591819436053071.correct : P15015591819436053071.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A081897, Nat.add_sub_cancel, A081897.P15015591819436053071.a, A081897.P3768825147406189092.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 4 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 4) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A081897
 

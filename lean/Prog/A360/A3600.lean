@@ -1797,7 +1797,7 @@ end A360014
 
 The programs for A360015, the canonical program `A360015.P4956619652624513437` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A360015 has offset 1).
 
-The definition of A360015 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A360015 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A360013, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A360015.P13620436743006849069

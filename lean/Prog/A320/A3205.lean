@@ -2663,7 +2663,7 @@ end A320526
 /-!
 # A320527: Number of chiral pairs of color patterns (set partitions) in a row of length n using exactly 4 colors (subsets).
 
-The programs for A320527, the canonical program `A320527.P1973516301187565761` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A320527 has offset 1).
+The programs for A320527, the canonical program `A320527.P1973516301187565761` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A320527 has offset 1).
 
 The definition of A320527 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A304974, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -2672,7 +2672,7 @@ The definition of A320527 is `conditional`: the Lean definition is an OEIS formu
 
 `A056328(n+1)-A304974(n+1)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A320527
@@ -2739,7 +2739,7 @@ end A320527
 /-!
 # A320528: Number of chiral pairs of color patterns (set partitions) in a row of length n using exactly 5 colors (subsets).
 
-The programs for A320528, the canonical program `A320528.P16363146703979691685` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A320528 has offset 1).
+The programs for A320528, the canonical program `A320528.P16363146703979691685` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A320528 has offset 1).
 
 The definition of A320528 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A304975, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -2748,7 +2748,7 @@ The definition of A320528 is `conditional`: the Lean definition is an OEIS formu
 
 `A056329(n+1)-A304975(n+1)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A320528

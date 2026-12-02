@@ -5503,7 +5503,7 @@ end A194951.P15231370611250152127
 /-!
 # A194952: Number of Hamiltonian cycles in C_3 X C_n.
 
-The programs for A194952, the canonical program `A194952.P9470516091872302097` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194952 has offset 3).
+The programs for A194952, the canonical program `A194952.P8441329936833487859` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194952 has offset 3).
 
 The definition of A194952 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5511,9 +5511,17 @@ The definition of A194952 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A194952.P9470516091872302097
 
 `3^(n+3)+3/4*(n+3)*2^(n+3)+(2^(n+3)-(-2)^(n+3))/2+(-1)^(n+3)-4`
-
-The canonical program, it is in `Seq.B000.C033`.
 -/
+
+namespace A194952.P9470516091872302097
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (3 ^ (n + 3) : ℚ) + (3 : ℚ) / 4 * (n + 3 : ℚ) * (2 ^ (n + 3) : ℚ) + ((2 ^ (n + 3) : ℤ) - (-2) ^ (n + 3) : ℚ) / 2 + ((-1) ^ (n + 3) : ℚ) - 4
+
+end
+
+end A194952.P9470516091872302097
 
 namespace A194952
 
@@ -5521,28 +5529,43 @@ namespace A194952
 def P9470516091872302097.Spec : Prop :=
   ∀ n, P9470516091872302097.a n = (A194952 (n + 3) : ℚ)
 
+theorem P9470516091872302097.correct : P9470516091872302097.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A194952, Nat.add_sub_cancel, A194952.P9470516091872302097.a, A194952.P8441329936833487859.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 6 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 6) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 6 - 1 = m + 5 by omega, show m + 6 - 2 = m + 4 by omega, show m + 6 - 3 = m + 3 by omega, show m + 6 - 4 = m + 2 by omega, show m + 6 - 5 = m + 1 by omega, show m + 6 - 6 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (ring_nf; omega) | linarith
+
 end A194952
 
 /-! ## A194952.P8441329936833487859
 
 `ogf((48-114x-192x^2+390x^3+204x^4-288x^5)/(1-5x+x^2+25x^3-26x^4-20x^5+24x^6))`
+
+The canonical program, it is in `Seq.B000.C033`.
 -/
-
-namespace A194952.P8441329936833487859
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [48, -114, -192, 390, 204, -288] [1, -5, 1, 25, -26, -20, 24] n
-
-end
-
-end A194952.P8441329936833487859
 
 namespace A194952
 
 /-- `ogf((48-114x-192x^2+390x^3+204x^4-288x^5)/(1-5x+x^2+25x^3-26x^4-20x^5+24x^6))` -/
 def P8441329936833487859.Spec : Prop :=
   ∀ n, P8441329936833487859.a n = A194952 (n + 3)
+
+theorem P8441329936833487859.correct : P8441329936833487859.Spec := by
+  intro n
+  simp only [A194952, Nat.add_sub_cancel]
 
 end A194952
 
@@ -6501,6 +6524,27 @@ namespace A194960
 /-- `ogf((1+x+x^2-2x^3)/(1-x-x^3+x^4))` -/
 def P276686667172918813.Spec : Prop :=
   ∀ n, P276686667172918813.a n = A194960 (n + 1)
+
+theorem P276686667172918813.correct : P276686667172918813.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A194960, Nat.add_sub_cancel, A194960.P276686667172918813.a, A194960.P13491412766380158050.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 4 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 4) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      try norm_cast
+      try push_cast
+      first | omega | (obtain ⟨k, rfl | rfl | rfl⟩ : ∃ k, m = 3 * k ∨ m = 3 * k + 1 ∨ m = 3 * k + 2 := ⟨m / 3, by omega⟩ <;> push_cast <;> ring_nf <;> omega)
 
 end A194960
 

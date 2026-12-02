@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -77,6 +78,10 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A202600: Number of (n+2)X9 binary arrays avoiding patterns 001 and 000 in rows and columns.
@@ -2198,6 +2203,25 @@ namespace A202640
 def P15713896661539155593.Spec : Prop :=
   ∀ n, P15713896661539155593.a n = A202640 (n + 1)
 
+theorem P15713896661539155593.correct : P15713896661539155593.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A202640, Nat.add_sub_cancel, A202640.P15713896661539155593.a, A202640.P18181575265768707320.a, A204192, A204192.P15030479954192927644.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try norm_num
+    | m + 9 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 9) [66, 40, -80, -96, 8, 118, -4, -62, 8] [1, -2, -3, 1, 5, 2, -5, -1, 2] [1] [1, -2, -3, 1, 5, 2, -5, -1, 2] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 9 - 1 = m + 8 by omega, show m + 9 - 2 = m + 7 by omega, show m + 9 - 3 = m + 6 by omega, show m + 9 - 4 = m + 5 by omega, show m + 9 - 5 = m + 4 by omega, show m + 9 - 6 = m + 3 by omega, show m + 9 - 7 = m + 2 by omega, show m + 9 - 8 = m + 1 by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd, show m + 4 - 1 = m + 3 by omega, show m + 5 - 1 = m + 4 by omega, show m + 6 - 1 = m + 5 by omega, show m + 7 - 1 = m + 6 by omega, show m + 8 - 1 = m + 7 by omega, show m + 9 - 1 = m + 8 by omega, show m + 10 - 1 = m + 9 by omega, show m + 11 - 1 = m + 10 by omega, show m + 12 - 1 = m + 11 by omega]
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 11) [3, 12, -12, -31, -7, 48, 25, -34, -14, 5, 4] [1, -2, -3, 1, 5, 2, -5, -1, 2] [1] [1, -2, -3, 1, 5, 2, -5, -1, 2] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 11 - 1 = m + 10 by omega, show m + 11 - 2 = m + 9 by omega, show m + 11 - 3 = m + 8 by omega, show m + 11 - 4 = m + 7 by omega, show m + 11 - 5 = m + 6 by omega, show m + 11 - 6 = m + 5 by omega, show m + 11 - 7 = m + 4 by omega, show m + 11 - 8 = m + 3 by omega]
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
+
 end A202640
 
 /-! ## A202640.P13474643089079478846
@@ -2676,7 +2700,7 @@ end A202652.P2159874383859900332
 /-!
 # A202654: Number of ways to place 3 nonattacking semi-queens on an n X n board.
 
-The programs for A202654, the canonical program `A202654.P8314580786660715639` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202654 has offset 1).
+The programs for A202654, the canonical program `A202654.P7715410885947764305` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202654 has offset 1).
 
 The definition of A202654 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2684,17 +2708,9 @@ The definition of A202654 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A202654.P7715410885947764305
 
 `ogf((3x^2+31x^3+69x^4+17x^5)/(1-7x+21x^2-35x^3+35x^4-21x^5+7x^6-x^7))`
+
+The canonical program, it is in `Seq.B000.C034`.
 -/
-
-namespace A202654.P7715410885947764305
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 3, 31, 69, 17] [1, -7, 21, -35, 35, -21, 7, -1] n
-
-end
-
-end A202654.P7715410885947764305
 
 namespace A202654
 
@@ -2702,20 +2718,51 @@ namespace A202654
 def P7715410885947764305.Spec : Prop :=
   ∀ n, P7715410885947764305.a n = A202654 (n + 1)
 
+theorem P7715410885947764305.correct : P7715410885947764305.Spec := by
+  intro n
+  simp only [A202654, Nat.add_sub_cancel]
+
 end A202654
 
 /-! ## A202654.P8314580786660715639
 
 `1/6*(n-1)*n*(n+1)*((n+1)^3-5*(n+1)²+8*(n+1)-3)`
-
-The canonical program, it is in `Seq.B000.C034`.
 -/
+
+namespace A202654.P8314580786660715639
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 6 * ((n : ℤ) - 1 : ℚ) * (n : ℚ) * (n + 1 : ℚ) * (((n + 1) ^ 3 : ℤ) - (5 * (n + 1) ^ 2 : ℤ) + (8 * (n + 1) : ℤ) - 3 : ℚ)
+
+end
+
+end A202654.P8314580786660715639
 
 namespace A202654
 
 /-- `1/6*(n-1)*n*(n+1)*((n+1)^3-5*(n+1)²+8*(n+1)-3)` -/
 def P8314580786660715639.Spec : Prop :=
   ∀ n, P8314580786660715639.a n = (A202654 (n + 1) : ℚ)
+
+theorem P8314580786660715639.correct : P8314580786660715639.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A202654, Nat.add_sub_cancel, A202654.P8314580786660715639.a, A202654.P7715410885947764305.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 7 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 7) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 7 - 1 = m + 6 by omega, show m + 7 - 2 = m + 5 by omega, show m + 7 - 3 = m + 4 by omega, show m + 7 - 4 = m + 3 by omega, show m + 7 - 5 = m + 2 by omega, show m + 7 - 6 = m + 1 by omega, show m + 7 - 7 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A202654
 

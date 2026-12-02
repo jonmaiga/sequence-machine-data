@@ -41,7 +41,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -2012,7 +2011,7 @@ end A283025
 /-!
 # A283026: Number of inequivalent 4 X 4 matrices with entries in {1,2,3,..,n} up to row permutations.
 
-The programs for A283026, the canonical program `A283026.P7287364182722236223` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283026 has offset 0).
+The programs for A283026, the canonical program `A283026.P7627462007280792103` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283026 has offset 0).
 
 The definition of A283026 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2020,9 +2019,17 @@ The definition of A283026 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A283026.P7287364182722236223
 
 `n^4*(n^4+1)*(n^4+2)*(n^4+3)/24`
-
-The canonical program, it is in `Seq.B000.C043`.
 -/
+
+namespace A283026.P7287364182722236223
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n ^ 4 * (n ^ 4 + 1) * (n ^ 4 + 2) * (n ^ 4 + 3) : ℚ) / 24
+
+end
+
+end A283026.P7287364182722236223
 
 namespace A283026
 
@@ -2030,28 +2037,30 @@ namespace A283026
 def P7287364182722236223.Spec : Prop :=
   ∀ n, P7287364182722236223.a n = (A283026 n : ℚ)
 
+theorem P7287364182722236223.correct : P7287364182722236223.Spec := by
+  intro n
+  simp only [A283026, Nat.add_sub_cancel, A283026.P7287364182722236223.a, A283026.P7627462007280792103.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A283026
 
 /-! ## A283026.P7627462007280792103
 
 `C(n^4+3, 4)`
+
+The canonical program, it is in `Seq.B000.C043`.
 -/
-
-namespace A283026.P7627462007280792103
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (n ^ 4 + 3) 4
-
-end
-
-end A283026.P7627462007280792103
 
 namespace A283026
 
 /-- `C(n^4+3, 4)` -/
 def P7627462007280792103.Spec : Prop :=
   ∀ n, (P7627462007280792103.a n : ℤ) = A283026 n
+
+theorem P7627462007280792103.correct : P7627462007280792103.Spec := by
+  intro n
+  simp only [A283026]
 
 end A283026
 
@@ -2124,6 +2133,12 @@ namespace A283026
 /-- `A000332(3+n^4)` -/
 def P2029527857291020898.Spec : Prop :=
   ∀ n, P2029527857291020898.a n = A283026 n
+
+theorem P2029527857291020898.correct : P2029527857291020898.Spec := by
+  intro n
+  simp only [A283026, Nat.add_sub_cancel, A283026.P2029527857291020898.a, A283026.P7627462007280792103.a, A000332, A000332.P5946310388023661265.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A283026
 
@@ -2199,7 +2214,7 @@ end A283027
 /-!
 # A283028: Number of inequivalent 4 X 4 matrices with entries in {1,2,3,...,n} up to vertical and horizontal reflections.
 
-The programs for A283028, the canonical program `A283028.P1006658599174693810` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283028 has offset 0).
+The programs for A283028, the canonical program `A283028.P10082617062179445545` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283028 has offset 0).
 
 The definition of A283028 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2207,15 +2222,29 @@ The definition of A283028 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A283028.P1006658599174693810
 
 `n^8*(n^8+3)/4`
-
-The canonical program, it is in `Seq.B000.C043`.
 -/
+
+namespace A283028.P1006658599174693810
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n ^ 8 * (n ^ 8 + 3) : ℚ) / 4
+
+end
+
+end A283028.P1006658599174693810
 
 namespace A283028
 
 /-- `n^8*(n^8+3)/4` -/
 def P1006658599174693810.Spec : Prop :=
   ∀ n, P1006658599174693810.a n = (A283028 n : ℚ)
+
+theorem P1006658599174693810.correct : P1006658599174693810.Spec := by
+  intro n
+  simp only [A283028, Nat.add_sub_cancel, A283028.P1006658599174693810.a, A283028.P10082617062179445545.a, A170776, A170776.P2388367728873886468.a, A168661, A168661.P5734689562907993861.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A283028
 
@@ -2245,23 +2274,19 @@ end A283028
 /-! ## A283028.P10082617062179445545
 
 `A170776(n)+C(n^4, 2)²`
+
+The canonical program, it is in `Seq.B002.C006`.
 -/
-
-namespace A283028.P10082617062179445545
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A170776 n + (Nat.choose (n ^ 4) 2 ^ 2 : ℤ)
-
-end
-
-end A283028.P10082617062179445545
 
 namespace A283028
 
 /-- `A170776(n)+C(n^4, 2)²` -/
 def P10082617062179445545.Spec : Prop :=
   ∀ n, P10082617062179445545.a n = A283028 n
+
+theorem P10082617062179445545.correct : P10082617062179445545.Spec := by
+  intro n
+  simp only [A283028]
 
 end A283028
 
@@ -2291,7 +2316,7 @@ end A283028
 /-!
 # A283029: Number of inequivalent 5 X 5 matrices with entries in {1,2,3,..,n} when a matrix and its transpose are considered equivalent.
 
-The programs for A283029, the canonical program `A283029.P11719763272757902097` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283029 has offset 0).
+The programs for A283029, the canonical program `A283029.P10257728932474541272` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283029 has offset 0).
 
 The definition of A283029 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2299,9 +2324,17 @@ The definition of A283029 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A283029.P11719763272757902097
 
 `n^15*(n²+1)*(n^8-n^6+n^4-n²+1)/2`
-
-The canonical program, it is in `Seq.B000.C043`.
 -/
+
+namespace A283029.P11719763272757902097
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n ^ 15 * (n ^ 2 + 1) : ℤ) * ((n ^ 8 : ℤ) - (n ^ 6 : ℤ) + (n ^ 4 : ℤ) - (n ^ 2 : ℤ) + 1) : ℚ) / 2
+
+end
+
+end A283029.P11719763272757902097
 
 namespace A283029
 
@@ -2309,28 +2342,30 @@ namespace A283029
 def P11719763272757902097.Spec : Prop :=
   ∀ n, P11719763272757902097.a n = (A283029 n : ℚ)
 
+theorem P11719763272757902097.correct : P11719763272757902097.Spec := by
+  intro n
+  simp only [A283029, Nat.add_sub_cancel, A283029.P11719763272757902097.a, A283029.P10257728932474541272.a, A168662, A168662.P4591514900547951903.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A283029
 
 /-! ## A283029.P10257728932474541272
 
 `n*A168662(n²)`
+
+The canonical program, it is in `Seq.B001.C011`.
 -/
-
-namespace A283029.P10257728932474541272
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) * A168662 (n ^ 2)
-
-end
-
-end A283029.P10257728932474541272
 
 namespace A283029
 
 /-- `n*A168662(n²)` -/
 def P10257728932474541272.Spec : Prop :=
   ∀ n, P10257728932474541272.a n = A283029 n
+
+theorem P10257728932474541272.correct : P10257728932474541272.Spec := by
+  intro n
+  simp only [A283029]
 
 end A283029
 
@@ -2360,7 +2395,7 @@ end A283029
 /-!
 # A283030: Number of inequivalent 5 X 5 matrices with entries in {1,2,3,...,n} up to row permutations.
 
-The programs for A283030, the canonical program `A283030.P7252568780871920582` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283030 has offset 0).
+The programs for A283030, the canonical program `A283030.P13710412526622933473` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283030 has offset 0).
 
 The definition of A283030 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2368,9 +2403,17 @@ The definition of A283030 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A283030.P7252568780871920582
 
 `n^5*(n^20+10*n^15+35*n^10+50*n^5+24)/120`
-
-The canonical program, it is in `Seq.B000.C043`.
 -/
+
+namespace A283030.P7252568780871920582
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n ^ 5 * (n ^ 20 + 10 * n ^ 15 + 35 * n ^ 10 + 50 * n ^ 5 + 24) : ℚ) / 120
+
+end
+
+end A283030.P7252568780871920582
 
 namespace A283030
 
@@ -2378,28 +2421,30 @@ namespace A283030
 def P7252568780871920582.Spec : Prop :=
   ∀ n, P7252568780871920582.a n = (A283030 n : ℚ)
 
+theorem P7252568780871920582.correct : P7252568780871920582.Spec := by
+  intro n
+  simp only [A283030, Nat.add_sub_cancel, A283030.P7252568780871920582.a, A283030.P13710412526622933473.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A283030
 
 /-! ## A283030.P13710412526622933473
 
 `C(n^5+4, 5)`
+
+The canonical program, it is in `Seq.B000.C043`.
 -/
-
-namespace A283030.P13710412526622933473
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (n ^ 5 + 4) 5
-
-end
-
-end A283030.P13710412526622933473
 
 namespace A283030
 
 /-- `C(n^5+4, 5)` -/
 def P13710412526622933473.Spec : Prop :=
   ∀ n, (P13710412526622933473.a n : ℤ) = A283030 n
+
+theorem P13710412526622933473.correct : P13710412526622933473.Spec := by
+  intro n
+  simp only [A283030]
 
 end A283030
 
@@ -5100,6 +5145,25 @@ namespace A283070
 /-- `ogf((4-10x)/(1-5x+4x^2))` -/
 def P16430563911403179403.Spec : Prop :=
   ∀ n, P16430563911403179403.a n = A283070 n
+
+theorem P16430563911403179403.correct : P16430563911403179403.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A283070, Nat.add_sub_cancel, A283070.P16430563911403179403.a, A283070.P730277057158743359.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 2 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 2) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A283070
 

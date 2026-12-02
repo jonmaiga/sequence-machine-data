@@ -161,6 +161,25 @@ namespace A054000
 def P7091383551726891735.Spec : Prop :=
   ∀ n, P7091383551726891735.a n = A054000 (n + 1)
 
+theorem P7091383551726891735.correct : P7091383551726891735.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A054000, Nat.add_sub_cancel, A054000.P7091383551726891735.a, A054000.P17308049870375270601.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+
 end A054000
 
 /-! ## A054000.P16109967772034346802
@@ -5886,7 +5905,7 @@ end A054025
 /-!
 # A054026: a(n) is the number of sets of natural numbers [a,b,c,d,e] that can be produced with the numbers [0..n] such that the values of all the distinct parenthesized expressions of a-b-c-d-e are different.
 
-The programs for A054026, the canonical program `A054026.P17397020349350568082` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054026 has offset 0).
+The programs for A054026, the canonical program `A054026.P9629899020232396301` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054026 has offset 0).
 
 The definition of A054026 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5894,17 +5913,9 @@ The definition of A054026 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A054026.P9629899020232396301
 
 `ogf((300x^4+396x^5+228x^6+36x^7)/(1-3x+8x^3-6x^4-6x^5+8x^6-3x^8+x^9))`
+
+The canonical program, it is in `Seq.B000.C011`.
 -/
-
-namespace A054026.P9629899020232396301
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 0, 300, 396, 228, 36] [1, -3, 0, 8, -6, -6, 8, 0, -3, 1] n
-
-end
-
-end A054026.P9629899020232396301
 
 namespace A054026
 
@@ -5912,20 +5923,51 @@ namespace A054026
 def P9629899020232396301.Spec : Prop :=
   ∀ n, P9629899020232396301.a n = A054026 n
 
+theorem P9629899020232396301.correct : P9629899020232396301.Spec := by
+  intro n
+  simp only [A054026]
+
 end A054026
 
 /-! ## A054026.P17397020349350568082
 
 `(1+n)²*(3*(-1)^n+4*n^3-18*n²+20*n-3)/4`
-
-The canonical program, it is in `Seq.B000.C011`.
 -/
+
+namespace A054026.P17397020349350568082
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((1 + n) ^ 2 : ℤ) * (3 * (-1) ^ n + (4 * n ^ 3 : ℤ) - (18 * n ^ 2 : ℤ) + (20 * n : ℤ) - 3) : ℚ) / 4
+
+end
+
+end A054026.P17397020349350568082
 
 namespace A054026
 
 /-- `(1+n)²*(3*(-1)^n+4*n^3-18*n²+20*n-3)/4` -/
 def P17397020349350568082.Spec : Prop :=
   ∀ n, P17397020349350568082.a n = (A054026 n : ℚ)
+
+theorem P17397020349350568082.correct : P17397020349350568082.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A054026, Nat.add_sub_cancel, A054026.P17397020349350568082.a, A054026.P9629899020232396301.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 9 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 9) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 9 - 1 = m + 8 by omega, show m + 9 - 2 = m + 7 by omega, show m + 9 - 3 = m + 6 by omega, show m + 9 - 4 = m + 5 by omega, show m + 9 - 5 = m + 4 by omega, show m + 9 - 6 = m + 3 by omega, show m + 9 - 7 = m + 2 by omega, show m + 9 - 8 = m + 1 by omega, show m + 9 - 9 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A054026
 

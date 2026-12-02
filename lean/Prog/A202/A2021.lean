@@ -3443,6 +3443,35 @@ namespace A202117
 def P10525521578008603661.Spec : Prop :=
   ∀ n, P10525521578008603661.a n = A202117 (n + 1)
 
+theorem P10525521578008603661.correct : P10525521578008603661.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A202117, Nat.add_sub_cancel, A202117.P10525521578008603661.a, A202117.P4364470595406915947.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 8 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 8) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 8 - 1 = m + 7 by omega, show m + 8 - 2 = m + 6 by omega, show m + 8 - 3 = m + 5 by omega, show m + 8 - 4 = m + 4 by omega]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 8 - 1 = m + 7 by omega, show m + 7 < m + 8 by omega, show m + 8 - 2 = m + 6 by omega, show m + 6 < m + 8 by omega, show m + 8 - 3 = m + 5 by omega, show m + 5 < m + 8 by omega, show m + 8 - 4 = m + 4 by omega, show m + 4 < m + 8 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 8) _ _ (by simp)]
+        simp only [show m + 8 - 1 = m + 7 by omega, show m + 7 < m + 8 by omega, show m + 8 - 2 = m + 6 by omega, show m + 6 < m + 8 by omega, show m + 8 - 3 = m + 5 by omega, show m + 5 < m + 8 by omega, show m + 8 - 4 = m + 4 by omega, show m + 4 < m + 8 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 8 - 1 = m + 7 by omega, show m + 8 - 2 = m + 6 by omega, show m + 8 - 3 = m + 5 by omega, show m + 8 - 4 = m + 4 by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+
 end A202117
 
 /-! ## A202117.P4364470595406915947
@@ -4867,6 +4896,25 @@ namespace A202141
 /-- `ogf((5-13x+34x^2)/(1-3x+3x^2-x^3))` -/
 def P14508307895874032747.Spec : Prop :=
   ∀ n, P14508307895874032747.a n = A202141 n
+
+theorem P14508307895874032747.correct : P14508307895874032747.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A202141, Nat.add_sub_cancel, A202141.P14508307895874032747.a, A202141.P12089517734856142885.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A202141
 
@@ -7830,6 +7878,35 @@ namespace A202195
 def P15973043140892101145.Spec : Prop :=
   ∀ n, P15973043140892101145.a n = A202195 (n + 1)
 
+theorem P15973043140892101145.correct : P15973043140892101145.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A202195, Nat.add_sub_cancel, A202195.P15973043140892101145.a, A202195.P11542650013915500857.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 4 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 4) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 3 = m + 1 by omega, show m + 1 < m + 4 by omega, show m + 4 - 4 = m by omega, show m < m + 4 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 4) _ _ (by simp)]
+        simp only [show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 3 = m + 1 by omega, show m + 1 < m + 4 by omega, show m + 4 - 4 = m by omega, show m < m + 4 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+
 end A202195
 
 /-! ## A202195.P11542650013915500857
@@ -8389,7 +8466,7 @@ end A202195
 /-!
 # A202196: Number of (n+2) X 4 binary arrays avoiding patterns 001 and 101 in rows and columns.
 
-The programs for A202196, the canonical program `A202196.P16132349134292012780` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202196 has offset 1).
+The programs for A202196, the canonical program `A202196.P7810994804285475320` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202196 has offset 1).
 
 The definition of A202196 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8397,17 +8474,9 @@ The definition of A202196 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A202196.P7810994804285475320
 
 `ogf((240-560x+600x^2-312x^3+64x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C034`.
 -/
-
-namespace A202196.P7810994804285475320
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [240, -560, 600, -312, 64] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A202196.P7810994804285475320
 
 namespace A202196
 
@@ -8415,20 +8484,51 @@ namespace A202196
 def P7810994804285475320.Spec : Prop :=
   ∀ n, P7810994804285475320.a n = A202196 (n + 1)
 
+theorem P7810994804285475320.correct : P7810994804285475320.Spec := by
+  intro n
+  simp only [A202196, Nat.add_sub_cancel]
+
 end A202196
 
 /-! ## A202196.P16132349134292012780
 
 `4*(n+5)*(n+4)*(n+3)²/3`
-
-The canonical program, it is in `Seq.B000.C034`.
 -/
+
+namespace A202196.P16132349134292012780
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (4 * (n + 5) * (n + 4) * (n + 3) ^ 2 : ℚ) / 3
+
+end
+
+end A202196.P16132349134292012780
 
 namespace A202196
 
 /-- `4*(n+5)*(n+4)*(n+3)²/3` -/
 def P16132349134292012780.Spec : Prop :=
   ∀ n, P16132349134292012780.a n = (A202196 (n + 1) : ℚ)
+
+theorem P16132349134292012780.correct : P16132349134292012780.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A202196, Nat.add_sub_cancel, A202196.P16132349134292012780.a, A202196.P7810994804285475320.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 5 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 5) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega, show m + 5 - 5 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A202196
 
@@ -8772,7 +8872,7 @@ end A202196
 /-!
 # A202197: Number of (n+2) X 5 binary arrays avoiding patterns 001 and 101 in rows and columns.
 
-The programs for A202197, the canonical program `A202197.P11282714500540730215` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202197 has offset 1).
+The programs for A202197, the canonical program `A202197.P10791236047166563724` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202197 has offset 1).
 
 The definition of A202197 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8780,9 +8880,17 @@ The definition of A202197 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A202197.P11282714500540730215
 
 `5*(n+6)*(n+5)*(n+4)*(n+3)²/12`
-
-The canonical program, it is in `Seq.B000.C034`.
 -/
+
+namespace A202197.P11282714500540730215
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (5 * (n + 6) * (n + 5) * (n + 4) * (n + 3) ^ 2 : ℚ) / 12
+
+end
+
+end A202197.P11282714500540730215
 
 namespace A202197
 
@@ -8790,28 +8898,30 @@ namespace A202197
 def P11282714500540730215.Spec : Prop :=
   ∀ n, P11282714500540730215.a n = (A202197 (n + 1) : ℚ)
 
+theorem P11282714500540730215.correct : P11282714500540730215.Spec := by
+  intro n
+  simp only [A202197, Nat.add_sub_cancel, A202197.P11282714500540730215.a, A202197.P10791236047166563724.a, A027800, A027800.P6346572312768476247.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A202197
 
 /-! ## A202197.P10791236047166563724
 
 `10*A027800(n+2)`
+
+The canonical program, it is in `Seq.B001.C009`.
 -/
-
-namespace A202197.P10791236047166563724
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  10 * A027800 (n + 2)
-
-end
-
-end A202197.P10791236047166563724
 
 namespace A202197
 
 /-- `10*A027800(n+2)` -/
 def P10791236047166563724.Spec : Prop :=
   ∀ n, P10791236047166563724.a n = A202197 (n + 1)
+
+theorem P10791236047166563724.correct : P10791236047166563724.Spec := by
+  intro n
+  simp only [A202197, Nat.add_sub_cancel]
 
 end A202197
 
@@ -8862,6 +8972,12 @@ namespace A202197
 def P11385977956997797475.Spec : Prop :=
   ∀ n, P11385977956997797475.a n = A202197 (n + 1)
 
+theorem P11385977956997797475.correct : P11385977956997797475.Spec := by
+  intro n
+  simp only [A202197, Nat.add_sub_cancel, A202197.P11385977956997797475.a, A202197.P10791236047166563724.a, A027800, A027800.P6346572312768476247.a, A154286, A154286.P11538623933304528328.a, A000332, A000332.P5946310388023661265.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A202197
 
 /-! ## A202197.P1016243022432042014
@@ -8884,6 +9000,12 @@ namespace A202197
 /-- `A005843(n+3)*A154286(n+2)` -/
 def P1016243022432042014.Spec : Prop :=
   ∀ n, P1016243022432042014.a n = A202197 (n + 1)
+
+theorem P1016243022432042014.correct : P1016243022432042014.Spec := by
+  intro n
+  simp only [A202197, Nat.add_sub_cancel, A202197.P1016243022432042014.a, A202197.P10791236047166563724.a, A005843, A005843.P3167286115683555970.a, A027800, A027800.P6346572312768476247.a, A154286, A154286.P11538623933304528328.a, A000332, A000332.P5946310388023661265.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A202197
 
@@ -8911,6 +9033,12 @@ namespace A202197
 def P7912165897362344497.Spec : Prop :=
   ∀ n, P7912165897362344497.a n = A202197 (n + 1)
 
+theorem P7912165897362344497.correct : P7912165897362344497.Spec := by
+  intro n
+  simp only [A202197, Nat.add_sub_cancel, A202197.P7912165897362344497.f1, A202197.P7912165897362344497.a, A202197.P10791236047166563724.a, A027800, A027800.P6346572312768476247.a, A266732, A266732.P1525120879752990614.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A202197
 
 /-! ## A202197.P11993347024417947819
@@ -8934,6 +9062,12 @@ namespace A202197
 def P11993347024417947819.Spec : Prop :=
   ∀ n, P11993347024417947819.a n = A202197 (n + 1)
 
+theorem P11993347024417947819.correct : P11993347024417947819.Spec := by
+  intro n
+  simp only [A202197, Nat.add_sub_cancel, A202197.P11993347024417947819.a, A202197.P10791236047166563724.a, A000096, A000096.P6925830517264718723.a, A027800, A027800.P6346572312768476247.a, A134481, A134481.P3195373075799668587.a, A000292, A000292.P18322089543142633594.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A202197
 
 /-! ## A202197.P8389900951921342657
@@ -8956,6 +9090,12 @@ namespace A202197
 /-- `10*(n+3)*A000332(n+6)` -/
 def P8389900951921342657.Spec : Prop :=
   ∀ n, P8389900951921342657.a n = A202197 (n + 1)
+
+theorem P8389900951921342657.correct : P8389900951921342657.Spec := by
+  intro n
+  simp only [A202197, Nat.add_sub_cancel, A202197.P8389900951921342657.a, A202197.P10791236047166563724.a, A000332, A000332.P5946310388023661265.a, A027800, A027800.P6346572312768476247.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A202197
 
@@ -9008,7 +9148,7 @@ end A202197
 /-!
 # A202198: Number of (n+2) X 6 binary arrays avoiding patterns 001 and 101 in rows and columns.
 
-The programs for A202198, the canonical program `A202198.P11906097394137282086` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202198 has offset 1).
+The programs for A202198, the canonical program `A202198.P17190488682123380629` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202198 has offset 1).
 
 The definition of A202198 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9016,9 +9156,17 @@ The definition of A202198 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A202198.P11906097394137282086
 
 `(n+7)*(n+6)*(n+5)*(n+4)*(n+3)²/10`
-
-The canonical program, it is in `Seq.B000.C034`.
 -/
+
+namespace A202198.P11906097394137282086
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n + 7) * (n + 6) * (n + 5) * (n + 4) * (n + 3) ^ 2 : ℚ) / 10
+
+end
+
+end A202198.P11906097394137282086
 
 namespace A202198
 
@@ -9026,28 +9174,30 @@ namespace A202198
 def P11906097394137282086.Spec : Prop :=
   ∀ n, P11906097394137282086.a n = (A202198 (n + 1) : ℚ)
 
+theorem P11906097394137282086.correct : P11906097394137282086.Spec := by
+  intro n
+  simp only [A202198, Nat.add_sub_cancel, A202198.P11906097394137282086.a, A202198.P17190488682123380629.a, A027810, A027810.P9915959440047895634.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A202198
 
 /-! ## A202198.P17190488682123380629
 
 `12*A027810(n+2)`
+
+The canonical program, it is in `Seq.B001.C009`.
 -/
-
-namespace A202198.P17190488682123380629
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  12 * A027810 (n + 2)
-
-end
-
-end A202198.P17190488682123380629
 
 namespace A202198
 
 /-- `12*A027810(n+2)` -/
 def P17190488682123380629.Spec : Prop :=
   ∀ n, P17190488682123380629.a n = A202198 (n + 1)
+
+theorem P17190488682123380629.correct : P17190488682123380629.Spec := by
+  intro n
+  simp only [A202198, Nat.add_sub_cancel]
 
 end A202198
 
@@ -9077,6 +9227,12 @@ namespace A202198
 /-- `Δ[Δ[12*A054487(n)]]` -/
 def P8726998969861539401.Spec : Prop :=
   ∀ n, P8726998969861539401.a n = A202198 (n + 1)
+
+theorem P8726998969861539401.correct : P8726998969861539401.Spec := by
+  intro n
+  simp only [A202198, Nat.add_sub_cancel, A202198.P8726998969861539401.f2, A202198.P8726998969861539401.f1, A202198.P8726998969861539401.a, A202198.P17190488682123380629.a, A027810, A027810.P9915959440047895634.a, A054487, A054487.P13476755437769856622.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A202198
 
@@ -9127,6 +9283,12 @@ namespace A202198
 def P6471265911140524953.Spec : Prop :=
   ∀ n, P6471265911140524953.a n = (A202198 (n + 1) : ℚ)
 
+theorem P6471265911140524953.correct : P6471265911140524953.Spec := by
+  intro n
+  simp only [A202198, Nat.add_sub_cancel, A202198.P6471265911140524953.a, A202198.P17190488682123380629.a, A027810, A027810.P9915959440047895634.a, A158874, A158874.P5308552197139117171.a, A000389, A000389.P15450220129395289428.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A202198
 
 /-! ## A202198.P11313676543662699427
@@ -9149,6 +9311,12 @@ namespace A202198
 /-- `A005843(n+3)*A253945(n+6)` -/
 def P11313676543662699427.Spec : Prop :=
   ∀ n, P11313676543662699427.a n = A202198 (n + 1)
+
+theorem P11313676543662699427.correct : P11313676543662699427.Spec := by
+  intro n
+  simp only [A202198, Nat.add_sub_cancel, A202198.P11313676543662699427.a, A202198.P17190488682123380629.a, A005843, A005843.P3167286115683555970.a, A027810, A027810.P9915959440047895634.a, A253945, A253945.P17970283316615102890.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A202198
 
@@ -9196,6 +9364,12 @@ namespace A202198
 def P5382780310918502067.Spec : Prop :=
   ∀ n, P5382780310918502067.a n = A202198 (n + 1)
 
+theorem P5382780310918502067.correct : P5382780310918502067.Spec := by
+  intro n
+  simp only [A202198, Nat.add_sub_cancel, A202198.P5382780310918502067.a, A202198.P17190488682123380629.a, A027810, A027810.P9915959440047895634.a, A253942, A253942.P11522209056307406865.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A202198
 
 /-! ## A202198.P7244224295665787295
@@ -9218,6 +9392,12 @@ namespace A202198
 /-- `A000389(n+7)*A008594(n+3)` -/
 def P7244224295665787295.Spec : Prop :=
   ∀ n, P7244224295665787295.a n = A202198 (n + 1)
+
+theorem P7244224295665787295.correct : P7244224295665787295.Spec := by
+  intro n
+  simp only [A202198, Nat.add_sub_cancel, A202198.P7244224295665787295.a, A202198.P17190488682123380629.a, A000389, A000389.P15450220129395289428.a, A008594, A008594.P9877215682521385096.a, A027810, A027810.P9915959440047895634.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A202198
 
@@ -9247,7 +9427,7 @@ end A202198
 /-!
 # A202199: Number of (n+2) X 7 binary arrays avoiding patterns 001 and 101 in rows and columns.
 
-The programs for A202199, the canonical program `A202199.P9375824708234968921` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202199 has offset 1).
+The programs for A202199, the canonical program `A202199.P10785434287540727926` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A202199 has offset 1).
 
 The definition of A202199 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9255,9 +9435,17 @@ The definition of A202199 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A202199.P9375824708234968921
 
 `7*(n+8)*(n+7)*(n+6)*(n+5)*(n+4)*(n+3)²/360`
-
-The canonical program, it is in `Seq.B000.C034`.
 -/
+
+namespace A202199.P9375824708234968921
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (7 * (n + 8) * (n + 7) * (n + 6) * (n + 5) * (n + 4) * (n + 3) ^ 2 : ℚ) / 360
+
+end
+
+end A202199.P9375824708234968921
 
 namespace A202199
 
@@ -9265,28 +9453,30 @@ namespace A202199
 def P9375824708234968921.Spec : Prop :=
   ∀ n, P9375824708234968921.a n = (A202199 (n + 1) : ℚ)
 
+theorem P9375824708234968921.correct : P9375824708234968921.Spec := by
+  intro n
+  simp only [A202199, Nat.add_sub_cancel, A202199.P9375824708234968921.a, A202199.P10785434287540727926.a, A027818, A027818.P2026887167249722118.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A202199
 
 /-! ## A202199.P10785434287540727926
 
 `14*A027818(n+2)`
+
+The canonical program, it is in `Seq.B001.C009`.
 -/
-
-namespace A202199.P10785434287540727926
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  14 * A027818 (n + 2)
-
-end
-
-end A202199.P10785434287540727926
 
 namespace A202199
 
 /-- `14*A027818(n+2)` -/
 def P10785434287540727926.Spec : Prop :=
   ∀ n, P10785434287540727926.a n = A202199 (n + 1)
+
+theorem P10785434287540727926.correct : P10785434287540727926.Spec := by
+  intro n
+  simp only [A202199, Nat.add_sub_cancel]
 
 end A202199
 

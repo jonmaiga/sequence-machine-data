@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -98,6 +99,10 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A307800: Binomial transform of least common multiple sequence (A003418), starting with a(1).
@@ -2603,7 +2608,7 @@ end A307848
 /-!
 # A307849: Number of ways to pay n dollars using Canadian coins, that is: nickels (5 cents), dimes (10 cents), quarters (25 cents), loonies (100 cents or $1 coins) and toonies ($2 coins).
 
-The programs for A307849, the canonical program `A307849.P4646658854026379784` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A307849 has offset 0).
+The programs for A307849, the canonical program `A307849.P15507288116476696868` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A307849 has offset 0).
 
 The definition of A307849 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2611,17 +2616,9 @@ The definition of A307849 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A307849.P15507288116476696868
 
 `ogf((1+26x+13x^2)/(1-4x+5x^2-5x^4+4x^5-x^6))`
+
+The canonical program, it is in `Seq.B000.C045`.
 -/
-
-namespace A307849.P15507288116476696868
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 26, 13] [1, -4, 5, 0, -5, 4, -1] n
-
-end
-
-end A307849.P15507288116476696868
 
 namespace A307849
 
@@ -2629,20 +2626,51 @@ namespace A307849
 def P15507288116476696868.Spec : Prop :=
   ∀ n, P15507288116476696868.a n = A307849 n
 
+theorem P15507288116476696868.correct : P15507288116476696868.Spec := by
+  intro n
+  simp only [A307849]
+
 end A307849
 
 /-! ## A307849.P4646658854026379784
 
 `(33-9*(-1)^n+224*n+298*n²+136*n^3+20*n^4)/24`
-
-The canonical program, it is in `Seq.B000.C045`.
 -/
+
+namespace A307849.P4646658854026379784
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (33 - 9 * (-1) ^ n + (224 * n : ℤ) + (298 * n ^ 2 : ℤ) + (136 * n ^ 3 : ℤ) + (20 * n ^ 4 : ℤ) : ℚ) / 24
+
+end
+
+end A307849.P4646658854026379784
 
 namespace A307849
 
 /-- `(33-9*(-1)^n+224*n+298*n²+136*n^3+20*n^4)/24` -/
 def P4646658854026379784.Spec : Prop :=
   ∀ n, P4646658854026379784.a n = (A307849 n : ℚ)
+
+theorem P4646658854026379784.correct : P4646658854026379784.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A307849, Nat.add_sub_cancel, A307849.P4646658854026379784.a, A307849.P15507288116476696868.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 6 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 6) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 6 - 1 = m + 5 by omega, show m + 6 - 2 = m + 4 by omega, show m + 6 - 3 = m + 3 by omega, show m + 6 - 4 = m + 2 by omega, show m + 6 - 5 = m + 1 by omega, show m + 6 - 6 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A307849
 

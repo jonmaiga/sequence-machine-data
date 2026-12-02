@@ -1,16 +1,16 @@
 # What the Lean project holds and proves: name, count.
 anchors	4083
-assumedProven	35106
-conditional	5739
-conjectured	34999
+assumedProven	35096
+conditional	5762
+conjectured	34974
 handWrittenProofs	0
 nameFormulas	29425
-nameFormulasProven	21522
+nameFormulasProven	21546
 programs	1841235
-proofAttempts	6105279
+proofAttempts	6110524
 sequences	99578
-tacticProofs	50794
+tacticProofs	79743
 translated	1797502
 undefined	245064
-verified	23734
-verifiedByNameFormula	19651
+verified	23746
+verifiedByNameFormula	19663

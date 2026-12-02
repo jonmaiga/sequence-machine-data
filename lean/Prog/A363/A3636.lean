@@ -197,7 +197,7 @@ end A363602.P12384391637972196227
 /-!
 # A363603: Expansion of e.g.f. (1/4)*(exp(x)-x-1)*(exp(x)-1)^2.
 
-The programs for A363603, the canonical program `A363603.P14586502665728925774` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363603 has offset 4).
+The programs for A363603, the canonical program `A363603.P15235474730841086301` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363603 has offset 4).
 
 The definition of A363603 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -205,17 +205,9 @@ The definition of A363603 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A363603.P15235474730841086301
 
 `ogf((3-7x+3x^2)/(1-9x+31x^2-51x^3+40x^4-12x^5))`
+
+The canonical program, it is in `Seq.B000.C049`.
 -/
-
-namespace A363603.P15235474730841086301
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [3, -7, 3] [1, -9, 31, -51, 40, -12] n
-
-end
-
-end A363603.P15235474730841086301
 
 namespace A363603
 
@@ -223,20 +215,51 @@ namespace A363603
 def P15235474730841086301.Spec : Prop :=
   ∀ n, P15235474730841086301.a n = A363603 (n + 4)
 
+theorem P15235474730841086301.correct : P15235474730841086301.Spec := by
+  intro n
+  simp only [A363603, Nat.add_sub_cancel]
+
 end A363603
 
 /-! ## A363603.P14586502665728925774
 
 `(3^(n+4)-3*(2^(n+4)-1))/4-(n+4)/2*(2^(n+2)-1)`
-
-The canonical program, it is in `Seq.B000.C049`.
 -/
+
+namespace A363603.P14586502665728925774
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((3 ^ (n + 4) : ℤ) - 3 * ((2 ^ (n + 4) : ℤ) - 1) : ℚ) / 4 - (n + 4 : ℚ) / 2 * ((2 ^ (n + 2) : ℤ) - 1 : ℚ)
+
+end
+
+end A363603.P14586502665728925774
 
 namespace A363603
 
 /-- `(3^(n+4)-3*(2^(n+4)-1))/4-(n+4)/2*(2^(n+2)-1)` -/
 def P14586502665728925774.Spec : Prop :=
   ∀ n, P14586502665728925774.a n = (A363603 (n + 4) : ℚ)
+
+theorem P14586502665728925774.correct : P14586502665728925774.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A363603, Nat.add_sub_cancel, A363603.P14586502665728925774.a, A363603.P15235474730841086301.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 | 4 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 5 =>
+      rw [SequenceMachineLib.ogf_eq_lags (n := m + 5) _ _ (by simp) (by simp)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega, show m + 5 - 5 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (ring_nf; omega) | linarith
 
 end A363603
 

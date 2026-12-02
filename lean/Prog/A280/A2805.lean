@@ -30,6 +30,7 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -5794,6 +5795,12 @@ namespace A280556
 /-- `2*A317483(n+2)` -/
 def P124193884701890402.Spec : Prop :=
   ∀ n, P124193884701890402.a n = A280556 n
+
+theorem P124193884701890402.correct : P124193884701890402.Spec := by
+  intro n
+  simp only [A280556, Nat.add_sub_cancel, A280556.P124193884701890402.a, A280556.P7886758185825160214.a, A317483, A317483.P7175087705036209346.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A280556
 

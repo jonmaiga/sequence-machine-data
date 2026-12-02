@@ -279,7 +279,7 @@ end A113501.P4966467912593958672
 /-!
 # A113502: A number n is included if at least one of its divisors > 1 is a triangular number (i.e., is of the form m(m+1)/2, m >= 2).
 
-The programs for A113502, the canonical program `A113502.P1834460873008757009` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A113502 has offset 1).
+The programs for A113502, the canonical program `A113502.P7450040534611455223` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A113502 has offset 1).
 
 The definition of A113502 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A088723, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -287,9 +287,17 @@ The definition of A113502 is `conditional`: the Lean definition is an OEIS formu
 /-! ## A113502.P1834460873008757009
 
 `A088723(n+1)/2`
-
-The canonical program, it is in `Seq.B005.C001`.
 -/
+
+namespace A113502.P1834460873008757009
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A088723 (n + 1) : ℚ) / 2
+
+end
+
+end A113502.P1834460873008757009
 
 namespace A113502
 
@@ -297,34 +305,30 @@ namespace A113502
 def P1834460873008757009.Spec : Prop :=
   ∀ n, P1834460873008757009.a n = (A113502 (n + 1) : ℚ)
 
+theorem P1834460873008757009.correct : P1834460873008757009.Spec := by
+  intro n
+  simp only [A113502, Nat.add_sub_cancel, A113502.P1834460873008757009.a, A113502.P7450040534611455223.f1, A113502.P7450040534611455223.f2, A113502.P7450040534611455223.a, A088723, A088723.P15091544922327729321.f1, A088723.P15091544922327729321.f2, A088723.P15091544922327729321.a, A325334, A325334.P3560407124782299478.a, A007862, A007862.P16467955003588601730.a, A129308, A129308.P17478066813720494724.f1, A129308.P17478066813720494724.a, A005369, A005369.P10796159359873341658.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf; (try simp (disch := positivity) only [Real.sq_sqrt, SequenceMachineLib.sqrt_pow_three, SequenceMachineLib.sqrt_pow_four, SequenceMachineLib.sqrt_pow_five, SequenceMachineLib.sqrt_pow_six]); (try ring_nf))
+
 end A113502
 
 /-! ## A113502.P7450040534611455223
 
 `lt[0, A325334(n)]`
+
+The canonical program, it is in `Seq.B004.C001`.
 -/
-
-namespace A113502.P7450040534611455223
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  0
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A325334 n
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n
-
-end
-
-end A113502.P7450040534611455223
 
 namespace A113502
 
 /-- `lt[0, A325334(n)]` -/
 def P7450040534611455223.Spec : Prop :=
   ∀ n, (P7450040534611455223.a n : ℤ) = A113502 (n + 1)
+
+theorem P7450040534611455223.correct : P7450040534611455223.Spec := by
+  intro n
+  simp only [A113502, Nat.add_sub_cancel]
 
 end A113502
 

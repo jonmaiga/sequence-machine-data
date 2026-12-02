@@ -4054,7 +4054,7 @@ end A244328
 /-!
 # A244329: a(n) = floor(antisigma(n) / sigma(n)) = floor(A024816(n) / A000203(n)).
 
-The programs for A244329, the canonical program `A244329.P12240149953231840397` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244329 has offset 1).
+The programs for A244329, the canonical program `A244329.P12240149953231840397` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244329 has offset 1).
 
 The definition of A244329 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4063,7 +4063,7 @@ The definition of A244329 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor(A024816(n+1)/A000203(n+1))`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A244329
@@ -4208,9 +4208,9 @@ def P16742479008943714138.Spec : Prop :=
 
 theorem P16742479008943714138.correct : P16742479008943714138.Spec := by
   intro n
-  simp only [A244329, Nat.add_sub_cancel, A244329.P16742479008943714138.f1, A244329.P16742479008943714138.a, A244329.P12240149953231840397.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A024816, A024816.P5963848523726637929.a, SequenceMachineLib.memo_apply]
+  simp only [A244329, Nat.add_sub_cancel, A244329.P16742479008943714138.f1, A244329.P16742479008943714138.a, A244329.P12240149953231840397.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A024816, A024816.P7425508905437877161.f1, A024816.P7425508905437877161.f2, A024816.P7425508905437877161.a, SequenceMachineLib.memo_apply]
   try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A244329
 
