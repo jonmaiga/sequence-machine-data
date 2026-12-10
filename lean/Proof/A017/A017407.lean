@@ -1,0 +1,12 @@
+import Prog.A017.A0174
+import Mathlib.Tactic
+
+open SequenceMachineLib
+
+namespace A017407
+
+theorem P4451111159706202305.correct : P4451111159706202305.Spec := by
+  intro n
+  first | rfl | simp [P4451111159706202305.a, A001015, A017407, A017407.P7633603463405550180.a, A001015.P16876498052081657174.a]
+
+end A017407
