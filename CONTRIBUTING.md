@@ -164,7 +164,7 @@ every proof again.
 ## Pull requests
 
 Change only files in `lean/Proof/`, and say how the proofs were made: by hand, or with which tools or models.
-Machine-drafted proofs are welcome. The checks above run on every pull request from a fork.
+Machine-drafted proofs are welcome. The checks above run on every pull request.
 
 We check every theorem again: it must prove its statement with no axioms but the three above. We merge with your
 commits kept, and your proof appears on the Lean page of its sequence with the next release.

@@ -1,8 +1,7 @@
 name: Proof checks
 
-# Quick checks of the proof files of a pull request from a fork, without Lean (.github/scripts/check_proofs.py): only
-# lean/Proof changes, allowed commands, the theorem names that the release finds, and that the programs they name
-# exist.
+# Quick checks of the proof files of a pull request, without Lean (.github/scripts/check_proofs.py): only lean/Proof
+# changes, allowed commands, the theorem names that the release finds, and that the programs they name exist.
 #
 # pull_request_target: the workflow and the script are the ones of main, a pull request cannot change its own checks.
 # The files of the pull request are only read as text from Git. Never check them out, build them or run them here:
@@ -20,8 +19,6 @@ concurrency:
 
 jobs:
   lint:
-    # Not for our own branches: a release changes all of lean/.
-    if: github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -52,4 +49,14 @@ jobs:
           echo "::error::No merge commit for this version of the pull request. Does it have conflicts with main?"
           exit 1
       - name: Check the proof files
-        run: python3 .github/scripts/check_proofs.py --base 'refs/pull/merge^1' --head refs/pull/merge
+        env:
+          OWN: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          # A pull request from a branch of this repository that changes more than proof files is a release, it
+          # changes all of lean/: not checked. One from a fork is always checked.
+          changed=$(git diff --name-only 'refs/pull/merge^1' refs/pull/merge)
+          if [ "$OWN" = true ] && grep -qv '^lean/Proof/' <<< "$changed"; then
+            echo "::notice::Not checked: a pull request of this repository that changes more than lean/Proof."
+            exit 0
+          fi
+          python3 .github/scripts/check_proofs.py --base 'refs/pull/merge^1' --head refs/pull/merge
