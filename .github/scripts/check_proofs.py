@@ -1,0 +1,798 @@
+#!/usr/bin/env python3
+"""Quick checks of the proof files of a pull request, without Lean: the rules of CONTRIBUTING.md that can be read
+from the text. Building the files and checking their axioms is a separate step.
+
+usage: check_proofs.py [--repo DIR] [--base REV] [--head REV] [FILE ...]
+
+Without FILEs it checks the files that --head (default HEAD) changes from --base (default HEAD^1). With FILEs it
+checks those files, e.g. before a commit.
+
+It looks up programs and sequences in lean/Prog and lean/Seq of --repo (default: the repository of the working
+directory), from the working tree or, when a file is not checked out, from --head.
+
+Under GitHub Actions it writes annotations and a summary ($GITHUB_STEP_SUMMARY). The exit code is 1 when there is an
+error.
+
+Compiling a Lean file can run code. The script reports the syntax it knows to do that, but a list of words is never
+complete: build a file that passed in a sandbox all the same.
+
+Three readers of a file must agree: Lean, this script, and the release, which finds the theorems with regular
+expressions (lean::findSpecProofs, findAnchors and namedPrograms in sequencedb). Where they could read a file
+differently, so that one sees code or a theorem that another does not, the file is rejected, e.g. for a `"` in a `«»`
+name or a command that does not start its line.
+"""
+
+import argparse
+import bisect
+import functools
+import os
+import re
+import subprocess
+import sys
+from dataclasses import dataclass, field
+
+# ---- Tables, printed by lean_tables.lean from the syntax of Lean and Mathlib. Paste its output here.
+
+# The words that start a command.
+COMMAND_WORDS = r"""
+abbrev add_aesop_rules alias assert_no_sorry assert_not_exists assert_not_imported attribute axiom binder_predicate
+builtin_cbv_simproc builtin_cbv_simproc_decl builtin_cbv_simproc_pattern% builtin_dsimproc builtin_dsimproc_decl
+builtin_grind_propagator builtin_initialize builtin_simproc builtin_simproc_decl builtin_simproc_pattern% cbv_simproc
+cbv_simproc_decl cbv_simproc_pattern% class coinductive compile_def% compile_inductive% declare_aesop_exception
+declare_aesop_rule_sets declare_bitwise_int_theorems declare_bitwise_uint_theorems declare_command_config_elab
+declare_command_config_elab_legacy declare_config_elab declare_config_elab_legacy declare_core_config_elab
+declare_int_theorems declare_simp_like_tactic declare_sint_simprocs declare_syntax_cat declare_term_config_elab
+declare_uint_simprocs declare_uint_theorems def def_eval_config_item def_wanted deprecate deprecated_module
+deprecated_syntax derive_eval_expr_instance_using_meta_eval deriving docs_to_verso dsimproc dsimproc_decl elab
+elab_rules elab_stx_quot end end_local_scope ensure_eval_expr_instance ensure_eval_term_expr_instances
+ensure_eval_term_instance erase_aesop_rules example export extend_docs gen_injective_theorems% grind_annotated
+grind_pattern grind_propagator guard_min_heartbeats import include inductive infix infixl infixr init_grind_norm
+init_quot initialize initialize_simps_projections initialize_simps_projections? insert_to_additive_translation
+insert_to_dual_translation instance instance_wanted irreducible_def lemma library_note local lrat_proof macro
+macro_rules meta mk_iff_of_inductive_prop mutual name_poly_vars name_power_vars namespace noncomputable nonrec
+norm_cast_add_elim notation notation3 omit opaque open partial postfix prefix private proof_wanted protected public
+recall recall? recommended_spelling register_builtin_option register_error_explanation register_grind_attr register_hint
+register_label_attr register_linter_set register_option register_simp_attr register_sym_dsimp register_sym_simp
+register_tactic_tag register_try?_tactic reset_grind_attrs% run_cmd run_elab run_meta scoped seal section
+set_library_suggestions set_option show_panel_widgets simproc simproc_decl simproc_pattern% structure sudo
+suppress_compilation syntax tactic_extension theorem theorem_wanted to_additive_name_hint to_dual_insert_cast
+to_dual_insert_cast_fun to_dual_name_hint unif_hint universe unlock_limits unsafe unseal unset_option
+unsuppress_compilation variable variable? variables whatsnew with_weak_namespace
+""".split()
+
+# Notations that end in the letters or digits of a name: Lean reads `≤max` as `≤m` and `ax`.
+GLUE_TOKENS = r"""
+<i <m <r =Q =QL [MOD [PMOD [SMOD [X]_ [ZMOD \displaymath \math d⁄dX |_ |_ₕ |_ₗ ~m ~r ×ℂ λ_ ⁻¹'o ₂F₁ ℕ∞ω ℚ≥0 ℝ≥0 →*o →*₀o
+→+*o →+o →CO →CP →C_c →Co →C₀ →bᵢ →g →o →qᵢ →r →ⁱL →ₐc →ₗc ↪g ↪o ↪r ∂L ∂R ∂𝔻 ∘L ∘SL ∣_ ∫⋯∫⁻_ ≃*o ≃+*o ≃+o ≃g ≃o ≃r ≤c ≤i
+≤m ≤r ≤s ≺i ≼i ⊕g ⊤_ ⊥_ ⋙q ⋙rq ⟫_ ⥤q ⥤rq 𝟙_ 𝟙rq 𝟭q 𝟭rq
+""".split()
+
+# Notations that end in `'`, no names.
+QUOTE_TOKENS = r"""
+#' #check' '' =' ×' Σ' Σₗ' ⁻¹' ∀' ∃' ∏' ∑' ∘' ⊕' ⊗' ⟧'
+""".split()
+
+# ---- Rules
+
+NOT_ALLOWED = 'A command that is not allowed, see "Allowed commands" in CONTRIBUTING.md'
+RUNS_CODE = 'Nothing that runs code, reads files or uses the network while Lean compiles the file'
+
+# The rule that a word breaks wherever it is: a word that starts a command, or one with a rule of its own. Many of
+# the latter are tactics and terms, no reserved words in Lean: a hypothesis of such a name needs another name.
+# `open` is allowed anywhere, also as `open ... in` in a proof. `scoped` comes after it, or before a command that is
+# reported itself.
+RULES = {word: NOT_ALLOWED for word in COMMAND_WORDS if word not in ('open', 'scoped')}
+RULES.update((word, rule) for rule, words in (
+    ('No `sorry` or `admit`', 'sorry admit stop sorryAx lcProof'),
+    ('No `axiom`', 'axiom'),
+    ('No `native_decide` (plain `decide` is fine)',
+     'native_decide native bv_decide ofReduceBool ofReduceNat trustCompiler'),
+    # The last four are the first part of a name, e.g. `IO.Process.run` or `open Lean`.
+    (RUNS_CODE, 'run_cmd run_elab run_meta run_tac run_tacq run_conv by_elab by_elabq eval% include_str idbg trace '
+                'success_if_fail_with_msg mk_rpc_widget% with_panel_widgets plausible polyrith '
+                'Lean IO System ProofWidgets'),
+    ('No macros or metaprograms', 'macro macro_rules syntax elab elab_rules declare_syntax_cat simproc dsimproc '
+                                  'simproc_decl dsimproc_decl initialize builtin_initialize'),
+    ('No instances', 'instance deriving'),
+    ('No attributes', 'attribute'),
+    ('No notation but `local notation`', 'infix infixl infixr prefix postfix notation3'),
+    ('No `unsafe`, `partial` or `opaque`', 'unsafe partial opaque'),
+    ('No `_root_`: write the theorem at the top level instead', '_root_'),
+) for word in words.split())
+
+# Command words that are allowed, but only where COMMAND below has them: at the start of a line.
+LINE_START_WORDS = {'import', 'theorem', 'lemma', 'def', 'abbrev', 'private', 'noncomputable', 'local', 'notation',
+                    'namespace', 'end'}
+
+# ---- Lean as text
+
+# The characters of a Lean name (isIdFirst and isIdRest in Init/Meta/Defs.lean): ASCII letters and `_`, Greek but
+# λ Π Σ, letter-like symbols such as ℕ and Latin letters with accents, then also digits, subscripts, ' ! and ?.
+# Python's \w is another set, e.g. it has λ.
+LETTER = (r'a-zA-Z_\u03b1-\u03ba\u03bc-\u03c9\u0391-\u039f\u03a1\u03a2\u03a4-\u03a9\u03ca-\u03fb\u1f00-\u1ffe'
+          r'\u2100-\u214f\U0001d49c-\U0001d59f\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017f')
+REST = LETTER + r"0-9'!?\u2080-\u2089\u2090-\u209c\u1d62-\u1d6a\u2c7c"
+NAME = f'[{LETTER}][{REST}]*(?:\\.[{LETTER}][{REST}]*)*'
+# A number ends where its digits end, `2sorry` is `2 sorry`.
+NUMBER = (r'0[bB](?:_*[01])+|0[oO](?:_*[0-7])+|0[xX](?:_*[0-9a-fA-F])+'
+          r'|[0-9](?:_*[0-9])*(?:\.[0-9](?:_*[0-9])*)?(?:[eE][+-]?[0-9](?:_*[0-9])*)?')
+
+
+def alternatives(tokens):
+    """A pattern for one of the tokens, the longest first."""
+    return '|'.join(re.escape(token) for token in sorted(tokens, key=len, reverse=True))
+
+
+# A `'` after a name is part of the name. Else Lean reads a character, and where there is none it stops and goes on
+# two characters later: that can be inside a comment of this script, or inside a name. So a `'` is only allowed
+# - in a character such as 'a', after a space, `(`, `,` or `[`: no notation ends in a `'` after one of these,
+# - in `xs[i]'h` of Lean itself,
+# - in a notation of QUOTE_TOKENS with QUOTE_AFTER after it: Lean has the notation only with the right import or
+#   `open`, without it the two characters are the space and the first one of a plain name, or a bracket.
+CHARACTER = r"(?<=[ \n(,\[])'(?:[^\\'\"\n]|\\[nt\\'])'"
+QUOTE_AFTER = re.compile(rf' (?:[({{⟨\[↑¬0-9]|([{LETTER}][{LETTER}0-9]*)(?![{REST}.]))')
+# The names of a text, in group 1. Numbers and characters are matched so that no name is found inside them. Group 2
+# is a notation of QUOTE_TOKENS, group 3 any other `'`.
+LEXEME = re.compile(f"({NAME})|{NUMBER}|\\]'|({alternatives(QUOTE_TOKENS)})|{CHARACTER}|(')")
+# A notation of GLUE_TOKENS, in group 1, with more characters of a name after it.
+GLUE = re.compile(f'({alternatives(GLUE_TOKENS)})[{REST}]+')
+
+# An allowed command at the start of a line: its keywords, and after them what the command needs.
+COMMAND = re.compile(rf'''
+    (?P<head> import (?= [ ]+ (?P<module>\S+) \s* $ )
+            | namespace (?= [ ]+ (?P<namespace>{NAME}) \s* $ )
+            | end (?= (?: [ ]+ (?P<end>{NAME}) )? \s* $ )
+            | (?: (?:private[ ]+)? (?:theorem|lemma) | private[ ]+ (?:noncomputable[ ]+)? (?:def|abbrev) )
+              (?= [ ]+ (?: (?P<declared>{NAME}) | \S ) )
+            | local[ ]+notation
+            | open
+            | set_option )
+    (?! [{REST}.] )''', re.X)
+# A line that continues a declaration may also start at the margin with one of these.
+CONTINUATION = re.compile(rf'(?:where|termination_by|decreasing_by)(?![{REST}.])|[|)\]}}⟩]')
+# `module` and `prelude` are words of the header of a file, later `module` is a tactic.
+HEADER_WORD = re.compile(rf'\s*(module|prelude)(?![{REST}.])')
+
+ALLOWED_IMPORT = re.compile(
+    r'(?:Mathlib(?:\.[\w.]+)?|Batteries(?:\.[\w.]+)?|SequenceMachineLib(?:\.[\w.]+)?|Seq\.[\w.]+'
+    r'|Prog\.A[0-9]{3}\.A[0-9]{4}|Proof\.A[0-9]{3}\.A[0-9]{6}|Proof\.Lib(?:\.[\w.]+)?)', re.A)
+SET_OPTION = re.compile(rf'set_option\s+maxHeartbeats\s+[1-9][0-9]*\s+in(?![{REST}.])')
+# A string may only be the symbol of a `local notation`: a name, symbols, or a name and then symbols. A symbol with
+# letters after other characters, a quote or the start or end of a comment would change how Lean reads the text after
+# it.
+NOTATION_SYMBOL = re.compile(rf' *(?=\S)(?!.*(?:--|/-|-/))(?:[{LETTER}][{REST}]*)?[^{REST}\s"\\`«»{{]* *')
+# Symbols that are not allowed anywhere, with their rule.
+SYMBOL_RULES = (
+    (re.compile(r'#[A-Za-z_]{2,}'), 'No commands that start with `#` (for the card of a Finset, write `Finset.card`)'),
+    (re.compile(r'@\['), 'No attributes'),
+    (re.compile('`.*'), 'No quoted names or syntax, they are for metaprograms'),
+    (re.compile('[«»]'), 'No `«»` names'),
+)
+# Tabs (Lean rejects them), control characters and characters that do not show, e.g. the ones that reorder text.
+INVISIBLE = re.compile('[\x00-\x09\x0b\x0c\x0e-\x1f\x7f-\x9f\xa0\xad\u061c\u1680\u180e\u2000-\u200f\u2028-\u202f'
+                       '\u205f-\u206f\u3000\ufeff\ufff9-\ufffb\U000e0000-\U000e007f]|\r(?!\n)')
+
+# A proof file, its folder is the start of the id of its sequence.
+PROOF_PATH = re.compile(r'lean/Proof/(A[0-9]{3})/(\1[0-9]{3})\.lean$')
+# The theorems and programs as the release finds them, the theorems in the text without comments. re.ASCII:
+# std::regex reads bytes, its \d, \s and \b know ASCII only.
+RELEASE_THEOREM = re.compile(r'theorem\s+(A\d{6})\.(?:P(\d+)\.correct|anchor)\b', re.A)
+RELEASE_PROGRAM = re.compile(r'(A\d{6})\.P(\d+)', re.A)
+# The names of lean/Seq: a program, or a sequence with a definition (`def`) or without one (`opaque`).
+SEQ_NAME = re.compile(r'^(?:namespace (A\d{6}\.P\d+)$|(def|opaque) (A\d{6}) )', re.M)
+
+SPECIAL = re.compile(r'/-|--|"')
+COMMENT_EDGE = re.compile(r'/-|-/')
+STRING_END = re.compile(r'(?:[^"\\]|\\.)*"', re.S)
+NOT_NEWLINE = re.compile(r'[^\n]')
+
+
+def blank(text):
+    return NOT_NEWLINE.sub(' ', text)
+
+
+def strip(text):
+    """Reads the comments and strings of a Lean file. Returns
+    - code: the text with comments and the contents of strings replaced by spaces, positions and lines stay,
+    - kept: the same with the strings kept, what the release reads (lean::withoutComments),
+    - strings: (position, content) of each string,
+    - problems: (position, rule, detail) of what Lean, the release or this function could read in another way, so
+      that code could hide in it."""
+    code, kept, strings, problems = [], [], [], []
+    n = len(text)
+    done = 0
+    while (m := SPECIAL.search(text, done)):
+        i = m.start()
+        if m.group() == '"':
+            # r"..." and r#"..."# have no escapes, '"' and '\"' start no string.
+            before = text[max(0, i - 2):i]
+            if before.endswith(('r', '#')):
+                problems.append((i, 'No raw strings', ''))
+            if before.endswith(("'", "'\\")):
+                problems.append((i, 'No `"` after a `\'`', ''))
+            end = STRING_END.match(text, i + 1)
+            if end:
+                j = end.end()
+                strings.append((i, text[i + 1:j - 1]))
+                code.append(text[done:i + 1] + blank(text[i + 1:j - 1]) + '"')
+            else:
+                problems.append((i, 'A string without an end', ''))
+                j = n
+                code.append(text[done:i + 1] + blank(text[i + 1:]))
+            kept.append(text[done:j])
+        else:
+            # Lean starts a comment only between tokens: `<--` is `<-` and `-`.
+            if i > 0 and text[i - 1] not in ' \n':
+                problems.append((i, 'Write a space before a comment', f'`{text[i - 1:i + 2]}`'))
+            if m.group() == '--':
+                j = text.find('\n', i)
+                j = n if j < 0 else j
+            else:
+                # Lean skips the character after `/-`: `/--/` is no whole comment and `/-/-` opens one comment.
+                if text[i + 2:i + 4] in ('-/', '/-'):
+                    problems.append((i, 'Write a space after the start of a comment', f'`{text[i:i + 4]}`'))
+                depth, j = 1, i + 2
+                while depth:
+                    edge = COMMENT_EDGE.search(text, j)
+                    if not edge:
+                        problems.append((i, 'A comment without an end', ''))
+                        j = n
+                        break
+                    depth += 1 if edge.group() == '/-' else -1
+                    j = edge.end()
+            code.append(text[done:i] + blank(text[i:j]))
+            kept.append(text[done:i] + blank(text[i:j]))
+        done = j
+    return ''.join(code) + text[done:], ''.join(kept) + text[done:], strings, problems
+
+
+def anchor_claim(statement):
+    """The claim of the statement of an anchor, `(n : ℕ) : A000045 n = ...`: binders, a colon and the claim. None
+    when it has another form, the release leaves such an anchor out (lean::anchorProposition)."""
+    opening, closing = '({[⦃', ')}]⦄'
+    s = statement.strip()
+    i = 0
+    while i < len(s) and s[i] in opening:
+        # A binder, to the bracket that closes it.
+        depth = 0
+        while i < len(s):
+            depth += (s[i] in opening) - (s[i] in closing)
+            i += 1
+            if depth == 0:
+                break
+        if depth:
+            return None
+        while s[i:i + 1] == ' ':
+            i += 1
+    if s[i:i + 1] != ':' or s.startswith(':=', i):
+        return None
+    return s[i + 1:].strip() or None
+
+
+# ---- Findings
+
+
+@dataclass
+class Finding:
+    level: str  # 'error' or 'warning'
+    path: str
+    line: int
+    rule: str  # the same for all findings of a kind, the summary groups by it
+    detail: str = ''  # what this finding is about
+
+
+@dataclass
+class Theorem:
+    path: str
+    line: int
+    name: str
+    kind: str  # 'spec' or 'anchor'
+    statement: str
+    program: str = ''
+
+
+@dataclass
+class Report:
+    findings: dict = field(default_factory=dict)  # by (path, line, rule): one finding of a rule per line
+    theorems: list = field(default_factory=list)
+
+    def add(self, level, path, line, rule, detail=''):
+        self.findings.setdefault((path, line, rule), Finding(level, path, line, rule, detail))
+
+
+class Source:
+    """A proof file: the findings at its positions."""
+
+    def __init__(self, path, text, report):
+        self.path, self.text, self.report = path, text, report
+        self.line_starts = [0] + [newline.end() for newline in re.finditer('\n', text)]
+        m = PROOF_PATH.search(path)
+        self.sequence = m.group(2) if m else None
+        self.module = f'Proof.{m.group(1)}.{m.group(2)}' if m else None
+
+    def line(self, pos):
+        return bisect.bisect_right(self.line_starts, pos)
+
+    def rest_of_line(self, pos):
+        end = self.text.find('\n', pos)
+        return self.text[pos:len(self.text) if end < 0 else end]
+
+    def error(self, pos, rule, detail=''):
+        self.report.add('error', self.path, self.line(pos), rule, detail)
+
+    def warning(self, pos, rule, detail=''):
+        self.report.add('warning', self.path, self.line(pos), rule, detail)
+
+    def reported(self, pos, rule=None):
+        """Whether the line has a finding, of this rule if one is given."""
+        at = (self.path, self.line(pos))
+        return any(key[:2] == at and rule in (None, key[2]) for key in self.report.findings)
+
+
+def fence(text, least=1):
+    """Backticks around Markdown code. The text may come from a pull request: no backticks of it end the code."""
+    return '`' * max(least, 1 + max(map(len, re.findall('`+', text)), default=0))
+
+
+def tick(text, limit=80):
+    """The text as Markdown code on one line."""
+    text = ' '.join(text.split())
+    if not text:
+        return ''
+    if len(text) > limit:
+        text = text[:limit] + '…'
+    pad = ' ' if text.startswith('`') or text.endswith('`') else ''
+    return f'{fence(text)}{pad}{text}{pad}{fence(text)}'
+
+
+def lean_files(directory):
+    for folder, _, names in os.walk(directory):
+        for name in names:
+            path = os.path.join(folder, name)
+            if name.endswith('.lean') and not os.path.islink(path):
+                yield path
+
+
+class Repo:
+    """Reads files of the repository: from the working tree, else from the head revision (a partial clone fetches the
+    file then)."""
+
+    def __init__(self, root, head):
+        self.root = root
+        self.head = head
+
+    def git(self, *args):
+        """Runs git, the output as bytes: file names and contents of a pull request can be anything."""
+        return subprocess.run(['git', '-C', self.root, *args], capture_output=True)
+
+    @functools.lru_cache(maxsize=None)
+    def read(self, path):
+        full = os.path.join(self.root, path)
+        if os.path.isfile(full):
+            with open(full, encoding='utf-8') as f:
+                return f.read()
+        r = self.git('show', f'{self.head}:{path}')
+        return r.stdout.decode('utf-8') if r.returncode == 0 else None
+
+    def exists(self, path):
+        if os.path.isfile(os.path.join(self.root, path)):
+            return True
+        return self.git('cat-file', '-e', f'{self.head}:{path}').returncode == 0
+
+    @functools.cached_property
+    def seq(self):
+        """The names of lean/Seq: 'program' for `Axxxxxx.P<hash>`, 'def' or 'opaque' for a sequence."""
+        directory = os.path.join(self.root, 'lean', 'Seq')
+        if not os.path.isdir(directory):
+            raise SystemExit(f'{directory} is not checked out')
+        names = {}
+        for path in lean_files(directory):
+            with open(path, encoding='utf-8') as f:
+                for program, kind, sequence in SEQ_NAME.findall(f.read()):
+                    names[program or sequence] = kind or 'program'
+        return names
+
+    def definition(self, seq):
+        """'def' for a sequence with a definition, 'opaque' for an undefined one, None for one that is not there."""
+        return self.seq.get(seq)
+
+    def prog_path(self, seq):
+        return f'lean/Prog/{seq[:4]}/{seq[:5]}.lean'
+
+    def prog_block(self, seq, hash_):
+        """The section of a program in the Prog module of its sequence: its Spec and its proof or a note."""
+        text = self.read(self.prog_path(seq))
+        start = text.find(f'/-! ## {seq}.P{hash_}\n') if text else -1
+        if start < 0:
+            return None
+        end = text.find('\n/-! ## ', start + 1)
+        return text[start:] if end < 0 else text[start:end]
+
+    def program_exists(self, seq, hash_):
+        text = self.read(self.prog_path(seq))
+        return bool(text and f'\nnamespace {seq}.P{hash_}\n' in text) or self.seq.get(f'{seq}.P{hash_}') == 'program'
+
+    @functools.cached_property
+    def proofs(self):
+        """The theorems that the release finds in lean/Proof of the working tree, with their files."""
+        proofs = {}
+        for path in lean_files(os.path.join(self.root, 'lean', 'Proof')):
+            with open(path, encoding='utf-8', errors='replace') as f:
+                text = f.read()
+            # Most files have one in a comment at most: look before the slower strip.
+            if RELEASE_THEOREM.search(text):
+                for m in RELEASE_THEOREM.finditer(strip(text)[1]):
+                    proofs.setdefault(theorem_name(m), []).append(os.path.relpath(path, self.root).replace(os.sep, '/'))
+        return proofs
+
+    def other_proofs(self, name, checked):
+        """The files of lean/Proof, but the checked ones, where the release finds this theorem."""
+        return [path for path in self.proofs.get(name, []) if path not in checked]
+
+
+def theorem_name(m):
+    """The theorem of a match of RELEASE_THEOREM."""
+    return f'{m.group(1)}.P{m.group(2)}.correct' if m.group(2) else f'{m.group(1)}.anchor'
+
+
+# ---- The checks of a file
+
+
+def check_file(repo, path, text, report):
+    """All checks of a proof file, the findings and its `correct` and `anchor` theorems go into the report."""
+    src = Source(path, text, report)
+    for hit in INVISIBLE.finditer(text):
+        src.error(hit.start(), 'No tabs, control characters or characters that do not show',
+                  f'U+{ord(hit.group()):04X}')
+    code, kept, strings, problems = strip(text)
+    for problem in problems:
+        src.error(*problem)
+    for pos, content in strings:
+        if not NOTATION_SYMBOL.fullmatch(content):
+            src.error(pos, 'A string is only the symbol of a `local notation`: a name, symbols, or a name and then '
+                           'symbols', tick(f'"{content}"'))
+
+    in_place, margin, declared = check_commands(repo, src, code, kept)
+    check_words(src, code, in_place)
+    for pos in margin:
+        if not src.reported(pos):
+            src.error(pos, 'Indent the lines of a command after its first', tick(src.rest_of_line(pos)))
+
+    # What the release finds must be one of the theorems above. One that does not start its line is reported already.
+    for found in RELEASE_THEOREM.finditer(kept):
+        if found.start() not in declared and not src.reported(found.start(), NOT_ALLOWED):
+            src.error(found.start(), 'The release would take this for a `correct` or `anchor` theorem, write it at '
+                                     'the start of a line', tick(src.rest_of_line(found.start())))
+
+    # Programs named in the file, also in a comment, must exist: else the release cannot export the Lean project.
+    named = {}
+    for hit in RELEASE_PROGRAM.finditer(text):
+        named.setdefault(hit.groups(), hit.start())
+    for (seq, hash_), pos in named.items():
+        if not repo.program_exists(seq, hash_):
+            src.error(pos, 'The file names a program that is not in Prog or Seq, in its code or in a comment: it may '
+                           'have been replaced in a release, work on the current main', f'`{seq}.P{hash_}`')
+
+
+def check_commands(repo, src, code, kept):
+    """The commands at the start of a line: imports, namespaces and theorems. Returns the positions of the command
+    keywords that are where they are allowed, of the other lines that start at the margin, and of the `theorem` and
+    `lemma` keywords."""
+    in_place, margin, declared = set(), [], set()
+    namespaces = []  # the open ones, (name, position)
+    seen_command = False
+    for line in re.finditer(r'^\S.*', code, re.M):
+        pos, m = line.start(), COMMAND.match(line.group())
+        if not m:
+            # A continuation, or a command that the checks below report.
+            if not CONTINUATION.match(line.group()):
+                margin.append(pos)
+            continue
+        keyword = m.group('head').split()[-1]
+        in_place.update(pos + word.start() for word in re.finditer(r'\S+', m.group('head')))
+        if keyword == 'import':
+            module, what = m.group('module'), tick('import ' + m.group('module'))
+            if seen_command:
+                src.error(pos, 'Imports go at the top of the file', what)
+            if not ALLOWED_IMPORT.fullmatch(module):
+                src.error(pos, 'Import only Mathlib, Batteries and the modules of this repository', what)
+            elif not module.startswith(('Mathlib', 'Batteries')):
+                if not repo.exists('lean/' + module.replace('.', '/') + '.lean'):
+                    src.error(pos, 'The imported module does not exist', what)
+            continue
+        seen_command = True
+        if keyword == 'namespace':
+            namespaces.append((m.group('namespace'), pos))
+        elif keyword == 'end' and not namespaces:
+            src.error(pos, '`end` without a `namespace`')
+        elif keyword == 'end':
+            closed, opened = m.group('end'), namespaces.pop()[0]
+            if closed and closed != opened:
+                src.error(pos, '`end` closes another namespace', f'`end {closed}` closes `namespace {opened}`')
+        elif keyword in ('theorem', 'lemma') and m.group('declared'):
+            declared.add(pos + m.end('head') - len(keyword))
+            check_theorem(repo, src, kept, pos, m, [name for name, _ in namespaces])
+    for name, pos in namespaces:
+        src.error(pos, '`namespace` without `end`', f'`namespace {name}`')
+    return in_place, margin, declared
+
+
+def check_theorem(repo, src, kept, pos, m, namespaces):
+    """A `theorem` or `lemma` at the start of a line, in these namespaces: a helper, or a `correct` or `anchor`
+    theorem with the name, the statement and the program that the release needs. m is its COMMAND match, pos its
+    line."""
+    words = m.group('head').split()
+    private, keyword, name = words[0] == 'private', words[-1], m.group('declared')
+    end = pos + m.end('declared')
+    full = '.'.join(namespaces + [name])
+    intended = re.search(r'(?:^|\.)(?:(A[0-9]{6})\.)?(?:P([0-9]+)\.correct|anchor)$', full)
+    if not intended:
+        # The release finds `theorem A000045.anchor` also in `private theorem A000045.anchor'`.
+        if RELEASE_THEOREM.match(kept, pos + m.end('head') - len(keyword)):
+            src.error(pos, 'Give the helper another name: the release takes a name that starts with '
+                           '`Axxxxxx.P<hash>.correct` or `Axxxxxx.anchor` for that theorem', f'`{name}`')
+        elif not private and not namespaces:
+            src.warning(pos, 'Make helpers `private` or put them in a namespace of their own', f'`{name}`')
+        return
+    seq, hash_ = intended.groups()
+    if seq is None:
+        src.error(pos, 'Name the sequence in the theorem: `theorem Axxxxxx.P<hash>.correct` or '
+                       '`theorem Axxxxxx.anchor`', f'`{full}`')
+        return
+    expected = f'{seq}.P{hash_}.correct' if hash_ else f'{seq}.anchor'
+    if namespaces or name != expected:
+        src.error(pos, 'Write `correct` and `anchor` theorems outside any namespace, with their full name: the '
+                       'release only finds that form. The short names of the namespace still work in the theorem.',
+                  f'write `theorem {expected}`' + (f' outside `namespace {".".join(namespaces)}`' if namespaces
+                                                    else f', not `{name}`'))
+        return
+    if private or keyword != 'theorem':
+        src.error(pos, 'Write `theorem`, not `lemma` or `private theorem`', f'`{" ".join(words)} {name}`')
+        return
+    if kept[end:end + 1].strip() not in ('', ':', '(', '{', '[', '⦃'):
+        src.error(pos, 'Write a space after the name of the theorem, it has no universe parameters', f'`{name}`')
+        return
+    # The statement: from the name to the first `:=`, as the release reads it.
+    stop = kept.find(':=', end)
+    statement = ' '.join(kept[end:len(kept) if stop < 0 else stop].split())
+    if src.sequence and seq != src.sequence:
+        src.warning(pos, 'A theorem about another sequence than the one of its file',
+                    f'`{name}` in the file of {src.sequence}')
+    if not hash_:
+        definition = repo.definition(seq)
+        if definition != 'def':
+            src.error(pos, 'An undefined (opaque) sequence cannot have an anchor' if definition
+                      else 'The sequence has no definition in lean/Seq', seq)
+        # Else the release leaves the anchor out.
+        if not anchor_claim(statement) or not re.search(rf'\b{seq}\b', statement, re.A):
+            src.error(pos, 'The statement of an anchor is binders and a claim about its sequence, e.g. '
+                           '`(n : ℕ) : A000045 n = (Nat.fib n : ℤ)`', f'`{name}` states {tick(statement, 60)}')
+        src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'anchor', statement))
+        return
+    # Lean reads the statement of `theorem A.P.correct` in the namespaces `A.P` and `A`.
+    if statement not in (f': {seq}.P{hash_}.Spec', f': P{hash_}.Spec', ': Spec'):
+        src.error(pos, 'The statement of a `correct` theorem is the `Spec` of its program',
+                  f'`{name}` states {tick(statement.lstrip(": "), 60)}, not `{seq}.P{hash_}.Spec`')
+    block = repo.prog_block(seq, hash_)
+    if block is None:
+        src.error(pos, 'The program is not in Prog: it may have been replaced in a release, work on the current main',
+                  f'`{seq}.P{hash_}` in {repo.prog_path(seq)}')
+        block = ''
+    else:
+        if f'def P{hash_}.Spec' not in block:
+            src.error(pos, 'The program has no `Spec`', f'`{seq}.P{hash_}`')
+        if re.search(rf'^theorem P{hash_}\.correct\b', block, re.M):
+            src.error(pos, 'A tactic in Prog already proves the `Spec`, the names would clash',
+                      f'`{name}` in {repo.prog_path(seq)}')
+        note = re.search(rf'`P{hash_}\.correct` is a hand-written proof in `([\w.]+)`', block)
+        if note and note.group(1) != src.module:
+            src.error(pos, 'Another proof file already proves the `Spec`', f'`{name}` in {note.group(1)}')
+    formula = re.search(r'^`(.*)`$', block, re.M)
+    src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'spec', statement,
+                                       formula.group(1) if formula else ''))
+
+
+def check_words(src, code, in_place):
+    """Every name and symbol of the text: none with a rule against it, and the allowed commands only in their
+    place."""
+    header = HEADER_WORD.match(code)
+    if header:
+        src.error(header.start(1), NOT_ALLOWED, f'`{header.group(1)}`')
+    for lexeme in LEXEME.finditer(code):
+        (name, notation, quote), (pos, end) = lexeme.groups(), lexeme.span()
+        if quote:
+            src.error(pos, "A `'` is part of a name such as `h'`, of a character such as `'a'` after a space or "
+                           "`(`, or of a notation such as `∑'`", tick(src.rest_of_line(pos)))
+        elif notation:
+            # Without the notation Lean goes on after the first character of the name: `∑' xrun_cmd` runs code.
+            after = QUOTE_AFTER.match(code, end)
+            rest = after.group(1)[1:] if after and after.group(1) else ''
+            if not after or any(inner.group(1) in RULES for inner in LEXEME.finditer(rest)):
+                src.error(pos, "After a notation that ends in `'`, e.g. `∑'`, write a space and a plain name or `(`",
+                          tick(src.rest_of_line(pos)))
+        elif name:
+            word = name.split('.')[0]  # of `Nat.sorry` only `Nat` can be a keyword
+            if name + '%' in RULES and code.startswith('%', end):
+                word = name = name + '%'  # Lean reads `eval%` as one word
+            if word in LINE_START_WORDS:
+                if pos not in in_place:
+                    alone = pos == 0 or code[pos - 1] == '\n'
+                    src.error(pos, NOT_ALLOWED,
+                              tick(src.rest_of_line(pos)) + ('' if alone else ': a command starts its line'))
+            elif word == 'set_option':
+                if not SET_OPTION.match(code, pos):
+                    src.error(pos, 'The only option is `set_option maxHeartbeats <n> in`, with a number above 0',
+                              tick(src.rest_of_line(pos)))
+            elif word in RULES or word.startswith('unsafe'):
+                src.error(pos, RULES.get(word, RUNS_CODE), tick(name))
+    for pattern, rule in SYMBOL_RULES:
+        for hit in pattern.finditer(code):
+            src.error(hit.start(), rule, tick(hit.group()))
+    for hit in GLUE.finditer(code):
+        src.error(hit.start(), 'Write a space between a symbol and a name where Mathlib has a notation of both',
+                  f'{tick(hit.group())}: Lean can read {tick(hit.group(1))} as one symbol')
+
+
+def check_duplicates(repo, report, checked):
+    """A theorem is in one file only, and once."""
+    first = {}
+    for t in report.theorems:
+        others = repo.other_proofs(t.name, checked)
+        if t.name in first:
+            others.append('this file' if first[t.name].path == t.path else first[t.name].path)
+        first.setdefault(t.name, t)
+        for other in others:
+            report.add('error', t.path, t.line, 'The theorem is also in another proof file, or twice in this one',
+                       f'`{t.name}` in {other}')
+
+
+# ---- The files to check
+
+
+def decode(data, path, report):
+    try:
+        return data.decode('utf-8')
+    except UnicodeDecodeError:
+        report.add('error', path, 1, 'The file is not UTF-8')
+        return None
+
+
+def changed_files(repo, base, head, report):
+    """The proof files that head changes from base, as (path, text). Other changes are errors."""
+    r = repo.git('diff', '--raw', '--no-abbrev', '--no-renames', '-z', base, head)
+    if r.returncode != 0:
+        raise SystemExit(f'git diff {base} {head} failed: {r.stderr.decode("utf-8", "replace").strip()}')
+    files = []
+    fields = r.stdout.decode('utf-8', 'replace').split('\0')
+    # :<old mode> <new mode> <old id> <new id> <status>, then the path.
+    for meta, path in zip(fields[0::2], fields[1::2]):
+        mode, status = meta.split()[1], meta.split()[4]
+        if not PROOF_PATH.fullmatch(path):
+            report.add('error', path, 1, 'Change only proof files `lean/Proof/Axxx/Axxxxxx.lean`, see CONTRIBUTING.md')
+        elif status == 'D':
+            report.add('error', path, 1, 'Do not delete proof files')
+        elif mode != '100644':
+            report.add('error', path, 1, 'A proof file is a plain file: no link, not executable', f'mode {mode}')
+        else:
+            if status == 'M':
+                # <added> <removed> <path>, with `-` for a file that is no text.
+                numstat = repo.git('diff', '--numstat', base, head, '--', path).stdout.decode('utf-8', 'replace')
+                removed = numstat.split()[1:2]
+                if removed and removed[0].isdigit() and int(removed[0]) > 0:
+                    report.add('warning', path, 1, 'Add to an existing file and leave the rest unchanged',
+                               plural(int(removed[0]), 'line') + ' changed or removed')
+            blob = repo.git('show', f'{head}:{path}')
+            if blob.returncode != 0:
+                report.add('error', path, 1, 'Cannot read the file')
+            elif (text := decode(blob.stdout, path, report)) is not None:
+                files.append((path, text))
+    return files
+
+
+def named_files(names, report):
+    """The files given on the command line, as (path in the repository, text)."""
+    files = []
+    for name in names:
+        # From any directory: lean/ is where one works with lake.
+        m = PROOF_PATH.search(os.path.abspath(name).replace(os.sep, '/'))
+        path = m.group() if m else name
+        if not m:
+            report.add('error', path, 1, 'A proof file is `lean/Proof/Axxx/Axxxxxx.lean`')
+        with open(name, 'rb') as f:
+            text = decode(f.read(), path, report)
+        if text is not None:
+            files.append((path, text))
+    return files
+
+
+# ---- Output
+
+
+def plural(n, noun):
+    return f'{n} {noun}' + ('' if n == 1 else 's')
+
+
+def escape(text, also=''):
+    """A message or, with also=':,', a property of a GitHub Actions workflow command."""
+    for c in '%\r\n' + also:
+        text = text.replace(c, f'%{ord(c):02X}')
+    return text
+
+
+def shown(path):
+    """A path in Markdown. A pull request can name a file anything."""
+    return path if re.fullmatch(r'[\w./+-]+', path, re.A) else tick(path)
+
+
+def capped(lines, limit):
+    """The first lines, and one that says how many are left out: a summary has a size limit."""
+    return lines[:limit] + (['', f'… and {len(lines) - limit} more.'] if len(lines) > limit else [])
+
+
+def summarize(counts, findings, theorems):
+    """The summary of a run in Markdown: the findings by rule, then the theorems for the review."""
+    summary = ['## Proof checks', '', counts + ' These checks read the text, they do not run Lean.', '']
+    by_rule = {}
+    for f in findings:
+        by_rule.setdefault((f.level, f.rule), []).append(f)
+    for (level, rule), of_rule in sorted(by_rule.items(), key=lambda item: item[0][0]):
+        mark = '❌' if level == 'error' else '⚠️'
+        summary += [f'### {mark} {rule}', '', f'{plural(len(of_rule), level)}:', '']
+        summary += capped([f'- {shown(f.path)}:{f.line}' + (f': {f.detail}' if f.detail else '') for f in of_rule],
+                          100)
+        summary.append('')
+    specs = [t for t in theorems if t.kind == 'spec']
+    if specs:
+        summary += ['### Spec proofs', '', '| Theorem | Program |', '|---|---|']
+        # A `|` in a formula would end the cell.
+        summary += capped(['| `{}` | {} |'.format(t.name, tick(t.program, 200).replace('|', '\\|')) for t in specs],
+                          500)
+        summary.append('')
+    anchors = [t for t in theorems if t.kind == 'anchor']
+    if anchors:
+        summary += ['### Anchors, to review by hand', '']
+        summary += capped(['{0}lean\ntheorem {1} {2}\n{0}\n'.format(fence(t.statement, 3), t.name, t.statement)
+                           for t in anchors], 100)
+    return '\n'.join(summary) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    parser.add_argument('--repo', help='the repository, default: the one of the working directory')
+    parser.add_argument('--base', default='HEAD^1')
+    parser.add_argument('--head', default='HEAD')
+    parser.add_argument('files', nargs='*')
+    args = parser.parse_args()
+
+    root = args.repo or subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True,
+                                       check=True).stdout.strip()
+    repo = Repo(root, args.head)
+    report = Report()
+    files = named_files(args.files, report) if args.files else changed_files(repo, args.base, args.head, report)
+    for path, text in files:
+        check_file(repo, path, text, report)
+    check_duplicates(repo, report, {path for path, _ in files})
+
+    findings = sorted(report.findings.values(), key=lambda f: (f.path, f.line))
+    errors = [f for f in findings if f.level == 'error']
+    warnings = [f for f in findings if f.level == 'warning']
+    kinds = [t.kind for t in report.theorems]
+    counts = (f'{plural(len(files), "file")}. The release finds {plural(kinds.count("spec"), "Spec proof")} and '
+              f'{plural(kinds.count("anchor"), "anchor")} in them. {plural(len(errors), "error")}, '
+              f'{plural(len(warnings), "warning")}.')
+    if os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_STEP_SUMMARY'):
+        # GitHub shows ten annotations of a kind, the summary has all findings.
+        for f in errors[:50] + warnings[:50]:
+            message = f.rule + (f'\n{f.detail[0].upper()}{f.detail[1:]}' if f.detail else '')
+            print(f'::{f.level} file={escape(f.path, ":,")},line={f.line}::{escape(message)}')
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write(summarize(counts, errors + warnings, report.theorems))
+    else:
+        for f in findings:
+            print(f'{f.path}:{f.line}: {f.level}: {f.rule}' + (f' ({f.detail})' if f.detail else ''))
+        print(counts)
+    return 1 if errors else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

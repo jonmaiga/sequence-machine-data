@@ -1,0 +1,55 @@
+name: Proof checks
+
+# Quick checks of the proof files of a pull request from a fork, without Lean (.github/scripts/check_proofs.py): only
+# lean/Proof changes, allowed commands, the theorem names that the release finds, and that the programs they name
+# exist.
+#
+# pull_request_target: the workflow and the script are the ones of main, a pull request cannot change its own checks.
+# The files of the pull request are only read as text from Git. Never check them out, build them or run them here:
+# this workflow runs with the rights of the repository.
+on:
+  pull_request_target:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proof-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    # Not for our own branches: a release changes all of lean/.
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # main, with only the folders below, the script fetches the Prog modules it needs. No Git LFS files.
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            lean/Proof
+            lean/Seq
+          lfs: false
+          persist-credentials: false
+      - name: Fetch the pull request
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # The merge of the pull request into main, with its two parents. GitHub makes it in the background, wait
+          # until it is the one of this version of the pull request. There is none while there are conflicts.
+          for attempt in 1 2 3 4 5 6; do
+            if git fetch --quiet --no-tags --depth=2 --filter=blob:none origin "+refs/pull/$PR/merge:refs/pull/merge" &&
+                [ "$(git rev-parse --verify --quiet 'refs/pull/merge^2')" = "$HEAD_SHA" ]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::No merge commit for this version of the pull request. Does it have conflicts with main?"
+          exit 1
+      - name: Check the proof files
+        run: python3 .github/scripts/check_proofs.py --base 'refs/pull/merge^1' --head refs/pull/merge

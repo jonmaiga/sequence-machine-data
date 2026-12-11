@@ -17,7 +17,7 @@ definition is trusted.
   definition of its sequence at every index. A `Spec` is open when `Prog/` has neither a `theorem P<hash>.correct` for
   it nor a note that a hand-written proof in `Proof/` proves it.
 - **An anchor**, `theorem Axxxxxx.anchor`: the definition of a sequence equals an independent definition, e.g. from
-  Mathlib. See [`lean/Proof/A000/A000045.lean`](lean/Proof/A000/A000045.lean). The sequence must have a definition, an
+  Mathlib. Nearly every file in [`lean/Proof/`](lean/Proof/) has one. The sequence must have a definition, an
   `undefined` one cannot have an anchor.
 
 What counts most:
@@ -29,7 +29,7 @@ What counts most:
   verified sequence, proves that conjecture.
 - A proof of any other `Spec` is as trusted as the definition of its sequence, so it counts most in a verified one.
 
-The Lean page of a sequence, e.g. [A000045 in Lean](https://sequencedb.net/lean/A000045), shows its definition and
+The Lean page of a sequence, e.g. [A000217 in Lean](https://sequencedb.net/lean/A000217), shows its definition and
 programs. [`lean/provenance.tsv`](lean/provenance.tsv) lists the provenance of every sequence, it is stored with Git
 LFS (`git lfs pull --include lean/provenance.tsv`).
 
@@ -41,9 +41,10 @@ issue.
 One file per sequence: `lean/Proof/Axxx/Axxxxxx.lean`, e.g. `lean/Proof/A000/A000217.lean` for A000217. If the file
 already exists, add the imports you need and your theorems at its end, and leave the rest unchanged.
 
-Write each `correct` and `anchor` theorem at the top level, with its full name. Inside `namespace Axxxxxx` it is not
-found. For example, [`lean/Proof/A000/A000217.lean`](lean/Proof/A000/A000217.lean) proves the `Spec` of the program
-`C(n+1, 2)` of A000217:
+Write each `correct` and `anchor` theorem at the top level, with its full name: `theorem Axxxxxx...` at the start of a
+line. Inside `namespace Axxxxxx` it is not found. Lean reads such a theorem as if it were inside the namespaces of its
+name, so short names such as `P<hash>.a` still work in it. For example,
+[`lean/Proof/A000/A000217.lean`](lean/Proof/A000/A000217.lean) proves the `Spec` of the program `C(n+1, 2)` of A000217:
 
 ```lean
 import Prog.A000.A0002
@@ -75,29 +76,59 @@ theorem A000217.P10269402890581615239.correct : A000217.P10269402890581615239.Sp
   simp [A000217, A000217.P10269402890581615239.a, memo_apply, tri_choose]
 ```
 
-- **Imports:** the `Prog` module of the sequence (the first five characters of its id, e.g. `Prog.A000.A0002` holds
-  A000200 to A000299), Mathlib modules and other `Proof` modules, e.g. to use the anchor of another sequence.
-- **Helpers:** make them `private`, or put them in a namespace of their own (`namespace A000217.Proof` ...
-  `end A000217.Proof`) before the theorem.
+- **Imports:** at the top, one per line: the `Prog` module of the sequence (the first five characters of its id, e.g.
+  `Prog.A000.A0002` holds A000200 to A000299), Mathlib and Batteries modules and other `Proof` modules, e.g. to use
+  the anchor of another sequence.
+- **`correct` theorems:** the statement is the `Spec` of the program, `Axxxxxx.P<hash>.Spec`, and that `Spec` is open
+  on the current `main`.
 - **Anchors:** the statement is binders and a claim about `Axxxxxx`, e.g.
-  `theorem A000045.anchor (n : ℕ) : A000045 n = (Nat.fib n : ℤ)`. It must read on its own, with the file's `open`
-  commands but without its local notation. We review every anchor statement by hand: it must state what the sequence
-  is, as in its OEIS name, with standard definitions.
+  `theorem A000217.anchor (n : ℕ) : A000217 n = ∑ i ∈ Finset.range (n + 1), (i : ℤ)`. It must read on its own, with
+  the file's `open` commands but without its local notation. We review every anchor statement by hand: it must state
+  what the sequence is, as in its OEIS name, with standard definitions.
+- **Helpers:** make them `private`, or put them in a namespace of their own (`namespace A000217.Proof` ...
+  `end A000217.Proof`) before the theorem. The name of a helper must not start with the name of a `correct` or
+  `anchor` theorem, as `A000217.anchor'` does: it would be taken for that theorem.
+- **Programs:** every program that the file names, `Axxxxxx.P<hash>`, must exist on the current `main`, also one that
+  only a comment names.
 
 ### Allowed commands
 
-Compiling a Lean file can run code, so a proof file may contain only:
+Compiling a Lean file can run code, so a proof file may contain only these commands, each at the start of a line:
 
-- `import`, `open` (also `open ... in`) and comments,
-- `theorem`, `lemma`, `private theorem`, `private lemma` and `private def` (also `noncomputable`),
+- `import`, `open` (also `open ... in`, which may be inside a proof too) and comments,
+- `theorem`, `lemma`, `private theorem`, `private lemma`, `private def` and `private abbrev` (also `noncomputable`),
 - `local notation`, and a `namespace` with its `end` around helpers,
-- `set_option maxHeartbeats <n> in` before a theorem that needs more than the project's 400000.
+- `set_option maxHeartbeats <n> in` before a theorem that needs more than the project's 400000. 0, for no limit, is
+  not allowed.
 
-In particular no `sorry`, `axiom`, `native_decide`, other `set_option`, commands that start with `#`, macros, instances
-or attributes. Plain `decide` is fine.
+Indent the other lines of a command. A doc comment or an `open ... in` goes on the line before its theorem, not on the
+same line.
+
+Not allowed, wherever they are, also not as the name of a hypothesis:
+
+- `sorry`, `admit`, `stop`, `axiom` and `native_decide` (plain `decide` is fine),
+- every other command, e.g. commands that start with `#`, other `set_option`, `instance`, `attribute` and `@[...]`,
+  `macro`, `syntax`, `elab`, `notation` without `local`, `def` without `private`, `example`, `variable` and `section`,
+- anything that runs code, reads files or uses the network while Lean compiles the file, e.g. `run_tac`, `by_elab`,
+  `eval%`, `include_str`, `trace`, `plausible`, `polyrith` and the names of `Lean`, `IO` and `System`,
+- `unsafe`, `partial`, `opaque` and `_root_`.
+
+### Plain text
+
+The checks of a pull request read a file as text. They reject what a program could read in another way than Lean
+does, so that nothing can hide in it:
+
+- a string that is more than the symbol of a `local notation`, i.e. a name, symbols, or a name and then symbols: no
+  space inside, no `\` and no `{`, so no `s!"{n}"`,
+- `«»` names, raw strings (`r"..."`) and backticks,
+- a `'` that is not part of a name (`h'`), of a character after a space or `(` (`'a'`), or of a notation with a space
+  and a plain name or a bracket after it (`∑' n, f n`),
+- a comment without a space before it, and a symbol right before a name where Mathlib has a notation of both, e.g.
+  `≤max` for `≤ max`,
+- tabs and characters that do not show. A proof file is a plain UTF-8 file.
 
 Change nothing outside `lean/Proof/` and nothing in `lean/Proof/Lib/`, the lemmas that the generated proofs share:
-please propose changes to it in an issue.
+please propose changes to it in an issue. Do not delete a proof file.
 
 ## Before you open a pull request
 
@@ -111,8 +142,16 @@ lake exe cache get
 lake build Proof.A000.A000217
 ```
 
-This builds your file and the modules it imports. Then check the axioms with a scratch file outside the repository, run
-from `lean/` with `lake env lean /absolute/path/to/scratch.lean`:
+This builds your file and the modules it imports. Then run the checks of the rules above, they need Python 3.8 or
+later and no Lean:
+
+```sh
+python3 ../.github/scripts/check_proofs.py Proof/A000/A000217.lean
+```
+
+They list what to change and count the `correct` and `anchor` theorems that the release will find in the file. Then
+check the axioms with a scratch file outside the repository, run from `lean/` with
+`lake env lean /absolute/path/to/scratch.lean`:
 
 ```lean
 import Proof.A000.A000217
@@ -125,7 +164,7 @@ every proof again.
 ## Pull requests
 
 Change only files in `lean/Proof/`, and say how the proofs were made: by hand, or with which tools or models.
-Machine-drafted proofs are welcome.
+Machine-drafted proofs are welcome. The checks above run on every pull request from a fork.
 
 We check every theorem again: it must prove its statement with no axioms but the three above. We merge with your
 commits kept, and your proof appears on the Lean page of its sequence with the next release.
