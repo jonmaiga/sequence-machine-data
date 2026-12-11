@@ -3,9 +3,7 @@ import Mathlib.Tactic
 
 open SequenceMachineLib
 
-namespace A021834
-
-theorem P16102567058353521750.correct : P16102567058353521750.Spec := by
+theorem A021834.P16102567058353521750.correct : P16102567058353521750.Spec := by
   have hA21 : ∀ k : ℕ, A021834 k = SequenceMachineLib.ogf [1] [1, -22, 155, -398, 264] k := fun k => rfl
   have hA16 : ∀ k : ℕ, A016222 k = SequenceMachineLib.ogf [1] [1, -11, 34, -24] k := fun k => rfl
   have hb0 : SequenceMachineLib.ogf [1] [1, -22, 155, -398, 264] 0 = 1 := by
@@ -83,5 +81,3 @@ theorem P16102567058353521750.correct : P16102567058353521750.Spec := by
       rw [h1, ih (n - 1) (by omega)]
       simp only [hA21, hA16]
       exact (hkey n (by omega)).symm
-
-end A021834

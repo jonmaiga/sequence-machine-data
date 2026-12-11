@@ -3,9 +3,7 @@ import Mathlib.Tactic
 
 open SequenceMachineLib
 
-namespace A011000
-
-theorem P1350831601775322709.correct : P1350831601775322709.Spec := by
+theorem A011000.P1350831601775322709.correct : P1350831601775322709.Spec := by
   intro n
   have hf3 : ∀ j, P1350831601775322709.f3 j = (Nat.choose (j + 44) 44 : ℤ) := by
     intro j
@@ -76,5 +74,3 @@ theorem P1350831601775322709.correct : P1350831601775322709.Spec := by
   show ((Nat.choose (n + 47) 47 : ℕ) : ℤ) = ((Nat.choose (n + 47 - 47 + 47) 47 : ℕ) : ℤ)
   have hn : n + 47 - 47 = n := by omega
   rw [hn]
-
-end A011000

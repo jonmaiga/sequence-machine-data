@@ -3,9 +3,7 @@ import Mathlib.Tactic
 
 open SequenceMachineLib
 
-namespace A028018
-
-theorem P3000566333833015566.correct : P3000566333833015566.Spec := by
+theorem A028018.P3000566333833015566.correct : P3000566333833015566.Spec := by
   unfold P3000566333833015566.Spec
   have hdiv : ∀ n, (432 : ℤ) ∣ 16 * 11 ^ (n + 3) - 27 * 10 ^ (n + 3) + 12 * 8 ^ (n + 3) - 2 ^ (n + 3) := by
     intro n
@@ -54,5 +52,3 @@ theorem P3000566333833015566.correct : P3000566333833015566.Spec := by
       rw [hfloor, neg_neg]
   show P3000566333833015566.a n = (SequenceMachineLib.roundAway (P3000566333833015566.a n) : ℚ)
   rw [ha_eq, hround]
-
-end A028018

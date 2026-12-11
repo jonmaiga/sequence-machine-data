@@ -3,9 +3,7 @@ import Mathlib.Tactic
 
 open SequenceMachineLib
 
-namespace A021754
-
-theorem P13554946684055116964.correct : P13554946684055116964.Spec := by
+theorem A021754.P13554946684055116964.correct : P13554946684055116964.Spec := by
   have hBdef : ∀ n, A021754 n = SequenceMachineLib.ogf [1] [1, -17, 99, -223, 140] n := fun n => rfl
   have hCdef : ∀ n, A016223 n = SequenceMachineLib.ogf [1] [1, -12, 39, -28] n := fun n => rfl
   have hB0 : A021754 0 = 1 := by
@@ -79,5 +77,3 @@ theorem P13554946684055116964.correct : P13554946684055116964.Spec := by
       rw [hs_step n hn1, IH (n - 1) (by omega)]
       have h := hBC n hn1
       linarith
-
-end A021754
