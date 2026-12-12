@@ -353,17 +353,50 @@ def lean_files(directory):
                 yield path
 
 
+# The tree without files, to compare a revision with nothing.
+EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'
+
+
 class Repo:
-    """Reads files of the repository: from the working tree, else from the head revision (a partial clone fetches the
-    file then)."""
+    """Reads files of the repository: from the working tree, else from the head revision. For a pull request with
+    thousands of proofs it runs git a few times, not for every file, and in a partial clone, as of the workflow,
+    it fetches the files with a few requests (blobs)."""
 
     def __init__(self, root, head):
         self.root = root
         self.head = head
+        self.loaded = {}  # path -> the text of the file in the head revision, None when it is not there
 
-    def git(self, *args):
+    def git(self, *args, **options):
         """Runs git, the output as bytes: file names and contents of a pull request can be anything."""
-        return subprocess.run(['git', '-C', self.root, *args], capture_output=True)
+        return subprocess.run(['git', '-C', self.root, *args], capture_output=True, **options)
+
+    def blobs(self, rev, paths):
+        """{path: the bytes of the file in the revision, None when it is not there}, with two runs of git. A diff
+        with the empty tree first: a partial clone then fetches the files with one request, not one by one as they
+        are read."""
+        paths = sorted(paths)
+        for i in range(0, len(paths), 1000):
+            self.git('diff', '--numstat', EMPTY_TREE, rev, '--', *paths[i:i + 1000])
+        out = self.git('cat-file', '--batch', input=''.join(f'{rev}:{path}\n' for path in paths).encode()).stdout
+        found, pos = {}, 0
+        for path in paths:
+            # `<id> blob <size>` and then the file and a newline, or `<name> missing`.
+            end = out.index(b'\n', pos)
+            header = out[pos:end].split()
+            pos = end + 1
+            if len(header) == 3 and header[1] == b'blob':
+                found[path] = out[pos:pos + int(header[2])]
+                pos += int(header[2]) + 1
+            else:
+                found[path] = None
+        return found
+
+    def load(self, paths):
+        """Reads the files that are not in the working tree from the head revision at once, for read."""
+        missing = {path for path in paths if path not in self.loaded and not os.path.isfile(os.path.join(self.root, path))}
+        for path, data in self.blobs(self.head, missing).items() if missing else ():
+            self.loaded[path] = None if data is None else data.decode('utf-8', 'replace')
 
     @functools.lru_cache(maxsize=None)
     def read(self, path):
@@ -371,13 +404,16 @@ class Repo:
         if os.path.isfile(full):
             with open(full, encoding='utf-8') as f:
                 return f.read()
-        r = self.git('show', f'{self.head}:{path}')
-        return r.stdout.decode('utf-8') if r.returncode == 0 else None
+        self.load([path])
+        return self.loaded[path]
+
+    @functools.cached_property
+    def head_paths(self):
+        """The files of lean/ in the head revision."""
+        return set(self.git('ls-tree', '-r', '--name-only', '-z', self.head, '--', 'lean').stdout.decode('utf-8', 'replace').split('\0'))
 
     def exists(self, path):
-        if os.path.isfile(os.path.join(self.root, path)):
-            return True
-        return self.git('cat-file', '-e', f'{self.head}:{path}').returncode == 0
+        return os.path.isfile(os.path.join(self.root, path)) or path in self.head_paths
 
     @functools.cached_property
     def seq(self):
@@ -662,8 +698,16 @@ def changed_files(repo, base, head, report):
     r = repo.git('diff', '--raw', '--no-abbrev', '--no-renames', '-z', base, head)
     if r.returncode != 0:
         raise SystemExit(f'git diff {base} {head} failed: {r.stderr.decode("utf-8", "replace").strip()}')
+    # The lines that the changed proof files lose: <added> <removed> <path>, with `-` for a file that is no text.
+    numstat = repo.git('diff', '--numstat', '--no-renames', '-z', base, head, '--', 'lean/Proof').stdout.decode('utf-8', 'replace')
+    removed = {}
+    for entry in numstat.split('\0'):
+        fields = entry.split('\t', 2)
+        if len(fields) == 3 and fields[1].isdigit():
+            removed[fields[2]] = int(fields[1])
     files = []
     fields = r.stdout.decode('utf-8', 'replace').split('\0')
+    blobs = repo.blobs(head, [path for path in fields[1::2] if PROOF_PATH.fullmatch(path)])
     # :<old mode> <new mode> <old id> <new id> <status>, then the path.
     for meta, path in zip(fields[0::2], fields[1::2]):
         mode, status = meta.split()[1], meta.split()[4]
@@ -674,17 +718,12 @@ def changed_files(repo, base, head, report):
         elif mode != '100644':
             report.add('error', path, 1, 'A proof file is a plain file: no link, not executable', f'mode {mode}')
         else:
-            if status == 'M':
-                # <added> <removed> <path>, with `-` for a file that is no text.
-                numstat = repo.git('diff', '--numstat', base, head, '--', path).stdout.decode('utf-8', 'replace')
-                removed = numstat.split()[1:2]
-                if removed and removed[0].isdigit() and int(removed[0]) > 0:
-                    report.add('warning', path, 1, 'Add to an existing file and leave the rest unchanged',
-                               plural(int(removed[0]), 'line') + ' changed or removed')
-            blob = repo.git('show', f'{head}:{path}')
-            if blob.returncode != 0:
+            if status == 'M' and removed.get(path, 0) > 0:
+                report.add('warning', path, 1, 'Add to an existing file and leave the rest unchanged',
+                           plural(removed[path], 'line') + ' changed or removed')
+            if blobs[path] is None:
                 report.add('error', path, 1, 'Cannot read the file')
-            elif (text := decode(blob.stdout, path, report)) is not None:
+            elif (text := decode(blobs[path], path, report)) is not None:
                 files.append((path, text))
     return files
 
@@ -769,6 +808,8 @@ def main():
     repo = Repo(root, args.head)
     report = Report()
     files = named_files(args.files, report) if args.files else changed_files(repo, args.base, args.head, report)
+    # The Prog modules of the programs that the files name: the checks read them.
+    repo.load({repo.prog_path(seq) for _, text in files for seq, _ in RELEASE_PROGRAM.findall(text)})
     for path, text in files:
         check_file(repo, path, text, report)
     check_duplicates(repo, report, {path for path, _ in files})
