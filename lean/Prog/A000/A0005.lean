@@ -15304,6 +15304,12 @@ namespace A000581
 def P17033178313407582389.Spec : Prop :=
   ∀ n, P17033178313407582389.a n = A000581 (n + 8)
 
+theorem P17033178313407582389.correct : P17033178313407582389.Spec := by
+  intro n
+  simp only [A000581, Nat.add_sub_cancel, A000581.P17033178313407582389.a, A000581.P12083568850536544774.a, A095819, A095819.P1018314678699841315.a, A096947, A096947.P7276251032448902260.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A000581
 
 /-! ## A000581.P9655160043563014393
@@ -15326,6 +15332,12 @@ namespace A000581
 /-- `A097300(n)-A096947(n)` -/
 def P9655160043563014393.Spec : Prop :=
   ∀ n, P9655160043563014393.a n = A000581 (n + 8)
+
+theorem P9655160043563014393.correct : P9655160043563014393.Spec := by
+  intro n
+  simp only [A000581, Nat.add_sub_cancel, A000581.P9655160043563014393.a, A000581.P12083568850536544774.a, A096947, A096947.P7276251032448902260.a, A097300, A097300.P16676580968283443688.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A000581
 

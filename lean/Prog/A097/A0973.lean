@@ -297,6 +297,12 @@ namespace A097300
 def P13873266064706532241.Spec : Prop :=
   ∀ n, P13873266064706532241.a n = A097300 n
 
+theorem P13873266064706532241.correct : P13873266064706532241.Spec := by
+  intro n
+  simp only [A097300, Nat.add_sub_cancel, A097300.P13873266064706532241.a, A097300.P16676580968283443688.a, A000581, A000581.P12083568850536544774.a, A095819, A095819.P1018314678699841315.a, A096947, A096947.P7276251032448902260.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+
 end A097300
 
 /-! ## A097300.P16676580968283443688
@@ -338,6 +344,12 @@ namespace A097300
 /-- `A095819(n)+2*A000581(n+8)` -/
 def P6940249469275118675.Spec : Prop :=
   ∀ n, P6940249469275118675.a n = A097300 n
+
+theorem P6940249469275118675.correct : P6940249469275118675.Spec := by
+  intro n
+  simp only [A097300, Nat.add_sub_cancel, A097300.P6940249469275118675.a, A097300.P16676580968283443688.a, A000581, A000581.P12083568850536544774.a, A095819, A095819.P1018314678699841315.a, A096947, A096947.P7276251032448902260.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A097300
 
@@ -387,6 +399,12 @@ namespace A097300
 /-- `A000582(n+9)+5*A000581(n+8)` -/
 def P8780002810928427700.Spec : Prop :=
   ∀ n, P8780002810928427700.a n = A097300 n
+
+theorem P8780002810928427700.correct : P8780002810928427700.Spec := by
+  intro n
+  simp only [A097300, Nat.add_sub_cancel, A097300.P8780002810928427700.a, A097300.P16676580968283443688.a, A000581, A000581.P12083568850536544774.a, A000582, A000582.P5339973766427948568.a, A096947, A096947.P7276251032448902260.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A097300
 
