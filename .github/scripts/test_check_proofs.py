@@ -6,7 +6,9 @@ command from the script that Lean would run, keep them when a rule changes.
 """
 
 import os
+import subprocess
 import sys
+import tempfile
 import unittest
 
 sys.dont_write_bytecode = True
@@ -198,6 +200,79 @@ class CheckProofs(unittest.TestCase):
         names = [m.group(1) for m in check_proofs.LEXEME.finditer("x.sorry .sorry 0open 1e5end h.1.le ℝ≥0by_elab")
                  if m.group(1)]
         self.assertEqual(names, ['x.sorry', 'sorry', 'open', 'end', 'h', 'le', 'ℝ', 'by_elab'])
+
+
+class Git(unittest.TestCase):
+    """What check_proofs.py reads from Git, in a small repository: a base commit and a head commit."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+        self.git('init', '--quiet')
+        self.write('lean/Proof/A000/A000001.lean', 'theorem A000001.anchor : True := trivial\nprivate theorem a : True := trivial\n')
+        self.write('lean/Proof/A000/A000002.lean', 'theorem A000002.anchor : True := trivial\n')
+        self.write('lean/Prog/A000/A0000.lean', 'the programs\n')
+        self.write('README.md', 'read me\n')
+        self.base = self.commit('base')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def git(self, *args):
+        return subprocess.run(['git', '-C', self.root, '-c', 'user.name=test', '-c', 'user.email=test@example.invalid', *args],
+                              capture_output=True, text=True, check=True).stdout.strip()
+
+    def write(self, path, text):
+        full = os.path.join(self.root, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, 'wb') as f:
+            f.write(text if isinstance(text, bytes) else text.encode('utf-8'))
+
+    def commit(self, message):
+        self.git('add', '-A')
+        self.git('commit', '--quiet', '-m', message)
+        return self.git('rev-parse', 'HEAD')
+
+    def test_changed_files(self):
+        self.write('lean/Proof/A000/A000001.lean', 'theorem A000001.anchor : True := trivial\ntheorem A000001.P1.correct : True := trivial\n')
+        self.write('lean/Proof/A000/A000003.lean', 'theorem A000003.anchor : True := trivial -- ℕ\n')
+        self.write('lean/Proof/A000/A000004.lean', b'\xff\xfe not text')
+        self.write('README.md', 'changed\n')
+        os.remove(os.path.join(self.root, 'lean/Proof/A000/A000002.lean'))
+        head = self.commit('head')
+        # The working tree is the base again: the files are read from the head revision.
+        self.git('checkout', '--quiet', self.base)
+        report = check_proofs.Report()
+        files = check_proofs.changed_files(check_proofs.Repo(self.root, head), self.base, head, report)
+        self.assertEqual(files, [('lean/Proof/A000/A000001.lean', 'theorem A000001.anchor : True := trivial\n'
+                                  'theorem A000001.P1.correct : True := trivial\n'),
+                                 ('lean/Proof/A000/A000003.lean', 'theorem A000003.anchor : True := trivial -- ℕ\n')])
+        found = sorted((f.path, f.level, f.rule.split(':')[0].split(',')[0], f.detail) for f in report.findings.values())
+        self.assertEqual(found, [
+            ('README.md', 'error', 'Change only proof files `lean/Proof/Axxx/Axxxxxx.lean`', ''),
+            ('lean/Proof/A000/A000001.lean', 'warning', 'Add to an existing file and leave the rest unchanged', '1 line changed or removed'),
+            ('lean/Proof/A000/A000002.lean', 'error', 'Do not delete proof files', ''),
+            ('lean/Proof/A000/A000004.lean', 'error', 'The file is not UTF-8', '')])
+
+    def test_repo_reads(self):
+        self.write('lean/Proof/A000/A000003.lean', 'theorem A000003.anchor : True := trivial\n')
+        self.write('lean/Prog/A000/A0001.lean', 'more programs\nof the head\n')
+        head = self.commit('head')
+        self.git('checkout', '--quiet', self.base)
+        repo = check_proofs.Repo(self.root, head)
+        self.assertEqual(repo.blobs(head, ['lean/Prog/A000/A0001.lean', 'lean/no/such.lean', 'README.md']),
+                         {'lean/Prog/A000/A0001.lean': b'more programs\nof the head\n', 'lean/no/such.lean': None, 'README.md': b'read me\n'})
+        self.assertEqual(repo.blobs(head, []), {})
+        # From the working tree, else from the head revision.
+        repo.load(['lean/Prog/A000/A0000.lean', 'lean/Prog/A000/A0001.lean', 'lean/Prog/A000/A0009.lean'])
+        self.assertEqual(sorted(repo.loaded), ['lean/Prog/A000/A0001.lean', 'lean/Prog/A000/A0009.lean'])
+        self.assertEqual(repo.read('lean/Prog/A000/A0000.lean'), 'the programs\n')
+        self.assertEqual(repo.read('lean/Prog/A000/A0001.lean'), 'more programs\nof the head\n')
+        self.assertIsNone(repo.read('lean/Prog/A000/A0009.lean'))
+        self.assertIsNone(repo.read('lean/Prog/A000/A0008.lean'))
+        self.assertTrue(repo.exists('lean/Prog/A000/A0000.lean'))
+        self.assertTrue(repo.exists('lean/Proof/A000/A000003.lean'))
+        self.assertFalse(repo.exists('lean/Proof/A000/A000009.lean'))
 
 
 if __name__ == '__main__':
