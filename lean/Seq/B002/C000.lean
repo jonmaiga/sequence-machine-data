@@ -239,6 +239,34 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n+3)*A151799(n+3)` (program `A013637.P13716135956787034616`, by `A013637.P13716135956787034616.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A013637.provenance : SequenceMachineLib.Provenance := .verified
 
+/-! ## A018252.P12209368398324920531
+
+`A141468(2+n)`
+-/
+
+namespace A018252.P12209368398324920531
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A141468 (2 + n)
+
+end
+
+end A018252.P12209368398324920531
+
+noncomputable section
+
+/-- A018252: The nonprime numbers: 1 together with the composite numbers, A002808.
+
+Offset 1, canonical program `A018252.P12209368398324920531`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A018252.anchor (n : ℕ) (hn : 1 ≤ n) : A018252 n = (Nat.nth (fun k => ¬ k.Prime) n : ℤ)` in `Proof.A018.A018252`. -/
+def A018252 (n : ℕ) : ℤ :=
+  A018252.P12209368398324920531.a (n - 1)
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A018252.anchor (n : ℕ) (hn : 1 ≤ n) : A018252 n = (Nat.nth (fun k => ¬ k.Prime) n : ℤ)` in `Proof.A018.A018252`. -/
+def A018252.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A023416.P8124303482289229133
 
 `A070939(n)-A000120(n)`
@@ -10089,34 +10117,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 842 terms. -/
 def A018243.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A018252.P12209368398324920531
-
-`A141468(2+n)`
--/
-
-namespace A018252.P12209368398324920531
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A141468 (2 + n)
-
-end
-
-end A018252.P12209368398324920531
-
-noncomputable section
-
-/-- A018252: The nonprime numbers: 1 together with the composite numbers, A002808.
-
-Offset 1, canonical program `A018252.P12209368398324920531`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A018252 (n : ℕ) : ℤ :=
-  A018252.P12209368398324920531.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A018252.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A018823.P12096141700946058092
 

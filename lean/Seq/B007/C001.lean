@@ -19751,40 +19751,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2211 terms. -/
 def A314826.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A283598.P301866308681776955
-
-`A283597(eq[1, A283597(n+2)-A283597(n+1)]+1)`
--/
-
-namespace A283598.P301866308681776955
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283597 (n + 2) - A283597 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A283597 (SequenceMachineLib.nth (fun j => (f1 j : ℤ) = f2 j) n + 1)
-
-end
-
-end A283598.P301866308681776955
-
-noncomputable section
-
-/-- A283598: Numbers k such that all three of 6*k+1, 6*(k+1)+1, and 6*(k+2)+1 are semiprimes.
-
-Offset 1, canonical program `A283598.P301866308681776955`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
-def A283598 (n : ℕ) : ℤ :=
-  A283598.P301866308681776955.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
-def A283598.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A286143.P15931790355301300039
 
 `1/2*(2+(A055881(n+1)+A046523(n+1))²-A055881(n+1)-3*A046523(n+1))`
@@ -20070,13 +20036,13 @@ noncomputable section
 
 /-- A340675: Exponential of Mangoldt function conjugated by Tek's flip: a(n) = A225546(A014963(A225546(n))).
 
-Offset 1, canonical program `A340675.P4314488942714928268`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A048298, A267116, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+Offset 1, canonical program `A340675.P4314488942714928268`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A267116, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A340675 (n : ℕ) : ℤ :=
   SequenceMachineLib.roundAway (A340675.P4314488942714928268.a (n - 1))
 
 end
 
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A048298, A267116, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A267116, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A340675.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A341446.P320362893789303954
@@ -21603,13 +21569,13 @@ noncomputable section
 
 /-- A380458: Characteristic function of A337533 (union of {1} with nonsquares whose square part's square root is in the sequence).
 
-Offset 1, canonical program `A380458.P7180702667062546524`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A209229, A267116, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+Offset 1, canonical program `A380458.P7180702667062546524`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A267116, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A380458 (n : ℕ) : ℤ :=
   A380458.P7180702667062546524.a (n - 1)
 
 end
 
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A209229, A267116, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A267116, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A380458.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A384052.P2784021690662808847

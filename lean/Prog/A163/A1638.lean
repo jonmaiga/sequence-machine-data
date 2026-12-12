@@ -5217,7 +5217,7 @@ end A163836.P11209947764710610353
 /-!
 # A163838: a(n) = (n-th composite) * (number of nontrivial divisors of n-th composite).
 
-The programs for A163838, the canonical program `A163838.P7117750658777831456` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163838 has offset 1).
+The programs for A163838, the canonical program `A163838.P7117750658777831456` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163838 has offset 1).
 
 The definition of A163838 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A144925, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -5226,7 +5226,7 @@ The definition of A163838 is `conditional`: the Lean definition is an OEIS formu
 
 `A002808(n+1)*A144925(n+1)`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C000`.
 -/
 
 namespace A163838

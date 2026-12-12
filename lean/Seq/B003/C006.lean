@@ -830,6 +830,37 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A378995.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A379109.P7269606756069471216
+
+`∑{d}[n+1, A046692(#)*A336923((n+1)/#)]`
+-/
+
+namespace A379109.P7269606756069471216
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A046692 d * A336923 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
+
+end
+
+end A379109.P7269606756069471216
+
+noncomputable section
+
+/-- A379109: Dirichlet convolution of A046692 (inverse of sigma) with A336923, where A336923(n) = 1 if sigma(2n) - sigma(n) is a power of 2, otherwise 0.
+
+Offset 1, canonical program `A379109.P7269606756069471216`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A379109 (n : ℕ) : ℤ :=
+  A379109.P7269606756069471216.a (n - 1)
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A379109.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A379481.P9717699503514180419
 
 `A016754(A048673(n+1)-1)`
@@ -2628,37 +2659,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A379005.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A379109.P7269606756069471216
-
-`∑{d}[n+1, A046692(#)*A336923((n+1)/#)]`
--/
-
-namespace A379109.P7269606756069471216
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A046692 d * A336923 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat
-
-end
-
-end A379109.P7269606756069471216
-
-noncomputable section
-
-/-- A379109: Dirichlet convolution of A046692 (inverse of sigma) with A336923, where A336923(n) = 1 if sigma(2n) - sigma(n) is a power of 2, otherwise 0.
-
-Offset 1, canonical program `A379109.P7269606756069471216`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A336923, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A379109 (n : ℕ) : ℤ :=
-  A379109.P7269606756069471216.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A336923, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A379109.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A379227.P12758761543414997552
 

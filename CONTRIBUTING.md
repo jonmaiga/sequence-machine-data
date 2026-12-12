@@ -169,6 +169,11 @@ Machine-drafted proofs are welcome. The checks above run on every pull request.
 We check every theorem again: it must prove its statement with no axioms but the three above. We merge with your
 commits kept, and your proof appears on the Lean page of its sequence with the next release.
 
+Contributions are credited by name: your GitHub handle is shown with your proof on that page, with a link to the pull
+request, and among the proof contributors on the [statistics page](https://sequencedb.net/statistics.html). It is
+recorded in [`lean/contributors.tsv`](lean/contributors.tsv). So are the authors of the commits and the co-authors that
+the commit messages name, if they have a GitHub account.
+
 ## When a proof breaks
 
 The Lean project is regenerated at every release. A proof that unfolds programs stops building when one of them is

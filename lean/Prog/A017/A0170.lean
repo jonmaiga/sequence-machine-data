@@ -5464,6 +5464,8 @@ namespace A017013
 def P9349355908394246638.Spec : Prop :=
   ∀ n, P9349355908394246638.a n = A017013 n
 
+/-! `P9349355908394246638.correct` is a hand-written proof in `Proof.A017.A017013`. -/
+
 end A017013
 
 /-! ## A017013.P12650753958602668995
@@ -18365,6 +18367,8 @@ namespace A017047
 /-- `A001015(7*n+5)` -/
 def P5156107300769868708.Spec : Prop :=
   ∀ n, P5156107300769868708.a n = A017047 n
+
+/-! `P5156107300769868708.correct` is a hand-written proof in `Proof.A017.A017047`. -/
 
 end A017047
 
