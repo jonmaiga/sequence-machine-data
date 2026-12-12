@@ -7719,7 +7719,7 @@ end A018250
 
 The programs for A018252, the canonical program `A018252.P12209368398324920531` is in `Seq.B002.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A018252 has offset 1).
 
-The definition of A018252 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A018252 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A018252.anchor (n : ℕ) (hn : 1 ≤ n) : A018252 n = (Nat.nth (fun k => ¬ k.Prime) n : ℤ)` in `Proof.A018.A018252`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A018252.P9962686946238049485

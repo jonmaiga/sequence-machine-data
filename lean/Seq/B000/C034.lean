@@ -3871,6 +3871,37 @@ end
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `1+abs(n-2+a(n-2))%n+abs(n-1+a(n-1))%(n-1)` (program `A209121.P14756897796740105894`, by `A209121.P14756897796740105894.correct`). Lean does not check the parsing of the name. -/
 def A209121.provenance : SequenceMachineLib.Provenance := .verified
 
+/-! ## A209229.P14119267658822519212
+
+`a(∑[n]%n)` with `a(0)=0, a(1)=1`
+-/
+
+namespace A209229.P14119267658822519212
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n a =>
+  a ((∑ j ∈ Finset.range (n + 1), f1 j) % n)
+
+end
+
+end A209229.P14119267658822519212
+
+noncomputable section
+
+/-- A209229: Characteristic function of powers of 2, cf. A000079.
+
+Offset 0, canonical program `A209229.P14119267658822519212`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A209229.anchor (n : ℕ) : A209229 n = if n.isPowerOfTwo then 1 else 0` in `Proof.A209.A209229`. -/
+def A209229 (n : ℕ) : ℤ :=
+  (A209229.P14119267658822519212.a n : ℤ)
+
+end
+
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A209229.anchor (n : ℕ) : A209229 n = if n.isPowerOfTwo then 1 else 0` in `Proof.A209.A209229`. -/
+def A209229.provenance : SequenceMachineLib.Provenance := .verified
+
 /-! ## A209261.P153909747189309318
 
 `n^13+13*n+13^n`
@@ -27821,37 +27852,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 404 terms. -/
 def A209220.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A209229.P14119267658822519212
-
-`a(∑[n]%n)` with `a(0)=0, a(1)=1`
--/
-
-namespace A209229.P14119267658822519212
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℕ := SequenceMachineLib.rec [0, 1] fun n a =>
-  a ((∑ j ∈ Finset.range (n + 1), f1 j) % n)
-
-end
-
-end A209229.P14119267658822519212
-
-noncomputable section
-
-/-- A209229: Characteristic function of powers of 2, cf. A000079.
-
-Offset 0, canonical program `A209229.P14119267658822519212`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A209229 (n : ℕ) : ℤ :=
-  (A209229.P14119267658822519212.a n : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A209229.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A209345.P4324925737008278335
 

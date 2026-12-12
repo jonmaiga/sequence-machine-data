@@ -8597,7 +8597,7 @@ end A175056.P15930932227402997494
 /-!
 # A175057: a(n) = decimal equivalent of {A175054(n) written in binary, and each run of 0's reduced in length by one digit}.
 
-The programs for A175057, the canonical program `A175057.P10451494009119504139` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A175057 has offset 1).
+The programs for A175057, the canonical program `A175057.P10451494009119504139` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A175057 has offset 1).
 
 The definition of A175057 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 947 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8629,7 +8629,7 @@ end A175057
 
 `A025480(eq[A069010(n+1), A135523(n+1)+1])`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B006.C001`.
 -/
 
 namespace A175057

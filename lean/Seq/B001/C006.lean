@@ -20433,6 +20433,37 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 140 terms. -/
 def A129442.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A129502.P15488364476681640748
+
+`∑{d}[n+1, A104117((n+1)/#)*A209229(#)]`
+-/
+
+namespace A129502.P15488364476681640748
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ d ∈ Nat.divisors (f1 n), A104117 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A209229 d
+
+end
+
+end A129502.P15488364476681640748
+
+noncomputable section
+
+/-- A129502: For n=2^k, a(n) = binomial(k + 2, 2), else 0.
+
+Offset 1, canonical program `A129502.P15488364476681640748`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A104117, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A129502 (n : ℕ) : ℤ :=
+  A129502.P15488364476681640748.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A104117, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A129502.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A129506.P17404873243389414831
 
 `A008277(C(2*(n+1)-1, 2)+n+1)`
@@ -28667,37 +28698,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6441 terms. -/
 def A128413.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A129502.P15488364476681640748
-
-`∑{d}[n+1, A104117((n+1)/#)*A209229(#)]`
--/
-
-namespace A129502.P15488364476681640748
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ d ∈ Nat.divisors (f1 n), A104117 (SequenceMachineLib.roundAway ((n + 1 : ℚ) / (d : ℚ))).toNat * A209229 d
-
-end
-
-end A129502.P15488364476681640748
-
-noncomputable section
-
-/-- A129502: For n=2^k, a(n) = binomial(k + 2, 2), else 0.
-
-Offset 1, canonical program `A129502.P15488364476681640748`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A104117, A209229, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
-def A129502 (n : ℕ) : ℤ :=
-  A129502.P15488364476681640748.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A104117, A209229, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
-def A129502.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A130233.P4547566433330299438
 

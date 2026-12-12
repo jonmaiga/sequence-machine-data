@@ -33,7 +33,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -5716,17 +5715,25 @@ end A135522
 /-!
 # A135523: a(n) = A007814(n) + A209229(n).
 
-The programs for A135523, the canonical program `A135523.P14903418965496847472` is in `Seq.B006.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A135523 has offset 1).
+The programs for A135523, the canonical program `A135523.P3405375624304222684` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A135523 has offset 1).
 
-The definition of A135523 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A135523 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A007814(n+1)+A209229(n+1)` (program `A135523.P3405375624304222684`, by `A135523.P3405375624304222684.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A135523.P14903418965496847472
 
 `A135560(n+1)-1`
-
-The canonical program, it is in `Seq.B006.C000`.
 -/
+
+namespace A135523.P14903418965496847472
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A135560 (n + 1) - 1
+
+end
+
+end A135523.P14903418965496847472
 
 namespace A135523
 
@@ -5734,34 +5741,24 @@ namespace A135523
 def P14903418965496847472.Spec : Prop :=
   ∀ n, P14903418965496847472.a n = A135523 (n + 1)
 
-theorem P14903418965496847472.correct : P14903418965496847472.Spec := by
-  intro n
-  simp only [A135523, Nat.add_sub_cancel]
-
 end A135523
 
 /-! ## A135523.P3405375624304222684
 
 `A007814(n+1)+A209229(n+1)`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B005.C001`.
 -/
-
-namespace A135523.P3405375624304222684
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A007814 (n + 1) + A209229 (n + 1)
-
-end
-
-end A135523.P3405375624304222684
 
 namespace A135523
 
 /-- `A007814(n+1)+A209229(n+1)` -/
 def P3405375624304222684.Spec : Prop :=
   ∀ n, P3405375624304222684.a n = A135523 (n + 1)
+
+theorem P3405375624304222684.correct : P3405375624304222684.Spec := by
+  intro n
+  simp only [A135523, Nat.add_sub_cancel]
 
 end A135523
 
@@ -12840,12 +12837,6 @@ namespace A135560
 /-- `A135523(n+1)+1` -/
 def P9981463112067171548.Spec : Prop :=
   ∀ n, P9981463112067171548.a n = A135560 (n + 1)
-
-theorem P9981463112067171548.correct : P9981463112067171548.Spec := by
-  intro n
-  simp only [A135560, Nat.add_sub_cancel, A135560.P9981463112067171548.a, A135560.P7118035102855316106.a, A007814, A007814.P13537437864234730737.a, A036987, A036987.P1789601236562705309.a, A135523, A135523.P14903418965496847472.a, A001511, A001511.P17146462531039486101.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A135560
 

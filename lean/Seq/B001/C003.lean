@@ -16848,6 +16848,34 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A081666.provenance : SequenceMachineLib.Provenance := .assumedProven
 
+/-! ## A081729.P13956299838836808291
+
+`A209229(n)+A033999(n)`
+-/
+
+namespace A081729.P13956299838836808291
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A209229 n + A033999 n
+
+end
+
+end A081729.P13956299838836808291
+
+noncomputable section
+
+/-- A081729: Expansion of Sum(k>=0, x^(2^k)) + 1/(1+x). First differences of A007456 (gossip sequence) for n>1.
+
+Offset 0, canonical program `A081729.P13956299838836808291`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A081729 (n : ℕ) : ℤ :=
+  A081729.P13956299838836808291.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A081729.provenance : SequenceMachineLib.Provenance := .assumedProven
+
 /-! ## A081827.P14419077917004219734
 
 `A005185(n+2)-A005185(n+1)`
@@ -29095,34 +29123,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A081690.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A081729.P13956299838836808291
-
-`A209229(n)+A033999(n)`
--/
-
-namespace A081729.P13956299838836808291
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209229 n + A033999 n
-
-end
-
-end A081729.P13956299838836808291
-
-noncomputable section
-
-/-- A081729: Expansion of Sum(k>=0, x^(2^k)) + 1/(1+x). First differences of A007456 (gossip sequence) for n>1.
-
-Offset 0, canonical program `A081729.P13956299838836808291`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A209229, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A081729 (n : ℕ) : ℤ :=
-  A081729.P13956299838836808291.a n
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A209229, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A081729.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A081868.P17513291804743263769
 
