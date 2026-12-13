@@ -34,10 +34,12 @@ A proof of a `Spec` only shows that the program equals the Lean definition, it i
   those before it in its file. `Seq/Opaque/` holds the undefined sequences.
 - `Prog/`: the other programs of each sequence with their `Spec` and the `correct` theorems found by tactics, in files
   of 100 sequences, e.g. `Prog/A000/A0002.lean` holds A000200 to A000299.
-- `Proof/`: hand-written proofs, one file per sequence, e.g. `Proof/A000/A000217.lean`: the anchor `Axxxxxx.anchor`, a
-  theorem that the definition equals an independent definition, and the proofs `Axxxxxx.P<hash>.correct` of the
-  claims in `Prog/`. A proof is used once it is checked to prove its statement with no axioms but `propext`,
-  `Classical.choice` and `Quot.sound`. `Proof/Lib/` holds the lemmas that proofs share.
+- `Proof/`: hand-written proofs, one theorem per file. `Proof/A000/A000045.lean` holds the anchor `A000045.anchor`, a
+  theorem that the definition equals an independent definition. `Proof/A000/A000217/P<hash>.lean` holds the proof
+  `A000217.P<hash>.correct` of one claim in `Prog/`. A proof is used once it is checked to prove its statement with
+  no axioms but `propext`, `Classical.choice` and `Quot.sound`. `Proof/A000/A000002/Facts.lean` holds facts, lemmas
+  about a sequence with statements that name no program, for other proofs to use. `Proof/Lib/` holds general lemmas
+  that proofs share.
 - `provenance.tsv`: per sequence, its provenance, the sequences a conditional definition relies on, the module of its
   definition, its canonical program, the name formula that verifies it and its programs. Also the provenance of every
   program that is not conjectured. The file is stored with Git LFS.

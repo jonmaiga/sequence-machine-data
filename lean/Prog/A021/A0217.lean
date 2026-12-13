@@ -2176,7 +2176,7 @@ namespace A021754
 def P13554946684055116964.Spec : Prop :=
   ∀ n, P13554946684055116964.a n = A021754 n
 
-/-! `P13554946684055116964.correct` is a hand-written proof in `Proof.A021.A021754`. -/
+/-! `P13554946684055116964.correct` is a hand-written proof in `Proof.A021.A021754.P13554946684055116964`. -/
 
 end A021754
 
