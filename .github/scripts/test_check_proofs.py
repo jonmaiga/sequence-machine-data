@@ -2,7 +2,8 @@
 """Tests of check_proofs.py: python3 .github/scripts/test_check_proofs.py
 
 Each case is a proof file and the rules it must break, none for a file that must pass. Many cases are ways to hide a
-command from the script that Lean would run, keep them when a rule changes.
+command from the script that Lean would run, keep them when a rule changes. A case is the file of its first `correct`
+or `anchor` theorem unless it names another path, the file of the anchor of A000045 without one.
 """
 
 import os
@@ -47,12 +48,15 @@ class Repo:
         return []
 
 
-def rules(text, header=HEADER, path=None):
-    """The rules that a file breaks, and the report. Without a path it is the file of the theorem in the text, the
-    anchor file for a text without one."""
-    path = path or (PROGRAM_PATH if 'A000045.P2.correct' in text and 'A000045.anchor' not in text else PATH)
+def rules(text, path=None):
+    """The rules that a file with this text after the header breaks, and the report. Without a path it is the file
+    of the first theorem that the release finds in the text, the anchor file for a text without one."""
+    text = text.replace('\n        ', '\n')
+    if path is None:
+        m = check_proofs.RELEASE_THEOREM.search(check_proofs.strip(text)[1])
+        path = check_proofs.proof_path(*m.groups()) if m else PATH
     report = check_proofs.Report()
-    check_proofs.check_file(Repo(), path, header + text, report)
+    check_proofs.check_file(Repo(), path, HEADER + text, report)
     check_proofs.check_duplicates(Repo(), report, {path})
     return [f.rule for f in report.findings.values() if f.level == 'error'], report
 
@@ -140,15 +144,18 @@ PASS_AT = {
           simp [A000045, A000045.P1.a]
         '''),
     'facts from the anchor': (FACTS_PATH, '''
+        import Proof.A000.A000045
+
         theorem A000045.one : A000045 1 = 1 := by simp [A000045.anchor]
         '''),
     'file that uses facts': (PROGRAM_PATH, '''
+        import Proof.A000.A000045.Facts
+
         theorem A000045.P2.correct : P2.Spec := fun n => by simp [A000045.add_two]
         '''),
 }
-FACTS_HEADER = 'import Prog.A000.A0000\nimport Proof.A000.A000045\nimport Proof.A000.A000045.Facts\nimport Mathlib.Tactic\n\n'
 
-# name -> (text, parts of the rules that it must break)
+# name -> (text, parts of the rules that it must break), or (text, parts, path)
 FAIL = {
     'sorry after a bullet': ('private theorem t : 1 = 2 := by\n  .sorry\n', ['No `sorry`']),
     'sorry after a number': ('private def c : ℕ := 1sorry\n', ['No `sorry`']),
@@ -182,7 +189,7 @@ FAIL = {
     'other command': ('variable (h : False)\n', ['A command that is not allowed']),
     'indented import': ('  import Lean\n', ['A command that is not allowed', 'Nothing that runs code']),
     'open on two lines': ('open Nat\n  Lean Elab\n', ['Nothing that runs code']),
-    'other import': ('', ['Import only Mathlib']),
+    'other import': ('import Lean.Elab\n', ['Import only Mathlib']),
     'instance': ('private instance : Inhabited ℕ := ⟨0⟩\n', ['No instances']),
     'attribute': ('@[simp] private theorem t : True := trivial\n', ['No attributes']),
     'quoted name': ('private def c := `x\n', ['No quoted names']),
@@ -212,32 +219,29 @@ FAIL = {
     'Spec proof in the file of the anchor': (ANCHOR + 'theorem A000045.P2.correct : P2.Spec := fun n => by simp\n',
                                              ['holds one theorem']),
     'file without the theorem of its path': ('private theorem t : True := trivial\n', ['does not have the theorem']),
-    'import of the proof of a program': ('', ['Do not import the proof of a program']),
-}
-# name -> (path, text, parts of the rules that it must break)
-FAIL_AT = {
-    'anchor in the file of a program': (PROGRAM_PATH, ANCHOR + 'theorem A000045.P2.correct : P2.Spec := fun n => by simp\n',
-                                        ['holds one theorem']),
-    'proof of another program': (PROGRAM_PATH, 'theorem A000045.P1.correct : P1.Spec := fun n => by simp\n',
-                                 ['holds one theorem']),
-    'anchor of another sequence': ('lean/Proof/A000/A000046.lean', ANCHOR, ['holds one theorem']),
-    'public helper of an anchor file': (PATH, 'namespace A000045.Anchor\ntheorem helper : True := trivial\n'
-                                              'end A000045.Anchor\n' + ANCHOR, ['helpers of an anchor file']),
-    'fact that names a program': (FACTS_PATH, 'theorem A000045.eq (n : ℕ) : A000045 n = A000045.P1.a n := by simp\n',
-                                  ['names no program']),
-    'fact behind a local notation': (FACTS_PATH, 'local notation "fib" => A000045.P1.a\n'
-                                                 'theorem A000045.eq (n : ℕ) : A000045 n = fib n := by simp\n',
-                                     ['no local notation']),
-    'fact behind a private definition': (FACTS_PATH, 'private def step (n : ℕ) : ℤ := A000045.P1.a n\n'
-                                                     'theorem A000045.eq (n : ℕ) : A000045 n = step n := by simp\n',
-                                         ['no private definition']),
-    'fact of another sequence': (FACTS_PATH, 'theorem A000046.zero : A000046 0 = 0 := by simp\n',
-                                 ['a fact of its sequence']),
-    'fact in a namespace': (FACTS_PATH, 'namespace A000045\ntheorem zero : A000045 0 = 0 := by simp\nend A000045\n',
-                            ['a fact of its sequence', 'has no fact']),
-    'fact about nothing': (FACTS_PATH, 'theorem A000045.truth : True := trivial\n', ['is about its sequence']),
-    'anchor in a facts file': (FACTS_PATH, ANCHOR, ['holds facts', 'has no fact']),
-    'facts file without a fact': (FACTS_PATH, 'private theorem t : True := trivial\n', ['has no fact']),
+    'import of the proof of a program': ('import Proof.A000.A000045.P2\n', ['Do not import the proof of a program']),
+    'anchor in the file of a program': (ANCHOR + 'theorem A000045.P2.correct : P2.Spec := fun n => by simp\n',
+                                        ['holds one theorem'], PROGRAM_PATH),
+    'proof of another program': ('theorem A000045.P1.correct : P1.Spec := fun n => by simp\n', ['holds one theorem'],
+                                 PROGRAM_PATH),
+    'anchor of another sequence': (ANCHOR, ['holds one theorem'], 'lean/Proof/A000/A000046.lean'),
+    'public helper of an anchor file': ('namespace A000045.Anchor\ntheorem helper : True := trivial\n'
+                                        'end A000045.Anchor\n' + ANCHOR, ['helpers of an anchor file']),
+    'fact that names a program': ('theorem A000045.eq (n : ℕ) : A000045 n = A000045.P1.a n := by simp\n',
+                                  ['names no program'], FACTS_PATH),
+    'fact behind a local notation': ('local notation "fib" => A000045.P1.a\n'
+                                     'theorem A000045.eq (n : ℕ) : A000045 n = fib n := by simp\n',
+                                     ['no local notation'], FACTS_PATH),
+    'fact behind a private definition': ('private def step (n : ℕ) : ℤ := A000045.P1.a n\n'
+                                         'theorem A000045.eq (n : ℕ) : A000045 n = step n := by simp\n',
+                                         ['no private definition'], FACTS_PATH),
+    'fact of another sequence': ('theorem A000046.zero : A000046 0 = 0 := by simp\n', ['a fact of its sequence'],
+                                 FACTS_PATH),
+    'fact in a namespace': ('namespace A000045\ntheorem zero : A000045 0 = 0 := by simp\nend A000045\n',
+                            ['a fact of its sequence', 'has no fact'], FACTS_PATH),
+    'fact about nothing': ('theorem A000045.truth : True := trivial\n', ['is about its sequence'], FACTS_PATH),
+    'anchor in a facts file': (ANCHOR, ['holds facts', 'has no fact'], FACTS_PATH),
+    'facts file without a fact': ('private theorem t : True := trivial\n', ['has no fact'], FACTS_PATH),
 }
 
 
@@ -245,32 +249,27 @@ class CheckProofs(unittest.TestCase):
     def test_pass(self):
         for name, text in PASS.items():
             with self.subTest(name):
-                text = text.replace('\n        ', '\n')
                 self.assertEqual(rules(text if 'theorem A000045.' in text else text + ANCHOR)[0], [])
         for name, (path, text) in PASS_AT.items():
             with self.subTest(name):
-                self.assertEqual(rules(text.replace('\n        ', '\n'), FACTS_HEADER, path)[0], [])
+                self.assertEqual(rules(text, path)[0], [])
 
     def test_fail(self):
-        headers = {'other import': 'import Lean.Elab\n\n',
-                   'import of the proof of a program': HEADER.rstrip('\n') + '\nimport Proof.A000.A000045.P2\n\n'}
-        cases = [(name, None, text, expected) for name, (text, expected) in FAIL.items()]
-        cases += [(name, path, text, expected) for name, (path, text, expected) in FAIL_AT.items()]
-        for name, path, text, expected in cases:
+        for name, (text, expected, *path) in FAIL.items():
             with self.subTest(name):
-                found = rules(text, headers.get(name, HEADER), path)[0]
+                found = rules(text, *path)[0]
                 for part in expected:
                     self.assertTrue(any(part in rule for rule in found), f'no rule with {part!r} in {found}')
 
     def test_theorems(self):
-        report = rules(PASS['anchor'].replace('\n        ', '\n'))[1]
+        report = rules(PASS['anchor'])[1]
         self.assertEqual([(t.name, t.kind, t.program) for t in report.theorems], [('A000045.anchor', 'anchor', '')])
         self.assertEqual(report.theorems[0].statement, '(n : ℕ) : A000045 n = (Nat.fib n : ℤ)')
-        report = rules(PASS['Spec proof'].replace('\n        ', '\n'))[1]
+        report = rules(PASS['Spec proof'])[1]
         self.assertEqual([(t.name, t.kind, t.program) for t in report.theorems],
                          [('A000045.P2.correct', 'spec', 'F(n-1)+F(n-2)')])
         self.assertEqual(check_proofs.Source(PROGRAM_PATH, '', report).module, 'Proof.A000.A000045.P2')
-        report = rules(PASS_AT['facts from the definition'][1].replace('\n        ', '\n'), HEADER, FACTS_PATH)[1]
+        report = rules(PASS_AT['facts from the definition'][1], FACTS_PATH)[1]
         self.assertEqual([name for _, _, name in report.facts], ['A000045.zero', 'A000045.add_two'])
         self.assertEqual(report.theorems, [])
         self.assertEqual(check_proofs.Source(FACTS_PATH, '', report).module, 'Proof.A000.A000045.Facts')
@@ -345,7 +344,8 @@ class Git(unittest.TestCase):
             ('lean/Proof/A000/A000003/Notes.lean', 'error', 'Change only proof files'),
             ('lean/Proof/A000/A000004.lean', 'error', 'The file is not UTF-8')])
         # The author of the pull request may change the files that the ledger of the base lists for them.
-        for author, warned in (('alice', ['lean/Proof/A000/A000001.lean']), ('bob', ['lean/Proof/A000/A000001/P1.lean']),
+        for author, warned in (('alice', ['lean/Proof/A000/A000001.lean']), ('Alice', ['lean/Proof/A000/A000001.lean']),
+                               ('bob', ['lean/Proof/A000/A000001/P1.lean']),
                                ('carol', ['lean/Proof/A000/A000001.lean', 'lean/Proof/A000/A000001/P1.lean'])):
             report = check_proofs.Report()
             check_proofs.changed_files(check_proofs.Repo(self.root, head), self.base, head, report, author)

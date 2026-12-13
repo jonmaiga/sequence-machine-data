@@ -162,7 +162,7 @@ HEADER_WORD = re.compile(rf'\s*(module|prelude)(?![{REST}.])')
 
 ALLOWED_IMPORT = re.compile(
     r'(?:Mathlib(?:\.[\w.]+)?|Batteries(?:\.[\w.]+)?|SequenceMachineLib(?:\.[\w.]+)?|Seq\.[\w.]+'
-    r'|Prog\.A[0-9]{3}\.A[0-9]{4}|Proof\.A[0-9]{3}\.A[0-9]{6}(?:\.Facts)?|Proof\.Lib(?:\.[\w.]+)?)', re.A)
+    r'|Prog\.A[0-9]{3}\.A[0-9]{4}|Proof\.Lib(?:\.[\w.]+)?)', re.A)
 SET_OPTION = re.compile(rf'set_option\s+maxHeartbeats\s+[1-9][0-9]*\s+in(?![{REST}.])')
 # A string may only be the symbol of a `local notation`: a name, symbols, or a name and then symbols. A symbol with
 # letters after other characters, a quote or the start or end of a comment would change how Lean reads the text after
@@ -184,9 +184,10 @@ INVISIBLE = re.compile('[\x00-\x09\x0b\x0c\x0e-\x1f\x7f-\x9f\xa0\xad\u061c\u1680
 PROOF_PATH = re.compile(r'lean/Proof/(A[0-9]{3})/(\1[0-9]{3})(?:/(?:P([0-9]+)|(Facts)))?\.lean$')
 PROOF_PATHS = ('`lean/Proof/Axxx/Axxxxxx.lean` (the anchor of a sequence), `lean/Proof/Axxx/Axxxxxx/P<hash>.lean` '
                '(the proof of a program) and `lean/Proof/Axxx/Axxxxxx/Facts.lean` (facts about a sequence)')
-ONE_THEOREM = 'A proof file holds one theorem, the one of its path'
+# The kinds of proof files that other files may import, for their anchor or their facts: all else in them is private.
 # Nothing imports the proof of a program, so that one that breaks blocks no other file.
-PROGRAM_PROOF_MODULE = re.compile(r'Proof\.A[0-9]{3}\.A[0-9]{6}\.P[0-9]+')
+IMPORTABLE = ('anchor', 'facts')
+ONE_THEOREM = 'A proof file holds one theorem, the one of its path'
 # A line of lean/contributors.tsv: the file, in lean/, and the GitHub login.
 LEDGER_LINE = re.compile(r'(Proof/[^\t\n]+)\t([^\t\n]+)(?:\t|$)', re.M)
 # The theorems and programs as the release finds them, the theorems in the text without comments. re.ASCII:
@@ -322,13 +323,15 @@ class Source:
     def __init__(self, path, text, report):
         self.path, self.text, self.report = path, text, report
         self.line_starts = [0] + [newline.end() for newline in re.finditer('\n', text)]
-        m = PROOF_PATH.search(path)
-        self.sequence = m.group(2) if m else None
-        self.kind = None if not m else 'facts' if m.group(4) else 'program' if m.group(3) else 'anchor'
-        suffix = '' if not m else '.Facts' if m.group(4) else f'.P{m.group(3)}' if m.group(3) else ''
-        self.module = f'Proof.{m.group(1)}.{m.group(2)}{suffix}' if m else None
-        # The theorem that the path names, the only one of the file that the release may find. A facts file has none.
-        self.theorem = theorem_of(m.group(2), m.group(3)) if m and self.kind != 'facts' else None
+        self.sequence = self.kind = self.module = self.theorem = None
+        if m := PROOF_PATH.search(path):
+            self.sequence, self.kind = m.group(2), kind_of(m)
+            self.module = m.group()[len('lean/'):-len('.lean')].replace('/', '.')
+            # The theorem that the path names, the only one of the file that the release may find. A facts file has
+            # none.
+            self.theorem = None if self.kind == 'facts' else theorem_of(self.sequence, m.group(3))
+        # Whether a `correct` or `anchor` theorem that goes in another file was reported.
+        self.misplaced = False
         # Of a facts file: its facts (position, name, statement), and the names of its private definitions.
         self.facts, self.definitions = [], set()
 
@@ -488,6 +491,17 @@ class Repo:
         return [path for path in self.proofs.get(name, []) if path not in checked]
 
 
+def kind_of(m):
+    """The kind of the proof file of a match of PROOF_PATH."""
+    return 'facts' if m.group(4) else 'program' if m.group(3) else 'anchor'
+
+
+def statement_of(kept, end):
+    """The statement of a theorem: from the end of its name to the first `:=`, as the release reads it."""
+    stop = kept.find(':=', end)
+    return ' '.join(kept[end:len(kept) if stop < 0 else stop].split())
+
+
 def theorem_of(seq, hash_):
     """The name of the `correct` theorem of a program, of the anchor of the sequence without a hash."""
     return f'{seq}.P{hash_}.correct' if hash_ else f'{seq}.anchor'
@@ -524,16 +538,16 @@ def check_file(repo, path, text, report):
     check_words(src, code, in_place)
     if src.kind == 'facts':
         check_facts(src, strings)
+    release = list(RELEASE_THEOREM.finditer(kept))
     # A file with another theorem is reported with the path where that one goes.
-    if (src.theorem and not re.search(rf'^theorem\s+{re.escape(src.theorem)}\b', kept, re.M | re.A)
-            and not any(key[0] == path and key[2] == ONE_THEOREM for key in report.findings)):
+    if src.theorem and not src.misplaced and src.theorem not in map(theorem_name, release):
         src.error(0, 'The file does not have the theorem of its path', f'`theorem {src.theorem}`')
     for pos in margin:
         if not src.reported(pos):
             src.error(pos, 'Indent the lines of a command after its first', tick(src.rest_of_line(pos)))
 
     # What the release finds must be one of the theorems above. One that does not start its line is reported already.
-    for found in RELEASE_THEOREM.finditer(kept):
+    for found in release:
         if found.start() not in declared and not src.reported(found.start(), NOT_ALLOWED):
             src.error(found.start(), 'The release would take this for a `correct` or `anchor` theorem, write it at '
                                      'the start of a line', tick(src.rest_of_line(found.start())))
@@ -568,14 +582,16 @@ def check_commands(repo, src, code, kept):
             module, what = m.group('module'), tick('import ' + m.group('module'))
             if seen_command:
                 src.error(pos, 'Imports go at the top of the file', what)
-            if PROGRAM_PROOF_MODULE.fullmatch(module):
-                src.error(pos, 'Do not import the proof of a program, of lean/Proof only anchors `Proof.Axxx.Axxxxxx` '
-                               'and `Proof.Lib`', what)
-            elif not ALLOWED_IMPORT.fullmatch(module):
+            file = 'lean/' + module.replace('.', '/') + '.lean'
+            # A proof file by its path, the path of the module unless that is written with a `/`.
+            proof = None if '/' in module else PROOF_PATH.fullmatch(file)
+            if proof and kind_of(proof) not in IMPORTABLE:
+                src.error(pos, 'Do not import the proof of a program, of lean/Proof only anchors, facts and `Proof.Lib`',
+                          what)
+            elif not proof and not ALLOWED_IMPORT.fullmatch(module):
                 src.error(pos, 'Import only Mathlib, Batteries and the modules of this repository', what)
-            elif not module.startswith(('Mathlib', 'Batteries')):
-                if not repo.exists('lean/' + module.replace('.', '/') + '.lean'):
-                    src.error(pos, 'The imported module does not exist', what)
+            elif not module.startswith(('Mathlib', 'Batteries')) and not repo.exists(file):
+                src.error(pos, 'The imported module does not exist', what)
             continue
         seen_command = True
         if keyword == 'namespace':
@@ -612,7 +628,7 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
                            '`Axxxxxx.P<hash>.correct` or `Axxxxxx.anchor` for that theorem', f'`{name}`')
         elif src.kind == 'facts' and not private:
             check_fact(src, kept, pos, name, end, namespaces)
-        elif src.kind == 'anchor' and not private:
+        elif src.kind in IMPORTABLE and not private:
             src.error(pos, 'Make the helpers of an anchor file `private`: other files use its anchor only', f'`{name}`')
         elif not private and not namespaces:
             src.warning(pos, 'Make helpers `private` or put them in a namespace of their own', f'`{name}`')
@@ -635,13 +651,12 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
     if kept[end:end + 1].strip() not in ('', ':', '(', '{', '[', '⦃'):
         src.error(pos, 'Write a space after the name of the theorem, it has no universe parameters', f'`{name}`')
         return
-    # The statement: from the name to the first `:=`, as the release reads it.
-    stop = kept.find(':=', end)
-    statement = ' '.join(kept[end:len(kept) if stop < 0 else stop].split())
+    statement = statement_of(kept, end)
     if src.kind == 'facts':
         src.error(pos, 'A facts file holds facts, no `correct` or `anchor` theorem',
                   f'`{name}` goes in {proof_path(seq, hash_)}')
     if src.theorem and name != src.theorem:
+        src.misplaced = True
         src.error(pos, ONE_THEOREM,
                   f'`{name}` goes in {proof_path(seq, hash_)}, this is the file of `{src.theorem}`')
     if not hash_:
@@ -682,13 +697,12 @@ def check_fact(src, kept, pos, name, end, namespaces):
     """A public theorem of a facts file, a fact: named for the sequence of the file, with a statement about the
     sequence that names no program. So the statement stays as it is when the sequence gets another canonical program,
     and only the proof of the fact needs an update."""
-    if namespaces or not re.fullmatch(rf'{src.sequence}\.[A-Za-z_][A-Za-z0-9_\']*(?:\.[A-Za-z_][A-Za-z0-9_\']*)*', name):
+    if namespaces or not name.startswith(src.sequence + '.'):
         src.error(pos, 'A public theorem of a facts file is a fact of its sequence, outside any namespace: '
                        '`theorem Axxxxxx.<name>`. Make the helpers `private`.',
                   f'`{".".join(namespaces + [name])}` in the facts of {src.sequence}')
         return
-    stop = kept.find(':=', end)
-    statement = ' '.join(kept[end:len(kept) if stop < 0 else stop].split())
+    statement = statement_of(kept, end)
     if not re.search(rf'\b{src.sequence}\b', statement, re.A):
         src.error(pos, 'The statement of a fact is about its sequence', f'`{name}` does not mention {src.sequence}')
     if re.search(r'(?<![A-Za-z0-9_])P[0-9]+\b', statement, re.A):
@@ -700,12 +714,14 @@ def check_fact(src, kept, pos, name, end, namespaces):
 def check_facts(src, strings):
     """The facts of a facts file together: there is one, and no statement hides a program behind a local notation
     or a private definition of the file, which other files do not have."""
-    if not src.facts and not src.reported(0):
+    if not src.facts:
         src.error(0, 'A facts file has no fact', f'a public `theorem {src.sequence}.<name>`')
     hidden = {content for _, content in strings} | src.definitions
+    # Any of these names on its own, the longest first: `ab` is not `a` and then something else.
+    words = '|'.join(re.escape(word) for word in sorted(hidden, key=len, reverse=True))
+    pattern = re.compile(rf'(?<![{REST}.])(?:{words})(?![{REST}])') if hidden else None
     for pos, name, statement in src.facts:
-        used = sorted(word for word in hidden
-                      if re.search(rf'(?<![{REST}.]){re.escape(word)}(?![{REST}])', statement))
+        used = sorted(set(pattern.findall(statement))) if pattern else []
         if used:
             src.error(pos, 'The statement of a fact uses no local notation and no private definition of its file',
                       f'`{name}` uses ' + ', '.join(tick(word) for word in used))
@@ -776,13 +792,15 @@ def decode(data, path, report):
         return None
 
 
+@functools.lru_cache(maxsize=None)
 def own_files(repo, base, author):
-    """The proof files that lean/contributors.tsv of base lists for the login. The ledger of base: a pull request
-    cannot list its author for the files of others."""
+    """The proof files that lean/contributors.tsv of base lists for the login, in any case of its letters. The ledger
+    of base: a pull request cannot list its author for the files of others."""
     if not author:
         return set()
     ledger = repo.blobs(base, ['lean/contributors.tsv'])['lean/contributors.tsv'] or b''
-    return {'lean/' + path for path, login in LEDGER_LINE.findall(ledger.decode('utf-8', 'replace')) if login == author}
+    return {'lean/' + path for path, login in LEDGER_LINE.findall(ledger.decode('utf-8', 'replace'))
+            if login.lower() == author.lower()}
 
 
 def changed_files(repo, base, head, report, author=None):
@@ -801,7 +819,6 @@ def changed_files(repo, base, head, report, author=None):
     files = []
     fields = r.stdout.decode('utf-8', 'replace').split('\0')
     blobs = repo.blobs(head, [path for path in fields[1::2] if PROOF_PATH.fullmatch(path)])
-    own = own_files(repo, base, author) if any(meta.split()[4] == 'M' for meta in fields[0::2] if meta) else set()
     # :<old mode> <new mode> <old id> <new id> <status>, then the path.
     for meta, path in zip(fields[0::2], fields[1::2]):
         mode, status = meta.split()[1], meta.split()[4]
@@ -812,7 +829,8 @@ def changed_files(repo, base, head, report, author=None):
         elif mode != '100644':
             report.add('error', path, 1, 'A proof file is a plain file: no link, not executable', f'mode {mode}')
         else:
-            if status == 'M' and removed.get(path, 0) > 0 and path not in own:
+            # The ledger is read for the first file that needs it.
+            if status == 'M' and removed.get(path, 0) > 0 and path not in own_files(repo, base, author):
                 report.add('warning', path, 1, 'Changes a proof file that is not one of the author of the pull request '
                                                'in lean/contributors.tsv',
                            plural(removed[path], 'line') + ' changed or removed')

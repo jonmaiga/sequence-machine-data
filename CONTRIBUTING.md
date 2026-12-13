@@ -191,9 +191,8 @@ python3 ../.github/scripts/check_proofs.py Proof/A000/A000217/P10269402890581615
 ```
 
 They take any number of files, list what to change and count the `correct` and `anchor` theorems that the release
-will find in them. Then
-check the axioms with a scratch file outside the repository, run from `lean/` with
-`lake env lean /absolute/path/to/scratch.lean`:
+will find in them, and the facts. Then check the axioms with a scratch file outside the repository, run from `lean/`
+with `lake env lean /absolute/path/to/scratch.lean`:
 
 ```lean
 import Proof.A000.A000217.P10269402890581615239

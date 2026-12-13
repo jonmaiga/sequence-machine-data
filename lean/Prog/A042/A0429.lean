@@ -3972,6 +3972,12 @@ namespace A042964
 def P9514820293687360035.Spec : Prop :=
   ∀ n, P9514820293687360035.a n = (A042964 (n + 1) : ℚ)
 
+theorem P9514820293687360035.correct : P9514820293687360035.Spec := by
+  intro n
+  simp only [A042964, Nat.add_sub_cancel, A042964.P9514820293687360035.a, A042964.P3900518661147837708.a, A047406, A047406.P9646542823083722602.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A042964
 
 /-! ## A042964.P7207831795801230311

@@ -1,7 +1,8 @@
 name: Proof checks
 
 # Quick checks of the proof files of a pull request, without Lean (.github/scripts/check_proofs.py): only lean/Proof
-# changes, allowed commands, the theorem names that the release finds, and that the programs they name exist.
+# changes, one theorem per file at the path of its name, allowed commands, the theorem names that the release finds,
+# and that the programs they name exist.
 #
 # pull_request, not pull_request_target: GitHub blocks that event in public repositories by default. So the workflow
 # file is the one of the pull request, which can change its own checks: do not trust this run for a pull request that
