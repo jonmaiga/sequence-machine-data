@@ -17,8 +17,7 @@ definition is trusted.
   definition of its sequence at every index. A `Spec` is open when `Prog/` has neither a `theorem P<hash>.correct` for
   it nor a note that a hand-written proof in `Proof/` proves it.
 - **An anchor**, `theorem Axxxxxx.anchor`: the definition of a sequence equals an independent definition, e.g. from
-  Mathlib. Nearly every file in [`lean/Proof/`](lean/Proof/) has one. The sequence must have a definition, an
-  `undefined` one cannot have an anchor.
+  Mathlib. A sequence has at most one. The sequence must have a definition, an `undefined` one cannot have an anchor.
 
 What counts most:
 
@@ -38,13 +37,24 @@ issue.
 
 ## How to write a proof file
 
-One file per sequence: `lean/Proof/Axxx/Axxxxxx.lean`, e.g. `lean/Proof/A000/A000217.lean` for A000217. If the file
-already exists, add the imports you need and your theorems at its end, and leave the rest unchanged.
+One theorem per file, at the path that its name gives:
 
-Write each `correct` and `anchor` theorem at the top level, with its full name: `theorem Axxxxxx...` at the start of a
-line. Inside `namespace Axxxxxx` it is not found. Lean reads such a theorem as if it were inside the namespaces of its
-name, so short names such as `P<hash>.a` still work in it. For example,
-[`lean/Proof/A000/A000217.lean`](lean/Proof/A000/A000217.lean) proves the `Spec` of the program `C(n+1, 2)` of A000217:
+- **the proof of a `Spec`:** `lean/Proof/Axxx/Axxxxxx/P<hash>.lean`, e.g.
+  `lean/Proof/A000/A000217/P10269402890581615239.lean` for `A000217.P10269402890581615239.correct`,
+- **an anchor:** `lean/Proof/Axxx/Axxxxxx.lean`, e.g. `lean/Proof/A000/A000045.lean` for `A000045.anchor`.
+
+A file holds that theorem and its helpers, and no other `correct` or `anchor` theorem. So a proof that stops building
+takes no other theorem with it, and two pull requests do not change the same file. A pull request adds files: change
+a file that is already there only when it is yours, e.g. to repair it.
+
+Lemmas about a sequence that several proofs use go in its facts file, `lean/Proof/Axxx/Axxxxxx/Facts.lean`, see
+[Facts](#facts) below.
+
+Write the theorem at the top level, with its full name: `theorem Axxxxxx...` at the start of a line. Inside
+`namespace Axxxxxx` it is not found. Lean reads such a theorem as if it were inside the namespaces of its name, so
+short names such as `P<hash>.a` still work in it. For example,
+[`lean/Proof/A000/A000217/P10269402890581615239.lean`](lean/Proof/A000/A000217/P10269402890581615239.lean) proves the
+`Spec` of the program `C(n+1, 2)` of A000217:
 
 ```lean
 import Prog.A000.A0002
@@ -77,19 +87,48 @@ theorem A000217.P10269402890581615239.correct : A000217.P10269402890581615239.Sp
 ```
 
 - **Imports:** at the top, one per line: the `Prog` module of the sequence (the first five characters of its id, e.g.
-  `Prog.A000.A0002` holds A000200 to A000299), Mathlib and Batteries modules and other `Proof` modules, e.g. to use
-  the anchor of another sequence.
+  `Prog.A000.A0002` holds A000200 to A000299), Mathlib and Batteries modules, and the anchor and facts files of
+  sequences, e.g. `Proof.A000.A000045` to use `A000045.anchor` and `Proof.A000.A000002.Facts` to use the facts of
+  A000002. The proof of a program is not imported: nothing may depend on it, so that it blocks no other file when it
+  breaks.
 - **`correct` theorems:** the statement is the `Spec` of the program, `Axxxxxx.P<hash>.Spec`, and that `Spec` is open
   on the current `main`.
 - **Anchors:** the statement is binders and a claim about `Axxxxxx`, e.g.
   `theorem A000217.anchor (n : ℕ) : A000217 n = ∑ i ∈ Finset.range (n + 1), (i : ℤ)`. It must read on its own, with
   the file's `open` commands but without its local notation. We review every anchor statement by hand: it must state
   what the sequence is, as in its OEIS name, with standard definitions.
-- **Helpers:** make them `private`, or put them in a namespace of their own (`namespace A000217.Proof` ...
-  `end A000217.Proof`) before the theorem. The name of a helper must not start with the name of a `correct` or
-  `anchor` theorem, as `A000217.anchor'` does: it would be taken for that theorem.
+- **Helpers:** make them `private`. In the proof of a program they may also be in a namespace of their own
+  (`namespace A000217.Proof` ... `end A000217.Proof`) before the theorem; in an anchor or a facts file they must be
+  `private`, since other files import these and may use nothing of them but the anchor and the facts. The name of a
+  helper must not start with the name of a `correct` or `anchor` theorem, as `A000217.anchor'` does: it would be taken
+  for that theorem.
 - **Programs:** every program that the file names, `Axxxxxx.P<hash>`, must exist on the current `main`, also one that
   only a comment names.
+
+### Facts
+
+A fact is a theorem about a sequence that other proofs use in place of unfolding its definition. The facts of a
+sequence are in `lean/Proof/Axxx/Axxxxxx/Facts.lean`, e.g.
+[`lean/Proof/A000/A000002/Facts.lean`](lean/Proof/A000/A000002/Facts.lean):
+
+```lean
+/-- A term is 1 where A156253 is odd and 2 where it is even. -/
+theorem A000002.eq_gcd (i : ℕ) : A000002 (i + 1) = Int.gcd (A156253 (i + 1)) 2 := by
+  simp only [A000002, A000002.P13330532946811820297.a, memo_apply, A156253, Nat.add_sub_cancel]
+  rw [gcd_two, roundAway_natCast]
+  rfl
+```
+
+- **Name:** `theorem Axxxxxx.<name>` at the top level, for the sequence of the file. Every other theorem and
+  definition of the file is `private`.
+- **Statement:** about the sequence, and it names no program: no `P<hash>`, and no local notation or private
+  definition of the file, which could hide one. Only the proof may open the definition. So when the sequence gets
+  another canonical program the statement stays as it is: the proof of the fact needs an update, the proofs that use
+  the fact do not.
+- **Proof:** from the anchor of the sequence where it has one and the anchor does not need the fact itself, e.g.
+  `simp [A000045.anchor, Nat.fib_add_two]`. Such a fact does not depend on the canonical program at all. Otherwise
+  from the definition, as above.
+- **A facts file that stops building** blocks the files that import it until it is repaired, it does not remove them.
 
 ### Allowed commands
 
@@ -128,7 +167,9 @@ does, so that nothing can hide in it:
 - tabs and characters that do not show. A proof file is a plain UTF-8 file.
 
 Change nothing outside `lean/Proof/` and nothing in `lean/Proof/Lib/`, the lemmas that the generated proofs share:
-please propose changes to it in an issue. Do not delete a proof file.
+please propose changes to it in an issue. Do not delete a proof file, and leave the proof files of others as they
+are: the checks warn about a changed file that [`lean/contributors.tsv`](lean/contributors.tsv) does not list for
+you.
 
 ## Before you open a pull request
 
@@ -139,22 +180,23 @@ Work on the current `main`, `Prog/` changes at every release. A shallow clone wi
 GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/<you>/sequence-machine-data.git
 cd sequence-machine-data/lean
 lake exe cache get
-lake build Proof.A000.A000217
+lake build Proof.A000.A000217.P10269402890581615239
 ```
 
 This builds your file and the modules it imports. Then run the checks of the rules above, they need Python 3.8 or
 later and no Lean:
 
 ```sh
-python3 ../.github/scripts/check_proofs.py Proof/A000/A000217.lean
+python3 ../.github/scripts/check_proofs.py Proof/A000/A000217/P10269402890581615239.lean
 ```
 
-They list what to change and count the `correct` and `anchor` theorems that the release will find in the file. Then
+They take any number of files, list what to change and count the `correct` and `anchor` theorems that the release
+will find in them. Then
 check the axioms with a scratch file outside the repository, run from `lean/` with
 `lake env lean /absolute/path/to/scratch.lean`:
 
 ```lean
-import Proof.A000.A000217
+import Proof.A000.A000217.P10269402890581615239
 #print axioms A000217.P10269402890581615239.correct
 ```
 
@@ -178,8 +220,9 @@ the commit messages name, if they have a GitHub account.
 
 The Lean project is regenerated at every release. A proof that unfolds programs stops building when one of them is
 replaced or removed, e.g. when a sequence gets a new canonical program. We fix what is quick to fix and otherwise remove
-the proof, you are welcome to update it. Proofs that use the anchors of other sequences last longer than ones that
-unfold their programs.
+the proof, you are welcome to update it. A proof that breaks takes no other with it, since every theorem has a file
+of its own. Proofs that use the anchors and the facts of other sequences last longer than ones that unfold their
+programs.
 
 ## License
 

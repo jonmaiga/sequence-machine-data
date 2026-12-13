@@ -136,7 +136,7 @@ private theorem sum_primePow_divisors (n : ℕ) (hn : n ≠ 0) (h : ℕ → ℚ)
   simp
 
 /-- The arithmetic derivative: `n ∑_{p ∣ n} v_p(n) / p`. -/
-theorem closed (n : ℕ) :
+private theorem closed (n : ℕ) :
     (A003415 n : ℚ) = n * n.factorization.sum fun p k => (k : ℚ) / p := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp [A003415_eq]

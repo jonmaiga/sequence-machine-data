@@ -53,6 +53,8 @@ jobs:
       - name: Check the proof files
         env:
           OWN: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          # The author may change the proof files that lean/contributors.tsv of main lists for them, e.g. to repair one.
+          AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           # A pull request from a branch of this repository that changes more than proof files is a release, it
           # changes all of lean/: not checked. One from a fork is always checked.
@@ -61,4 +63,4 @@ jobs:
             echo "::notice::Not checked: a pull request of this repository that changes more than lean/Proof."
             exit 0
           fi
-          python3 .github/scripts/check_proofs.py --base 'refs/pull/merge^1' --head refs/pull/merge
+          python3 .github/scripts/check_proofs.py --base 'refs/pull/merge^1' --head refs/pull/merge --author "$AUTHOR"

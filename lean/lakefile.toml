@@ -27,8 +27,9 @@ globs = ["Seq.+"]
 name = "Prog"
 globs = ["Prog.+"]
 
-# Hand-written proofs, never written by the generator. One file per sequence, e.g. Proof/A000/A000045.lean, with its
-# anchor `A000045.anchor` and the proofs `A000045.P<hash>.correct` of the claims (`Spec`) in Prog.
+# Hand-written proofs, never written by the generator. One theorem per file: Proof/A000/A000045.lean holds the anchor
+# `A000045.anchor`, Proof/A000/A000217/P<hash>.lean the proof `A000217.P<hash>.correct` of a claim (`Spec`) in Prog.
+# Proof/A000/A000002/Facts.lean holds facts about a sequence that other proofs use.
 [[lean_lib]]
 name = "Proof"
 globs = ["Proof.+"]

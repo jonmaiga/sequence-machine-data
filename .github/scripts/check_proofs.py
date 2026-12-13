@@ -2,10 +2,17 @@
 """Quick checks of the proof files of a pull request, without Lean: the rules of CONTRIBUTING.md that can be read
 from the text. Building the files and checking their axioms is a separate step.
 
-usage: check_proofs.py [--repo DIR] [--base REV] [--head REV] [FILE ...]
+usage: check_proofs.py [--repo DIR] [--base REV] [--head REV] [--author LOGIN] [FILE ...]
 
 Without FILEs it checks the files that --head (default HEAD) changes from --base (default HEAD^1). With FILEs it
-checks those files, e.g. before a commit.
+checks those files, e.g. before a commit. --author is the GitHub login of the author of a pull request: changing a
+proof file that lean/contributors.tsv of --base lists for that login is not reported.
+
+A proof file holds one theorem, the one its path names: lean/Proof/Axxx/Axxxxxx.lean the anchor of the sequence,
+lean/Proof/Axxx/Axxxxxx/P<hash>.lean the proof of the Spec of one of its programs. So a proof that no longer builds
+takes no other theorem with it, and two pull requests do not change the same file. lean/Proof/Axxx/Axxxxxx/Facts.lean
+holds facts, theorems about the sequence whose statements name no program: what other files use of it. Files depend
+on each other through anchors and facts only, the helpers of an anchor or a facts file are private.
 
 It looks up programs and sequences in lean/Prog and lean/Seq of --repo (default: the repository of the working
 directory), from the working tree or, when a file is not checked out, from --head.
@@ -155,7 +162,7 @@ HEADER_WORD = re.compile(rf'\s*(module|prelude)(?![{REST}.])')
 
 ALLOWED_IMPORT = re.compile(
     r'(?:Mathlib(?:\.[\w.]+)?|Batteries(?:\.[\w.]+)?|SequenceMachineLib(?:\.[\w.]+)?|Seq\.[\w.]+'
-    r'|Prog\.A[0-9]{3}\.A[0-9]{4}|Proof\.A[0-9]{3}\.A[0-9]{6}|Proof\.Lib(?:\.[\w.]+)?)', re.A)
+    r'|Prog\.A[0-9]{3}\.A[0-9]{4}|Proof\.A[0-9]{3}\.A[0-9]{6}(?:\.Facts)?|Proof\.Lib(?:\.[\w.]+)?)', re.A)
 SET_OPTION = re.compile(rf'set_option\s+maxHeartbeats\s+[1-9][0-9]*\s+in(?![{REST}.])')
 # A string may only be the symbol of a `local notation`: a name, symbols, or a name and then symbols. A symbol with
 # letters after other characters, a quote or the start or end of a comment would change how Lean reads the text after
@@ -172,8 +179,16 @@ SYMBOL_RULES = (
 INVISIBLE = re.compile('[\x00-\x09\x0b\x0c\x0e-\x1f\x7f-\x9f\xa0\xad\u061c\u1680\u180e\u2000-\u200f\u2028-\u202f'
                        '\u205f-\u206f\u3000\ufeff\ufff9-\ufffb\U000e0000-\U000e007f]|\r(?!\n)')
 
-# A proof file, its folder is the start of the id of its sequence.
-PROOF_PATH = re.compile(r'lean/Proof/(A[0-9]{3})/(\1[0-9]{3})\.lean$')
+# A proof file: the anchor of a sequence, the proof of one of its programs (group 3, the hash), or its facts (group
+# 4). The folder is the start of the id of the sequence.
+PROOF_PATH = re.compile(r'lean/Proof/(A[0-9]{3})/(\1[0-9]{3})(?:/(?:P([0-9]+)|(Facts)))?\.lean$')
+PROOF_PATHS = ('`lean/Proof/Axxx/Axxxxxx.lean` (the anchor of a sequence), `lean/Proof/Axxx/Axxxxxx/P<hash>.lean` '
+               '(the proof of a program) and `lean/Proof/Axxx/Axxxxxx/Facts.lean` (facts about a sequence)')
+ONE_THEOREM = 'A proof file holds one theorem, the one of its path'
+# Nothing imports the proof of a program, so that one that breaks blocks no other file.
+PROGRAM_PROOF_MODULE = re.compile(r'Proof\.A[0-9]{3}\.A[0-9]{6}\.P[0-9]+')
+# A line of lean/contributors.tsv: the file, in lean/, and the GitHub login.
+LEDGER_LINE = re.compile(r'(Proof/[^\t\n]+)\t([^\t\n]+)(?:\t|$)', re.M)
 # The theorems and programs as the release finds them, the theorems in the text without comments. re.ASCII:
 # std::regex reads bytes, its \d, \s and \b know ASCII only.
 RELEASE_THEOREM = re.compile(r'theorem\s+(A\d{6})\.(?:P(\d+)\.correct|anchor)\b', re.A)
@@ -295,6 +310,7 @@ class Theorem:
 class Report:
     findings: dict = field(default_factory=dict)  # by (path, line, rule): one finding of a rule per line
     theorems: list = field(default_factory=list)
+    facts: list = field(default_factory=list)  # (path, line, name)
 
     def add(self, level, path, line, rule, detail=''):
         self.findings.setdefault((path, line, rule), Finding(level, path, line, rule, detail))
@@ -308,7 +324,13 @@ class Source:
         self.line_starts = [0] + [newline.end() for newline in re.finditer('\n', text)]
         m = PROOF_PATH.search(path)
         self.sequence = m.group(2) if m else None
-        self.module = f'Proof.{m.group(1)}.{m.group(2)}' if m else None
+        self.kind = None if not m else 'facts' if m.group(4) else 'program' if m.group(3) else 'anchor'
+        suffix = '' if not m else '.Facts' if m.group(4) else f'.P{m.group(3)}' if m.group(3) else ''
+        self.module = f'Proof.{m.group(1)}.{m.group(2)}{suffix}' if m else None
+        # The theorem that the path names, the only one of the file that the release may find. A facts file has none.
+        self.theorem = theorem_of(m.group(2), m.group(3)) if m and self.kind != 'facts' else None
+        # Of a facts file: its facts (position, name, statement), and the names of its private definitions.
+        self.facts, self.definitions = [], set()
 
     def line(self, pos):
         return bisect.bisect_right(self.line_starts, pos)
@@ -466,9 +488,19 @@ class Repo:
         return [path for path in self.proofs.get(name, []) if path not in checked]
 
 
+def theorem_of(seq, hash_):
+    """The name of the `correct` theorem of a program, of the anchor of the sequence without a hash."""
+    return f'{seq}.P{hash_}.correct' if hash_ else f'{seq}.anchor'
+
+
 def theorem_name(m):
     """The theorem of a match of RELEASE_THEOREM."""
-    return f'{m.group(1)}.P{m.group(2)}.correct' if m.group(2) else f'{m.group(1)}.anchor'
+    return theorem_of(m.group(1), m.group(2))
+
+
+def proof_path(seq, hash_):
+    """The proof file of the `correct` theorem of a program, of the anchor of the sequence without a hash."""
+    return f'lean/Proof/{seq[:4]}/{seq}' + (f'/P{hash_}.lean' if hash_ else '.lean')
 
 
 # ---- The checks of a file
@@ -490,6 +522,12 @@ def check_file(repo, path, text, report):
 
     in_place, margin, declared = check_commands(repo, src, code, kept)
     check_words(src, code, in_place)
+    if src.kind == 'facts':
+        check_facts(src, strings)
+    # A file with another theorem is reported with the path where that one goes.
+    if (src.theorem and not re.search(rf'^theorem\s+{re.escape(src.theorem)}\b', kept, re.M | re.A)
+            and not any(key[0] == path and key[2] == ONE_THEOREM for key in report.findings)):
+        src.error(0, 'The file does not have the theorem of its path', f'`theorem {src.theorem}`')
     for pos in margin:
         if not src.reported(pos):
             src.error(pos, 'Indent the lines of a command after its first', tick(src.rest_of_line(pos)))
@@ -530,7 +568,10 @@ def check_commands(repo, src, code, kept):
             module, what = m.group('module'), tick('import ' + m.group('module'))
             if seen_command:
                 src.error(pos, 'Imports go at the top of the file', what)
-            if not ALLOWED_IMPORT.fullmatch(module):
+            if PROGRAM_PROOF_MODULE.fullmatch(module):
+                src.error(pos, 'Do not import the proof of a program, of lean/Proof only anchors `Proof.Axxx.Axxxxxx` '
+                               'and `Proof.Lib`', what)
+            elif not ALLOWED_IMPORT.fullmatch(module):
                 src.error(pos, 'Import only Mathlib, Batteries and the modules of this repository', what)
             elif not module.startswith(('Mathlib', 'Batteries')):
                 if not repo.exists('lean/' + module.replace('.', '/') + '.lean'):
@@ -548,6 +589,8 @@ def check_commands(repo, src, code, kept):
         elif keyword in ('theorem', 'lemma') and m.group('declared'):
             declared.add(pos + m.end('head') - len(keyword))
             check_theorem(repo, src, kept, pos, m, [name for name, _ in namespaces])
+        elif keyword in ('def', 'abbrev') and m.group('declared'):
+            src.definitions.add(m.group('declared'))
     for name, pos in namespaces:
         src.error(pos, '`namespace` without `end`', f'`namespace {name}`')
     return in_place, margin, declared
@@ -567,6 +610,10 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
         if RELEASE_THEOREM.match(kept, pos + m.end('head') - len(keyword)):
             src.error(pos, 'Give the helper another name: the release takes a name that starts with '
                            '`Axxxxxx.P<hash>.correct` or `Axxxxxx.anchor` for that theorem', f'`{name}`')
+        elif src.kind == 'facts' and not private:
+            check_fact(src, kept, pos, name, end, namespaces)
+        elif src.kind == 'anchor' and not private:
+            src.error(pos, 'Make the helpers of an anchor file `private`: other files use its anchor only', f'`{name}`')
         elif not private and not namespaces:
             src.warning(pos, 'Make helpers `private` or put them in a namespace of their own', f'`{name}`')
         return
@@ -575,7 +622,7 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
         src.error(pos, 'Name the sequence in the theorem: `theorem Axxxxxx.P<hash>.correct` or '
                        '`theorem Axxxxxx.anchor`', f'`{full}`')
         return
-    expected = f'{seq}.P{hash_}.correct' if hash_ else f'{seq}.anchor'
+    expected = theorem_of(seq, hash_)
     if namespaces or name != expected:
         src.error(pos, 'Write `correct` and `anchor` theorems outside any namespace, with their full name: the '
                        'release only finds that form. The short names of the namespace still work in the theorem.',
@@ -591,9 +638,12 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
     # The statement: from the name to the first `:=`, as the release reads it.
     stop = kept.find(':=', end)
     statement = ' '.join(kept[end:len(kept) if stop < 0 else stop].split())
-    if src.sequence and seq != src.sequence:
-        src.warning(pos, 'A theorem about another sequence than the one of its file',
-                    f'`{name}` in the file of {src.sequence}')
+    if src.kind == 'facts':
+        src.error(pos, 'A facts file holds facts, no `correct` or `anchor` theorem',
+                  f'`{name}` goes in {proof_path(seq, hash_)}')
+    if src.theorem and name != src.theorem:
+        src.error(pos, ONE_THEOREM,
+                  f'`{name}` goes in {proof_path(seq, hash_)}, this is the file of `{src.theorem}`')
     if not hash_:
         definition = repo.definition(seq)
         if definition != 'def':
@@ -626,6 +676,39 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
     formula = re.search(r'^`(.*)`$', block, re.M)
     src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'spec', statement,
                                        formula.group(1) if formula else ''))
+
+
+def check_fact(src, kept, pos, name, end, namespaces):
+    """A public theorem of a facts file, a fact: named for the sequence of the file, with a statement about the
+    sequence that names no program. So the statement stays as it is when the sequence gets another canonical program,
+    and only the proof of the fact needs an update."""
+    if namespaces or not re.fullmatch(rf'{src.sequence}\.[A-Za-z_][A-Za-z0-9_\']*(?:\.[A-Za-z_][A-Za-z0-9_\']*)*', name):
+        src.error(pos, 'A public theorem of a facts file is a fact of its sequence, outside any namespace: '
+                       '`theorem Axxxxxx.<name>`. Make the helpers `private`.',
+                  f'`{".".join(namespaces + [name])}` in the facts of {src.sequence}')
+        return
+    stop = kept.find(':=', end)
+    statement = ' '.join(kept[end:len(kept) if stop < 0 else stop].split())
+    if not re.search(rf'\b{src.sequence}\b', statement, re.A):
+        src.error(pos, 'The statement of a fact is about its sequence', f'`{name}` does not mention {src.sequence}')
+    if re.search(r'(?<![A-Za-z0-9_])P[0-9]+\b', statement, re.A):
+        src.error(pos, 'The statement of a fact names no program, only its proof may', f'`{name}`')
+    src.facts.append((pos, name, statement))
+    src.report.facts.append((src.path, src.line(pos), name))
+
+
+def check_facts(src, strings):
+    """The facts of a facts file together: there is one, and no statement hides a program behind a local notation
+    or a private definition of the file, which other files do not have."""
+    if not src.facts and not src.reported(0):
+        src.error(0, 'A facts file has no fact', f'a public `theorem {src.sequence}.<name>`')
+    hidden = {content for _, content in strings} | src.definitions
+    for pos, name, statement in src.facts:
+        used = sorted(word for word in hidden
+                      if re.search(rf'(?<![{REST}.]){re.escape(word)}(?![{REST}])', statement))
+        if used:
+            src.error(pos, 'The statement of a fact uses no local notation and no private definition of its file',
+                      f'`{name}` uses ' + ', '.join(tick(word) for word in used))
 
 
 def check_words(src, code, in_place):
@@ -693,8 +776,18 @@ def decode(data, path, report):
         return None
 
 
-def changed_files(repo, base, head, report):
-    """The proof files that head changes from base, as (path, text). Other changes are errors."""
+def own_files(repo, base, author):
+    """The proof files that lean/contributors.tsv of base lists for the login. The ledger of base: a pull request
+    cannot list its author for the files of others."""
+    if not author:
+        return set()
+    ledger = repo.blobs(base, ['lean/contributors.tsv'])['lean/contributors.tsv'] or b''
+    return {'lean/' + path for path, login in LEDGER_LINE.findall(ledger.decode('utf-8', 'replace')) if login == author}
+
+
+def changed_files(repo, base, head, report, author=None):
+    """The proof files that head changes from base, as (path, text). Other changes are errors. The author of the pull
+    request may change the proof files that are theirs, e.g. to repair one."""
     r = repo.git('diff', '--raw', '--no-abbrev', '--no-renames', '-z', base, head)
     if r.returncode != 0:
         raise SystemExit(f'git diff {base} {head} failed: {r.stderr.decode("utf-8", "replace").strip()}')
@@ -708,18 +801,20 @@ def changed_files(repo, base, head, report):
     files = []
     fields = r.stdout.decode('utf-8', 'replace').split('\0')
     blobs = repo.blobs(head, [path for path in fields[1::2] if PROOF_PATH.fullmatch(path)])
+    own = own_files(repo, base, author) if any(meta.split()[4] == 'M' for meta in fields[0::2] if meta) else set()
     # :<old mode> <new mode> <old id> <new id> <status>, then the path.
     for meta, path in zip(fields[0::2], fields[1::2]):
         mode, status = meta.split()[1], meta.split()[4]
         if not PROOF_PATH.fullmatch(path):
-            report.add('error', path, 1, 'Change only proof files `lean/Proof/Axxx/Axxxxxx.lean`, see CONTRIBUTING.md')
+            report.add('error', path, 1, 'Change only proof files, see CONTRIBUTING.md', 'they are ' + PROOF_PATHS)
         elif status == 'D':
             report.add('error', path, 1, 'Do not delete proof files')
         elif mode != '100644':
             report.add('error', path, 1, 'A proof file is a plain file: no link, not executable', f'mode {mode}')
         else:
-            if status == 'M' and removed.get(path, 0) > 0:
-                report.add('warning', path, 1, 'Add to an existing file and leave the rest unchanged',
+            if status == 'M' and removed.get(path, 0) > 0 and path not in own:
+                report.add('warning', path, 1, 'Changes a proof file that is not one of the author of the pull request '
+                                               'in lean/contributors.tsv',
                            plural(removed[path], 'line') + ' changed or removed')
             if blobs[path] is None:
                 report.add('error', path, 1, 'Cannot read the file')
@@ -736,7 +831,7 @@ def named_files(names, report):
         m = PROOF_PATH.search(os.path.abspath(name).replace(os.sep, '/'))
         path = m.group() if m else name
         if not m:
-            report.add('error', path, 1, 'A proof file is `lean/Proof/Axxx/Axxxxxx.lean`')
+            report.add('error', path, 1, 'Not a proof file', 'they are ' + PROOF_PATHS)
         with open(name, 'rb') as f:
             text = decode(f.read(), path, report)
         if text is not None:
@@ -800,6 +895,7 @@ def main():
     parser.add_argument('--repo', help='the repository, default: the one of the working directory')
     parser.add_argument('--base', default='HEAD^1')
     parser.add_argument('--head', default='HEAD')
+    parser.add_argument('--author', help='the GitHub login of the author of the pull request')
     parser.add_argument('files', nargs='*')
     args = parser.parse_args()
 
@@ -807,7 +903,10 @@ def main():
                                        check=True).stdout.strip()
     repo = Repo(root, args.head)
     report = Report()
-    files = named_files(args.files, report) if args.files else changed_files(repo, args.base, args.head, report)
+    if args.files:
+        files = named_files(args.files, report)
+    else:
+        files = changed_files(repo, args.base, args.head, report, args.author)
     # The Prog modules of the programs that the files name: the checks read them.
     repo.load({repo.prog_path(seq) for _, text in files for seq, _ in RELEASE_PROGRAM.findall(text)})
     for path, text in files:
@@ -819,8 +918,9 @@ def main():
     warnings = [f for f in findings if f.level == 'warning']
     kinds = [t.kind for t in report.theorems]
     counts = (f'{plural(len(files), "file")}. The release finds {plural(kinds.count("spec"), "Spec proof")} and '
-              f'{plural(kinds.count("anchor"), "anchor")} in them. {plural(len(errors), "error")}, '
-              f'{plural(len(warnings), "warning")}.')
+              f'{plural(kinds.count("anchor"), "anchor")} in them'
+              + (f', and they have {plural(len(report.facts), "fact")}' if report.facts else '')
+              + f'. {plural(len(errors), "error")}, {plural(len(warnings), "warning")}.')
     if os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_STEP_SUMMARY'):
         # GitHub shows ten annotations of a kind, the summary has all findings.
         for f in errors[:50] + warnings[:50]:

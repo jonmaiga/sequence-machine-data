@@ -11267,7 +11267,7 @@ namespace A017535
 def P16605091539099089274.Spec : Prop :=
   ∀ n, P16605091539099089274.a n = (A017535 n : ℝ)
 
-/-! `P16605091539099089274.correct` is a hand-written proof in `Proof.A017.A017535`. -/
+/-! `P16605091539099089274.correct` is a hand-written proof in `Proof.A017.A017535.P16605091539099089274`. -/
 
 end A017535
 
@@ -16589,7 +16589,7 @@ namespace A017548
 def P15271660604294241914.Spec : Prop :=
   ∀ n, P15271660604294241914.a n = (A017548 n : ℝ)
 
-/-! `P15271660604294241914.correct` is a hand-written proof in `Proof.A017.A017548`. -/
+/-! `P15271660604294241914.correct` is a hand-written proof in `Proof.A017.A017548.P15271660604294241914`. -/
 
 end A017548
 

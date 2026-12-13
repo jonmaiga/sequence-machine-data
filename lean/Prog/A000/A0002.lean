@@ -4868,7 +4868,7 @@ namespace A000217
 def P10269402890581615239.Spec : Prop :=
   ∀ n, (P10269402890581615239.a n : ℤ) = A000217 n
 
-/-! `P10269402890581615239.correct` is a hand-written proof in `Proof.A000.A000217`. -/
+/-! `P10269402890581615239.correct` is a hand-written proof in `Proof.A000.A000217.P10269402890581615239`. -/
 
 end A000217
 

@@ -2702,7 +2702,7 @@ namespace A028018
 def P3000566333833015566.Spec : Prop :=
   ∀ n, P3000566333833015566.a n = (A028018 n : ℚ)
 
-/-! `P3000566333833015566.correct` is a hand-written proof in `Proof.A028.A028018`. -/
+/-! `P3000566333833015566.correct` is a hand-written proof in `Proof.A028.A028018.P3000566333833015566`. -/
 
 end A028018
 
@@ -6883,7 +6883,7 @@ namespace A028034
 def P16534116035022150400.Spec : Prop :=
   ∀ n, P16534116035022150400.a n = A028034 n
 
-/-! `P16534116035022150400.correct` is a hand-written proof in `Proof.A028.A028034`. -/
+/-! `P16534116035022150400.correct` is a hand-written proof in `Proof.A028.A028034.P16534116035022150400`. -/
 
 end A028034
 

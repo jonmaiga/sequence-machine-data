@@ -138,7 +138,7 @@ namespace A011000
 def P1350831601775322709.Spec : Prop :=
   ∀ n, P1350831601775322709.a n = A011000 (n + 47)
 
-/-! `P1350831601775322709.correct` is a hand-written proof in `Proof.A011.A011000`. -/
+/-! `P1350831601775322709.correct` is a hand-written proof in `Proof.A011.A011000.P1350831601775322709`. -/
 
 end A011000
 
