@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Quick checks of the proof files of a pull request, without Lean: the rules of CONTRIBUTING.md that can be read
-from the text. Building the files and checking their axioms is a separate step.
+"""Quick checks of the proof files and tactics of a pull request, without Lean: the rules of CONTRIBUTING.md that can
+be read from the text. Building the files, checking their axioms and trying the tactics are separate steps.
 
 usage: check_proofs.py [--repo DIR] [--base REV] [--head REV] [--author LOGIN] [FILE ...]
 
@@ -13,6 +13,10 @@ lean/Proof/Axxx/Axxxxxx/P<hash>.lean the proof of the Spec of one of its program
 takes no other theorem with it, and two pull requests do not change the same file. lean/Proof/Axxx/Axxxxxx/Facts.lean
 holds facts, theorems about the sequence whose statements name no program: what other files use of it. Files depend
 on each other through anchors and facts only, the helpers of an anchor or a facts file are private.
+
+A tactic is lean/Tactics/<name>.tactic, a script with slots that the release fills in for each claim it tries the
+tactic on, and lean/Tactics/tactics.tsv lists the tactics by number. A pull request appends tactics to the list, the
+script of a tactic is never changed: it is part of the keys of the proofs that the tactic found.
 
 It looks up programs and sequences in lean/Prog and lean/Seq of --repo (default: the repository of the working
 directory), from the working tree or, when a file is not checked out, from --head.
@@ -189,7 +193,7 @@ PROOF_PATHS = ('`lean/Proof/Axxx/Axxxxxx.lean` (the anchor of a sequence), `lean
 IMPORTABLE = ('anchor', 'facts')
 ONE_THEOREM = 'A proof file holds one theorem, the one of its path'
 # A line of lean/contributors.tsv: the file, in lean/, and the GitHub login.
-LEDGER_LINE = re.compile(r'(Proof/[^\t\n]+)\t([^\t\n]+)(?:\t|$)', re.M)
+LEDGER_LINE = re.compile(r'((?:Proof|Tactics)/[^\t\n]+)\t([^\t\n]+)(?:\t|$)', re.M)
 # The theorems and programs as the release finds them, the theorems in the text without comments. re.ASCII:
 # std::regex reads bytes, its \d, \s and \b know ASCII only.
 RELEASE_THEOREM = re.compile(r'theorem\s+(A\d{6})\.(?:P(\d+)\.correct|anchor)\b', re.A)
@@ -296,6 +300,9 @@ class Finding:
     rule: str  # the same for all findings of a kind, the summary groups by it
     detail: str = ''  # what this finding is about
 
+    def __str__(self):
+        return f'{self.path}:{self.line}: {self.level}: {self.rule}' + (f' ({self.detail})' if self.detail else '')
+
 
 @dataclass
 class Theorem:
@@ -312,6 +319,8 @@ class Report:
     findings: dict = field(default_factory=dict)  # by (path, line, rule): one finding of a rule per line
     theorems: list = field(default_factory=list)
     facts: list = field(default_factory=list)  # (path, line, name)
+    tactics: list = field(default_factory=list)  # (path, description, script) of the tactics that were checked
+    new_tactics: list = field(default_factory=list)  # the names of the tactics that the files add
 
     def add(self, level, path, line, rule, detail=''):
         self.findings.setdefault((path, line, rule), Finding(level, path, line, rule, detail))
@@ -520,15 +529,23 @@ def proof_path(seq, hash_):
 # ---- The checks of a file
 
 
+def read_code(src):
+    """The code of a file (strip) with what it cannot have anywhere reported: characters that do not show, and
+    comments and strings that Lean, this script or the release could read in another way. Returns code, kept and
+    strings."""
+    for hit in INVISIBLE.finditer(src.text):
+        src.error(hit.start(), 'No tabs, control characters or characters that do not show',
+                  f'U+{ord(hit.group()):04X}')
+    code, kept, strings, problems = strip(src.text)
+    for problem in problems:
+        src.error(*problem)
+    return code, kept, strings
+
+
 def check_file(repo, path, text, report):
     """All checks of a proof file, the findings and its `correct` and `anchor` theorems go into the report."""
     src = Source(path, text, report)
-    for hit in INVISIBLE.finditer(text):
-        src.error(hit.start(), 'No tabs, control characters or characters that do not show',
-                  f'U+{ord(hit.group()):04X}')
-    code, kept, strings, problems = strip(text)
-    for problem in problems:
-        src.error(*problem)
+    code, kept, strings = read_code(src)
     for pos, content in strings:
         if not NOTATION_SYMBOL.fullmatch(content):
             src.error(pos, 'A string is only the symbol of a `local notation`: a name, symbols, or a name and then '
@@ -727,9 +744,9 @@ def check_facts(src, strings):
                       f'`{name}` uses ' + ', '.join(tick(word) for word in used))
 
 
-def check_words(src, code, in_place):
+def check_words(src, code, in_place, options=True):
     """Every name and symbol of the text: none with a rule against it, and the allowed commands only in their
-    place."""
+    place. Without options no `set_option` at all."""
     header = HEADER_WORD.match(code)
     if header:
         src.error(header.start(1), NOT_ALLOWED, f'`{header.group(1)}`')
@@ -755,7 +772,10 @@ def check_words(src, code, in_place):
                     src.error(pos, NOT_ALLOWED,
                               tick(src.rest_of_line(pos)) + ('' if alone else ': a command starts its line'))
             elif word == 'set_option':
-                if not SET_OPTION.match(code, pos):
+                if not options:
+                    src.error(pos, 'A tactic runs with the heartbeats of the release: no `set_option`',
+                              tick(src.rest_of_line(pos)))
+                elif not SET_OPTION.match(code, pos):
                     src.error(pos, 'The only option is `set_option maxHeartbeats <n> in`, with a number above 0',
                               tick(src.rest_of_line(pos)))
             elif word in RULES or word.startswith('unsafe'):
@@ -781,6 +801,105 @@ def check_duplicates(repo, report, checked):
                        f'`{t.name}` in {other}')
 
 
+# ---- Tactics
+
+TACTIC_PATH = re.compile(r'lean/Tactics/([a-z][a-z0-9_]{0,39})\.tactic$')
+TACTIC_LIST = 'lean/Tactics/tactics.tsv'
+TACTIC_ROW = re.compile(r'([0-9]+)\t([a-z][a-z0-9_]{0,39})')
+TACTIC_PATHS = '`lean/Tactics/<name>.tactic` and `lean/Tactics/tactics.tsv`'
+# The slots of a script.
+TACTIC_SLOTS = ('{sequence}', '{definitions}', '{references}')
+SLOT = re.compile(r'\{[a-z_]+\}')
+
+
+def tactic_parts(text):
+    """(description, script) of a tactic file: the comment lines it starts with, then the lines of the script, with
+    the blank lines at its end left out."""
+    lines = text.split('\n')
+    i = 0
+    while i < len(lines) and lines[i].startswith('--'):
+        i += 1
+    return '\n'.join(lines[:i]), '\n'.join(lines[i:]).rstrip()
+
+
+def check_tactic(path, text, report):
+    """A tactic file: a description, then a script with known slots that is only tactics. The release writes the
+    script into the proof of a claim, in its theorem: a command there would run when Lean compiles the claims."""
+    # Each slot as a name of its length, so that positions stay.
+    src = Source(path, SLOT.sub(lambda m: '_' + m.group()[1:-1] + '_', text), report)
+    description, script = tactic_parts(text)
+    start = len(description) + 1 if description else 0
+    if not description:
+        src.error(0, 'A tactic file starts with comment lines (`-- `) that say what the tactic does')
+    if script and script[0].isspace():
+        src.error(start, 'The script starts at the start of its line, the release indents it',
+                  tick(src.rest_of_line(start)))
+    for hit in SLOT.finditer(text):
+        if hit.group() not in TACTIC_SLOTS:
+            src.error(hit.start(), 'Unknown slot', f'{tick(hit.group())}, the slots are ' +
+                      ', '.join(map(tick, TACTIC_SLOTS)))
+    code, _, strings = read_code(src)
+    for pos, _ in strings:
+        src.error(pos, 'No strings in a tactic', tick(src.rest_of_line(pos)))
+    # No command is in its place in a script, and it runs with the heartbeats of the release.
+    check_words(src, code, set(), options=False)
+    report.tactics.append((path, ' '.join(line[2:].strip() for line in description.split('\n')), script))
+
+
+def new_tactic(path, text, report):
+    """Notes a tactic that the files add. It has a script: only the tactics of the export have none."""
+    report.new_tactics.append(TACTIC_PATH.fullmatch(path).group(1))
+    description, script = tactic_parts(text)
+    if not script:
+        report.add('error', path, description.count('\n') + 2,
+                   'A tactic has a script after its description (the export writes the tactics without one)')
+
+
+def tactic_rows(text, path, report):
+    """The tactics of the text of tactics.tsv, [(number, name)], lines starting with # are comments."""
+    rows = []
+    for line_number, line in enumerate(text.split('\n'), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        m = TACTIC_ROW.fullmatch(line)
+        if not m:
+            report.add('error', path, line_number, 'A line of the list of tactics is `<number>\\t<name>`', tick(line))
+            continue
+        rows.append((int(m.group(1)), m.group(2), line_number))
+    return rows
+
+
+def check_tactic_list(text, path, report, base_text=None):
+    """The list of tactics: numbered from 0 in order, each name once. With base_text (a pull request) it only appends
+    to the list of base, the tactics that it appends are the ones that the files add (report.new_tactics), and these
+    are all appended. Returns its rows (tactic_rows)."""
+    rows = tactic_rows(text, path, report)
+    for i, (number, name, line) in enumerate(rows):
+        if number != i:
+            report.add('error', path, line, 'The tactics are numbered from 0 in their order', f'{name} has {number}, '
+                                                                                               f'the next number is {i}')
+    names = [name for _, name, _ in rows]
+    for name in {n for n in names if names.count(n) > 1}:
+        report.add('error', path, 1, 'A tactic is listed once', tick(name))
+    if base_text is None:
+        return rows
+    base = [row[:2] for row in tactic_rows(base_text, path, Report())]
+    appended = {}
+    if [row[:2] for row in rows[:len(base)]] != base:
+        report.add('error', path, 1, 'Append tactics to the list, do not change, reorder or remove one: the number of a '
+                                     'tactic is part of the keys of the proofs that it found')
+    else:
+        appended = {name: line for _, name, line in rows[len(base):]}
+    for name, line in appended.items():
+        if name not in report.new_tactics:
+            report.add('error', path, line, 'A tactic that the pull request appends is a file that it adds',
+                       f'lean/Tactics/{name}.tactic')
+    for name in report.new_tactics:
+        if name not in appended:
+            report.add('error', f'lean/Tactics/{name}.tactic', 1, 'Append the tactic to lean/Tactics/tactics.tsv', '')
+    return rows
+
+
 # ---- The files to check
 
 
@@ -804,8 +923,10 @@ def own_files(repo, base, author):
 
 
 def changed_files(repo, base, head, report, author=None):
-    """The proof files that head changes from base, as (path, text). Other changes are errors. The author of the pull
-    request may change the proof files that are theirs, e.g. to repair one."""
+    """The proof and tactic files that head changes from base, as (path, text), with the list of the tactics if it
+    changes, which it checks. Other changes are errors. The author of the pull request may change the proof files that
+    are theirs, e.g. to repair one, and the description of their tactics. A tactic is only appended, its script never
+    changes."""
     r = repo.git('diff', '--raw', '--no-abbrev', '--no-renames', '-z', base, head)
     if r.returncode != 0:
         raise SystemExit(f'git diff {base} {head} failed: {r.stderr.decode("utf-8", "replace").strip()}')
@@ -818,43 +939,89 @@ def changed_files(repo, base, head, report, author=None):
             removed[fields[2]] = int(fields[1])
     files = []
     fields = r.stdout.decode('utf-8', 'replace').split('\0')
-    blobs = repo.blobs(head, [path for path in fields[1::2] if PROOF_PATH.fullmatch(path)])
+    tactic_paths = [path for path in fields[1::2] if TACTIC_PATH.fullmatch(path) or path == TACTIC_LIST]
+    blobs = repo.blobs(head, [path for path in fields[1::2] if PROOF_PATH.fullmatch(path)] + tactic_paths)
+    base_blobs = repo.blobs(base, tactic_paths)
+    tactic_list = None
     # :<old mode> <new mode> <old id> <new id> <status>, then the path.
     for meta, path in zip(fields[0::2], fields[1::2]):
         mode, status = meta.split()[1], meta.split()[4]
-        if not PROOF_PATH.fullmatch(path):
-            report.add('error', path, 1, 'Change only proof files, see CONTRIBUTING.md', 'they are ' + PROOF_PATHS)
+        kind = 'tactic' if path in tactic_paths else 'proof' if PROOF_PATH.fullmatch(path) else None
+        if kind is None:
+            report.add('error', path, 1, 'Change only proof files and tactics, see CONTRIBUTING.md',
+                       'they are ' + PROOF_PATHS + ', and ' + TACTIC_PATHS)
         elif status == 'D':
-            report.add('error', path, 1, 'Do not delete proof files')
+            report.add('error', path, 1, 'Do not delete proof files' if kind == 'proof' else
+                       'Do not delete a tactic or the list of them: the number of a tactic is part of the keys of the '
+                       'proofs that it found')
         elif mode != '100644':
-            report.add('error', path, 1, 'A proof file is a plain file: no link, not executable', f'mode {mode}')
-        else:
+            report.add('error', path, 1, f'A {kind} file is a plain file: no link, not executable', f'mode {mode}')
+        elif blobs[path] is None:
+            report.add('error', path, 1, 'Cannot read the file')
+        elif (text := decode(blobs[path], path, report)) is not None:
+            files.append((path, text))
+            old = base_blobs[path].decode('utf-8', 'replace') if kind == 'tactic' and base_blobs[path] is not None else None
             # The ledger is read for the first file that needs it.
-            if status == 'M' and removed.get(path, 0) > 0 and path not in own_files(repo, base, author):
-                report.add('warning', path, 1, 'Changes a proof file that is not one of the author of the pull request '
-                                               'in lean/contributors.tsv',
-                           plural(removed[path], 'line') + ' changed or removed')
-            if blobs[path] is None:
-                report.add('error', path, 1, 'Cannot read the file')
-            elif (text := decode(blobs[path], path, report)) is not None:
-                files.append((path, text))
+            if path == TACTIC_LIST:
+                tactic_list = (text, old or '')
+            elif kind == 'proof':
+                if status == 'M' and removed.get(path, 0) > 0 and path not in own_files(repo, base, author):
+                    report.add('warning', path, 1, 'Changes a proof file that is not one of the author of the pull '
+                                                   'request in lean/contributors.tsv',
+                               plural(removed[path], 'line') + ' changed or removed')
+            elif old is None:
+                new_tactic(path, text, report)
+            elif tactic_parts(old)[1] != tactic_parts(text)[1]:
+                report.add('error', path, 1, 'Do not change the script of a tactic, add a new one: the script is part '
+                                             'of the keys of the proofs that it found')
+            elif path not in own_files(repo, base, author):
+                report.add('warning', path, 1, 'Changes the description of a tactic that is not one of the author of '
+                                               'the pull request in lean/contributors.tsv')
+    # Without a changed list nothing is appended: each new tactic is reported.
+    text, old = tactic_list or ('', '')
+    check_tactic_list(text, TACTIC_LIST, report, old)
     return files
 
 
-def named_files(names, report):
-    """The files given on the command line, as (path in the repository, text)."""
+def named_files(repo, names, report):
+    """The files given on the command line, as (path in the repository, text). It checks the list of tactics, a
+    tactic that is not in head is new."""
     files = []
     for name in names:
         # From any directory: lean/ is where one works with lake.
-        m = PROOF_PATH.search(os.path.abspath(name).replace(os.sep, '/'))
+        full = os.path.abspath(name).replace(os.sep, '/')
+        m = PROOF_PATH.search(full) or TACTIC_PATH.search(full) or re.search(re.escape(TACTIC_LIST) + '$', full)
         path = m.group() if m else name
         if not m:
-            report.add('error', path, 1, 'Not a proof file', 'they are ' + PROOF_PATHS)
+            report.add('error', path, 1, 'Not a proof file or a tactic',
+                       'they are ' + PROOF_PATHS + ', and ' + TACTIC_PATHS)
         with open(name, 'rb') as f:
             text = decode(f.read(), path, report)
-        if text is not None:
-            files.append((path, text))
+        if text is None:
+            continue
+        files.append((path, text))
+        if path == TACTIC_LIST:
+            # Every tactic it lists has its file next to it.
+            for _, tactic, line in check_tactic_list(text, path, report):
+                if not os.path.isfile(os.path.join(os.path.dirname(name), tactic + '.tactic')):
+                    report.add('error', path, line, 'A listed tactic has a file', f'lean/Tactics/{tactic}.tactic')
+        elif TACTIC_PATH.fullmatch(path) and path not in repo.head_paths:
+            new_tactic(path, text, report)
     return files
+
+
+def check_files(repo, files, report):
+    """The checks of the files by their kind (changed_files, named_files): proof files, tactics, and that a theorem is
+    in one file only. The list of the tactics is checked already."""
+    # The Prog modules of the programs that the files name: the checks read them.
+    repo.load({repo.prog_path(seq) for path, text in files if PROOF_PATH.fullmatch(path)
+               for seq, _ in RELEASE_PROGRAM.findall(text)})
+    for path, text in files:
+        if TACTIC_PATH.fullmatch(path):
+            check_tactic(path, text, report)
+        elif path != TACTIC_LIST:
+            check_file(repo, path, text, report)
+    check_duplicates(repo, report, {path for path, _ in files})
 
 
 # ---- Output
@@ -881,7 +1048,7 @@ def capped(lines, limit):
     return lines[:limit] + (['', f'… and {len(lines) - limit} more.'] if len(lines) > limit else [])
 
 
-def summarize(counts, findings, theorems):
+def summarize(counts, findings, theorems, tactics=()):
     """The summary of a run in Markdown: the findings by rule, then the theorems for the review."""
     summary = ['## Proof checks', '', counts + ' These checks read the text, they do not run Lean.', '']
     by_rule = {}
@@ -905,6 +1072,10 @@ def summarize(counts, findings, theorems):
         summary += ['### Anchors, to review by hand', '']
         summary += capped(['{0}lean\ntheorem {1} {2}\n{0}\n'.format(fence(t.statement, 3), t.name, t.statement)
                            for t in anchors], 100)
+    if tactics:
+        summary += ['### Tactics, to try on a sample of the claims', '']
+        summary += capped(['{1}: {2}\n\n{0}lean\n{3}\n{0}\n'.format(fence(script, 3), shown(path), description, script)
+                           for path, description, script in tactics], 20)
     return '\n'.join(summary) + '\n'
 
 
@@ -922,14 +1093,10 @@ def main():
     repo = Repo(root, args.head)
     report = Report()
     if args.files:
-        files = named_files(args.files, report)
+        files = named_files(repo, args.files, report)
     else:
         files = changed_files(repo, args.base, args.head, report, args.author)
-    # The Prog modules of the programs that the files name: the checks read them.
-    repo.load({repo.prog_path(seq) for _, text in files for seq, _ in RELEASE_PROGRAM.findall(text)})
-    for path, text in files:
-        check_file(repo, path, text, report)
-    check_duplicates(repo, report, {path for path, _ in files})
+    check_files(repo, files, report)
 
     findings = sorted(report.findings.values(), key=lambda f: (f.path, f.line))
     errors = [f for f in findings if f.level == 'error']
@@ -938,6 +1105,7 @@ def main():
     counts = (f'{plural(len(files), "file")}. The release finds {plural(kinds.count("spec"), "Spec proof")} and '
               f'{plural(kinds.count("anchor"), "anchor")} in them'
               + (f', and they have {plural(len(report.facts), "fact")}' if report.facts else '')
+              + (f'. {plural(len(report.tactics), "tactic")}' if report.tactics else '')
               + f'. {plural(len(errors), "error")}, {plural(len(warnings), "warning")}.')
     if os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_STEP_SUMMARY'):
         # GitHub shows ten annotations of a kind, the summary has all findings.
@@ -945,10 +1113,10 @@ def main():
             message = f.rule + (f'\n{f.detail[0].upper()}{f.detail[1:]}' if f.detail else '')
             print(f'::{f.level} file={escape(f.path, ":,")},line={f.line}::{escape(message)}')
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
-            f.write(summarize(counts, errors + warnings, report.theorems))
+            f.write(summarize(counts, errors + warnings, report.theorems, report.tactics))
     else:
         for f in findings:
-            print(f'{f.path}:{f.line}: {f.level}: {f.rule}' + (f' ({f.detail})' if f.detail else ''))
+            print(f)
         print(counts)
     return 1 if errors else 0
 

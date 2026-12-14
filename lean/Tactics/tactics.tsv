@@ -1,0 +1,17 @@
+# The proof tactics, in the order the export tries them: <number>\t<name>, the tactic is in <name>.tactic.
+# The number is part of the keys of the proofs that a tactic found: append new tactics, never change,
+# reorder or remove one. See CONTRIBUTING.md.
+0	unfold
+1	unfold_ring
+2	unfold_simp
+3	unfold_field_simp
+4	unfold_omega
+5	unfold_norm_num
+6	induction_first_order
+7	recursion_induction
+8	unfold_references
+9	recursion_induction_closers
+10	recursion_induction_references
+11	generating_function
+12	common_recurrence
+13	generating_function_floor

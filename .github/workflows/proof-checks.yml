@@ -1,8 +1,8 @@
 name: Proof checks
 
-# Quick checks of the proof files of a pull request, without Lean (.github/scripts/check_proofs.py): only lean/Proof
-# changes, one theorem per file at the path of its name, allowed commands, the theorem names that the release finds,
-# and that the programs they name exist.
+# Quick checks of the proof files and tactics of a pull request, without Lean (.github/scripts/check_proofs.py): only
+# lean/Proof and lean/Tactics change, one theorem per file at the path of its name, allowed commands, the theorem names
+# that the release finds, that the programs they name exist, and that tactics are appended, never changed.
 #
 # pull_request, not pull_request_target: GitHub blocks that event in public repositories by default. So the workflow
 # file is the one of the pull request, which can change its own checks: do not trust this run for a pull request that
@@ -51,17 +51,17 @@ jobs:
           done
           echo "::error::No merge commit for this version of the pull request. Does it have conflicts with main?"
           exit 1
-      - name: Check the proof files
+      - name: Check the proof files and tactics
         env:
           OWN: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
           # The author may change the proof files that lean/contributors.tsv of main lists for them, e.g. to repair one.
           AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
-          # A pull request from a branch of this repository that changes more than proof files is a release, it
-          # changes all of lean/: not checked. One from a fork is always checked.
+          # A pull request from a branch of this repository that changes more than proof files and tactics is a
+          # release, it changes all of lean/: not checked. One from a fork is always checked.
           changed=$(git diff --name-only 'refs/pull/merge^1' refs/pull/merge)
-          if [ "$OWN" = true ] && grep -qv '^lean/Proof/' <<< "$changed"; then
-            echo "::notice::Not checked: a pull request of this repository that changes more than lean/Proof."
+          if [ "$OWN" = true ] && grep -qvE '^lean/(Proof|Tactics)/' <<< "$changed"; then
+            echo "::notice::Not checked: a pull request of this repository that changes more than lean/Proof and lean/Tactics."
             exit 0
           fi
           python3 .github/scripts/check_proofs.py --base 'refs/pull/merge^1' --head refs/pull/merge --author "$AUTHOR"

@@ -1,0 +1,7 @@
+-- As unfold, then moves the casts outward, clears denominators with field_simp and closes with
+-- ring.
+intro n
+simp only [{sequence}, Nat.add_sub_cancel, {definitions}, SequenceMachineLib.memo_apply]
+try push_cast
+try field_simp
+try (first | ring1 | ring_nf)

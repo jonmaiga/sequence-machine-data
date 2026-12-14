@@ -1,0 +1,4 @@
+-- As unfold, then simp.
+intro n
+simp only [{sequence}, Nat.add_sub_cancel, {definitions}, SequenceMachineLib.memo_apply]
+try simp

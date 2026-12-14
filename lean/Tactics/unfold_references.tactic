@@ -1,0 +1,3 @@
+-- As unfold, also the sequences that the programs reference (four levels deep), then closers
+-- for integer exponents, binomial coefficients and square roots, and field_simp with ring_nf.
+-- Written by the export for each claim it applies to, so it has no script here.

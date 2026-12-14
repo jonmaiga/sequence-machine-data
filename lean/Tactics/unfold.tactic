@@ -1,0 +1,4 @@
+-- Unfolds the sequence, the program and the canonical program. Proves the claims where both programs
+-- unfold to the same term.
+intro n
+simp only [{sequence}, Nat.add_sub_cancel, {definitions}, SequenceMachineLib.memo_apply]
