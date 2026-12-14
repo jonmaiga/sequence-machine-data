@@ -50,6 +50,9 @@ A proof of a `Spec` only shows that the program equals the Lean definition, it i
 - `contributors.tsv`: who contributed the files of `Proof/` and `Tactics/`: per file, the GitHub login and the pull
   request it came with, if any. The Lean page of a sequence shows them with the proof, and the
   [statistics page](https://sequencedb.net/statistics.html) lists the contributors.
+- `unused-theorems.tsv`: the hand-written theorems that the project does not use, with the reason: `unchecked` (it
+  does not pass its check at this release), `superseded` (a tactic proves the claim too, its proof is used) or
+  `ignored` (its program or the definition of its sequence is not in the project). They are not counted as credit.
 - `state/`: what the export keeps between releases. `canonical.tsv` holds the canonical program of each sequence and
   `excluded.tsv` the programs never to use. `proof-cache.tsv` holds the hand-written theorems that passed their check
   and `tactic-cache.tsv` the claims that a tactic proved, each with the key it was checked under: a change to the

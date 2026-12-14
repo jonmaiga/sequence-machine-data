@@ -213,8 +213,9 @@ We check every theorem again: it must prove its statement with no axioms but the
 commits kept, and your proof appears on the Lean page of its sequence with the next release.
 
 Contributions are credited by name: your GitHub handle is shown with your proof on that page, with a link to the pull
-request, and among the proof contributors on the [statistics page](https://sequencedb.net/statistics.html). It is
-recorded in [`lean/contributors.tsv`](lean/contributors.tsv). So are the authors of the commits and the co-authors that
+request, and among the proof contributors on the [statistics page](https://sequencedb.net/statistics.html), which
+counts the theorems that the release uses (see [When a proof breaks](#when-a-proof-breaks)). It is recorded in
+[`lean/contributors.tsv`](lean/contributors.tsv). So are the authors of the commits and the co-authors that
 the commit messages name, if they have a GitHub account.
 
 ## When a proof breaks
@@ -225,6 +226,12 @@ the proof, you are welcome to update it. A proof that breaks takes no other with
 of its own. Proofs that use the anchors and the facts of other sequences last longer than ones that unfold their
 programs. The checks of a pull request add a notice to a file that opens the definition or a program of another
 sequence, e.g. `simp [A001015]` or `A001015.P16876498052081657174.a`: it is advice, not an error.
+
+[`lean/unused-theorems.tsv`](lean/unused-theorems.tsv) lists the hand-written theorems that the release does not use,
+with the reason: `unchecked` (it does not pass its check, e.g. its file no longer builds), `superseded` (a tactic proves
+the claim too, the release prefers its proof since it finds it again when the claim changes) or `ignored` (its program
+or the definition of its sequence is not in the project). The release tries the tactics on the claim of a proof that
+does not check. The statistics page counts only the theorems in use, the Lean page shows the others with the reason.
 
 ## Tactics
 
