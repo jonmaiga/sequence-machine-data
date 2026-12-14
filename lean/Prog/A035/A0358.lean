@@ -908,6 +908,7 @@ namespace A035877
 def P4084684611543359672.Spec : Prop :=
   ∀ n, P4084684611543359672.a n = A035877 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P4084684611543359672.correct : P4084684611543359672.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

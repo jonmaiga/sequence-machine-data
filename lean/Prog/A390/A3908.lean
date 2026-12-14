@@ -400,6 +400,7 @@ namespace A390802
 def P9720661957360167452.Spec : Prop :=
   ∀ n, P9720661957360167452.a n = (A390802 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P9720661957360167452.correct : P9720661957360167452.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -595,6 +596,7 @@ namespace A390802
 def P3973641498825429052.Spec : Prop :=
   ∀ n, P3973641498825429052.a n = A390802 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P3973641498825429052.correct : P3973641498825429052.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3607,6 +3609,7 @@ namespace A390850
 def P420489261872189627.Spec : Prop :=
   ∀ n, P420489261872189627.a n = A390850 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P420489261872189627.correct : P420489261872189627.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6009,6 +6012,7 @@ namespace A390874
 def P4143614916836942867.Spec : Prop :=
   ∀ n, P4143614916836942867.a n = A390874 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P4143614916836942867.correct : P4143614916836942867.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

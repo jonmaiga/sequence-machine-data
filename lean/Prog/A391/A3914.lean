@@ -3216,6 +3216,7 @@ namespace A391428
 def P6654059723291179268.Spec : Prop :=
   ∀ n, P6654059723291179268.a n = A391428 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P6654059723291179268.correct : P6654059723291179268.Spec := by
   intro n
   simp only [A391428, Nat.add_sub_cancel, A391428.P6654059723291179268.a, A391428.P16960108032895023113.a, SequenceMachineLib.memo_apply]
@@ -3245,6 +3246,7 @@ namespace A391428
 def P13520503066670694773.Spec : Prop :=
   ∀ n, P13520503066670694773.a n = A391428 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P13520503066670694773.correct : P13520503066670694773.Spec := by
   intro n
   simp only [A391428, Nat.add_sub_cancel, A391428.P13520503066670694773.a, A391428.P16960108032895023113.a, SequenceMachineLib.memo_apply]

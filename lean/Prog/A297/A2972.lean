@@ -854,6 +854,7 @@ namespace A297219
 def P13061176032351400241.Spec : Prop :=
   ∀ n, P13061176032351400241.a n = A297219 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P13061176032351400241.correct : P13061176032351400241.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1129,6 +1130,7 @@ namespace A297220
 def P9179758070556142421.Spec : Prop :=
   ∀ n, P9179758070556142421.a n = A297220 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P9179758070556142421.correct : P9179758070556142421.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3751,6 +3753,7 @@ namespace A297251
 def P15350900564571650.Spec : Prop :=
   ∀ n, P15350900564571650.a n = A297251 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P15350900564571650.correct : P15350900564571650.Spec := by
   intro n
   simp only [A297251, Nat.add_sub_cancel, A297251.P15350900564571650.a, A297251.P6344271933404297145.a, A005408, A005408.P17437947328870227736.a, A157671, A157671.P16167228879042950369.f1, A157671.P16167228879042950369.f2, A157671.P16167228879042950369.a, SequenceMachineLib.memo_apply]
@@ -3780,6 +3783,7 @@ namespace A297251
 def P9985715989200817835.Spec : Prop :=
   ∀ n, P9985715989200817835.a n = A297251 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P9985715989200817835.correct : P9985715989200817835.Spec := by
   intro n
   simp only [A297251, Nat.add_sub_cancel, A297251.P9985715989200817835.a, A297251.P6344271933404297145.a, A144396, A144396.P18396969748453668116.a, A157671, A157671.P16167228879042950369.f1, A157671.P16167228879042950369.f2, A157671.P16167228879042950369.a, SequenceMachineLib.memo_apply]
@@ -11236,6 +11240,7 @@ namespace A297296
 def P821770128782906486.Spec : Prop :=
   ∀ n, P821770128782906486.a n = A297296 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P821770128782906486.correct : P821770128782906486.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

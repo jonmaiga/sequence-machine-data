@@ -4960,6 +4960,7 @@ namespace A354280
 def P5627336642033186650.Spec : Prop :=
   ∀ n, P5627336642033186650.a n = A354280 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P5627336642033186650.correct : P5627336642033186650.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5003,6 +5004,7 @@ namespace A354280
 def P8618741663591776142.Spec : Prop :=
   ∀ n, P8618741663591776142.a n = A354280 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P8618741663591776142.correct : P8618741663591776142.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

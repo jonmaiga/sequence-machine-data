@@ -2425,6 +2425,7 @@ namespace A380759
 def P8161564139557736520.Spec : Prop :=
   ∀ n, (P8161564139557736520.a n : ℤ) = A380759 (n + 1)
 
+/-- Found by the tactic `unfold_norm_num`. -/
 theorem P8161564139557736520.correct : P8161564139557736520.Spec := by
   intro n
   simp only [A380759, Nat.add_sub_cancel, A380759.P8161564139557736520.f1, A380759.P8161564139557736520.a, A380759.P12464176623793877343.f1, A380759.P12464176623793877343.a, SequenceMachineLib.memo_apply]

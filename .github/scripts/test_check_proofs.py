@@ -423,6 +423,21 @@ class Git(unittest.TestCase):
         self.assertEqual(findings('-- String.\ntrace "x"\n'), [(2, 'No strings in a tactic'),
                                                                 (2, 'Nothing that runs code, reads files or uses the network while Lean compiles the file')])
 
+    def test_named_files(self):
+        tactic = '-- Unfolds.\nintro n\nsimp\n'
+        self.write('draft/ring_it.tactic', tactic)
+        self.write('lean/Tactics/ring_it.tactic', tactic)
+        repo = check_proofs.Repo(self.root, 'HEAD')
+
+        def named(path):
+            report = check_proofs.Report()
+            files = check_proofs.named_files(repo, [os.path.join(self.root, path)], report)
+            check_proofs.check_files(repo, files, report)
+            return files, [f.rule.split(' (')[0] for f in report.findings.values()]
+        # Outside the layout only its path is wrong, it is not checked as a proof file.
+        self.assertEqual(named('draft/ring_it.tactic'), ([], ['Not a proof file or a tactic']))
+        self.assertEqual(named('lean/Tactics/ring_it.tactic'), ([('lean/Tactics/ring_it.tactic', tactic)], []))
+
     def test_repo_reads(self):
         self.write('lean/Proof/A000/A000003.lean', 'theorem A000003.anchor : True := trivial\n')
         self.write('lean/Prog/A000/A0001.lean', 'more programs\nof the head\n')

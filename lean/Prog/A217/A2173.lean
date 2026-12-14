@@ -2848,6 +2848,7 @@ namespace A217340
 def P6711346748323962940.Spec : Prop :=
   ∀ n, P6711346748323962940.a n = A217340 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P6711346748323962940.correct : P6711346748323962940.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2900,6 +2901,7 @@ namespace A217340
 def P15702728103984425981.Spec : Prop :=
   ∀ n, P15702728103984425981.a n = A217340 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P15702728103984425981.correct : P15702728103984425981.Spec := by
   intro n
   simp only [A217340, Nat.add_sub_cancel, A217340.P15702728103984425981.a, A217340.P17654265812203887852.a, SequenceMachineLib.memo_apply]

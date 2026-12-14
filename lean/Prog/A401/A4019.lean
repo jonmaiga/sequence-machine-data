@@ -2289,6 +2289,7 @@ namespace A401964
 def P5393185736988667874.Spec : Prop :=
   ∀ n, P5393185736988667874.a n = (A401964 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P5393185736988667874.correct : P5393185736988667874.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2341,6 +2342,7 @@ namespace A401964
 def P10401582030170735820.Spec : Prop :=
   ∀ n, P10401582030170735820.a n = (A401964 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P10401582030170735820.correct : P10401582030170735820.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2383,6 +2385,7 @@ namespace A401964
 def P11391700580304173564.Spec : Prop :=
   ∀ n, P11391700580304173564.a n = A401964 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P11391700580304173564.correct : P11391700580304173564.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2519,6 +2522,7 @@ namespace A401964
 def P16423609592092075557.Spec : Prop :=
   ∀ n, P16423609592092075557.a n = A401964 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P16423609592092075557.correct : P16423609592092075557.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2571,6 +2575,7 @@ namespace A401964
 def P9400765800342947760.Spec : Prop :=
   ∀ n, P9400765800342947760.a n = A401964 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P9400765800342947760.correct : P9400765800342947760.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2709,6 +2714,7 @@ namespace A401964
 def P17197188534483674712.Spec : Prop :=
   ∀ n, P17197188534483674712.a n = A401964 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P17197188534483674712.correct : P17197188534483674712.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2776,6 +2782,7 @@ namespace A401964
 def P4075457585372842426.Spec : Prop :=
   ∀ n, P4075457585372842426.a n = A401964 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P4075457585372842426.correct : P4075457585372842426.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

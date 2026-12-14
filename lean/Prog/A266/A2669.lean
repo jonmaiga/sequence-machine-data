@@ -938,6 +938,7 @@ namespace A266912
 def P1303662668101978742.Spec : Prop :=
   ∀ n, P1303662668101978742.a n = A266912 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P1303662668101978742.correct : P1303662668101978742.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3288,6 +3289,7 @@ namespace A266956
 def P13002397344040070501.Spec : Prop :=
   ∀ n, P13002397344040070501.a n = A266956 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P13002397344040070501.correct : P13002397344040070501.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3823,6 +3825,7 @@ namespace A266957
 def P11777759463096657997.Spec : Prop :=
   ∀ n, P11777759463096657997.a n = (A266957 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P11777759463096657997.correct : P11777759463096657997.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4125,6 +4128,7 @@ namespace A266957
 def P18388380594577286985.Spec : Prop :=
   ∀ n, P18388380594577286985.a n = A266957 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P18388380594577286985.correct : P18388380594577286985.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4214,6 +4218,7 @@ namespace A266957
 def P10288239899856161364.Spec : Prop :=
   ∀ n, P10288239899856161364.a n = A266957 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P10288239899856161364.correct : P10288239899856161364.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4383,6 +4388,7 @@ namespace A266958
 def P9807318454458482602.Spec : Prop :=
   ∀ n, P9807318454458482602.a n = (A266958 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P9807318454458482602.correct : P9807318454458482602.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4667,6 +4673,7 @@ namespace A266958
 def P11705927399833492211.Spec : Prop :=
   ∀ n, P11705927399833492211.a n = A266958 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P11705927399833492211.correct : P11705927399833492211.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4709,6 +4716,7 @@ namespace A266958
 def P6018328912479128968.Spec : Prop :=
   ∀ n, P6018328912479128968.a n = A266958 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P6018328912479128968.correct : P6018328912479128968.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4846,6 +4854,7 @@ namespace A266958
 def P1628866570169764238.Spec : Prop :=
   ∀ n, P1628866570169764238.a n = A266958 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P1628866570169764238.correct : P1628866570169764238.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4888,6 +4897,7 @@ namespace A266958
 def P9725211059542056248.Spec : Prop :=
   ∀ n, P9725211059542056248.a n = A266958 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P9725211059542056248.correct : P9725211059542056248.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6210,6 +6220,7 @@ namespace A266976
 def P11125906500872250106.Spec : Prop :=
   ∀ n, P11125906500872250106.a n = A266976 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P11125906500872250106.correct : P11125906500872250106.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6534,6 +6545,7 @@ namespace A266977
 def P4951373596572636592.Spec : Prop :=
   ∀ n, P4951373596572636592.a n = A266977 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P4951373596572636592.correct : P4951373596572636592.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -8617,6 +8629,7 @@ namespace A266984
 def P8341279552192949007.Spec : Prop :=
   ∀ n, P8341279552192949007.a n = A266984 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P8341279552192949007.correct : P8341279552192949007.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

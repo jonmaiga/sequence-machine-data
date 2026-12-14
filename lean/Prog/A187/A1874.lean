@@ -2617,6 +2617,7 @@ namespace A187442
 def P4593768658188443726.Spec : Prop :=
   ∀ n, P4593768658188443726.a n = A187442 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P4593768658188443726.correct : P4593768658188443726.Spec := by
   intro n
   simp only [A187442, Nat.add_sub_cancel, A187442.P4593768658188443726.a, A187442.P12849095205890904513.a, A001405, A001405.P5205018418992951678.a, SequenceMachineLib.memo_apply]
@@ -2669,6 +2670,7 @@ namespace A187442
 def P9255997382477405312.Spec : Prop :=
   ∀ n, P9255997382477405312.a n = A187442 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P9255997382477405312.correct : P9255997382477405312.Spec := by
   intro n
   simp only [A187442, Nat.add_sub_cancel, A187442.P9255997382477405312.a, A187442.P12849095205890904513.a, A014495, A014495.P8648755420632744383.a, A001405, A001405.P5205018418992951678.a, SequenceMachineLib.memo_apply]
@@ -2721,6 +2723,7 @@ namespace A187442
 def P14527890391734062413.Spec : Prop :=
   ∀ n, P14527890391734062413.a n = A187442 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P14527890391734062413.correct : P14527890391734062413.Spec := by
   intro n
   simp only [A187442, Nat.add_sub_cancel, A187442.P14527890391734062413.a, A187442.P12849095205890904513.a, A051920, A051920.P2707849764288868979.a, SequenceMachineLib.memo_apply]
@@ -2750,6 +2753,7 @@ namespace A187442
 def P1489862364738191599.Spec : Prop :=
   ∀ n, P1489862364738191599.a n = A187442 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P1489862364738191599.correct : P1489862364738191599.Spec := by
   intro n
   simp only [A187442, Nat.add_sub_cancel, A187442.P1489862364738191599.a, A187442.P12849095205890904513.a, A201686, A201686.P5560453005708353295.a, SequenceMachineLib.memo_apply]
@@ -2901,6 +2905,7 @@ namespace A187443
 def P11222640138495546788.Spec : Prop :=
   ∀ n, P11222640138495546788.a n = A187443 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P11222640138495546788.correct : P11222640138495546788.Spec := by
   intro n
   simp only [A187443, Nat.add_sub_cancel, A187443.P11222640138495546788.a, A187443.P5561138678384120018.a, A001405, A001405.P5205018418992951678.a, SequenceMachineLib.memo_apply]
@@ -2976,6 +2981,7 @@ namespace A187443
 def P16641729962356700126.Spec : Prop :=
   ∀ n, P16641729962356700126.a n = A187443 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P16641729962356700126.correct : P16641729962356700126.Spec := by
   intro n
   simp only [A187443, Nat.add_sub_cancel, A187443.P16641729962356700126.a, A187443.P5561138678384120018.a, A014495, A014495.P8648755420632744383.a, A001405, A001405.P5205018418992951678.a, SequenceMachineLib.memo_apply]
@@ -3005,6 +3011,7 @@ namespace A187443
 def P3476274487048423943.Spec : Prop :=
   ∀ n, P3476274487048423943.a n = A187443 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P3476274487048423943.correct : P3476274487048423943.Spec := by
   intro n
   simp only [A187443, Nat.add_sub_cancel, A187443.P3476274487048423943.a, A187443.P5561138678384120018.a, A051920, A051920.P2707849764288868979.a, SequenceMachineLib.memo_apply]
@@ -3034,6 +3041,7 @@ namespace A187443
 def P4662356203123789483.Spec : Prop :=
   ∀ n, P4662356203123789483.a n = A187443 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P4662356203123789483.correct : P4662356203123789483.Spec := by
   intro n
   simp only [A187443, Nat.add_sub_cancel, A187443.P4662356203123789483.a, A187443.P5561138678384120018.a, A201686, A201686.P5560453005708353295.a, SequenceMachineLib.memo_apply]
@@ -3757,6 +3765,7 @@ namespace A187452
 def P3255454683134633440.Spec : Prop :=
   ∀ n, P3255454683134633440.a n = (A187452 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P3255454683134633440.correct : P3255454683134633440.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3818,6 +3827,7 @@ namespace A187452
 def P12748137008911855971.Spec : Prop :=
   ∀ n, P12748137008911855971.a n = A187452 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P12748137008911855971.correct : P12748137008911855971.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3905,6 +3915,7 @@ namespace A187452
 def P9151382124173035573.Spec : Prop :=
   ∀ n, P9151382124173035573.a n = A187452 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P9151382124173035573.correct : P9151382124173035573.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4039,6 +4050,7 @@ namespace A187452
 def P3720509689626959117.Spec : Prop :=
   ∀ n, P3720509689626959117.a n = A187452 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P3720509689626959117.correct : P3720509689626959117.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4890,6 +4902,7 @@ namespace A187468
 def P10161901975032064824.Spec : Prop :=
   ∀ n, P10161901975032064824.a n = A187468 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P10161901975032064824.correct : P10161901975032064824.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -8108,6 +8121,7 @@ namespace A187496
 def P3409505227798421136.Spec : Prop :=
   ∀ n, P3409505227798421136.a n = A187496 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P3409505227798421136.correct : P3409505227798421136.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -8181,6 +8195,7 @@ namespace A187497
 def P1028219012011616838.Spec : Prop :=
   ∀ n, P1028219012011616838.a n = A187497 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P1028219012011616838.correct : P1028219012011616838.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -8517,6 +8532,7 @@ namespace A187499
 def P5972199949613040298.Spec : Prop :=
   ∀ n, P5972199949613040298.a n = A187499 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P5972199949613040298.correct : P5972199949613040298.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

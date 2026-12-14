@@ -4256,6 +4256,7 @@ namespace A365767
 def P782013800753504749.Spec : Prop :=
   ∀ n, P782013800753504749.a n = A365767 (n + 1)
 
+/-- Found by the tactic `unfold`. -/
 theorem P782013800753504749.correct : P782013800753504749.Spec := by
   intro n
   simp only [A365767, Nat.add_sub_cancel, A365767.P782013800753504749.f1, A365767.P782013800753504749.a, A365767.P11724764653640938392.a, SequenceMachineLib.memo_apply]

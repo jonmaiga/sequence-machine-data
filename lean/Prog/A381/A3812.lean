@@ -2469,6 +2469,7 @@ namespace A381232
 def P9744434417742903890.Spec : Prop :=
   ∀ n, P9744434417742903890.a n = A381232 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P9744434417742903890.correct : P9744434417742903890.Spec := by
   intro n
   simp only [A381232, Nat.add_sub_cancel, A381232.P9744434417742903890.a, A381232.P8771641921475039308.a, A196199, A196199.P3919230471390252242.a, SequenceMachineLib.memo_apply]
@@ -4997,6 +4998,7 @@ namespace A381289
 def P4740305825578720841.Spec : Prop :=
   ∀ n, P4740305825578720841.a n = A381289 (n + 7)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P4740305825578720841.correct : P4740305825578720841.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

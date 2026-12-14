@@ -474,6 +474,7 @@ namespace A374702
 def P10979942084028256132.Spec : Prop :=
   ∀ n, P10979942084028256132.a n = A374702 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P10979942084028256132.correct : P10979942084028256132.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -542,6 +543,7 @@ namespace A374702
 def P4301188257543768215.Spec : Prop :=
   ∀ n, P4301188257543768215.a n = A374702 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P4301188257543768215.correct : P4301188257543768215.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -587,6 +589,7 @@ namespace A374702
 def P10651387855464267283.Spec : Prop :=
   ∀ n, P10651387855464267283.a n = A374702 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P10651387855464267283.correct : P10651387855464267283.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -632,6 +635,7 @@ namespace A374702
 def P12557197408093540928.Spec : Prop :=
   ∀ n, P12557197408093540928.a n = A374702 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P12557197408093540928.correct : P12557197408093540928.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

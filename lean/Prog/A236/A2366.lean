@@ -3313,6 +3313,7 @@ namespace A236652
 def P8357384575719799056.Spec : Prop :=
   ∀ n, P8357384575719799056.a n = A236652 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P8357384575719799056.correct : P8357384575719799056.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3613,6 +3614,7 @@ namespace A236653
 def P10671261499987235744.Spec : Prop :=
   ∀ n, P10671261499987235744.a n = A236653 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P10671261499987235744.correct : P10671261499987235744.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5882,6 +5884,7 @@ namespace A236680
 def P682028047866793610.Spec : Prop :=
   ∀ n, P682028047866793610.a n = A236680 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P682028047866793610.correct : P682028047866793610.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

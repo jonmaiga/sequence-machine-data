@@ -933,6 +933,7 @@ namespace A393719
 def P13019433132294518856.Spec : Prop :=
   ∀ n, P13019433132294518856.a n = (A393719 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P13019433132294518856.correct : P13019433132294518856.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

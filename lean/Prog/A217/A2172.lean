@@ -153,6 +153,7 @@ namespace A217200
 def P5684475514621247651.Spec : Prop :=
   ∀ n, (P5684475514621247651.a n : ℤ) = A217200 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P5684475514621247651.correct : P5684475514621247651.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -332,6 +333,7 @@ namespace A217200
 def P4665462270882190278.Spec : Prop :=
   ∀ n, P4665462270882190278.a n = A217200 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P4665462270882190278.correct : P4665462270882190278.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2018,6 +2020,7 @@ namespace A217219
 def P726974964582754512.Spec : Prop :=
   ∀ n, P726974964582754512.a n = A217219 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P726974964582754512.correct : P726974964582754512.Spec := by
   intro n
   simp only [A217219, Nat.add_sub_cancel, A217219.P726974964582754512.a, A217219.P6754064516663132838.a, A033685, A033685.P5820918837906960133.a, A045833, A045833.P12838744438603727675.f1, A045833.P12838744438603727675.a, A091684, A091684.P4172566819234303247.a, A102283, A102283.P18218274576938374007.a, A011655, A011655.P15232422005463079339.a, SequenceMachineLib.memo_apply]
@@ -3367,6 +3370,7 @@ namespace A217233
 def P6514989319788955065.Spec : Prop :=
   ∀ n, P6514989319788955065.a n = A217233 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P6514989319788955065.correct : P6514989319788955065.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3419,6 +3423,7 @@ namespace A217233
 def P17318432908843218379.Spec : Prop :=
   ∀ n, P17318432908843218379.a n = A217233 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P17318432908843218379.correct : P17318432908843218379.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3471,6 +3476,7 @@ namespace A217233
 def P16361889740777420701.Spec : Prop :=
   ∀ n, P16361889740777420701.a n = A217233 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P16361889740777420701.correct : P16361889740777420701.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3739,6 +3745,7 @@ namespace A217233
 def P3396293952899489213.Spec : Prop :=
   ∀ n, P3396293952899489213.a n = A217233 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P3396293952899489213.correct : P3396293952899489213.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3900,6 +3907,7 @@ namespace A217233
 def P4871871838821233452.Spec : Prop :=
   ∀ n, P4871871838821233452.a n = A217233 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P4871871838821233452.correct : P4871871838821233452.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4820,6 +4828,7 @@ namespace A217254
 def P17946721714416321031.Spec : Prop :=
   ∀ n, P17946721714416321031.a n = A217254 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P17946721714416321031.correct : P17946721714416321031.Spec := by
   intro n
   simp only [A217254, Nat.add_sub_cancel, A217254.P17946721714416321031.a, A217254.P16266567825689013755.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A111181, A111181.P943142989482477223.a, SequenceMachineLib.memo_apply]
@@ -5771,6 +5780,7 @@ namespace A217274
 def P12424120253192833551.Spec : Prop :=
   ∀ n, P12424120253192833551.a n = A217274 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P12424120253192833551.correct : P12424120253192833551.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6854,6 +6864,7 @@ namespace A217284
 def P16512362745200308937.Spec : Prop :=
   ∀ n, (P16512362745200308937.a n : ℤ) = A217284 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P16512362745200308937.correct : P16512362745200308937.Spec := by
   intro n
   simp only [A217284, Nat.add_sub_cancel, A217284.P16512362745200308937.a, A217284.P3798004988318645130.a, SequenceMachineLib.memo_apply]

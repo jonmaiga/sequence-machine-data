@@ -1050,6 +1050,7 @@ namespace A376827
 def P631421612567240943.Spec : Prop :=
   ∀ n, P631421612567240943.a n = A376827 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P631421612567240943.correct : P631421612567240943.Spec := by
   intro n
   simp only [A376827, Nat.add_sub_cancel, A376827.P631421612567240943.a, A376827.P12684542555165258029.a, A002426, A002426.P18316219981098248731.a, A007318, A007318.P11755526479805562006.a, SequenceMachineLib.memo_apply]

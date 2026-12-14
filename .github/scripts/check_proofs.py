@@ -991,10 +991,12 @@ def named_files(repo, names, report):
         # From any directory: lean/ is where one works with lake.
         full = os.path.abspath(name).replace(os.sep, '/')
         m = PROOF_PATH.search(full) or TACTIC_PATH.search(full) or re.search(re.escape(TACTIC_LIST) + '$', full)
-        path = m.group() if m else name
         if not m:
-            report.add('error', path, 1, 'Not a proof file or a tactic',
+            # Only this, as on a pull request: the checks of a kind would follow from a path the file does not have.
+            report.add('error', name, 1, 'Not a proof file or a tactic',
                        'they are ' + PROOF_PATHS + ', and ' + TACTIC_PATHS)
+            continue
+        path = m.group()
         with open(name, 'rb') as f:
             text = decode(f.read(), path, report)
         if text is None:

@@ -2891,6 +2891,7 @@ namespace A281949
 def P5705187079612268399.Spec : Prop :=
   ∀ n, P5705187079612268399.a n = A281949 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P5705187079612268399.correct : P5705187079612268399.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3351,6 +3352,7 @@ namespace A281957
 def P4800657134737801404.Spec : Prop :=
   ∀ n, P4800657134737801404.a n = A281957 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P4800657134737801404.correct : P4800657134737801404.Spec := by
   intro n
   simp only [A281957, Nat.add_sub_cancel, A281957.P4800657134737801404.a, A281957.P6988637586610336586.a, SequenceMachineLib.memo_apply]
@@ -3382,6 +3384,7 @@ namespace A281957
 def P5676879556923332140.Spec : Prop :=
   ∀ n, P5676879556923332140.a n = A281957 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P5676879556923332140.correct : P5676879556923332140.Spec := by
   intro n
   simp only [A281957, Nat.add_sub_cancel, A281957.P5676879556923332140.a, A281957.P6988637586610336586.a, SequenceMachineLib.memo_apply]
@@ -5396,6 +5399,7 @@ namespace A281999
 def P11097042447900143572.Spec : Prop :=
   ∀ n, P11097042447900143572.a n = A281999 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P11097042447900143572.correct : P11097042447900143572.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5467,6 +5471,7 @@ namespace A281999
 def P15468915199056824339.Spec : Prop :=
   ∀ n, P15468915199056824339.a n = (A281999 (n + 1) : ℚ)
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P15468915199056824339.correct : P15468915199056824339.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5533,6 +5538,7 @@ namespace A281999
 def P7818621924461661528.Spec : Prop :=
   ∀ n, P7818621924461661528.a n = A281999 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P7818621924461661528.correct : P7818621924461661528.Spec := by
   intro n
   simp only [A281999, Nat.add_sub_cancel, A281999.P7818621924461661528.a, A281999.P10224740160502693104.a, SequenceMachineLib.memo_apply]

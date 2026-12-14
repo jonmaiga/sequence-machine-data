@@ -203,6 +203,7 @@ namespace A041505
 def P6506270322848879949.Spec : Prop :=
   ∀ n, P6506270322848879949.a n = A041505 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P6506270322848879949.correct : P6506270322848879949.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -524,6 +525,7 @@ namespace A041511
 def P7130853195675391992.Spec : Prop :=
   ∀ n, P7130853195675391992.a n = A041511 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P7130853195675391992.correct : P7130853195675391992.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1725,6 +1727,7 @@ namespace A041543
 def P8340910495667507026.Spec : Prop :=
   ∀ n, P8340910495667507026.a n = A041543 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P8340910495667507026.correct : P8340910495667507026.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1948,6 +1951,7 @@ namespace A041544
 def P11866207731558804040.Spec : Prop :=
   ∀ n, P11866207731558804040.a n = A041544 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P11866207731558804040.correct : P11866207731558804040.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2027,6 +2031,7 @@ namespace A041545
 def P5188023204102701792.Spec : Prop :=
   ∀ n, P5188023204102701792.a n = A041545 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P5188023204102701792.correct : P5188023204102701792.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2496,6 +2501,7 @@ namespace A041577
 def P16664670084306617685.Spec : Prop :=
   ∀ n, P16664670084306617685.a n = A041577 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P16664670084306617685.correct : P16664670084306617685.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2696,6 +2702,7 @@ namespace A041589
 def P2873177622812947800.Spec : Prop :=
   ∀ n, P2873177622812947800.a n = A041589 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P2873177622812947800.correct : P2873177622812947800.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2900,6 +2907,7 @@ namespace A041595
 def P17610372196723612068.Spec : Prop :=
   ∀ n, P17610372196723612068.a n = A041595 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P17610372196723612068.correct : P17610372196723612068.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

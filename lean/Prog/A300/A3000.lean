@@ -4564,6 +4564,7 @@ namespace A300077
 def P16965011138863548232.Spec : Prop :=
   ∀ n, P16965011138863548232.a n = A300077 (n + 1)
 
+/-- Found by the tactic `unfold_norm_num`. -/
 theorem P16965011138863548232.correct : P16965011138863548232.Spec := by
   intro n
   simp only [A300077, Nat.add_sub_cancel, A300077.P16965011138863548232.a, A300077.P10252642979001351399.a, SequenceMachineLib.memo_apply]
@@ -4593,6 +4594,7 @@ namespace A300077
 def P3274614886546526969.Spec : Prop :=
   ∀ n, P3274614886546526969.a n = A300077 (n + 1)
 
+/-- Found by the tactic `unfold_norm_num`. -/
 theorem P3274614886546526969.correct : P3274614886546526969.Spec := by
   intro n
   simp only [A300077, Nat.add_sub_cancel, A300077.P3274614886546526969.a, A300077.P10252642979001351399.a, SequenceMachineLib.memo_apply]

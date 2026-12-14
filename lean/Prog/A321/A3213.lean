@@ -4440,6 +4440,7 @@ namespace A321358
 def P2664688660744991486.Spec : Prop :=
   ∀ n, P2664688660744991486.a n = A321358 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P2664688660744991486.correct : P2664688660744991486.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4582,6 +4583,7 @@ namespace A321358
 def P2016517276867502770.Spec : Prop :=
   ∀ n, P2016517276867502770.a n = (A321358 n : ℚ)
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P2016517276867502770.correct : P2016517276867502770.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6889,6 +6891,7 @@ namespace A321383
 def P13586571790476260033.Spec : Prop :=
   ∀ n, P13586571790476260033.a n = A321383 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P13586571790476260033.correct : P13586571790476260033.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6960,6 +6963,7 @@ namespace A321383
 def P5979415987326891814.Spec : Prop :=
   ∀ n, P5979415987326891814.a n = (A321383 (n + 1) : ℚ)
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P5979415987326891814.correct : P5979415987326891814.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

@@ -1191,6 +1191,7 @@ namespace A259215
 def P17599331613018707749.Spec : Prop :=
   ∀ n, P17599331613018707749.a n = A259215 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P17599331613018707749.correct : P17599331613018707749.Spec := by
   intro n
   simp only [A259215, Nat.add_sub_cancel, A259215.P17599331613018707749.a, A259215.P9321424594600372249.a, A000045, A000045.P11838749114346432762.a, A000225, A000225.P6535533121115206393.a, A020706, A020706.P17542088062975438782.a, SequenceMachineLib.memo_apply]
@@ -1312,6 +1313,7 @@ namespace A259215
 def P14630193347606288675.Spec : Prop :=
   ∀ n, P14630193347606288675.a n = A259215 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P14630193347606288675.correct : P14630193347606288675.Spec := by
   intro n
   simp only [A259215, Nat.add_sub_cancel, A259215.P14630193347606288675.a, A259215.P9321424594600372249.a, A000045, A000045.P11838749114346432762.a, A005009, A005009.P8684826204732919887.a, A389886, A389886.P15009672084438795900.a, SequenceMachineLib.memo_apply]
@@ -1349,6 +1351,7 @@ namespace A259216
 def P8663301554974858530.Spec : Prop :=
   ∀ n, P8663301554974858530.a n = A259216 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P8663301554974858530.correct : P8663301554974858530.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1670,6 +1673,7 @@ namespace A259217
 def P15554661211507062923.Spec : Prop :=
   ∀ n, P15554661211507062923.a n = A259217 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P15554661211507062923.correct : P15554661211507062923.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1890,6 +1894,7 @@ namespace A259218
 def P4325161845982186639.Spec : Prop :=
   ∀ n, P4325161845982186639.a n = A259218 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P4325161845982186639.correct : P4325161845982186639.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2084,6 +2089,7 @@ namespace A259219
 def P2850205785837391383.Spec : Prop :=
   ∀ n, P2850205785837391383.a n = A259219 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P2850205785837391383.correct : P2850205785837391383.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2209,6 +2215,7 @@ namespace A259220
 def P5612653892248868436.Spec : Prop :=
   ∀ n, P5612653892248868436.a n = A259220 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P5612653892248868436.correct : P5612653892248868436.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2360,6 +2367,7 @@ namespace A259221
 def P6035638990530596633.Spec : Prop :=
   ∀ n, P6035638990530596633.a n = A259221 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P6035638990530596633.correct : P6035638990530596633.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3858,6 +3866,7 @@ namespace A259243
 def P15234662578095395368.Spec : Prop :=
   ∀ n, (P15234662578095395368.a n : ℤ) = A259243 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P15234662578095395368.correct : P15234662578095395368.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3913,6 +3922,7 @@ namespace A259243
 def P15142140693254450499.Spec : Prop :=
   ∀ n, P15142140693254450499.a n = A259243 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P15142140693254450499.correct : P15142140693254450499.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4120,6 +4130,7 @@ namespace A259243
 def P794956778024266771.Spec : Prop :=
   ∀ n, P794956778024266771.a n = A259243 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P794956778024266771.correct : P794956778024266771.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4218,6 +4229,7 @@ namespace A259243
 def P574773515300339260.Spec : Prop :=
   ∀ n, P574773515300339260.a n = A259243 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P574773515300339260.correct : P574773515300339260.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4264,6 +4276,7 @@ namespace A259243
 def P12290552238719137425.Spec : Prop :=
   ∀ n, P12290552238719137425.a n = A259243 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P12290552238719137425.correct : P12290552238719137425.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4310,6 +4323,7 @@ namespace A259243
 def P7948007909583437128.Spec : Prop :=
   ∀ n, P7948007909583437128.a n = (A259243 (n + 1) : ℚ)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P7948007909583437128.correct : P7948007909583437128.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4361,6 +4375,7 @@ namespace A259244
 def P12791562005764066944.Spec : Prop :=
   ∀ n, P12791562005764066944.a n = A259244 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P12791562005764066944.correct : P12791562005764066944.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4828,6 +4843,7 @@ namespace A259251
 def P6229763275110445016.Spec : Prop :=
   ∀ n, P6229763275110445016.a n = A259251 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P6229763275110445016.correct : P6229763275110445016.Spec := by
   intro n
   simp only [A259251, Nat.add_sub_cancel, A259251.P6229763275110445016.f1, A259251.P6229763275110445016.a, A259251.P5962043768214614224.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A228290, A228290.P10265878406130030480.a, SequenceMachineLib.memo_apply]
@@ -5232,6 +5248,7 @@ namespace A259264
 def P4901784481451073458.Spec : Prop :=
   ∀ n, P4901784481451073458.a n = A259264 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P4901784481451073458.correct : P4901784481451073458.Spec := by
   intro n
   simp only [A259264, Nat.add_sub_cancel, A259264.P4901784481451073458.a, A259264.P5732594436571755968.a, A027445, A027445.P2062535294747488403.a, A053699, A053699.P12401549741545410249.a, SequenceMachineLib.memo_apply]
@@ -5635,6 +5652,7 @@ namespace A259278
 def P16403085803788919636.Spec : Prop :=
   ∀ n, P16403085803788919636.a n = A259278 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P16403085803788919636.correct : P16403085803788919636.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6972,6 +6990,7 @@ namespace A259290
 def P10516609404255602682.Spec : Prop :=
   ∀ n, P10516609404255602682.a n = A259290 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P10516609404255602682.correct : P10516609404255602682.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -7411,6 +7430,7 @@ namespace A259291
 def P7877929063951758098.Spec : Prop :=
   ∀ n, P7877929063951758098.a n = A259291 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P7877929063951758098.correct : P7877929063951758098.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -7601,6 +7621,7 @@ namespace A259292
 def P14944318227771550063.Spec : Prop :=
   ∀ n, P14944318227771550063.a n = A259292 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P14944318227771550063.correct : P14944318227771550063.Spec := by
   intro n
   simp only [A259292, Nat.add_sub_cancel, A259292.P14944318227771550063.a, A259292.P983211046340959110.a, SequenceMachineLib.memo_apply]

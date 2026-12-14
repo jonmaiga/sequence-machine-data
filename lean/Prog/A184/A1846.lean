@@ -283,6 +283,7 @@ namespace A184606
 def P11561080432871241151.Spec : Prop :=
   ∀ n, P11561080432871241151.a n = A184606 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P11561080432871241151.correct : P11561080432871241151.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -690,6 +691,7 @@ namespace A184615
 def P8638099145985614668.Spec : Prop :=
   ∀ n, P8638099145985614668.a n = A184615 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P8638099145985614668.correct : P8638099145985614668.Spec := by
   intro n
   simp only [A184615, Nat.add_sub_cancel, A184615.P8638099145985614668.a, A184615.P12937226738922486547.a, A032766, A032766.P1975864606945388751.a, A184616, A184616.P11536552118196738147.a, A184617, A184617.P6500714334577552436.a, A178729, A178729.P1381440878226345061.a, SequenceMachineLib.memo_apply]
@@ -910,6 +912,7 @@ namespace A184615
 def P18355030006353409760.Spec : Prop :=
   ∀ n, P18355030006353409760.a n = A184615 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P18355030006353409760.correct : P18355030006353409760.Spec := by
   intro n
   simp only [A184615, Nat.add_sub_cancel, A184615.P18355030006353409760.a, A184615.P12937226738922486547.a, A001489, A001489.P15233530513763566776.a, A032766, A032766.P1975864606945388751.a, A184616, A184616.P11536552118196738147.a, A184617, A184617.P6500714334577552436.a, A178729, A178729.P1381440878226345061.a, SequenceMachineLib.memo_apply]
@@ -6672,6 +6675,7 @@ namespace A184637
 def P15027293471920495166.Spec : Prop :=
   ∀ n, P15027293471920495166.a n = A184637 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P15027293471920495166.correct : P15027293471920495166.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -12349,6 +12353,7 @@ namespace A184679
 def P16359015467206090127.Spec : Prop :=
   ∀ n, P16359015467206090127.a n = A184679 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P16359015467206090127.correct : P16359015467206090127.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

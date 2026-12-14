@@ -8406,6 +8406,7 @@ namespace A320772
 def P15978727115082464117.Spec : Prop :=
   ∀ n, P15978727115082464117.a n = A320772 (n + 1)
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P15978727115082464117.correct : P15978727115082464117.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

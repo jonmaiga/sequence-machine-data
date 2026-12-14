@@ -180,6 +180,7 @@ namespace A130902
 def P6544811352786063406.Spec : Prop :=
   ∀ n, P6544811352786063406.a n = A130902 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P6544811352786063406.correct : P6544811352786063406.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

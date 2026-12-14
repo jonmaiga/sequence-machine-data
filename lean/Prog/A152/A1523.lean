@@ -3032,6 +3032,7 @@ namespace A152390
 def P1330047529917371187.Spec : Prop :=
   ∀ n, P1330047529917371187.a n = A152390 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P1330047529917371187.correct : P1330047529917371187.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

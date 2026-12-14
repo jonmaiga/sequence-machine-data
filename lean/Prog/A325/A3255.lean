@@ -4826,6 +4826,7 @@ namespace A325541
 def P4322605770219061964.Spec : Prop :=
   ∀ n, P4322605770219061964.a n = A325541 (n + 1)
 
+/-- Found by the tactic `unfold`. -/
 theorem P4322605770219061964.correct : P4322605770219061964.Spec := by
   intro n
   simp only [A325541, Nat.add_sub_cancel, A325541.P4322605770219061964.a, A325541.P8609790583688640712.f1, A325541.P8609790583688640712.a, SequenceMachineLib.memo_apply]

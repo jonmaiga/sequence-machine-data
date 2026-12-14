@@ -221,6 +221,7 @@ namespace A330602
 def P15461916348545844917.Spec : Prop :=
   ∀ n, P15461916348545844917.a n = A330602 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P15461916348545844917.correct : P15461916348545844917.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1299,6 +1300,7 @@ namespace A330613
 def P9744169760540422306.Spec : Prop :=
   ∀ n, P9744169760540422306.a n = A330613 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P9744169760540422306.correct : P9744169760540422306.Spec := by
   intro n
   simp only [A330613, Nat.add_sub_cancel, A330613.P9744169760540422306.a, A330613.P17044888638483625990.a, A001844, A001844.P5037395199076350534.a, A005408, A005408.P17437947328870227736.a, SequenceMachineLib.memo_apply]
@@ -1328,6 +1330,7 @@ namespace A330613
 def P4238541672824406423.Spec : Prop :=
   ∀ n, P4238541672824406423.a n = A330613 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P4238541672824406423.correct : P4238541672824406423.Spec := by
   intro n
   simp only [A330613, Nat.add_sub_cancel, A330613.P4238541672824406423.a, A330613.P17044888638483625990.a, SequenceMachineLib.memo_apply]
@@ -1426,6 +1429,7 @@ namespace A330613
 def P1849417787359289041.Spec : Prop :=
   ∀ n, P1849417787359289041.a n = A330613 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P1849417787359289041.correct : P1849417787359289041.Spec := by
   intro n
   simp only [A330613, Nat.add_sub_cancel, A330613.P1849417787359289041.a, A330613.P17044888638483625990.a, A091435, A091435.P4633070448187892032.a, A095833, A095833.P14663800684524425914.a, SequenceMachineLib.memo_apply]
@@ -1501,6 +1505,7 @@ namespace A330613
 def P10728931872914169245.Spec : Prop :=
   ∀ n, P10728931872914169245.a n = A330613 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P10728931872914169245.correct : P10728931872914169245.Spec := by
   intro n
   simp only [A330613, Nat.add_sub_cancel, A330613.P10728931872914169245.a, A330613.P17044888638483625990.a, A091435, A091435.P4633070448187892032.a, A128076, A128076.P18422387938473498740.a, SequenceMachineLib.memo_apply]
@@ -1530,6 +1535,7 @@ namespace A330613
 def P3382824874883741209.Spec : Prop :=
   ∀ n, P3382824874883741209.a n = A330613 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P3382824874883741209.correct : P3382824874883741209.Spec := by
   intro n
   simp only [A330613, Nat.add_sub_cancel, A330613.P3382824874883741209.a, A330613.P17044888638483625990.a, A002260, A002260.P9170571874073898642.a, A095834, A095834.P817103610530576889.a, SequenceMachineLib.memo_apply]
@@ -3159,6 +3165,7 @@ namespace A330640
 def P14814383197216765725.Spec : Prop :=
   ∀ n, P14814383197216765725.a n = A330640 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P14814383197216765725.correct : P14814383197216765725.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4026,6 +4033,7 @@ namespace A330651
 def P16908467175139303085.Spec : Prop :=
   ∀ n, P16908467175139303085.a n = A330651 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P16908467175139303085.correct : P16908467175139303085.Spec := by
   intro n
   simp only [A330651, Nat.add_sub_cancel, A330651.P16908467175139303085.a, A330651.P7626992677465752536.a, SequenceMachineLib.memo_apply]
@@ -4055,6 +4063,7 @@ namespace A330651
 def P12350684302884767596.Spec : Prop :=
   ∀ n, P12350684302884767596.a n = A330651 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P12350684302884767596.correct : P12350684302884767596.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4116,6 +4125,7 @@ namespace A330651
 def P11642603591561147783.Spec : Prop :=
   ∀ n, P11642603591561147783.a n = A330651 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P11642603591561147783.correct : P11642603591561147783.Spec := by
   intro n
   simp only [A330651, Nat.add_sub_cancel, A330651.P11642603591561147783.a, A330651.P7626992677465752536.a, SequenceMachineLib.memo_apply]

@@ -131,6 +131,7 @@ namespace A142600
 def P14886303188790276877.Spec : Prop :=
   ∀ n, P14886303188790276877.a n = A142600 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P14886303188790276877.correct : P14886303188790276877.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
