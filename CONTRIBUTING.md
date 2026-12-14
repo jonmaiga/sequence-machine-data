@@ -223,7 +223,8 @@ The Lean project is regenerated at every release. A proof that unfolds programs 
 replaced or removed, e.g. when a sequence gets a new canonical program. We fix what is quick to fix and otherwise remove
 the proof, you are welcome to update it. A proof that breaks takes no other with it, since every theorem has a file
 of its own. Proofs that use the anchors and the facts of other sequences last longer than ones that unfold their
-programs.
+programs. The checks of a pull request add a notice to a file that opens the definition or a program of another
+sequence, e.g. `simp [A001015]` or `A001015.P16876498052081657174.a`: it is advice, not an error.
 
 ## Tactics
 

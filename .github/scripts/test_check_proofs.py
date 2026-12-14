@@ -274,6 +274,22 @@ class CheckProofs(unittest.TestCase):
         self.assertEqual(report.theorems, [])
         self.assertEqual(check_proofs.Source(FACTS_PATH, '', report).module, 'Proof.A000.A000045.Facts')
 
+    def test_opened_sequences(self):
+        def notices(text, path=PROGRAM_PATH):
+            return [f.detail for f in rules(text, path)[1].findings.values() if f.level == 'notice']
+        proof = 'theorem A000045.P2.correct : P2.Spec := by\n  intro n\n  {}\n'
+        # The definition, a program or both of another sequence: one notice for the file.
+        self.assertEqual(notices(proof.format('simp [A000045, A000001, P2.a]')), ['`A000001`'])
+        self.assertEqual(notices(proof.format('simp only [P2.a,\n    A000001]\n  rw [← A000002]')), ['`A000001`, `A000002`'])
+        self.assertEqual(notices(proof.format('unfold A000045 A000001\n  nth_rewrite 2 [A000003]')), ['`A000001`, `A000003`'])
+        self.assertEqual(notices(proof.format('simp (config := {}) [A000001.P1.a]')), ['`A000001`'])
+        # Its own sequence, the facts and the anchors of others, names in a statement or a comment: none.
+        self.assertEqual(notices(proof.format('simp [A000045, A000045.P1.a, A000001.anchor, A000002.add_two]')), [])
+        self.assertEqual(notices(proof.format('have h : A000001 0 = A000001 0 := rfl -- simp [A000001]\n  simp')), [])
+        self.assertEqual(notices(PASS_AT['facts from the definition'][1], FACTS_PATH), [])
+        # Advice, not a problem of the file.
+        self.assertEqual(rules(proof.format('simp [A000001]'))[0], [])
+
     def test_names_as_lean_reads_them(self):
         names = [m.group(1) for m in check_proofs.LEXEME.finditer("x.sorry .sorry 0open 1e5end h.1.le ℝ≥0by_elab")
                  if m.group(1)]

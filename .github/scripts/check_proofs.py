@@ -198,6 +198,12 @@ LEDGER_LINE = re.compile(r'((?:Proof|Tactics)/[^\t\n]+)\t([^\t\n]+)(?:\t|$)', re
 # std::regex reads bytes, its \d, \s and \b know ASCII only.
 RELEASE_THEOREM = re.compile(r'theorem\s+(A\d{6})\.(?:P(\d+)\.correct|anchor)\b', re.A)
 RELEASE_PROGRAM = re.compile(r'(A\d{6})\.P(\d+)', re.A)
+# What opens the definition of a sequence: its name in the lemmas of a tactic such as `simp [A000045]`, or after
+# `unfold` and `delta`. A name with a dot after it is one of its theorems, e.g. `A000045.anchor`.
+LEMMA_LIST = re.compile(r'\b(?:simp|simp_all|simp_arith|dsimp|simp_rw|rw|rwa|erw|rewrite|nth_rw|nth_rewrite|norm_num|'
+                        r'field_simp|push_cast)\b(?:\s+only|\s+\d+|\s*\([^()\n]*\))*\s*\[([^\[\]]*)\]')
+UNFOLD = re.compile(r'\b(?:unfold|delta)\b((?:[ \t]+[\w.]+)+)')
+SEQUENCE_NAME = re.compile(r'(?<![\w.])(A\d{6})(?![\w.])', re.A)
 # The names of lean/Seq: a program, or a sequence with a definition (`def`) or without one (`opaque`).
 SEQ_NAME = re.compile(r'^(?:namespace (A\d{6}\.P\d+)$|(def|opaque) (A\d{6}) )', re.M)
 
@@ -292,9 +298,13 @@ def anchor_claim(statement):
 # ---- Findings
 
 
+# The levels of the findings, in the order of the summary, with their marks there. A notice is advice.
+MARKS = {'error': '❌', 'warning': '⚠️', 'notice': 'ℹ️'}
+
+
 @dataclass
 class Finding:
-    level: str  # 'error' or 'warning'
+    level: str  # one of MARKS
     path: str
     line: int
     rule: str  # the same for all findings of a kind, the summary groups by it
@@ -356,6 +366,9 @@ class Source:
 
     def warning(self, pos, rule, detail=''):
         self.report.add('warning', self.path, self.line(pos), rule, detail)
+
+    def notice(self, pos, rule, detail=''):
+        self.report.add('notice', self.path, self.line(pos), rule, detail)
 
     def reported(self, pos, rule=None):
         """Whether the line has a finding, of this rule if one is given."""
@@ -569,6 +582,8 @@ def check_file(repo, path, text, report):
             src.error(found.start(), 'The release would take this for a `correct` or `anchor` theorem, write it at '
                                      'the start of a line', tick(src.rest_of_line(found.start())))
 
+    check_opened(src, code)
+
     # Programs named in the file, also in a comment, must exist: else the release cannot export the Lean project.
     named = {}
     for hit in RELEASE_PROGRAM.finditer(text):
@@ -577,6 +592,19 @@ def check_file(repo, path, text, report):
         if not repo.program_exists(seq, hash_):
             src.error(pos, 'The file names a program that is not in Prog or Seq, in its code or in a comment: it may '
                            'have been replaced in a release, work on the current main', f'`{seq}.P{hash_}`')
+
+
+def check_opened(src, code):
+    """A notice for the other sequences whose definitions or programs the file opens: a new program of one of them
+    breaks the proof, the facts and the anchor of a sequence last."""
+    opened = [(m.start(), m.group(1)) for m in RELEASE_PROGRAM.finditer(code)]
+    opened += [(m.start(1) + name.start(), name.group(1)) for m in [*LEMMA_LIST.finditer(code), *UNFOLD.finditer(code)]
+               for name in SEQUENCE_NAME.finditer(m.group(1))]
+    opened = [(pos, seq) for pos, seq in opened if seq != src.sequence]
+    if opened:
+        src.notice(min(opened)[0], 'Opens the definition or a program of another sequence: prefer its facts or its '
+                                   'anchor, they last when it gets another program',
+                   ', '.join(f'`{seq}`' for seq in sorted({seq for _, seq in opened})))
 
 
 def check_commands(repo, src, code, kept):
@@ -1056,9 +1084,8 @@ def summarize(counts, findings, theorems, tactics=()):
     by_rule = {}
     for f in findings:
         by_rule.setdefault((f.level, f.rule), []).append(f)
-    for (level, rule), of_rule in sorted(by_rule.items(), key=lambda item: item[0][0]):
-        mark = '❌' if level == 'error' else '⚠️'
-        summary += [f'### {mark} {rule}', '', f'{plural(len(of_rule), level)}:', '']
+    for (level, rule), of_rule in sorted(by_rule.items(), key=lambda item: list(MARKS).index(item[0][0])):
+        summary += [f'### {MARKS[level]} {rule}', '', f'{plural(len(of_rule), level)}:', '']
         summary += capped([f'- {shown(f.path)}:{f.line}' + (f': {f.detail}' if f.detail else '') for f in of_rule],
                           100)
         summary.append('')
@@ -1101,21 +1128,21 @@ def main():
     check_files(repo, files, report)
 
     findings = sorted(report.findings.values(), key=lambda f: (f.path, f.line))
-    errors = [f for f in findings if f.level == 'error']
-    warnings = [f for f in findings if f.level == 'warning']
+    errors, warnings, notices = ([f for f in findings if f.level == level] for level in MARKS)
     kinds = [t.kind for t in report.theorems]
     counts = (f'{plural(len(files), "file")}. The release finds {plural(kinds.count("spec"), "Spec proof")} and '
               f'{plural(kinds.count("anchor"), "anchor")} in them'
               + (f', and they have {plural(len(report.facts), "fact")}' if report.facts else '')
               + (f'. {plural(len(report.tactics), "tactic")}' if report.tactics else '')
-              + f'. {plural(len(errors), "error")}, {plural(len(warnings), "warning")}.')
+              + f'. {plural(len(errors), "error")}, {plural(len(warnings), "warning")}'
+              + (f', {plural(len(notices), "notice")}' if notices else '') + '.')
     if os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_STEP_SUMMARY'):
         # GitHub shows ten annotations of a kind, the summary has all findings.
-        for f in errors[:50] + warnings[:50]:
+        for f in errors[:50] + warnings[:50] + notices[:50]:
             message = f.rule + (f'\n{f.detail[0].upper()}{f.detail[1:]}' if f.detail else '')
             print(f'::{f.level} file={escape(f.path, ":,")},line={f.line}::{escape(message)}')
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
-            f.write(summarize(counts, errors + warnings, report.theorems, report.tactics))
+            f.write(summarize(counts, findings, report.theorems, report.tactics))
     else:
         for f in findings:
             print(f)
