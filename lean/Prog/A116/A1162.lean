@@ -129,6 +129,7 @@ namespace A116201
 def P11697517991069461498.Spec : Prop :=
   ∀ n, P11697517991069461498.a n = A116201 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P11697517991069461498.correct : P11697517991069461498.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

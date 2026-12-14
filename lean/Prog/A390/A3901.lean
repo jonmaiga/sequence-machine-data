@@ -2217,6 +2217,7 @@ namespace A390140
 def P5530326302967320112.Spec : Prop :=
   ∀ n, P5530326302967320112.a n = A390140 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P5530326302967320112.correct : P5530326302967320112.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2269,6 +2270,7 @@ namespace A390140
 def P2529659635885539162.Spec : Prop :=
   ∀ n, P2529659635885539162.a n = (A390140 (n + 1) : ℚ)
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P2529659635885539162.correct : P2529659635885539162.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2314,6 +2316,7 @@ namespace A390140
 def P7806592582672074501.Spec : Prop :=
   ∀ n, P7806592582672074501.a n = (A390140 (n + 1) : ℚ)
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P7806592582672074501.correct : P7806592582672074501.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3949,6 +3952,7 @@ namespace A390190
 def P12763472095254342832.Spec : Prop :=
   ∀ n, P12763472095254342832.a n = A390190 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P12763472095254342832.correct : P12763472095254342832.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

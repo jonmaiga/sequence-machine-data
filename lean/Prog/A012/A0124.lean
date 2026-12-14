@@ -1353,6 +1353,7 @@ namespace A012493
 def P343963429774145811.Spec : Prop :=
   ∀ n, P343963429774145811.a n = A012493 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P343963429774145811.correct : P343963429774145811.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1668,6 +1669,7 @@ namespace A012493
 def P11194318491122694690.Spec : Prop :=
   ∀ n, P11194318491122694690.a n = A012493 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P11194318491122694690.correct : P11194318491122694690.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1735,6 +1737,7 @@ namespace A012493
 def P9588650904025230442.Spec : Prop :=
   ∀ n, P9588650904025230442.a n = A012493 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P9588650904025230442.correct : P9588650904025230442.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

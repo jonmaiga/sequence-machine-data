@@ -1,0 +1,6 @@
+-- As unfold, then moves the casts outward and closes with omega: linear arithmetic over ℕ and ℤ,
+-- with integer division and remainders by numerals.
+intro n
+simp only [{sequence}, Nat.add_sub_cancel, {definitions}, SequenceMachineLib.memo_apply]
+try push_cast
+try omega

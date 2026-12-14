@@ -502,6 +502,7 @@ namespace A270307
 def P1858651825689951273.Spec : Prop :=
   ∀ n, P1858651825689951273.a n = A270307 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P1858651825689951273.correct : P1858651825689951273.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5115,6 +5116,7 @@ namespace A270369
 def P11256971284630476900.Spec : Prop :=
   ∀ n, (P11256971284630476900.a n : ℤ) = A270369 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P11256971284630476900.correct : P11256971284630476900.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5268,6 +5270,7 @@ namespace A270369
 def P3385033199796041280.Spec : Prop :=
   ∀ n, P3385033199796041280.a n = (A270369 n : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P3385033199796041280.correct : P3385033199796041280.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

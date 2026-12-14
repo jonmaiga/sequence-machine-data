@@ -2365,6 +2365,7 @@ namespace A194644
 def P16242179800127245179.Spec : Prop :=
   ∀ n, P16242179800127245179.a n = A194644 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P16242179800127245179.correct : P16242179800127245179.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2436,6 +2437,7 @@ namespace A194644
 def P10747910547146898701.Spec : Prop :=
   ∀ n, P10747910547146898701.a n = (A194644 (n + 1) : ℝ)
 
+/-- Found by the tactic `recursion_induction_closers`. -/
 theorem P10747910547146898701.correct : P10747910547146898701.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

@@ -312,7 +312,7 @@ class Git(unittest.TestCase):
 
     def commit(self, message):
         self.git('add', '-A')
-        self.git('commit', '--quiet', '-m', message)
+        self.git('commit', '--quiet', '--allow-empty', '-m', message)
         return self.git('rev-parse', 'HEAD')
 
     def test_changed_files(self):
@@ -337,11 +337,11 @@ class Git(unittest.TestCase):
         changed = 'Changes a proof file that is not one of the author of the pull request in lean/contributors.tsv'
         found = sorted((f.path, f.level, f.rule.split(',')[0]) for f in report.findings.values())
         self.assertEqual(found, [
-            ('README.md', 'error', 'Change only proof files'),
+            ('README.md', 'error', 'Change only proof files and tactics'),
             ('lean/Proof/A000/A000001.lean', 'warning', changed),
             ('lean/Proof/A000/A000001/P1.lean', 'warning', changed),
             ('lean/Proof/A000/A000002.lean', 'error', 'Do not delete proof files'),
-            ('lean/Proof/A000/A000003/Notes.lean', 'error', 'Change only proof files'),
+            ('lean/Proof/A000/A000003/Notes.lean', 'error', 'Change only proof files and tactics'),
             ('lean/Proof/A000/A000004.lean', 'error', 'The file is not UTF-8')])
         # The author of the pull request may change the files that the ledger of the base lists for them.
         for author, warned in (('alice', ['lean/Proof/A000/A000001.lean']), ('Alice', ['lean/Proof/A000/A000001.lean']),
@@ -350,6 +350,93 @@ class Git(unittest.TestCase):
             report = check_proofs.Report()
             check_proofs.changed_files(check_proofs.Repo(self.root, head), self.base, head, report, author)
             self.assertEqual(sorted(f.path for f in report.findings.values() if f.rule == changed), warned)
+
+    def tactics_pr(self, files, removed=()):
+        """The findings (path, level, rule) of a pull request that writes files over a base with two tactics."""
+        self.write('lean/Tactics/tactics.tsv', '# list\n0\tunfold\n1\tinduction\n')
+        self.write('lean/Tactics/unfold.tactic', '-- Unfolds.\nintro n\nsimp only [{sequence}, {definitions}]\n')
+        self.write('lean/Tactics/induction.tactic', '-- Of the export.\n')
+        self.write('lean/contributors.tsv', 'Tactics/unfold.tactic\tbob\t2\t\t2026-12-14\t\n')
+        base = self.commit('tactics')
+        for path, text in files.items():
+            self.write(path, text)
+        for path in removed:
+            os.remove(os.path.join(self.root, path))
+        head = self.commit('head')
+        self.git('checkout', '--quiet', base)
+        report = check_proofs.Report()
+        repo = check_proofs.Repo(self.root, head)
+        check_proofs.check_files(repo, check_proofs.changed_files(repo, base, head, report, 'alice'), report)
+        self.new_tactics = report.new_tactics
+        return sorted((f.path, f.level, f.rule.split(':')[0]) for f in report.findings.values())
+
+    def test_tactic_added(self):
+        new = '-- Unfolds and rings.\nintro n\nsimp only [{sequence}, {definitions}, {references}]\n  ring\n'
+        self.assertEqual(self.tactics_pr({'lean/Tactics/tactics.tsv': '# list\n0\tunfold\n1\tinduction\n2\tring_it\n',
+                                          'lean/Tactics/ring_it.tactic': new}), [])
+        self.assertEqual(self.new_tactics, ['ring_it'])
+        # A new tactic has a script.
+        self.assertEqual(self.tactics_pr({'lean/Tactics/tactics.tsv': '# list\n0\tunfold\n1\tinduction\n2\tempty\n',
+                                          'lean/Tactics/empty.tactic': '-- Of the export?\n'}),
+                         [('lean/Tactics/empty.tactic', 'error', 'A tactic has a script after its description (the export '
+                                                                 'writes the tactics without one)')])
+        # Not listed, listed without a file, numbered wrong.
+        self.assertEqual(self.tactics_pr({'lean/Tactics/ring_it.tactic': new}),
+                         [('lean/Tactics/ring_it.tactic', 'error', 'Append the tactic to lean/Tactics/tactics.tsv')])
+
+    def test_tactic_list_appends_only(self):
+        rule = 'Append tactics to the list, do not change, reorder or remove one'
+        self.assertEqual(self.tactics_pr({'lean/Tactics/tactics.tsv': '0\tinduction\n1\tunfold\n'}),
+                         [('lean/Tactics/tactics.tsv', 'error', rule)])
+        self.assertEqual(self.tactics_pr({'lean/Tactics/tactics.tsv': '# list\n0\tunfold\n1\tinduction\n3\tother\n'}),
+                         [('lean/Tactics/tactics.tsv', 'error', 'A tactic that the pull request appends is a file that it adds'),
+                          ('lean/Tactics/tactics.tsv', 'error', 'The tactics are numbered from 0 in their order')])
+
+    def test_tactic_changed(self):
+        # The script never changes, the description may, with a warning for a tactic of someone else. A changed
+        # tactic is no new one.
+        self.assertEqual(self.tactics_pr({'lean/Tactics/unfold.tactic': '-- Unfolds.\nintro n\nsimp\n'}),
+                         [('lean/Tactics/unfold.tactic', 'error', 'Do not change the script of a tactic, add a new one')])
+        self.assertEqual(self.tactics_pr({'lean/Tactics/unfold.tactic': '-- Unfolds it all.\nintro n\nsimp only [{sequence}, {definitions}]\n'}),
+                         [('lean/Tactics/unfold.tactic', 'warning',
+                           'Changes the description of a tactic that is not one of the author of the pull request in lean/contributors.tsv')])
+        self.assertEqual(self.new_tactics, [])
+        self.assertEqual(self.tactics_pr({}, removed=['lean/Tactics/unfold.tactic']),
+                         [('lean/Tactics/unfold.tactic', 'error', 'Do not delete a tactic or the list of them')])
+
+    def test_tactic_script(self):
+        def findings(text):
+            report = check_proofs.Report()
+            check_proofs.check_tactic('lean/Tactics/t.tactic', text, report)
+            return sorted((f.line, f.rule.split(':')[0].split(' (')[0]) for f in report.findings.values())
+        self.assertEqual(findings('-- Fine.\nintro n\nsimp only [{sequence}] -- a comment\nomega\n'), [])
+        self.assertEqual(findings('intro n\n'), [(1, 'A tactic file starts with comment lines')])
+        self.assertEqual(findings('-- Of the export, no script.\n'), [])
+        self.assertEqual(findings('-- Indented.\n  intro n\n'), [(2, 'The script starts at the start of its line, the release indents it')])
+        self.assertEqual(findings('-- Slot.\nsimp [{sequense}]\n'), [(2, 'Unknown slot')])
+        self.assertEqual(findings('-- Budget.\nset_option maxHeartbeats 400000 in\n  simp\n'),
+                         [(2, 'A tactic runs with the heartbeats of the release')])
+        self.assertEqual(findings('-- Code.\nintro n\nrun_tac pure ()\n'),
+                         [(3, 'Nothing that runs code, reads files or uses the network while Lean compiles the file')])
+        self.assertEqual(findings('-- A command.\nsimp\ntheorem t : True := trivial\n'), [(3, 'A command that is not allowed, see "Allowed commands" in CONTRIBUTING.md')])
+        self.assertEqual(findings('-- Sorry.\nsorry\n'), [(2, 'No `sorry` or `admit`')])
+        self.assertEqual(findings('-- String.\ntrace "x"\n'), [(2, 'No strings in a tactic'),
+                                                                (2, 'Nothing that runs code, reads files or uses the network while Lean compiles the file')])
+
+    def test_named_files(self):
+        tactic = '-- Unfolds.\nintro n\nsimp\n'
+        self.write('draft/ring_it.tactic', tactic)
+        self.write('lean/Tactics/ring_it.tactic', tactic)
+        repo = check_proofs.Repo(self.root, 'HEAD')
+
+        def named(path):
+            report = check_proofs.Report()
+            files = check_proofs.named_files(repo, [os.path.join(self.root, path)], report)
+            check_proofs.check_files(repo, files, report)
+            return files, [f.rule.split(' (')[0] for f in report.findings.values()]
+        # Outside the layout only its path is wrong, it is not checked as a proof file.
+        self.assertEqual(named('draft/ring_it.tactic'), ([], ['Not a proof file or a tactic']))
+        self.assertEqual(named('lean/Tactics/ring_it.tactic'), ([('lean/Tactics/ring_it.tactic', tactic)], []))
 
     def test_repo_reads(self):
         self.write('lean/Proof/A000/A000003.lean', 'theorem A000003.anchor : True := trivial\n')

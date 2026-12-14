@@ -3134,6 +3134,7 @@ namespace A009759
 def P12639150791343646771.Spec : Prop :=
   ∀ n, P12639150791343646771.a n = (A009759 n : ℚ)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P12639150791343646771.correct : P12639150791343646771.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

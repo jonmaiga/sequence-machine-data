@@ -1580,6 +1580,7 @@ namespace A187916
 def P10891026831946062370.Spec : Prop :=
   ∀ n, P10891026831946062370.a n = A187916 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P10891026831946062370.correct : P10891026831946062370.Spec := by
   intro n
   simp only [A187916, Nat.add_sub_cancel, A187916.P10891026831946062370.f2, A187916.P10891026831946062370.f1, A187916.P10891026831946062370.a, A187916.P6304784313382651331.f1, A187916.P6304784313382651331.a, A000245, A000245.P15461013057778681831.a, A099363, A099363.P11857755097181666867.f1, A099363.P11857755097181666867.a, A120304, A120304.P16195813583233364787.a, A000108, A000108.P17551949696095299361.a, A097331, A097331.P4426990625459901142.a, A208355, A208355.P6360215552861429744.a, SequenceMachineLib.memo_apply]
@@ -2091,6 +2092,7 @@ namespace A187917
 def P395470428174192668.Spec : Prop :=
   ∀ n, P395470428174192668.a n = A187917 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P395470428174192668.correct : P395470428174192668.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -15710,6 +15712,7 @@ namespace A187989
 def P2807062571861857316.Spec : Prop :=
   ∀ n, (P2807062571861857316.a n : ℤ) = A187989 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P2807062571861857316.correct : P2807062571861857316.Spec := by
   intro n
   simp only [A187989, Nat.add_sub_cancel, A187989.P2807062571861857316.a, A187989.P5269524187475352130.a, SequenceMachineLib.memo_apply]
@@ -15891,6 +15894,7 @@ namespace A187989
 def P13625125882965131579.Spec : Prop :=
   ∀ n, P13625125882965131579.a n = (A187989 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P13625125882965131579.correct : P13625125882965131579.Spec := by
   intro n
   simp only [A187989, Nat.add_sub_cancel, A187989.P13625125882965131579.a, A187989.P5269524187475352130.a, A000079, A000079.P10855139691139572931.a, A059224, A059224.P17600888059109192855.a, SequenceMachineLib.memo_apply]
@@ -15947,6 +15951,7 @@ namespace A187990
 def P4618801249823615659.Spec : Prop :=
   ∀ n, P4618801249823615659.a n = (A187990 n : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P4618801249823615659.correct : P4618801249823615659.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

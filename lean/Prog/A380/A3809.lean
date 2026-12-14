@@ -4109,6 +4109,7 @@ namespace A380960
 def P3642979932852648075.Spec : Prop :=
   ∀ n, P3642979932852648075.a n = A380960 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P3642979932852648075.correct : P3642979932852648075.Spec := by
   intro n
   simp only [A380960, Nat.add_sub_cancel, A380960.P3642979932852648075.a, A380960.P14528990618773538882.a, A003849, A003849.P15070805603138295355.a, A014675, A014675.P17423219922035932121.a, SequenceMachineLib.memo_apply]
@@ -6093,6 +6094,7 @@ namespace A380996
 def P14981010916159585957.Spec : Prop :=
   ∀ n, P14981010916159585957.a n = (A380996 n : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P14981010916159585957.correct : P14981010916159585957.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

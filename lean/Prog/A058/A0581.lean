@@ -3911,6 +3911,7 @@ namespace A058181
 def P6936089975861711693.Spec : Prop :=
   ∀ n, P6936089975861711693.a n = A058181 n
 
+/-- Found by the tactic `unfold`. -/
 theorem P6936089975861711693.correct : P6936089975861711693.Spec := by
   intro n
   simp only [A058181, Nat.add_sub_cancel, A058181.P6936089975861711693.a, A058181.P697803618900055019.a, SequenceMachineLib.memo_apply]
@@ -3938,6 +3939,7 @@ namespace A058181
 def P4227804902421370362.Spec : Prop :=
   ∀ n, P4227804902421370362.a n = A058181 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P4227804902421370362.correct : P4227804902421370362.Spec := by
   intro n
   simp only [A058181, Nat.add_sub_cancel, A058181.P4227804902421370362.a, A058181.P697803618900055019.a, SequenceMachineLib.memo_apply]
@@ -3994,6 +3996,7 @@ namespace A058182
 def P9810217934362443356.Spec : Prop :=
   ∀ n, (P9810217934362443356.a n : ℤ) = A058182 n
 
+/-- Found by the tactic `unfold`. -/
 theorem P9810217934362443356.correct : P9810217934362443356.Spec := by
   intro n
   simp only [A058182, Nat.add_sub_cancel, A058182.P9810217934362443356.a, A058182.P12809173364870696595.a, SequenceMachineLib.memo_apply]
@@ -4071,6 +4074,7 @@ namespace A058182
 def P2985610563699800558.Spec : Prop :=
   ∀ n, (P2985610563699800558.a n : ℤ) = A058182 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P2985610563699800558.correct : P2985610563699800558.Spec := by
   intro n
   simp only [A058182, Nat.add_sub_cancel, A058182.P2985610563699800558.a, A058182.P12809173364870696595.a, SequenceMachineLib.memo_apply]
@@ -4377,6 +4381,7 @@ namespace A058184
 def P7007623205344992649.Spec : Prop :=
   ∀ n, P7007623205344992649.a n = A058184 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P7007623205344992649.correct : P7007623205344992649.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6526,6 +6531,7 @@ namespace A058195
 def P15444945184373383566.Spec : Prop :=
   ∀ n, P15444945184373383566.a n = A058195 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P15444945184373383566.correct : P15444945184373383566.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

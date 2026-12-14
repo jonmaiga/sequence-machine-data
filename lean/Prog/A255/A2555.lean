@@ -3442,6 +3442,7 @@ namespace A255563
 def P4786817755465883835.Spec : Prop :=
   ∀ n, P4786817755465883835.a n = A255563 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P4786817755465883835.correct : P4786817755465883835.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3485,6 +3486,7 @@ namespace A255563
 def P4525517494267426754.Spec : Prop :=
   ∀ n, P4525517494267426754.a n = A255563 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P4525517494267426754.correct : P4525517494267426754.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

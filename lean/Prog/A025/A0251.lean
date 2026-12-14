@@ -423,6 +423,7 @@ namespace A025106
 def P14413199365891504528.Spec : Prop :=
   ∀ n, P14413199365891504528.a n = A025106 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P14413199365891504528.correct : P14413199365891504528.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -943,6 +944,7 @@ namespace A025112
 def P16154542518813948102.Spec : Prop :=
   ∀ n, P16154542518813948102.a n = (A025112 (n + 2) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P16154542518813948102.correct : P16154542518813948102.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5437,6 +5439,7 @@ namespace A025164
 def P4806043899731741352.Spec : Prop :=
   ∀ n, P4806043899731741352.a n = A025164 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P4806043899731741352.correct : P4806043899731741352.Spec := by
   intro n
   simp only [A025164, Nat.add_sub_cancel, A025164.P4806043899731741352.a, A025164.P6645037007475917129.a, SequenceMachineLib.memo_apply]
@@ -6953,6 +6956,7 @@ namespace A025172
 def P10662173172628228107.Spec : Prop :=
   ∀ n, P10662173172628228107.a n = A025172 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P10662173172628228107.correct : P10662173172628228107.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -10550,6 +10554,7 @@ namespace A025192
 def P8226906487447071065.Spec : Prop :=
   ∀ n, P8226906487447071065.a n = A025192 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P8226906487447071065.correct : P8226906487447071065.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -10906,6 +10911,7 @@ namespace A025192
 def P16993475769905197759.Spec : Prop :=
   ∀ n, (P16993475769905197759.a n : ℤ) = A025192 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P16993475769905197759.correct : P16993475769905197759.Spec := by
   intro n
   simp only [A025192, Nat.add_sub_cancel, A025192.P16993475769905197759.a, A025192.P8781029619259186440.a, SequenceMachineLib.memo_apply]

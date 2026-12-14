@@ -2385,6 +2385,7 @@ namespace A202551
 def P4471951576640436667.Spec : Prop :=
   ∀ n, P4471951576640436667.a n = A202551 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P4471951576640436667.correct : P4471951576640436667.Spec := by
   intro n
   simp only [A202551, Nat.add_sub_cancel, A202551.P4471951576640436667.a, A202551.P1259835358826140929.a, SequenceMachineLib.memo_apply]
@@ -3172,6 +3173,7 @@ namespace A202564
 def P413939850842578565.Spec : Prop :=
   ∀ n, P413939850842578565.a n = A202564 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P413939850842578565.correct : P413939850842578565.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3438,6 +3440,7 @@ namespace A202565
 def P3568199719839479014.Spec : Prop :=
   ∀ n, P3568199719839479014.a n = A202565 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P3568199719839479014.correct : P3568199719839479014.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

@@ -906,6 +906,7 @@ namespace A250015
 def P12191600308797299887.Spec : Prop :=
   ∀ n, (P12191600308797299887.a n : ℤ) = A250015 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P12191600308797299887.correct : P12191600308797299887.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

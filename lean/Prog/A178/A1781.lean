@@ -6575,6 +6575,7 @@ namespace A178166
 def P3666423858633886607.Spec : Prop :=
   ∀ n, P3666423858633886607.a n = (A178166 n : ℝ)
 
+/-- Found by the tactic `unfold_simp`. -/
 theorem P3666423858633886607.correct : P3666423858633886607.Spec := by
   intro n
   simp only [A178166, Nat.add_sub_cancel, A178166.P3666423858633886607.a, A178166.P4307574261712288853.a, SequenceMachineLib.memo_apply]
@@ -6702,6 +6703,7 @@ namespace A178167
 def P803728825345708154.Spec : Prop :=
   ∀ n, P803728825345708154.a n = A178167 (n + 1)
 
+/-- Found by the tactic `unfold`. -/
 theorem P803728825345708154.correct : P803728825345708154.Spec := by
   intro n
   simp only [A178167, Nat.add_sub_cancel, A178167.P803728825345708154.a, A178167.P10966866406558041042.f1, A178167.P10966866406558041042.a, SequenceMachineLib.memo_apply]

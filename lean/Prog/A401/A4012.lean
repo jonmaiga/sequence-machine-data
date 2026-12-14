@@ -2859,6 +2859,7 @@ namespace A401285
 def P13639216567946207565.Spec : Prop :=
   ∀ n, P13639216567946207565.a n = A401285 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P13639216567946207565.correct : P13639216567946207565.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2961,6 +2962,7 @@ namespace A401286
 def P4196930983771004367.Spec : Prop :=
   ∀ n, P4196930983771004367.a n = A401286 (n + 2)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P4196930983771004367.correct : P4196930983771004367.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3180,6 +3182,7 @@ namespace A401290
 def P11336297590052407024.Spec : Prop :=
   ∀ n, P11336297590052407024.a n = A401290 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P11336297590052407024.correct : P11336297590052407024.Spec := by
   intro n
   simp only [A401290, Nat.add_sub_cancel, A401290.P11336297590052407024.a, A401290.P703092348156814821.f2, A401290.P703092348156814821.f1, A401290.P703092348156814821.a, A401293, A401293.P6153701285358072561.a, SequenceMachineLib.memo_apply]
@@ -3209,6 +3212,7 @@ namespace A401290
 def P3347213551573668421.Spec : Prop :=
   ∀ n, P3347213551573668421.a n = A401290 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P3347213551573668421.correct : P3347213551573668421.Spec := by
   intro n
   simp only [A401290, Nat.add_sub_cancel, A401290.P3347213551573668421.a, A401290.P703092348156814821.f2, A401290.P703092348156814821.f1, A401290.P703092348156814821.a, A000225, A000225.P6535533121115206393.a, A401293, A401293.P6153701285358072561.a, SequenceMachineLib.memo_apply]
@@ -3314,6 +3318,7 @@ namespace A401293
 def P7297655631591022567.Spec : Prop :=
   ∀ n, P7297655631591022567.a n = A401293 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P7297655631591022567.correct : P7297655631591022567.Spec := by
   intro n
   simp only [A401293, Nat.add_sub_cancel, A401293.P7297655631591022567.a, A401293.P6153701285358072561.a, A000225, A000225.P6535533121115206393.a, A401290, A401290.P703092348156814821.f2, A401290.P703092348156814821.f1, A401290.P703092348156814821.a, SequenceMachineLib.memo_apply]

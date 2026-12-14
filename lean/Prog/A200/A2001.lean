@@ -174,6 +174,7 @@ namespace A200139
 def P15818423010461579605.Spec : Prop :=
   ∀ n, (P15818423010461579605.a n : ℤ) = A200139 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P15818423010461579605.correct : P15818423010461579605.Spec := by
   intro n
   simp only [A200139, Nat.add_sub_cancel, A200139.P15818423010461579605.a, A200139.P11840607701067009538.a, SequenceMachineLib.memo_apply]
@@ -2357,6 +2358,7 @@ namespace A200166
 def P14376383435157337881.Spec : Prop :=
   ∀ n, P14376383435157337881.a n = A200166 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P14376383435157337881.correct : P14376383435157337881.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

@@ -2578,6 +2578,7 @@ namespace A156928
 def P11293247637953978458.Spec : Prop :=
   ∀ n, P11293247637953978458.a n = (A156928 (n + 2) : ℚ)
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P11293247637953978458.correct : P11293247637953978458.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

@@ -1007,6 +1007,7 @@ namespace A260917
 def P8386250269059786282.Spec : Prop :=
   ∀ n, P8386250269059786282.a n = A260917 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P8386250269059786282.correct : P8386250269059786282.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3579,6 +3580,7 @@ namespace A260955
 def P9796438390141794339.Spec : Prop :=
   ∀ n, P9796438390141794339.a n = A260955 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P9796438390141794339.correct : P9796438390141794339.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3640,6 +3642,7 @@ namespace A260955
 def P6029953586805850111.Spec : Prop :=
   ∀ n, P6029953586805850111.a n = A260955 n
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P6029953586805850111.correct : P6029953586805850111.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3682,6 +3685,7 @@ namespace A260955
 def P8936970301069258461.Spec : Prop :=
   ∀ n, P8936970301069258461.a n = A260955 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P8936970301069258461.correct : P8936970301069258461.Spec := by
   intro n
   simp only [A260955, Nat.add_sub_cancel, A260955.P8936970301069258461.a, A260955.P4305537005508239230.a, A016754, A016754.P2987865549988322084.a, SequenceMachineLib.memo_apply]
@@ -3864,6 +3868,7 @@ namespace A260955
 def P14149632939201353978.Spec : Prop :=
   ∀ n, (P14149632939201353978.a n : ℤ) = A260955 n
 
+/-- Found by the tactic `induction_first_order`. -/
 theorem P14149632939201353978.correct : P14149632939201353978.Spec := by
   intro n
   induction n with
@@ -3973,6 +3978,7 @@ namespace A260955
 def P12206900418529541829.Spec : Prop :=
   ∀ n, P12206900418529541829.a n = A260955 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P12206900418529541829.correct : P12206900418529541829.Spec := by
   intro n
   simp only [A260955, Nat.add_sub_cancel, A260955.P12206900418529541829.f1, A260955.P12206900418529541829.a, A260955.P4305537005508239230.a, SequenceMachineLib.memo_apply]

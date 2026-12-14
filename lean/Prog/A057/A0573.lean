@@ -3486,6 +3486,7 @@ namespace A057349
 def P6536353440432863936.Spec : Prop :=
   ∀ n, P6536353440432863936.a n = A057349 (n + 1)
 
+/-- Found by the tactic `generating_function_floor`. -/
 theorem P6536353440432863936.correct : P6536353440432863936.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4088,6 +4089,7 @@ namespace A057353
 def P10065277218284184649.Spec : Prop :=
   ∀ n, P10065277218284184649.a n = A057353 n
 
+/-- Found by the tactic `generating_function_floor`. -/
 theorem P10065277218284184649.correct : P10065277218284184649.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4606,6 +4608,7 @@ namespace A057354
 def P12084112636503710206.Spec : Prop :=
   ∀ n, P12084112636503710206.a n = A057354 n
 
+/-- Found by the tactic `generating_function_floor`. -/
 theorem P12084112636503710206.correct : P12084112636503710206.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4673,6 +4676,7 @@ namespace A057354
 def P831448611671664248.Spec : Prop :=
   ∀ n, P831448611671664248.a n = A057354 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P831448611671664248.correct : P831448611671664248.Spec := by
   intro n
   simp only [A057354, Nat.add_sub_cancel, A057354.P831448611671664248.a, A057354.P3759514669842217521.a, A002266, A002266.P12055520221930490546.a, SequenceMachineLib.memo_apply]
@@ -5138,6 +5142,7 @@ namespace A057355
 def P16830606127520714236.Spec : Prop :=
   ∀ n, P16830606127520714236.a n = A057355 n
 
+/-- Found by the tactic `generating_function_floor`. -/
 theorem P16830606127520714236.correct : P16830606127520714236.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5662,6 +5667,7 @@ namespace A057356
 def P17351484055163836890.Spec : Prop :=
   ∀ n, P17351484055163836890.a n = A057356 n
 
+/-- Found by the tactic `generating_function_floor`. -/
 theorem P17351484055163836890.correct : P17351484055163836890.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -7803,6 +7809,7 @@ namespace A057360
 def P9288431917904396422.Spec : Prop :=
   ∀ n, P9288431917904396422.a n = A057360 n
 
+/-- Found by the tactic `generating_function_floor`. -/
 theorem P9288431917904396422.correct : P9288431917904396422.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

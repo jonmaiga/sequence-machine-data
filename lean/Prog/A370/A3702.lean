@@ -1424,6 +1424,7 @@ namespace A370232
 def P12170865435549195993.Spec : Prop :=
   ∀ n, (P12170865435549195993.a n : ℤ) = A370232 n
 
+/-- Found by the tactic `unfold`. -/
 theorem P12170865435549195993.correct : P12170865435549195993.Spec := by
   intro n
   simp only [A370232, Nat.add_sub_cancel, A370232.P12170865435549195993.a, A370232.P4126793856563168239.a, SequenceMachineLib.memo_apply]
@@ -1497,6 +1498,7 @@ namespace A370232
 def P12782408000472018737.Spec : Prop :=
   ∀ n, P12782408000472018737.a n = A370232 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P12782408000472018737.correct : P12782408000472018737.Spec := by
   intro n
   simp only [A370232, Nat.add_sub_cancel, A370232.P12782408000472018737.a, A370232.P4126793856563168239.a, A085478, A085478.P11759972136797087667.a, SequenceMachineLib.memo_apply]

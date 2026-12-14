@@ -162,6 +162,7 @@ namespace A276600
 def P11144385498136280240.Spec : Prop :=
   ∀ n, P11144385498136280240.a n = A276600 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P11144385498136280240.correct : P11144385498136280240.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -304,6 +305,7 @@ namespace A276601
 def P10785506136974304003.Spec : Prop :=
   ∀ n, P10785506136974304003.a n = A276601 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P10785506136974304003.correct : P10785506136974304003.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -616,6 +618,7 @@ namespace A276602
 def P17924269386674908840.Spec : Prop :=
   ∀ n, P17924269386674908840.a n = A276602 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P17924269386674908840.correct : P17924269386674908840.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3153,6 +3156,7 @@ namespace A276621
 def P735240053776019174.Spec : Prop :=
   ∀ n, (P735240053776019174.a n : ℤ) = A276621 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P735240053776019174.correct : P735240053776019174.Spec := by
   intro n
   simp only [A276621, Nat.add_sub_cancel, A276621.P735240053776019174.f1, A276621.P735240053776019174.a, A276621.P11399927513104242783.f1, A276621.P11399927513104242783.a, A261232, A261232.P7381574163309701758.a, A261233, A261233.P9209519308442447348.a, A261231, A261231.P7877899022308213173.a, A054861, A054861.P6137810495506521191.a, SequenceMachineLib.memo_apply]
@@ -4954,6 +4958,7 @@ namespace A276634
 def P1098051803288465508.Spec : Prop :=
   ∀ n, P1098051803288465508.a n = A276634 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P1098051803288465508.correct : P1098051803288465508.Spec := by
   intro n
   simp only [A276634, Nat.add_sub_cancel, A276634.P1098051803288465508.a, A276634.P10773123215461950839.a, A000578, A000578.P12162961755414704816.a, A001158, A001158.P5142498491642488153.f1, A001158.P5142498491642488153.a, SequenceMachineLib.memo_apply]
@@ -5643,6 +5648,7 @@ namespace A276644
 def P5814559976801074388.Spec : Prop :=
   ∀ n, P5814559976801074388.a n = A276644 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P5814559976801074388.correct : P5814559976801074388.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6611,6 +6617,7 @@ namespace A276658
 def P217086604141997465.Spec : Prop :=
   ∀ n, P217086604141997465.a n = A276658 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P217086604141997465.correct : P217086604141997465.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -6728,6 +6735,7 @@ namespace A276658
 def P10512033576864120667.Spec : Prop :=
   ∀ n, (P10512033576864120667.a n : ℤ) = A276658 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P10512033576864120667.correct : P10512033576864120667.Spec := by
   intro n
   simp only [A276658, Nat.add_sub_cancel, A276658.P10512033576864120667.a, A276658.P15196334201113624955.a, SequenceMachineLib.memo_apply]
@@ -7140,6 +7148,7 @@ namespace A276659
 def P16393234996654097209.Spec : Prop :=
   ∀ n, P16393234996654097209.a n = (A276659 n : ℚ)
 
+/-- Found by the tactic `recursion_induction_references`. -/
 theorem P16393234996654097209.correct : P16393234996654097209.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -7528,6 +7537,7 @@ namespace A276659
 def P8881720334882788656.Spec : Prop :=
   ∀ n, P8881720334882788656.a n = (A276659 n : ℚ)
 
+/-- Found by the tactic `recursion_induction_references`. -/
 theorem P8881720334882788656.correct : P8881720334882788656.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -9161,6 +9171,7 @@ namespace A276677
 def P13535866383850631452.Spec : Prop :=
   ∀ n, P13535866383850631452.a n = A276677 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P13535866383850631452.correct : P13535866383850631452.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

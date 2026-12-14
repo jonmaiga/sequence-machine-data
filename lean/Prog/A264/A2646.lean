@@ -143,6 +143,7 @@ namespace A264600
 def P8835476300402614284.Spec : Prop :=
   ∀ n, P8835476300402614284.a n = A264600 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P8835476300402614284.correct : P8835476300402614284.Spec := by
   intro n
   simp only [A264600, Nat.add_sub_cancel, A264600.P8835476300402614284.a, A264600.P16842442531881336289.a, A061486, A061486.P3416935630857600195.f1, A061486.P3416935630857600195.a, A264668, A264668.P9059606764571141102.a, SequenceMachineLib.memo_apply]
@@ -1894,6 +1895,7 @@ namespace A264622
 def P2489995408479363457.Spec : Prop :=
   ∀ n, P2489995408479363457.a n = A264622 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P2489995408479363457.correct : P2489995408479363457.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2179,6 +2181,7 @@ namespace A264629
 def P17014374313715968124.Spec : Prop :=
   ∀ n, P17014374313715968124.a n = A264629 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P17014374313715968124.correct : P17014374313715968124.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -3169,6 +3172,7 @@ namespace A264649
 def P1140120289141044574.Spec : Prop :=
   ∀ n, P1140120289141044574.a n = A264649 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P1140120289141044574.correct : P1140120289141044574.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4142,6 +4146,7 @@ namespace A264668
 def P1552136732323729227.Spec : Prop :=
   ∀ n, P1552136732323729227.a n = A264668 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P1552136732323729227.correct : P1552136732323729227.Spec := by
   intro n
   simp only [A264668, Nat.add_sub_cancel, A264668.P1552136732323729227.f1, A264668.P1552136732323729227.a, A264668.P9059606764571141102.a, A023443, A023443.P2966051066474347068.a, A061486, A061486.P3416935630857600195.f1, A061486.P3416935630857600195.a, A264600, A264600.P16842442531881336289.a, SequenceMachineLib.memo_apply]

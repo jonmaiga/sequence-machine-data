@@ -1,0 +1,5 @@
+-- As unfold, then norm_num with binomial coefficients of 2 and factorials, and ring_nf.
+intro n
+simp only [{sequence}, Nat.add_sub_cancel, {definitions}, SequenceMachineLib.memo_apply]
+try norm_num [Nat.choose_two_right, Nat.factorial]
+try ring_nf

@@ -101,6 +101,7 @@ namespace A402400
 def P17605735383339000496.Spec : Prop :=
   ∀ n, P17605735383339000496.a n = A402400 n
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P17605735383339000496.correct : P17605735383339000496.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

@@ -1504,6 +1504,7 @@ namespace A387922
 def P6795783302838828119.Spec : Prop :=
   ∀ n, P6795783302838828119.a n = A387922 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P6795783302838828119.correct : P6795783302838828119.Spec := by
   intro n
   simp only [A387922, Nat.add_sub_cancel, A387922.P6795783302838828119.a, A387922.P17855346880793473304.a, SequenceMachineLib.memo_apply]

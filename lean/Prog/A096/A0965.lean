@@ -167,6 +167,7 @@ namespace A096500
 def P8489247005779137057.Spec : Prop :=
   ∀ n, P8489247005779137057.a n = A096500 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P8489247005779137057.correct : P8489247005779137057.Spec := by
   intro n
   simp only [A096500, Nat.add_sub_cancel, A096500.P8489247005779137057.f1, A096500.P8489247005779137057.a, A096500.P16442061898091781287.a, SequenceMachineLib.memo_apply]

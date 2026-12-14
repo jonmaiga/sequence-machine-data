@@ -3063,6 +3063,7 @@ namespace A049332
 def P14229699342861428492.Spec : Prop :=
   ∀ n, (P14229699342861428492.a n : ℤ) = A049332 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P14229699342861428492.correct : P14229699342861428492.Spec := by
   intro n
   simp only [A049332, Nat.add_sub_cancel, A049332.P14229699342861428492.a, A049332.P6876629343281281299.a, SequenceMachineLib.memo_apply]
@@ -3871,6 +3872,7 @@ namespace A049343
 def P8861976928018882420.Spec : Prop :=
   ∀ n, (P8861976928018882420.a n : ℤ) = A049343 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P8861976928018882420.correct : P8861976928018882420.Spec := by
   intro n
   simp only [A049343, Nat.add_sub_cancel, A049343.P8861976928018882420.f1, A049343.P8861976928018882420.f2, A049343.P8861976928018882420.a, A049343.P4245191771258133539.f2, A049343.P4245191771258133539.f1, A049343.P4245191771258133539.f3, A049343.P4245191771258133539.a, A004092, A004092.P17027968154304682565.a, A004159, A004159.P12894520007403696170.a, A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a, SequenceMachineLib.memo_apply]
@@ -4203,6 +4205,7 @@ namespace A049347
 def P6295050260274815050.Spec : Prop :=
   ∀ n, P6295050260274815050.a n = A049347 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P6295050260274815050.correct : P6295050260274815050.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -4317,6 +4320,7 @@ namespace A049348
 def P18335941293234168601.Spec : Prop :=
   ∀ n, (P18335941293234168601.a n : ℤ) = A049348 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P18335941293234168601.correct : P18335941293234168601.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -7709,6 +7713,7 @@ namespace A049398
 def P7974754684802605787.Spec : Prop :=
   ∀ n, P7974754684802605787.a n = (A049398 n : ℚ)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P7974754684802605787.correct : P7974754684802605787.Spec := by
   intro n
   simp only [A049398, Nat.add_sub_cancel, A049398.P7974754684802605787.a, A049398.P13266936542833178091.a, SequenceMachineLib.memo_apply]

@@ -1,0 +1,5 @@
+-- As unfold, then moves the casts outward and closes with ring.
+intro n
+simp only [{sequence}, Nat.add_sub_cancel, {definitions}, SequenceMachineLib.memo_apply]
+try push_cast
+try (first | ring1 | ring_nf)

@@ -4002,6 +4002,7 @@ namespace A358360
 def P3483689907425934297.Spec : Prop :=
   ∀ n, (P3483689907425934297.a n : ℤ) = A358360 n
 
+/-- Found by the tactic `unfold_simp`. -/
 theorem P3483689907425934297.correct : P3483689907425934297.Spec := by
   intro n
   simp only [A358360, Nat.add_sub_cancel, A358360.P3483689907425934297.a, A358360.P11832566218067114586.a, SequenceMachineLib.memo_apply]

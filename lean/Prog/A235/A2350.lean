@@ -7208,6 +7208,7 @@ namespace A235080
 def P1451436702405392052.Spec : Prop :=
   ∀ n, P1451436702405392052.a n = A235080 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P1451436702405392052.correct : P1451436702405392052.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

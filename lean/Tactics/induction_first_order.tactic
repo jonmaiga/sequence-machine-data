@@ -1,0 +1,11 @@
+-- Induction on n for a recursion of the first order (one seed, a(n) from a(n-1)): the seed by
+-- simp, the step unfolds the recursion once and closes with the hypothesis by linarith.
+intro n
+induction n with
+| zero => simp [{sequence}, {definitions}, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
+| succ m ih =>
+  simp only [{sequence}, Nat.add_sub_cancel, {definitions}, SequenceMachineLib.memo_apply] at ih ⊢
+  rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
+  try simp only [Nat.add_sub_cancel, Nat.lt_add_one, ↓reduceIte]
+  try push_cast at ih ⊢
+  try linarith

@@ -5270,6 +5270,7 @@ namespace A266180
 def P15765687465841706057.Spec : Prop :=
   ∀ n, P15765687465841706057.a n = A266180 n
 
+/-- Found by the tactic `generating_function`. -/
 theorem P15765687465841706057.correct : P15765687465841706057.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5341,6 +5342,7 @@ namespace A266180
 def P33118133624715476.Spec : Prop :=
   ∀ n, P33118133624715476.a n = (A266180 n : ℚ)
 
+/-- Found by the tactic `recursion_induction_closers`. -/
 theorem P33118133624715476.correct : P33118133624715476.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

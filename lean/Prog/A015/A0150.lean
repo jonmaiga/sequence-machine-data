@@ -129,6 +129,7 @@ namespace A015000
 def P10987935024657733570.Spec : Prop :=
   ∀ n, P10987935024657733570.a n = (A015000 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P10987935024657733570.correct : P10987935024657733570.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -174,6 +175,7 @@ namespace A015000
 def P6630608341139959219.Spec : Prop :=
   ∀ n, P6630608341139959219.a n = A015000 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P6630608341139959219.correct : P6630608341139959219.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -268,6 +270,7 @@ namespace A015000
 def P666393303685038998.Spec : Prop :=
   ∀ n, P666393303685038998.a n = A015000 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P666393303685038998.correct : P666393303685038998.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -320,6 +323,7 @@ namespace A015000
 def P15683566841871960951.Spec : Prop :=
   ∀ n, P15683566841871960951.a n = A015000 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P15683566841871960951.correct : P15683566841871960951.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

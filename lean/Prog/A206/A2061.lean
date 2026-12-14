@@ -2091,6 +2091,7 @@ namespace A206144
 def P17431411440107149020.Spec : Prop :=
   ∀ n, P17431411440107149020.a n = A206144 (n + 1)
 
+/-- Found by the tactic `common_recurrence`. -/
 theorem P17431411440107149020.correct : P17431411440107149020.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2287,6 +2288,7 @@ namespace A206145
 def P2762265245913222348.Spec : Prop :=
   ∀ n, P2762265245913222348.a n = (A206145 (n + 1) : ℚ)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P2762265245913222348.correct : P2762265245913222348.Spec := by
   intro n
   simp only [A206145, Nat.add_sub_cancel, A206145.P2762265245913222348.a, A206145.P8326850148868081570.a, A078100, A078100.P2117606517684963015.a, A203373, A203373.P16205232748738663888.a, SequenceMachineLib.memo_apply]
@@ -2339,6 +2341,7 @@ namespace A206145
 def P11909848556815767593.Spec : Prop :=
   ∀ n, P11909848556815767593.a n = A206145 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P11909848556815767593.correct : P11909848556815767593.Spec := by
   intro n
   simp only [A206145, Nat.add_sub_cancel, A206145.P11909848556815767593.a, A206145.P8326850148868081570.a, A078100, A078100.P2117606517684963015.a, A209506, A209506.P7441585109352370267.a, SequenceMachineLib.memo_apply]
@@ -2863,6 +2866,7 @@ namespace A206156
 def P3059982299793112950.Spec : Prop :=
   ∀ n, (P3059982299793112950.a n : ℤ) = A206156 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P3059982299793112950.correct : P3059982299793112950.Spec := by
   intro n
   simp only [A206156, Nat.add_sub_cancel, A206156.P3059982299793112950.f1, A206156.P3059982299793112950.a, A206156.P12881292835573905433.f1, A206156.P12881292835573905433.a, SequenceMachineLib.memo_apply]
@@ -3283,6 +3287,7 @@ namespace A206170
 def P10309681484644097874.Spec : Prop :=
   ∀ n, P10309681484644097874.a n = (A206170 (n + 1) : ℚ)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P10309681484644097874.correct : P10309681484644097874.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

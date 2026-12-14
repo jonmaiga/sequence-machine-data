@@ -1111,6 +1111,7 @@ namespace A224128
 def P5145110851536982232.Spec : Prop :=
   ∀ n, P5145110851536982232.a n = A224128 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P5145110851536982232.correct : P5145110851536982232.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1216,6 +1217,7 @@ namespace A224129
 def P16175246858046482807.Spec : Prop :=
   ∀ n, P16175246858046482807.a n = A224129 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P16175246858046482807.correct : P16175246858046482807.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -1552,6 +1554,7 @@ namespace A224134
 def P13966937376406699556.Spec : Prop :=
   ∀ n, P13966937376406699556.a n = A224134 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P13966937376406699556.correct : P13966937376406699556.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2204,6 +2207,7 @@ namespace A224141
 def P16253574287553063825.Spec : Prop :=
   ∀ n, P16253574287553063825.a n = A224141 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P16253574287553063825.correct : P16253574287553063825.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2256,6 +2260,7 @@ namespace A224141
 def P11264568214099948662.Spec : Prop :=
   ∀ n, P11264568214099948662.a n = (A224141 (n + 1) : ℚ)
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P11264568214099948662.correct : P11264568214099948662.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -2523,6 +2528,7 @@ namespace A224142
 def P3858962070974976730.Spec : Prop :=
   ∀ n, P3858962070974976730.a n = A224142 (n + 1)
 
+/-- Found by the tactic `generating_function`. -/
 theorem P3858962070974976730.correct : P3858962070974976730.Spec := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -5202,6 +5208,7 @@ namespace A224195
 def P1076318322073916725.Spec : Prop :=
   ∀ n, P1076318322073916725.a n = A224195 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P1076318322073916725.correct : P1076318322073916725.Spec := by
   intro n
   simp only [A224195, Nat.add_sub_cancel, A224195.P1076318322073916725.a, A224195.P2968674169476824705.a, A081118, A081118.P6487108056144640916.a, A130321, A130321.P54397649261359622.a, A175332, A175332.P10633603557300615745.a, A002260, A002260.P9170571874073898642.a, A004736, A004736.P10337537277358081527.a, A043569, A043569.P15388862397033280106.a, A000217, A000217.P10269402890581615239.a, A002024, A002024.P11700297927830783882.a, SequenceMachineLib.memo_apply]

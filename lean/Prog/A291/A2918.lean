@@ -2004,6 +2004,7 @@ namespace A291856
 def P17849148201810486276.Spec : Prop :=
   ∀ n, P17849148201810486276.a n = A291856 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P17849148201810486276.correct : P17849148201810486276.Spec := by
   intro n
   simp only [A291856, Nat.add_sub_cancel, A291856.P17849148201810486276.a, A291856.P2539508486091874599.a, SequenceMachineLib.memo_apply]
@@ -2035,6 +2036,7 @@ namespace A291856
 def P15280443481028906751.Spec : Prop :=
   ∀ n, P15280443481028906751.a n = A291856 n
 
+/-- Found by the tactic `unfold_ring`. -/
 theorem P15280443481028906751.correct : P15280443481028906751.Spec := by
   intro n
   simp only [A291856, Nat.add_sub_cancel, A291856.P15280443481028906751.a, A291856.P2539508486091874599.a, SequenceMachineLib.memo_apply]

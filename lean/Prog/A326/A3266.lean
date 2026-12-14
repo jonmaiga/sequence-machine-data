@@ -396,6 +396,7 @@ namespace A326618
 def P11525205518875779350.Spec : Prop :=
   ∀ n, P11525205518875779350.a n = A326618 n
 
+/-- Found by the tactic `unfold_references`. -/
 theorem P11525205518875779350.correct : P11525205518875779350.Spec := by
   intro n
   simp only [A326618, Nat.add_sub_cancel, A326618.P11525205518875779350.a, A326618.P11820745124358580354.a, A060883, A060883.P9775535391316657163.a, SequenceMachineLib.memo_apply]

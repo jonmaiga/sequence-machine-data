@@ -127,6 +127,7 @@ namespace A198148
 def P3032729372621690630.Spec : Prop :=
   ∀ n, P3032729372621690630.a n = (A198148 n : ℚ)
 
+/-- Found by the tactic `recursion_induction`. -/
 theorem P3032729372621690630.correct : P3032729372621690630.Spec := by
   intro n
   induction n using Nat.strong_induction_on with

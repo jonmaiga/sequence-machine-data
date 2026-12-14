@@ -1,0 +1,4 @@
+-- The expansion of a generating function against another one, a linear combination of
+-- references to expansions, recursions or closed forms, or partial sums: both satisfy the
+-- recurrence of a common denominator.
+-- Written by the export for each claim it applies to, so it has no script here.
