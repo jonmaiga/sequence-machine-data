@@ -254,7 +254,8 @@ script of a tactic are part of the keys of the proofs that it found, so tactics 
 the script of a tactic or the order of the list. Our own tactics are in the same folder, the ones without a script are
 written by the release for each claim.
 
-The script holds tactics only: no commands, no `set_option` (every tactic gets 50,000 heartbeats per claim), no strings,
+The script holds tactics only: no commands, no `set_option` (every tactic gets 50,000 heartbeats per claim and a Lean
+process 32 GB of address space), no strings,
 and nothing that the rules above forbid in a proof file. It can use what the claims import: Mathlib and
 `SequenceMachineLib`. The checks above take tactic files too.
 
