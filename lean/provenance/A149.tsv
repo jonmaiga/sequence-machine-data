@@ -1,4 +1,4 @@
-# The provenance of the sequence definitions and of the programs that are not conjectured: name, provenance, the sequences a conditional definition relies on, the module of a sequence definition, its canonical program, the formula in its OEIS name that verifies it and the programs in its programs file.
+# The provenance of the sequence definitions and of the programs that are not conjectured: name, provenance, the sequences a conditional definition relies on, the module of a sequence definition, its canonical program, the formula in its OEIS name that verifies it and the programs in its programs file (with ? when their Spec is open).
 A149000	undefined		Seq.Opaque.C008			5780974922401245886,1148400956982789223,13380940012392843167
 A149001	undefined		Seq.Opaque.C008			7637251209955449113,11802879588603545431
 A149002	undefined		Seq.Opaque.C008			6975684149155885874,18003154719435306623,13643030018804065610

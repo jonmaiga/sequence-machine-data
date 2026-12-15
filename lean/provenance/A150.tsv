@@ -1,4 +1,4 @@
-# The provenance of the sequence definitions and of the programs that are not conjectured: name, provenance, the sequences a conditional definition relies on, the module of a sequence definition, its canonical program, the formula in its OEIS name that verifies it and the programs in its programs file.
+# The provenance of the sequence definitions and of the programs that are not conjectured: name, provenance, the sequences a conditional definition relies on, the module of a sequence definition, its canonical program, the formula in its OEIS name that verifies it and the programs in its programs file (with ? when their Spec is open).
 A150000	undefined		Seq.Opaque.C008			1897382782516338869,9854221197134550095,11843151661939824642
 A150001	undefined		Seq.Opaque.C008			9419056891409717122,2858337620644960710,7589001909504996049
 A150002	undefined		Seq.Opaque.C008			10812010327415770338,12722427057236882821,15047090021038988151
@@ -493,7 +493,7 @@ A150496	undefined		Seq.Opaque.C008			3923387836125472383,8896377101871326830
 A150497	undefined		Seq.Opaque.C008			11760989045730912433,11405098286065973432,14240002882053891344
 A150498	undefined		Seq.Opaque.C008			16302287900564086223,4898256764483203588
 A150499	undefined		Seq.Opaque.C008			9005495950431191149,7419881351670944223,17550833729672661450
-A150500	assumedProven		Seq.B000.C026	A150500.P6895395406829155364		6895395406829155364,4035447872091477667,16124741339186627828,14277476089411345201,2784058837176145258
+A150500	assumedProven		Seq.B000.C026	A150500.P6895395406829155364		6895395406829155364,4035447872091477667?,16124741339186627828,14277476089411345201?,2784058837176145258?
 A150501	undefined		Seq.Opaque.C008			13087994233101191875,3666580389179826253
 A150502	undefined		Seq.Opaque.C008			
 A150503	undefined		Seq.Opaque.C008			10115469784147160207,15211190679850564323,13191369049843861203

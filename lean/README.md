@@ -44,9 +44,9 @@ A proof of a `Spec` only shows that the program equals the Lean definition, it i
   `.tactic` file is a script with slots that the export fills in for each claim, or only a description for the
   tactics that the export writes itself. A proof found by a tactic is a `correct` theorem in `Prog/`.
 - `provenance/`: per sequence, its provenance, the sequences a conditional definition relies on, the module of its
-  definition, its canonical program, the name formula that verifies it and its programs. Also the provenance of every
-  program that is not conjectured. One file per thousand sequences, e.g. `provenance/A000.tsv` for A000000 to A000999
-  and their programs.
+  definition, its canonical program, the name formula that verifies it and its programs, with `?` after the ones
+  whose `Spec` is open. Also the provenance of every program that is not conjectured. One file per thousand
+  sequences, e.g. `provenance/A000.tsv` for A000000 to A000999 and their programs.
 - `statistics.tsv`: the number of sequences, programs and proofs by kind.
 - `contributors.tsv`: who contributed the files of `Proof/` and `Tactics/`: per file, the GitHub login and the pull
   request it came with, if any. The Lean page of a sequence shows them with the proof, and the
