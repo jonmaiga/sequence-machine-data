@@ -211,8 +211,8 @@ commits kept, and your proof appears on the Lean page of its sequence with the n
 Contributions are credited by name: your GitHub handle is shown with your proof on that page, with a link to the pull
 request, and among the proof contributors on the [statistics page](https://sequencedb.net/statistics.html), which
 counts the theorems that the release uses (see [When a proof breaks](#when-a-proof-breaks)). It is recorded in
-[`lean/contributors.tsv`](lean/contributors.tsv). So are the authors of the commits and the co-authors that
-the commit messages name, if they have a GitHub account.
+[`lean/contributors.tsv`](lean/contributors.tsv). So are the authors of the commits and the co-authors that the commit
+messages name, if they have a GitHub account.
 
 ## When a proof breaks
 
@@ -223,11 +223,12 @@ of its own. Proofs that use the anchors and the facts of other sequences last lo
 programs. The checks of a pull request add a notice to a file that opens the definition or a program of another
 sequence, e.g. `simp [A001015]` or `A001015.P16876498052081657174.a`: it is advice, not an error.
 
-[`lean/unused-theorems.tsv`](lean/unused-theorems.tsv) lists the hand-written theorems that the release does not use,
-with the reason: `unchecked` (it does not pass its check, e.g. its file no longer builds), `superseded` (a tactic proves
-the claim too, the release prefers its proof since it finds it again when the claim changes) or `ignored` (its program
-or the definition of its sequence is not in the project). The release tries the tactics on the claim of a proof that
-does not check. The statistics page counts only the theorems in use, the Lean page shows the others with the reason.
+[`lean/unused-theorems.tsv`](lean/unused-theorems.tsv) lists the hand-written theorems that the release does not use.
+The statistics page does not count them, and the Lean page shows the reason:
+
+- `unchecked`: it does not pass its check, e.g. its file no longer builds. The release tries the tactics on its claim.
+- `superseded`: a tactic proves the claim too. The release prefers that proof, it finds it again when the claim changes.
+- `ignored`: its program or the definition of its sequence is not in the project.
 
 ## Tactics
 
@@ -257,10 +258,9 @@ script of a tactic are part of the keys of the proofs that it found, so tactics 
 the script of a tactic or the order of the list. Our own tactics are in the same folder, the ones without a script are
 written by the release for each claim.
 
-The script holds tactics only: no commands, no `set_option` (every tactic gets 50,000 heartbeats per claim and a Lean
-process 32 GB of address space), no strings,
-and nothing that the rules above forbid in a proof file. It can use what the claims import: Mathlib and
-`SequenceMachineLib`. The checks above take tactic files too.
+The script holds tactics only: no commands, no `set_option`, no strings and nothing that the rules above forbid in a
+proof file. It can use what the claims import: Mathlib and `SequenceMachineLib`. Every tactic gets 50,000 heartbeats
+per claim, and a Lean process 32 GB of address space. The checks above take tactic files too.
 
 Try it before you open a pull request, in `lean/` after `lake build`:
 
