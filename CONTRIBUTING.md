@@ -206,46 +206,61 @@ Without `--sequences` the script takes a random sample of all open claims (`--cl
 tactic would prove. That needs all of `Prog`, which takes many CPU hours to build. A small sample also only finds
 tactics that prove thousands of claims: no proof among 300 claims does not mean that a tactic is useless.
 
-Before we merge a tactic we try it with the release on a larger sample. We take it when it proves enough new claims for
-the time it costs, as a rule at least 100 over all open claims. It is credited like a proof: your GitHub handle is shown
-with every proof that it finds, and on the statistics page with the number of claims that it proved.
+Before we merge a tactic we try it on all open claims that it applies to, and take it when it proves enough of them for
+the time it costs. It is credited like a proof: your GitHub handle is shown with every proof that it finds, and on the
+statistics page with the number of claims that it proved.
 
 ## Before you open a pull request
 
-Work on the current `main`, `Prog/` changes at every release. A shallow clone without the Git LFS files is enough. With
-[elan](https://github.com/leanprover/elan) installed:
+Work on the current `main`, `Prog/` changes at every release. Fork the repository and clone only `lean/` and the checks,
+about 350 MB, without the million files of `oeis/`:
 
 ```sh
-GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/<you>/sequence-machine-data.git
-cd sequence-machine-data/lean
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/<you>/sequence-machine-data.git
+cd sequence-machine-data
+git sparse-checkout set lean .github
+git checkout
+```
+
+**1. Check the text.** This needs Python 3.8 or later and no Lean. It takes any number of proof and tactic files, says
+what to change and lists how many theorems and facts the release will find:
+
+```sh
+cd lean
+python3 ../.github/scripts/check_proofs.py Proof/A000/A000217/P834084756573057592.lean
+```
+
+Once you have committed, `--base origin/main` in place of the files checks all that you changed, as on the pull
+request.
+
+**2. Build the proof**, with [elan](https://github.com/leanprover/elan) installed:
+
+```sh
 lake exe cache get
 lake build Proof.A000.A000217.P834084756573057592
 ```
 
-This builds your file and the modules it imports. Then run the checks of the rules above, they need Python 3.8 or
-later and no Lean:
+The first build is long: it also compiles the definitions that the file needs, for most files nearly all of `Seq/`. That
+is about 11 CPU hours, an hour and a half on 8 cores, and 13 GB of disk with Mathlib. After that only your file is
+compiled, in seconds.
 
-```sh
-python3 ../.github/scripts/check_proofs.py Proof/A000/A000217/P834084756573057592.lean
-```
-
-They take any number of proof and tactic files, list what to change and count the `correct` and `anchor` theorems that
-the release will find in them, and the facts. Then check the axioms with a scratch file outside the repository, run from
-`lean/` with `lake env lean /absolute/path/to/scratch.lean`:
+**3. Check the axioms** with a scratch file outside the repository, run with
+`lake env lean /absolute/path/to/scratch.lean`:
 
 ```lean
 import Proof.A000.A000217.P834084756573057592
 #print axioms A000217.P834084756573057592.correct
 ```
 
-It must print no axioms but `propext`, `Classical.choice` and `Quot.sound`. Keep proofs fast: every release builds
-every proof again.
+It must print no axioms but `propext`, `Classical.choice` and `Quot.sound`.
+
+Keep proofs fast: every release builds every proof again. For a tactic, step 1 and its [try script](#tactics) are enough.
 
 ## Pull requests
 
 Change only files in `lean/Proof/` and `lean/Tactics/`, and say how the proofs were made: by hand, or with which
 tools or models.
-Machine-drafted proofs are welcome. The checks above run on every pull request.
+Machine-drafted proofs are welcome. The text checks run on every pull request.
 
 We check every theorem again: it must prove its statement with no axioms but the three above. We merge with your
 commits kept, and your proof appears on the Lean page of its sequence with the next release.
