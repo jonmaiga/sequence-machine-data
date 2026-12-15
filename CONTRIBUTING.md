@@ -254,22 +254,28 @@ import Proof.A000.A000217.P834084756573057592
 
 It must print no axioms but `propext`, `Classical.choice` and `Quot.sound`.
 
-Keep proofs fast: every release builds every proof again. For a tactic, step 1 and its [try script](#tactics) are enough.
+Keep proofs fast: every release builds every proof again. For a tactic, step 1 and its [try script](#tactics) are
+enough.
 
 ## Pull requests
 
-Change only files in `lean/Proof/` and `lean/Tactics/`, and say how the proofs were made: by hand, or with which
-tools or models.
-Machine-drafted proofs are welcome. The text checks run on every pull request.
+Change only files in `lean/Proof/` and `lean/Tactics/`, and say how they were made: by hand, or with which tools or
+models. Machine-drafted proofs are welcome. Then:
 
-We check every theorem again: it must prove its statement with no axioms but the three above. We merge with your
-commits kept, and your proof appears on the Lean page of its sequence with the next release.
+1. The text checks run on the pull request.
+2. We build every proof and check again that it proves its statement with no axioms but the three above. We read the
+   statement of every anchor, and try a new tactic on all open claims that it applies to.
+3. We merge the pull request as one commit. Your proofs appear on the Lean pages of their sequences with the next
+   release.
 
-Contributions are credited by name: your GitHub handle is shown with your proof on that page, with a link to the pull
-request, and among the proof contributors on the [statistics page](https://sequencedb.net/statistics.html), which
-counts the theorems that the release uses (see [When a proof breaks](#when-a-proof-breaks)). It is recorded in
-[`lean/contributors.tsv`](lean/contributors.tsv). So are the authors of the commits and the co-authors that the commit
-messages name, if they have a GitHub account.
+You are credited by name. Your GitHub handle is shown with your proof, with a link to the pull request, and among the
+proof contributors on the [statistics page](https://sequencedb.net/statistics.html), which counts the theorems that the
+release uses (see [When a proof breaks](#when-a-proof-breaks)). [`lean/contributors.tsv`](lean/contributors.tsv) records
+it. Others who worked on the pull request are credited too:
+
+- the authors of its commits, if the address of the commit belongs to a GitHub account,
+- co-authors that a commit message names with their GitHub noreply address, e.g.
+  `Co-authored-by: Name <login@users.noreply.github.com>`.
 
 ## When a proof breaks
 
