@@ -20,14 +20,13 @@ definition is trusted.
 - **Tactics.** A tactic is a proof script that the release tries on every open `Spec`, see [Tactics](#tactics). It
   proves many claims at once, and its proofs do not break when a program changes.
 - **Specs.** `theorem Axxxxxx.P<hash>.correct : Axxxxxx.P<hash>.Spec` proves that a program in `lean/Prog/` equals
-  the definition of its sequence at every index. A `Spec` is open when `Prog/` has no `correct` theorem for it and no
-  note that a file in `Proof/` proves it. The proof is as trusted as the definition of its sequence. Two kinds count
-  most:
-  - [`is:definition !provenance:verified`](https://sequencedb.net/index.html?s=is%3Adefinition%20!provenance%3Averified):
-    name formulas that are not verified yet. A proof makes the sequence verified, as an anchor does.
-  - [`is:oeis-conjecture !provenance:verified`](https://sequencedb.net/index.html?s=is%3Aoeis-conjecture%20!provenance%3Averified):
-    formulas that the OEIS marks as conjectures and that are not verified yet. In a verified sequence, a proof proves
-    the conjecture.
+  the definition of its sequence at every index. A `Spec` is open when neither `Prog/` nor `Proof/` has a proof of it,
+  [`is:open`](https://sequencedb.net/index.html?s=is%3Aopen) finds the open ones. A proof is as trusted as the
+  definition of its sequence. Two kinds count most:
+  - [`is:definition is:open`](https://sequencedb.net/index.html?s=is%3Adefinition%20is%3Aopen): name formulas. A
+    proof makes the sequence verified, as an anchor does.
+  - [`is:oeis-conjecture is:open`](https://sequencedb.net/index.html?s=is%3Aoeis-conjecture%20is%3Aopen): formulas
+    that the OEIS marks as conjectures. In a verified sequence, a proof proves the conjecture.
 
 The Lean page of a sequence, e.g. [A000217 in Lean](https://sequencedb.net/lean/A000217), shows its definition and
 programs, and [`lean/provenance/`](lean/provenance) lists the provenance of every sequence and program. Most `Spec`s
