@@ -15,22 +15,24 @@ definition is trusted.
 ## What to prove
 
 - **Anchors.** `theorem Axxxxxx.anchor` proves that the definition of a sequence equals an independent definition,
-  e.g. from Mathlib. It makes the sequence verified once the sequences it uses are verified. A sequence has at most
-  one anchor, and an `undefined` sequence has none.
-- **Tactics.** A tactic is a proof script that the release tries on every open `Spec`, see [Tactics](#tactics). It
-  proves many claims at once, and its proofs do not break when a program changes.
+  e.g. from Mathlib. It makes the sequence verified, once any other sequences in its statement are. A sequence has at
+  most one anchor, and an `undefined` sequence cannot have one.
+- **Tactics.** A tactic is a proof script that the release tries on the open `Spec`s, see [Tactics](#tactics). It
+  proves many claims at once, and the release looks for its proofs again when a program changes.
 - **Specs.** `theorem Axxxxxx.P<hash>.correct : Axxxxxx.P<hash>.Spec` proves that a program in `lean/Prog/` equals
   the definition of its sequence at every index. A `Spec` is open when neither `Prog/` nor `Proof/` has a proof of it,
-  [`is:open`](https://sequencedb.net/index.html?s=is%3Aopen) finds the open ones. A proof is as trusted as the
-  definition of its sequence. Two kinds count most:
-  - [`is:definition is:open`](https://sequencedb.net/index.html?s=is%3Adefinition%20is%3Aopen): name formulas. A
-    proof makes the sequence verified, as an anchor does.
-  - [`is:oeis-conjecture is:open`](https://sequencedb.net/index.html?s=is%3Aoeis-conjecture%20is%3Aopen): formulas
+  search for [`is:open`](https://sequencedb.net/index.html?s=is%3Aopen). A proof is as trusted as the definition of its
+  sequence. Two kinds count most:
+  - [`is:open is:definition`](https://sequencedb.net/index.html?s=is%3Aopen%20is%3Adefinition): name formulas. If the
+    sequence is not verified yet, a proof makes it verified, once any other sequences in the formula are.
+  - [`is:open is:oeis-conjecture`](https://sequencedb.net/index.html?s=is%3Aopen%20is%3Aoeis-conjecture): formulas
     that the OEIS marks as conjectures. In a verified sequence, a proof proves the conjecture.
 
-The Lean page of a sequence, e.g. [A000217 in Lean](https://sequencedb.net/lean/A000217), shows its definition and
-programs, and [`lean/provenance/`](lean/provenance) lists the provenance of every sequence and program. Most `Spec`s
-are conjectures that only match the known terms, so some are false: a counterexample is welcome as an issue.
+The Lean page of a sequence, e.g. [A000217 in Lean](https://sequencedb.net/lean/A000217), shows how far its definition
+is trusted and which of its `Spec`s are open. [`lean/provenance/`](lean/provenance) has the same for all sequences, with
+a `?` after each open program. It is complete, the search covers only the formulas that the site shows.
+
+Most open `Spec`s only match the known terms, so some are false. A counterexample is welcome as an issue.
 
 ## How to write a proof file
 
