@@ -36,24 +36,23 @@ Most open `Spec`s only match the known terms, so some are false. A counterexampl
 
 ## How to write a proof file
 
-One theorem per file, at the path that its name gives:
+There are three kinds of proof files, each at the path that its sequence or program gives:
 
-- **the proof of a `Spec`:** `lean/Proof/Axxx/Axxxxxx/P<hash>.lean`, e.g.
-  `lean/Proof/A000/A000217/P10269402890581615239.lean` for `A000217.P10269402890581615239.correct`,
-- **an anchor:** `lean/Proof/Axxx/Axxxxxx.lean`, e.g. `lean/Proof/A000/A000045.lean` for `A000045.anchor`.
+- **The proof of a `Spec`:** `lean/Proof/Axxx/Axxxxxx/P<hash>.lean` holds `theorem Axxxxxx.P<hash>.correct`.
+- **An anchor:** `lean/Proof/Axxx/Axxxxxx.lean` holds `theorem Axxxxxx.anchor`, e.g.
+  [`lean/Proof/A000/A000045.lean`](lean/Proof/A000/A000045.lean).
+- **Facts:** `lean/Proof/Axxx/Axxxxxx/Facts.lean` holds lemmas about the sequence that other proofs use, see
+  [Facts](#facts).
 
-A file holds that theorem and its helpers, and no other `correct` or `anchor` theorem. So a proof that stops building
-takes no other theorem with it, and two pull requests do not change the same file. A pull request adds files: change
-a file that is already there only when it is yours, e.g. to repair it.
+A file holds the one `correct` or `anchor` theorem of its path, and its helpers. So a proof that stops building takes no
+other theorem with it, and two pull requests do not change the same file.
 
-Lemmas about a sequence that several proofs use go in its facts file, `lean/Proof/Axxx/Axxxxxx/Facts.lean`, see
-[Facts](#facts) below.
+Add files, and change only your own ([`lean/contributors.tsv`](lean/contributors.tsv) lists them), e.g. to repair one.
+You may add facts to any facts file. Do not delete proof files. `lean/Proof/Lib/` holds general lemmas that proofs
+share: import them, but propose changes to them in an issue.
 
-Write the theorem at the top level, with its full name: `theorem Axxxxxx...` at the start of a line. Inside
-`namespace Axxxxxx` it is not found. Lean reads such a theorem as if it were inside the namespaces of its name, so
-short names such as `P<hash>.a` still work in it. For example,
-[`lean/Proof/A000/A000217/P10269402890581615239.lean`](lean/Proof/A000/A000217/P10269402890581615239.lean) proves the
-`Spec` of the program `C(n+1, 2)` of A000217:
+For example, [`lean/Proof/A000/A000217/P834084756573057592.lean`](lean/Proof/A000/A000217/P834084756573057592.lean)
+proves the `Spec` of the program `a(n-1)+n` of A000217, whose definition is `C(n+1, 2)`:
 
 ```lean
 import Prog.A000.A0002
@@ -61,8 +60,8 @@ import Mathlib.Tactic
 
 open SequenceMachineLib
 
-/-! The canonical program of A000217 is the recursion `a(n-1)+n` with `a(0) = 0`, unfolded with
-`SequenceMachineLib.rec_of_le` into a step lemma, its closed form follows by induction. -/
+/-! The definition of A000217 is `C(n+1, 2)`. The program is the recursion `a(n-1)+n` with `a(0) = 0`: `rec_of_le`
+unfolds it into a step lemma, and its closed form follows by induction. -/
 
 local notation "tri" => A000217.P834084756573057592.a
 
@@ -79,72 +78,70 @@ private theorem tri_choose (n : ℕ) : tri n = Nat.choose (n + 1) 2 := by
   | zero => simp [tri_zero]
   | succ n ih => rw [tri_succ, ih, Nat.choose_succ_succ' (n + 1), Nat.choose_one_right]
 
-/-- `C(n+1, 2)` -/
-theorem A000217.P10269402890581615239.correct : A000217.P10269402890581615239.Spec := by
+/-- `a(n-1)+n` with `a(0)=0` -/
+theorem A000217.P834084756573057592.correct : A000217.P834084756573057592.Spec := by
   intro n
   simp [A000217, A000217.P10269402890581615239.a, memo_apply, tri_choose]
 ```
 
-- **Imports:** at the top, one per line: the `Prog` module of the sequence (the first five characters of its id, e.g.
-  `Prog.A000.A0002` holds A000200 to A000299), Mathlib and Batteries modules, and the anchor and facts files of
-  sequences, e.g. `Proof.A000.A000045` to use `A000045.anchor` and `Proof.A000.A000002.Facts` to use the facts of
-  A000002. The proof of a program is not imported: nothing may depend on it, so that it blocks no other file when it
-  breaks.
-- **`correct` theorems:** the statement is the `Spec` of the program, `Axxxxxx.P<hash>.Spec`, and that `Spec` is open
-  on the current `main`.
-- **Anchors:** the statement is binders and a claim about `Axxxxxx`, e.g.
-  `theorem A000217.anchor (n : ℕ) : A000217 n = ∑ i ∈ Finset.range (n + 1), (i : ℤ)`. It must read on its own, with
-  the file's `open` commands but without its local notation. We review every anchor statement by hand: it must state
-  what the sequence is, as in its OEIS name, with standard definitions.
-- **Helpers:** make them `private`. In the proof of a program they may also be in a namespace of their own
-  (`namespace A000217.Proof` ... `end A000217.Proof`) before the theorem; in an anchor or a facts file they must be
-  `private`, since other files import these and may use nothing of them but the anchor and the facts. The name of a
-  helper must not start with the name of a `correct` or `anchor` theorem, as `A000217.anchor'` does: it would be taken
-  for that theorem.
-- **Programs:** every program that the file names, `Axxxxxx.P<hash>`, must exist on the current `main`, also one that
-  only a comment names.
+- **Theorem:** at the top level and with its full name. Inside `namespace Axxxxxx` the release does not find it. Short
+  names such as `P<hash>.a` still work in it.
+- **Imports:** at the top, one per line:
+  - the `Prog` module of the sequence, by the first five characters of its id: `Prog.A000.A0002` holds A000200 to
+    A000299,
+  - modules of Mathlib, Batteries and `Proof.Lib`,
+  - the anchor and the facts of any sequence, e.g. `Proof.A000.A000045` and `Proof.A000.A000002.Facts`.
+
+  Do not import the proof of a program: one that breaks must not block another file.
+- **Statement of a `correct` theorem:** the `Spec` of the program. It must be open on the current `main`.
+- **Statement of an anchor:** binders and a claim about the sequence, e.g.
+  `theorem A000045.anchor (n : ℕ) : A000045 n = (Nat.fib n : ℤ)`. It states what the sequence is, as in its OEIS name,
+  with standard definitions, and uses no local notation or private definition of the file. We review every one by hand.
+- **Helpers:** make them `private`. In the proof of a program, helper theorems may instead be in a namespace of their
+  own, e.g. `namespace A000217.Proof`, that ends before the theorem. The name of a helper must not start with the name
+  of a `correct` or `anchor` theorem, as `A000217.anchor'` does.
+- **Programs:** every program that the file names, `Axxxxxx.P<hash>`, must exist on the current `main`, also in a
+  comment.
 
 ### Facts
 
-A fact is a theorem about a sequence that other proofs use in place of unfolding its definition. The facts of a
-sequence are in `lean/Proof/Axxx/Axxxxxx/Facts.lean`, e.g.
-[`lean/Proof/A000/A000002/Facts.lean`](lean/Proof/A000/A000002/Facts.lean):
+A fact is a theorem about a sequence that other proofs use instead of unfolding its definition. When the sequence gets
+another canonical program, only its own anchor and facts may need an update, not the proofs that use them. For example,
+this could be `lean/Proof/A000/A000045/Facts.lean`:
 
 ```lean
-/-- A term is 1 where A156253 is odd and 2 where it is even. -/
-theorem A000002.eq_gcd (i : ℕ) : A000002 (i + 1) = Int.gcd (A156253 (i + 1)) 2 := by
-  simp only [A000002, A000002.P13330532946811820297.a, memo_apply, A156253, Nat.add_sub_cancel]
-  rw [gcd_two, roundAway_natCast]
-  rfl
+import Proof.A000.A000045
+
+/-- The recurrence of the Fibonacci numbers. -/
+theorem A000045.add_two (n : ℕ) : A000045 (n + 2) = A000045 n + A000045 (n + 1) := by
+  simp [A000045.anchor, Nat.fib_add_two]
 ```
 
-- **Name:** `theorem Axxxxxx.<name>` at the top level, for the sequence of the file. Every other theorem and
-  definition of the file is `private`.
-- **Statement:** about the sequence, and it names no program: no `P<hash>`, and no local notation or private
-  definition of the file, which could hide one. Only the proof may open the definition. So when the sequence gets
-  another canonical program the statement stays as it is: the proof of the fact needs an update, the proofs that use
-  the fact do not.
-- **Proof:** from the anchor of the sequence where it has one and the anchor does not need the fact itself, e.g.
-  `simp [A000045.anchor, Nat.fib_add_two]`. Such a fact does not depend on the canonical program at all. Otherwise
-  from the definition, as above.
-- **A facts file that stops building** blocks the files that import it until it is repaired, it does not remove them.
+- **Name:** `theorem Axxxxxx.<name>` at the top level, for the sequence of the file. Everything else in the file is
+  `private`.
+- **Statement:** about the sequence, without a program (`P<hash>`), a local notation or a private definition of the
+  file. Only the proof may open the definition.
+- **Proof:** from the anchor of the sequence if it has one, as above: such a fact does not depend on the canonical
+  program at all. Otherwise from the definition, as in
+  [`lean/Proof/A000/A000002/Facts.lean`](lean/Proof/A000/A000002/Facts.lean).
+
+A facts file that stops building blocks the files that import it until it is repaired. They are not removed.
 
 ### Allowed commands
 
 Compiling a Lean file can run code, so a proof file may contain only these commands, each at the start of a line:
 
-- `import`, `open` (also `open ... in`, which may be inside a proof too) and comments,
-- `theorem`, `lemma`, `private theorem`, `private lemma`, `private def` and `private abbrev` (also `noncomputable`),
+- `import`, `open` and comments, `open ... in` also inside a proof,
+- `theorem` and `lemma`, also `private`,
+- `private def` and `private abbrev`, also `private noncomputable def`,
 - `local notation`, and a `namespace` with its `end` around helpers,
-- `set_option maxHeartbeats <n> in` before a theorem that needs more than the project's 400000. 0, for no limit, is
-  not allowed.
+- `set_option maxHeartbeats <n> in` before a theorem that needs more than the project's 400000, not 0 (no limit).
 
-Indent the other lines of a command. A doc comment or an `open ... in` goes on the line before its theorem, not on the
-same line.
+Indent the other lines of a command. A doc comment or an `open ... in` goes on the line before its theorem.
 
-Not allowed, wherever they are, also not as the name of a hypothesis:
+Not allowed anywhere, also not as the name of a hypothesis:
 
-- `sorry`, `admit`, `stop`, `axiom` and `native_decide` (plain `decide` is fine),
+- `sorry`, `admit`, `stop`, `axiom`, `native_decide` and `bv_decide` (plain `decide` is fine),
 - every other command, e.g. commands that start with `#`, other `set_option`, `instance`, `attribute` and `@[...]`,
   `macro`, `syntax`, `elab`, `notation` without `local`, `def` without `private`, `example`, `variable` and `section`,
 - anything that runs code, reads files or uses the network while Lean compiles the file, e.g. `run_tac`, `by_elab`,
@@ -153,22 +150,65 @@ Not allowed, wherever they are, also not as the name of a hypothesis:
 
 ### Plain text
 
-The checks of a pull request read a file as text. They reject what a program could read in another way than Lean
-does, so that nothing can hide in it:
+The checks of a pull request read a file as text, and reject what they could read in another way than Lean does. They
+name the line and the problem. In short:
 
-- a string that is more than the symbol of a `local notation`, i.e. a name, symbols, or a name and then symbols: no
-  space inside, no `\` and no `{`, so no `s!"{n}"`,
-- `«»` names, raw strings (`r"..."`) and backticks,
-- a `'` that is not part of a name (`h'`), of a character after a space or `(` (`'a'`), or of a notation with a space
-  and a plain name or a bracket after it (`∑' n, f n`),
-- a comment without a space before it, and a symbol right before a name where Mathlib has a notation of both, e.g.
-  `≤max` for `≤ max`,
-- tabs and characters that do not show. A proof file is a plain UTF-8 file.
+- no strings but the symbol of a `local notation` such as `"tri"`, so no `s!"{n}"`,
+- no backticks outside comments, no `«»` names and no raw strings (`r"..."`),
+- a space before a comment, after a notation that ends in `'` (`∑' n, f n`), and between a symbol and a name that start
+  like a notation of Mathlib (`≤ max`, since `≤m` is one),
+- no tabs and no characters that do not show, in a UTF-8 file.
 
-Change nothing outside `lean/Proof/` and nothing in `lean/Proof/Lib/`, the lemmas that the generated proofs share:
-please propose changes to it in an issue. Do not delete a proof file, and leave the proof files of others as they
-are: the checks warn about a changed file that [`lean/contributors.tsv`](lean/contributors.tsv) does not list for
-you.
+## Tactics
+
+A tactic proves many claims at once. The release tries it on the open `Spec`s and writes the proofs that it finds into
+`Prog/`. When a program changes it looks for them again, where a proof file would break.
+
+A tactic is a file `lean/Tactics/<name>.tactic`, the name in lowercase letters, digits and `_`. It starts with comment
+lines that say what it does. The rest is the script: the proof of a `Spec` as it would follow `by`, not indented:
+
+```
+-- Unfolds the sequence, both programs and the sequences they reference, then simp.
+intro n
+simp [{sequence}, {definitions}, {references}, SequenceMachineLib.memo_apply]
+```
+
+The release fills in the slots for each claim:
+
+- `{sequence}`: the sequence, e.g. `A017047`.
+- `{definitions}`: the definitions of the program and of the canonical program of the sequence, e.g.
+  `A017047.P5156107300769868708.a, A017047.P16218933013314644064.a`.
+- `{references}`: the sequences that the two programs use, and the definitions of their canonical programs, four levels
+  deep. A tactic with this slot is only tried on claims whose programs use other sequences.
+
+Add the tactic at the end of [`lean/Tactics/tactics.tsv`](lean/Tactics/tactics.tsv): the next number, a tab and the
+name. Do not change the script, the number or the order of the tactics that are there, the proofs that they found depend
+on them. The ones without a script are our own, the release writes them for each claim.
+
+The script:
+
+- holds tactics only: no commands, no `set_option`, no strings and nothing else that is
+  [not allowed](#allowed-commands) in a proof file,
+- can use `SequenceMachineLib` and what `Mathlib.Tactic` imports. That is not all of Mathlib, e.g. not `catalan`, and
+  nothing of `lean/Proof/`,
+- gets 50,000 heartbeats per claim, and a Lean process 32 GB of address space. It is tried on hundreds of thousands of
+  claims, so a fast failure matters as much as a proof.
+
+Try it on sequences that it is made for, in `lean/` with the setup [below](#before-you-open-a-pull-request). Build their
+`Prog` modules first:
+
+```sh
+lake build Prog.A017.A0170
+python3 ../.github/scripts/try_tactic.py Tactics/<name>.tactic --sequences A017013,A017047
+```
+
+Without `--sequences` the script takes a random sample of all open claims (`--claims 300`) and estimates how many the
+tactic would prove. That needs all of `Prog`, which takes many CPU hours to build. A small sample also only finds
+tactics that prove thousands of claims: no proof among 300 claims does not mean that a tactic is useless.
+
+Before we merge a tactic we try it with the release on a larger sample. We take it when it proves enough new claims for
+the time it costs, as a rule at least 100 over all open claims. It is credited like a proof: your GitHub handle is shown
+with every proof that it finds, and on the statistics page with the number of claims that it proved.
 
 ## Before you open a pull request
 
@@ -179,23 +219,23 @@ Work on the current `main`, `Prog/` changes at every release. A shallow clone wi
 GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/<you>/sequence-machine-data.git
 cd sequence-machine-data/lean
 lake exe cache get
-lake build Proof.A000.A000217.P10269402890581615239
+lake build Proof.A000.A000217.P834084756573057592
 ```
 
 This builds your file and the modules it imports. Then run the checks of the rules above, they need Python 3.8 or
 later and no Lean:
 
 ```sh
-python3 ../.github/scripts/check_proofs.py Proof/A000/A000217/P10269402890581615239.lean
+python3 ../.github/scripts/check_proofs.py Proof/A000/A000217/P834084756573057592.lean
 ```
 
-They take any number of files, list what to change and count the `correct` and `anchor` theorems that the release
-will find in them, and the facts. Then check the axioms with a scratch file outside the repository, run from `lean/`
-with `lake env lean /absolute/path/to/scratch.lean`:
+They take any number of proof and tactic files, list what to change and count the `correct` and `anchor` theorems that
+the release will find in them, and the facts. Then check the axioms with a scratch file outside the repository, run from
+`lean/` with `lake env lean /absolute/path/to/scratch.lean`:
 
 ```lean
-import Proof.A000.A000217.P10269402890581615239
-#print axioms A000217.P10269402890581615239.correct
+import Proof.A000.A000217.P834084756573057592
+#print axioms A000217.P834084756573057592.correct
 ```
 
 It must print no axioms but `propext`, `Classical.choice` and `Quot.sound`. Keep proofs fast: every release builds
@@ -231,52 +271,6 @@ The statistics page does not count them, and the Lean page shows the reason:
 - `unchecked`: it does not pass its check, e.g. its file no longer builds. The release tries the tactics on its claim.
 - `superseded`: a tactic proves the claim too. The release prefers that proof, it finds it again when the claim changes.
 - `ignored`: its program or the definition of its sequence is not in the project.
-
-## Tactics
-
-A tactic proves many claims at once. The release tries it on every open `Spec` and writes the proof into `Prog/`
-wherever it works, and does so again at every release: a tactic proof does not break when a program changes, as a
-proof file can.
-
-A tactic is a file `lean/Tactics/<name>.tactic`: comment lines that say what it does, then a script, the proof of a
-`Spec` as it would follow `by`, starting at the start of its lines:
-
-```
--- Unfolds the sequence, both programs and the sequences they reference, then simp.
-intro n
-simp [{sequence}, {definitions}, {references}, SequenceMachineLib.memo_apply]
-```
-
-The release fills in the slots for each claim:
-
-- `{sequence}`: the sequence, e.g. `A017047`.
-- `{definitions}`: the definitions of the program and of the canonical program of the sequence, e.g.
-  `A017047.P5156107300769868708.a, A017047.P16218933013314644064.a`.
-- `{references}`: the sequences that the two programs use, and the definitions of their canonical programs, four levels
-  deep. A tactic with this slot is only tried on claims whose programs use other sequences.
-
-Append the tactic to [`lean/Tactics/tactics.tsv`](lean/Tactics/tactics.tsv) with the next number. The number and the
-script of a tactic are part of the keys of the proofs that it found, so tactics are only ever appended: do not change
-the script of a tactic or the order of the list. Our own tactics are in the same folder, the ones without a script are
-written by the release for each claim.
-
-The script holds tactics only: no commands, no `set_option`, no strings and nothing that the rules above forbid in a
-proof file. It can use what the claims import: Mathlib and `SequenceMachineLib`. Every tactic gets 50,000 heartbeats
-per claim, and a Lean process 32 GB of address space. The checks above take tactic files too.
-
-Try it before you open a pull request, in `lean/` after `lake build`:
-
-```sh
-python3 ../.github/scripts/try_tactic.py Tactics/<name>.tactic --claims 300
-```
-
-It runs the tactic on a random sample of the open claims, as the release would, and estimates how many claims it would
-prove. Before we merge a tactic we try it with the release on a larger sample. We take it when it proves enough new
-claims for the time it costs, as a rule at least 100 over all open claims; a tactic is tried on hundreds of thousands
-of claims, so a fast failure matters as much as a proof.
-
-A tactic is credited like a proof: your GitHub handle is shown with every proof that it finds, and on the statistics
-page with the number of claims that it proved.
 
 ## License
 
