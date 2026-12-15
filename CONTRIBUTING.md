@@ -14,27 +14,24 @@ definition is trusted.
 
 ## What to prove
 
-- **A `Spec`**, `theorem Axxxxxx.P<hash>.correct : Axxxxxx.P<hash>.Spec`: a program in `lean/Prog/` equals the
-  definition of its sequence at every index. A `Spec` is open when `Prog/` has neither a `theorem P<hash>.correct` for
-  it nor a note that a hand-written proof in `Proof/` proves it.
-- **An anchor**, `theorem Axxxxxx.anchor`: the definition of a sequence equals an independent definition, e.g. from
-  Mathlib. A sequence has at most one. The sequence must have a definition, an `undefined` one cannot have an anchor.
-
-What counts most:
-
-- An anchor, or a proof of the `Spec` of the name formula of a sequence (`Prog/` marks it as "The name formula of the
-  sequence", the search term `is:definition` on [sequencedb.net](https://sequencedb.net/) finds them), makes the
-  sequence verified once the sequences it uses are verified.
-- A proof of the `Spec` of a formula that the OEIS marks as a conjecture (search term `is:oeis-conjecture`), in a
-  verified sequence, proves that conjecture.
-- A proof of any other `Spec` is as trusted as the definition of its sequence, so it counts most in a verified one.
+- **Anchors.** `theorem Axxxxxx.anchor` proves that the definition of a sequence equals an independent definition,
+  e.g. from Mathlib. It makes the sequence verified once the sequences it uses are verified. A sequence has at most
+  one anchor, and an `undefined` sequence has none.
+- **Tactics.** A tactic is a proof script that the release tries on every open `Spec`, see [Tactics](#tactics). It
+  proves many claims at once, and its proofs do not break when a program changes.
+- **Specs.** `theorem Axxxxxx.P<hash>.correct : Axxxxxx.P<hash>.Spec` proves that a program in `lean/Prog/` equals
+  the definition of its sequence at every index. A `Spec` is open when `Prog/` has no `correct` theorem for it and no
+  note that a file in `Proof/` proves it. The proof is as trusted as the definition of its sequence. Two kinds count
+  most:
+  - [`is:definition !provenance:verified`](https://sequencedb.net/index.html?s=is%3Adefinition%20!provenance%3Averified):
+    name formulas that are not verified yet. A proof makes the sequence verified, as an anchor does.
+  - [`is:oeis-conjecture !provenance:verified`](https://sequencedb.net/index.html?s=is%3Aoeis-conjecture%20!provenance%3Averified):
+    formulas that the OEIS marks as conjectures and that are not verified yet. In a verified sequence, a proof proves
+    the conjecture.
 
 The Lean page of a sequence, e.g. [A000217 in Lean](https://sequencedb.net/lean/A000217), shows its definition and
-programs. [`lean/provenance.tsv`](lean/provenance.tsv) lists the provenance of every sequence, it is stored with Git
-LFS (`git lfs pull --include lean/provenance.tsv`).
-
-Most `Spec`s are conjectures that only match the known terms, so some are false. A counterexample is welcome as an
-issue.
+programs, and [`lean/provenance/`](lean/provenance) lists the provenance of every sequence and program. Most `Spec`s
+are conjectures that only match the known terms, so some are false: a counterexample is welcome as an issue.
 
 ## How to write a proof file
 
