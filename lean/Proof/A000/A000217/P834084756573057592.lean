@@ -3,8 +3,8 @@ import Mathlib.Tactic
 
 open SequenceMachineLib
 
-/-! The canonical program of A000217 is the recursion `a(n-1)+n` with `a(0) = 0`, unfolded with
-`SequenceMachineLib.rec_of_le` into a step lemma, its closed form follows by induction. -/
+/-! The definition of A000217 is `C(n+1, 2)`. The program is the recursion `a(n-1)+n` with `a(0) = 0`: `rec_of_le`
+unfolds it into a step lemma, and its closed form follows by induction. -/
 
 local notation "tri" => A000217.P834084756573057592.a
 
@@ -21,7 +21,7 @@ private theorem tri_choose (n : ℕ) : tri n = Nat.choose (n + 1) 2 := by
   | zero => simp [tri_zero]
   | succ n ih => rw [tri_succ, ih, Nat.choose_succ_succ' (n + 1), Nat.choose_one_right]
 
-/-- `C(n+1, 2)` -/
-theorem A000217.P10269402890581615239.correct : A000217.P10269402890581615239.Spec := by
+/-- `a(n-1)+n` with `a(0)=0` -/
+theorem A000217.P834084756573057592.correct : A000217.P834084756573057592.Spec := by
   intro n
   simp [A000217, A000217.P10269402890581615239.a, memo_apply, tri_choose]
