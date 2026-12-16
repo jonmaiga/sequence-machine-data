@@ -27,6 +27,8 @@ ANCHOR = 'theorem A000045.anchor (n : ℕ) : A000045 n = (Nat.fib n : ℤ) := by
 class Repo:
     """A repository with the sequence A000045 (programs P1, canonical, and P2) and the undefined A000001."""
 
+    offsets = {'A000045': 0}
+
     def definition(self, seq):
         return {'A000045': 'def', 'A000001': 'opaque'}.get(seq)
 
@@ -289,6 +291,73 @@ class CheckProofs(unittest.TestCase):
         self.assertEqual(notices(PASS_AT['facts from the definition'][1], FACTS_PATH), [])
         # Advice, not a problem of the file.
         self.assertEqual(rules(proof.format('simp [A000001]'))[0], [])
+
+    def test_anchor_form(self):
+        def form(statement, offset=0, opens=()):
+            return check_proofs.anchor_form('A000045', statement, offset, opens)
+        for statement in (
+                '(n : ℕ) : A000045 n = (Nat.fib n : ℤ)',
+                '(n : ℕ) : (A000045 n : ℚ) = (2 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1',
+                '(n : ℕ) : A000045 n = if n = 0 ∨ n = 1 then n else ∑ d ∈ n.divisors with d.Prime, (d : ℤ) ^ 2',
+                '(n : ℕ) : A000045 n = (Nat.digits 2 n).sum',
+                '(n : ℕ) : A000045 n = (∑ i : Fin n, (i : ℕ) : ℤ)',
+                '(n : ℕ) : A000045 n = (Nat.fib n:ℤ) + 1',
+                ': A000045 0 = 0 ∧ A000045 1 = 1 ∧ ∀ n, A000045 (n + 2) = A000045 n + A000045 (n + 1)'):
+            with self.subTest(statement):
+                self.assertEqual(form(statement), '')
+        for statement in ('(n : ℕ) (hn : 1 ≤ n) : A000045 n = 1', '(m : ℕ) (h : 0 < m) : A000045 m = 1',
+                          '(n : ℕ) (hn : n ≥ 1) : A000045 n = 1', '(n : ℕ) : A000045 (n+1) = 1',
+                          ': A000045 1 = 3 ∧ A000045 2 = (-4) ∧ ∀ n, 1 ≤ n → A000045 (n + 2) = 2 * A000045 (n + 1) - n'):
+            with self.subTest(statement):
+                self.assertEqual(form(statement, 1), '')
+                self.assertIn('nothing about the terms before n = 1', form(statement, 0))
+        # Lean accepts these and all but a few are true for every sequence.
+        for statement, why in (
+                ('(n : ℕ) : A000045 n = A000045 n', 'on both sides'),
+                ('(n : ℕ) (hn : n < 0) : A000045 n = 7', 'no equation'),
+                ('(n : ℕ) (h : A000045 n = 7) : A000045 n = 7', 'no equation'),
+                ('{A000045 : ℕ → Fin 1} (n : ℕ) : A000045 n = 0', 'no equation'),
+                ('(n : ℕ) : ∃ k : ℤ, A000045 n = k', 'no equation'),
+                ('(n : ℕ) : 0 ≤ A000045 n', 'no equation'),
+                ('(n : ℕ) : (A000045 n : ZMod 1) = 0', 'no equation'),
+                ('(n : ℕ) : A000045 n = 0 ∨ 0 = 0', 'it has `∨`'),
+                ('(n : ℕ) : A000045 n = ∑ i ∈ Finset.range n, 1 ∨ True', 'it has `∨`'),
+                ('(n : ℕ) : A000045 n = if n = 0 then 1 else 2 ∨ True', 'it has `∨`'),
+                ('(n : ℕ) : A000045 n = 0 ∈ Set.univ', 'it has `∈`'),
+                ('(n : ℕ) : A000045 n = 0 || true', 'it has `|`'),
+                ('(n : ℕ) : A000045 n = 0 |> fun _ => True', 'it has `|`'),
+                ('(n : ℕ) : A000045 n = 0 ^^ true', 'it has `^`'),
+                ('(n : ℕ) : A000045 n = 0) ∨ (0 = 0', 'brackets'),
+                ('(n : ℕ) : A000045 n = (0 : ZMod 1)', 'the type of its right side'),
+                ('(n : ℕ) : A000045 n = (0 : ZMod 1) + (0 : ℤ)', 'the type of its right side'),
+                ('(n : ℕ) : A000045 n = ZMod.cast 3', 'the type of its right side'),
+                ('(n : ℕ) : A000045 n = (by exact 0)', 'it has `by`'),
+                ('(n : ℕ) : A000045 n = A000040.P1.a n', 'a program'),
+                ('(n : ℕ) : A000045 n = P1.a n', 'a program'),
+                (': A000045 0 = 0 ∧ ∀ n, A000045 (n + 2) = A000045 n + A000045 (n + 1)', 'its first values'),
+                (': A000045 0 = 0 ∧ A000045 2 = 1 ∧ ∀ n, A000045 (n + 2) = A000045 n', 'its first values'),
+                (': A000045 0 = 0 ∧ ∀ n, A000045 (n + 1) = A000045 (n + 1)', 'on both sides'),
+                (': A000045 0 = 0 ∧ ∀ n, A000045 (n + 1) = ∑ n ∈ Finset.range 9, A000045 n', 'more than arithmetic')):
+            with self.subTest(statement):
+                self.assertIn(why, form(statement))
+        # With a program open, `a n` is the program itself.
+        for line in ('open A000045.P1', 'open Nat A000045 in', 'open A000045.P1 renaming a → f'):
+            self.assertIn('short names', form('(n : ℕ) : A000045 n = a n', 0, [line]))
+        self.assertEqual(form('(n : ℕ) : A000045 n = 1', 0, ['open Nat', 'open A000045.Anchor in']), '')
+
+    def test_unusual_anchor(self):
+        theorem = 'theorem A000045.anchor (n : ℕ) : A000045 n = {} := by simp\n'
+        for right, unusual in (('0', False), ('A000045 n', True)):
+            errors, report = rules(theorem.format(right))
+            self.assertEqual(errors, [])
+            self.assertEqual([f.level for f in report.findings.values()], ['warning'] if unusual else [])
+            self.assertEqual([bool(t.unusual) for t in report.theorems], [unusual])
+        self.assertTrue(rules('open A000045.P1\n' + theorem.format('a n'))[1].theorems[0].unusual)
+        # The summary has them first.
+        theorems = [check_proofs.Theorem('', 1, name, 'anchor', '(n : ℕ) : ' + name, unusual=unusual)
+                    for name, unusual in (('usual', ''), ('unusual', 'why'))]
+        summary = check_proofs.summarize('', [], theorems)
+        self.assertLess(summary.index('theorem unusual'), summary.index('theorem usual'))
 
     def test_names_as_lean_reads_them(self):
         names = [m.group(1) for m in check_proofs.LEXEME.finditer("x.sorry .sorry 0open 1e5end h.1.le ℝ≥0by_elab")

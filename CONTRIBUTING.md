@@ -2,6 +2,7 @@
 
 - [What to prove](#what-to-prove)
 - [How to write a proof file](#how-to-write-a-proof-file)
+  - [The statement of an anchor](#the-statement-of-an-anchor)
   - [Facts](#facts)
   - [Allowed commands](#allowed-commands)
 - [How to write a tactic](#how-to-write-a-tactic)
@@ -86,11 +87,32 @@ theorem A000217.P834084756573057592.correct : A000217.P834084756573057592.Spec :
   Mathlib, Batteries and `Proof.Lib`, and the anchor or the facts of any sequence (`Proof.A000.A000045`,
   `Proof.A000.A000002.Facts`). Do not import the proof of a program.
 - **A `correct` theorem** states the `Spec` of its program, which must be open on the current `main`.
-- **An anchor** states what the sequence is, as in its OEIS name, with standard definitions, e.g.
-  `theorem A000045.anchor (n : ℕ) : A000045 n = (Nat.fib n : ℤ)`. The statement uses no local notation or private
-  definition.
+- **An anchor** states [what the sequence is](#the-statement-of-an-anchor).
 - **Helpers** are `private`, with names of their own: not `A000217.anchor'`.
 - **Programs** that the file names, also in a comment, must exist on the current `main`.
+
+### The statement of an anchor
+
+An anchor says what the sequence is, as in its OEIS name, with standard definitions. It makes the sequence verified, so
+the statement must fix every term from the first one on. Two forms do:
+
+- **An equation** with the sequence on the left side only, also for `A000045 (n + 1)` or `(A000045 n : ℚ)`:
+
+  ```lean
+  theorem A000005.anchor (n : ℕ) (hn : 1 ≤ n) : A000005 n = (ArithmeticFunction.sigma 0 n : ℤ)
+  ```
+
+- **First values and a recurrence**:
+
+  ```lean
+  theorem A022087.anchor : A022087 0 = 0 ∧ A022087 1 = 4 ∧
+      ∀ n, A022087 (n + 2) = A022087 (n + 1) + A022087 n
+  ```
+
+The text check warns about any other statement, as it could be true for every sequence, e.g. `∃ k, A000045 n = k`. Use
+another form only when these two do not work, and say why in the pull request: we have to read it closely.
+
+The statement uses no program (`P<hash>`), local notation or private definition.
 
 ### Facts
 

@@ -206,6 +206,28 @@ UNFOLD = re.compile(r'\b(?:unfold|delta)\b((?:[ \t]+[\w.]+)+)')
 SEQUENCE_NAME = re.compile(r'(?<![\w.])(A\d{6})(?![\w.])', re.A)
 # The names of lean/Seq: a program, or a sequence with a definition (`def`) or without one (`opaque`).
 SEQ_NAME = re.compile(r'^(?:namespace (A\d{6}\.P\d+)$|(def|opaque) (A\d{6}) )', re.M)
+# The index of the first term of a sequence, in the comment of its definition.
+SEQ_OFFSET = re.compile(r'^Offset (-?\d+), canonical program `(A\d{6})\.P', re.M)
+
+# The standard forms of the statement of an anchor (anchor_form), {A} is its sequence and {n} the variable.
+BOUND = r'(?P<bound>\d+ [≤<] {n}|{n} [≥>] \d+)'
+EQUATION = (r'\((?P<n>[a-z]) : ℕ\)(?: \([^\s:()]+ : ' + BOUND + r'\))? : '
+            r'(?P<cast>\()?{A} (?:{n}|\({n} ?\+ ?(?P<shift>\d+)\))(?(cast) : [ℤℚℝ]\)) = (?P<right>.+)')
+RECURRENCE = (r': (?P<values>(?:{A} \d+ = (?:-?\d+|\(-\d+\)) ∧ )+)∀ (?P<n>[a-z])(?: : ℕ)?, (?:' + BOUND + r' → )?'
+              r'{A} \({n} ?\+ ?(?P<shift>\d+)\) = (?P<right>.+)')
+# The right side of the equation. Outside of brackets, of `if ... then` and of `∑ ... ,` it has only operators that bind
+# stronger than `=`: with `∨`, `∈`, `||` or `|>` the claim is another one, `A n = 0 ∨ 0 = 0` is true for every sequence.
+CLOSING = {'(': ')', '[': ']', '{': '}', '⟨': '⟩', '⌊': '⌋', '⌈': '⌉', '∑': ',', '∏': ',', 'if': 'then'}
+RIGHT_SIDE = re.compile(rf'(?P<open>[(\[{{⟨⌊⌈∑∏]|if(?![{REST}.]))|(?P<name>{NAME})'
+                        rf'|(?P<close>[)\]}}⟩⌋⌉])(?:\.(?:{NAME}|[0-9]+))?'  # with a function: `(Nat.digits 2 n).sum`
+                        r'|: ?(?:(?:Finset|List|Multiset|Set) )?[ℕℤℚℝℂ] ?(?=[)\]}|,]|=>)'
+                        rf'|{NUMBER}|\s+|\^\^\^|⁻¹|[-+*/%!‼√•↑]|\^(?!\^)|(?P<other>.)')
+# Words that are no function: they can take the place of the claim or of its proof.
+CLAIM_WORDS = set('_ by calc from have let match matches nofun nomatch show suffices where'.split())
+# Types that are no numbers, or where different integers are equal: `A n = (0 : ZMod 1)` is true for every sequence. With
+# one of them the type of the right side has to be written around it.
+OTHER_TYPES = re.compile(r'ZMod|Fin(?![a-z])|BitVec|U?Int[0-9]|USize|ISize|Unit|GaloisField|Quot')
+TYPED = re.compile(r': ?[ℕℤℚℝℂ]\)$')
 
 SPECIAL = re.compile(r'/-|--|"')
 COMMENT_EDGE = re.compile(r'/-|-/')
@@ -295,6 +317,75 @@ def anchor_claim(statement):
     return s[i + 1:].strip() or None
 
 
+def right_side(text, seq):
+    """What is wrong with the right side of the equation of an anchor, '' for a number that does not depend on the
+    sequence."""
+    inside = []  # what closes the open brackets
+    whole = text.startswith('(')  # whether the first bracket closes at the end
+    numbers = True  # whether all types are numbers
+    for m in RIGHT_SIDE.finditer(text):
+        token, kind = m.group(m.lastgroup or 0), m.lastgroup
+        if kind == 'name':
+            first = token.split('.')[0]
+            if first == seq:
+                return 'the sequence is on both sides'
+            if re.fullmatch(r'P[0-9]+', first) or re.fullmatch(r'A[0-9]{6}\..+', token):
+                return f'it names {tick(token)}, a program or a theorem'
+            if first in CLAIM_WORDS:
+                return f'it has {tick(first)}'
+            numbers = numbers and not OTHER_TYPES.search(token)
+        if kind == 'open':
+            inside.append(CLOSING[token])
+        elif inside and token == inside[-1]:
+            inside.pop()
+            whole = whole and (bool(inside) or m.end() == len(text))
+        elif kind == 'close':
+            return 'its brackets do not match'
+        elif kind == 'other' and not inside:
+            return f'it has {tick(token)} outside of brackets'
+        elif token == ':':
+            numbers = False
+    if inside:
+        return 'its brackets do not match'
+    if not numbers and not (whole and TYPED.search(text)):
+        return 'the type of its right side is not clear, write `(... : ℤ)` around it'
+    return ''
+
+
+def anchor_form(seq, statement, offset, opens=()):
+    """Why the statement of an anchor needs a closer look, '' when it has a standard form. Both forms say what every
+    term of the sequence is, from its first one (offset) on, so they are not true for any other sequence:
+    - an equation, `(n : ℕ) (hn : 1 ≤ n) : A000005 n = ...`, the sequence is not on the right side,
+    - first values and a recurrence, `: A000045 0 = 0 ∧ A000045 1 = 1 ∧ ∀ n, A000045 (n + 2) = ...`, with the terms
+      before on the right side.
+    That the right side is what the OEIS calls the sequence is for a reader. opens are the `open` lines of the file."""
+    for line in opens:
+        if re.search(r'\bA\d{6}(?:\.P\d+)?(?![\w.])', line, re.A):
+            return f'the file has {tick(line)}, with it the statement can use programs by short names'
+    equation, recurrence = (re.fullmatch(form.replace('{A}', seq).replace('{n}', '(?P=n)'), statement, re.A)
+                            for form in (EQUATION, RECURRENCE))
+    m = equation or recurrence
+    if not m:
+        return 'it is no equation for the n-th term and no recurrence with first values'
+    n, bound, shift, right = m.group('n'), m.group('bound') or '0 ≤ n', int(m.group('shift') or 0), m.group('right')
+    start = int(re.search(r'\d+', bound).group()) + ('<' in bound or '>' in bound)
+    if recurrence:
+        # The first step uses shift terms, the values are these and maybe more.
+        given = [int(i) for i in re.findall(rf'{seq} (\d+) =', m.group('values'))]
+        if len(given) < shift or given != list(range(start, start + len(given))):
+            return 'its first values are not the ones that the recurrence starts from'
+        # A bound variable can have the name of n.
+        if re.search(r'\bfun\b|[∑∏∃∀λ{]', right):
+            return 'its recurrence is more than arithmetic'
+        # A number for each term before the one on the left side.
+        before = '|'.join(map(str, range(shift)))
+        right = re.sub(rf'\b{seq} (?:{n}(?![{REST}.])|\({n} ?\+ ?(?:{before})\))', '0', right)
+    first = start + shift if equation else start
+    if first > offset:
+        return f'it says nothing about the terms before n = {first}, the first one is n = {offset}'
+    return right_side(right, seq)
+
+
 # ---- Findings
 
 
@@ -322,6 +413,7 @@ class Theorem:
     kind: str  # 'spec' or 'anchor'
     statement: str
     program: str = ''
+    unusual: str = ''  # of an anchor: why its statement needs a closer look (anchor_form)
 
 
 @dataclass
@@ -413,6 +505,7 @@ class Repo:
         self.root = root
         self.head = head
         self.loaded = {}  # path -> the text of the file in the head revision, None when it is not there
+        self.offsets = {}  # sequence with a definition -> the index of its first term, read with seq
 
     def git(self, *args, **options):
         """Runs git, the output as bytes: file names and contents of a pull request can be anything."""
@@ -471,8 +564,10 @@ class Repo:
         names = {}
         for path in lean_files(directory):
             with open(path, encoding='utf-8') as f:
-                for program, kind, sequence in SEQ_NAME.findall(f.read()):
-                    names[program or sequence] = kind or 'program'
+                text = f.read()
+            for program, kind, sequence in SEQ_NAME.findall(text):
+                names[program or sequence] = kind or 'program'
+            self.offsets.update((sequence, int(offset)) for offset, sequence in SEQ_OFFSET.findall(text))
         return names
 
     def definition(self, seq):
@@ -584,7 +679,7 @@ def check_file(repo, path, text, report):
 
     check_opened(src, code)
 
-    # Programs named in the file, also in a comment, must exist: else the release cannot export the Lean project.
+    # Programs named in the file must exist, else it does not build. Also in a comment: the release keeps them.
     named = {}
     for hit in RELEASE_PROGRAM.finditer(text):
         named.setdefault(hit.groups(), hit.start())
@@ -705,7 +800,7 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
         src.error(pos, ONE_THEOREM,
                   f'`{name}` goes in {proof_path(seq, hash_)}, this is the file of `{src.theorem}`')
     if not hash_:
-        definition = repo.definition(seq)
+        definition, unusual = repo.definition(seq), ''
         if definition != 'def':
             src.error(pos, 'An undefined (opaque) sequence cannot have an anchor' if definition
                       else 'The sequence has no definition in lean/Seq', seq)
@@ -713,7 +808,13 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
         if not anchor_claim(statement) or not re.search(rf'\b{seq}\b', statement, re.A):
             src.error(pos, 'The statement of an anchor is binders and a claim about its sequence, e.g. '
                            '`(n : ℕ) : A000045 n = (Nat.fib n : ℤ)`', f'`{name}` states {tick(statement, 60)}')
-        src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'anchor', statement))
+        elif definition == 'def':
+            unusual = anchor_form(seq, statement, repo.offsets[seq], re.findall(r'^open\b.*', kept, re.M))
+            if unusual:
+                src.warning(pos, 'The statement of the anchor has no standard form, see "The statement of an anchor" in '
+                                 'CONTRIBUTING.md: it could be true for any sequence, we have to read it closely',
+                            f'`{name}`: {unusual}')
+        src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'anchor', statement, unusual=unusual))
         return
     # Lean reads the statement of `theorem A.P.correct` in the namespaces `A.P` and `A`.
     if statement not in (f': {seq}.P{hash_}.Spec', f': P{hash_}.Spec', ': Spec'):
@@ -1096,7 +1197,8 @@ def summarize(counts, findings, theorems, tactics=()):
         summary += capped(['| `{}` | {} |'.format(t.name, tick(t.program, 200).replace('|', '\\|')) for t in specs],
                           500)
         summary.append('')
-    anchors = [t for t in theorems if t.kind == 'anchor']
+    # The unusual ones first, they need it most.
+    anchors = sorted((t for t in theorems if t.kind == 'anchor'), key=lambda t: not t.unusual)
     if anchors:
         summary += ['### Anchors, to review by hand', '']
         summary += capped(['{0}lean\ntheorem {1} {2}\n{0}\n'.format(fence(t.statement, 3), t.name, t.statement)
