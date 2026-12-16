@@ -3376,6 +3376,13 @@ namespace A258641
 def P3639537441963513278.Spec : Prop :=
   ∀ n, P3639537441963513278.a n = A258641 (n + 1)
 
+/-- Found by the tactic `unfold_ring`. -/
+theorem P3639537441963513278.correct : P3639537441963513278.Spec := by
+  intro n
+  simp only [A258641, Nat.add_sub_cancel, A258641.P3639537441963513278.f1, A258641.P3639537441963513278.a, A258641.P2809199547941550688.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  try (first | ring1 | ring_nf)
+
 end A258641
 
 /-! ## A258641.P4398889271769870465

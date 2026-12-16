@@ -1,27 +1,21 @@
 # Sequence Machine Data
 
-This is the [Sequence Machine](https://sequencedb.net/) data repository with terms (LFS), meta and programs.
+The data of [Sequence Machine](https://sequencedb.net/): formulas for the sequences of N. J. A. Sloane's
+[On-Line Encyclopedia of Integer Sequences®](https://oeis.org/) (OEIS), and proofs about them in Lean.
 
-All *.programs.json have been found by testing different combinations of operations and are therefore conjectural.
+[`oeis/`](oeis/) has up to three files for each sequence, e.g. in `oeis/A000/` for A000045:
 
-The *.meta.json and *.terms.txt files is data extracted from the N.J.A. Sloane's [Online Encyclopedia of Integer Sequences®](http://oeis.org/).
+- `A000045.meta.json`: its name and other data of its OEIS entry.
+- `A000045.terms.txt`: its terms, stored with Git LFS. Many are extended with
+  [jOEIS](https://github.com/archmageirvine/joeis) by Sean A. Irvine and Georg Fischer.
+- `A000045.programs.json`: its formulas. Most were found by testing combinations of operations and only match the known
+  terms, so they are conjectures. The ones with tags are from the OEIS: `proven` if it states the formula as a fact,
+  `oeis-conjecture` if it marks it as a conjecture, and `definition` if it is the formula in the name of the sequence.
 
-On top of that many of the *.terms.txt files have been extended by Sean A. Irvine and Georg Fischer's, [jOEIS](https://github.com/archmageirvine/joeis).
-
-The [lean](lean/) folder is a Lean 4 project with definitions of the OEIS sequences generated from these programs, the
-claims that the other programs compute the same sequence and the proofs found for them, see its [README](lean/README.md).
+[`lean/`](lean/) is a Lean 4 project with definitions of the sequences, the claims that their formulas are right, and the
+proofs found so far, see its [README](lean/README.md). More proofs are welcome, see
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 
-We follow the OEIS license.
-
-Shield: [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
-
-This work is licensed under a
-[Creative Commons Attribution-ShareAlike 4.0 International License][cc-by-sa].
-
-[![CC BY-SA 4.0][cc-by-sa-image]][cc-by-sa]
-
-[cc-by-sa]: http://creativecommons.org/licenses/by-sa/4.0/
-[cc-by-sa-image]: https://licensebuttons.net/l/by-sa/4.0/88x31.png
-[cc-by-sa-shield]: https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg
+[CC BY-SA 4.0](LICENSE), as the OEIS.

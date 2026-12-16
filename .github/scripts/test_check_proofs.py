@@ -25,7 +25,10 @@ ANCHOR = 'theorem A000045.anchor (n : ℕ) : A000045 n = (Nat.fib n : ℤ) := by
 
 
 class Repo:
-    """A repository with the sequence A000045 (programs P1, canonical, and P2) and the undefined A000001."""
+    """A repository with the sequence A000045 (programs P1, canonical, P2 and P3, which a tactic proves) and the
+    undefined A000001."""
+
+    offsets = {'A000045': 0}
 
     def definition(self, seq):
         return {'A000045': 'def', 'A000001': 'opaque'}.get(seq)
@@ -37,12 +40,13 @@ class Repo:
         return f'lean/Prog/{seq[:4]}/{seq[:5]}.lean'
 
     def prog_block(self, seq, hash_):
-        if (seq, hash_) == ('A000045', '2'):
-            return '/-! ## A000045.P2\n\n`F(n-1)+F(n-2)`\n-/\n\ndef P2.Spec : Prop := ∀ n, P2.a n = A000045 n\n'
-        return None
+        if seq != 'A000045' or hash_ not in ('2', '3'):
+            return None
+        block = f'/-! ## A000045.P{hash_}\n\n`F(n-1)+F(n-2)`\n-/\n\ndef P{hash_}.Spec : Prop := ∀ n, P{hash_}.a n = A000045 n\n'
+        return block + ('\ntheorem P3.correct : P3.Spec := by\n  simp\n' if hash_ == '3' else '')
 
     def program_exists(self, seq, hash_):
-        return (seq, hash_) in (('A000045', '1'), ('A000045', '2'))
+        return seq == 'A000045' and hash_ in ('1', '2', '3')
 
     def other_proofs(self, name, checked):
         return []
@@ -208,8 +212,8 @@ FAIL = {
     'theorem in a string': ('local notation "theorem A000045.anchor" => 1\n',
                             ['A string is only', 'The release would']),
     'other statement': ('theorem A000045.P2.correct : True := trivial\n', ['The statement of a `correct` theorem']),
-    'program that is gone': ('theorem A000045.P9.correct : A000045.P9.Spec := fun n => by simp\n',
-                             ['The program is not in Prog', 'names a program']),
+    'program that is gone': ('theorem A000045.P2.correct : P2.Spec := fun n => by simp [A000045.P9.a]\n',
+                             ['names a program']),
     'program that is gone, in a comment': ('/-- Replaces the proof of A000045.P9. -/\nprivate theorem t : True := '
                                            'trivial\n', ['names a program']),
     'anchor of an undefined sequence': ('theorem A000001.anchor (n : ℕ) : A000001 n = 0 := by simp\n', ['opaque']),
@@ -268,11 +272,106 @@ class CheckProofs(unittest.TestCase):
         report = rules(PASS['Spec proof'])[1]
         self.assertEqual([(t.name, t.kind, t.program) for t in report.theorems],
                          [('A000045.P2.correct', 'spec', 'F(n-1)+F(n-2)')])
-        self.assertEqual(check_proofs.Source(PROGRAM_PATH, '', report).module, 'Proof.A000.A000045.P2')
+        self.assertEqual(check_proofs.Source(PROGRAM_PATH, '', report).theorem, 'A000045.P2.correct')
         report = rules(PASS_AT['facts from the definition'][1], FACTS_PATH)[1]
         self.assertEqual([name for _, _, name in report.facts], ['A000045.zero', 'A000045.add_two'])
         self.assertEqual(report.theorems, [])
-        self.assertEqual(check_proofs.Source(FACTS_PATH, '', report).module, 'Proof.A000.A000045.Facts')
+        self.assertIsNone(check_proofs.Source(FACTS_PATH, '', report).theorem)
+
+    def test_opened_sequences(self):
+        def notices(text, path=PROGRAM_PATH):
+            return [f.detail for f in rules(text, path)[1].findings.values() if f.level == 'notice']
+        proof = 'theorem A000045.P2.correct : P2.Spec := by\n  intro n\n  {}\n'
+        # The definition, a program or both of another sequence: one notice for the file.
+        self.assertEqual(notices(proof.format('simp [A000045, A000001, P2.a]')), ['`A000001`'])
+        self.assertEqual(notices(proof.format('simp only [P2.a,\n    A000001]\n  rw [← A000002]')), ['`A000001`, `A000002`'])
+        self.assertEqual(notices(proof.format('unfold A000045 A000001\n  nth_rewrite 2 [A000003]')), ['`A000001`, `A000003`'])
+        self.assertEqual(notices(proof.format('simp (config := {}) [A000001.P1.a]')), ['`A000001`'])
+        # Its own sequence, the facts and the anchors of others, names in a statement or a comment: none.
+        self.assertEqual(notices(proof.format('simp [A000045, A000045.P1.a, A000001.anchor, A000002.add_two]')), [])
+        self.assertEqual(notices(proof.format('have h : A000001 0 = A000001 0 := rfl -- simp [A000001]\n  simp')), [])
+        self.assertEqual(notices(PASS_AT['facts from the definition'][1], FACTS_PATH), [])
+        # Advice, not a problem of the file.
+        self.assertEqual(rules(proof.format('simp [A000001]'))[0], [])
+
+    def test_anchor_form(self):
+        def form(statement, offset=0, opens=()):
+            return check_proofs.anchor_form('A000045', statement, offset, opens)
+        for statement in (
+                '(n : ℕ) : A000045 n = (Nat.fib n : ℤ)',
+                '(n : ℕ) : (A000045 n : ℚ) = (2 : ℚ) ^ (A000040 (n + 1) : ℤ) - 1',
+                '(n : ℕ) : A000045 n = if n = 0 ∨ n = 1 then n else ∑ d ∈ n.divisors with d.Prime, (d : ℤ) ^ 2',
+                '(n : ℕ) : A000045 n = (Nat.digits 2 n).sum',
+                '(n : ℕ) : A000045 n = (∑ i : Fin n, (i : ℕ) : ℤ)',
+                '(n : ℕ) : A000045 n = (Nat.fib n:ℤ) + 1',
+                ': A000045 0 = 0 ∧ A000045 1 = 1 ∧ ∀ n, A000045 (n + 2) = A000045 n + A000045 (n + 1)'):
+            with self.subTest(statement):
+                self.assertEqual(form(statement), '')
+        for statement in ('(n : ℕ) (hn : 1 ≤ n) : A000045 n = 1', '(m : ℕ) (h : 0 < m) : A000045 m = 1',
+                          '(n : ℕ) (hn : n ≥ 1) : A000045 n = 1', '(n : ℕ) : A000045 (n+1) = 1',
+                          ': A000045 1 = 3 ∧ A000045 2 = (-4) ∧ ∀ n, 1 ≤ n → A000045 (n + 2) = 2 * A000045 (n + 1) - n'):
+            with self.subTest(statement):
+                self.assertEqual(form(statement, 1), '')
+                self.assertIn('nothing about the terms before n = 1', form(statement, 0))
+        # Lean accepts these and all but a few are true for every sequence.
+        for statement, why in (
+                ('(n : ℕ) : A000045 n = A000045 n', 'on both sides'),
+                ('(n : ℕ) (hn : n < 0) : A000045 n = 7', 'no equation'),
+                ('(n : ℕ) (h : A000045 n = 7) : A000045 n = 7', 'no equation'),
+                ('{A000045 : ℕ → Fin 1} (n : ℕ) : A000045 n = 0', 'no equation'),
+                ('(n : ℕ) : ∃ k : ℤ, A000045 n = k', 'no equation'),
+                ('(n : ℕ) : 0 ≤ A000045 n', 'no equation'),
+                ('(n : ℕ) : (A000045 n : ZMod 1) = 0', 'no equation'),
+                ('(n : ℕ) : A000045 n = 0 ∨ 0 = 0', 'it has `∨`'),
+                ('(n : ℕ) : A000045 n = ∑ i ∈ Finset.range n, 1 ∨ True', 'it has `∨`'),
+                ('(n : ℕ) : A000045 n = if n = 0 then 1 else 2 ∨ True', 'it has `∨`'),
+                ('(n : ℕ) : A000045 n = 0 ∈ Set.univ', 'it has `∈`'),
+                ('(n : ℕ) : A000045 n = 0 || true', 'it has `|`'),
+                ('(n : ℕ) : A000045 n = 0 |> fun _ => True', 'it has `|`'),
+                ('(n : ℕ) : A000045 n = 0 ^^ true', 'it has `^`'),
+                ('(n : ℕ) : A000045 n = 0) ∨ (0 = 0', 'brackets'),
+                ('(n : ℕ) : A000045 n = (0 : ZMod 1)', 'the type of its right side'),
+                ('(n : ℕ) : A000045 n = (0 : ZMod 1) + (0 : ℤ)', 'the type of its right side'),
+                ('(n : ℕ) : A000045 n = ZMod.cast 3', 'the type of its right side'),
+                ('(n : ℕ) : A000045 n = (by exact 0)', 'it has `by`'),
+                ('(n : ℕ) : A000045 n = A000040.P1.a n', 'a program'),
+                ('(n : ℕ) : A000045 n = P1.a n', 'a program'),
+                (': A000045 0 = 0 ∧ ∀ n, A000045 (n + 2) = A000045 n + A000045 (n + 1)', 'its first values'),
+                (': A000045 0 = 0 ∧ A000045 2 = 1 ∧ ∀ n, A000045 (n + 2) = A000045 n', 'its first values'),
+                (': A000045 0 = 0 ∧ ∀ n, A000045 (n + 1) = A000045 (n + 1)', 'on both sides'),
+                (': A000045 0 = 0 ∧ ∀ n, A000045 (n + 1) = ∑ n ∈ Finset.range 9, A000045 n', 'more than arithmetic')):
+            with self.subTest(statement):
+                self.assertIn(why, form(statement))
+        # With a program open, `a n` is the program itself.
+        for line in ('open A000045.P1', 'open Nat A000045 in', 'open A000045.P1 renaming a → f'):
+            self.assertIn('short names', form('(n : ℕ) : A000045 n = a n', 0, [line]))
+        self.assertEqual(form('(n : ℕ) : A000045 n = 1', 0, ['open Nat', 'open A000045.Anchor in']), '')
+
+    def test_unusual_anchor(self):
+        theorem = 'theorem A000045.anchor (n : ℕ) : A000045 n = {} := by simp\n'
+        for right, unusual in (('0', False), ('A000045 n', True)):
+            errors, report = rules(theorem.format(right))
+            self.assertEqual(errors, [])
+            self.assertEqual([f.level for f in report.findings.values()], ['warning'] if unusual else [])
+            self.assertEqual([bool(t.unusual) for t in report.theorems], [unusual])
+        self.assertTrue(rules('open A000045.P1\n' + theorem.format('a n'))[1].theorems[0].unusual)
+        # The summary has them first.
+        theorems = [check_proofs.Theorem('', 1, name, 'anchor', '(n : ℕ) : ' + name, unusual=unusual)
+                    for name, unusual in (('usual', ''), ('unusual', 'why'))]
+        summary = check_proofs.summarize('', [], theorems)
+        self.assertLess(summary.index('theorem unusual'), summary.index('theorem usual'))
+
+    def test_outdated(self):
+        # P9 is gone and P3 has a proof in Prog. The file can name other programs that are gone, it is not built.
+        for hash_, rule in (('9', 'The claim is not in Prog'), ('3', 'The release already proves')):
+            theorem = f'theorem A000045.P{hash_}.correct : A000045.P{hash_}.Spec := fun n => by {{}} [A000045.P8.a]\n'
+            errors, report = rules(theorem.format('simp'))
+            self.assertEqual(errors, [])
+            self.assertEqual([(f.level, f.rule.startswith(rule)) for f in report.findings.values()], [('warning', True)])
+            self.assertEqual((report.outdated, report.theorems), ({check_proofs.proof_path('A000045', hash_)}, []))
+            # What no file may have stays an error, and the theorem in another file too.
+            self.assertEqual(rules(theorem.format('sorry'))[0], ['No `sorry` or `admit`'])
+            self.assertIn(check_proofs.ONE_THEOREM, rules(theorem.format('simp'), PROGRAM_PATH)[0])
 
     def test_names_as_lean_reads_them(self):
         names = [m.group(1) for m in check_proofs.LEXEME.finditer("x.sorry .sorry 0open 1e5end h.1.le ℝ≥0by_elab")
@@ -350,6 +449,13 @@ class Git(unittest.TestCase):
             report = check_proofs.Report()
             check_proofs.changed_files(check_proofs.Repo(self.root, head), self.base, head, report, author)
             self.assertEqual(sorted(f.path for f in report.findings.values() if f.rule == changed), warned)
+
+    def test_theorem_in_another_file(self):
+        repo, path = check_proofs.Repo(self.root, self.base), 'lean/Proof/A000/A000001/P1.lean'
+        for checked, details in (('new.lean', [f'`A000001.P1.correct` in {path}']), (path, [])):
+            report = check_proofs.Report(theorems=[check_proofs.Theorem(checked, 1, 'A000001.P1.correct', 'spec', '')])
+            check_proofs.check_duplicates(repo, report, {checked})
+            self.assertEqual([f.detail for f in report.findings.values() if f.level == 'error'], details)
 
     def tactics_pr(self, files, removed=()):
         """The findings (path, level, rule) of a pull request that writes files over a base with two tactics."""

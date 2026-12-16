@@ -3,13 +3,13 @@ anchors	4085
 assumedProven	35164
 conditional	5693
 conjectured	34972
-handWrittenProofs	17
+handWrittenProofs	18
 nameFormulas	29425
 nameFormulasProven	21547
 programs	1841235
-proofAttempts	6110092
+proofAttempts	6109987
 sequences	99578
-tacticProofs	79778
+tacticProofs	79790
 tacticProofs.common_recurrence	8314
 tacticProofs.generating_function	19862
 tacticProofs.generating_function_floor	296
@@ -21,8 +21,8 @@ tacticProofs.unfold	269
 tacticProofs.unfold_field_simp	24
 tacticProofs.unfold_norm_num	493
 tacticProofs.unfold_omega	20
-tacticProofs.unfold_references	40282
-tacticProofs.unfold_ring	3403
+tacticProofs.unfold_references	40293
+tacticProofs.unfold_ring	3404
 tacticProofs.unfold_simp	179
 translated	1797502
 undefined	245064

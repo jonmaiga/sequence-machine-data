@@ -4882,7 +4882,9 @@ namespace A000217
 def P10269402890581615239.Spec : Prop :=
   ∀ n, (P10269402890581615239.a n : ℤ) = A000217 n
 
-/-! `P10269402890581615239.correct` is a hand-written proof in `Proof.A000.A000217.P10269402890581615239`. -/
+theorem P10269402890581615239.correct : P10269402890581615239.Spec := by
+  intro n
+  simp only [A000217]
 
 end A000217
 
@@ -4938,6 +4940,8 @@ namespace A000217
 /-- `a(n-1)+n` -/
 def P834084756573057592.Spec : Prop :=
   ∀ n, (P834084756573057592.a n : ℤ) = A000217 n
+
+/-! `P834084756573057592.correct` is a hand-written proof in `Proof.A000.A000217.P834084756573057592`. -/
 
 end A000217
 

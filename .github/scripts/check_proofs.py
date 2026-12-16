@@ -198,8 +198,36 @@ LEDGER_LINE = re.compile(r'((?:Proof|Tactics)/[^\t\n]+)\t([^\t\n]+)(?:\t|$)', re
 # std::regex reads bytes, its \d, \s and \b know ASCII only.
 RELEASE_THEOREM = re.compile(r'theorem\s+(A\d{6})\.(?:P(\d+)\.correct|anchor)\b', re.A)
 RELEASE_PROGRAM = re.compile(r'(A\d{6})\.P(\d+)', re.A)
+# What opens the definition of a sequence: its name in the lemmas of a tactic such as `simp [A000045]`, or after
+# `unfold` and `delta`. A name with a dot after it is one of its theorems, e.g. `A000045.anchor`.
+LEMMA_LIST = re.compile(r'\b(?:simp|simp_all|simp_arith|dsimp|simp_rw|rw|rwa|erw|rewrite|nth_rw|nth_rewrite|norm_num|'
+                        r'field_simp|push_cast)\b(?:\s+only|\s+\d+|\s*\([^()\n]*\))*\s*\[([^\[\]]*)\]')
+UNFOLD = re.compile(r'\b(?:unfold|delta)\b((?:[ \t]+[\w.]+)+)')
+SEQUENCE_NAME = re.compile(r'(?<![\w.])(A\d{6})(?![\w.])', re.A)
 # The names of lean/Seq: a program, or a sequence with a definition (`def`) or without one (`opaque`).
 SEQ_NAME = re.compile(r'^(?:namespace (A\d{6}\.P\d+)$|(def|opaque) (A\d{6}) )', re.M)
+# The index of the first term of a sequence, in the comment of its definition.
+SEQ_OFFSET = re.compile(r'^Offset (-?\d+), canonical program `(A\d{6})\.P', re.M)
+
+# The standard forms of the statement of an anchor (anchor_form), {A} is its sequence and {n} the variable.
+BOUND = r'(?P<bound>\d+ [≤<] {n}|{n} [≥>] \d+)'
+EQUATION = (r'\((?P<n>[a-z]) : ℕ\)(?: \([^\s:()]+ : ' + BOUND + r'\))? : '
+            r'(?P<cast>\()?{A} (?:{n}|\({n} ?\+ ?(?P<shift>\d+)\))(?(cast) : [ℤℚℝ]\)) = (?P<right>.+)')
+RECURRENCE = (r': (?P<values>(?:{A} \d+ = (?:-?\d+|\(-\d+\)) ∧ )+)∀ (?P<n>[a-z])(?: : ℕ)?, (?:' + BOUND + r' → )?'
+              r'{A} \({n} ?\+ ?(?P<shift>\d+)\) = (?P<right>.+)')
+# The right side of the equation. Outside of brackets, of `if ... then` and of `∑ ... ,` it has only operators that bind
+# stronger than `=`: with `∨`, `∈`, `||` or `|>` the claim is another one, `A n = 0 ∨ 0 = 0` is true for every sequence.
+CLOSING = {'(': ')', '[': ']', '{': '}', '⟨': '⟩', '⌊': '⌋', '⌈': '⌉', '∑': ',', '∏': ',', 'if': 'then'}
+RIGHT_SIDE = re.compile(rf'(?P<open>[(\[{{⟨⌊⌈∑∏]|if(?![{REST}.]))|(?P<name>{NAME})'
+                        rf'|(?P<close>[)\]}}⟩⌋⌉])(?:\.(?:{NAME}|[0-9]+))?'  # with a function: `(Nat.digits 2 n).sum`
+                        r'|: ?(?:(?:Finset|List|Multiset|Set) )?[ℕℤℚℝℂ] ?(?=[)\]}|,]|=>)'
+                        rf'|{NUMBER}|\s+|\^\^\^|⁻¹|[-+*/%!‼√•↑]|\^(?!\^)|(?P<other>.)')
+# Words that are no function: they can take the place of the claim or of its proof.
+CLAIM_WORDS = set('_ by calc from have let match matches nofun nomatch show suffices where'.split())
+# Types that are no numbers, or where different integers are equal: `A n = (0 : ZMod 1)` is true for every sequence. With
+# one of them the type of the right side has to be written around it.
+OTHER_TYPES = re.compile(r'ZMod|Fin(?![a-z])|BitVec|U?Int[0-9]|USize|ISize|Unit|GaloisField|Quot')
+TYPED = re.compile(r': ?[ℕℤℚℝℂ]\)$')
 
 SPECIAL = re.compile(r'/-|--|"')
 COMMENT_EDGE = re.compile(r'/-|-/')
@@ -289,12 +317,85 @@ def anchor_claim(statement):
     return s[i + 1:].strip() or None
 
 
+def right_side(text, seq):
+    """What is wrong with the right side of the equation of an anchor, '' for a number that does not depend on the
+    sequence."""
+    inside = []  # what closes the open brackets
+    whole = text.startswith('(')  # whether the first bracket closes at the end
+    numbers = True  # whether all types are numbers
+    for m in RIGHT_SIDE.finditer(text):
+        token, kind = m.group(m.lastgroup or 0), m.lastgroup
+        if kind == 'name':
+            first = token.split('.')[0]
+            if first == seq:
+                return 'the sequence is on both sides'
+            if re.fullmatch(r'P[0-9]+', first) or re.fullmatch(r'A[0-9]{6}\..+', token):
+                return f'it names {tick(token)}, a program or a theorem'
+            if first in CLAIM_WORDS:
+                return f'it has {tick(first)}'
+            numbers = numbers and not OTHER_TYPES.search(token)
+        if kind == 'open':
+            inside.append(CLOSING[token])
+        elif inside and token == inside[-1]:
+            inside.pop()
+            whole = whole and (bool(inside) or m.end() == len(text))
+        elif kind == 'close':
+            return 'its brackets do not match'
+        elif kind == 'other' and not inside:
+            return f'it has {tick(token)} outside of brackets'
+        elif token == ':':
+            numbers = False
+    if inside:
+        return 'its brackets do not match'
+    if not numbers and not (whole and TYPED.search(text)):
+        return 'the type of its right side is not clear, write `(... : ℤ)` around it'
+    return ''
+
+
+def anchor_form(seq, statement, offset, opens=()):
+    """Why the statement of an anchor needs a closer look, '' when it has a standard form. Both forms say what every
+    term of the sequence is, from its first one (offset) on, so they are not true for any other sequence:
+    - an equation, `(n : ℕ) (hn : 1 ≤ n) : A000005 n = ...`, the sequence is not on the right side,
+    - first values and a recurrence, `: A000045 0 = 0 ∧ A000045 1 = 1 ∧ ∀ n, A000045 (n + 2) = ...`, with the terms
+      before on the right side.
+    That the right side is what the OEIS calls the sequence is for a reader. opens are the `open` lines of the file."""
+    for line in opens:
+        if re.search(r'\bA\d{6}(?:\.P\d+)?(?![\w.])', line, re.A):
+            return f'the file has {tick(line)}, with it the statement can use programs by short names'
+    equation, recurrence = (re.fullmatch(form.replace('{A}', seq).replace('{n}', '(?P=n)'), statement, re.A)
+                            for form in (EQUATION, RECURRENCE))
+    m = equation or recurrence
+    if not m:
+        return 'it is no equation for the n-th term and no recurrence with first values'
+    n, bound, shift, right = m.group('n'), m.group('bound') or '0 ≤ n', int(m.group('shift') or 0), m.group('right')
+    start = int(re.search(r'\d+', bound).group()) + ('<' in bound or '>' in bound)
+    if recurrence:
+        # The first step uses shift terms, the values are these and maybe more.
+        given = [int(i) for i in re.findall(rf'{seq} (\d+) =', m.group('values'))]
+        if len(given) < shift or given != list(range(start, start + len(given))):
+            return 'its first values are not the ones that the recurrence starts from'
+        # A bound variable can have the name of n.
+        if re.search(r'\bfun\b|[∑∏∃∀λ{]', right):
+            return 'its recurrence is more than arithmetic'
+        # A number for each term before the one on the left side.
+        before = '|'.join(map(str, range(shift)))
+        right = re.sub(rf'\b{seq} (?:{n}(?![{REST}.])|\({n} ?\+ ?(?:{before})\))', '0', right)
+    first = start + shift if equation else start
+    if first > offset:
+        return f'it says nothing about the terms before n = {first}, the first one is n = {offset}'
+    return right_side(right, seq)
+
+
 # ---- Findings
+
+
+# The levels of the findings, in the order of the summary, with their marks there. A notice is advice.
+MARKS = {'error': '❌', 'warning': '⚠️', 'notice': 'ℹ️'}
 
 
 @dataclass
 class Finding:
-    level: str  # 'error' or 'warning'
+    level: str  # one of MARKS
     path: str
     line: int
     rule: str  # the same for all findings of a kind, the summary groups by it
@@ -312,12 +413,14 @@ class Theorem:
     kind: str  # 'spec' or 'anchor'
     statement: str
     program: str = ''
+    unusual: str = ''  # of an anchor: why its statement needs a closer look (anchor_form)
 
 
 @dataclass
 class Report:
     findings: dict = field(default_factory=dict)  # by (path, line, rule): one finding of a rule per line
     theorems: list = field(default_factory=list)
+    outdated: set = field(default_factory=set)  # the files of proofs whose claim is not open, without their theorems
     facts: list = field(default_factory=list)  # (path, line, name)
     tactics: list = field(default_factory=list)  # (path, description, script) of the tactics that were checked
     new_tactics: list = field(default_factory=list)  # the names of the tactics that the files add
@@ -332,10 +435,9 @@ class Source:
     def __init__(self, path, text, report):
         self.path, self.text, self.report = path, text, report
         self.line_starts = [0] + [newline.end() for newline in re.finditer('\n', text)]
-        self.sequence = self.kind = self.module = self.theorem = None
+        self.sequence = self.kind = self.theorem = None
         if m := PROOF_PATH.search(path):
             self.sequence, self.kind = m.group(2), kind_of(m)
-            self.module = m.group()[len('lean/'):-len('.lean')].replace('/', '.')
             # The theorem that the path names, the only one of the file that the release may find. A facts file has
             # none.
             self.theorem = None if self.kind == 'facts' else theorem_of(self.sequence, m.group(3))
@@ -356,6 +458,9 @@ class Source:
 
     def warning(self, pos, rule, detail=''):
         self.report.add('warning', self.path, self.line(pos), rule, detail)
+
+    def notice(self, pos, rule, detail=''):
+        self.report.add('notice', self.path, self.line(pos), rule, detail)
 
     def reported(self, pos, rule=None):
         """Whether the line has a finding, of this rule if one is given."""
@@ -400,6 +505,7 @@ class Repo:
         self.root = root
         self.head = head
         self.loaded = {}  # path -> the text of the file in the head revision, None when it is not there
+        self.offsets = {}  # sequence with a definition -> the index of its first term, read with seq
 
     def git(self, *args, **options):
         """Runs git, the output as bytes: file names and contents of a pull request can be anything."""
@@ -458,8 +564,10 @@ class Repo:
         names = {}
         for path in lean_files(directory):
             with open(path, encoding='utf-8') as f:
-                for program, kind, sequence in SEQ_NAME.findall(f.read()):
-                    names[program or sequence] = kind or 'program'
+                text = f.read()
+            for program, kind, sequence in SEQ_NAME.findall(text):
+                names[program or sequence] = kind or 'program'
+            self.offsets.update((sequence, int(offset)) for offset, sequence in SEQ_OFFSET.findall(text))
         return names
 
     def definition(self, seq):
@@ -569,7 +677,11 @@ def check_file(repo, path, text, report):
             src.error(found.start(), 'The release would take this for a `correct` or `anchor` theorem, write it at '
                                      'the start of a line', tick(src.rest_of_line(found.start())))
 
-    # Programs named in the file, also in a comment, must exist: else the release cannot export the Lean project.
+    if path in report.outdated:
+        return
+    check_opened(src, code)
+
+    # Programs named in the file must exist, else it does not build. Also in a comment: the release keeps them.
     named = {}
     for hit in RELEASE_PROGRAM.finditer(text):
         named.setdefault(hit.groups(), hit.start())
@@ -577,6 +689,19 @@ def check_file(repo, path, text, report):
         if not repo.program_exists(seq, hash_):
             src.error(pos, 'The file names a program that is not in Prog or Seq, in its code or in a comment: it may '
                            'have been replaced in a release, work on the current main', f'`{seq}.P{hash_}`')
+
+
+def check_opened(src, code):
+    """A notice for the other sequences whose definitions or programs the file opens: a new program of one of them
+    breaks the proof, the facts and the anchor of a sequence last."""
+    opened = [(m.start(), m.group(1)) for m in RELEASE_PROGRAM.finditer(code)]
+    opened += [(m.start(1) + name.start(), name.group(1)) for m in [*LEMMA_LIST.finditer(code), *UNFOLD.finditer(code)]
+               for name in SEQUENCE_NAME.finditer(m.group(1))]
+    opened = [(pos, seq) for pos, seq in opened if seq != src.sequence]
+    if opened:
+        src.notice(min(opened)[0], 'Opens the definition or a program of another sequence: prefer its facts or its '
+                                   'anchor, they last when it gets another program',
+                   ', '.join(f'`{seq}`' for seq in sorted({seq for _, seq in opened})))
 
 
 def check_commands(repo, src, code, kept):
@@ -677,7 +802,7 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
         src.error(pos, ONE_THEOREM,
                   f'`{name}` goes in {proof_path(seq, hash_)}, this is the file of `{src.theorem}`')
     if not hash_:
-        definition = repo.definition(seq)
+        definition, unusual = repo.definition(seq), ''
         if definition != 'def':
             src.error(pos, 'An undefined (opaque) sequence cannot have an anchor' if definition
                       else 'The sequence has no definition in lean/Seq', seq)
@@ -685,26 +810,30 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
         if not anchor_claim(statement) or not re.search(rf'\b{seq}\b', statement, re.A):
             src.error(pos, 'The statement of an anchor is binders and a claim about its sequence, e.g. '
                            '`(n : ℕ) : A000045 n = (Nat.fib n : ℤ)`', f'`{name}` states {tick(statement, 60)}')
-        src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'anchor', statement))
+        elif definition == 'def':
+            unusual = anchor_form(seq, statement, repo.offsets[seq], re.findall(r'^open\b.*', kept, re.M))
+            if unusual:
+                src.warning(pos, 'The statement of the anchor has no standard form, see "The statement of an anchor" in '
+                                 'CONTRIBUTING.md: it could be true for any sequence, we have to read it closely',
+                            f'`{name}`: {unusual}')
+        src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'anchor', statement, unusual=unusual))
         return
     # Lean reads the statement of `theorem A.P.correct` in the namespaces `A.P` and `A`.
     if statement not in (f': {seq}.P{hash_}.Spec', f': P{hash_}.Spec', ': Spec'):
         src.error(pos, 'The statement of a `correct` theorem is the `Spec` of its program',
                   f'`{name}` states {tick(statement.lstrip(": "), 60)}, not `{seq}.P{hash_}.Spec`')
-    block = repo.prog_block(seq, hash_)
-    if block is None:
-        src.error(pos, 'The program is not in Prog: it may have been replaced in a release, work on the current main',
-                  f'`{seq}.P{hash_}` in {repo.prog_path(seq)}')
-        block = ''
-    else:
-        if f'def P{hash_}.Spec' not in block:
-            src.error(pos, 'The program has no `Spec`', f'`{seq}.P{hash_}`')
-        if re.search(rf'^theorem P{hash_}\.correct\b', block, re.M):
-            src.error(pos, 'A tactic in Prog already proves the `Spec`, the names would clash',
-                      f'`{name}` in {repo.prog_path(seq)}')
-        note = re.search(rf'`P{hash_}\.correct` is a hand-written proof in `([\w.]+)`', block)
-        if note and note.group(1) != src.module:
-            src.error(pos, 'Another proof file already proves the `Spec`', f'`{name}` in {note.group(1)}')
+    block = repo.prog_block(seq, hash_) or ''
+    # A release since the author wrote the proof can do both. It leaves the file out and no other file imports it: no
+    # reason to fail the rest of a pull request.
+    outdated = ''
+    if f'def P{hash_}.Spec' not in block:
+        outdated = 'The claim is not in Prog, a release may have replaced the program: remove the file, or correct its hash'
+    elif re.search(rf'^theorem P{hash_}\.correct\b', block, re.M):
+        outdated = 'The release already proves the claim itself: remove the file'
+    if outdated and name == src.theorem:
+        src.warning(pos, outdated, f'`{seq}.P{hash_}.Spec` in {repo.prog_path(seq)}')
+        src.report.outdated.add(src.path)
+        return
     formula = re.search(r'^`(.*)`$', block, re.M)
     src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'spec', statement,
                                        formula.group(1) if formula else ''))
@@ -1056,9 +1185,8 @@ def summarize(counts, findings, theorems, tactics=()):
     by_rule = {}
     for f in findings:
         by_rule.setdefault((f.level, f.rule), []).append(f)
-    for (level, rule), of_rule in sorted(by_rule.items(), key=lambda item: item[0][0]):
-        mark = '❌' if level == 'error' else '⚠️'
-        summary += [f'### {mark} {rule}', '', f'{plural(len(of_rule), level)}:', '']
+    for (level, rule), of_rule in sorted(by_rule.items(), key=lambda item: list(MARKS).index(item[0][0])):
+        summary += [f'### {MARKS[level]} {rule}', '', f'{plural(len(of_rule), level)}:', '']
         summary += capped([f'- {shown(f.path)}:{f.line}' + (f': {f.detail}' if f.detail else '') for f in of_rule],
                           100)
         summary.append('')
@@ -1069,7 +1197,8 @@ def summarize(counts, findings, theorems, tactics=()):
         summary += capped(['| `{}` | {} |'.format(t.name, tick(t.program, 200).replace('|', '\\|')) for t in specs],
                           500)
         summary.append('')
-    anchors = [t for t in theorems if t.kind == 'anchor']
+    # The unusual ones first, they need it most.
+    anchors = sorted((t for t in theorems if t.kind == 'anchor'), key=lambda t: not t.unusual)
     if anchors:
         summary += ['### Anchors, to review by hand', '']
         summary += capped(['{0}lean\ntheorem {1} {2}\n{0}\n'.format(fence(t.statement, 3), t.name, t.statement)
@@ -1101,21 +1230,22 @@ def main():
     check_files(repo, files, report)
 
     findings = sorted(report.findings.values(), key=lambda f: (f.path, f.line))
-    errors = [f for f in findings if f.level == 'error']
-    warnings = [f for f in findings if f.level == 'warning']
+    errors, warnings, notices = ([f for f in findings if f.level == level] for level in MARKS)
     kinds = [t.kind for t in report.theorems]
     counts = (f'{plural(len(files), "file")}. The release finds {plural(kinds.count("spec"), "Spec proof")} and '
               f'{plural(kinds.count("anchor"), "anchor")} in them'
               + (f', and they have {plural(len(report.facts), "fact")}' if report.facts else '')
               + (f'. {plural(len(report.tactics), "tactic")}' if report.tactics else '')
-              + f'. {plural(len(errors), "error")}, {plural(len(warnings), "warning")}.')
+              + (f'. {plural(len(report.outdated), "file")} outdated' if report.outdated else '')
+              + f'. {plural(len(errors), "error")}, {plural(len(warnings), "warning")}'
+              + (f', {plural(len(notices), "notice")}' if notices else '') + '.')
     if os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_STEP_SUMMARY'):
         # GitHub shows ten annotations of a kind, the summary has all findings.
-        for f in errors[:50] + warnings[:50]:
+        for f in errors[:50] + warnings[:50] + notices[:50]:
             message = f.rule + (f'\n{f.detail[0].upper()}{f.detail[1:]}' if f.detail else '')
             print(f'::{f.level} file={escape(f.path, ":,")},line={f.line}::{escape(message)}')
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
-            f.write(summarize(counts, errors + warnings, report.theorems, report.tactics))
+            f.write(summarize(counts, findings, report.theorems, report.tactics))
     else:
         for f in findings:
             print(f)

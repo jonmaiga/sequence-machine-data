@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tries a tactic (lean/Tactics/<name>.tactic) on a random sample of the open claims, with Lean: how many it proves
-and how long it takes. Run it in lean/ after `lake build`, it reads the claims from lean/Prog and lean/Seq.
+and how long it takes. Run it in lean/ with the Prog modules of the claims built: those of the --sequences, e.g.
+`lake build Prog.A017.A0170`, or all of them for a random sample.
 
 usage: try_tactic.py TACTIC [--claims N] [--seed S] [--sequences A000045,A000071] [--jobs J] [--keep DIR]
 
@@ -195,7 +196,8 @@ def main():
                 failed += [t for t, _, _ in theorems]
                 continue
             if 'object file' in output and 'does not exist' in output:
-                sys.exit(f'{path}: a module is not built, run `lake build` in {lean_dir} first.\n' + output[:500])
+                modules = ' '.join(sorted({a[4] for a in attempts}))
+                sys.exit(f'The modules of the claims are not built, run this in {lean_dir} first:\nlake build {modules}')
             printed = {m.group(1): set(filter(None, (a.strip() for a in (m.group(3) or '').split(','))))
                        for m in AXIOMS.finditer(output)}
             error_lines = [int(m.group(1)) for m in ERROR.finditer(output)]
