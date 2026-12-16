@@ -1,0 +1,23 @@
+name: Tests of the checks
+
+# The tests of the text check that every pull request with proofs goes through (proof-checks.yml), when .github/
+# changes.
+on:
+  pull_request:
+    paths: ['.github/**']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout: .github
+          lfs: false
+          persist-credentials: false
+      - run: python3 .github/scripts/test_check_proofs.py

@@ -420,6 +420,7 @@ class Theorem:
 class Report:
     findings: dict = field(default_factory=dict)  # by (path, line, rule): one finding of a rule per line
     theorems: list = field(default_factory=list)
+    outdated: set = field(default_factory=set)  # the files of proofs whose claim is not open, without their theorems
     facts: list = field(default_factory=list)  # (path, line, name)
     tactics: list = field(default_factory=list)  # (path, description, script) of the tactics that were checked
     new_tactics: list = field(default_factory=list)  # the names of the tactics that the files add
@@ -434,10 +435,9 @@ class Source:
     def __init__(self, path, text, report):
         self.path, self.text, self.report = path, text, report
         self.line_starts = [0] + [newline.end() for newline in re.finditer('\n', text)]
-        self.sequence = self.kind = self.module = self.theorem = None
+        self.sequence = self.kind = self.theorem = None
         if m := PROOF_PATH.search(path):
             self.sequence, self.kind = m.group(2), kind_of(m)
-            self.module = m.group()[len('lean/'):-len('.lean')].replace('/', '.')
             # The theorem that the path names, the only one of the file that the release may find. A facts file has
             # none.
             self.theorem = None if self.kind == 'facts' else theorem_of(self.sequence, m.group(3))
@@ -677,6 +677,8 @@ def check_file(repo, path, text, report):
             src.error(found.start(), 'The release would take this for a `correct` or `anchor` theorem, write it at '
                                      'the start of a line', tick(src.rest_of_line(found.start())))
 
+    if path in report.outdated:
+        return
     check_opened(src, code)
 
     # Programs named in the file must exist, else it does not build. Also in a comment: the release keeps them.
@@ -820,20 +822,18 @@ def check_theorem(repo, src, kept, pos, m, namespaces):
     if statement not in (f': {seq}.P{hash_}.Spec', f': P{hash_}.Spec', ': Spec'):
         src.error(pos, 'The statement of a `correct` theorem is the `Spec` of its program',
                   f'`{name}` states {tick(statement.lstrip(": "), 60)}, not `{seq}.P{hash_}.Spec`')
-    block = repo.prog_block(seq, hash_)
-    if block is None:
-        src.error(pos, 'The program is not in Prog: it may have been replaced in a release, work on the current main',
-                  f'`{seq}.P{hash_}` in {repo.prog_path(seq)}')
-        block = ''
-    else:
-        if f'def P{hash_}.Spec' not in block:
-            src.error(pos, 'The program has no `Spec`', f'`{seq}.P{hash_}`')
-        if re.search(rf'^theorem P{hash_}\.correct\b', block, re.M):
-            src.error(pos, 'A tactic in Prog already proves the `Spec`, the names would clash',
-                      f'`{name}` in {repo.prog_path(seq)}')
-        note = re.search(rf'`P{hash_}\.correct` is a hand-written proof in `([\w.]+)`', block)
-        if note and note.group(1) != src.module:
-            src.error(pos, 'Another proof file already proves the `Spec`', f'`{name}` in {note.group(1)}')
+    block = repo.prog_block(seq, hash_) or ''
+    # A release since the author wrote the proof can do both. It leaves the file out and no other file imports it: no
+    # reason to fail the rest of a pull request.
+    outdated = ''
+    if f'def P{hash_}.Spec' not in block:
+        outdated = 'The claim is not in Prog, a release may have replaced the program: remove the file, or correct its hash'
+    elif re.search(rf'^theorem P{hash_}\.correct\b', block, re.M):
+        outdated = 'The release already proves the claim itself: remove the file'
+    if outdated and name == src.theorem:
+        src.warning(pos, outdated, f'`{seq}.P{hash_}.Spec` in {repo.prog_path(seq)}')
+        src.report.outdated.add(src.path)
+        return
     formula = re.search(r'^`(.*)`$', block, re.M)
     src.report.theorems.append(Theorem(src.path, src.line(pos), name, 'spec', statement,
                                        formula.group(1) if formula else ''))
@@ -1236,6 +1236,7 @@ def main():
               f'{plural(kinds.count("anchor"), "anchor")} in them'
               + (f', and they have {plural(len(report.facts), "fact")}' if report.facts else '')
               + (f'. {plural(len(report.tactics), "tactic")}' if report.tactics else '')
+              + (f'. {plural(len(report.outdated), "file")} outdated' if report.outdated else '')
               + f'. {plural(len(errors), "error")}, {plural(len(warnings), "warning")}'
               + (f', {plural(len(notices), "notice")}' if notices else '') + '.')
     if os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_STEP_SUMMARY'):

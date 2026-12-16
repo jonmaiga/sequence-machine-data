@@ -25,7 +25,8 @@ ANCHOR = 'theorem A000045.anchor (n : ℕ) : A000045 n = (Nat.fib n : ℤ) := by
 
 
 class Repo:
-    """A repository with the sequence A000045 (programs P1, canonical, and P2) and the undefined A000001."""
+    """A repository with the sequence A000045 (programs P1, canonical, P2 and P3, which a tactic proves) and the
+    undefined A000001."""
 
     offsets = {'A000045': 0}
 
@@ -39,12 +40,13 @@ class Repo:
         return f'lean/Prog/{seq[:4]}/{seq[:5]}.lean'
 
     def prog_block(self, seq, hash_):
-        if (seq, hash_) == ('A000045', '2'):
-            return '/-! ## A000045.P2\n\n`F(n-1)+F(n-2)`\n-/\n\ndef P2.Spec : Prop := ∀ n, P2.a n = A000045 n\n'
-        return None
+        if seq != 'A000045' or hash_ not in ('2', '3'):
+            return None
+        block = f'/-! ## A000045.P{hash_}\n\n`F(n-1)+F(n-2)`\n-/\n\ndef P{hash_}.Spec : Prop := ∀ n, P{hash_}.a n = A000045 n\n'
+        return block + ('\ntheorem P3.correct : P3.Spec := by\n  simp\n' if hash_ == '3' else '')
 
     def program_exists(self, seq, hash_):
-        return (seq, hash_) in (('A000045', '1'), ('A000045', '2'))
+        return seq == 'A000045' and hash_ in ('1', '2', '3')
 
     def other_proofs(self, name, checked):
         return []
@@ -210,8 +212,8 @@ FAIL = {
     'theorem in a string': ('local notation "theorem A000045.anchor" => 1\n',
                             ['A string is only', 'The release would']),
     'other statement': ('theorem A000045.P2.correct : True := trivial\n', ['The statement of a `correct` theorem']),
-    'program that is gone': ('theorem A000045.P9.correct : A000045.P9.Spec := fun n => by simp\n',
-                             ['The program is not in Prog', 'names a program']),
+    'program that is gone': ('theorem A000045.P2.correct : P2.Spec := fun n => by simp [A000045.P9.a]\n',
+                             ['names a program']),
     'program that is gone, in a comment': ('/-- Replaces the proof of A000045.P9. -/\nprivate theorem t : True := '
                                            'trivial\n', ['names a program']),
     'anchor of an undefined sequence': ('theorem A000001.anchor (n : ℕ) : A000001 n = 0 := by simp\n', ['opaque']),
@@ -270,11 +272,11 @@ class CheckProofs(unittest.TestCase):
         report = rules(PASS['Spec proof'])[1]
         self.assertEqual([(t.name, t.kind, t.program) for t in report.theorems],
                          [('A000045.P2.correct', 'spec', 'F(n-1)+F(n-2)')])
-        self.assertEqual(check_proofs.Source(PROGRAM_PATH, '', report).module, 'Proof.A000.A000045.P2')
+        self.assertEqual(check_proofs.Source(PROGRAM_PATH, '', report).theorem, 'A000045.P2.correct')
         report = rules(PASS_AT['facts from the definition'][1], FACTS_PATH)[1]
         self.assertEqual([name for _, _, name in report.facts], ['A000045.zero', 'A000045.add_two'])
         self.assertEqual(report.theorems, [])
-        self.assertEqual(check_proofs.Source(FACTS_PATH, '', report).module, 'Proof.A000.A000045.Facts')
+        self.assertIsNone(check_proofs.Source(FACTS_PATH, '', report).theorem)
 
     def test_opened_sequences(self):
         def notices(text, path=PROGRAM_PATH):
@@ -359,6 +361,18 @@ class CheckProofs(unittest.TestCase):
         summary = check_proofs.summarize('', [], theorems)
         self.assertLess(summary.index('theorem unusual'), summary.index('theorem usual'))
 
+    def test_outdated(self):
+        # P9 is gone and P3 has a proof in Prog. The file can name other programs that are gone, it is not built.
+        for hash_, rule in (('9', 'The claim is not in Prog'), ('3', 'The release already proves')):
+            theorem = f'theorem A000045.P{hash_}.correct : A000045.P{hash_}.Spec := fun n => by {{}} [A000045.P8.a]\n'
+            errors, report = rules(theorem.format('simp'))
+            self.assertEqual(errors, [])
+            self.assertEqual([(f.level, f.rule.startswith(rule)) for f in report.findings.values()], [('warning', True)])
+            self.assertEqual((report.outdated, report.theorems), ({check_proofs.proof_path('A000045', hash_)}, []))
+            # What no file may have stays an error, and the theorem in another file too.
+            self.assertEqual(rules(theorem.format('sorry'))[0], ['No `sorry` or `admit`'])
+            self.assertIn(check_proofs.ONE_THEOREM, rules(theorem.format('simp'), PROGRAM_PATH)[0])
+
     def test_names_as_lean_reads_them(self):
         names = [m.group(1) for m in check_proofs.LEXEME.finditer("x.sorry .sorry 0open 1e5end h.1.le ℝ≥0by_elab")
                  if m.group(1)]
@@ -435,6 +449,13 @@ class Git(unittest.TestCase):
             report = check_proofs.Report()
             check_proofs.changed_files(check_proofs.Repo(self.root, head), self.base, head, report, author)
             self.assertEqual(sorted(f.path for f in report.findings.values() if f.rule == changed), warned)
+
+    def test_theorem_in_another_file(self):
+        repo, path = check_proofs.Repo(self.root, self.base), 'lean/Proof/A000/A000001/P1.lean'
+        for checked, details in (('new.lean', [f'`A000001.P1.correct` in {path}']), (path, [])):
+            report = check_proofs.Report(theorems=[check_proofs.Theorem(checked, 1, 'A000001.P1.correct', 'spec', '')])
+            check_proofs.check_duplicates(repo, report, {checked})
+            self.assertEqual([f.detail for f in report.findings.values() if f.level == 'error'], details)
 
     def tactics_pr(self, files, removed=()):
         """The findings (path, level, rule) of a pull request that writes files over a base with two tactics."""

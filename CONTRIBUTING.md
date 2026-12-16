@@ -227,6 +227,9 @@ The text check runs on the pull request. We then build every proof and check its
 anchor, and try every new tactic on all open claims. We take a tactic when it proves enough of them for the time it
 costs. What we merge is on the Lean pages with the next release.
 
+A release can close a claim while you work on it: it replaces the program, or proves the claim itself. The text check
+then warns that the file is to be removed. The other files of the pull request are not affected.
+
 You are credited by name: your GitHub handle is shown with your proofs, with the proofs that your tactics find, and on
 the [statistics page](https://sequencedb.net/statistics.html). So are the authors of the commits, and co-authors that a
 commit message names with their GitHub noreply address: `Co-authored-by: Name <login@users.noreply.github.com>`.
