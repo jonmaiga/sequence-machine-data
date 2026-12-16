@@ -219,7 +219,7 @@ A broken proof does not stop the release. Its file stays, and it counts again on
 [`lean/unused-theorems.tsv`](lean/unused-theorems.tsv) lists the theorems that the release does not use:
 
 - `unchecked`: it does not pass its check, e.g. its file or one that it imports no longer builds.
-- `superseded`: a tactic proves the claim too.
+- `superseded`: the release proves the claim itself, with a tactic or because the program is now the definition.
 - `ignored`: its program or the definition of its sequence is not in the project.
 
 ## License
