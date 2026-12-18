@@ -13,7 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C014
+import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -27,7 +27,6 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C035
@@ -113,6 +112,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -10255,6 +10256,10 @@ namespace A355492
 def P6982246215721436936.Spec : Prop :=
   ∀ n, (P6982246215721436936.a n : ℤ) = A355492 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P6982246215721436936.correct : P6982246215721436936.Spec := by
+  sequence_tactic Tactics.keepers_merged [A355492] [A355492.P6982246215721436936.f1, A355492.P6982246215721436936.a, A355492.P5115651979487164574.a] []
+
 end A355492
 
 /-! ## A355492.P16492550749075044129
@@ -10368,6 +10373,10 @@ namespace A355492
 def P8686155400241383098.Spec : Prop :=
   ∀ n, P8686155400241383098.a n = A355492 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8686155400241383098.correct : P8686155400241383098.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A355492] [A355492.P8686155400241383098.f2, A355492.P8686155400241383098.f1, A355492.P8686155400241383098.a, A355492.P5115651979487164574.a] [A027107, A027107.P16778851292589090352.a]
+
 end A355492
 
 /-! ## A355492.P10156015442003641879
@@ -10439,6 +10448,10 @@ namespace A355492
 /-- `A155155(n)%A258597(n)` -/
 def P12814301492204731067.Spec : Prop :=
   ∀ n, P12814301492204731067.a n = A355492 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12814301492204731067.correct : P12814301492204731067.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A355492] [A355492.P12814301492204731067.a, A355492.P5115651979487164574.a] [A155155, A155155.P2074818852686111782.a, A258597, A258597.P6953693260571698962.a]
 
 end A355492
 

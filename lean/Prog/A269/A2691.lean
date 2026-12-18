@@ -10,18 +10,16 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C027
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C034
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
@@ -32,12 +30,14 @@ import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C050
-import Seq.B000.C052
+import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
@@ -84,6 +84,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -548,6 +550,10 @@ namespace A269112
 /-- `3*n²-3*n-a(n-2)+8` -/
 def P1389999833783688702.Spec : Prop :=
   ∀ n, P1389999833783688702.a n = A269112 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P1389999833783688702.correct : P1389999833783688702.Spec := by
+  sequence_tactic Tactics.keepers_merged [A269112] [A269112.P1389999833783688702.a, A269112.P13948582185315743994.a] []
 
 end A269112
 
@@ -7202,6 +7208,10 @@ namespace A269173
 /-- `or(A048724(n), A048725(n))` -/
 def P4406849672793037914.Spec : Prop :=
   ∀ n, P4406849672793037914.a n = A269173 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4406849672793037914.correct : P4406849672793037914.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A269173] [A269173.P4406849672793037914.a, A269173.P1012713127300712635.a] [A048724, A048724.P638821554898421701.a, A048725, A048725.P8303209380471663986.a]
 
 end A269173
 

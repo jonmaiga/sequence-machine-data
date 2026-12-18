@@ -16,6 +16,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -39,6 +40,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
@@ -93,6 +95,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1466,6 +1470,10 @@ namespace A359626
 def P18165225881922046962.Spec : Prop :=
   ∀ n, P18165225881922046962.a n = A359626 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P18165225881922046962.correct : P18165225881922046962.Spec := by
+  sequence_tactic Tactics.keepers_merged [A359626] [A359626.P18165225881922046962.f2, A359626.P18165225881922046962.f1, A359626.P18165225881922046962.a, A359626.P4092533522345757479.a] []
+
 end A359626
 
 /-! ## A359626.P8203600433417912864
@@ -1488,6 +1496,10 @@ namespace A359626
 /-- `(n+1)²-a(n-3)` -/
 def P8203600433417912864.Spec : Prop :=
   ∀ n, P8203600433417912864.a n = A359626 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P8203600433417912864.correct : P8203600433417912864.Spec := by
+  sequence_tactic Tactics.keepers_merged [A359626] [A359626.P8203600433417912864.a, A359626.P4092533522345757479.a] []
 
 end A359626
 
@@ -1575,6 +1587,10 @@ namespace A359626
 /-- `∑[A077859(n)]` -/
 def P12448704465509878554.Spec : Prop :=
   ∀ n, P12448704465509878554.a n = A359626 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12448704465509878554.correct : P12448704465509878554.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A359626] [A359626.P12448704465509878554.f1, A359626.P12448704465509878554.a, A359626.P4092533522345757479.a] [A077859, A077859.P12744319795152172013.a]
 
 end A359626
 
@@ -2529,7 +2545,7 @@ end A359646
 /-!
 # A359647: a(n) = [x^n] hypergeom([1/4, 3/4], [2], 64*x). The central terms of the Motzkin triangle A359364 without zeros.
 
-The programs for A359647, the canonical program `A359647.P17524220049966486840` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359647 has offset 0).
+The programs for A359647, the canonical program `A359647.P17524220049966486840` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359647 has offset 0).
 
 The definition of A359647 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2584,7 +2600,7 @@ end A359647
 
 `A000108(n)*A001448(n)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359647
@@ -3343,7 +3359,7 @@ end A359658
 /-!
 # A359659: a(n) = Sum_{k=0..n} k^(k * (n-k+1)).
 
-The programs for A359659, the canonical program `A359659.P15545951167323682886` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359659 has offset 0).
+The programs for A359659, the canonical program `A359659.P15545951167323682886` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359659 has offset 0).
 
 The definition of A359659 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3380,7 +3396,7 @@ end A359659
 
 `A349893(n+1)-1`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359659

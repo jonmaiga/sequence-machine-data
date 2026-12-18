@@ -14,8 +14,8 @@ import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
@@ -27,7 +27,7 @@ import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C053
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -37,8 +37,8 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -82,6 +82,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -90,7 +91,7 @@ set_option linter.unreachableTactic false
 /-!
 # A395300: Sum of numbers k < n such that rad(k) | n but k does not divide n, where rad = A007947.
 
-The programs for A395300, the canonical program `A395300.P12127772645771921970` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395300 has offset 1).
+The programs for A395300, the canonical program `A395300.P12127772645771921970` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395300 has offset 1).
 
 The definition of A395300 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -99,7 +100,7 @@ The definition of A395300 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A244974(n+1)-A000203(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395300
@@ -137,6 +138,10 @@ namespace A395300
 /-- `A244974(n+1)-∑{d}[n+1, #]` -/
 def P1503244951730417310.Spec : Prop :=
   ∀ n, P1503244951730417310.a n = A395300 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1503244951730417310.correct : P1503244951730417310.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A395300] [A395300.P1503244951730417310.f1, A395300.P1503244951730417310.a, A395300.P12127772645771921970.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A244974, A244974.P1357491586200495620.f1, A244974.P1357491586200495620.a]
 
 end A395300
 
@@ -946,7 +951,7 @@ end A395319.P4087161399134388000
 /-!
 # A395328: Bipartite dimension of the n-barbell graph.
 
-The programs for A395328, the canonical program `A395328.P11782026124961658442` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395328 has offset 3).
+The programs for A395328, the canonical program `A395328.P11782026124961658442` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395328 has offset 3).
 
 The definition of A395328 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -955,7 +960,7 @@ The definition of A395328 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1+ceil(log2(n+2))+ceil(log2(n+3))`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395328
@@ -1884,7 +1889,7 @@ end A395338.P4045552148635804037
 /-!
 # A395339: a(n) = (2*n)! * [x^(2*n)] cosh(x) * cos(x)^2.
 
-The programs for A395339, the canonical program `A395339.P5668913182773683691` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395339 has offset 0).
+The programs for A395339, the canonical program `A395339.P5668913182773683691` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395339 has offset 0).
 
 The definition of A395339 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1893,7 +1898,7 @@ The definition of A395339 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+4x+11x^2)/(1+5x+19x^2-25x^3))`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395339
@@ -3727,7 +3732,7 @@ end A395389.P9592563872750307476
 /-!
 # A395396: a(n) = binomial(n,floor(n/2)) + (n mod 2) - 2.
 
-The programs for A395396, the canonical program `A395396.P11751672268797446085` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395396 has offset 0).
+The programs for A395396, the canonical program `A395396.P11751672268797446085` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395396 has offset 0).
 
 The definition of A395396 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(n, floor(n/2))+n%2-2` (program `A395396.P11751672268797446085`, by `A395396.P11751672268797446085.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3736,7 +3741,7 @@ The definition of A395396 is `verified`: the Lean definition is proven equivalen
 
 `C(n, floor(n/2))+n%2-2`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395396
@@ -3851,6 +3856,10 @@ namespace A395396
 /-- `and(1, n)+A210736(n+1)-2` -/
 def P14136737779320781077.Spec : Prop :=
   ∀ n, P14136737779320781077.a n = A395396 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14136737779320781077.correct : P14136737779320781077.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A395396] [A395396.P14136737779320781077.a, A395396.P11751672268797446085.a] [A210736, A210736.P1250447749793702526.a, A001405, A001405.P5205018418992951678.a]
 
 end A395396
 

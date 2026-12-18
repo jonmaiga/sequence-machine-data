@@ -27,15 +27,14 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
@@ -98,6 +97,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3412,7 +3412,7 @@ end A257836.P1826473533163720689
 /-!
 # A257838: Main diagonal of iterated partial sums array of Fibonacci numbers (starting with the first partial sums).
 
-The programs for A257838, the canonical program `A257838.P18043547185379155756` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257838 has offset 0).
+The programs for A257838, the canonical program `A257838.P18043547185379155756` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257838 has offset 0).
 
 The definition of A257838 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3421,7 +3421,7 @@ The definition of A257838 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(2*n-#, n-#)*A000045(#)]`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A257838
@@ -5788,6 +5788,10 @@ namespace A257852
 def P14944972979223767619.Spec : Prop :=
   ∀ n, P14944972979223767619.a n = A257852 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14944972979223767619.correct : P14944972979223767619.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A257852] [A257852.P14944972979223767619.a, A257852.P9714662518285997073.a] [A257499, A257499.P5461204548267548540.a, A257791, A257791.P16304666227531126910.a, A258415, A258415.P4473213064253829696.a, A004736, A004736.P10337537277358081527.a, A054582, A054582.P3952513214376415732.a, A151575, A151575.P12730425805375642226.a, A000217, A000217.P10269402890581615239.a, A002024, A002024.P11700297927830783882.a, A078008, A078008.P1209086084566211837.a]
+
 end A257852
 
 /-! ## A257852.P8070059089604797815
@@ -8085,7 +8089,7 @@ end A257887.P9895442108675842290
 /-!
 # A257888: Number of nonintersecting (or self-avoiding) rook paths of length 2n+2 joining opposite corners of an n X n grid.
 
-The programs for A257888, the canonical program `A257888.P17485197680427452743` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257888 has offset 3).
+The programs for A257888, the canonical program `A257888.P17485197680427452743` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257888 has offset 3).
 
 The definition of A257888 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8094,7 +8098,7 @@ The definition of A257888 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `4*A002055(n+5)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A257888
@@ -9148,6 +9152,10 @@ namespace A257890
 /-- `∑[A024191(n+1)+1]-A005701(n)` -/
 def P1477484192348316329.Spec : Prop :=
   ∀ n, P1477484192348316329.a n = A257890 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1477484192348316329.correct : P1477484192348316329.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A257890] [A257890.P1477484192348316329.f1, A257890.P1477484192348316329.a, A257890.P550370428997744836.a] [A005701, A005701.P2064058240252632397.a, A024191, A024191.P3255661465962514691.a]
 
 end A257890
 

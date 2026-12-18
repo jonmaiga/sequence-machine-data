@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -15,6 +16,7 @@ import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -24,7 +26,6 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
@@ -100,6 +101,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A320800: Number of non-isomorphic multiset partitions of weight n in which both the multiset union of the parts and the multiset union of the dual parts are aperiodic.
@@ -3750,7 +3756,7 @@ end A320858
 /-!
 # A320859: Powers of 2 with initial digit 3.
 
-The programs for A320859, the canonical program `A320859.P8143034707769871832` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A320859 has offset 1).
+The programs for A320859, the canonical program `A320859.P7650993880971238714` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A320859 has offset 1).
 
 The definition of A320859 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A172404, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3758,9 +3764,17 @@ The definition of A320859 is `conditional`: the Lean definition is an OEIS formu
 /-! ## A320859.P8143034707769871832
 
 `2^A172404(n+1)`
-
-The canonical program, it is in `Seq.B003.C005`.
 -/
+
+namespace A320859.P8143034707769871832
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (A172404 (n + 1) : ℤ)
+
+end
+
+end A320859.P8143034707769871832
 
 namespace A320859
 
@@ -3768,28 +3782,28 @@ namespace A320859
 def P8143034707769871832.Spec : Prop :=
   ∀ n, P8143034707769871832.a n = (A320859 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8143034707769871832.correct : P8143034707769871832.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A320859] [A320859.P8143034707769871832.a, A320859.P7650993880971238714.a] [A000079, A000079.P10855139691139572931.a, A172404, A172404.P17113833198951984415.f1, A172404.P17113833198951984415.f2, A172404.P17113833198951984415.a, A008952, A008952.P3263245786884273335.a, A000030, A000030.P4990867543733972260.a]
+
 end A320859
 
 /-! ## A320859.P7650993880971238714
 
 `A000079(A172404(n+1))`
+
+The canonical program, it is in `Seq.B003.C005`.
 -/
-
-namespace A320859.P7650993880971238714
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000079 (A172404 (n + 1)).toNat
-
-end
-
-end A320859.P7650993880971238714
 
 namespace A320859
 
 /-- `A000079(A172404(n+1))` -/
 def P7650993880971238714.Spec : Prop :=
   ∀ n, P7650993880971238714.a n = A320859 (n + 1)
+
+theorem P7650993880971238714.correct : P7650993880971238714.Spec := by
+  intro n
+  simp only [A320859, Nat.add_sub_cancel]
 
 end A320859
 

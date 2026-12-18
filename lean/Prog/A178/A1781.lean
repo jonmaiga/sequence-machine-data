@@ -12,8 +12,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
-import Seq.B000.C015
+import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -21,12 +20,11 @@ import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C027
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
@@ -50,7 +48,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C013
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -101,6 +99,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7067,6 +7066,10 @@ namespace A178178
 /-- `p?[(n+1)!%((n+1)²+1)+1]` -/
 def P5615226266997765620.Spec : Prop :=
   ∀ n, (P5615226266997765620.a n : ℤ) = A178178 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5615226266997765620.correct : P5615226266997765620.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A178178] [A178178.P5615226266997765620.f1, A178178.P5615226266997765620.a, A178178.P13798652792377946234.f1, A178178.P13798652792377946234.a] [A177353, A177353.P16939415667883646465.a]
 
 end A178178
 

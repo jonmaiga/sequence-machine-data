@@ -96,6 +96,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1338,6 +1339,10 @@ namespace A145112
 def P15238645454074508255.Spec : Prop :=
   ∀ n, P15238645454074508255.a n = A145112 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15238645454074508255.correct : P15238645454074508255.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A145112] [A145112.P15238645454074508255.a, A145112.P12852161004704094991.a] [A107066, A107066.P414598722604872096.a]
+
 end A145112
 
 /-! ## A145112.P756201922108548031
@@ -1415,6 +1420,10 @@ namespace A145112
 /-- `∑[A107066(n)]+1-A107066(n)` -/
 def P5840003864610015460.Spec : Prop :=
   ∀ n, P5840003864610015460.a n = A145112 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5840003864610015460.correct : P5840003864610015460.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A145112] [A145112.P5840003864610015460.f1, A145112.P5840003864610015460.a, A145112.P12852161004704094991.a] [A107066, A107066.P414598722604872096.a]
 
 end A145112
 
@@ -2617,6 +2626,10 @@ namespace A145123
 def P16038608581101908198.Spec : Prop :=
   ∀ n, P16038608581101908198.a n = A145123 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16038608581101908198.correct : P16038608581101908198.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A145123] [A145123.P16038608581101908198.a, A145123.P895962643341389015.a] [A041425, A041425.P13591571119236176478.a]
+
 end A145123
 
 /-! ## A145123.P824993589302775605
@@ -2639,6 +2652,10 @@ namespace A145123
 /-- `A042763(2*n)` -/
 def P824993589302775605.Spec : Prop :=
   ∀ n, P824993589302775605.a n = A145123 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P824993589302775605.correct : P824993589302775605.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A145123] [A145123.P824993589302775605.a, A145123.P895962643341389015.a] [A042763, A042763.P6196014884314095808.a]
 
 end A145123
 

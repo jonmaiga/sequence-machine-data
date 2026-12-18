@@ -11,6 +11,7 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -22,6 +23,7 @@ import Seq.B000.C022
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
@@ -31,7 +33,6 @@ import Seq.B000.C040
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
-import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -90,6 +91,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5722,6 +5724,10 @@ namespace A009278
 /-- `lcm(A032741(n+1)+1, A000203(A000027(n+1)))` -/
 def P15817010427633505250.Spec : Prop :=
   ∀ n, (P15817010427633505250.a n : ℤ) = A009278 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15817010427633505250.correct : P15817010427633505250.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A009278] [A009278.P15817010427633505250.a, A009278.P8639639460306029723.a] [A000005, A000005.P16091521709108585461.a, A000027, A000027.P10331202704469894836.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A009278
 

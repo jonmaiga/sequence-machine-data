@@ -25,8 +25,8 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
@@ -49,7 +49,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
@@ -108,6 +107,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -650,7 +650,7 @@ end A098003
 /-!
 # A098005: Beatty sequence for 1/(3 - e): a(n) = floor(n/(3-e)).
 
-The programs for A098005, the canonical program `A098005.P5580117881887268594` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098005 has offset 1).
+The programs for A098005, the canonical program `A098005.P5580117881887268594` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098005 has offset 1).
 
 The definition of A098005 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1)/(3-e))` (program `A098005.P5580117881887268594`, by `A098005.P5580117881887268594.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -659,7 +659,7 @@ The definition of A098005 is `verified`: the Lean definition is proven equivalen
 
 `floor((n+1)/(3-e))`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A098005
@@ -997,6 +997,10 @@ namespace A098006
 /-- `A005097(n+1)-A008330(n+2)` -/
 def P17828117484897693753.Spec : Prop :=
   ∀ n, P17828117484897693753.a n = A098006 (n + 2)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17828117484897693753.correct : P17828117484897693753.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A098006] [A098006.P17828117484897693753.a, A098006.P10183433005591828709.a] [A000010, A000010.P4673923239450215316.a, A005097, A005097.P2146150579650678334.a, A006093, A006093.P2906174024863549003.a, A008330, A008330.P4237937900296338691.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A003557, A003557.P6364735403900941810.a, A130290, A130290.P12006832031725450867.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A098006
 
@@ -1519,7 +1523,7 @@ end A098010.P10113686383263641834
 /-!
 # A098011: 10^a(n) + 1 = A088773(n).
 
-The programs for A098011, the canonical program `A098011.P713841693835873558` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098011 has offset 1).
+The programs for A098011, the canonical program `A098011.P713841693835873558` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098011 has offset 1).
 
 The definition of A098011 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1528,7 +1532,7 @@ The definition of A098011 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ceil(3*2^(n-3))`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A098011
@@ -4201,7 +4205,7 @@ end A098020.P17138095198075428463
 /-!
 # A098021: Positions of 0's in the zero-one sequence [n*r+2*r]-[n*r]-[2*r], where r=sqrt(2) and [ ]=floor; see A187967.
 
-The programs for A098021, the canonical program `A098021.P1655931677534323428` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098021 has offset 1).
+The programs for A098021, the canonical program `A098021.P1655931677534323428` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098021 has offset 1).
 
 The definition of A098021 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4210,7 +4214,7 @@ The definition of A098021 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*(n+1)+2*floor((n+1)*sqrt(2))`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A098021
@@ -10054,7 +10058,7 @@ end A098075
 /-!
 # A098077: a(n) = n^2*(n+1)*(2*n+1)/3.
 
-The programs for A098077, the canonical program `A098077.P12747471525708270359` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098077 has offset 1).
+The programs for A098077, the canonical program `A098077.P12747471525708270359` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A098077 has offset 1).
 
 The definition of A098077 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A098077.anchor (n : ℕ) : (A098077 (n + 1) : ℚ) = ((n + 1) ^ 2 * (n + 2) * (2 * (n + 1) + 1) : ℚ) / 3` in `Proof.A098.A098077`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10086,7 +10090,7 @@ end A098077
 
 `(n+1)²*(n+2)*(2*(n+1)+1)/3`
 
-The canonical program, it is in `Seq.B000.C018`.
+The canonical program, it is in `Seq.B000.C017`.
 -/
 
 namespace A098077
@@ -10734,6 +10738,10 @@ namespace A098080
 /-- `record[A000035(n)*A127421(n+1)]` -/
 def P18164124792058828669.Spec : Prop :=
   ∀ n, P18164124792058828669.a n = A098080 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18164124792058828669.correct : P18164124792058828669.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A098080] [A098080.P18164124792058828669.f1, A098080.P18164124792058828669.a, A098080.P15055727507018318769.f1, A098080.P15055727507018318769.a] [A000035, A000035.P2023072528413494694.a, A127421, A127421.P18063083011267280139.a]
 
 end A098080
 

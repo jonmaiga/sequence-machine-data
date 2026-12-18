@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -108,6 +107,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6397,6 +6397,10 @@ namespace A345940
 def P17896111120950811122.Spec : Prop :=
   ∀ n, P17896111120950811122.a n = A345940 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17896111120950811122.correct : P17896111120950811122.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A345940] [A345940.P17896111120950811122.a, A345940.P6958556155531305771.a] [A006530, A006530.P7497384957521200611.a, A102068, A102068.P17693975610551222381.a, A000142, A000142.P3272619076580183195.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
+
 end A345940
 
 /-! ## A345940.P3158201729414494279
@@ -6465,6 +6469,10 @@ namespace A345940
 /-- `A000142(A006530(n+1))%A000027(n+1)` -/
 def P14506224635895519094.Spec : Prop :=
   ∀ n, P14506224635895519094.a n = A345940 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14506224635895519094.correct : P14506224635895519094.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A345940] [A345940.P14506224635895519094.a, A345940.P6958556155531305771.a] [A000027, A000027.P10331202704469894836.a, A000142, A000142.P3272619076580183195.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
 
 end A345940
 
@@ -11274,6 +11282,10 @@ namespace A345963
 /-- `∑[A084213(2*n)]` -/
 def P1148943222672440153.Spec : Prop :=
   ∀ n, P1148943222672440153.a n = A345963 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1148943222672440153.correct : P1148943222672440153.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A345963] [A345963.P1148943222672440153.f1, A345963.P1148943222672440153.a, A345963.P4851418404866805004.a] [A084213, A084213.P2700035328788463105.a]
 
 end A345963
 

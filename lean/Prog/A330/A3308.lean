@@ -10,7 +10,6 @@ import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -18,7 +17,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -26,6 +24,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -39,8 +38,7 @@ import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C049
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -49,6 +47,7 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C002
@@ -97,6 +96,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -154,7 +154,7 @@ end A330800
 /-!
 # A330801: a(n) = A080247(2*n, n), the central values of the Big-Schröder triangle.
 
-The programs for A330801, the canonical program `A330801.P3258565338243668195` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330801 has offset 0).
+The programs for A330801, the canonical program `A330801.P3258565338243668195` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330801 has offset 0).
 
 The definition of A330801 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -163,7 +163,7 @@ The definition of A330801 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)/(2*n+1)*∑{#}[n, C(2*n+1, n+#+1)*C(2*n+#, #)]`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A330801
@@ -526,7 +526,7 @@ end A330804.P804497609568487337
 /-!
 # A330805: Number of squares and rectangles in the interior of the square with vertices (n,0), (0,n), (-n,0) and (0,-n) in a square (x,y)-grid.
 
-The programs for A330805, the canonical program `A330805.P7853712025834321155` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330805 has offset 0).
+The programs for A330805, the canonical program `A330805.P7853712025834321155` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330805 has offset 0).
 
 The definition of A330805 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -633,7 +633,7 @@ end A330805
 
 `5*a(n-1)-10*a(n-2)+10*a(n-3)-5*a(n-4)+a(n-5)` with `a(0)=0, a(1)=9, a(2)=51, a(3)=166, a(4)=410`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A330805
@@ -776,6 +776,10 @@ namespace A330805
 def P8957060552318346140.Spec : Prop :=
   ∀ n, P8957060552318346140.a n = A330805 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8957060552318346140.correct : P8957060552318346140.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A330805] [A330805.P8957060552318346140.f1, A330805.P8957060552318346140.a, A330805.P7853712025834321155.a] [A336288, A336288.P12097761459921669886.a]
+
 end A330805
 
 /-! ## A330805.P16979465140316073983
@@ -851,6 +855,10 @@ namespace A330805
 def P6614861486629828601.Spec : Prop :=
   ∀ n, P6614861486629828601.a n = A330805 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6614861486629828601.correct : P6614861486629828601.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A330805] [A330805.P6614861486629828601.a, A330805.P7853712025834321155.a] [A213840, A213840.P12447783385752840740.a]
+
 end A330805
 
 /-! ## A330805.P16891169021571974996
@@ -897,6 +905,10 @@ namespace A330805
 def P5794055729436350491.Spec : Prop :=
   ∀ n, P5794055729436350491.a n = A330805 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5794055729436350491.correct : P5794055729436350491.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A330805] [A330805.P5794055729436350491.a, A330805.P7853712025834321155.a] [A135036, A135036.P12580897130464135907.a, A180324, A180324.P13906964173912128798.a]
+
 end A330805
 
 /-! ## A330805.P5071015806316977277
@@ -920,6 +932,10 @@ namespace A330805
 def P5071015806316977277.Spec : Prop :=
   ∀ n, P5071015806316977277.a n = A330805 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5071015806316977277.correct : P5071015806316977277.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A330805] [A330805.P5071015806316977277.a, A330805.P7853712025834321155.a] [A167875, A167875.P13889355568165713195.a, A213843, A213843.P9569495103844873481.a]
+
 end A330805
 
 /-! ## A330805.P1799070745057476954
@@ -942,6 +958,10 @@ namespace A330805
 /-- `A242604(n+1)-A330700(n)` -/
 def P1799070745057476954.Spec : Prop :=
   ∀ n, P1799070745057476954.a n = A330805 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1799070745057476954.correct : P1799070745057476954.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A330805] [A330805.P1799070745057476954.a, A330805.P7853712025834321155.a] [A242604, A242604.P1637914560538735608.a, A330700, A330700.P12653418778755895606.a]
 
 end A330805
 
@@ -1038,6 +1058,10 @@ namespace A330805
 def P1615967652982103748.Spec : Prop :=
   ∀ n, P1615967652982103748.a n = A330805 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1615967652982103748.correct : P1615967652982103748.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A330805] [A330805.P1615967652982103748.f1, A330805.P1615967652982103748.a, A330805.P7853712025834321155.a] [A071270, A071270.P1643919986040106459.a]
+
 end A330805
 
 /-! ## A330805.P12360406466306498995
@@ -1066,7 +1090,7 @@ end A330805
 /-!
 # A330806: a(1) = 1; a(2) = 1; for n >= 3, a(n) = a(n-1) / gcd(a(n-1), n-1) + a(n-2) / gcd(a(n-2), n-2).
 
-The programs for A330806, the canonical program `A330806.P2374566727071063638` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330806 has offset 1).
+The programs for A330806, the canonical program `A330806.P2374566727071063638` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330806 has offset 1).
 
 The definition of A330806 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1075,7 +1099,7 @@ The definition of A330806 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `a(n-1)/gcd(a(n-1), n)+a(n-2)/gcd(a(n-2), n-1)` with `a(0)=1, a(1)=1, a(2)=2, a(3)=3`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A330806
@@ -5171,6 +5195,10 @@ namespace A330866
 def P1800854059554233026.Spec : Prop :=
   ∀ n, P1800854059554233026.a n = A330866 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1800854059554233026.correct : P1800854059554233026.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A330866] [A330866.P1800854059554233026.a, A330866.P8751946144507611148.a] [A000005, A000005.P16091521709108585461.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A065608, A065608.P12445239359989980431.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
+
 end A330866
 
 /-! ## A330866.P14521222364443593840
@@ -6008,7 +6036,7 @@ end A330880.P17892305177389508408
 /-!
 # A330881: Length of longest LB factorization over all binary strings of length n.
 
-The programs for A330881, the canonical program `A330881.P16357161175808479236` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330881 has offset 0).
+The programs for A330881, the canonical program `A330881.P16357161175808479236` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330881 has offset 0).
 
 The definition of A330881 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6017,7 +6045,7 @@ The definition of A330881 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x+x^3+x^5-x^6+x^7)/(1-2x+2x^2-2x^3+2x^4-2x^5+2x^6-2x^7+x^8))`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A330881
@@ -7224,7 +7252,7 @@ end A330891.P10499513224570864473
 /-!
 # A330892: Square array of polygonal numbers read by descending antidiagonals (the transpose of A317302).
 
-The programs for A330892, the canonical program `A330892.P13517533081289158593` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330892 has offset 1).
+The programs for A330892, the canonical program `A330892.P13517533081289158593` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A330892 has offset 1).
 
 The definition of A330892 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7233,7 +7261,7 @@ The definition of A330892 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(col(n)-2)*(row(n)-col(n))*(row(n)-col(n)-1)/2+row(n)-col(n)`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A330892

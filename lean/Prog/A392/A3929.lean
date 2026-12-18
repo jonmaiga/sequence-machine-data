@@ -22,7 +22,6 @@ import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
-import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -56,7 +55,6 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
-import Seq.B008.C001
 import Seq.B009.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -1387,7 +1385,7 @@ end A392924.P11335309740836984159
 /-!
 # A392926: Numbers that are neither squarefree nor squareful, with at least 1 repeated exponent of prime power factors.
 
-The programs for A392926, the canonical program `A392926.P589853381726803686` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392926 has offset 1).
+The programs for A392926, the canonical program `A392926.P589853381726803686` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A392926 has offset 1).
 
 The definition of A392926 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9864 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1396,7 +1394,7 @@ The definition of A392926 is `conjectured`: the Lean definition is a formula tha
 
 `filter[A392288(1+n), A389905(#)]`
 
-The canonical program, it is in `Seq.B008.C001`.
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
 namespace A392926

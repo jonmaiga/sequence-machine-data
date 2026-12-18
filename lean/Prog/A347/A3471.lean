@@ -21,7 +21,7 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
-import Seq.B000.C030
+import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
@@ -101,6 +101,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2000,6 +2001,10 @@ namespace A347108
 /-- `∑[A000203(2*(n+1))*A000203(n+1)]` -/
 def P7962955240001910571.Spec : Prop :=
   ∀ n, P7962955240001910571.a n = A347108 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7962955240001910571.correct : P7962955240001910571.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A347108] [A347108.P7962955240001910571.f1, A347108.P7962955240001910571.a, A347108.P8754756225054308534.f2, A347108.P8754756225054308534.f3, A347108.P8754756225054308534.f1, A347108.P8754756225054308534.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A347108
 

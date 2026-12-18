@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -13,7 +14,6 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
-import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
@@ -21,7 +21,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -41,6 +40,7 @@ import Seq.B001.C005
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -93,6 +93,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A356900: a(n) = P(n, 1/2) where P(n, x) = x^(-n)*Sum_{k=0..n} A241171(n, k)*x^k.
@@ -1030,7 +1035,7 @@ end A356928.P5478343321193692015
 /-!
 # A356929: Integers with an even number of even digits.
 
-The programs for A356929, the canonical program `A356929.P9029674034270489886` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356929 has offset 1).
+The programs for A356929, the canonical program `A356929.P9029674034270489886` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356929 has offset 1).
 
 The definition of A356929 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5001 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1039,7 +1044,7 @@ The definition of A356929 is `conjectured`: the Lean definition is a formula tha
 
 `lt[0, tan(A308005(n))]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356929
@@ -3967,7 +3972,7 @@ end A356981.P7345917928823630396
 /-!
 # A356982: Fixed point of the morphism 0->010, 1->000.
 
-The programs for A356982, the canonical program `A356982.P10441540842827169237` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356982 has offset 1).
+The programs for A356982, the canonical program `A356982.P10441540842827169237` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356982 has offset 1).
 
 The definition of A356982 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A253786, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3976,7 +3981,7 @@ The definition of A356982 is `conditional`: the Lean definition is an OEIS formu
 
 `A253786(n+1)%2`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356982
@@ -4780,6 +4785,10 @@ namespace A356988
 def P2567109361675531695.Spec : Prop :=
   ∀ n, P2567109361675531695.a n = (A356988 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2567109361675531695.correct : P2567109361675531695.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A356988] [A356988.P2567109361675531695.a, A356988.P14338126487253963338.a] [A356999, A356999.P7694641287098064366.a]
+
 end A356988
 
 /-! ## A356988.P11001625041079745511
@@ -5350,7 +5359,7 @@ end A356991.P12570893641869307580
 /-!
 # A356994: a(n) = n - b(b(b(n))), where b(n) = A356988(n).
 
-The programs for A356994, the canonical program `A356994.P10220854931459512587` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356994 has offset 1).
+The programs for A356994, the canonical program `A356994.P10220854931459512587` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356994 has offset 1).
 
 The definition of A356994 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5515,7 +5524,7 @@ end A356994
 
 `n+1-A356988(A356988(A356988(n+1)))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356994
@@ -5650,7 +5659,7 @@ end A356998.P2309177944999743033
 /-!
 # A356999: a(n) = 2*A356988(n) - n.
 
-The programs for A356999, the canonical program `A356999.P7694641287098064366` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356999 has offset 1).
+The programs for A356999, the canonical program `A356999.P7694641287098064366` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356999 has offset 1).
 
 The definition of A356999 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5659,7 +5668,7 @@ The definition of A356999 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*A356988(n+1)-(n+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356999

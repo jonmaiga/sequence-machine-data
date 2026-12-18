@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -29,14 +30,11 @@ import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -95,6 +93,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A369100: Dirichlet g.f.: zeta(s)^3 * (1 - 2^(1-s))^2.
@@ -5704,6 +5707,10 @@ namespace A369192
 /-- `∑{#}[n, C(A161680(n), #)]` -/
 def P12190430237113720126.Spec : Prop :=
   ∀ n, (P12190430237113720126.a n : ℤ) = A369192 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12190430237113720126.correct : P12190430237113720126.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A369192] [A369192.P12190430237113720126.f1, A369192.P12190430237113720126.a, A369192.P2418439586091798351.f1, A369192.P2418439586091798351.a] [A161680, A161680.P17206074215489759881.a]
 
 end A369192
 

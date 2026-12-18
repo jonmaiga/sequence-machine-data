@@ -17,6 +17,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -45,7 +46,6 @@ import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
@@ -105,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -535,7 +536,7 @@ end A312005.P11302378161195993059
 /-!
 # A312006: Coordination sequence Gal.4.23.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A312006, the canonical program `A312006.P17186863948088758042` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A312006 has offset 0).
+The programs for A312006, the canonical program `A312006.P17186863948088758042` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A312006 has offset 0).
 
 The definition of A312006 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2609 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -544,7 +545,7 @@ The definition of A312006 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+4x+8x^2+13x^3+17x^4+16x^5+18x^6+16x^7+13x^8+9x^9+4x^10+x^11)/(1-x^4-x^7+x^11))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A312006
@@ -5614,6 +5615,10 @@ namespace A312065
 /-- `A047513(n+1)+A008574(n)-n` -/
 def P10095977307699848991.Spec : Prop :=
   ∀ n, P10095977307699848991.a n = A312065 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10095977307699848991.correct : P10095977307699848991.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A312065] [A312065.P10095977307699848991.a, A312065.P12266081500591104946.a] [A008486, A008486.P11623131867527198563.a, A008574, A008574.P1300280032690682112.a, A047513, A047513.P11792871085229594459.a]
 
 end A312065
 

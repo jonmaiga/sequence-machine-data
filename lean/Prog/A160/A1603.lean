@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -103,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4462,6 +4462,10 @@ namespace A160378
 def P4079762155216413777.Spec : Prop :=
   ∀ n, P4079762155216413777.a n = A160378 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P4079762155216413777.correct : P4079762155216413777.Spec := by
+  sequence_tactic Tactics.keepers_merged [A160378] [A160378.P4079762155216413777.a, A160378.P10733098556939573286.a] []
+
 end A160378
 
 /-! ## A160378.P5792427710406766207
@@ -4663,6 +4667,10 @@ namespace A160378
 /-- `∑[∑[a(n-1)+6]]` -/
 def P4414819247378361108.Spec : Prop :=
   ∀ n, (P4414819247378361108.a n : ℤ) = A160378 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P4414819247378361108.correct : P4414819247378361108.Spec := by
+  sequence_tactic Tactics.keepers_merged [A160378] [A160378.P4414819247378361108.f2, A160378.P4414819247378361108.f1, A160378.P4414819247378361108.a, A160378.P10733098556939573286.a] []
 
 end A160378
 
@@ -4870,6 +4878,10 @@ namespace A160378
 def P3203261816460656118.Spec : Prop :=
   ∀ n, P3203261816460656118.a n = A160378 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P3203261816460656118.correct : P3203261816460656118.Spec := by
+  sequence_tactic Tactics.keepers_merged [A160378] [A160378.P3203261816460656118.a, A160378.P10733098556939573286.a] []
+
 end A160378
 
 /-! ## A160378.P3055986909847286230
@@ -4901,7 +4913,7 @@ end A160378
 /-!
 # A160379: Number of ON cells at n-th stage of three-dimensional version of the cellular automaton A160117 using cubes.
 
-The programs for A160379, the canonical program `A160379.P8320860627486507653` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160379 has offset 0).
+The programs for A160379, the canonical program `A160379.P8320860627486507653` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160379 has offset 0).
 
 The definition of A160379 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4910,7 +4922,7 @@ The definition of A160379 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x+26x^2+5x^3+122x^4+5x^5+98x^6+x^7+18x^8)/(1-x-3x^2+3x^3+3x^4-3x^5-x^6+x^7))`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C027`.
 -/
 
 namespace A160379
@@ -5339,7 +5351,7 @@ end A160380
 /-!
 # A160381: Number of 1's in base-4 representation of n.
 
-The programs for A160381, the canonical program `A160381.P2350057078359442476` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160381 has offset 0).
+The programs for A160381, the canonical program `A160381.P2350057078359442476` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160381 has offset 0).
 
 The definition of A160381 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5348,7 +5360,7 @@ The definition of A160381 is `conjectured`: the Lean definition is a formula tha
 
 `a(floor(n/4))+(C(n+2, 3)^2)%2` with `a(0)=0`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C027`.
 -/
 
 namespace A160381
@@ -6742,7 +6754,7 @@ end A160383
 /-!
 # A160384: Number of nonzero digits in the base-3 representation of n.
 
-The programs for A160384, the canonical program `A160384.P15664302299430304392` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160384 has offset 0).
+The programs for A160384, the canonical program `A160384.P15664302299430304392` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160384 has offset 0).
 
 The definition of A160384 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6751,7 +6763,7 @@ The definition of A160384 is `conjectured`: the Lean definition is a formula tha
 
 `a(floor(n/3))+n²%3` with `a(0)=0`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C027`.
 -/
 
 namespace A160384
@@ -7857,7 +7869,7 @@ end A160390.P8406217426035057995
 /-!
 # A160393: Square root of A003462, rounded up.
 
-The programs for A160393, the canonical program `A160393.P10650134536741932856` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160393 has offset 1).
+The programs for A160393, the canonical program `A160393.P10650134536741932856` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A160393 has offset 1).
 
 The definition of A160393 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7866,7 +7878,7 @@ The definition of A160393 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ceil(sqrt((3^(n+1)-1)/2))`
 
-The canonical program, it is in `Seq.B000.C028`.
+The canonical program, it is in `Seq.B000.C027`.
 -/
 
 namespace A160393

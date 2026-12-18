@@ -22,7 +22,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C040
@@ -37,12 +36,11 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -97,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -555,7 +554,7 @@ end A395023.P12307340487658769772
 /-!
 # A395025: a(n) = n! * [x^n] exp(x-x^2/2)/(1 - x).
 
-The programs for A395025, the canonical program `A395025.P3756625425658122689` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395025 has offset 0).
+The programs for A395025, the canonical program `A395025.P3756625425658122689` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395025 has offset 0).
 
 The definition of A395025 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -564,7 +563,7 @@ The definition of A395025 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n-1)*((n-2)*a(n-3)-2*a(n-2))+(n+1)*a(n-1)` with `a(0)=1, a(1)=2, a(2)=4`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395025
@@ -650,7 +649,7 @@ end A395028.P16134257094110842974
 /-!
 # A395029: Number of {0,1}-labelings of the ladder graph L_n that are unchanged when every vertex updates to the majority of itself and its neighbors, keeping its value on a tie.
 
-The programs for A395029, the canonical program `A395029.P17845111885337283828` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395029 has offset 2).
+The programs for A395029, the canonical program `A395029.P17845111885337283828` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395029 has offset 2).
 
 The definition of A395029 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -712,7 +711,7 @@ end A395029
 
 `3*a(n-1)+a(n-2)-2*a(n-4)` with `a(0)=6, a(1)=22, a(2)=68, a(3)=222`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395029
@@ -770,6 +769,10 @@ namespace A395029
 /-- `A180762(n+2)+A180762(n+2)` -/
 def P5111376103548034223.Spec : Prop :=
   ∀ n, P5111376103548034223.a n = A395029 (n + 2)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5111376103548034223.correct : P5111376103548034223.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A395029] [A395029.P5111376103548034223.a, A395029.P17845111885337283828.a] [A180762, A180762.P14794715841614087808.a]
 
 end A395029
 
@@ -883,7 +886,7 @@ end A395030.P8379956917602042146
 /-!
 # A395031: a(n) = 14*n^3 + 28*n^2 + 12*n + 1.
 
-The programs for A395031, the canonical program `A395031.P6141989788099420546` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395031 has offset 0).
+The programs for A395031, the canonical program `A395031.P6141989788099420546` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395031 has offset 0).
 
 The definition of A395031 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `14*n^3+28*n²+12*n+1` (program `A395031.P6141989788099420546`, by `A395031.P6141989788099420546.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -965,7 +968,7 @@ end A395031
 
 `14*n^3+28*n²+12*n+1`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395031
@@ -3903,7 +3906,7 @@ end A395060.P8833095656188477723
 /-!
 # A395066: Triangle T(n,k), n >= 0, 0 <= k <= n, read by rows, where T(n,k) = [x^k] Product_{j=0..n} (1 + j^4*x).
 
-The programs for A395066, the canonical program `A395066.P3395766505635702142` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395066 has offset 0).
+The programs for A395066, the canonical program `A395066.P3395766505635702142` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395066 has offset 0).
 
 The definition of A395066 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3912,7 +3915,7 @@ The definition of A395066 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+row(n)^4*T(n-1,k-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395066
@@ -4432,7 +4435,7 @@ end A395067.P1889028944354488757
 /-!
 # A395068: a(n) = Sum_{1 <= i < j <= n} ( n!/(i*j) )^4.
 
-The programs for A395068, the canonical program `A395068.P11899098471299221882` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395068 has offset 0).
+The programs for A395068, the canonical program `A395068.P11899098471299221882` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395068 has offset 0).
 
 The definition of A395068 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4441,7 +4444,7 @@ The definition of A395068 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n^4+(n-1)^4)*a(n-1)-(n-1)^8*a(n-2)+(n-2)!^4` with `a(0)=0, a(1)=0`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395068
@@ -4629,7 +4632,7 @@ end A395073.P7119171782032954414
 /-!
 # A395078: a(n) = Sum_{j=0..n} binomial(n, j) * j^(n + j) * (1 - j)^(n - j).
 
-The programs for A395078, the canonical program `A395078.P9459863737539253753` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395078 has offset 0).
+The programs for A395078, the canonical program `A395078.P9459863737539253753` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395078 has offset 0).
 
 The definition of A395078 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A395078.anchor (n : ℕ) : (A395078 n : ℚ) = ∑ k ∈ Finset.range (n + 1), (Nat.choose n k * k ^ (n + k) : ℚ) * (1 - (k : ℤ) : ℚ) ^ ((n : ℤ) - (k : ℤ) : ℤ)` in `Proof.A395.A395078`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4638,7 +4641,7 @@ The definition of A395078 is `verified`: an anchor theorem with a hand-written p
 
 `∑{#}[n, C(n, #)*#^(n+#)*(1-#)^(n-#)]`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395078
@@ -4678,7 +4681,7 @@ end A395078
 /-!
 # A395079: a(n) = Sum_{k=0..n} n^k * binomial(n + 1, k + 1) * binomial(2*n + 2, k) / (n + 1).
 
-The programs for A395079, the canonical program `A395079.P3032032692644192815` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395079 has offset 0).
+The programs for A395079, the canonical program `A395079.P3032032692644192815` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395079 has offset 0).
 
 The definition of A395079 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4687,7 +4690,7 @@ The definition of A395079 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, n^#*C(n+1, #+1)*C(2*n+2, #)/(n+1)]`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395079

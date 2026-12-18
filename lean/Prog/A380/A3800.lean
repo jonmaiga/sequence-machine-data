@@ -12,14 +12,16 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -86,6 +88,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -290,6 +294,10 @@ namespace A380001
 def P2695023889746814615.Spec : Prop :=
   ∀ n, (P2695023889746814615.a n : ℤ) = A380001 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P2695023889746814615.correct : P2695023889746814615.Spec := by
+  sequence_tactic Tactics.keepers_merged [A380001] [A380001.P2695023889746814615.f1, A380001.P2695023889746814615.a, A380001.P16133234715623773460.a] []
+
 end A380001
 
 /-! ## A380001.P10917719474905064493
@@ -338,6 +346,10 @@ namespace A380001
 /-- `∑[A206917(2*n+1)]-A206917(2*n+1)` -/
 def P3061942482658838778.Spec : Prop :=
   ∀ n, P3061942482658838778.a n = A380001 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3061942482658838778.correct : P3061942482658838778.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A380001] [A380001.P3061942482658838778.f1, A380001.P3061942482658838778.a, A380001.P16133234715623773460.a] [A206917, A206917.P8488114071020745405.a]
 
 end A380001
 
@@ -2046,6 +2058,10 @@ namespace A380048
 /-- `sqrt(A007598(n))*A001003(n)` -/
 def P963717744753701868.Spec : Prop :=
   ∀ n, P963717744753701868.a n = (A380048 n : ℝ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P963717744753701868.correct : P963717744753701868.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A380048] [A380048.P963717744753701868.a, A380048.P12805935202259720765.a] [A000045, A000045.P11838749114346432762.a, A001003, A001003.P3652309286495105422.a, A007598, A007598.P12226372241189459830.a, A065096, A065096.P14068809702748564482.f1, A065096.P14068809702748564482.a]
 
 end A380048
 

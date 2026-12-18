@@ -9,16 +9,17 @@ import Seq.B000.C006
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C018
+import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C023
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C034
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
@@ -31,9 +32,10 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C008
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
@@ -69,6 +71,8 @@ import Seq.Opaque.C017
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2516,7 +2520,7 @@ end A240224.P5539622315304704869
 /-!
 # A240226: 4-adic value of 1/n, n >= 1.
 
-The programs for A240226, the canonical program `A240226.P5965855895015904533` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A240226 has offset 1).
+The programs for A240226, the canonical program `A240226.P3884305365434589847` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A240226 has offset 1).
 
 The definition of A240226 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2524,23 +2528,19 @@ The definition of A240226 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A240226.P3884305365434589847
 
 `4^val(2*(n+1), 4)`
+
+The canonical program, it is in `Seq.B000.C038`.
 -/
-
-namespace A240226.P3884305365434589847
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  4 ^ SequenceMachineLib.valuation (2 * (n + 1)) 4
-
-end
-
-end A240226.P3884305365434589847
 
 namespace A240226
 
 /-- `4^val(2*(n+1), 4)` -/
 def P3884305365434589847.Spec : Prop :=
   ∀ n, (P3884305365434589847.a n : ℤ) = A240226 (n + 1)
+
+theorem P3884305365434589847.correct : P3884305365434589847.Spec := by
+  intro n
+  simp only [A240226, Nat.add_sub_cancel]
 
 end A240226
 
@@ -2570,15 +2570,27 @@ end A240226
 /-! ## A240226.P5965855895015904533
 
 `4^A244415(n+1)`
-
-The canonical program, it is in `Seq.B001.C010`.
 -/
+
+namespace A240226.P5965855895015904533
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (4 : ℚ) ^ (A244415 (n + 1) : ℤ)
+
+end
+
+end A240226.P5965855895015904533
 
 namespace A240226
 
 /-- `4^A244415(n+1)` -/
 def P5965855895015904533.Spec : Prop :=
   ∀ n, P5965855895015904533.a n = (A240226 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5965855895015904533.correct : P5965855895015904533.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A240226] [A240226.P5965855895015904533.a, A240226.P3884305365434589847.a] [A244415, A244415.P7443176824636667809.a]
 
 end A240226
 
@@ -5175,6 +5187,10 @@ namespace A240277
 def P5090155507420313337.Spec : Prop :=
   ∀ n, P5090155507420313337.a n = A240277 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5090155507420313337.correct : P5090155507420313337.Spec := by
+  sequence_tactic Tactics.keepers_merged [A240277] [A240277.P5090155507420313337.a, A240277.P4182653147727925551.a] []
+
 end A240277
 
 /-! ## A240277.P11513987540466905770
@@ -5220,6 +5236,10 @@ namespace A240277
 /-- `a(n-1)+a(n-1)-1` -/
 def P1934254535850557779.Spec : Prop :=
   ∀ n, P1934254535850557779.a n = A240277 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P1934254535850557779.correct : P1934254535850557779.Spec := by
+  sequence_tactic Tactics.keepers_merged [A240277] [A240277.P1934254535850557779.a, A240277.P4182653147727925551.a] []
 
 end A240277
 

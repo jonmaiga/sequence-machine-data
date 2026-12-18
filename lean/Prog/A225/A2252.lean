@@ -18,7 +18,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C019
+import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -102,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1118,6 +1119,10 @@ namespace A225215
 /-- `A000196(ceil((n+1)²/3))` -/
 def P4258297714512870954.Spec : Prop :=
   ∀ n, P4258297714512870954.a n = A225215 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4258297714512870954.correct : P4258297714512870954.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225215] [A225215.P4258297714512870954.a, A225215.P7608455331556747072.a] [A000196, A000196.P15434771586934192083.a, A008810, A008810.P16680249432660166697.a]
 
 end A225215
 
@@ -3332,6 +3337,10 @@ namespace A225232
 /-- `A176889(n+1)+1+n` -/
 def P2505617663929844180.Spec : Prop :=
   ∀ n, P2505617663929844180.a n = A225232 (n + 3)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2505617663929844180.correct : P2505617663929844180.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225232] [A225232.P2505617663929844180.a, A225232.P13032425765134366567.a] [A176889, A176889.P17884928917906532163.a]
 
 end A225232
 

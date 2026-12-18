@@ -26,7 +26,7 @@ import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C038
@@ -46,7 +46,6 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C015
 import Seq.B002.C000
@@ -106,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5785,7 +5785,7 @@ end A324847
 /-!
 # A324848: Number of prime indices of n (counted with multiplicity) that divide n.
 
-The programs for A324848, the canonical program `A324848.P15119566397967557698` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324848 has offset 1).
+The programs for A324848, the canonical program `A324848.P15119566397967557698` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324848 has offset 1).
 
 The definition of A324848 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5794,7 +5794,7 @@ The definition of A324848 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[n+1, val(n+1, A000040(#))]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324848
@@ -5997,6 +5997,10 @@ namespace A324849
 /-- `eq[A000035(n), A324852(n+1)]+1` -/
 def P15144328649828898755.Spec : Prop :=
   ∀ n, (P15144328649828898755.a n : ℤ) = A324849 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15144328649828898755.correct : P15144328649828898755.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A324849] [A324849.P15144328649828898755.f1, A324849.P15144328649828898755.f2, A324849.P15144328649828898755.a, A324849.P3412447664398633879.f1, A324849.P3412447664398633879.f2, A324849.P3412447664398633879.a] [A000035, A000035.P2023072528413494694.a, A324852, A324852.P9108547436775433016.f1, A324852.P9108547436775433016.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A019431, A019431.P14463002170413750271.a]
 
 end A324849
 
@@ -6472,7 +6476,7 @@ end A324851
 /-!
 # A324852: Number of distinct prime indices of n that divide n.
 
-The programs for A324852, the canonical program `A324852.P9108547436775433016` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324852 has offset 1).
+The programs for A324852, the canonical program `A324852.P9108547436775433016` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324852 has offset 1).
 
 The definition of A324852 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6507,7 +6511,7 @@ end A324852
 
 `∑{d}[n+1, A019431(val((n+1)², A000040(#)))]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324852
@@ -11057,6 +11061,10 @@ namespace A324887
 def P10213735384879385884.Spec : Prop :=
   ∀ n, P10213735384879385884.a n = A324887 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10213735384879385884.correct : P10213735384879385884.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A324887] [A324887.P10213735384879385884.a, A324887.P11562373267987864686.a] [A108951, A108951.P1294613322156543690.a, A276086, A276086.P2628529171982043184.a, A324580, A324580.P17318709098576135534.a, A002110, A002110.P13704446489392701398.a, A053669, A053669.P10326959857469451860.f1, A053669.P10326959857469451860.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A276084, A276084.P15799807898370521007.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, A257993, A257993.P18260690725132556195.a, A158611, A158611.P9275629407611603775.a]
+
 end A324887
 
 /-! ## A324887.P11562373267987864686
@@ -12973,31 +12981,27 @@ end A324896
 /-!
 # A324899: Odd numbers k for which sigma(k) == 3 (mod 4).
 
-The programs for A324899, the canonical program `A324899.P2367865667595697050` is in `Seq.B005.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324899 has offset 1).
+The programs for A324899, the canonical program `A324899.P354366981883759298` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324899 has offset 1).
 
-The definition of A324899 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8133 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A324899 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A324909, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A324899.P354366981883759298
 
 `A324909(n+1)²`
+
+The canonical program, it is in `Seq.B006.C001`.
 -/
-
-namespace A324899.P354366981883759298
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A324909 (n + 1) ^ 2
-
-end
-
-end A324899.P354366981883759298
 
 namespace A324899
 
 /-- `A324909(n+1)²` -/
 def P354366981883759298.Spec : Prop :=
   ∀ n, P354366981883759298.a n = A324899 (n + 1)
+
+theorem P354366981883759298.correct : P354366981883759298.Spec := by
+  intro n
+  simp only [A324899, Nat.add_sub_cancel]
 
 end A324899
 
@@ -13082,19 +13086,29 @@ end A324899
 /-! ## A324899.P2367865667595697050
 
 `lt[1, A353493(2*n)]²`
-
-The canonical program, it is in `Seq.B005.C002`.
 -/
+
+namespace A324899.P2367865667595697050
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  1
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A353493 (2 * n)
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n ^ 2
+
+end
+
+end A324899.P2367865667595697050
 
 namespace A324899
 
 /-- `lt[1, A353493(2*n)]²` -/
 def P2367865667595697050.Spec : Prop :=
   ∀ n, (P2367865667595697050.a n : ℤ) = A324899 (n + 1)
-
-theorem P2367865667595697050.correct : P2367865667595697050.Spec := by
-  intro n
-  simp only [A324899, Nat.add_sub_cancel]
 
 end A324899
 

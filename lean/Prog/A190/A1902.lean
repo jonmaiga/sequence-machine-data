@@ -13,6 +13,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -20,6 +21,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -108,6 +110,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -544,6 +547,10 @@ namespace A190202
 /-- `comp[A023443(A190203(n+1))]+1` -/
 def P1980163182699055089.Spec : Prop :=
   ∀ n, (P1980163182699055089.a n : ℤ) = A190202 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1980163182699055089.correct : P1980163182699055089.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A190202] [A190202.P1980163182699055089.f1, A190202.P1980163182699055089.a, A190202.P8985057141276123938.f1, A190202.P8985057141276123938.a] [A023443, A023443.P2966051066474347068.a, A190203, A190203.P3849032461770587830.f1, A190203.P3849032461770587830.f2, A190203.P3849032461770587830.a, A190201, A190201.P16507379410754093333.a]
 
 end A190202
 

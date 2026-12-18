@@ -14,12 +14,10 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -99,6 +97,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6184,7 +6183,7 @@ end A342665.P2516633001568962217
 /-!
 # A342666: a(n) = A336466(A156552(n)).
 
-The programs for A342666, the canonical program `A342666.P2794440531727793622` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342666 has offset 2).
+The programs for A342666, the canonical program `A342666.P2794440531727793622` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342666 has offset 2).
 
 The definition of A342666 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A336466, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -6216,7 +6215,7 @@ end A342666
 
 `A336466(A156552(n+2))`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A342666
@@ -6280,7 +6279,7 @@ end A342666
 /-!
 # A342667: Largest prime in the numerator of ratio A341528(n)/A341529(n) (when presented in its lowest terms).
 
-The programs for A342667, the canonical program `A342667.P311384965998967573` is in `Seq.B006.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342667 has offset 1).
+The programs for A342667, the canonical program `A342667.P311384965998967573` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A342667 has offset 1).
 
 The definition of A342667 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6312,7 +6311,7 @@ end A342667
 
 `A006530(A342664(A003961(n+1)))`
 
-The canonical program, it is in `Seq.B006.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A342667
@@ -7203,6 +7202,10 @@ namespace A342671
 def P6631484908114606155.Spec : Prop :=
   ∀ n, (P6631484908114606155.a n : ℤ) = A342671 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6631484908114606155.correct : P6631484908114606155.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A342671] [A342671.P6631484908114606155.a, A342671.P9094584972548148984.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A286385, A286385.P7583078268767377745.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
+
 end A342671
 
 /-! ## A342671.P490542063822757648
@@ -7590,6 +7593,10 @@ namespace A342672
 /-- `lcm(∑{d}[n+1, #], A003961(n+1))` -/
 def P17712696508607983109.Spec : Prop :=
   ∀ n, (P17712696508607983109.a n : ℤ) = A342672 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17712696508607983109.correct : P17712696508607983109.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A342672] [A342672.P17712696508607983109.f1, A342672.P17712696508607983109.a, A342672.P15066052163271616691.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003961, A003961.P682539252440638896.f1, A003961.P682539252440638896.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
 
 end A342672
 

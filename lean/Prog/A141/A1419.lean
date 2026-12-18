@@ -33,12 +33,12 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C043
+import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
@@ -73,6 +73,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -608,7 +609,7 @@ end A141905
 /-!
 # A141906: Triangle t(n,m) = (n*m)!/(m!^n) read by rows, 0<=m<=n.
 
-The programs for A141906, the canonical program `A141906.P4865742585058893762` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141906 has offset 0).
+The programs for A141906, the canonical program `A141906.P4865742585058893762` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141906 has offset 0).
 
 The definition of A141906 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -617,7 +618,7 @@ The definition of A141906 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(row(n)*col(n))!/col(n)!^row(n)`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141906
@@ -1076,7 +1077,7 @@ end A141908.P11837066321066750650
 /-!
 # A141909: Primes congruent to 4 mod 23.
 
-The programs for A141909, the canonical program `A141909.P13650298499783670270` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141909 has offset 1).
+The programs for A141909, the canonical program `A141909.P13650298499783670270` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141909 has offset 1).
 
 The definition of A141909 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141909.anchor (n : ℕ) (hn : 1 ≤ n) : A141909 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 4) (n - 1) : ℤ)` in `Proof.A141.A141909`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1085,7 +1086,7 @@ The definition of A141909 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n+4]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141909
@@ -1349,7 +1350,7 @@ end A141909
 /-!
 # A141910: Primes congruent to 6 mod 23.
 
-The programs for A141910, the canonical program `A141910.P16755912875914425086` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141910 has offset 1).
+The programs for A141910, the canonical program `A141910.P16755912875914425086` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141910 has offset 1).
 
 The definition of A141910 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141910.anchor (n : ℕ) (hn : 1 ≤ n) : A141910 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 6) (n - 1) : ℤ)` in `Proof.A141.A141910`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1358,7 +1359,7 @@ The definition of A141910 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n+6]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141910
@@ -1622,7 +1623,7 @@ end A141910
 /-!
 # A141911: Primes congruent to 7 mod 23.
 
-The programs for A141911, the canonical program `A141911.P17598538728419590406` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141911 has offset 1).
+The programs for A141911, the canonical program `A141911.P17598538728419590406` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141911 has offset 1).
 
 The definition of A141911 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141911.anchor (n : ℕ) (hn : 1 ≤ n) : A141911 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 7) (n - 1) : ℤ)` in `Proof.A141.A141911`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1631,7 +1632,7 @@ The definition of A141911 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n+7]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141911
@@ -2049,7 +2050,7 @@ end A141911
 /-!
 # A141912: Primes congruent to 8 mod 23.
 
-The programs for A141912, the canonical program `A141912.P8202784763525436486` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141912 has offset 1).
+The programs for A141912, the canonical program `A141912.P8202784763525436486` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141912 has offset 1).
 
 The definition of A141912 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141912.anchor (n : ℕ) (hn : 1 ≤ n) : A141912 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 8) (n - 1) : ℤ)` in `Proof.A141.A141912`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2058,7 +2059,7 @@ The definition of A141912 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n+8]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141912
@@ -2322,7 +2323,7 @@ end A141912
 /-!
 # A141913: Primes congruent to 9 mod 23.
 
-The programs for A141913, the canonical program `A141913.P700375491561002954` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141913 has offset 1).
+The programs for A141913, the canonical program `A141913.P700375491561002954` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141913 has offset 1).
 
 The definition of A141913 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141913.anchor (n : ℕ) (hn : 1 ≤ n) : A141913 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 9) (n - 1) : ℤ)` in `Proof.A141.A141913`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2331,7 +2332,7 @@ The definition of A141913 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n+9]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141913
@@ -2491,7 +2492,7 @@ end A141913
 /-!
 # A141914: Primes congruent to 10 mod 23.
 
-The programs for A141914, the canonical program `A141914.P17407399612554836615` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141914 has offset 1).
+The programs for A141914, the canonical program `A141914.P17407399612554836615` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141914 has offset 1).
 
 The definition of A141914 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141914.anchor (n : ℕ) (hn : 1 ≤ n) : A141914 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 10) (n - 1) : ℤ)` in `Proof.A141.A141914`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2500,7 +2501,7 @@ The definition of A141914 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n+10]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141914
@@ -2604,7 +2605,7 @@ end A141914
 /-!
 # A141915: Primes congruent to 11 mod 23.
 
-The programs for A141915, the canonical program `A141915.P9236449187066739002` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141915 has offset 1).
+The programs for A141915, the canonical program `A141915.P9236449187066739002` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141915 has offset 1).
 
 The definition of A141915 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141915.anchor (n : ℕ) (hn : 1 ≤ n) : A141915 n = (Nat.nth (fun p => p.Prime ∧ p % 23 ∈ ({11} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A141.A141915`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2613,7 +2614,7 @@ The definition of A141915 is `verified`: an anchor theorem with a hand-written p
 
 `p?[a(n-1)+23]` with `a(0)=11`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141915
@@ -2854,7 +2855,7 @@ end A141915
 /-!
 # A141916: Primes congruent to 12 mod 23.
 
-The programs for A141916, the canonical program `A141916.P14493093726270992137` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141916 has offset 1).
+The programs for A141916, the canonical program `A141916.P14493093726270992137` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141916 has offset 1).
 
 The definition of A141916 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141916.anchor (n : ℕ) (hn : 1 ≤ n) : A141916 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 12) (n - 1) : ℤ)` in `Proof.A141.A141916`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2863,7 +2864,7 @@ The definition of A141916 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-11]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141916
@@ -2959,7 +2960,7 @@ end A141916
 /-!
 # A141917: Primes congruent to 13 mod 23.
 
-The programs for A141917, the canonical program `A141917.P16896383629659116904` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141917 has offset 1).
+The programs for A141917, the canonical program `A141917.P16896383629659116904` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141917 has offset 1).
 
 The definition of A141917 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141917.anchor (n : ℕ) (hn : 1 ≤ n) : A141917 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 13) (n - 1) : ℤ)` in `Proof.A141.A141917`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2968,7 +2969,7 @@ The definition of A141917 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-10]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141917
@@ -3314,7 +3315,7 @@ end A141917
 /-!
 # A141918: Primes congruent to 14 mod 23.
 
-The programs for A141918, the canonical program `A141918.P6197340914735044769` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141918 has offset 1).
+The programs for A141918, the canonical program `A141918.P6197340914735044769` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141918 has offset 1).
 
 The definition of A141918 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141918.anchor (n : ℕ) (hn : 1 ≤ n) : A141918 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 14) (n - 1) : ℤ)` in `Proof.A141.A141918`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3323,7 +3324,7 @@ The definition of A141918 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-9]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141918
@@ -3505,7 +3506,7 @@ end A141918
 /-!
 # A141919: Primes congruent to 15 mod 23.
 
-The programs for A141919, the canonical program `A141919.P13315905829934009233` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141919 has offset 1).
+The programs for A141919, the canonical program `A141919.P13315905829934009233` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141919 has offset 1).
 
 The definition of A141919 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141919.anchor (n : ℕ) (hn : 1 ≤ n) : A141919 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 15) (n - 1) : ℤ)` in `Proof.A141.A141919`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3514,7 +3515,7 @@ The definition of A141919 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-8]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141919
@@ -3770,7 +3771,7 @@ end A141919
 /-!
 # A141920: Primes congruent to 16 mod 23.
 
-The programs for A141920, the canonical program `A141920.P15783077897538202799` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141920 has offset 1).
+The programs for A141920, the canonical program `A141920.P15783077897538202799` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141920 has offset 1).
 
 The definition of A141920 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141920.anchor (n : ℕ) (hn : 1 ≤ n) : A141920 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 16) (n - 1) : ℤ)` in `Proof.A141.A141920`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3779,7 +3780,7 @@ The definition of A141920 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-7]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141920
@@ -3939,7 +3940,7 @@ end A141920
 /-!
 # A141921: Primes congruent to 17 mod 23.
 
-The programs for A141921, the canonical program `A141921.P17964433269071327918` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141921 has offset 1).
+The programs for A141921, the canonical program `A141921.P17964433269071327918` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141921 has offset 1).
 
 The definition of A141921 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141921.anchor (n : ℕ) (hn : 1 ≤ n) : A141921 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 17) (n - 1) : ℤ)` in `Proof.A141.A141921`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3948,7 +3949,7 @@ The definition of A141921 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-6]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141921
@@ -4257,7 +4258,7 @@ end A141921
 /-!
 # A141922: Primes congruent to 18 mod 23.
 
-The programs for A141922, the canonical program `A141922.P16515618779268983969` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141922 has offset 1).
+The programs for A141922, the canonical program `A141922.P16515618779268983969` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141922 has offset 1).
 
 The definition of A141922 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141922.anchor (n : ℕ) (hn : 1 ≤ n) : A141922 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 18) (n - 1) : ℤ)` in `Proof.A141.A141922`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4266,7 +4267,7 @@ The definition of A141922 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-5]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141922
@@ -4552,7 +4553,7 @@ end A141922
 /-!
 # A141923: Primes congruent to 19 mod 23.
 
-The programs for A141923, the canonical program `A141923.P5867154082732899307` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141923 has offset 1).
+The programs for A141923, the canonical program `A141923.P5867154082732899307` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141923 has offset 1).
 
 The definition of A141923 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141923.anchor (n : ℕ) (hn : 1 ≤ n) : A141923 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 19) (n - 1) : ℤ)` in `Proof.A141.A141923`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4561,7 +4562,7 @@ The definition of A141923 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-4]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141923
@@ -4875,7 +4876,7 @@ end A141923
 /-!
 # A141924: Primes congruent to 20 mod 23.
 
-The programs for A141924, the canonical program `A141924.P15423694719666383040` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141924 has offset 1).
+The programs for A141924, the canonical program `A141924.P15423694719666383040` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141924 has offset 1).
 
 The definition of A141924 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141924.anchor (n : ℕ) (hn : 1 ≤ n) : A141924 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 20) (n - 1) : ℤ)` in `Proof.A141.A141924`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4884,7 +4885,7 @@ The definition of A141924 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-3]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141924
@@ -5062,7 +5063,7 @@ end A141924
 /-!
 # A141925: Primes congruent to 21 mod 23.
 
-The programs for A141925, the canonical program `A141925.P17128245883167051271` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141925 has offset 1).
+The programs for A141925, the canonical program `A141925.P17128245883167051271` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141925 has offset 1).
 
 The definition of A141925 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141925.anchor (n : ℕ) (hn : 1 ≤ n) : A141925 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 21) (n - 1) : ℤ)` in `Proof.A141.A141925`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5071,7 +5072,7 @@ The definition of A141925 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-2]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141925
@@ -5287,7 +5288,7 @@ end A141925
 /-!
 # A141926: Primes congruent to 22 mod 23.
 
-The programs for A141926, the canonical program `A141926.P3370032026993647329` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141926 has offset 1).
+The programs for A141926, the canonical program `A141926.P3370032026993647329` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141926 has offset 1).
 
 The definition of A141926 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141926.anchor (n : ℕ) (hn : 1 ≤ n) : A141926 n = (Nat.nth (fun p => p.Prime ∧ p % 23 = 22) (n - 1) : ℤ)` in `Proof.A141.A141926`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5296,7 +5297,7 @@ The definition of A141926 is `verified`: an anchor theorem with a hand-written p
 
 `p?[23*n-1]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141926
@@ -5752,7 +5753,7 @@ end A141926
 /-!
 # A141927: Primes congruent to 1 mod 25.
 
-The programs for A141927, the canonical program `A141927.P3277347252701814424` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141927 has offset 1).
+The programs for A141927, the canonical program `A141927.P3277347252701814424` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141927 has offset 1).
 
 The definition of A141927 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141927.anchor (n : ℕ) (hn : 1 ≤ n) : A141927 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 1) (n - 1) : ℤ)` in `Proof.A141.A141927`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5787,7 +5788,7 @@ end A141927
 
 `p?[25*n+1]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141927
@@ -7387,7 +7388,7 @@ end A141930
 /-!
 # A141931: Primes congruent to 6 mod 25.
 
-The programs for A141931, the canonical program `A141931.P8261575237751622424` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141931 has offset 1).
+The programs for A141931, the canonical program `A141931.P8261575237751622424` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141931 has offset 1).
 
 The definition of A141931 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141931.anchor (n : ℕ) (hn : 1 ≤ n) : A141931 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 6) (n - 1) : ℤ)` in `Proof.A141.A141931`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -7396,7 +7397,7 @@ The definition of A141931 is `verified`: an anchor theorem with a hand-written p
 
 `p?[25*n+6]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141931
@@ -7908,7 +7909,7 @@ end A141931
 /-!
 # A141932: Primes congruent to 7 mod 25.
 
-The programs for A141932, the canonical program `A141932.P17786084984330798446` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141932 has offset 1).
+The programs for A141932, the canonical program `A141932.P17786084984330798446` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141932 has offset 1).
 
 The definition of A141932 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141932.anchor (n : ℕ) (hn : 1 ≤ n) : A141932 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 7) (n - 1) : ℤ)` in `Proof.A141.A141932`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -7917,7 +7918,7 @@ The definition of A141932 is `verified`: an anchor theorem with a hand-written p
 
 `p?[25*n+7]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141932
@@ -8505,7 +8506,7 @@ end A141932
 /-!
 # A141933: Primes congruent to 8 mod 25.
 
-The programs for A141933, the canonical program `A141933.P8683045149919439079` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141933 has offset 1).
+The programs for A141933, the canonical program `A141933.P8683045149919439079` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141933 has offset 1).
 
 The definition of A141933 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141933.anchor (n : ℕ) (hn : 1 ≤ n) : A141933 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 8) (n - 1) : ℤ)` in `Proof.A141.A141933`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8514,7 +8515,7 @@ The definition of A141933 is `verified`: an anchor theorem with a hand-written p
 
 `p?[25*n+8]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141933
@@ -10093,7 +10094,7 @@ end A141935
 /-!
 # A141936: Primes congruent to 12 mod 25.
 
-The programs for A141936, the canonical program `A141936.P15384463065993104786` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141936 has offset 1).
+The programs for A141936, the canonical program `A141936.P15384463065993104786` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141936 has offset 1).
 
 The definition of A141936 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141936.anchor (n : ℕ) (hn : 1 ≤ n) : A141936 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 12) (n - 1) : ℤ)` in `Proof.A141.A141936`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10102,7 +10103,7 @@ The definition of A141936 is `verified`: an anchor theorem with a hand-written p
 
 `p?[5*5*n+12]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141936
@@ -10601,7 +10602,7 @@ end A141936
 /-!
 # A141937: Primes congruent to 13 mod 25.
 
-The programs for A141937, the canonical program `A141937.P14001958662391153384` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141937 has offset 1).
+The programs for A141937, the canonical program `A141937.P14001958662391153384` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141937 has offset 1).
 
 The definition of A141937 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141937.anchor (n : ℕ) (hn : 1 ≤ n) : A141937 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 13) (n - 1) : ℤ)` in `Proof.A141.A141937`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10610,7 +10611,7 @@ The definition of A141937 is `verified`: an anchor theorem with a hand-written p
 
 `p?[5*5*n-12]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141937
@@ -11664,7 +11665,7 @@ end A141938
 /-!
 # A141939: Primes congruent to 16 mod 25.
 
-The programs for A141939, the canonical program `A141939.P16283272955693447126` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141939 has offset 1).
+The programs for A141939, the canonical program `A141939.P16283272955693447126` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141939 has offset 1).
 
 The definition of A141939 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141939.anchor (n : ℕ) (hn : 1 ≤ n) : A141939 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 16) (n - 1) : ℤ)` in `Proof.A141.A141939`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -11673,7 +11674,7 @@ The definition of A141939 is `verified`: an anchor theorem with a hand-written p
 
 `p?[50*n-9]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141939
@@ -12830,7 +12831,7 @@ end A141940
 /-!
 # A141941: Primes congruent to 18 mod 25.
 
-The programs for A141941, the canonical program `A141941.P8398962657768228484` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141941 has offset 1).
+The programs for A141941, the canonical program `A141941.P8398962657768228484` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141941 has offset 1).
 
 The definition of A141941 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141941.anchor (n : ℕ) (hn : 1 ≤ n) : A141941 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 18) (n - 1) : ℤ)` in `Proof.A141.A141941`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -12839,7 +12840,7 @@ The definition of A141941 is `verified`: an anchor theorem with a hand-written p
 
 `p?[5*5*n-7]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141941
@@ -13427,7 +13428,7 @@ end A141941
 /-!
 # A141942: Primes congruent to 19 mod 25.
 
-The programs for A141942, the canonical program `A141942.P10623980614628892939` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141942 has offset 1).
+The programs for A141942, the canonical program `A141942.P10623980614628892939` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141942 has offset 1).
 
 The definition of A141942 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141942.anchor (n : ℕ) (hn : 1 ≤ n) : A141942 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 19) (n - 1) : ℤ)` in `Proof.A141.A141942`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -13436,7 +13437,7 @@ The definition of A141942 is `verified`: an anchor theorem with a hand-written p
 
 `p?[25*n-6]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141942
@@ -15254,7 +15255,7 @@ end A141945
 /-!
 # A141946: Primes congruent to 24 mod 25.
 
-The programs for A141946, the canonical program `A141946.P10794365736569721315` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141946 has offset 1).
+The programs for A141946, the canonical program `A141946.P10794365736569721315` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141946 has offset 1).
 
 The definition of A141946 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141946.anchor (n : ℕ) (hn : 1 ≤ n) : A141946 n = (Nat.nth (fun p => p.Prime ∧ p % 25 = 24) (n - 1) : ℤ)` in `Proof.A141.A141946`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -15263,7 +15264,7 @@ The definition of A141946 is `verified`: an anchor theorem with a hand-written p
 
 `p?[25*n-1]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141946
@@ -15847,7 +15848,7 @@ end A141946
 /-!
 # A141948: Primes congruent to 1 mod 27.
 
-The programs for A141948, the canonical program `A141948.P14091508666294411149` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141948 has offset 1).
+The programs for A141948, the canonical program `A141948.P14091508666294411149` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141948 has offset 1).
 
 The definition of A141948 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141948.anchor (n : ℕ) (hn : 1 ≤ n) : A141948 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 1) (n - 1) : ℤ)` in `Proof.A141.A141948`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -15856,7 +15857,7 @@ The definition of A141948 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n+1]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141948
@@ -16866,7 +16867,7 @@ end A141949.P937155986142998163
 /-!
 # A141950: Primes congruent to 4 mod 27.
 
-The programs for A141950, the canonical program `A141950.P12713975679317067339` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141950 has offset 1).
+The programs for A141950, the canonical program `A141950.P12713975679317067339` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141950 has offset 1).
 
 The definition of A141950 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141950.anchor (n : ℕ) (hn : 1 ≤ n) : A141950 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 4) (n - 1) : ℤ)` in `Proof.A141.A141950`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -16875,7 +16876,7 @@ The definition of A141950 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n+4]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141950
@@ -17427,7 +17428,7 @@ end A141950
 /-!
 # A141951: Primes congruent to 5 mod 27.
 
-The programs for A141951, the canonical program `A141951.P2426421903688238257` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141951 has offset 1).
+The programs for A141951, the canonical program `A141951.P2426421903688238257` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141951 has offset 1).
 
 The definition of A141951 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141951.anchor (n : ℕ) (hn : 1 ≤ n) : A141951 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 5) (n - 1) : ℤ)` in `Proof.A141.A141951`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -17436,7 +17437,7 @@ The definition of A141951 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n+5]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141951
@@ -17964,7 +17965,7 @@ end A141951
 /-!
 # A141952: Primes congruent to 7 mod 27.
 
-The programs for A141952, the canonical program `A141952.P6438771373754275122` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141952 has offset 1).
+The programs for A141952, the canonical program `A141952.P6438771373754275122` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141952 has offset 1).
 
 The definition of A141952 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141952.anchor (n : ℕ) (hn : 1 ≤ n) : A141952 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 7) (n - 1) : ℤ)` in `Proof.A141.A141952`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -17973,7 +17974,7 @@ The definition of A141952 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n+7]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141952
@@ -18513,7 +18514,7 @@ end A141952
 /-!
 # A141953: Primes congruent to 8 mod 27.
 
-The programs for A141953, the canonical program `A141953.P1594386319472158232` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141953 has offset 1).
+The programs for A141953, the canonical program `A141953.P1594386319472158232` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141953 has offset 1).
 
 The definition of A141953 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141953.anchor (n : ℕ) (hn : 1 ≤ n) : A141953 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 8) (n - 1) : ℤ)` in `Proof.A141.A141953`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -18522,7 +18523,7 @@ The definition of A141953 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n+8]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141953
@@ -18894,7 +18895,7 @@ end A141953
 /-!
 # A141954: Primes congruent to 10 mod 27.
 
-The programs for A141954, the canonical program `A141954.P18220534221732778019` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141954 has offset 1).
+The programs for A141954, the canonical program `A141954.P18220534221732778019` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141954 has offset 1).
 
 The definition of A141954 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141954.anchor (n : ℕ) (hn : 1 ≤ n) : A141954 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 10) (n - 1) : ℤ)` in `Proof.A141.A141954`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -18903,7 +18904,7 @@ The definition of A141954 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n+10]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141954
@@ -19328,7 +19329,7 @@ end A141954
 /-!
 # A141955: Primes congruent to 11 mod 27.
 
-The programs for A141955, the canonical program `A141955.P16226930735419179402` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141955 has offset 1).
+The programs for A141955, the canonical program `A141955.P16226930735419179402` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141955 has offset 1).
 
 The definition of A141955 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141955.anchor (n : ℕ) (hn : 1 ≤ n) : A141955 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 11) (n - 1) : ℤ)` in `Proof.A141.A141955`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -19337,7 +19338,7 @@ The definition of A141955 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n+11]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141955
@@ -19905,7 +19906,7 @@ end A141955
 /-!
 # A141956: Primes congruent to 13 mod 27.
 
-The programs for A141956, the canonical program `A141956.P2481953049988150767` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141956 has offset 1).
+The programs for A141956, the canonical program `A141956.P2481953049988150767` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141956 has offset 1).
 
 The definition of A141956 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141956.anchor (n : ℕ) (hn : 1 ≤ n) : A141956 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 13) (n - 1) : ℤ)` in `Proof.A141.A141956`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -19914,7 +19915,7 @@ The definition of A141956 is `verified`: an anchor theorem with a hand-written p
 
 `p?[3*9*n+13]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141956
@@ -20470,7 +20471,7 @@ end A141956
 /-!
 # A141957: Primes congruent to 14 mod 27.
 
-The programs for A141957, the canonical program `A141957.P12027767071780574500` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141957 has offset 1).
+The programs for A141957, the canonical program `A141957.P12027767071780574500` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141957 has offset 1).
 
 The definition of A141957 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141957.anchor (n : ℕ) (hn : 1 ≤ n) : A141957 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 14) (n - 1) : ℤ)` in `Proof.A141.A141957`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -20479,7 +20480,7 @@ The definition of A141957 is `verified`: an anchor theorem with a hand-written p
 
 `p?[3*9*n-13]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141957
@@ -21067,7 +21068,7 @@ end A141957
 /-!
 # A141958: Primes congruent to 16 mod 27.
 
-The programs for A141958, the canonical program `A141958.P4946978575266648834` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141958 has offset 1).
+The programs for A141958, the canonical program `A141958.P4946978575266648834` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141958 has offset 1).
 
 The definition of A141958 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141958.anchor (n : ℕ) (hn : 1 ≤ n) : A141958 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 16) (n - 1) : ℤ)` in `Proof.A141.A141958`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -21076,7 +21077,7 @@ The definition of A141958 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n-11]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141958
@@ -21623,7 +21624,7 @@ end A141958
 /-!
 # A141959: Primes congruent to 17 mod 27.
 
-The programs for A141959, the canonical program `A141959.P10885151236091760451` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141959 has offset 1).
+The programs for A141959, the canonical program `A141959.P10885151236091760451` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141959 has offset 1).
 
 The definition of A141959 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141959.anchor (n : ℕ) (hn : 1 ≤ n) : A141959 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 17) (n - 1) : ℤ)` in `Proof.A141.A141959`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -21632,7 +21633,7 @@ The definition of A141959 is `verified`: an anchor theorem with a hand-written p
 
 `p?[3*9*n-10]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141959
@@ -22164,7 +22165,7 @@ end A141959
 /-!
 # A141960: Primes congruent to 19 mod 27.
 
-The programs for A141960, the canonical program `A141960.P4162467210023989627` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141960 has offset 1).
+The programs for A141960, the canonical program `A141960.P4162467210023989627` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141960 has offset 1).
 
 The definition of A141960 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141960.anchor (n : ℕ) (hn : 1 ≤ n) : A141960 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 19) (n - 1) : ℤ)` in `Proof.A141.A141960`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -22173,7 +22174,7 @@ The definition of A141960 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n-8]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141960
@@ -22535,7 +22536,7 @@ end A141960
 /-!
 # A141961: Primes congruent to 20 mod 27.
 
-The programs for A141961, the canonical program `A141961.P17627897798866787358` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141961 has offset 1).
+The programs for A141961, the canonical program `A141961.P17627897798866787358` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141961 has offset 1).
 
 The definition of A141961 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141961.anchor (n : ℕ) (hn : 1 ≤ n) : A141961 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 20) (n - 1) : ℤ)` in `Proof.A141.A141961`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -22544,7 +22545,7 @@ The definition of A141961 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n-7]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141961
@@ -23000,7 +23001,7 @@ end A141961
 /-!
 # A141962: Primes congruent to 22 mod 27.
 
-The programs for A141962, the canonical program `A141962.P10272407572504658729` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141962 has offset 1).
+The programs for A141962, the canonical program `A141962.P10272407572504658729` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141962 has offset 1).
 
 The definition of A141962 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141962.anchor (n : ℕ) (hn : 1 ≤ n) : A141962 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 22) (n - 1) : ℤ)` in `Proof.A141.A141962`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -23009,7 +23010,7 @@ The definition of A141962 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n-5]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141962
@@ -23529,7 +23530,7 @@ end A141962
 /-!
 # A141963: Primes congruent to 23 mod 27.
 
-The programs for A141963, the canonical program `A141963.P16602494174771806076` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141963 has offset 1).
+The programs for A141963, the canonical program `A141963.P16602494174771806076` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141963 has offset 1).
 
 The definition of A141963 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141963.anchor (n : ℕ) (hn : 1 ≤ n) : A141963 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 23) (n - 1) : ℤ)` in `Proof.A141.A141963`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -23538,7 +23539,7 @@ The definition of A141963 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n-4]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141963
@@ -24086,7 +24087,7 @@ end A141963
 /-!
 # A141964: Primes congruent to 25 mod 27.
 
-The programs for A141964, the canonical program `A141964.P13218050565630564501` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141964 has offset 1).
+The programs for A141964, the canonical program `A141964.P13218050565630564501` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141964 has offset 1).
 
 The definition of A141964 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141964.anchor (n : ℕ) (hn : 1 ≤ n) : A141964 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 25) (n - 1) : ℤ)` in `Proof.A141.A141964`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -24095,7 +24096,7 @@ The definition of A141964 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n-2]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141964
@@ -24585,7 +24586,7 @@ end A141964
 /-!
 # A141965: Primes congruent to 26 mod 27.
 
-The programs for A141965, the canonical program `A141965.P1717643765959104100` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141965 has offset 1).
+The programs for A141965, the canonical program `A141965.P1717643765959104100` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141965 has offset 1).
 
 The definition of A141965 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141965.anchor (n : ℕ) (hn : 1 ≤ n) : A141965 n = (Nat.nth (fun p => p.Prime ∧ p % 27 = 26) (n - 1) : ℤ)` in `Proof.A141.A141965`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -24594,7 +24595,7 @@ The definition of A141965 is `verified`: an anchor theorem with a hand-written p
 
 `p?[27*n-1]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141965
@@ -26324,7 +26325,7 @@ end A141967
 /-!
 # A141968: Primes congruent to 9 mod 28.
 
-The programs for A141968, the canonical program `A141968.P7913412016418299999` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141968 has offset 1).
+The programs for A141968, the canonical program `A141968.P7913412016418299999` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141968 has offset 1).
 
 The definition of A141968 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141968.anchor (n : ℕ) (hn : 1 ≤ n) : A141968 n = (Nat.nth (fun p => p.Prime ∧ p % 28 = 9) (n - 1) : ℤ)` in `Proof.A141.A141968`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -26363,7 +26364,7 @@ end A141968
 
 `p?[28*n+9]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141968
@@ -26921,7 +26922,7 @@ end A141968
 /-!
 # A141969: Primes congruent to 11 mod 28.
 
-The programs for A141969, the canonical program `A141969.P10803076773587650740` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141969 has offset 1).
+The programs for A141969, the canonical program `A141969.P10803076773587650740` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141969 has offset 1).
 
 The definition of A141969 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141969.anchor (n : ℕ) (hn : 1 ≤ n) : A141969 n = (Nat.nth (fun p => p.Prime ∧ p % 28 = 11) (n - 1) : ℤ)` in `Proof.A141.A141969`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -26960,7 +26961,7 @@ end A141969
 
 `p?[28*n+11]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141969
@@ -28102,7 +28103,7 @@ end A141970
 /-!
 # A141971: Primes congruent to 15 mod 28.
 
-The programs for A141971, the canonical program `A141971.P2623643138015231424` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141971 has offset 1).
+The programs for A141971, the canonical program `A141971.P2623643138015231424` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141971 has offset 1).
 
 The definition of A141971 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141971.anchor (n : ℕ) (hn : 1 ≤ n) : A141971 n = (Nat.nth (fun p => p.Prime ∧ p % 28 ∈ ({15} : Finset ℕ)) (n - 1) : ℤ)` in `Proof.A141.A141971`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -28141,7 +28142,7 @@ end A141971
 
 `p?[a(n-1)+28]` with `a(0)=15`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141971
@@ -29881,7 +29882,7 @@ end A141973
 /-!
 # A141974: Primes congruent to 23 mod 28.
 
-The programs for A141974, the canonical program `A141974.P14247569674163781751` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141974 has offset 1).
+The programs for A141974, the canonical program `A141974.P14247569674163781751` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141974 has offset 1).
 
 The definition of A141974 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141974.anchor (n : ℕ) (hn : 1 ≤ n) : A141974 n = (Nat.nth (fun p => p.Prime ∧ p % 28 = 23) (n - 1) : ℤ)` in `Proof.A141.A141974`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -29890,7 +29891,7 @@ The definition of A141974 is `verified`: an anchor theorem with a hand-written p
 
 `p?[28*n-5]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141974
@@ -30478,7 +30479,7 @@ end A141974
 /-!
 # A141975: Primes congruent to 25 mod 28.
 
-The programs for A141975, the canonical program `A141975.P13716968267536851497` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141975 has offset 1).
+The programs for A141975, the canonical program `A141975.P13716968267536851497` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141975 has offset 1).
 
 The definition of A141975 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141975.anchor (n : ℕ) (hn : 1 ≤ n) : A141975 n = (Nat.nth (fun p => p.Prime ∧ p % 28 = 25) (n - 1) : ℤ)` in `Proof.A141.A141975`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -30517,7 +30518,7 @@ end A141975
 
 `p?[28*n-3]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141975
@@ -31656,7 +31657,7 @@ end A141976
 /-!
 # A141977: Primes congruent to 1 mod 29.
 
-The programs for A141977, the canonical program `A141977.P12366910579437342238` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141977 has offset 1).
+The programs for A141977, the canonical program `A141977.P12366910579437342238` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141977 has offset 1).
 
 The definition of A141977 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141977.anchor (n : ℕ) (hn : 1 ≤ n) : A141977 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 1) (n - 1) : ℤ)` in `Proof.A141.A141977`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -31665,7 +31666,7 @@ The definition of A141977 is `verified`: an anchor theorem with a hand-written p
 
 `p?[29*n+1]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141977
@@ -32591,7 +32592,7 @@ end A141978.P2100545019792895795
 /-!
 # A141979: Primes congruent to 3 mod 29.
 
-The programs for A141979, the canonical program `A141979.P10323436861933130034` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141979 has offset 1).
+The programs for A141979, the canonical program `A141979.P10323436861933130034` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141979 has offset 1).
 
 The definition of A141979 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141979.anchor (n : ℕ) (hn : 1 ≤ n) : A141979 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 3) (n - 1) : ℤ)` in `Proof.A141.A141979`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -32600,7 +32601,7 @@ The definition of A141979 is `verified`: an anchor theorem with a hand-written p
 
 `p?[29*n+3]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141979
@@ -32984,7 +32985,7 @@ end A141979
 /-!
 # A141980: Primes congruent to 4 mod 29.
 
-The programs for A141980, the canonical program `A141980.P3857999304278642684` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141980 has offset 1).
+The programs for A141980, the canonical program `A141980.P3857999304278642684` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141980 has offset 1).
 
 The definition of A141980 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141980.anchor (n : ℕ) (hn : 1 ≤ n) : A141980 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 4) (n - 1) : ℤ)` in `Proof.A141.A141980`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -32993,7 +32994,7 @@ The definition of A141980 is `verified`: an anchor theorem with a hand-written p
 
 `p?[29*n+4]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141980
@@ -33297,7 +33298,7 @@ end A141980
 /-!
 # A141981: Primes congruent to 5 mod 29.
 
-The programs for A141981, the canonical program `A141981.P7676313301708460617` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141981 has offset 1).
+The programs for A141981, the canonical program `A141981.P7676313301708460617` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141981 has offset 1).
 
 The definition of A141981 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141981.anchor (n : ℕ) (hn : 1 ≤ n) : A141981 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 5) (n - 1) : ℤ)` in `Proof.A141.A141981`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -33306,7 +33307,7 @@ The definition of A141981 is `verified`: an anchor theorem with a hand-written p
 
 `p?[5+29*n]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141981
@@ -33376,7 +33377,7 @@ end A141981
 /-!
 # A141982: Primes congruent to 6 mod 29.
 
-The programs for A141982, the canonical program `A141982.P16005638060249871987` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141982 has offset 1).
+The programs for A141982, the canonical program `A141982.P16005638060249871987` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141982 has offset 1).
 
 The definition of A141982 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141982.anchor (n : ℕ) (hn : 1 ≤ n) : A141982 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 6) (n - 1) : ℤ)` in `Proof.A141.A141982`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -33385,7 +33386,7 @@ The definition of A141982 is `verified`: an anchor theorem with a hand-written p
 
 `p?[29*n+6]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141982
@@ -33585,7 +33586,7 @@ end A141982
 /-!
 # A141983: Primes congruent to 7 mod 29.
 
-The programs for A141983, the canonical program `A141983.P10641454952790838751` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141983 has offset 1).
+The programs for A141983, the canonical program `A141983.P10641454952790838751` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141983 has offset 1).
 
 The definition of A141983 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141983.anchor (n : ℕ) (hn : 1 ≤ n) : A141983 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 7) (n - 1) : ℤ)` in `Proof.A141.A141983`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -33594,7 +33595,7 @@ The definition of A141983 is `verified`: an anchor theorem with a hand-written p
 
 `p?[29*n+7]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141983
@@ -33776,7 +33777,7 @@ end A141983
 /-!
 # A141984: Primes congruent to 8 mod 29.
 
-The programs for A141984, the canonical program `A141984.P262604887957215991` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141984 has offset 1).
+The programs for A141984, the canonical program `A141984.P262604887957215991` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141984 has offset 1).
 
 The definition of A141984 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141984.anchor (n : ℕ) (hn : 1 ≤ n) : A141984 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 8) (n - 1) : ℤ)` in `Proof.A141.A141984`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -33785,7 +33786,7 @@ The definition of A141984 is `verified`: an anchor theorem with a hand-written p
 
 `p?[29*n+8]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141984
@@ -33933,7 +33934,7 @@ end A141984
 /-!
 # A141985: Primes congruent to 9 mod 29.
 
-The programs for A141985, the canonical program `A141985.P5836169948399936421` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141985 has offset 1).
+The programs for A141985, the canonical program `A141985.P5836169948399936421` is in `Seq.B000.C024`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A141985 has offset 1).
 
 The definition of A141985 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A141985.anchor (n : ℕ) (hn : 1 ≤ n) : A141985 n = (Nat.nth (fun p => p.Prime ∧ p % 29 = 9) (n - 1) : ℤ)` in `Proof.A141.A141985`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -33942,7 +33943,7 @@ The definition of A141985 is `verified`: an anchor theorem with a hand-written p
 
 `p?[29*n+9]`
 
-The canonical program, it is in `Seq.B000.C025`.
+The canonical program, it is in `Seq.B000.C024`.
 -/
 
 namespace A141985

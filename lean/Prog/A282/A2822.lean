@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -16,7 +15,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
@@ -29,13 +27,14 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
-import Seq.B000.C037
+import Seq.B000.C031
+import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C050
@@ -46,7 +45,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C009
+import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B002.C000
@@ -64,7 +63,7 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -91,6 +90,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1953,7 +1953,7 @@ end A282235.P7708260909864990973
 /-!
 # A282236: a(n) = Fibonacci(n) represented in bijective base-5 numeration.
 
-The programs for A282236, the canonical program `A282236.P9054473946965597449` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282236 has offset 1).
+The programs for A282236, the canonical program `A282236.P9054473946965597449` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282236 has offset 1).
 
 The definition of A282236 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A084545, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1962,7 +1962,7 @@ The definition of A282236 is `conditional`: the Lean definition is an OEIS formu
 
 `A084545(A000045(n+1))`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A282236
@@ -2944,6 +2944,10 @@ namespace A282252
 /-- `A001405(row(n)-col(n))*A109187(n)` -/
 def P12387644240942554478.Spec : Prop :=
   ∀ n, P12387644240942554478.a n = A282252 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12387644240942554478.correct : P12387644240942554478.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282252] [A282252.P12387644240942554478.a, A282252.P10656512343650803153.a] [A001405, A001405.P5205018418992951678.a, A025581, A025581.P16112744757063613497.a, A109187, A109187.P2341051230272957120.a, A097610, A097610.P3656877356425262694.a, A115514, A115514.P10787854986318995920.a, A007318, A007318.P11755526479805562006.a, A126120, A126120.P3670376095119418385.a, A097331, A097331.P4426990625459901142.a]
 
 end A282252
 

@@ -24,7 +24,6 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
@@ -32,11 +31,9 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C002
@@ -60,6 +57,7 @@ import Seq.B005.C001
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C002
+import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -85,6 +83,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2609,6 +2608,10 @@ namespace A222835
 /-- `A000007(n)+A183357(n+1)/6` -/
 def P8819881362255103647.Spec : Prop :=
   ∀ n, P8819881362255103647.a n = (A222835 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8819881362255103647.correct : P8819881362255103647.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A222835] [A222835.P8819881362255103647.a, A222835.P14237127897399329080.a] [A000007, A000007.P6599383543502402472.a, A183357, A183357.P17685910090862648882.a]
 
 end A222835
 

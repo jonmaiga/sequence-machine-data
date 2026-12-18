@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -13,9 +14,11 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
@@ -85,6 +88,12 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A030900: [ exp(15/16)*n! ].
@@ -3672,6 +3681,10 @@ namespace A030978
 def P5953882664419819838.Spec : Prop :=
   ∀ n, (P5953882664419819838.a n : ℤ) = A030978 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5953882664419819838.correct : P5953882664419819838.Spec := by
+  sequence_tactic Tactics.keepers_merged [A030978] [A030978.P5953882664419819838.f1, A030978.P5953882664419819838.a, A030978.P15669279191537745132.a] []
+
 end A030978
 
 /-! ## A030978.P15773639792447719259
@@ -3744,6 +3757,10 @@ namespace A030978
 /-- `2*A182531(n+1)-n` -/
 def P9740063917992853363.Spec : Prop :=
   ∀ n, P9740063917992853363.a n = A030978 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9740063917992853363.correct : P9740063917992853363.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A030978] [A030978.P9740063917992853363.a, A030978.P15669279191537745132.a] [A182531, A182531.P5453332689741492675.a]
 
 end A030978
 
@@ -3977,6 +3994,10 @@ namespace A030978
 /-- `A333574(n+1)-A288699(n)` -/
 def P1376859499210695175.Spec : Prop :=
   ∀ n, P1376859499210695175.a n = A030978 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1376859499210695175.correct : P1376859499210695175.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A030978] [A030978.P1376859499210695175.a, A030978.P15669279191537745132.a] [A288699, A288699.P6171938525442146434.a, A333574, A333574.P2117337091251710815.a]
 
 end A030978
 

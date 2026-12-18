@@ -37,7 +37,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -51,6 +51,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
@@ -104,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -796,7 +798,7 @@ end A188621.P1774951860469145130
 /-!
 # A188622: Row sums of the Riordan matrix (1/sqrt(1-4*x), x/(1-x)) (A187888).
 
-The programs for A188622, the canonical program `A188622.P4482994152773459908` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188622 has offset 0).
+The programs for A188622, the canonical program `A188622.P4482994152773459908` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188622 has offset 0).
 
 The definition of A188622 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 169 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -831,7 +833,7 @@ end A188622
 
 `Δ[A323230(n)]+2*a(n-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188622
@@ -4205,7 +4207,7 @@ end A188642.P15907246597564197169
 /-!
 # A188643: Numbers which are not a multiple of the product of their digits.
 
-The programs for A188643, the canonical program `A188643.P13803642586553629294` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188643 has offset 1).
+The programs for A188643, the canonical program `A188643.P13803642586553629294` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188643 has offset 1).
 
 The definition of A188643 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4241,7 +4243,7 @@ end A188643
 
 `lt[2, abs(lcm(n, A187844(n))-n)+1]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188643
@@ -6090,7 +6092,7 @@ end A188651
 /-!
 # A188652: First differences of A000463.
 
-The programs for A188652, the canonical program `A188652.P6970778430024566218` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188652 has offset 1).
+The programs for A188652, the canonical program `A188652.P6970778430024566218` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188652 has offset 1).
 
 The definition of A188652 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6161,13 +6163,17 @@ namespace A188652
 def P15997803735821888654.Spec : Prop :=
   ∀ n, P15997803735821888654.a n = (A188652 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15997803735821888654.correct : P15997803735821888654.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188652] [A188652.P15997803735821888654.a, A188652.P6970778430024566218.a] [A000463, A000463.P12823843711767183501.a]
+
 end A188652
 
 /-! ## A188652.P6970778430024566218
 
 `A000463(n+2)-A000463(n+1)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188652
@@ -6312,6 +6318,10 @@ namespace A188652
 def P10290720122875761960.Spec : Prop :=
   ∀ n, P10290720122875761960.a n = A188652 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10290720122875761960.correct : P10290720122875761960.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188652] [A188652.P10290720122875761960.a, A188652.P6970778430024566218.a] [A000463, A000463.P12823843711767183501.a]
+
 end A188652
 
 /-! ## A188652.P12741463369514372205
@@ -6429,6 +6439,10 @@ namespace A188652
 /-- `∑[A188653(n+1)]-A188653(n+1)` -/
 def P16893930286717837132.Spec : Prop :=
   ∀ n, P16893930286717837132.a n = A188652 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16893930286717837132.correct : P16893930286717837132.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188652] [A188652.P16893930286717837132.f1, A188652.P16893930286717837132.a, A188652.P6970778430024566218.a] [A000463, A000463.P12823843711767183501.a, A188653, A188653.P11362687780223873411.a]
 
 end A188652
 
@@ -6642,6 +6656,10 @@ namespace A188653
 def P229651294256494682.Spec : Prop :=
   ∀ n, P229651294256494682.a n = A188653 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P229651294256494682.correct : P229651294256494682.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188653] [A188653.P229651294256494682.a, A188653.P11362687780223873411.a] [A188652, A188652.P6970778430024566218.a, A000463, A000463.P12823843711767183501.a]
+
 end A188653
 
 /-! ## A188653.P5138802488351869239
@@ -6664,6 +6682,10 @@ namespace A188653
 /-- `((2*(n+1)²-5)*(-1)^(n+1)+1)/4` -/
 def P5138802488351869239.Spec : Prop :=
   ∀ n, P5138802488351869239.a n = (A188653 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5138802488351869239.correct : P5138802488351869239.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188653] [A188653.P5138802488351869239.a, A188653.P11362687780223873411.a] [A188652, A188652.P6970778430024566218.a, A000463, A000463.P12823843711767183501.a]
 
 end A188653
 
@@ -6896,6 +6918,10 @@ namespace A188653
 /-- `∑[(2-A000124(n))*A280560(n)]` -/
 def P9249594196286724125.Spec : Prop :=
   ∀ n, P9249594196286724125.a n = A188653 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9249594196286724125.correct : P9249594196286724125.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188653] [A188653.P9249594196286724125.f1, A188653.P9249594196286724125.a, A188653.P11362687780223873411.a] [A000124, A000124.P675563980313077261.a, A188652, A188652.P6970778430024566218.a, A280560, A280560.P9369232891189533004.a, A000463, A000463.P12823843711767183501.a]
 
 end A188653
 
@@ -8893,6 +8919,10 @@ namespace A188667
 def P3970149947221758776.Spec : Prop :=
   ∀ n, P3970149947221758776.a n = A188667 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3970149947221758776.correct : P3970149947221758776.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188667] [A188667.P3970149947221758776.f1, A188667.P3970149947221758776.a, A188667.P3598408033838678507.a] [A161680, A161680.P17206074215489759881.a]
+
 end A188667
 
 /-! ## A188667.P1059019525140419309
@@ -8962,6 +8992,10 @@ namespace A188667
 def P16349801335139341720.Spec : Prop :=
   ∀ n, P16349801335139341720.a n = A188667 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16349801335139341720.correct : P16349801335139341720.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188667] [A188667.P16349801335139341720.a, A188667.P3598408033838678507.a] [A033428, A033428.P10473664201403486648.a, A061316, A061316.P10788089235195443183.a]
+
 end A188667
 
 /-! ## A188667.P13404576153994621284
@@ -8984,6 +9018,10 @@ namespace A188667
 /-- `A086601(n)-A056107(n)` -/
 def P13404576153994621284.Spec : Prop :=
   ∀ n, P13404576153994621284.a n = A188667 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13404576153994621284.correct : P13404576153994621284.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188667] [A188667.P13404576153994621284.a, A188667.P3598408033838678507.a] [A056107, A056107.P16256314836093114361.a, A086601, A086601.P131040437580756644.a, A000124, A000124.P675563980313077261.a]
 
 end A188667
 
@@ -9701,7 +9739,7 @@ end A188674.P7263470197638163632
 /-!
 # A188675: Partial sums of the binomial coefficients binomial(3*n,n) (A005809).
 
-The programs for A188675, the canonical program `A188675.P10290898774784924777` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188675 has offset 0).
+The programs for A188675, the canonical program `A188675.P10290898774784924777` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188675 has offset 0).
 
 The definition of A188675 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 123 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9710,7 +9748,7 @@ The definition of A188675 is `conjectured`: the Lean definition is a formula tha
 
 `∑[A005809(n)]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188675
@@ -9858,6 +9896,10 @@ namespace A188675
 /-- `∑[A051033(3*n)]` -/
 def P9329262495625339831.Spec : Prop :=
   ∀ n, P9329262495625339831.a n = A188675 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9329262495625339831.correct : P9329262495625339831.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188675] [A188675.P9329262495625339831.f1, A188675.P9329262495625339831.a, A188675.P10290898774784924777.f1, A188675.P10290898774784924777.a] [A005809, A005809.P15087077436016713419.a, A051033, A051033.P5799552983514192915.a]
 
 end A188675
 
@@ -10177,6 +10219,10 @@ namespace A188675
 def P1973006932110731045.Spec : Prop :=
   ∀ n, P1973006932110731045.a n = A188675 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1973006932110731045.correct : P1973006932110731045.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188675] [A188675.P1973006932110731045.f1, A188675.P1973006932110731045.a, A188675.P10290898774784924777.f1, A188675.P10290898774784924777.a] [A005809, A005809.P15087077436016713419.a, A344503, A344503.P18144269787827029836.a, A051033, A051033.P5799552983514192915.a]
+
 end A188675
 
 /-! ## A188675.P16771174107067480849
@@ -10244,7 +10290,7 @@ end A188675
 /-!
 # A188676: Alternate partial sums of the binomial coefficients binomial(3*n,n).
 
-The programs for A188676, the canonical program `A188676.P16157097669964216342` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188676 has offset 0).
+The programs for A188676, the canonical program `A188676.P16157097669964216342` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188676 has offset 0).
 
 The definition of A188676 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 123 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10253,7 +10299,7 @@ The definition of A188676 is `conjectured`: the Lean definition is a formula tha
 
 `A005809(n)-a(n-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188676
@@ -10386,6 +10432,10 @@ namespace A188676
 /-- `A051033(3*n)-a(n-1)` -/
 def P7177716626022190744.Spec : Prop :=
   ∀ n, P7177716626022190744.a n = A188676 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7177716626022190744.correct : P7177716626022190744.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188676] [A188676.P7177716626022190744.a, A188676.P16157097669964216342.a] [A005809, A005809.P15087077436016713419.a, A051033, A051033.P5799552983514192915.a]
 
 end A188676
 
@@ -12005,7 +12055,7 @@ end A188684.P17787547883386044681
 /-!
 # A188685: Partial alternating sums of binomial(3n,n)^2/(2n+1)^2.
 
-The programs for A188685, the canonical program `A188685.P16798952120652512083` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188685 has offset 0).
+The programs for A188685, the canonical program `A188685.P16798952120652512083` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188685 has offset 0).
 
 The definition of A188685 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12014,7 +12064,7 @@ The definition of A188685 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, (-1)^(n-#)*A001764(#)²]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188685
@@ -12229,7 +12279,7 @@ end A188686
 /-!
 # A188687: Partial binomial sums of binomial(3n,n)/(2n+1) = A001764(n).
 
-The programs for A188687, the canonical program `A188687.P11313237422555362320` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188687 has offset 0).
+The programs for A188687, the canonical program `A188687.P11313237422555362320` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188687 has offset 0).
 
 The definition of A188687 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 117 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12264,7 +12314,7 @@ end A188687
 
 `∑{#}[n, C(n, #)*A001764(#)]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188687

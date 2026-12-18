@@ -10,8 +10,9 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C013
+import Seq.B000.C012
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -96,6 +97,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6660,6 +6662,10 @@ namespace A390881
 /-- `gcd(∑{#}[n, gcd(#+1, n+1)], A000203(n+1))` -/
 def P12377286809075369990.Spec : Prop :=
   ∀ n, (P12377286809075369990.a n : ℤ) = A390881 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12377286809075369990.correct : P12377286809075369990.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A390881] [A390881.P12377286809075369990.f1, A390881.P12377286809075369990.a, A390881.P7996395185274850031.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A018804, A018804.P4748681952283325633.f1, A018804.P4748681952283325633.a]
 
 end A390881
 

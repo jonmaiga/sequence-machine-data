@@ -31,12 +31,12 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -47,6 +47,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
@@ -96,6 +97,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2382,7 +2385,7 @@ end A188916
 /-!
 # A188917: Where powers of 2 occur in the union of squares and powers of 2.
 
-The programs for A188917, the canonical program `A188917.P11121832098210832002` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188917 has offset 0).
+The programs for A188917, the canonical program `A188917.P11121832098210832002` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188917 has offset 0).
 
 The definition of A188917 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 665 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2414,7 +2417,7 @@ end A188917
 
 `ceil(A017910(n)+n/2)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188917
@@ -3194,6 +3197,10 @@ namespace A188947
 def P4438940027133260971.Spec : Prop :=
   ∀ n, (P4438940027133260971.a n : ℤ) = A188947 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P4438940027133260971.correct : P4438940027133260971.Spec := by
+  sequence_tactic Tactics.keepers_merged [A188947] [A188947.P4438940027133260971.f1, A188947.P4438940027133260971.a, A188947.P13044450238604799921.a] []
+
 end A188947
 
 /-! ## A188947.P12978321172205064168
@@ -3346,6 +3353,10 @@ namespace A188947
 /-- `∑[(n-1)*3*n+A004277(n)+1]` -/
 def P9021510926505821347.Spec : Prop :=
   ∀ n, P9021510926505821347.a n = A188947 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9021510926505821347.correct : P9021510926505821347.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188947] [A188947.P9021510926505821347.f1, A188947.P9021510926505821347.a, A188947.P13044450238604799921.a] [A004277, A004277.P16884561295845951342.a]
 
 end A188947
 

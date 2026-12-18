@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -12,7 +13,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C022
@@ -24,8 +24,8 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
@@ -38,7 +38,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
@@ -99,6 +98,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A369700: Möbius transform of reduced totient function (A002322).
@@ -1341,6 +1345,10 @@ namespace A369719
 def P12943065883663587806.Spec : Prop :=
   ∀ n, P12943065883663587806.a n = A369719 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12943065883663587806.correct : P12943065883663587806.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A369719] [A369719.P12943065883663587806.f1, A369719.P12943065883663587806.a, A369719.P18303552168383655355.a] [A000005, A000005.P16091521709108585461.a, A356193, A356193.P9054821740689838028.f1, A356193.P9054821740689838028.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
+
 end A369719
 
 /-! ## A369719.P3034311121588084798
@@ -1579,6 +1587,10 @@ namespace A369721
 /-- `A034448(lcm(n+1, ∏{p}[n+1, #^3]))` -/
 def P12539134908186527545.Spec : Prop :=
   ∀ n, P12539134908186527545.a n = A369721 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12539134908186527545.correct : P12539134908186527545.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A369721] [A369721.P12539134908186527545.f1, A369721.P12539134908186527545.a, A369721.P9851319542305346441.a] [A034448, A034448.P10900256174600810407.f1, A034448.P10900256174600810407.a, A356193, A356193.P9054821740689838028.f1, A356193.P9054821740689838028.a, A254503, A254503.P16877197465467938331.a, A002618, A002618.P8397693677428532773.a, A384050, A384050.P7808103291810137926.a, A000010, A000010.P4673923239450215316.a, A055231, A055231.P8962300905713718501.a, A057521, A057521.P7284310941140114823.a]
 
 end A369721
 

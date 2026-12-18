@@ -25,7 +25,6 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -45,13 +44,13 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -107,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -831,7 +831,7 @@ end A357505.P6287417569672290519
 /-!
 # A357506: a(n) = A005258(n)^3 * A005258(n-1).
 
-The programs for A357506, the canonical program `A357506.P15759645540932833664` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357506 has offset 1).
+The programs for A357506, the canonical program `A357506.P15759645540932833664` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357506 has offset 1).
 
 The definition of A357506 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A005258(n+1)^3*A005258(n)` (program `A357506.P15759645540932833664`, by `A357506.P15759645540932833664.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -840,7 +840,7 @@ The definition of A357506 is `verified`: the Lean definition is proven equivalen
 
 `A005258(n+1)^3*A005258(n)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357506
@@ -1846,7 +1846,7 @@ end A357529.P16596938315518821925
 /-!
 # A357531: Final value obtained by traveling clockwise around a circular array with positions numbered clockwise from 1 to n. Each move consists of traveling clockwise k places, where k is the position at the beginning of the move. The first move begins at position 1. a(n) is the position at the end of the n-th move.
 
-The programs for A357531, the canonical program `A357531.P3489620701216592602` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357531 has offset 1).
+The programs for A357531, the canonical program `A357531.P3489620701216592602` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357531 has offset 1).
 
 The definition of A357531 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1855,7 +1855,7 @@ The definition of A357531 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A082495(n+1)+1`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357531
@@ -1890,6 +1890,10 @@ namespace A357531
 /-- `(2^(n+1)-1)%(n+1)+1` -/
 def P14771751102013222609.Spec : Prop :=
   ∀ n, P14771751102013222609.a n = A357531 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14771751102013222609.correct : P14771751102013222609.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A357531] [A357531.P14771751102013222609.a, A357531.P3489620701216592602.a] [A082495, A082495.P9407354496609593188.a]
 
 end A357531
 
@@ -3119,7 +3123,7 @@ end A357549.P13349380594778106594
 /-!
 # A357552: a(n) = sigma(n) * binomial(2*n-1,n), for n >= 1.
 
-The programs for A357552, the canonical program `A357552.P8143253732980044237` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357552 has offset 1).
+The programs for A357552, the canonical program `A357552.P8143253732980044237` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357552 has offset 1).
 
 The definition of A357552 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000203(n+1)*C(2*(n+1)-1, n+1)` (program `A357552.P8143253732980044237`, by `A357552.P8143253732980044237.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3128,7 +3132,7 @@ The definition of A357552 is `verified`: the Lean definition is proven equivalen
 
 `A000203(n+1)*C(2*(n+1)-1, n+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357552
@@ -3420,7 +3424,7 @@ end A357552
 /-!
 # A357553: a(n) = A000045(n)*A000045(n+1) mod A000032(n).
 
-The programs for A357553, the canonical program `A357553.P6884440394701003739` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357553 has offset 0).
+The programs for A357553, the canonical program `A357553.P6884440394701003739` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357553 has offset 0).
 
 The definition of A357553 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3429,7 +3433,7 @@ The definition of A357553 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(A000045(n)*A000045(n+1))%A000032(n)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357553
@@ -4229,7 +4233,7 @@ end A357564.P9481149177643547964
 /-!
 # A357567: a(n) = 5*A005259(n) - 14*A005258(n).
 
-The programs for A357567, the canonical program `A357567.P15203491680047816941` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357567 has offset 0).
+The programs for A357567, the canonical program `A357567.P15203491680047816941` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357567 has offset 0).
 
 The definition of A357567 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5*A005259(n)-14*A005258(n)` (program `A357567.P15203491680047816941`, by `A357567.P15203491680047816941.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4274,7 +4278,7 @@ end A357567
 
 `5*A005259(n)-14*A005258(n)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357567
@@ -4876,7 +4880,7 @@ end A357577.P17442625447491330061
 /-!
 # A357580: a(n) = ((1 + sqrt(n))^n - (1 - sqrt(n))^n)/(2*n*sqrt(n)).
 
-The programs for A357580, the canonical program `A357580.P11054769900509523500` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357580 has offset 1).
+The programs for A357580, the canonical program `A357580.P11054769900509523500` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357580 has offset 1).
 
 The definition of A357580 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4911,7 +4915,7 @@ end A357580
 
 `A357502(n+1)/(n+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357580

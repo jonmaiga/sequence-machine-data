@@ -26,6 +26,7 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
@@ -93,6 +94,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6037,6 +6039,10 @@ namespace A136687
 def P13099926672153811996.Spec : Prop :=
   ∀ n, P13099926672153811996.a n = A136687 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13099926672153811996.correct : P13099926672153811996.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A136687] [A136687.P13099926672153811996.f1, A136687.P13099926672153811996.a, A136687.P466848025406381974.f2, A136687.P466848025406381974.f1, A136687.P466848025406381974.a] [A136522, A136522.P293824584817535998.f1, A136522.P293824584817535998.a, A262037, A262037.P5725581086224179713.a, A000030, A000030.P4990867543733972260.a, A010879, A010879.P10561743211919002802.a, A051022, A051022.P12829567687202286752.a]
+
 end A136687
 
 /-! ## A136687.P17944140752709402268
@@ -8160,7 +8166,7 @@ end A136693
 /-!
 # A136694: Final nonzero digit of n! in base 7.
 
-The programs for A136694, the canonical program `A136694.P12716764702699383163` is in `Seq.B004.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A136694 has offset 0).
+The programs for A136694, the canonical program `A136694.P12716764702699383163` is in `Seq.B003.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A136694 has offset 0).
 
 The definition of A136694 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1676 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8169,7 +8175,7 @@ The definition of A136694 is `conjectured`: the Lean definition is a formula tha
 
 `A277545(a(n-1)*n)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B004.C001`.
+The canonical program, it is in `Seq.B003.C002`.
 -/
 
 namespace A136694

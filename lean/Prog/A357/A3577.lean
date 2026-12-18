@@ -26,9 +26,9 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C034
+import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C041
 import Seq.B000.C048
 import Seq.B000.C049
@@ -42,7 +42,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -1389,7 +1388,7 @@ end A357723
 /-!
 # A357724: Triangular array read by rows: T(n,k) = Fib(n) mod Fib(k) for 1 <= k <= n, where Fib(k) = A000045(k).
 
-The programs for A357724, the canonical program `A357724.P15499359985487673409` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357724 has offset 1).
+The programs for A357724, the canonical program `A357724.P15499359985487673409` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357724 has offset 1).
 
 The definition of A357724 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000045(row(n)+1)%A000045(col(n)+1)` (program `A357724.P15499359985487673409`, by `A357724.P15499359985487673409.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1398,7 +1397,7 @@ The definition of A357724 is `verified`: the Lean definition is proven equivalen
 
 `A000045(row(n)+1)%A000045(col(n)+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357724
@@ -3189,7 +3188,7 @@ end A357752.P1873829513043195565
 /-!
 # A357753: a(n) is the least square with n binary digits.
 
-The programs for A357753, the canonical program `A357753.P15432076290730942105` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357753 has offset 3).
+The programs for A357753, the canonical program `A357753.P15432076290730942105` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357753 has offset 3).
 
 The definition of A357753 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3198,7 +3197,7 @@ The definition of A357753 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A017912(n+2)²`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357753

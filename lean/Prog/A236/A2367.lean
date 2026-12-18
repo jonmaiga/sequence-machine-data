@@ -15,17 +15,18 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
-import Seq.B000.C030
+import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -33,6 +34,7 @@ import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
+import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
@@ -42,6 +44,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B002.C000
@@ -76,6 +79,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3506,6 +3510,10 @@ namespace A236770
 def P12496774071389518002.Spec : Prop :=
   ∀ n, P12496774071389518002.a n = A236770 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12496774071389518002.correct : P12496774071389518002.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A236770] [A236770.P12496774071389518002.a, A236770.P11310342048859176280.a] [A002817, A002817.P4960562302039203176.a, A163102, A163102.P18078649972256092389.a]
+
 end A236770
 
 /-! ## A236770.P7549600215253325848
@@ -3597,6 +3605,10 @@ namespace A236770
 /-- `A212090(n)-A390922(n)` -/
 def P15255624006820523178.Spec : Prop :=
   ∀ n, P15255624006820523178.a n = A236770 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15255624006820523178.correct : P15255624006820523178.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A236770] [A236770.P15255624006820523178.a, A236770.P11310342048859176280.a] [A212090, A212090.P14385314295040635438.a, A390922, A390922.P1410402099005325727.a]
 
 end A236770
 

@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -12,6 +13,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
@@ -79,6 +81,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A009000: Ordered hypotenuse numbers (squares are sums of 2 distinct nonzero squares).
@@ -888,6 +895,10 @@ namespace A009003
 /-- `A072592(1+n)/2` -/
 def P15817589270579732152.Spec : Prop :=
   ∀ n, P15817589270579732152.a n = (A009003 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15817589270579732152.correct : P15817589270579732152.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A009003] [A009003.P15817589270579732152.a, A009003.P4153996351455582682.f1, A009003.P4153996351455582682.a] [A004144, A004144.P913922460274700359.a, A072592, A072592.P3017284684776919269.a, A050804, A050804.P602634809057237247.a, A081324, A081324.P12063373289040437378.f1, A081324.P12063373289040437378.f2, A081324.P12063373289040437378.a, A063014, A063014.P2435970929241132637.a]
 
 end A009003
 

@@ -15,18 +15,19 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C016
-import Seq.B000.C018
+import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C046
@@ -72,6 +73,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2910,6 +2912,10 @@ namespace A202963
 /-- `a(n-1)+xor(2, 6*n)` -/
 def P17499901361454629012.Spec : Prop :=
   ∀ n, (P17499901361454629012.a n : ℤ) = A202963 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17499901361454629012.correct : P17499901361454629012.Spec := by
+  sequence_tactic Tactics.keepers_merged [A202963] [A202963.P17499901361454629012.a, A202963.P15355723799365847312.f1, A202963.P15355723799365847312.a] []
 
 end A202963
 

@@ -24,13 +24,14 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C028
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
@@ -108,6 +109,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1827,7 +1829,7 @@ end A363024.P6969134257653372235
 /-!
 # A363025: Sum of divisors of 5*n-2 of form 5*k+2.
 
-The programs for A363025, the canonical program `A363025.P16048530436688451139` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363025 has offset 1).
+The programs for A363025, the canonical program `A363025.P16048530436688451139` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A363025 has offset 1).
 
 The definition of A363025 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A284280, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -1836,7 +1838,7 @@ The definition of A363025 is `conditional`: the Lean definition is an OEIS formu
 
 `A284280(5*(n+1)-2)`
 
-The canonical program, it is in `Seq.B002.C008`.
+The canonical program, it is in `Seq.B002.C007`.
 -/
 
 namespace A363025
@@ -2401,6 +2403,10 @@ namespace A363031
 def P12345838481356388129.Spec : Prop :=
   ∀ n, P12345838481356388129.a n = A363031 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12345838481356388129.correct : P12345838481356388129.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A363031] [A363031.P12345838481356388129.a, A363031.P17719480416991960385.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008438, A008438.P15910146822394179905.a]
+
 end A363031
 
 /-! ## A363031.P6317368222537323847
@@ -2423,6 +2429,10 @@ namespace A363031
 /-- `A144614(2*n)` -/
 def P6317368222537323847.Spec : Prop :=
   ∀ n, P6317368222537323847.a n = A363031 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6317368222537323847.correct : P6317368222537323847.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A363031] [A363031.P6317368222537323847.a, A363031.P17719480416991960385.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A144614, A144614.P18308185026346886960.a]
 
 end A363031
 

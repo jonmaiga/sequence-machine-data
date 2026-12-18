@@ -12,19 +12,18 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C026
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C038
+import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C051
@@ -33,7 +32,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C013
@@ -57,6 +55,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B005.C003
+import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
@@ -84,6 +83,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1978,7 +1978,7 @@ end A197877
 
 The programs for A197878, the canonical program `A197878.P8879594884623393300` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A197878 has offset 1).
 
-The definition of A197878 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A197878 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(2*(1+sqrt(2))*(n+1))` (program `A197878.P3828433021846669237`, by `A197878.P3828433021846669237.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A197878.P6007532460221023253
@@ -2026,6 +2026,10 @@ namespace A197878
 /-- `floor(2*(1+sqrt(2))*(n+1))` -/
 def P3828433021846669237.Spec : Prop :=
   ∀ n, P3828433021846669237.a n = A197878 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3828433021846669237.correct : P3828433021846669237.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A197878] [A197878.P3828433021846669237.a, A197878.P8879594884623393300.a] [A003151, A003151.P5230567170801236160.a]
 
 end A197878
 

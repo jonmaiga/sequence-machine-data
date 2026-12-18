@@ -34,7 +34,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -1673,6 +1673,34 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A328571(A003415(n))` (program `A400151.P12638623928893939596`, by `A400151.P12638623928893939596.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A400151.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A400153.P269782748458645869
+
+`A400152(A003415(n))`
+-/
+
+namespace A400153.P269782748458645869
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A400152 (A003415 n).toNat
+
+end
+
+end A400153.P269782748458645869
+
+noncomputable section
+
+/-- A400153: a(0)=a(1)=1, after which a(n) = p^{the most significant digit of n' in primorial base, A049345}, where p is the corresponding radix prime of the most significant digit, and n' stands for the arithmetic derivative of n, A003415(n).
+
+Offset 0, canonical program `A400153.P269782748458645869`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A400152, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A400153 (n : ℕ) : ℤ :=
+  A400153.P269782748458645869.a n
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A400152, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A400153.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A400248.P4403918635695598036
 
@@ -12771,34 +12799,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9549 terms. -/
 def A398164.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A400153.P269782748458645869
-
-`A400152(A003415(n))`
--/
-
-namespace A400153.P269782748458645869
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A400152 (A003415 n).toNat
-
-end
-
-end A400153.P269782748458645869
-
-noncomputable section
-
-/-- A400153: a(0)=a(1)=1, after which a(n) = p^{the most significant digit of n' in primorial base, A049345}, where p is the corresponding radix prime of the most significant digit, and n' stands for the arithmetic derivative of n, A003415(n).
-
-Offset 0, canonical program `A400153.P269782748458645869`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A400152, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A400153 (n : ℕ) : ℤ :=
-  A400153.P269782748458645869.a n
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A400152, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A400153.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A400521.P1868779038590815743
 

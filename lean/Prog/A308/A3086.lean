@@ -69,7 +69,7 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
-import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.Opaque.C000
@@ -97,6 +97,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -205,6 +206,10 @@ namespace A308600
 /-- `∑[10+a(n-1)]` -/
 def P7478992044192474062.Spec : Prop :=
   ∀ n, (P7478992044192474062.a n : ℤ) = A308600 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P7478992044192474062.correct : P7478992044192474062.Spec := by
+  sequence_tactic Tactics.keepers_merged [A308600] [A308600.P7478992044192474062.f1, A308600.P7478992044192474062.a, A308600.P11430263475291810259.a] []
 
 end A308600
 
@@ -2465,7 +2470,7 @@ end A308641.P14270645628255073697
 /-!
 # A308643: Odd squarefree composite numbers k, divisible by the sum of their prime factors, sopfr (A001414).
 
-The programs for A308643, the canonical program `A308643.P14298764351194110850` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A308643 has offset 1).
+The programs for A308643, the canonical program `A308643.P14298764351194110850` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A308643 has offset 1).
 
 The definition of A308643 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3455 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2474,7 +2479,7 @@ The definition of A308643 is `conjectured`: the Lean definition is a formula tha
 
 `∩[A046347(n+1), A131647(n+1)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A308643

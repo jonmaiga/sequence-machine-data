@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C006
@@ -26,6 +27,11 @@ import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A388841: Positive numbers k such that the factorials of k and k+1 have an equal number of exponential divisors.
@@ -287,7 +293,7 @@ end A388847
 /-!
 # A388848: Number of distinct squares (of any orientation) whose vertices are points of the cross of side n.
 
-The programs for A388848, the canonical program `A388848.P17651515736714168523` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388848 has offset 1).
+The programs for A388848, the canonical program `A388848.P7915652257350083490` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388848 has offset 1).
 
 The definition of A388848 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -295,17 +301,9 @@ The definition of A388848 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A388848.P7915652257350083490
 
 `ogf((1+17x+36x^2+17x^3+x^4)/(1-4x+5x^2-5x^4+4x^5-x^6))`
+
+The canonical program, it is in `Seq.B000.C052`.
 -/
-
-namespace A388848.P7915652257350083490
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 17, 36, 17, 1] [1, -4, 5, 0, -5, 4, -1] n
-
-end
-
-end A388848.P7915652257350083490
 
 namespace A388848
 
@@ -313,20 +311,36 @@ namespace A388848
 def P7915652257350083490.Spec : Prop :=
   ∀ n, P7915652257350083490.a n = A388848 (n + 1)
 
+theorem P7915652257350083490.correct : P7915652257350083490.Spec := by
+  intro n
+  simp only [A388848, Nat.add_sub_cancel]
+
 end A388848
 
 /-! ## A388848.P17651515736714168523
 
 `(6*(n+1)^4-3*(n+1)²+(n+1)%2)/4`
-
-The canonical program, it is in `Seq.B000.C052`.
 -/
+
+namespace A388848.P17651515736714168523
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((6 * (n + 1) ^ 4 : ℤ) - (3 * (n + 1) ^ 2 : ℤ) + (((n + 1) % 2 : ℕ) : ℤ) : ℚ) / 4
+
+end
+
+end A388848.P17651515736714168523
 
 namespace A388848
 
 /-- `(6*(n+1)^4-3*(n+1)²+(n+1)%2)/4` -/
 def P17651515736714168523.Spec : Prop :=
   ∀ n, P17651515736714168523.a n = (A388848 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17651515736714168523.correct : P17651515736714168523.Spec := by
+  sequence_tactic Tactics.keepers_merged [A388848] [A388848.P17651515736714168523.a, A388848.P7915652257350083490.a] []
 
 end A388848
 

@@ -16,7 +16,6 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C033
@@ -34,7 +33,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -58,7 +57,7 @@ import Seq.B006.C000
 import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C001
+import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.B011.C000
@@ -87,6 +86,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3804,7 +3804,7 @@ end A393069.P11810086857044543972
 /-!
 # A393070: Numbers k such that A276086(k) <= A003959(k).
 
-The programs for A393070, the canonical program `A393070.P6400155296792450391` is in `Seq.B008.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A393070 has offset 1).
+The programs for A393070, the canonical program `A393070.P6400155296792450391` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A393070 has offset 1).
 
 The definition of A393070 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 128 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3813,7 +3813,7 @@ The definition of A393070 is `conjectured`: the Lean definition is a formula tha
 
 `lt[A276086(n), A213911(n)+A064478(n)]`
 
-The canonical program, it is in `Seq.B008.C001`.
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
 namespace A393070
@@ -4156,6 +4156,10 @@ namespace A393073
 def P6023438952441580462.Spec : Prop :=
   ∀ n, P6023438952441580462.a n = A393073 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6023438952441580462.correct : P6023438952441580462.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A393073] [A393073.P6023438952441580462.a, A393073.P2538012477291526266.a] [A073778, A073778.P644936089809114884.a]
+
 end A393073
 
 /-! ## A393073.P14248509068836803792
@@ -4181,6 +4185,10 @@ namespace A393073
 /-- `Δ[A073778(n)]` -/
 def P14248509068836803792.Spec : Prop :=
   ∀ n, P14248509068836803792.a n = A393073 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14248509068836803792.correct : P14248509068836803792.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A393073] [A393073.P14248509068836803792.f1, A393073.P14248509068836803792.a, A393073.P2538012477291526266.a] [A073778, A073778.P644936089809114884.a]
 
 end A393073
 

@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -14,10 +15,13 @@ import Seq.B000.C011
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
@@ -26,7 +30,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -101,6 +105,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A371201: a(n) = Sum_{k=prime(n)..prime(n+1)-1} k, with a(0) = 1.
@@ -1574,6 +1583,10 @@ namespace A371222
 /-- `A080425(2*A309953(n))` -/
 def P17408537186525333476.Spec : Prop :=
   ∀ n, P17408537186525333476.a n = A371222 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17408537186525333476.correct : P17408537186525333476.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A371222] [A371222.P17408537186525333476.a, A371222.P12633540139532149241.a] [A080425, A080425.P8074646199606280446.a, A309953, A309953.P772234709999834697.a]
 
 end A371222
 
@@ -4329,6 +4342,10 @@ namespace A371281
 /-- `A007954(n)%10` -/
 def P14292425229833829512.Spec : Prop :=
   ∀ n, P14292425229833829512.a n = A371281 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14292425229833829512.correct : P14292425229833829512.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A371281] [A371281.P14292425229833829512.a, A371281.P7086320584445002095.a] [A007954, A007954.P17322577641810457605.a, A010879, A010879.P10561743211919002802.a, A187844, A187844.P2226367484960758357.f1, A187844.P2226367484960758357.a]
 
 end A371281
 

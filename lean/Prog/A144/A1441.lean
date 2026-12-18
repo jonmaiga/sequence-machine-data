@@ -30,13 +30,14 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C032
+import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -104,6 +105,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1311,7 +1314,7 @@ end A144108.P9137046109871145067
 /-!
 # A144109: INVERT transform of the cubes A000578.
 
-The programs for A144109, the canonical program `A144109.P16100788621798637265` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144109 has offset 0).
+The programs for A144109, the canonical program `A144109.P16100788621798637265` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144109 has offset 0).
 
 The definition of A144109 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1320,7 +1323,7 @@ The definition of A144109 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+4x+x^2)/(1-5x+2x^2-5x^3+x^4))`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144109
@@ -1475,7 +1478,7 @@ end A144109
 /-!
 # A144110: Period 6: repeat [2, 2, 2, 1, 1, 1].
 
-The programs for A144110, the canonical program `A144110.P9116872778778491633` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144110 has offset 0).
+The programs for A144110, the canonical program `A144110.P9116872778778491633` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144110 has offset 0).
 
 The definition of A144110 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A144110.anchor (n : ℕ) : A144110 n = [2, 2, 2, 1, 1, 1].getD (n % 6) 0` in `Proof.A144.A144110`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1484,7 +1487,7 @@ The definition of A144110 is `verified`: an anchor theorem with a hand-written p
 
 `a(n-1)-a(n-3)+a(n-4)` with `a(0)=2, a(1)=2, a(2)=2, a(3)=1`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144110
@@ -2094,7 +2097,7 @@ end A144112
 /-!
 # A144113: Weight array W={w(i,j)} of the natural number array A038722.
 
-The programs for A144113, the canonical program `A144113.P14140820637793945129` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144113 has offset 1).
+The programs for A144113, the canonical program `A144113.P14140820637793945129` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144113 has offset 1).
 
 The definition of A144113 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2103,7 +2106,7 @@ The definition of A144113 is `conjectured`: the Lean definition is a formula tha
 
 `T((1-col(n))*(T(n-1,k)-1), T(n-1,k-1))+1` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144113
@@ -3552,7 +3555,7 @@ end A144123.P10959495022461894554
 /-!
 # A144124: P_4(2n+1), the Legendre polynomial of order 4 at 2n+1.
 
-The programs for A144124, the canonical program `A144124.P10505907813292595966` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144124 has offset 0).
+The programs for A144124, the canonical program `A144124.P10505907813292595966` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144124 has offset 0).
 
 The definition of A144124 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3561,7 +3564,7 @@ The definition of A144124 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `70*n^4+140*n^3+90*n²+20*n+1`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144124
@@ -3729,7 +3732,7 @@ end A144126
 /-!
 # A144128: Chebyshev U(n,x) polynomial evaluated at x=18.
 
-The programs for A144128, the canonical program `A144128.P17535624785552766843` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144128 has offset 1).
+The programs for A144128, the canonical program `A144128.P17535624785552766843` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144128 has offset 1).
 
 The definition of A144128 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3738,7 +3741,7 @@ The definition of A144128 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `36*a(n-1)-a(n-2)` with `a(0)=1, a(1)=36`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144128
@@ -3882,6 +3885,10 @@ namespace A144128
 def P17751107773319060375.Spec : Prop :=
   ∀ n, P17751107773319060375.a n = A144128 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17751107773319060375.correct : P17751107773319060375.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A144128] [A144128.P17751107773319060375.f1, A144128.P17751107773319060375.a, A144128.P17535624785552766843.a] [A238379, A238379.P12870225820540433049.a]
+
 end A144128
 
 /-! ## A144128.P11250797896603514737
@@ -3907,6 +3914,10 @@ namespace A144128
 /-- `A041611(Δ[n²])` -/
 def P11250797896603514737.Spec : Prop :=
   ∀ n, P11250797896603514737.a n = A144128 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11250797896603514737.correct : P11250797896603514737.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A144128] [A144128.P11250797896603514737.f1, A144128.P11250797896603514737.a, A144128.P17535624785552766843.a] [A041611, A041611.P12058786132409492038.a]
 
 end A144128
 
@@ -3934,6 +3945,10 @@ namespace A144128
 def P5852644882741705778.Spec : Prop :=
   ∀ n, P5852644882741705778.a n = A144128 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5852644882741705778.correct : P5852644882741705778.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A144128] [A144128.P5852644882741705778.f1, A144128.P5852644882741705778.a, A144128.P17535624785552766843.a] [A041611, A041611.P12058786132409492038.a]
+
 end A144128
 
 /-! ## A144128.P2004935698798454495
@@ -3956,6 +3971,10 @@ namespace A144128
 /-- `A322889(n)+18*a(n-1)` -/
 def P2004935698798454495.Spec : Prop :=
   ∀ n, P2004935698798454495.a n = A144128 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2004935698798454495.correct : P2004935698798454495.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A144128] [A144128.P2004935698798454495.a, A144128.P17535624785552766843.a] [A322889, A322889.P15327018470531479080.a]
 
 end A144128
 
@@ -4014,7 +4033,7 @@ end A144128
 /-!
 # A144129: a(n) = ChebyshevT(3, n).
 
-The programs for A144129, the canonical program `A144129.P2880121179738500010` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144129 has offset 0).
+The programs for A144129, the canonical program `A144129.P2880121179738500010` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144129 has offset 0).
 
 The definition of A144129 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4023,7 +4042,7 @@ The definition of A144129 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(4*n²-3)*n`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144129
@@ -4148,6 +4167,10 @@ namespace A144129
 /-- `∑[24*C(n, 2)]+n` -/
 def P13094925026073372924.Spec : Prop :=
   ∀ n, (P13094925026073372924.a n : ℤ) = A144129 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13094925026073372924.correct : P13094925026073372924.Spec := by
+  sequence_tactic Tactics.keepers_merged [A144129] [A144129.P13094925026073372924.f1, A144129.P13094925026073372924.a, A144129.P2880121179738500010.a] []
 
 end A144129
 
@@ -4323,6 +4346,10 @@ namespace A144129
 def P841901084037761079.Spec : Prop :=
   ∀ n, P841901084037761079.a n = A144129 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P841901084037761079.correct : P841901084037761079.Spec := by
+  sequence_tactic Tactics.keepers_merged [A144129] [A144129.P841901084037761079.f1, A144129.P841901084037761079.a, A144129.P2880121179738500010.a] []
+
 end A144129
 
 /-! ## A144129.P4454235595362017183
@@ -4435,6 +4462,10 @@ namespace A144129
 /-- `Δ[(C(2*n, 2)-(n-1))*∑[n-1]]` -/
 def P14362672934563855848.Spec : Prop :=
   ∀ n, P14362672934563855848.a n = A144129 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P14362672934563855848.correct : P14362672934563855848.Spec := by
+  sequence_tactic Tactics.keepers_merged [A144129] [A144129.P14362672934563855848.f2, A144129.P14362672934563855848.f1, A144129.P14362672934563855848.a, A144129.P2880121179738500010.a] []
 
 end A144129
 
@@ -4584,7 +4615,7 @@ end A144129
 /-!
 # A144130: a(n) = ChebyshevT(4, n).
 
-The programs for A144130, the canonical program `A144130.P7760986985961990642` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144130 has offset 0).
+The programs for A144130, the canonical program `A144130.P7760986985961990642` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144130 has offset 0).
 
 The definition of A144130 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4593,7 +4624,7 @@ The definition of A144130 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `8*n^4-8*n²+1`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144130
@@ -5054,7 +5085,7 @@ end A144132.P5129126890749763724
 /-!
 # A144133: a(n) = Gegenbauer polynomial C_n^2(3).
 
-The programs for A144133, the canonical program `A144133.P3545428071058456837` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144133 has offset 0).
+The programs for A144133, the canonical program `A144133.P3545428071058456837` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144133 has offset 0).
 
 The definition of A144133 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5063,7 +5094,7 @@ The definition of A144133 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf(1/(1-12x+38x^2-12x^3+x^4))`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144133
@@ -5191,7 +5222,7 @@ end A144133
 /-!
 # A144135: a(n) = GegenbauerC[n,2,8].
 
-The programs for A144135, the canonical program `A144135.P11260963537218599350` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144135 has offset 0).
+The programs for A144135, the canonical program `A144135.P11260963537218599350` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144135 has offset 0).
 
 The definition of A144135 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5200,7 +5231,7 @@ The definition of A144135 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `16*(n+1)*a(n-1)/n-(n+2)*a(n-2)/n` with `a(0)=1, a(1)=32`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144135
@@ -5214,7 +5245,7 @@ end A144135
 /-!
 # A144138: Chebyshev polynomial of the second kind U(3,n).
 
-The programs for A144138, the canonical program `A144138.P7220908367457548337` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144138 has offset 0).
+The programs for A144138, the canonical program `A144138.P7220908367457548337` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144138 has offset 0).
 
 The definition of A144138 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5223,7 +5254,7 @@ The definition of A144138 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `8*n^3-4*n`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144138
@@ -5641,6 +5672,10 @@ namespace A144138
 def P6962058521445765714.Spec : Prop :=
   ∀ n, P6962058521445765714.a n = A144138 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P6962058521445765714.correct : P6962058521445765714.Spec := by
+  sequence_tactic Tactics.keepers_merged [A144138] [A144138.P6962058521445765714.f1, A144138.P6962058521445765714.a, A144138.P7220908367457548337.a] []
+
 end A144138
 
 /-! ## A144138.P17192688401525969051
@@ -5752,7 +5787,7 @@ end A144138
 /-!
 # A144139: Chebyshev polynomial of the second kind U(4,n).
 
-The programs for A144139, the canonical program `A144139.P1469581140721025765` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144139 has offset 0).
+The programs for A144139, the canonical program `A144139.P1469581140721025765` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144139 has offset 0).
 
 The definition of A144139 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5761,7 +5796,7 @@ The definition of A144139 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `16*n^4-12*n²+1`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144139
@@ -6285,7 +6320,7 @@ end A144140.P15407509387735593919
 /-!
 # A144141: a(n) = Hermite(n,2).
 
-The programs for A144141, the canonical program `A144141.P17318398031345118522` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144141 has offset 0).
+The programs for A144141, the canonical program `A144141.P17318398031345118522` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144141 has offset 0).
 
 The definition of A144141 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6294,7 +6329,7 @@ The definition of A144141 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor(n/2), (-1)^#*n!*4^(n-2*#)/(#!*(n-2*#)!)]`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144141
@@ -6334,7 +6369,7 @@ end A144141
 /-!
 # A144142: a(n) = Hermite(n,3).
 
-The programs for A144142, the canonical program `A144142.P16156746338738902423` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144142 has offset 0).
+The programs for A144142, the canonical program `A144142.P16156746338738902423` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144142 has offset 0).
 
 The definition of A144142 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 105 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6343,7 +6378,7 @@ The definition of A144142 is `conjectured`: the Lean definition is a formula tha
 
 `∏[6-2*(n-1)/a(n-1)]` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144142
@@ -8672,7 +8707,7 @@ end A144180
 /-!
 # A144181: INVERT transform of A118434, = row sums of triangle A144182.
 
-The programs for A144181, the canonical program `A144181.P15257799986025908274` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144181 has offset 0).
+The programs for A144181, the canonical program `A144181.P15257799986025908274` is in `Seq.B000.C025`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A144181 has offset 0).
 
 The definition of A144181 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8734,7 +8769,7 @@ end A144181
 
 `a(n-1)+2*a(n-3)` with `a(0)=1, a(1)=1, a(2)=3, a(3)=9`
 
-The canonical program, it is in `Seq.B000.C026`.
+The canonical program, it is in `Seq.B000.C025`.
 -/
 
 namespace A144181

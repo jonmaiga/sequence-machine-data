@@ -6,6 +6,7 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -14,6 +15,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -26,11 +28,12 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C046
@@ -92,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3710,6 +3714,10 @@ namespace A225367
 def P3120868349871654626.Spec : Prop :=
   ∀ n, P3120868349871654626.a n = A225367 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3120868349871654626.correct : P3120868349871654626.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225367] [A225367.P3120868349871654626.a, A225367.P6319838563113945320.a] [A153339, A153339.P7783239639608075471.a]
+
 end A225367
 
 /-! ## A225367.P1622957640156280214
@@ -3732,6 +3740,10 @@ namespace A225367
 /-- `A176059(n)*A182522(n)` -/
 def P1622957640156280214.Spec : Prop :=
   ∀ n, P1622957640156280214.a n = A225367 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1622957640156280214.correct : P1622957640156280214.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225367] [A225367.P1622957640156280214.a, A225367.P6319838563113945320.a] [A176059, A176059.P3242393250982034900.a, A182522, A182522.P14682687547002529594.a]
 
 end A225367
 
@@ -3802,6 +3814,10 @@ namespace A225367
 def P15406265884349837564.Spec : Prop :=
   ∀ n, P15406265884349837564.a n = A225367 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15406265884349837564.correct : P15406265884349837564.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225367] [A225367.P15406265884349837564.a, A225367.P6319838563113945320.a] [A000007, A000007.P6599383543502402472.a, A117855, A117855.P1819085015410306680.a]
+
 end A225367
 
 /-! ## A225367.P5016532277113448223
@@ -3847,6 +3863,10 @@ namespace A225367
 /-- `(A056594(n)²+2)*A182522(n)` -/
 def P5734959675571636384.Spec : Prop :=
   ∀ n, P5734959675571636384.a n = A225367 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5734959675571636384.correct : P5734959675571636384.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225367] [A225367.P5734959675571636384.a, A225367.P6319838563113945320.a] [A056594, A056594.P16236062631889685808.a, A182522, A182522.P14682687547002529594.a]
 
 end A225367
 
@@ -4504,7 +4524,7 @@ end A225373
 /-!
 # A225374: Powers of 111.
 
-The programs for A225374, the canonical program `A225374.P15537685602837840922` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225374 has offset 0).
+The programs for A225374, the canonical program `A225374.P15537685602837840922` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225374 has offset 0).
 
 The definition of A225374 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A225374.anchor (n : ℕ) : A225374 n = 111 ^ n` in `Proof.A225.A225374`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4513,7 +4533,7 @@ The definition of A225374 is `verified`: an anchor theorem with a hand-written p
 
 `111^n`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A225374
@@ -5086,7 +5106,7 @@ end A225380.P17965318195406243900
 /-!
 # A225381: Elimination order of the first person in a Josephus problem.
 
-The programs for A225381, the canonical program `A225381.P14980148846678090483` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225381 has offset 1).
+The programs for A225381, the canonical program `A225381.P14980148846678090483` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225381 has offset 1).
 
 The definition of A225381 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5095,7 +5115,7 @@ The definition of A225381 is `conjectured`: the Lean definition is a formula tha
 
 `ceil((n+1)/(1/xor(n, n+1)+1))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A225381
@@ -6089,7 +6109,7 @@ end A225390.P16431033582947071375
 /-!
 # A225391: Expansion of 1/(1 - x - x^2 - x^6 + x^8).
 
-The programs for A225391, the canonical program `A225391.P334697687215651741` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225391 has offset 0).
+The programs for A225391, the canonical program `A225391.P334697687215651741` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225391 has offset 0).
 
 The definition of A225391 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x-x^2-x^6+x^8))` (program `A225391.P334697687215651741`, by `A225391.P334697687215651741.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6098,7 +6118,7 @@ The definition of A225391 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x-x^2-x^6+x^8))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A225391
@@ -6238,7 +6258,7 @@ end A225391
 /-!
 # A225393: Expansion of 1/(1 - x - x^2 + x^6 - x^8).
 
-The programs for A225393, the canonical program `A225393.P18333857980002204837` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225393 has offset 0).
+The programs for A225393, the canonical program `A225393.P18333857980002204837` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225393 has offset 0).
 
 The definition of A225393 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x-x^2+x^6-x^8))` (program `A225393.P18333857980002204837`, by `A225393.P18333857980002204837.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6247,7 +6267,7 @@ The definition of A225393 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x-x^2+x^6-x^8))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A225393
@@ -6387,7 +6407,7 @@ end A225393
 /-!
 # A225394: Expansion of 1/(1 - x - x^2 + x^7 - x^9).
 
-The programs for A225394, the canonical program `A225394.P1074883390637473588` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225394 has offset 0).
+The programs for A225394, the canonical program `A225394.P1074883390637473588` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225394 has offset 0).
 
 The definition of A225394 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x-x^2+x^7-x^9))` (program `A225394.P1074883390637473588`, by `A225394.P1074883390637473588.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6396,7 +6416,7 @@ The definition of A225394 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x-x^2+x^7-x^9))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A225394
@@ -6655,7 +6675,7 @@ end A225395
 /-!
 # A225396: Expansion of 1/(1 - x - x^2 + x^10 - x^12).
 
-The programs for A225396, the canonical program `A225396.P8129197900413706299` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225396 has offset 0).
+The programs for A225396, the canonical program `A225396.P8129197900413706299` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225396 has offset 0).
 
 The definition of A225396 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x-x^2+x^10-x^12))` (program `A225396.P8129197900413706299`, by `A225396.P8129197900413706299.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6664,7 +6684,7 @@ The definition of A225396 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x-x^2+x^10-x^12))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A225396

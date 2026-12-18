@@ -18,12 +18,13 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C027
-import Seq.B000.C029
+import Seq.B000.C028
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C036
@@ -5503,13 +5504,6 @@ namespace A355582
 /-- `A060904(n+1)*A065331(n+1)` -/
 def P15336962289989679711.Spec : Prop :=
   ∀ n, P15336962289989679711.a n = A355582 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P15336962289989679711.correct : P15336962289989679711.Spec := by
-  intro n
-  simp only [A355582, Nat.add_sub_cancel, A355582.P15336962289989679711.a, A355582.P2103007522092691824.a, A006519, A006519.P10435570611646570274.a, A038500, A038500.P18314557775098268376.a, A060904, A060904.P2539972540385605862.a, A065331, A065331.P8774004989157438008.a, A112765, A112765.P4892120039852414895.a, A171977, A171977.P14092944863121073856.a, A038712, A038712.P3404197303190209645.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A355582
 

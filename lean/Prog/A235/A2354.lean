@@ -20,9 +20,9 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -31,6 +31,7 @@ import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C052
@@ -89,6 +90,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1387,7 +1390,7 @@ end A235431.P312357201330108417
 /-!
 # A235432: Number of (n+1) X (1+1) 0..2 arrays with the difference between each 2 X 2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
 
-The programs for A235432, the canonical program `A235432.P13311087756868480814` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235432 has offset 1).
+The programs for A235432, the canonical program `A235432.P13311087756868480814` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235432 has offset 1).
 
 The definition of A235432 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 124 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1396,7 +1399,7 @@ The definition of A235432 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((81-65x-596x^2-38x^3+800x^4+48x^5-216x^6)/(1-8x+x^2+64x^3+14x^4-88x^5-8x^6+24x^7))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235432
@@ -1845,7 +1848,7 @@ end A235442.P8283681788241089995
 /-!
 # A235443: Number of (n+1) X (2+1) 0..1 arrays with the difference between each 2 X 2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
 
-The programs for A235443, the canonical program `A235443.P13407381152149536143` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235443 has offset 1).
+The programs for A235443, the canonical program `A235443.P13407381152149536143` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235443 has offset 1).
 
 The definition of A235443 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 122 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1854,7 +1857,7 @@ The definition of A235443 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((58-82x-116x^2+112x^3+112x^4-10x^5-16x^6)/(1-8x+8x^2+16x^3-12x^4-14x^5+x^6+2x^7))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235443
@@ -2426,6 +2429,10 @@ namespace A235451
 def P8090687014650721348.Spec : Prop :=
   ∀ n, P8090687014650721348.a n = A235451 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P8090687014650721348.correct : P8090687014650721348.Spec := by
+  sequence_tactic Tactics.keepers_merged [A235451] [A235451.P8090687014650721348.f1, A235451.P8090687014650721348.a, A235451.P10391140467246484441.a] []
+
 end A235451
 
 /-! ## A235451.P4752442832480552679
@@ -2454,6 +2461,10 @@ namespace A235451
 /-- `∑[∑[ogf((1+2x+3x^2)/(1+2x+2x^2+x^3))]]` -/
 def P4752442832480552679.Spec : Prop :=
   ∀ n, P4752442832480552679.a n = A235451 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P4752442832480552679.correct : P4752442832480552679.Spec := by
+  sequence_tactic Tactics.keepers_merged [A235451] [A235451.P4752442832480552679.f2, A235451.P4752442832480552679.f1, A235451.P4752442832480552679.a, A235451.P10391140467246484441.a] []
 
 end A235451
 
@@ -2578,6 +2589,10 @@ namespace A235451
 def P1808164774224192703.Spec : Prop :=
   ∀ n, P1808164774224192703.a n = A235451 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P1808164774224192703.correct : P1808164774224192703.Spec := by
+  sequence_tactic Tactics.keepers_merged [A235451] [A235451.P1808164774224192703.f1, A235451.P1808164774224192703.a, A235451.P10391140467246484441.a] []
+
 end A235451
 
 /-! ## A235451.P13925017392463796877
@@ -2600,6 +2615,10 @@ namespace A235451
 /-- `A117447(n)+n` -/
 def P13925017392463796877.Spec : Prop :=
   ∀ n, P13925017392463796877.a n = A235451 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13925017392463796877.correct : P13925017392463796877.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A235451] [A235451.P13925017392463796877.a, A235451.P10391140467246484441.a] [A117447, A117447.P12331368162387993213.a]
 
 end A235451
 
@@ -7852,6 +7871,10 @@ namespace A235499
 def P11433585925521195106.Spec : Prop :=
   ∀ n, (P11433585925521195106.a n : ℤ) = A235499 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P11433585925521195106.correct : P11433585925521195106.Spec := by
+  sequence_tactic Tactics.keepers_merged [A235499] [A235499.P11433585925521195106.f1, A235499.P11433585925521195106.a, A235499.P3972090955667368171.a] []
+
 end A235499
 
 /-! ## A235499.P474172482483041728
@@ -8204,6 +8227,10 @@ namespace A235499
 /-- `Δ[n²-A130483(n)]` -/
 def P17520195227421398052.Spec : Prop :=
   ∀ n, P17520195227421398052.a n = A235499 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17520195227421398052.correct : P17520195227421398052.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A235499] [A235499.P17520195227421398052.f1, A235499.P17520195227421398052.a, A235499.P3972090955667368171.a] [A130483, A130483.P4468725539351596921.a]
 
 end A235499
 

@@ -19,7 +19,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C023
+import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C033
@@ -40,7 +40,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -80,6 +80,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1766,7 +1768,7 @@ end A257346
 /-!
 # A257349: a(1) = 16, a(n) = sigma(a(n-1)).
 
-The programs for A257349, the canonical program `A257349.P11043506227053085705` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257349 has offset 1).
+The programs for A257349, the canonical program `A257349.P11043506227053085705` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257349 has offset 1).
 
 The definition of A257349 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000203(a(n-1))` (program `A257349.P11043506227053085705`, by `A257349.P11043506227053085705.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1775,7 +1777,7 @@ The definition of A257349 is `verified`: the Lean definition is proven equivalen
 
 `A000203(a(n-1))` with `a(0)=16`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A257349
@@ -2199,6 +2201,10 @@ namespace A257352
 def P15087830323302485453.Spec : Prop :=
   ∀ n, (P15087830323302485453.a n : ℤ) = A257352 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15087830323302485453.correct : P15087830323302485453.Spec := by
+  sequence_tactic Tactics.keepers_merged [A257352] [A257352.P15087830323302485453.f1, A257352.P15087830323302485453.a, A257352.P7440498178181604951.a] []
+
 end A257352
 
 /-! ## A257352.P4235916402423568616
@@ -2274,6 +2280,10 @@ namespace A257352
 /-- `(5*(n-1)*A008592(n)+2)/2` -/
 def P1896750929780492315.Spec : Prop :=
   ∀ n, P1896750929780492315.a n = (A257352 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1896750929780492315.correct : P1896750929780492315.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A257352] [A257352.P1896750929780492315.a, A257352.P7440498178181604951.a] [A008592, A008592.P4981059802862696142.a]
 
 end A257352
 

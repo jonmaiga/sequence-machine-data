@@ -27,15 +27,13 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
-import Seq.B000.C047
+import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -94,6 +92,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4055,6 +4054,10 @@ namespace A058663
 def P9892355996546786565.Spec : Prop :=
   ∀ n, (P9892355996546786565.a n : ℤ) = A058663 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9892355996546786565.correct : P9892355996546786565.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A058663] [A058663.P9892355996546786565.a, A058663.P16188810588954216675.a] [A000010, A000010.P4673923239450215316.a, A051953, A051953.P11179276897610979764.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+
 end A058663
 
 /-! ## A058663.P16188810588954216675
@@ -4617,6 +4620,10 @@ namespace A058665
 /-- `gcd(n+2, A051953(n+1))` -/
 def P1762457033292653108.Spec : Prop :=
   ∀ n, (P1762457033292653108.a n : ℤ) = A058665 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1762457033292653108.correct : P1762457033292653108.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A058665] [A058665.P1762457033292653108.a, A058665.P3409862282001963184.a] [A000010, A000010.P4673923239450215316.a, A051953, A051953.P11179276897610979764.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A058665
 

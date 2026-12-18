@@ -3,6 +3,7 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
+import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
@@ -105,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2463,6 +2465,10 @@ namespace A319930
 /-- `A000332(n)-(n-3)*A161680(n)` -/
 def P1818999578628949156.Spec : Prop :=
   ∀ n, P1818999578628949156.a n = A319930 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1818999578628949156.correct : P1818999578628949156.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A319930] [A319930.P1818999578628949156.a, A319930.P15752654091676764985.a] [A000332, A000332.P5946310388023661265.a, A161680, A161680.P17206074215489759881.a]
 
 end A319930
 

@@ -14,10 +14,10 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -25,15 +25,15 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C039
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
@@ -46,6 +46,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C011
@@ -100,6 +101,8 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4515,6 +4518,10 @@ namespace A014551
 def P13906336421502648621.Spec : Prop :=
   ∀ n, P13906336421502648621.a n = A014551 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13906336421502648621.correct : P13906336421502648621.Spec := by
+  sequence_tactic Tactics.keepers_merged [A014551] [A014551.P13906336421502648621.f1, A014551.P13906336421502648621.a, A014551.P15201545406723710920.a] []
+
 end A014551
 
 /-! ## A014551.P2755991364782420765
@@ -6831,6 +6838,10 @@ namespace A014577
 /-- `1-A038189(n+1)` -/
 def P3627578803086755857.Spec : Prop :=
   ∀ n, P3627578803086755857.a n = A014577 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3627578803086755857.correct : P3627578803086755857.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A014577] [A014577.P3627578803086755857.a, A014577.P18150949447596937918.a] [A014707, A014707.P14309168736324698614.f1, A014707.P14309168736324698614.a, A038189, A038189.P710315829662968223.a]
 
 end A014577
 

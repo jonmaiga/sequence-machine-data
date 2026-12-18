@@ -18,6 +18,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
@@ -9347,7 +9348,7 @@ end A194591.P365623388088743562
 /-!
 # A194593: Semiprimes s such that phi(s)/2 is prime.
 
-The programs for A194593, the canonical program `A194593.P1917004072533663259` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194593 has offset 1).
+The programs for A194593, the canonical program `A194593.P1917004072533663259` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A194593 has offset 1).
 
 The definition of A194593 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9379,7 +9380,7 @@ end A194593
 
 `2*A005385(A028310(n))-C(A047994(n+1), n+1)`
 
-The canonical program, it is in `Seq.B010.C000`.
+The canonical program, it is in `Seq.B009.C000`.
 -/
 
 namespace A194593

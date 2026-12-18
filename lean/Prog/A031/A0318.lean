@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -8,16 +9,15 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C010
-import Seq.B000.C012
-import Seq.B000.C020
+import Seq.B000.C011
+import Seq.B000.C019
 import Seq.B000.C023
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C046
 import Seq.B001.C000
-import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B002.C000
@@ -44,6 +44,11 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A031872: Lexically first 9-mark Golomb ruler.
@@ -840,7 +845,7 @@ end A031877.P6705592145325246725
 /-!
 # A031878: Maximal number of edges in Hamiltonian path in complete graph on n nodes.
 
-The programs for A031878, the canonical program `A031878.P14670998733422164431` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A031878 has offset 1).
+The programs for A031878, the canonical program `A031878.P11767441620460191035` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A031878 has offset 1).
 
 The definition of A031878 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -848,15 +853,27 @@ The definition of A031878 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A031878.P14670998733422164431
 
 `(n*n+n-(n-1)*n%2)/2`
-
-The canonical program, it is in `Seq.B000.C007`.
 -/
+
+namespace A031878.P14670998733422164431
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n * n + n : ℤ) - ((n : ℤ) - 1) * ((n % 2 : ℕ) : ℤ) : ℚ) / 2
+
+end
+
+end A031878.P14670998733422164431
 
 namespace A031878
 
 /-- `(n*n+n-(n-1)*n%2)/2` -/
 def P14670998733422164431.Spec : Prop :=
   ∀ n, P14670998733422164431.a n = (A031878 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P14670998733422164431.correct : P14670998733422164431.Spec := by
+  sequence_tactic Tactics.keepers_merged [A031878] [A031878.P14670998733422164431.a, A031878.P11767441620460191035.f1, A031878.P11767441620460191035.a] []
 
 end A031878
 
@@ -1142,26 +1159,19 @@ end A031878
 /-! ## A031878.P11767441620460191035
 
 `∑[4-a(n-1)]+a(n-2)-1` with `a(0)=0, a(1)=1`
+
+The canonical program, it is in `Seq.B000.C007`.
 -/
-
-namespace A031878.P11767441620460191035
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n f1 =>
-  4 - f1 (n - 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 1] fun n a =>
-  ∑ j ∈ Finset.range (n + 1), f1 j + a (n - 2) - 1
-
-end
-
-end A031878.P11767441620460191035
 
 namespace A031878
 
 /-- `∑[4-a(n-1)]+a(n-2)-1` -/
 def P11767441620460191035.Spec : Prop :=
   ∀ n, P11767441620460191035.a n = A031878 (n + 1)
+
+theorem P11767441620460191035.correct : P11767441620460191035.Spec := by
+  intro n
+  simp only [A031878, Nat.add_sub_cancel]
 
 end A031878
 

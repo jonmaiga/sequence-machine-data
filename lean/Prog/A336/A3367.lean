@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -15,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -27,7 +29,6 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -93,6 +94,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A336700: Numbers k such that the odd part of (1+k) divides (1 + odd part of sigma(k)).
@@ -1123,6 +1129,10 @@ namespace A336722
 /-- `gcd(A007955(n+1), gcd(A000005(n+1), A000203(n+1)))` -/
 def P16584552247614679988.Spec : Prop :=
   ∀ n, (P16584552247614679988.a n : ℤ) = A336722 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16584552247614679988.correct : P16584552247614679988.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A336722] [A336722.P16584552247614679988.a, A336722.P17887129013685471247.a] [A000005, A000005.P16091521709108585461.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A007955, A007955.P14752630106558465512.a, A009205, A009205.P2297388309160115762.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A336722
 

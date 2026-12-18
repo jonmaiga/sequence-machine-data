@@ -20,8 +20,9 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C023
+import Seq.B000.C022
 import Seq.B000.C024
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -14770,7 +14771,7 @@ end A045094
 /-!
 # A045095: Numbers whose base-4 representation contains exactly two 1's and no 2's.
 
-The programs for A045095, the canonical program `A045095.P13450809254166461907` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045095 has offset 1).
+The programs for A045095, the canonical program `A045095.P13450809254166461907` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045095 has offset 1).
 
 The definition of A045095 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2304 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14779,7 +14780,7 @@ The definition of A045095 is `conjectured`: the Lean definition is a formula tha
 
 `A023713(A023693(1+n)+1)`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A045095
@@ -15384,7 +15385,7 @@ end A045096
 /-!
 # A045097: Numbers whose base-4 representation contains exactly two 1's and two 2's.
 
-The programs for A045097, the canonical program `A045097.P8038663028172588277` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045097 has offset 1).
+The programs for A045097, the canonical program `A045097.P8038663028172588277` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045097 has offset 1).
 
 The definition of A045097 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3270 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15483,7 +15484,7 @@ end A045097
 
 `∩[A023715(n+1), A039004(n+1)]`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A045097

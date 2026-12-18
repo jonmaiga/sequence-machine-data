@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -20,10 +19,10 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -49,7 +48,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -84,7 +82,6 @@ import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
-import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -111,6 +108,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -260,7 +258,7 @@ end A345301
 /-!
 # A345302: a(n) = Sum_{p|n, p prime} lcm(p,n/p).
 
-The programs for A345302, the canonical program `A345302.P7077126449735329200` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A345302 has offset 1).
+The programs for A345302, the canonical program `A345302.P7077126449735329200` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A345302 has offset 1).
 
 The definition of A345302 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -269,7 +267,7 @@ The definition of A345302 is `conjectured`: the Lean definition is a formula tha
 
 `∑{p}[n+1, lcm(#, (n+1)/#)]`
 
-The canonical program, it is in `Seq.B000.C048`.
+The canonical program, it is in `Seq.B000.C047`.
 -/
 
 namespace A345302
@@ -1767,6 +1765,10 @@ namespace A345320
 def P2786738570215148642.Spec : Prop :=
   ∀ n, P2786738570215148642.a n = A345320 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2786738570215148642.correct : P2786738570215148642.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A345320] [A345320.P2786738570215148642.f1, A345320.P2786738570215148642.a, A345320.P2768063189840868714.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A069290, A069290.P6266587800206818294.a, A000188, A000188.P18128357374562736993.f1, A000188.P18128357374562736993.a]
+
 end A345320
 
 /-! ## A345320.P10752770915698573317
@@ -1893,6 +1895,10 @@ namespace A345320
 /-- `A000203(n+1)-A000203(A000188(n+1))` -/
 def P1001379034132634405.Spec : Prop :=
   ∀ n, P1001379034132634405.a n = A345320 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1001379034132634405.correct : P1001379034132634405.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A345320] [A345320.P1001379034132634405.a, A345320.P2768063189840868714.a] [A000188, A000188.P18128357374562736993.f1, A000188.P18128357374562736993.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A069290, A069290.P6266587800206818294.a]
 
 end A345320
 
@@ -7970,6 +7976,10 @@ namespace A345371
 /-- `A034444(n+1)-A034444(A057521(n+1))` -/
 def P1080516886458710067.Spec : Prop :=
   ∀ n, P1080516886458710067.a n = A345371 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1080516886458710067.correct : P1080516886458710067.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A345371] [A345371.P1080516886458710067.a, A345371.P15943345332420559631.a] [A034444, A034444.P6574915864346323298.a, A057521, A057521.P7284310941140114823.a, A323308, A323308.P13705898636068285078.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A003557, A003557.P6364735403900941810.a, A064549, A064549.P18019400484953624932.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A345371
 

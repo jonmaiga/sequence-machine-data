@@ -13,14 +13,13 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -51,6 +50,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -101,6 +101,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4806,7 +4807,7 @@ end A289031
 /-!
 # A289034: Fixed point of the morphism 0->010, 1->10 starting with 1.
 
-The programs for A289034, the canonical program `A289034.P3101325627668885776` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289034 has offset 1).
+The programs for A289034, the canonical program `A289034.P3101325627668885776` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289034 has offset 1).
 
 The definition of A289034 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5209,7 +5210,7 @@ end A289034
 
 `1-A189479(n+1)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A289034
@@ -6071,7 +6072,7 @@ end A289036
 /-!
 # A289037: Positions of 1 in A289035; complement of A289036.
 
-The programs for A289037, the canonical program `A289037.P4497878141618506817` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289037 has offset 1).
+The programs for A289037, the canonical program `A289037.P4497878141618506817` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289037 has offset 1).
 
 The definition of A289037 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6130,7 +6131,7 @@ end A289037
 
 `∑[A276864(abs(1-n)+1)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A289037
@@ -7842,6 +7843,10 @@ namespace A289055
 /-- `(col(n)+1)*(A158611(row(n)+2)+1)` -/
 def P16829012166091813134.Spec : Prop :=
   ∀ n, P16829012166091813134.a n = A289055 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16829012166091813134.correct : P16829012166091813134.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A289055] [A289055.P16829012166091813134.a, A289055.P12978513394096284979.a] [A028815, A028815.P810525423351225743.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008578, A008578.P3639467937083264764.a]
 
 end A289055
 
@@ -12038,6 +12043,10 @@ namespace A289099
 /-- `A282005(n)+1-A288699(n)` -/
 def P11417620755037546524.Spec : Prop :=
   ∀ n, P11417620755037546524.a n = A289099 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11417620755037546524.correct : P11417620755037546524.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A289099] [A289099.P11417620755037546524.a, A289099.P12711524610052574698.a] [A282005, A282005.P6948125954037535404.a, A288699, A288699.P6171938525442146434.a]
 
 end A289099
 

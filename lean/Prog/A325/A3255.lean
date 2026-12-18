@@ -14,6 +14,7 @@ import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -22,9 +23,10 @@ import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
@@ -40,11 +42,10 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -98,6 +99,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4863,6 +4865,10 @@ namespace A325541
 def P7054348468039440848.Spec : Prop :=
   ∀ n, P7054348468039440848.a n = A325541 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7054348468039440848.correct : P7054348468039440848.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325541] [A325541.P7054348468039440848.f2, A325541.P7054348468039440848.f3, A325541.P7054348468039440848.f1, A325541.P7054348468039440848.a, A325541.P8609790583688640712.f1, A325541.P8609790583688640712.a] [A065333, A065333.P12642496708140984404.f1, A065333.P12642496708140984404.a, A182582, A182582.P13784820974145358773.a, A325539, A325539.P1534976636247493424.f1, A325539.P1534976636247493424.f2, A325539.P1534976636247493424.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A096268, A096268.P10327595005272142114.a, A182581, A182581.P15975095684460395508.a, A035263, A035263.P6825362395192920526.a, A000035, A000035.P2023072528413494694.a, A001511, A001511.P17146462531039486101.a]
+
 end A325541
 
 /-! ## A325541.P18062483463224820896
@@ -9457,7 +9463,7 @@ end A325595.P10778998903229805545
 /-!
 # A325596: a(n) = Sum_{d|n} mu(n/d) * (-1)^(d + 1) * d.
 
-The programs for A325596, the canonical program `A325596.P2900556824578917721` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325596 has offset 1).
+The programs for A325596, the canonical program `A325596.P2900556824578917721` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325596 has offset 1).
 
 The definition of A325596 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{d}[n+1, A008683((n+1)/#)*(-1)^(#+1)*#]` (program `A325596.P2900556824578917721`, by `A325596.P2900556824578917721.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9466,7 +9472,7 @@ The definition of A325596 is `verified`: the Lean definition is proven equivalen
 
 `∑{d}[n+1, A008683((n+1)/#)*(-1)^(#+1)*#]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325596

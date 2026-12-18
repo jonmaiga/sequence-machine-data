@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -25,7 +26,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
@@ -95,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4627,6 +4628,10 @@ namespace A206268
 def P9393558027782757496.Spec : Prop :=
   ∀ n, P9393558027782757496.a n = A206268 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9393558027782757496.correct : P9393558027782757496.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A206268] [A206268.P9393558027782757496.a, A206268.P13186779691378850607.a] [A191830, A191830.P14000421895983674445.a]
+
 end A206268
 
 /-! ## A206268.P2792279870713457714
@@ -4649,6 +4654,10 @@ namespace A206268
 /-- `A000045(n+1)-A240847(n)` -/
 def P2792279870713457714.Spec : Prop :=
   ∀ n, P2792279870713457714.a n = A206268 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2792279870713457714.correct : P2792279870713457714.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A206268] [A206268.P2792279870713457714.a, A206268.P13186779691378850607.a] [A000045, A000045.P11838749114346432762.a, A240847, A240847.P6276836629425897663.a]
 
 end A206268
 
@@ -4675,6 +4684,10 @@ namespace A206268
 /-- `∑[A191830(n)]+1-A191830(n)` -/
 def P12460697339021224874.Spec : Prop :=
   ∀ n, P12460697339021224874.a n = A206268 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12460697339021224874.correct : P12460697339021224874.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A206268] [A206268.P12460697339021224874.f1, A206268.P12460697339021224874.a, A206268.P13186779691378850607.a] [A191830, A191830.P14000421895983674445.a]
 
 end A206268
 

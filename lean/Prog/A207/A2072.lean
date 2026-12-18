@@ -61,6 +61,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1970,6 +1971,10 @@ namespace A207255
 def P65020011692717140.Spec : Prop :=
   ∀ n, P65020011692717140.a n = (A207255 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P65020011692717140.correct : P65020011692717140.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A207255] [A207255.P65020011692717140.a, A207255.P3870769650535886976.f2, A207255.P3870769650535886976.f1, A207255.P3870769650535886976.a] [A028563, A028563.P15186121141906373506.a]
+
 end A207255
 
 /-! ## A207255.P3870769650535886976
@@ -3438,6 +3443,10 @@ namespace A207276
 /-- `sqrt(A207277(n+1))` -/
 def P11687524832414830036.Spec : Prop :=
   ∀ n, P11687524832414830036.a n = (A207276 (n + 1) : ℝ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11687524832414830036.correct : P11687524832414830036.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A207276] [A207276.P11687524832414830036.a, A207276.P16385525762538278936.a] [A207277, A207277.P9988503482366594588.a]
 
 end A207276
 

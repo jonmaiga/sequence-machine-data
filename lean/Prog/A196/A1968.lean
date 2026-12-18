@@ -18,6 +18,7 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
@@ -26,11 +27,11 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C050
@@ -38,7 +39,7 @@ import Seq.B001.C000
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C009
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -74,6 +75,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3490,6 +3492,10 @@ namespace A196875
 def P10013503080091842302.Spec : Prop :=
   ∀ n, P10013503080091842302.a n = A196875 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P10013503080091842302.correct : P10013503080091842302.Spec := by
+  sequence_tactic Tactics.keepers_merged [A196875] [A196875.P10013503080091842302.a, A196875.P6494403398003307148.a] []
+
 end A196875
 
 /-! ## A196875.P6494403398003307148
@@ -3532,6 +3538,10 @@ namespace A196875
 def P5507526310813323918.Spec : Prop :=
   ∀ n, P5507526310813323918.a n = A196875 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5507526310813323918.correct : P5507526310813323918.Spec := by
+  sequence_tactic Tactics.keepers_merged [A196875] [A196875.P5507526310813323918.a, A196875.P6494403398003307148.a] []
+
 end A196875
 
 /-! ## A196875.P14615786684380605257
@@ -3554,6 +3564,10 @@ namespace A196875
 /-- `a(n-1)+a(n-1)-a(n-5)+1` -/
 def P14615786684380605257.Spec : Prop :=
   ∀ n, P14615786684380605257.a n = A196875 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P14615786684380605257.correct : P14615786684380605257.Spec := by
+  sequence_tactic Tactics.keepers_merged [A196875] [A196875.P14615786684380605257.a, A196875.P6494403398003307148.a] []
 
 end A196875
 

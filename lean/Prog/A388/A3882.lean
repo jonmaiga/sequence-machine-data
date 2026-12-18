@@ -10,17 +10,17 @@ import Seq.B000.C018
 import Seq.B000.C026
 import Seq.B000.C030
 import Seq.B000.C032
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
-import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -62,6 +62,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1045,6 +1046,10 @@ namespace A388270
 def P1635140434113202113.Spec : Prop :=
   ∀ n, P1635140434113202113.a n = A388270 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1635140434113202113.correct : P1635140434113202113.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A388270] [A388270.P1635140434113202113.a, A388270.P10233009455192801401.a] [A000005, A000005.P16091521709108585461.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A009194, A009194.P14144043731484759061.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
+
 end A388270
 
 /-! ## A388270.P6902611056639493267
@@ -1465,27 +1470,17 @@ end A388272.P16380589166622916113
 /-!
 # A388274: a(n) = A053585(sigma(n)).
 
-The programs for A388274, the canonical program `A388274.P18350149075822119324` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388274 has offset 1).
+The programs for A388274, the canonical program `A388274.P8225117107597274990` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A388274 has offset 1).
 
-The definition of A388274 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A071178, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A388274 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A053585, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A388274.P8225117107597274990
 
 `A053585(A000203(n+1))`
 
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+The canonical program, it is in `Seq.B003.C006`.
 -/
-
-namespace A388274.P8225117107597274990
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A053585 (A000203 (n + 1)).toNat
-
-end
-
-end A388274.P8225117107597274990
 
 namespace A388274
 
@@ -1493,14 +1488,26 @@ namespace A388274
 def P8225117107597274990.Spec : Prop :=
   ∀ n, P8225117107597274990.a n = A388274 (n + 1)
 
+theorem P8225117107597274990.correct : P8225117107597274990.Spec := by
+  intro n
+  simp only [A388274, Nat.add_sub_cancel]
+
 end A388274
 
 /-! ## A388274.P18350149075822119324
 
 `A071190(n+1)^A071178(A000203(n+1))`
-
-The canonical program, it is in `Seq.B003.C006`.
 -/
+
+namespace A388274.P18350149075822119324
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A071190 (n + 1) : ℚ) ^ (A071178 (A000203 (n + 1)).toNat : ℤ)
+
+end
+
+end A388274.P18350149075822119324
 
 namespace A388274
 
@@ -2179,6 +2186,10 @@ namespace A388282
 /-- `A388281(1+n)+A388031(n+1)` -/
 def P14521251831194968931.Spec : Prop :=
   ∀ n, P14521251831194968931.a n = A388282 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14521251831194968931.correct : P14521251831194968931.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A388282] [A388282.P14521251831194968931.a, A388282.P4645080312831076640.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A276086, A276086.P2628529171982043184.a, A388031, A388031.P9747482596570530976.a, A388281, A388281.P10751153511483400946.a, A002110, A002110.P13704446489392701398.a, A053669, A053669.P10326959857469451860.f1, A053669.P10326959857469451860.a, A276084, A276084.P15799807898370521007.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A257993, A257993.P18260690725132556195.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
 
 end A388282
 

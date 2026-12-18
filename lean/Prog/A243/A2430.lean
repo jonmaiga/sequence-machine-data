@@ -25,6 +25,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
@@ -102,6 +103,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3301,6 +3303,10 @@ namespace A243038
 /-- `(A101168(n+3)+1)/2` -/
 def P1964303183198348252.Spec : Prop :=
   ∀ n, P1964303183198348252.a n = (A243038 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1964303183198348252.correct : P1964303183198348252.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A243038] [A243038.P1964303183198348252.a, A243038.P14080859577111026691.a] [A101168, A101168.P1306397963761767710.a]
 
 end A243038
 
@@ -6821,6 +6827,10 @@ namespace A243071
 def P12439198397174667291.Spec : Prop :=
   ∀ n, P12439198397174667291.a n = A243071 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12439198397174667291.correct : P12439198397174667291.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A243071] [A243071.P12439198397174667291.a, A243071.P12484383641158862297.a] [A122111, A122111.P18124015185857335041.a, A253566, A253566.P9103107584596957047.a, A292383, A292383.P14192681762593833880.a, A292385, A292385.P776466176928444199.a, A055010, A055010.P5809687151668349460.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A105560, A105560.P10934841406439867276.a, A252464, A252464.P3254356038760733171.a, A253564, A253564.P2152431909121566970.a, A292373, A292373.P17421631668702114152.a, A292384, A292384.P10770707212818105069.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A008578, A008578.P3639467937083264764.a, A048735, A048735.P2863035607821774679.a, A059905, A059905.P13127146245597209348.a, A156552, A156552.P8999755264744801691.a, A252463, A252463.P9404790189412916411.a, A000079, A000079.P10855139691139572931.a, A052126, A052126.P1944428405920482243.a, A061395, A061395.P8431317036300486107.a, A152271, A152271.P6659965972248271911.a, A158611, A158611.P9275629407611603775.a, A243502, A243502.P11791647281875328885.a]
+
 end A243071
 
 /-! ## A243071.P15117329767700122386
@@ -7606,7 +7616,7 @@ end A243073
 /-!
 # A243074: a(1) = 1, a(n) = n/p^(k-1), where p = largest prime dividing n and p^k = highest power of p dividing n.
 
-The programs for A243074, the canonical program `A243074.P6910029884229255604` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A243074 has offset 1).
+The programs for A243074, the canonical program `A243074.P6910029884229255604` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A243074 has offset 1).
 
 The definition of A243074 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051119, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -7615,7 +7625,7 @@ The definition of A243074 is `conditional`: the Lean definition is an OEIS formu
 
 `A006530(n+1)*A051119(n+1)`
 
-The canonical program, it is in `Seq.B005.C001`.
+The canonical program, it is in `Seq.B004.C002`.
 -/
 
 namespace A243074
@@ -7935,13 +7945,6 @@ namespace A243074
 /-- `(A046665(n+1)+A020639(n+1))*A051119(n+1)` -/
 def P14323920752480741592.Spec : Prop :=
   ∀ n, P14323920752480741592.a n = A243074 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P14323920752480741592.correct : P14323920752480741592.Spec := by
-  intro n
-  simp only [A243074, Nat.add_sub_cancel, A243074.P14323920752480741592.a, A243074.P6910029884229255604.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A046665, A046665.P1080562192971006030.a, A051119, A051119.P33126866714900772.a, A053585, A053585.P10057542052652531507.a, A071178, A071178.P17375525505785378954.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A243074
 
@@ -9341,6 +9344,10 @@ namespace A243094
 /-- `A232162(n+1)+A232162(n)+A000007(n)` -/
 def P14406203336252085486.Spec : Prop :=
   ∀ n, P14406203336252085486.a n = A243094 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14406203336252085486.correct : P14406203336252085486.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A243094] [A243094.P14406203336252085486.a, A243094.P4463870826964132106.a] [A000007, A000007.P6599383543502402472.a, A232162, A232162.P4643264864054769089.a]
 
 end A243094
 

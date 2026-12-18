@@ -22,6 +22,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -48,6 +49,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -103,6 +105,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -445,7 +449,7 @@ end A287104
 /-!
 # A287105: Positions of 0 in A287104.
 
-The programs for A287105, the canonical program `A287105.P13514528984223767201` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287105 has offset 1).
+The programs for A287105, the canonical program `A287105.P13514528984223767201` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287105 has offset 1).
 
 The definition of A287105 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -471,13 +475,17 @@ namespace A287105
 def P620254842353532347.Spec : Prop :=
   ∀ n, P620254842353532347.a n = A287105 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P620254842353532347.correct : P620254842353532347.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A287105] [A287105.P620254842353532347.a, A287105.P13514528984223767201.f1, A287105.P13514528984223767201.a] [A287075, A287075.P12897444898403464831.a, A287104, A287104.P16075678606677278216.f1, A287104.P16075678606677278216.a]
+
 end A287105
 
 /-! ## A287105.P13514528984223767201
 
 `∑[4-A287104(n+1)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287105
@@ -512,6 +520,10 @@ namespace A287105
 /-- `A287075(n+1)+A001489(n+1)+1` -/
 def P11249750900061301464.Spec : Prop :=
   ∀ n, P11249750900061301464.a n = A287105 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11249750900061301464.correct : P11249750900061301464.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A287105] [A287105.P11249750900061301464.a, A287105.P13514528984223767201.f1, A287105.P13514528984223767201.a] [A001489, A001489.P15233530513763566776.a, A287075, A287075.P12897444898403464831.a, A287104, A287104.P16075678606677278216.f1, A287104.P16075678606677278216.a]
 
 end A287105
 
@@ -3787,7 +3799,7 @@ end A287128
 /-!
 # A287129: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 245", based on the 5-celled von Neumann neighborhood.
 
-The programs for A287129, the canonical program `A287129.P5117317650301329965` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287129 has offset 0).
+The programs for A287129, the canonical program `A287129.P5117317650301329965` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287129 has offset 0).
 
 The definition of A287129 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3823,7 +3835,7 @@ end A287129
 
 `A266678(n)*A288020(n)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287129
@@ -4283,7 +4295,7 @@ end A287131
 /-!
 # A287132: Decimal representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 245", based on the 5-celled von Neumann neighborhood.
 
-The programs for A287132, the canonical program `A287132.P3849054294059386704` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287132 has offset 0).
+The programs for A287132, the canonical program `A287132.P3849054294059386704` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287132 has offset 0).
 
 The definition of A287132 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4395,7 +4407,7 @@ end A287132
 
 `and(A287193(n), A288763(n))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287132
@@ -7286,6 +7298,10 @@ namespace A287169
 /-- `A057427(n)*A107334(2*n)+1` -/
 def P12736161268621556982.Spec : Prop :=
   ∀ n, P12736161268621556982.a n = A287169 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12736161268621556982.correct : P12736161268621556982.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A287169] [A287169.P12736161268621556982.a, A287169.P15362053330590991292.a] [A057427, A057427.P17645173493419391152.a, A107334, A107334.P11079122347900541437.a]
 
 end A287169
 
@@ -10493,7 +10509,7 @@ end A287189.P17526786140008324252
 /-!
 # A287190: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 253", based on the 5-celled von Neumann neighborhood.
 
-The programs for A287190, the canonical program `A287190.P14141146628365090120` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287190 has offset 0).
+The programs for A287190, the canonical program `A287190.P14141146628365090120` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287190 has offset 0).
 
 The definition of A287190 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 101 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10571,7 +10587,7 @@ end A287190
 
 `A094026(and(A267352(n), A287192(n)))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287190
@@ -11042,6 +11058,10 @@ namespace A287192
 def P15088159378403591043.Spec : Prop :=
   ∀ n, P15088159378403591043.a n = A287192 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15088159378403591043.correct : P15088159378403591043.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A287192] [A287192.P15088159378403591043.f1, A287192.P15088159378403591043.a, A287192.P9212492187600123384.a] [A053438, A053438.P3645887928922430356.a, A286772, A286772.P3630278976342246387.a]
+
 end A287192
 
 /-! ## A287192.P4063557217281926355
@@ -11064,6 +11084,10 @@ namespace A287192
 /-- `A153284(n+1)*A286772(n)` -/
 def P4063557217281926355.Spec : Prop :=
   ∀ n, P4063557217281926355.a n = A287192 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4063557217281926355.correct : P4063557217281926355.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A287192] [A287192.P4063557217281926355.a, A287192.P9212492187600123384.a] [A153284, A153284.P14108489124334691388.a, A286772, A286772.P3630278976342246387.a]
 
 end A287192
 
@@ -12058,7 +12082,7 @@ end A287195
 /-!
 # A287196: Binary representation of the diagonal from the origin to the corner of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 259", based on the 5-celled von Neumann neighborhood.
 
-The programs for A287196, the canonical program `A287196.P12136604551129073341` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287196 has offset 0).
+The programs for A287196, the canonical program `A287196.P12136604551129073341` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287196 has offset 0).
 
 The definition of A287196 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 102 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12067,7 +12091,7 @@ The definition of A287196 is `conjectured`: the Lean definition is a formula tha
 
 `A277798(lcm(n, A260196(n)))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287196
@@ -12177,7 +12201,7 @@ end A287196
 /-!
 # A287197: Decimal representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 259", based on the 5-celled von Neumann neighborhood.
 
-The programs for A287197, the canonical program `A287197.P11640315673981248028` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287197 has offset 0).
+The programs for A287197, the canonical program `A287197.P11640315673981248028` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287197 has offset 0).
 
 The definition of A287197 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 333 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12232,7 +12256,7 @@ end A287197
 
 `gcd(A169585(n), A277799(n))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287197
@@ -12537,6 +12561,10 @@ namespace A287199
 /-- `3*n%2+4*a(n-2)` -/
 def P2378694069234187176.Spec : Prop :=
   ∀ n, (P2378694069234187176.a n : ℤ) = A287199 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P2378694069234187176.correct : P2378694069234187176.Spec := by
+  sequence_tactic Tactics.keepers_merged [A287199] [A287199.P2378694069234187176.a, A287199.P5326303416809043040.a] []
 
 end A287199
 

@@ -17,21 +17,20 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C024
+import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C047
-import Seq.B000.C053
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C010
 import Seq.B002.C000
@@ -669,7 +668,7 @@ end A078221.P541184433663992189
 /-!
 # A078222: A(1) = 2, a(n+1) > a(n) is the smallest multiple of a(n) using only even digits.
 
-The programs for A078222, the canonical program `A078222.P8739035768015798481` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078222 has offset 1).
+The programs for A078222, the canonical program `A078222.P8739035768015798481` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A078222 has offset 1).
 
 The definition of A078222 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -731,7 +730,7 @@ end A078222
 
 `10*a(n-2)` with `a(0)=2, a(1)=4, a(2)=8, a(3)=24, a(4)=48`
 
-The canonical program, it is in `Seq.B000.C015`.
+The canonical program, it is in `Seq.B000.C014`.
 -/
 
 namespace A078222

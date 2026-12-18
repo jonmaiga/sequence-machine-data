@@ -177,6 +177,11 @@ name. Do not change the tactics that are there: the proofs that they found depen
   `lean/Proof/`.
 - It gets 50,000 heartbeats per claim. The release tries it on hundreds of thousands of claims, so it should fail fast.
 
+A proof that the release finds with your tactic is written as a call, e.g.
+`sequence_tactic Tactics.<name> [A017047] [A017047.P5156107300769868708.a, A017047.P16218933013314644064.a] []`: the
+three lists are the slots, and the script is run from your file. The release writes `lean/Tactics/<name>.lean` for that,
+do not add it.
+
 Try it on sequences that it is made for, with the setup [below](#before-you-open-a-pull-request), after building their
 `Prog` modules:
 

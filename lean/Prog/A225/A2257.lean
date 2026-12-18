@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -6,7 +7,6 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -27,6 +27,7 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
@@ -37,7 +38,6 @@ import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
@@ -97,6 +97,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A225700: Denominators of coefficients arising from q-expansion of Integrate[eta[q^4]^8/eta[q^2]^4, q]/q where eta is the Dedekind eta function.
@@ -5370,7 +5375,7 @@ end A225781
 /-!
 # A225785: Numbers n such that triangular(n) + triangular(2*n) is a triangular number.
 
-The programs for A225785, the canonical program `A225785.P7873682458069275316` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225785 has offset 1).
+The programs for A225785, the canonical program `A225785.P7873682458069275316` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225785 has offset 1).
 
 The definition of A225785 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5379,7 +5384,7 @@ The definition of A225785 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((12x+72x^2+12x^3)/(1-x-322x^2+322x^3+x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A225785
@@ -5414,6 +5419,10 @@ namespace A225785
 /-- `4*A077260(n)` -/
 def P15912888174676260425.Spec : Prop :=
   ∀ n, P15912888174676260425.a n = A225785 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15912888174676260425.correct : P15912888174676260425.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225785] [A225785.P15912888174676260425.a, A225785.P7873682458069275316.a] [A077260, A077260.P3093648028681539307.a]
 
 end A225785
 
@@ -5464,6 +5473,10 @@ namespace A225785
 def P13775521648208533820.Spec : Prop :=
   ∀ n, P13775521648208533820.a n = (A225785 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13775521648208533820.correct : P13775521648208533820.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225785] [A225785.P13775521648208533820.a, A225785.P7873682458069275316.a] [A077261, A077261.P5826533451288904176.a, A077260, A077260.P3093648028681539307.a]
+
 end A225785
 
 /-! ## A225785.P16954694509402136443
@@ -5487,6 +5500,10 @@ namespace A225785
 def P16954694509402136443.Spec : Prop :=
   ∀ n, P16954694509402136443.a n = A225785 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16954694509402136443.correct : P16954694509402136443.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225785] [A225785.P16954694509402136443.a, A225785.P7873682458069275316.a] [A077260, A077260.P3093648028681539307.a, A077261, A077261.P5826533451288904176.a]
+
 end A225785
 
 /-! ## A225785.P13759130219369017866
@@ -5509,6 +5526,10 @@ namespace A225785
 /-- `2*(A077259(n)+A077259(n)²)` -/
 def P13759130219369017866.Spec : Prop :=
   ∀ n, P13759130219369017866.a n = A225785 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13759130219369017866.correct : P13759130219369017866.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A225785] [A225785.P13759130219369017866.a, A225785.P7873682458069275316.a] [A077259, A077259.P8574207951338613798.a]
 
 end A225785
 
@@ -5613,7 +5634,7 @@ end A225785
 /-!
 # A225786: Numbers k such that oblong(2*k) + oblong(k) is a square, where oblong(k) = A002378(k) = k*(k+1).
 
-The programs for A225786, the canonical program `A225786.P11139199767341721385` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225786 has offset 1).
+The programs for A225786, the canonical program `A225786.P11139199767341721385` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A225786 has offset 1).
 
 The definition of A225786 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5645,7 +5666,7 @@ end A225786
 
 `3/20*((2-sqrt(5))^(4*(n+1)-4)+(2+sqrt(5))^(4*(n+1)-4)-2)`
 
-The canonical program, it is in `Seq.B000.C037`.
+The canonical program, it is in `Seq.B000.C036`.
 -/
 
 namespace A225786

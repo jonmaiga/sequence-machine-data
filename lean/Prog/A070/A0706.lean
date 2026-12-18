@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -76,6 +77,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A070600: Largest number with n prime factors where all factors are less than or equal to n.
@@ -1309,6 +1315,10 @@ namespace A070635
 /-- `(1+n)%∑{digits}[1+n, #]` -/
 def P15549275708662022900.Spec : Prop :=
   ∀ n, (P15549275708662022900.a n : ℤ) = A070635 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15549275708662022900.correct : P15549275708662022900.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A070635] [A070635.P15549275708662022900.f1, A070635.P15549275708662022900.a, A070635.P9037631964849950479.a] [A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a]
 
 end A070635
 

@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -11,12 +12,13 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
@@ -99,6 +101,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A277500: E.g.f.: -LambertW(-tan(x)).
@@ -2561,6 +2568,10 @@ namespace A277544
 def P3055413554976550482.Spec : Prop :=
   ∀ n, P3055413554976550482.a n = A277544 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3055413554976550482.correct : P3055413554976550482.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A277544] [A277544.P3055413554976550482.a, A277544.P13747929227457996893.a] [A244414, A244414.P9557456514228864545.a]
+
 end A277544
 
 /-! ## A277544.P15690365182215751475
@@ -2629,6 +2640,10 @@ namespace A277544
 /-- `((n+1)/6^A122841(n+1))%6` -/
 def P17029190821308333707.Spec : Prop :=
   ∀ n, P17029190821308333707.a n = A277544 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17029190821308333707.correct : P17029190821308333707.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A277544] [A277544.P17029190821308333707.a, A277544.P13747929227457996893.a] [A122841, A122841.P30360687531022372.a, A244414, A244414.P9557456514228864545.a]
 
 end A277544
 
@@ -2773,7 +2788,7 @@ end A277544
 /-!
 # A277545: a(n) = n/7^m mod 7, where 7^m is the greatest power of 7 that divides n.
 
-The programs for A277545, the canonical program `A277545.P12409738716283908751` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277545 has offset 1).
+The programs for A277545, the canonical program `A277545.P12409738716283908751` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277545 has offset 1).
 
 The definition of A277545 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2782,7 +2797,7 @@ The definition of A277545 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A242603(n+1)%7`
 
-The canonical program, it is in `Seq.B003.C004`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A277545
@@ -6800,7 +6815,7 @@ end A277566.P8921244359629869868
 /-!
 # A277567: Numbers k such that k/6^m == 1 (mod 6), where 6^m is the greatest power of 6 that divides k.
 
-The programs for A277567, the canonical program `A277567.P15704819305109196933` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277567 has offset 1).
+The programs for A277567, the canonical program `A277567.P15704819305109196933` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277567 has offset 1).
 
 The definition of A277567 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4003 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6865,7 +6880,7 @@ end A277567
 
 `filter[A189715(n+1), A373156(#)]`
 
-The canonical program, it is in `Seq.B004.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A277567
@@ -8161,7 +8176,7 @@ end A277570.P17188562725400154298
 /-!
 # A277571: Numbers k such that k/6^m == 5 (mod 6), where 6^m is the greatest power of 6 that divides k.
 
-The programs for A277571, the canonical program `A277571.P535996432442128007` is in `Seq.B004.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277571 has offset 1).
+The programs for A277571, the canonical program `A277571.P535996432442128007` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A277571 has offset 1).
 
 The definition of A277571 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 4010 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8226,7 +8241,7 @@ end A277571
 
 `filter[A225838(n+1), A373156(#)]`
 
-The canonical program, it is in `Seq.B004.C003`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A277571
@@ -11513,6 +11528,10 @@ namespace A277592
 def P12358150649121914387.Spec : Prop :=
   ∀ n, P12358150649121914387.a n = A277592 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12358150649121914387.correct : P12358150649121914387.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A277592] [A277592.P12358150649121914387.a, A277592.P12084105617845741953.a] [A008587, A008587.P15238079008432610842.a, A277599, A277599.P16892913130215631464.f1, A277599.P16892913130215631464.f2, A277599.P16892913130215631464.a, A004151, A004151.P17925112897147848492.a]
+
 end A277592
 
 /-! ## A277592.P16012886745962618343
@@ -13107,6 +13126,10 @@ namespace A277599
 /-- `A277592(1+n)/5` -/
 def P12474911964691642459.Spec : Prop :=
   ∀ n, P12474911964691642459.a n = (A277599 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12474911964691642459.correct : P12474911964691642459.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A277599] [A277599.P12474911964691642459.a, A277599.P16892913130215631464.f1, A277599.P16892913130215631464.f2, A277599.P16892913130215631464.a] [A004151, A004151.P17925112897147848492.a, A277592, A277592.P12084105617845741953.a]
 
 end A277599
 

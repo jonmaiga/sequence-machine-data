@@ -3,7 +3,6 @@ import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C019
@@ -22,9 +21,8 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B001.C014
@@ -80,6 +78,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1971,6 +1970,10 @@ namespace A398463
 def P11147471174698546529.Spec : Prop :=
   ∀ n, P11147471174698546529.a n = A398463 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11147471174698546529.correct : P11147471174698546529.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A398463] [A398463.P11147471174698546529.a, A398463.P753977206100688951.a] [A005361, A005361.P7238185687981551187.a, A360969, A360969.P9537499425783326170.a, A000005, A000005.P16091521709108585461.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a]
+
 end A398463
 
 /-! ## A398463.P11085626929049325459
@@ -2526,6 +2529,10 @@ namespace A398471
 /-- `∑[∑[val(A082662(n+1), 2)+1]]` -/
 def P1692072752279235839.Spec : Prop :=
   ∀ n, (P1692072752279235839.a n : ℤ) = A398471 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1692072752279235839.correct : P1692072752279235839.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A398471] [A398471.P1692072752279235839.f2, A398471.P1692072752279235839.f1, A398471.P1692072752279235839.a, A398471.P17801441405953118035.f2, A398471.P17801441405953118035.f1, A398471.P17801441405953118035.a] [A082662, A082662.P12683326465101826434.f1, A082662.P12683326465101826434.a, A157893, A157893.P13891635587720352444.a]
 
 end A398471
 

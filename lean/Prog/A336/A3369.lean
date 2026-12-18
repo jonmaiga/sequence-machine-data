@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -23,10 +22,12 @@ import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C027
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -101,6 +102,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2611,6 +2613,10 @@ namespace A336924
 def P9937938916723057429.Spec : Prop :=
   ∀ n, P9937938916723057429.a n = A336924 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9937938916723057429.correct : P9937938916723057429.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A336924] [A336924.P9937938916723057429.a, A336924.P6774040504650371052.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A088580, A088580.P3089093194242277422.a]
+
 end A336924
 
 /-! ## A336924.P15348609613869111347
@@ -4291,6 +4297,10 @@ namespace A336937
 /-- `A007814(A000203(n+1))` -/
 def P9124860480457258292.Spec : Prop :=
   ∀ n, P9124860480457258292.a n = A336937 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9124860480457258292.correct : P9124860480457258292.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A336937] [A336937.P9124860480457258292.a, A336937.P4577035631224528791.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A007814, A007814.P13537437864234730737.a, A286357, A286357.P14769850405548421969.a, A001511, A001511.P17146462531039486101.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a]
 
 end A336937
 

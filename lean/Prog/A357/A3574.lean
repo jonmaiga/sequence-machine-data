@@ -21,6 +21,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C028
@@ -35,6 +36,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -48,7 +50,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C013
+import Seq.B001.C008
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -97,6 +99,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2261,7 +2264,7 @@ end A357447.P3140997404959340251
 /-!
 # A357448: Fixed point starting with 0 of the two-block substitution 00->010, 01->010, 10->101, 11->101.
 
-The programs for A357448, the canonical program `A357448.P9984939825109866771` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357448 has offset 0).
+The programs for A357448, the canonical program `A357448.P9984939825109866771` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357448 has offset 0).
 
 The definition of A357448 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2270,7 +2273,7 @@ The definition of A357448 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A244040(n)%2`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357448
@@ -2400,6 +2403,10 @@ namespace A357448
 /-- `A000035(A244040(n))` -/
 def P483340919185059854.Spec : Prop :=
   ∀ n, P483340919185059854.a n = A357448 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P483340919185059854.correct : P483340919185059854.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A357448] [A357448.P483340919185059854.a, A357448.P9984939825109866771.a] [A000035, A000035.P2023072528413494694.a, A244040, A244040.P2585511680982777641.a]
 
 end A357448
 
@@ -4214,7 +4221,7 @@ end A357474.P15961765482333850380
 /-!
 # A357476: Number of partitions of n into two or more powers of 2.
 
-The programs for A357476, the canonical program `A357476.P18270851588785334001` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357476 has offset 0).
+The programs for A357476, the canonical program `A357476.P18270851588785334001` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357476 has offset 0).
 
 The definition of A357476 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4223,7 +4230,7 @@ The definition of A357476 is `conjectured`: the Lean definition is a formula tha
 
 `A018819(n)-∏{p}[n, val(#, 2)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357476
@@ -4338,6 +4345,10 @@ namespace A357476
 /-- `A018819(n)-A255738(n+1)` -/
 def P15168188693317748638.Spec : Prop :=
   ∀ n, P15168188693317748638.a n = A357476 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15168188693317748638.correct : P15168188693317748638.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A357476] [A357476.P15168188693317748638.a, A357476.P18270851588785334001.f1, A357476.P18270851588785334001.a] [A018819, A018819.P3593375773759220258.a, A255738, A255738.P3969788085053868356.f1, A255738.P3969788085053868356.a]
 
 end A357476
 
@@ -5432,7 +5443,7 @@ end A357497.P6874499508126268059
 /-!
 # A357498: Triangle read by rows where each term in row n is the next greater multiple of n..1 divided by n..1.
 
-The programs for A357498, the canonical program `A357498.P11299151655301967204` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357498 has offset 1).
+The programs for A357498, the canonical program `A357498.P11299151655301967204` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357498 has offset 1).
 
 The definition of A357498 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5441,7 +5452,7 @@ The definition of A357498 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A357431(C(row(n)+1, 2)+col(n)+1)/(row(n)+1-col(n))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357498

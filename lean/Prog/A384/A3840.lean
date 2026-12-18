@@ -31,7 +31,7 @@ import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -45,6 +45,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C011
@@ -107,6 +108,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4776,6 +4779,10 @@ namespace A384063
 def P13061545732547834681.Spec : Prop :=
   ∀ n, (P13061545732547834681.a n : ℤ) = A384063 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13061545732547834681.correct : P13061545732547834681.Spec := by
+  sequence_tactic Tactics.keepers_merged [A384063] [A384063.P13061545732547834681.a, A384063.P1749494280284243678.f1, A384063.P1749494280284243678.a] []
+
 end A384063
 
 /-! ## A384063.P15495964318833209039
@@ -4859,6 +4866,10 @@ namespace A384063
 def P10219222272776381299.Spec : Prop :=
   ∀ n, P10219222272776381299.a n = A384063 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P10219222272776381299.correct : P10219222272776381299.Spec := by
+  sequence_tactic Tactics.keepers_merged [A384063] [A384063.P10219222272776381299.a, A384063.P1749494280284243678.f1, A384063.P1749494280284243678.a] []
+
 end A384063
 
 /-! ## A384063.P7565921766422298676
@@ -4910,6 +4921,10 @@ namespace A384063
 /-- `∑[A001650(2*n+1)-1]/2` -/
 def P13889896684914689037.Spec : Prop :=
   ∀ n, P13889896684914689037.a n = (A384063 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13889896684914689037.correct : P13889896684914689037.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A384063] [A384063.P13889896684914689037.f1, A384063.P13889896684914689037.a, A384063.P1749494280284243678.f1, A384063.P1749494280284243678.a] [A001650, A001650.P4146515097473183330.a]
 
 end A384063
 

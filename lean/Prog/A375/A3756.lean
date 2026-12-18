@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -21,6 +22,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C031
 import Seq.B000.C032
@@ -93,6 +95,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A375601: a(n) = domination number of the stacked prism graph C_n X P_n.
@@ -3255,6 +3262,10 @@ namespace A375669
 /-- `A051903((n+1)/2^val(n+1, 2))` -/
 def P12080065227757125104.Spec : Prop :=
   ∀ n, P12080065227757125104.a n = A375669 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12080065227757125104.correct : P12080065227757125104.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A375669] [A375669.P12080065227757125104.a, A375669.P4375013482018991559.a] [A000265, A000265.P16482698636471710744.a, A051903, A051903.P2322391309586276104.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A067029, A067029.P8935409760018782162.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
 
 end A375669
 

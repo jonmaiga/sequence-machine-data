@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -26,8 +25,9 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
-import Seq.B000.C035
+import Seq.B000.C034
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -105,6 +105,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7601,6 +7603,10 @@ namespace A307395
 def P1104627410631780604.Spec : Prop :=
   ∀ n, P1104627410631780604.a n = A307395 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P1104627410631780604.correct : P1104627410631780604.Spec := by
+  sequence_tactic Tactics.keepers_merged [A307395] [A307395.P1104627410631780604.f1, A307395.P1104627410631780604.a, A307395.P10687545351579536623.a] []
+
 end A307395
 
 /-! ## A307395.P7424957899410428061
@@ -7971,6 +7977,10 @@ namespace A307395
 def P2478663970497405971.Spec : Prop :=
   ∀ n, P2478663970497405971.a n = A307395 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2478663970497405971.correct : P2478663970497405971.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A307395] [A307395.P2478663970497405971.a, A307395.P10687545351579536623.a] [A133331, A133331.P9584668263012577988.a]
+
 end A307395
 
 /-! ## A307395.P10292834233388359430
@@ -8039,6 +8049,10 @@ namespace A307395
 /-- `∑[A131292(2*(n+1))]` -/
 def P12097790879985596781.Spec : Prop :=
   ∀ n, P12097790879985596781.a n = A307395 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12097790879985596781.correct : P12097790879985596781.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A307395] [A307395.P12097790879985596781.f1, A307395.P12097790879985596781.a, A307395.P10687545351579536623.a] [A131292, A131292.P10473107493129876537.a]
 
 end A307395
 

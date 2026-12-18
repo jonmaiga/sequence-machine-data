@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -12,6 +13,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C028
 import Seq.B000.C030
@@ -20,7 +22,6 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -78,6 +79,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A032403: Numbers k such that 107*2^k+1 is prime.
@@ -1681,6 +1687,10 @@ namespace A032441
 def P11463470712583762465.Spec : Prop :=
   ∀ n, P11463470712583762465.a n = A032441 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11463470712583762465.correct : P11463470712583762465.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A032441] [A032441.P11463470712583762465.a, A032441.P17060359559667036242.f1, A032441.P17060359559667036242.a] [A000045, A000045.P11838749114346432762.a, A001611, A001611.P16593652898942925329.a, A191797, A191797.P12508978915791382376.a]
+
 end A032441
 
 /-! ## A032441.P7287960867940475153
@@ -1703,6 +1713,10 @@ namespace A032441
 /-- `A000045(n)+A191797(n)+1` -/
 def P7287960867940475153.Spec : Prop :=
   ∀ n, P7287960867940475153.a n = A032441 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7287960867940475153.correct : P7287960867940475153.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A032441] [A032441.P7287960867940475153.a, A032441.P17060359559667036242.f1, A032441.P17060359559667036242.a] [A000045, A000045.P11838749114346432762.a, A191797, A191797.P12508978915791382376.a]
 
 end A032441
 
@@ -1775,6 +1789,10 @@ namespace A032441
 /-- `Δ[A000071(n+1)]+A191797(n)+1` -/
 def P14214101929244623143.Spec : Prop :=
   ∀ n, P14214101929244623143.a n = A032441 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14214101929244623143.correct : P14214101929244623143.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A032441] [A032441.P14214101929244623143.f1, A032441.P14214101929244623143.a, A032441.P17060359559667036242.f1, A032441.P17060359559667036242.a] [A000045, A000045.P11838749114346432762.a, A000071, A000071.P17543778731970887199.a, A191797, A191797.P12508978915791382376.a]
 
 end A032441
 

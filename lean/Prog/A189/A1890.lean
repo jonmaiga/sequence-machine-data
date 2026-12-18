@@ -19,7 +19,6 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -29,13 +28,13 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C050
 import Seq.B000.C053
 import Seq.B001.C000
@@ -44,7 +43,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
@@ -103,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1707,7 +1707,7 @@ end A189010.P7754587739176033074
 /-!
 # A189011: Zero-one sequence based on triangular numbers: a(A000217(k))=a(k); a(A014132(k))=1-a(k); a(1)=0.
 
-The programs for A189011, the canonical program `A189011.P15385399491713008070` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189011 has offset 1).
+The programs for A189011, the canonical program `A189011.P15385399491713008070` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189011 has offset 1).
 
 The definition of A189011 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1853,7 +1853,7 @@ end A189011
 
 `and(1, A069011(n)+a(A002262(n)))` with `a(0)=0`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A189011
@@ -4836,7 +4836,7 @@ end A189023
 /-!
 # A189024: Number of primes in the range (n - sqrt(n), n].
 
-The programs for A189024, the canonical program `A189024.P17478436434097569227` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189024 has offset 1).
+The programs for A189024, the canonical program `A189024.P17478436434097569227` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189024 has offset 1).
 
 The definition of A189024 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4917,7 +4917,7 @@ end A189024
 
 `A230980(n+1)-A230980(A028391(n))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A189024
@@ -4952,6 +4952,10 @@ namespace A189024
 /-- `A230980(n+1)-A230980(n-A000196(n))` -/
 def P15949152173260655708.Spec : Prop :=
   ∀ n, P15949152173260655708.a n = A189024 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15949152173260655708.correct : P15949152173260655708.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A189024] [A189024.P15949152173260655708.a, A189024.P17478436434097569227.a] [A000196, A000196.P15434771586934192083.a, A028391, A028391.P17198271841435315725.a, A230980, A230980.P7768329975809437652.f2, A230980.P7768329975809437652.f1, A230980.P7768329975809437652.a]
 
 end A189024
 
@@ -6995,7 +6999,7 @@ end A189045.P9731372694458903516
 /-!
 # A189046: a(n) = lcm(n,n+1,n+2,n+3,n+4,n+5)/60.
 
-The programs for A189046, the canonical program `A189046.P15357273902442149095` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189046 has offset 0).
+The programs for A189046, the canonical program `A189046.P15357273902442149095` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189046 has offset 0).
 
 The definition of A189046 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9993 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7004,7 +7008,7 @@ The definition of A189046 is `conjectured`: the Lean definition is a formula tha
 
 `gcd(A000579(n+3)*A000579(n+7), A000579(n+5))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A189046
@@ -8865,7 +8869,7 @@ end A189072
 /-!
 # A189073: Triangle read by rows: T(n,k) is the number of inversions in k-compositions of n for n >= 3, 2 <= k <= n-1.
 
-The programs for A189073, the canonical program `A189073.P17004483992812083264` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189073 has offset 3).
+The programs for A189073, the canonical program `A189073.P17004483992812083264` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A189073 has offset 3).
 
 The definition of A189073 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8874,7 +8878,7 @@ The definition of A189073 is `conjectured`: the Lean definition is a formula tha
 
 `A124932(n+1)-T(n-1,k)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A189073

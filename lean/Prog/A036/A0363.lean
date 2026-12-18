@@ -6,7 +6,7 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
-import Seq.B000.C008
+import Seq.B000.C007
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -22,9 +22,10 @@ import Seq.B000.C025
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C034
+import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -94,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3461,6 +3463,10 @@ namespace A036348
 def P7076566440125611487.Spec : Prop :=
   ∀ n, P7076566440125611487.a n = A036348 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7076566440125611487.correct : P7076566440125611487.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A036348] [A036348.P7076566440125611487.a, A036348.P9526263415942078180.f1, A036348.P9526263415942078180.f2, A036348.P9526263415942078180.a] [A335657, A335657.P14539032381286949319.f1, A335657.P14539032381286949319.f2, A335657.P14539032381286949319.a, A356163, A356163.P17031963498667529361.a, A001414, A001414.P8293929508439252105.f1, A001414.P8293929508439252105.a, A059841, A059841.P7264174615531153985.a]
+
 end A036348
 
 /-! ## A036348.P9526263415942078180
@@ -3727,6 +3733,10 @@ namespace A036348
 /-- `A004275(A335657(n+1)+1)` -/
 def P12229808959292668130.Spec : Prop :=
   ∀ n, P12229808959292668130.a n = A036348 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12229808959292668130.correct : P12229808959292668130.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A036348] [A036348.P12229808959292668130.a, A036348.P9526263415942078180.f1, A036348.P9526263415942078180.f2, A036348.P9526263415942078180.a] [A004275, A004275.P15310428355396401406.a, A335657, A335657.P14539032381286949319.f1, A335657.P14539032381286949319.f2, A335657.P14539032381286949319.a, A356163, A356163.P17031963498667529361.a, A001414, A001414.P8293929508439252105.f1, A001414.P8293929508439252105.a, A059841, A059841.P7264174615531153985.a]
 
 end A036348
 
@@ -5292,7 +5302,7 @@ end A036352.P2318842044112938015
 /-!
 # A036353: Square pentagonal numbers.
 
-The programs for A036353, the canonical program `A036353.P2755215987696856330` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036353 has offset 0).
+The programs for A036353, the canonical program `A036353.P2755215987696856330` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036353 has offset 0).
 
 The definition of A036353 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5301,7 +5311,7 @@ The definition of A036353 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor(1/96*(sqrt(2)+sqrt(3))^(8*n-4))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A036353
@@ -5483,7 +5493,7 @@ end A036354.P11869633500845843409
 /-!
 # A036355: Fibonacci-Pascal triangle read by rows.
 
-The programs for A036355, the canonical program `A036355.P27447057173751109` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036355 has offset 0).
+The programs for A036355, the canonical program `A036355.P27447057173751109` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036355 has offset 0).
 
 The definition of A036355 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5492,7 +5502,7 @@ The definition of A036355 is `conjectured`: the Lean definition is a formula tha
 
 `T(row(n)-2, col(n)-2)+T(n-1,k)+T(n-1,k-1)+T(n-2,k)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A036355
@@ -5668,7 +5678,7 @@ end A036359.P362716753406516305
 /-!
 # A036360: a(n) = Sum_{k=1..n} n! * n^(n-k+1) / (n-k)!.
 
-The programs for A036360, the canonical program `A036360.P15086274328570942849` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036360 has offset 0).
+The programs for A036360, the canonical program `A036360.P15086274328570942849` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036360 has offset 0).
 
 The definition of A036360 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5677,7 +5687,7 @@ The definition of A036360 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n-1, n!*(#+1)²*n^(n-(#+1))/(n-(#+1))!]`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A036360
@@ -5883,7 +5893,7 @@ end A036360
 /-!
 # A036361: Number of labeled 2-trees with n nodes.
 
-The programs for A036361, the canonical program `A036361.P98476046127313512` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036361 has offset 1).
+The programs for A036361, the canonical program `A036361.P98476046127313512` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036361 has offset 1).
 
 The definition of A036361 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5892,7 +5902,7 @@ The definition of A036361 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `C(n+1, 2)*(2*(n+1)-3)^(n-3)`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A036361
@@ -5932,7 +5942,7 @@ end A036361
 /-!
 # A036362: Number of labeled 3-trees with n nodes.
 
-The programs for A036362, the canonical program `A036362.P18168751931856109598` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036362 has offset 1).
+The programs for A036362, the canonical program `A036362.P18168751931856109598` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036362 has offset 1).
 
 The definition of A036362 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5941,7 +5951,7 @@ The definition of A036362 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `C(n+1, 3)*(3*(n+1)-8)^(n-4)`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A036362
@@ -5978,7 +5988,7 @@ end A036362
 /-!
 # A036363: Line-labeled 2-trees with n nodes.
 
-The programs for A036363, the canonical program `A036363.P14871156831638461551` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036363 has offset 3).
+The programs for A036363, the canonical program `A036363.P14871156831638461551` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A036363 has offset 3).
 
 The definition of A036363 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5987,7 +5997,7 @@ The definition of A036363 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(2*(n+3)-3)!*(2*(n+3)-3)^(n-1)/(2*(n+1)!)`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A036363

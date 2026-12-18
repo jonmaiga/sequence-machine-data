@@ -33,12 +33,10 @@ import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C048
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
@@ -73,7 +71,6 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B006.C002
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
@@ -103,6 +100,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1536,6 +1535,10 @@ namespace A280411
 def P146132983808900034.Spec : Prop :=
   ∀ n, P146132983808900034.a n = A280411 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P146132983808900034.correct : P146132983808900034.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A280411] [A280411.P146132983808900034.a, A280411.P16062598287580684843.f1, A280411.P16062598287580684843.a] [A282451, A282451.P7052189223115230178.a, A309761, A309761.P8963305717422464653.a, A276349, A276349.P10108756407215495079.a, A002260, A002260.P9170571874073898642.a, A002275, A002275.P11331712682657475845.a, A004736, A004736.P10337537277358081527.a, A000217, A000217.P10269402890581615239.a, A002024, A002024.P11700297927830783882.a]
+
 end A280411
 
 /-!
@@ -1693,6 +1696,10 @@ namespace A280412
 /-- `∑[Δ[4*a(n-2)]-a(n-1)]` -/
 def P10848972942684693425.Spec : Prop :=
   ∀ n, P10848972942684693425.a n = A280412 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P10848972942684693425.correct : P10848972942684693425.Spec := by
+  sequence_tactic Tactics.keepers_merged [A280412] [A280412.P10848972942684693425.f2, A280412.P10848972942684693425.f1, A280412.P10848972942684693425.a, A280412.P15021962492730778061.a] []
 
 end A280412
 

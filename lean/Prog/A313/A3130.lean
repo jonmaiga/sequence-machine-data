@@ -29,7 +29,6 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
@@ -39,7 +38,6 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -107,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4450,7 +4449,7 @@ end A313032.P18258186251574966398
 /-!
 # A313033: Coordination sequence Gal.5.247.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313033, the canonical program `A313033.P11248515258376429241` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313033 has offset 0).
+The programs for A313033, the canonical program `A313033.P11248515258376429241` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313033 has offset 0).
 
 The definition of A313033 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2483 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4459,7 +4458,7 @@ The definition of A313033 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+3x+6x^2+8x^3+9x^4+9x^5+10x^6+8x^7+7x^8+3x^9+2x^10-x^14)/(1-x+x^2-x^3-x^7+x^8-x^9+x^10))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313033
@@ -8176,7 +8175,7 @@ end A313058.P3951374568241694293
 /-!
 # A313059: Coordination sequence Gal.4.99.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313059, the canonical program `A313059.P16791268626270852118` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313059 has offset 0).
+The programs for A313059, the canonical program `A313059.P16791268626270852118` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313059 has offset 0).
 
 The definition of A313059 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2446 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8185,7 +8184,7 @@ The definition of A313059 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+3x+6x^2+7x^3+7x^4+7x^5+7x^6+3x^7+2x^8-x^10)/(1-x+x^2-2x^3+2x^4-2x^5+x^6-x^7+x^8))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313059
@@ -10309,6 +10308,10 @@ namespace A313076
 def P14855140300776780153.Spec : Prop :=
   ∀ n, P14855140300776780153.a n = A313076 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14855140300776780153.correct : P14855140300776780153.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313076] [A313076.P14855140300776780153.a, A313076.P9761117632768940615.f1, A313076.P9761117632768940615.a] [A008486, A008486.P11623131867527198563.a, A008576, A008576.P14557774928279059610.a, A022003, A022003.P8302093470414743033.a, A311964, A311964.P9332770168287071000.a, A008593, A008593.P2680892499938115192.a, A315697, A315697.P15638358996916271384.a]
+
 end A313076
 
 /-! ## A313076.P786280074245516846
@@ -12329,7 +12332,7 @@ end A313089
 /-!
 # A313090: Coordination sequence Gal.5.114.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313090, the canonical program `A313090.P5828089164501002712` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313090 has offset 0).
+The programs for A313090, the canonical program `A313090.P5828089164501002712` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313090 has offset 0).
 
 The definition of A313090 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2471 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12338,7 +12341,7 @@ The definition of A313090 is `conjectured`: the Lean definition is a formula tha
 
 `∑[floor(a(n-5))]` with `a(0)=1, a(1)=3, a(2)=5, a(3)=5, a(4)=5, a(5)=4, a(6)=4`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313090
@@ -12443,6 +12446,10 @@ namespace A313090
 def P5775868952432305944.Spec : Prop :=
   ∀ n, P5775868952432305944.a n = A313090 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5775868952432305944.correct : P5775868952432305944.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313090] [A313090.P5775868952432305944.a, A313090.P5828089164501002712.f1, A313090.P5828089164501002712.a] [A008486, A008486.P11623131867527198563.a, A047486, A047486.P6506762595393263252.a]
+
 end A313090
 
 /-! ## A313090.P8347308891278635768
@@ -12465,6 +12472,10 @@ namespace A313090
 /-- `A008458(n)-A047363(n+1)` -/
 def P8347308891278635768.Spec : Prop :=
   ∀ n, P8347308891278635768.a n = A313090 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8347308891278635768.correct : P8347308891278635768.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313090] [A313090.P8347308891278635768.a, A313090.P5828089164501002712.f1, A313090.P5828089164501002712.a] [A008458, A008458.P7339383310184415644.a, A047363, A047363.P7486090247302327639.a]
 
 end A313090
 
@@ -12489,6 +12500,10 @@ namespace A313090
 def P5109018498498427137.Spec : Prop :=
   ∀ n, P5109018498498427137.a n = A313090 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5109018498498427137.correct : P5109018498498427137.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313090] [A313090.P5109018498498427137.a, A313090.P5828089164501002712.f1, A313090.P5828089164501002712.a] [A047309, A047309.P17026201279636722837.a, A271114, A271114.P10500926701269547597.a]
+
 end A313090
 
 /-! ## A313090.P13294193084642914110
@@ -12511,6 +12526,10 @@ namespace A313090
 /-- `(A310518(n)+A008574(n))/2` -/
 def P13294193084642914110.Spec : Prop :=
   ∀ n, P13294193084642914110.a n = (A313090 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13294193084642914110.correct : P13294193084642914110.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313090] [A313090.P13294193084642914110.a, A313090.P5828089164501002712.f1, A313090.P5828089164501002712.a] [A008574, A008574.P1300280032690682112.a, A310518, A310518.P403618271380181412.a]
 
 end A313090
 
@@ -12719,6 +12738,10 @@ namespace A313090
 def P11413179268607769290.Spec : Prop :=
   ∀ n, P11413179268607769290.a n = A313090 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11413179268607769290.correct : P11413179268607769290.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313090] [A313090.P11413179268607769290.a, A313090.P5828089164501002712.f1, A313090.P5828089164501002712.a] [A005843, A005843.P3167286115683555970.a, A022144, A022144.P3637304218834470582.a, A047363, A047363.P7486090247302327639.a]
+
 end A313090
 
 /-! ## A313090.P7065419126116748341
@@ -12787,6 +12810,10 @@ namespace A313090
 /-- `A301718(n)-n` -/
 def P7520257874905216367.Spec : Prop :=
   ∀ n, P7520257874905216367.a n = A313090 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7520257874905216367.correct : P7520257874905216367.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313090] [A313090.P7520257874905216367.a, A313090.P5828089164501002712.f1, A313090.P5828089164501002712.a] [A301718, A301718.P10803652037285059169.a]
 
 end A313090
 
@@ -13309,7 +13336,7 @@ end A313096.P3749180214054359795
 /-!
 # A313097: Coordination sequence Gal.5.195.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313097, the canonical program `A313097.P12171257347239748510` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313097 has offset 0).
+The programs for A313097, the canonical program `A313097.P12171257347239748510` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313097 has offset 0).
 
 The definition of A313097 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2486 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13318,7 +13345,7 @@ The definition of A313097 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+5x+13x^2+24x^3+38x^4+53x^5+64x^6+66x^7+64x^8+53x^9+38x^10+24x^11+13x^12+5x^13+x^14)/(1+x+x^3+x^4-2x^5-2x^6-2x^8-2x^9+x^10+x^11+x^13+x^14))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313097

@@ -1,4 +1,4 @@
-# Hand-written theorems of Proof/ that leancheck.py found to prove their statements with the standard axioms only: theorem, key of the check. A cache, the export uses a theorem while its key matches.
+# Hand-written theorems of Proof/ that leancheck.py found to prove their statements with the standard axioms only: theorem, key of the check. A cache, the export uses a theorem while its key matches. `failed` after the key: Lean found the theorem wrong.
 A000002.anchor	7351617047374762435
 A000005.anchor	3529575991459653630
 A000010.anchor	14469540357239094037

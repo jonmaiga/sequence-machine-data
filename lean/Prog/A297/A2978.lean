@@ -6,7 +6,7 @@ import Seq.B000.C002
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C008
+import Seq.B000.C007
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -15,6 +15,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -28,15 +29,16 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C040
+import Seq.B000.C039
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C047
+import Seq.B000.C046
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C007
 import Seq.B001.C009
@@ -80,6 +82,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4267,6 +4270,10 @@ namespace A297860
 def P1312287612351696306.Spec : Prop :=
   ∀ n, P1312287612351696306.a n = A297860 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1312287612351696306.correct : P1312287612351696306.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A297860] [A297860.P1312287612351696306.a, A297860.P13650754848099452528.a] [A078006, A078006.P16452110351420675847.a]
+
 end A297860
 
 /-! ## A297860.P6368966042336002337
@@ -5653,6 +5660,10 @@ namespace A297883
 /-- `A303963(n+1)+A131577(n)+A131577(n)` -/
 def P1749093482259523609.Spec : Prop :=
   ∀ n, P1749093482259523609.a n = A297883 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1749093482259523609.correct : P1749093482259523609.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A297883] [A297883.P1749093482259523609.a, A297883.P10361261184369447541.a] [A131577, A131577.P3998309598604981540.a, A155559, A155559.P218960338783892964.a, A303963, A303963.P5866001824104862808.a]
 
 end A297883
 

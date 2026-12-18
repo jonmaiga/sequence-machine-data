@@ -52,6 +52,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -97,6 +98,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -339,6 +342,10 @@ namespace A282003
 /-- `ogf((1+x+9x^2+10x^3-10x^4)/(1-101x^2+100x^4))` -/
 def P9449474946229433294.Spec : Prop :=
   ∀ n, P9449474946229433294.a n = A282003 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9449474946229433294.correct : P9449474946229433294.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282003] [A282003.P9449474946229433294.a, A282003.P4951618772127714983.a] [A178501, A178501.P17615775985067343271.a, A277798, A277798.P12113487240279420772.a]
 
 end A282003
 
@@ -897,7 +904,7 @@ end A282004
 /-!
 # A282005: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellular automaton defined by "Rule 413", based on the 5-celled von Neumann neighborhood.
 
-The programs for A282005, the canonical program `A282005.P6948125954037535404` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282005 has offset 0).
+The programs for A282005, the canonical program `A282005.P6948125954037535404` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282005 has offset 0).
 
 The definition of A282005 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 332 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -959,7 +966,7 @@ end A282005
 
 `5*a(n-2)-4*a(n-4)` with `a(0)=1, a(1)=1, a(2)=6, a(3)=7, a(4)=24`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282005
@@ -994,6 +1001,10 @@ namespace A282005
 /-- `3*n%2+4*a(n-2)` -/
 def P16461595619547615535.Spec : Prop :=
   ∀ n, (P16461595619547615535.a n : ℤ) = A282005 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P16461595619547615535.correct : P16461595619547615535.Spec := by
+  sequence_tactic Tactics.keepers_merged [A282005] [A282005.P16461595619547615535.a, A282005.P6948125954037535404.a] []
 
 end A282005
 
@@ -1063,6 +1074,10 @@ namespace A282005
 /-- `A122756(n)-A000035(n)` -/
 def P8830902831589016286.Spec : Prop :=
   ∀ n, P8830902831589016286.a n = A282005 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8830902831589016286.correct : P8830902831589016286.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282005] [A282005.P8830902831589016286.a, A282005.P6948125954037535404.a] [A000035, A000035.P2023072528413494694.a, A122756, A122756.P538582825866431459.a]
 
 end A282005
 
@@ -1202,6 +1217,10 @@ namespace A282005
 def P15049575793578691022.Spec : Prop :=
   ∀ n, P15049575793578691022.a n = A282005 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15049575793578691022.correct : P15049575793578691022.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282005] [A282005.P15049575793578691022.a, A282005.P6948125954037535404.a] [A000034, A000034.P10773112074177680709.a, A122756, A122756.P538582825866431459.a]
+
 end A282005
 
 /-! ## A282005.P8528920919946430172
@@ -1224,6 +1243,10 @@ namespace A282005
 /-- `A140253(n+1)-A140252(n)` -/
 def P8528920919946430172.Spec : Prop :=
   ∀ n, P8528920919946430172.a n = A282005 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8528920919946430172.correct : P8528920919946430172.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282005] [A282005.P8528920919946430172.a, A282005.P6948125954037535404.a] [A140252, A140252.P1391156608340645963.a, A140253, A140253.P16334260990602493394.a]
 
 end A282005
 
@@ -2313,7 +2336,7 @@ end A282020.P16964451478466662432
 /-!
 # A282022: Start with 1; multiply alternately by 3 and 4.
 
-The programs for A282022, the canonical program `A282022.P9419247075625249770` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282022 has offset 0).
+The programs for A282022, the canonical program `A282022.P9419247075625249770` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282022 has offset 0).
 
 The definition of A282022 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2375,7 +2398,7 @@ end A282022
 
 `12*a(n-2)` with `a(0)=1, a(1)=3`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282022
@@ -2867,7 +2890,7 @@ end A282022
 /-!
 # A282023: Start with 1; multiply alternately by 4 and 3.
 
-The programs for A282023, the canonical program `A282023.P14467956217262675460` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282023 has offset 0).
+The programs for A282023, the canonical program `A282023.P14467956217262675460` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282023 has offset 0).
 
 The definition of A282023 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2929,7 +2952,7 @@ end A282023
 
 `12*a(n-2)` with `a(0)=1, a(1)=4`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282023
@@ -4080,7 +4103,7 @@ end A282031.P7357582866938300809
 /-!
 # A282032: Additive number system based on U.S. coins.
 
-The programs for A282032, the canonical program `A282032.P2766553640483047078` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282032 has offset 1).
+The programs for A282032, the canonical program `A282032.P2766553640483047078` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282032 has offset 1).
 
 The definition of A282032 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4089,7 +4112,7 @@ The definition of A282032 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+4x^5+20x^9+25x^10+50x^11)/(1-2x+x^2))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282032
@@ -4107,7 +4130,7 @@ end A282032
 /-!
 # A282033: An example of a collection of five sets (based on U.S. coinage) which is not an additive number system.
 
-The programs for A282033, the canonical program `A282033.P8185073766407671366` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282033 has offset 1).
+The programs for A282033, the canonical program `A282033.P8185073766407671366` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282033 has offset 1).
 
 The definition of A282033 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4116,7 +4139,7 @@ The definition of A282033 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+4x^5+5x^6-5x^7+20x^8+75x^11)/(1-2x+x^2))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282033
@@ -4134,7 +4157,7 @@ end A282033
 /-!
 # A282034: Three-set non-British additive number system read by rows.
 
-The programs for A282034, the canonical program `A282034.P2164278915343707119` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282034 has offset 1).
+The programs for A282034, the canonical program `A282034.P2164278915343707119` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282034 has offset 1).
 
 The definition of A282034 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4143,7 +4166,7 @@ The definition of A282034 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x+45x^4-45x^6-50x^9+4x^10+54x^11+70x^14+20x^15)/(1-x-x^2+x^3))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282034
@@ -4802,7 +4825,7 @@ end A282038.P16286240004759820855
 /-!
 # A282039: Let p = n-th prime == 7 mod 8; a(n) = sum of quadratic residues mod p that are < p/2.
 
-The programs for A282039, the canonical program `A282039.P14747219083662801215` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282039 has offset 1).
+The programs for A282039, the canonical program `A282039.P14747219083662801215` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282039 has offset 1).
 
 The definition of A282039 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4811,7 +4834,7 @@ The definition of A282039 is `conjectured`: the Lean definition is a formula tha
 
 `floor((p?[8*n-1]/4)²)`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282039
@@ -4869,6 +4892,10 @@ namespace A282039
 /-- `floor((A007522(1+n)/4)²)` -/
 def P4873094111182654498.Spec : Prop :=
   ∀ n, P4873094111182654498.a n = A282039 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4873094111182654498.correct : P4873094111182654498.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282039] [A282039.P4873094111182654498.a, A282039.P14747219083662801215.f1, A282039.P14747219083662801215.a] [A007522, A007522.P292576302828348404.f1, A007522.P292576302828348404.a]
 
 end A282039
 
@@ -5692,7 +5719,7 @@ end A282043.P7901231773291776882
 /-!
 # A282044: Reduced Kronecker coefficients for the case a=2, b=3, i=4.
 
-The programs for A282044, the canonical program `A282044.P7533440402254280027` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282044 has offset 0).
+The programs for A282044, the canonical program `A282044.P7533440402254280027` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282044 has offset 0).
 
 The definition of A282044 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 586 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5701,7 +5728,7 @@ The definition of A282044 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((x^4+x^6)/(1-2x+x^3+3x^5-4x^6))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282044
@@ -5896,7 +5923,7 @@ end A282049.P17219413052805639041
 /-!
 # A282050: Coefficients in q-expansion of (E_4^2 - E_2*E_6)/1008, where E_2, E_4, E_6 are the Eisenstein series shown in A006352, A004009, A013973, respectively.
 
-The programs for A282050, the canonical program `A282050.P1008104855356694622` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282050 has offset 0).
+The programs for A282050, the canonical program `A282050.P1008104855356694622` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282050 has offset 0).
 
 The definition of A282050 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5905,7 +5932,7 @@ The definition of A282050 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[n, n*#^5]`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282050
@@ -6182,7 +6209,7 @@ end A282050
 /-!
 # A282051: Number of n X 2 0..2 arrays with no element unequal to more than four of its king-move neighbors and with new values introduced in order 0 sequentially upwards.
 
-The programs for A282051, the canonical program `A282051.P15460662354380910423` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282051 has offset 1).
+The programs for A282051, the canonical program `A282051.P15460662354380910423` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282051 has offset 1).
 
 The definition of A282051 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 121 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6191,7 +6218,7 @@ The definition of A282051 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((2-2x+x^2-14x^3+8x^4)/(1-8x+11x^2-20x^3+24x^4-8x^5))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282051
@@ -6527,7 +6554,7 @@ end A282057.P8643049848148591217
 /-!
 # A282060: Coefficients in q-expansion of E_4*(E_2*E_4 - E_6)/720, where E_2, E_4, E_6 are the Eisenstein series shown in A006352, A004009, A013973, respectively.
 
-The programs for A282060, the canonical program `A282060.P5316906224555445883` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282060 has offset 0).
+The programs for A282060, the canonical program `A282060.P5316906224555445883` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282060 has offset 0).
 
 The definition of A282060 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6559,7 +6586,7 @@ end A282060
 
 `∑{d}[n, n*#^7]`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282060
@@ -7234,7 +7261,7 @@ end A282076.P3778357032060322737
 /-!
 # A282077: Number of 9-element subsets of [n+9] having an even sum.
 
-The programs for A282077, the canonical program `A282077.P9284249060585747580` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282077 has offset 0).
+The programs for A282077, the canonical program `A282077.P9284249060585747580` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282077 has offset 0).
 
 The definition of A282077 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7243,7 +7270,7 @@ The definition of A282077 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((5x+10x^3+x^5)/(1-5x+5x^2+15x^3-35x^4-x^5+65x^6-45x^7-45x^8+65x^9-x^10-35x^11+15x^12+5x^13-5x^14+x^15))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282077
@@ -7535,7 +7562,7 @@ end A282077
 /-!
 # A282078: Number of 10-element subsets of [n+10] having an even sum.
 
-The programs for A282078, the canonical program `A282078.P16035000148834509450` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282078 has offset 0).
+The programs for A282078, the canonical program `A282078.P16035000148834509450` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282078 has offset 0).
 
 The definition of A282078 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7544,7 +7571,7 @@ The definition of A282078 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((5x+10x^3+x^5)/(1-6x+10x^2+10x^3-50x^4+34x^5+66x^6-110x^7+110x^9-66x^10-34x^11+50x^12-10x^13-10x^14+6x^15-x^16))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282078
@@ -7784,7 +7811,7 @@ end A282078
 /-!
 # A282079: Number of n-element subsets of [n+2] having an even sum.
 
-The programs for A282079, the canonical program `A282079.P8856368765533112784` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282079 has offset 0).
+The programs for A282079, the canonical program `A282079.P8856368765533112784` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282079 has offset 0).
 
 The definition of A282079 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7793,7 +7820,7 @@ The definition of A282079 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-2x+4x^2-2x^3+x^4)/(1-3x+5x^2-7x^3+7x^4-5x^5+3x^6-x^7))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282079
@@ -8263,7 +8290,7 @@ end A282079
 /-!
 # A282080: Number of n-element subsets of [n+4] having an even sum.
 
-The programs for A282080, the canonical program `A282080.P8747342418640203918` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282080 has offset 0).
+The programs for A282080, the canonical program `A282080.P8747342418640203918` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282080 has offset 0).
 
 The definition of A282080 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8272,7 +8299,7 @@ The definition of A282080 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-3x+9x^2-10x^3+9x^4-3x^5+x^6)/(1-5x+13x^2-25x^3+38x^4-46x^5+46x^6-38x^7+25x^8-13x^9+5x^10-x^11))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282080
@@ -8385,7 +8412,7 @@ end A282080
 /-!
 # A282081: Number of n-element subsets of [n+5] having an even sum.
 
-The programs for A282081, the canonical program `A282081.P9993132564976895113` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282081 has offset 0).
+The programs for A282081, the canonical program `A282081.P9993132564976895113` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282081 has offset 0).
 
 The definition of A282081 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8394,7 +8421,7 @@ The definition of A282081 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-3x+9x^2-10x^3+9x^4-3x^5+x^6)/(1-6x+18x^2-38x^3+63x^4-84x^5+92x^6-84x^7+63x^8-38x^9+18x^10-6x^11+x^12))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282081
@@ -8633,7 +8660,7 @@ end A282081
 /-!
 # A282082: Number of n-element subsets of [n+6] having an even sum.
 
-The programs for A282082, the canonical program `A282082.P16750376020699192938` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282082 has offset 0).
+The programs for A282082, the canonical program `A282082.P16750376020699192938` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282082 has offset 0).
 
 The definition of A282082 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8642,7 +8669,7 @@ The definition of A282082 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-4x+16x^2-28x^3+38x^4-28x^5+16x^6-4x^7+x^8)/(1-7x+25x^2-63x^3+125x^4-203x^5+277x^6-323x^7+323x^8-277x^9+203x^10-125x^11+63x^12-25x^13+7x^14-x^15))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282082
@@ -8735,7 +8762,7 @@ end A282082
 /-!
 # A282083: Number of n-element subsets of [n+7] having an even sum.
 
-The programs for A282083, the canonical program `A282083.P3462234976601456020` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282083 has offset 0).
+The programs for A282083, the canonical program `A282083.P3462234976601456020` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282083 has offset 0).
 
 The definition of A282083 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8744,7 +8771,7 @@ The definition of A282083 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-4x+16x^2-28x^3+38x^4-28x^5+16x^6-4x^7+x^8)/(1-8x+32x^2-88x^3+188x^4-328x^5+480x^6-600x^7+646x^8-600x^9+480x^10-328x^11+188x^12-88x^13+32x^14-8x^15+x^16))`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282083
@@ -9154,7 +9181,7 @@ end A282086.P7185142539711439502
 /-!
 # A282087: Number of length-n ternary strings that do not contain both "00" and "11".
 
-The programs for A282087, the canonical program `A282087.P16533665158671584640` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282087 has offset 0).
+The programs for A282087, the canonical program `A282087.P16533665158671584640` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282087 has offset 0).
 
 The definition of A282087 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9216,7 +9243,7 @@ end A282087
 
 `4*a(n-1)-a(n-2)-6*a(n-3)-2*a(n-4)` with `a(0)=1, a(1)=3, a(2)=9, a(3)=27`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282087
@@ -9251,6 +9278,10 @@ namespace A282087
 /-- `2*A028859(n)-A078057(n)` -/
 def P6642940714095141749.Spec : Prop :=
   ∀ n, P6642940714095141749.a n = A282087 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6642940714095141749.correct : P6642940714095141749.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282087] [A282087.P6642940714095141749.a, A282087.P16533665158671584640.a] [A028859, A028859.P2844454633362135006.a, A078057, A078057.P11711622473166393026.a]
 
 end A282087
 
@@ -9301,6 +9332,10 @@ namespace A282087
 def P14681360068706034956.Spec : Prop :=
   ∀ n, P14681360068706034956.a n = A282087 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14681360068706034956.correct : P14681360068706034956.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282087] [A282087.P14681360068706034956.a, A282087.P16533665158671584640.a] [A001333, A001333.P7655660048620087713.a, A002605, A002605.P4908228614026404610.a]
+
 end A282087
 
 /-! ## A282087.P2557011132719356490
@@ -9350,6 +9385,10 @@ namespace A282087
 def P12562478963140539690.Spec : Prop :=
   ∀ n, P12562478963140539690.a n = A282087 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12562478963140539690.correct : P12562478963140539690.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282087] [A282087.P12562478963140539690.a, A282087.P16533665158671584640.a] [A001333, A001333.P7655660048620087713.a, A005665, A005665.P9211530614761677807.a]
+
 end A282087
 
 /-! ## A282087.P16694261605312426196
@@ -9372,6 +9411,10 @@ namespace A282087
 /-- `A002605(n+2)-A002965(2*n+3)` -/
 def P16694261605312426196.Spec : Prop :=
   ∀ n, P16694261605312426196.a n = A282087 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16694261605312426196.correct : P16694261605312426196.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282087] [A282087.P16694261605312426196.a, A282087.P16533665158671584640.a] [A002605, A002605.P4908228614026404610.a, A002965, A002965.P15097078351005189053.a]
 
 end A282087
 
@@ -9399,6 +9442,10 @@ namespace A282087
 def P6315152715846538875.Spec : Prop :=
   ∀ n, P6315152715846538875.a n = A282087 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6315152715846538875.correct : P6315152715846538875.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282087] [A282087.P6315152715846538875.f1, A282087.P6315152715846538875.a, A282087.P16533665158671584640.a] [A000129, A000129.P3563729298025900801.a, A005665, A005665.P9211530614761677807.a]
+
 end A282087
 
 /-! ## A282087.P13357717550536999541
@@ -9421,6 +9468,10 @@ namespace A282087
 /-- `A028859(n)+A028859(n)-A001333(n+1)` -/
 def P13357717550536999541.Spec : Prop :=
   ∀ n, P13357717550536999541.a n = A282087 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13357717550536999541.correct : P13357717550536999541.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A282087] [A282087.P13357717550536999541.a, A282087.P16533665158671584640.a] [A001333, A001333.P7655660048620087713.a, A028859, A028859.P2844454633362135006.a]
 
 end A282087
 
@@ -9955,7 +10006,7 @@ end A282096.P4819347002103745222
 /-!
 # A282097: Coefficients in q-expansion of (3*E_2*E_4 - 2*E_6 - E_2^3)/1728, where E_2, E_4, E_6 are the Eisenstein series shown in A006352, A004009, A013973, respectively.
 
-The programs for A282097, the canonical program `A282097.P2101165705070768573` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282097 has offset 0).
+The programs for A282097, the canonical program `A282097.P2101165705070768573` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282097 has offset 0).
 
 The definition of A282097 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9964,7 +10015,7 @@ The definition of A282097 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[n, n²*#]`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282097

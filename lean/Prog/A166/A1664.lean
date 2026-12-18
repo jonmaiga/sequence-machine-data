@@ -25,10 +25,10 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -110,6 +110,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2011,7 +2012,7 @@ end A166409.P3808438437625888026
 /-!
 # A166410: Number of reduced words of length n in Coxeter group on 16 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166410, the canonical program `A166410.P5770064543035838468` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166410 has offset 0).
+The programs for A166410, the canonical program `A166410.P5770064543035838468` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166410 has offset 0).
 
 The definition of A166410 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2020,7 +2021,7 @@ The definition of A166410 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-15x+119x^11-105x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166410
@@ -2038,7 +2039,7 @@ end A166410
 /-!
 # A166411: Number of reduced words of length n in Coxeter group on 17 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166411, the canonical program `A166411.P6785294295241293971` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166411 has offset 0).
+The programs for A166411, the canonical program `A166411.P6785294295241293971` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166411 has offset 0).
 
 The definition of A166411 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2047,7 +2048,7 @@ The definition of A166411 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-16x+135x^11-120x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166411
@@ -2065,7 +2066,7 @@ end A166411
 /-!
 # A166412: Number of reduced words of length n in Coxeter group on 18 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166412, the canonical program `A166412.P5824595931781990720` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166412 has offset 0).
+The programs for A166412, the canonical program `A166412.P5824595931781990720` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166412 has offset 0).
 
 The definition of A166412 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2074,7 +2075,7 @@ The definition of A166412 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-17x+152x^11-136x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166412
@@ -2092,7 +2093,7 @@ end A166412
 /-!
 # A166413: Number of reduced words of length n in Coxeter group on 19 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166413, the canonical program `A166413.P5739688402251970090` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166413 has offset 0).
+The programs for A166413, the canonical program `A166413.P5739688402251970090` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166413 has offset 0).
 
 The definition of A166413 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2101,7 +2102,7 @@ The definition of A166413 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-18x+170x^11-153x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166413
@@ -2119,7 +2120,7 @@ end A166413
 /-!
 # A166414: Number of reduced words of length n in Coxeter group on 20 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166414, the canonical program `A166414.P15939303453814545708` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166414 has offset 0).
+The programs for A166414, the canonical program `A166414.P15939303453814545708` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166414 has offset 0).
 
 The definition of A166414 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2128,7 +2129,7 @@ The definition of A166414 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-19x+189x^11-171x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166414
@@ -2146,7 +2147,7 @@ end A166414
 /-!
 # A166415: Number of reduced words of length n in Coxeter group on 21 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166415, the canonical program `A166415.P699274663693105643` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166415 has offset 0).
+The programs for A166415, the canonical program `A166415.P699274663693105643` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166415 has offset 0).
 
 The definition of A166415 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2155,7 +2156,7 @@ The definition of A166415 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-20x+209x^11-190x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166415
@@ -2173,7 +2174,7 @@ end A166415
 /-!
 # A166416: Number of reduced words of length n in Coxeter group on 22 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166416, the canonical program `A166416.P15610210566501586381` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166416 has offset 0).
+The programs for A166416, the canonical program `A166416.P15610210566501586381` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166416 has offset 0).
 
 The definition of A166416 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2182,7 +2183,7 @@ The definition of A166416 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-21x+230x^11-210x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166416
@@ -2200,7 +2201,7 @@ end A166416
 /-!
 # A166417: Number of reduced words of length n in Coxeter group on 23 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166417, the canonical program `A166417.P11804146740488282579` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166417 has offset 0).
+The programs for A166417, the canonical program `A166417.P11804146740488282579` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166417 has offset 0).
 
 The definition of A166417 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2209,7 +2210,7 @@ The definition of A166417 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-22x+252x^11-231x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166417
@@ -2227,7 +2228,7 @@ end A166417
 /-!
 # A166418: Number of reduced words of length n in Coxeter group on 24 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166418, the canonical program `A166418.P11336712160387297731` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166418 has offset 0).
+The programs for A166418, the canonical program `A166418.P11336712160387297731` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166418 has offset 0).
 
 The definition of A166418 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2236,7 +2237,7 @@ The definition of A166418 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-23x+275x^11-253x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166418
@@ -2254,7 +2255,7 @@ end A166418
 /-!
 # A166419: Number of reduced words of length n in Coxeter group on 25 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166419, the canonical program `A166419.P1115357516919124517` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166419 has offset 0).
+The programs for A166419, the canonical program `A166419.P1115357516919124517` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166419 has offset 0).
 
 The definition of A166419 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2263,7 +2264,7 @@ The definition of A166419 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-24x+299x^11-276x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166419
@@ -2281,7 +2282,7 @@ end A166419
 /-!
 # A166420: Number of reduced words of length n in Coxeter group on 26 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166420, the canonical program `A166420.P5837404813521753596` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166420 has offset 0).
+The programs for A166420, the canonical program `A166420.P5837404813521753596` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166420 has offset 0).
 
 The definition of A166420 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2290,7 +2291,7 @@ The definition of A166420 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-25x+324x^11-300x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166420
@@ -2308,7 +2309,7 @@ end A166420
 /-!
 # A166421: Number of reduced words of length n in Coxeter group on 27 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166421, the canonical program `A166421.P16179621468580008869` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166421 has offset 0).
+The programs for A166421, the canonical program `A166421.P16179621468580008869` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166421 has offset 0).
 
 The definition of A166421 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2317,7 +2318,7 @@ The definition of A166421 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-26x+350x^11-325x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166421
@@ -2335,7 +2336,7 @@ end A166421
 /-!
 # A166422: Number of reduced words of length n in Coxeter group on 28 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166422, the canonical program `A166422.P3041295276630358782` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166422 has offset 0).
+The programs for A166422, the canonical program `A166422.P3041295276630358782` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166422 has offset 0).
 
 The definition of A166422 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2344,7 +2345,7 @@ The definition of A166422 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-27x+377x^11-351x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166422
@@ -2362,7 +2363,7 @@ end A166422
 /-!
 # A166423: Number of reduced words of length n in Coxeter group on 29 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166423, the canonical program `A166423.P17220291487465162002` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166423 has offset 0).
+The programs for A166423, the canonical program `A166423.P17220291487465162002` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166423 has offset 0).
 
 The definition of A166423 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2371,7 +2372,7 @@ The definition of A166423 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-28x+405x^11-378x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166423
@@ -2389,7 +2390,7 @@ end A166423
 /-!
 # A166424: Number of reduced words of length n in Coxeter group on 30 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166424, the canonical program `A166424.P12087632142551740832` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166424 has offset 0).
+The programs for A166424, the canonical program `A166424.P12087632142551740832` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166424 has offset 0).
 
 The definition of A166424 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2398,7 +2399,7 @@ The definition of A166424 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-29x+434x^11-406x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166424
@@ -2416,7 +2417,7 @@ end A166424
 /-!
 # A166425: Number of reduced words of length n in Coxeter group on 31 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166425, the canonical program `A166425.P11696083662798686486` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166425 has offset 0).
+The programs for A166425, the canonical program `A166425.P11696083662798686486` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166425 has offset 0).
 
 The definition of A166425 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2425,7 +2426,7 @@ The definition of A166425 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-30x+464x^11-435x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166425
@@ -2443,7 +2444,7 @@ end A166425
 /-!
 # A166428: Number of reduced words of length n in Coxeter group on 34 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166428, the canonical program `A166428.P12658317607044847160` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166428 has offset 0).
+The programs for A166428, the canonical program `A166428.P12658317607044847160` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166428 has offset 0).
 
 The definition of A166428 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2452,7 +2453,7 @@ The definition of A166428 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-33x+560x^11-528x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166428
@@ -2470,7 +2471,7 @@ end A166428
 /-!
 # A166429: Number of reduced words of length n in Coxeter group on 35 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166429, the canonical program `A166429.P10109784049546025811` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166429 has offset 0).
+The programs for A166429, the canonical program `A166429.P10109784049546025811` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166429 has offset 0).
 
 The definition of A166429 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2479,7 +2480,7 @@ The definition of A166429 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-34x+594x^11-561x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166429
@@ -2497,7 +2498,7 @@ end A166429
 /-!
 # A166431: Number of reduced words of length n in Coxeter group on 37 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166431, the canonical program `A166431.P12953636971412798537` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166431 has offset 0).
+The programs for A166431, the canonical program `A166431.P12953636971412798537` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166431 has offset 0).
 
 The definition of A166431 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2506,7 +2507,7 @@ The definition of A166431 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-36x+665x^11-630x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166431
@@ -2524,7 +2525,7 @@ end A166431
 /-!
 # A166432: Number of reduced words of length n in Coxeter group on 38 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166432, the canonical program `A166432.P482614636844076935` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166432 has offset 0).
+The programs for A166432, the canonical program `A166432.P482614636844076935` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166432 has offset 0).
 
 The definition of A166432 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2533,7 +2534,7 @@ The definition of A166432 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-37x+702x^11-666x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166432
@@ -2551,7 +2552,7 @@ end A166432
 /-!
 # A166433: Number of reduced words of length n in Coxeter group on 39 generators S_i with relations (S_i)^2 = (S_i S_j)^11 = I.
 
-The programs for A166433, the canonical program `A166433.P11587565753049088329` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166433 has offset 0).
+The programs for A166433, the canonical program `A166433.P11587565753049088329` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166433 has offset 0).
 
 The definition of A166433 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2560,7 +2561,7 @@ The definition of A166433 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^11-x^12)/(1-38x+740x^11-703x^12))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166433
@@ -2578,7 +2579,7 @@ end A166433
 /-!
 # A166444: a(0) = 0, a(1) = 1 and for n > 1, a(n) = sum of all previous terms.
 
-The programs for A166444, the canonical program `A166444.P241271537979937135` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166444 has offset 0).
+The programs for A166444, the canonical program `A166444.P241271537979937135` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166444 has offset 0).
 
 The definition of A166444 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2587,7 +2588,7 @@ The definition of A166444 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x-x^2)/(1-2x))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166444
@@ -3072,7 +3073,7 @@ end A166444
 /-!
 # A166445: Hankel transform of A025276.
 
-The programs for A166445, the canonical program `A166445.P11608865616627439092` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166445 has offset 0).
+The programs for A166445, the canonical program `A166445.P11608865616627439092` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166445 has offset 0).
 
 The definition of A166445 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3081,7 +3082,7 @@ The definition of A166445 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-x+x^2+x^4)/(1-x+2x^2-2x^3+x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166445
@@ -3388,6 +3389,10 @@ namespace A166445
 def P16225049668423458765.Spec : Prop :=
   ∀ n, P16225049668423458765.a n = A166445 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16225049668423458765.correct : P16225049668423458765.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166445] [A166445.P16225049668423458765.a, A166445.P11608865616627439092.a] [A098178, A098178.P11312816957333077761.a]
+
 end A166445
 
 /-! ## A166445.P10453931676695936253
@@ -3410,6 +3415,10 @@ namespace A166445
 /-- `2-(A130195(n)+a(n-1))` -/
 def P10453931676695936253.Spec : Prop :=
   ∀ n, P10453931676695936253.a n = A166445 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10453931676695936253.correct : P10453931676695936253.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166445] [A166445.P10453931676695936253.a, A166445.P11608865616627439092.a] [A130195, A130195.P7263040017319937097.a]
 
 end A166445
 
@@ -3561,7 +3570,7 @@ end A166445
 /-!
 # A166446: Period 12: repeat [1,1,1,1,0,0,-1,-1,-1,-1,0,0].
 
-The programs for A166446, the canonical program `A166446.P16360541201941274025` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166446 has offset 0).
+The programs for A166446, the canonical program `A166446.P16360541201941274025` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166446 has offset 0).
 
 The definition of A166446 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A166446.anchor (n : ℕ) : A166446 n = [1, 1, 1, 1, 0, 0, -1, -1, -1, -1, 0, 0].getD (n % 12) 0` in `Proof.A166.A166446`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3623,7 +3632,7 @@ end A166446
 
 `a(n-2)-a(n-4)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166446
@@ -3641,7 +3650,7 @@ end A166446
 /-!
 # A166447: a(n) = n*round(sqrt(n)).
 
-The programs for A166447, the canonical program `A166447.P13371605189343968352` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166447 has offset 0).
+The programs for A166447, the canonical program `A166447.P13371605189343968352` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166447 has offset 0).
 
 The definition of A166447 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*round(sqrt(n))` (program `A166447.P13371605189343968352`, by `A166447.P13371605189343968352.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3650,7 +3659,7 @@ The definition of A166447 is `verified`: the Lean definition is proven equivalen
 
 `n*round(sqrt(n))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166447
@@ -4567,7 +4576,7 @@ end A166449.P16499792604490095058
 /-!
 # A166450: a(n) = 3*a(n-2) for n > 2; a(1) = 1, a(2) = 6.
 
-The programs for A166450, the canonical program `A166450.P16603571981240370708` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166450 has offset 1).
+The programs for A166450, the canonical program `A166450.P16603571981240370708` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166450 has offset 1).
 
 The definition of A166450 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*a(n-2)` (program `A166450.P16603571981240370708`, by `A166450.P16603571981240370708.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4629,7 +4638,7 @@ end A166450
 
 `3*a(n-2)` with `a(0)=1, a(1)=6`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166450
@@ -4914,6 +4923,10 @@ namespace A166450
 def P16875536772016236512.Spec : Prop :=
   ∀ n, P16875536772016236512.a n = A166450 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16875536772016236512.correct : P16875536772016236512.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166450] [A166450.P16875536772016236512.a, A166450.P16603571981240370708.a] [A010684, A010684.P11440423886746696901.a, A038754, A038754.P7116722868587840909.a]
+
 end A166450
 
 /-! ## A166450.P2490885156445419188
@@ -5052,6 +5065,10 @@ namespace A166450
 def P6989123824634881370.Spec : Prop :=
   ∀ n, P6989123824634881370.a n = A166450 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6989123824634881370.correct : P6989123824634881370.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166450] [A166450.P6989123824634881370.a, A166450.P16603571981240370708.a] [A254006, A254006.P8582869198979241148.a]
+
 end A166450
 
 /-! ## A166450.P9378504433730152317
@@ -5074,6 +5091,10 @@ namespace A166450
 /-- `A117855(n+2)+A038754(n)-A117855(n+1)` -/
 def P9378504433730152317.Spec : Prop :=
   ∀ n, P9378504433730152317.a n = A166450 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9378504433730152317.correct : P9378504433730152317.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166450] [A166450.P9378504433730152317.a, A166450.P16603571981240370708.a] [A038754, A038754.P7116722868587840909.a, A117855, A117855.P1819085015410306680.a]
 
 end A166450
 
@@ -6443,6 +6464,10 @@ namespace A166456
 def P2234498633861079420.Spec : Prop :=
   ∀ n, P2234498633861079420.a n = A166456 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2234498633861079420.correct : P2234498633861079420.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166456] [A166456.P2234498633861079420.a, A166456.P6034457580141109105.a] [A001316, A001316.P6434973587264609955.f1, A001316.P6434973587264609955.a, A083318, A083318.P12261063635234226654.a]
+
 end A166456
 
 /-! ## A166456.P9161459155795830752
@@ -6488,6 +6513,10 @@ namespace A166456
 /-- `A000079(n+1)-A060632(2*n)` -/
 def P3443444142875928812.Spec : Prop :=
   ∀ n, P3443444142875928812.a n = A166456 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3443444142875928812.correct : P3443444142875928812.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166456] [A166456.P3443444142875928812.a, A166456.P6034457580141109105.a] [A000079, A000079.P10855139691139572931.a, A001316, A001316.P6434973587264609955.f1, A001316.P6434973587264609955.a, A060632, A060632.P4006644986864804916.a]
 
 end A166456
 
@@ -6672,6 +6701,10 @@ namespace A166456
 /-- `A000225(n+1)+1-A060632(2*n)` -/
 def P11629101162775574254.Spec : Prop :=
   ∀ n, P11629101162775574254.a n = A166456 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11629101162775574254.correct : P11629101162775574254.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166456] [A166456.P11629101162775574254.a, A166456.P6034457580141109105.a] [A000225, A000225.P6535533121115206393.a, A001316, A001316.P6434973587264609955.f1, A001316.P6434973587264609955.a, A060632, A060632.P4006644986864804916.a]
 
 end A166456
 
@@ -8640,7 +8673,7 @@ end A166464
 /-!
 # A166465: a(n) = 3*a(n-2) for n > 2; a(1) = 1, a(2) = 5.
 
-The programs for A166465, the canonical program `A166465.P475752122730873760` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166465 has offset 1).
+The programs for A166465, the canonical program `A166465.P475752122730873760` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166465 has offset 1).
 
 The definition of A166465 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*a(n-2)` (program `A166465.P475752122730873760`, by `A166465.P475752122730873760.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8702,7 +8735,7 @@ end A166465
 
 `3*a(n-2)` with `a(0)=1, a(1)=5`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166465
@@ -8981,6 +9014,10 @@ namespace A166465
 def P16975559073997161838.Spec : Prop :=
   ∀ n, P16975559073997161838.a n = A166465 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16975559073997161838.correct : P16975559073997161838.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166465] [A166465.P16975559073997161838.a, A166465.P475752122730873760.a] [A038754, A038754.P7116722868587840909.a, A254006, A254006.P8582869198979241148.a]
+
 end A166465
 
 /-! ## A166465.P11382328479018006524
@@ -9030,6 +9067,10 @@ namespace A166465
 def P3530110616405797155.Spec : Prop :=
   ∀ n, P3530110616405797155.a n = A166465 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3530110616405797155.correct : P3530110616405797155.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166465] [A166465.P3530110616405797155.a, A166465.P475752122730873760.a] [A038754, A038754.P7116722868587840909.a, A052993, A052993.P1360707438407566205.a]
+
 end A166465
 
 /-! ## A166465.P14404283650664515222
@@ -9056,6 +9097,10 @@ namespace A166465
 def P14404283650664515222.Spec : Prop :=
   ∀ n, P14404283650664515222.a n = A166465 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14404283650664515222.correct : P14404283650664515222.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166465] [A166465.P14404283650664515222.f1, A166465.P14404283650664515222.a, A166465.P475752122730873760.a] [A211221, A211221.P8375674458844360101.a]
+
 end A166465
 
 /-! ## A166465.P11798549983969828110
@@ -9078,6 +9123,10 @@ namespace A166465
 /-- `A162813(n+2)/3` -/
 def P11798549983969828110.Spec : Prop :=
   ∀ n, P11798549983969828110.a n = (A166465 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11798549983969828110.correct : P11798549983969828110.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166465] [A166465.P11798549983969828110.a, A166465.P475752122730873760.a] [A162813, A162813.P9994214254583249832.a]
 
 end A166465
 
@@ -9124,6 +9173,10 @@ namespace A166465
 /-- `A211221(n+3)-A211221(n+2)` -/
 def P2440824471612182034.Spec : Prop :=
   ∀ n, P2440824471612182034.a n = A166465 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2440824471612182034.correct : P2440824471612182034.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166465] [A166465.P2440824471612182034.a, A166465.P475752122730873760.a] [A211221, A211221.P8375674458844360101.a]
 
 end A166465
 
@@ -9617,7 +9670,7 @@ end A166466
 /-!
 # A166467: Number of reduced words of length n in Coxeter group on 3 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166467, the canonical program `A166467.P15248405877685736852` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166467 has offset 0).
+The programs for A166467, the canonical program `A166467.P15248405877685736852` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166467 has offset 0).
 
 The definition of A166467 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9626,7 +9679,7 @@ The definition of A166467 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-2x+2x^12-x^13))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166467
@@ -9719,7 +9772,7 @@ end A166467
 /-!
 # A166468: Number of reduced words of length n in Coxeter group on 4 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166468, the canonical program `A166468.P13245666814247779874` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166468 has offset 0).
+The programs for A166468, the canonical program `A166468.P13245666814247779874` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166468 has offset 0).
 
 The definition of A166468 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9728,7 +9781,7 @@ The definition of A166468 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-3x+5x^12-3x^13))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166468
@@ -10143,7 +10196,7 @@ end A166470
 /-!
 # A166471: a(n) = 2^L(n+1)*3^L(n), where L(n) is the n-th Lucas number (A000032(n)).
 
-The programs for A166471, the canonical program `A166471.P15716541230611796` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166471 has offset 0).
+The programs for A166471, the canonical program `A166471.P15716541230611796` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166471 has offset 0).
 
 The definition of A166471 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10152,7 +10205,7 @@ The definition of A166471 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `a(n-1)*a(n-2)` with `a(0)=18, a(1)=24`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166471
@@ -10242,7 +10295,7 @@ end A166471
 /-!
 # A166472: a(n) = 2^F(n+2)*3^F(n+1)/12, where F(n) is the n-th Fibonacci number (A000045(n)).
 
-The programs for A166472, the canonical program `A166472.P15501550878082799753` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166472 has offset 1).
+The programs for A166472, the canonical program `A166472.P15501550878082799753` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166472 has offset 1).
 
 The definition of A166472 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10251,7 +10304,7 @@ The definition of A166472 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `12*a(n-1)*a(n-2)` with `a(0)=1, a(1)=6`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166472
@@ -10366,7 +10419,7 @@ end A166472
 /-!
 # A166473: a(n) = 2^L(n+1) * 3^L(n)/12, where L(n) is the n-th Lucas number (A000032(n)).
 
-The programs for A166473, the canonical program `A166473.P2831343625938984203` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166473 has offset 1).
+The programs for A166473, the canonical program `A166473.P2831343625938984203` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166473 has offset 1).
 
 The definition of A166473 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10375,7 +10428,7 @@ The definition of A166473 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `12*a(n-1)*a(n-2)` with `a(0)=2, a(1)=36`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166473
@@ -10792,7 +10845,7 @@ end A166480
 /-!
 # A166481: a(n) = 3*a(n-2) for n > 2; a(1) = 1; a(2) = 7.
 
-The programs for A166481, the canonical program `A166481.P18335506939025747773` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166481 has offset 1).
+The programs for A166481, the canonical program `A166481.P18335506939025747773` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166481 has offset 1).
 
 The definition of A166481 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `3*a(n-2)` (program `A166481.P18335506939025747773`, by `A166481.P18335506939025747773.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10854,7 +10907,7 @@ end A166481
 
 `3*a(n-2)` with `a(0)=1, a(1)=7`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166481
@@ -11185,6 +11238,10 @@ namespace A166481
 def P5649230547130720589.Spec : Prop :=
   ∀ n, P5649230547130720589.a n = A166481 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5649230547130720589.correct : P5649230547130720589.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166481] [A166481.P5649230547130720589.f1, A166481.P5649230547130720589.a, A166481.P18335506939025747773.a] [A060647, A060647.P3350534032327216351.a, A254006, A254006.P8582869198979241148.a]
+
 end A166481
 
 /-! ## A166481.P5445736769697355939
@@ -11282,6 +11339,10 @@ namespace A166481
 /-- `A162813(n+2)-2*A074324(n+1)` -/
 def P17610165204025645457.Spec : Prop :=
   ∀ n, P17610165204025645457.a n = A166481 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17610165204025645457.correct : P17610165204025645457.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A166481] [A166481.P17610165204025645457.a, A166481.P18335506939025747773.a] [A074324, A074324.P13461627503322986304.a, A162813, A162813.P9994214254583249832.a]
 
 end A166481
 
@@ -11745,7 +11806,7 @@ end A166484.P4179965881202532275
 /-!
 # A166486: Periodic sequence [0,1,1,1] of length 4; Characteristic function of numbers that are not multiples of 4.
 
-The programs for A166486, the canonical program `A166486.P13501783531280266850` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166486 has offset 0).
+The programs for A166486, the canonical program `A166486.P13501783531280266850` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166486 has offset 0).
 
 The definition of A166486 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11754,7 +11815,7 @@ The definition of A166486 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ceil(n/4)-floor(n/4)`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166486
@@ -12079,7 +12140,7 @@ end A166494.P1512620136899121783
 /-!
 # A166495: Number of reduced words of length n in Coxeter group on 5 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166495, the canonical program `A166495.P17304137265060671937` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166495 has offset 0).
+The programs for A166495, the canonical program `A166495.P17304137265060671937` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166495 has offset 0).
 
 The definition of A166495 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12088,7 +12149,7 @@ The definition of A166495 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-4x+9x^12-6x^13))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166495

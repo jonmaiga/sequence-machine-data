@@ -33,8 +33,9 @@ import Seq.B000.C033
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C040
+import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -43,8 +44,10 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -106,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3268,6 +3272,10 @@ namespace A284019
 /-- `(-1)^(n+1)*A284606(n+1)` -/
 def P16915441696671870509.Spec : Prop :=
   ∀ n, P16915441696671870509.a n = A284019 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16915441696671870509.correct : P16915441696671870509.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A284019] [A284019.P16915441696671870509.a, A284019.P8425388726725023330.a] [A004001, A004001.P15027099775036681873.a, A005185, A005185.P15523785795587217945.a, A284606, A284606.P14144566751347367166.a]
 
 end A284019
 
@@ -10721,6 +10729,10 @@ namespace A284097
 /-- `A284150(1+n)-A284103(n+1)` -/
 def P13306109711779425722.Spec : Prop :=
   ∀ n, P13306109711779425722.a n = A284097 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13306109711779425722.correct : P13306109711779425722.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A284097] [A284097.P13306109711779425722.a, A284097.P4703554069463701905.f1, A284097.P4703554069463701905.a] [A079998, A079998.P5984370107414098605.a, A284103, A284103.P11048966256680687602.a, A284150, A284150.P13402515358706383174.a, A116073, A116073.P184077794381179264.f1, A116073.P184077794381179264.a, A284361, A284361.P16555063331181266176.f1, A284361.P16555063331181266176.a, A183865, A183865.P2342002431835983898.a]
 
 end A284097
 

@@ -39,7 +39,6 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B001.C000
 import Seq.B001.C001
@@ -99,6 +98,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1040,7 +1041,7 @@ end A255917.P4803088585983186370
 /-!
 # A255919: Gray code of Fibonacci(n).
 
-The programs for A255919, the canonical program `A255919.P10709878845704174550` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255919 has offset 0).
+The programs for A255919, the canonical program `A255919.P10709878845704174550` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255919 has offset 0).
 
 The definition of A255919 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1049,7 +1050,7 @@ The definition of A255919 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A003188(A000045(n))`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A255919
@@ -1084,6 +1085,10 @@ namespace A255919
 /-- `xor(A000045(n), A004695(n))` -/
 def P12681561492979638444.Spec : Prop :=
   ∀ n, P12681561492979638444.a n = A255919 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12681561492979638444.correct : P12681561492979638444.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A255919] [A255919.P12681561492979638444.a, A255919.P10709878845704174550.a] [A000045, A000045.P11838749114346432762.a, A003188, A003188.P10544524695508875182.a, A004695, A004695.P8591097822717094344.a]
 
 end A255919
 
@@ -1153,6 +1158,10 @@ namespace A255919
 /-- `xor(A001611(n)-1, A004695(n))` -/
 def P4272734485357791238.Spec : Prop :=
   ∀ n, P4272734485357791238.a n = A255919 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4272734485357791238.correct : P4272734485357791238.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A255919] [A255919.P4272734485357791238.a, A255919.P10709878845704174550.a] [A000045, A000045.P11838749114346432762.a, A001611, A001611.P16593652898942925329.a, A003188, A003188.P10544524695508875182.a, A004695, A004695.P8591097822717094344.a]
 
 end A255919
 
@@ -2287,7 +2296,7 @@ end A255931.P10162011811256489572
 /-!
 # A255932: a(n) is the denominator of Gamma(n+1/2)^2/(2*n*Pi), the value of an integral with sinh in the denominator.
 
-The programs for A255932, the canonical program `A255932.P1020379480356809158` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255932 has offset 1).
+The programs for A255932, the canonical program `A255932.P1020379480356809158` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255932 has offset 1).
 
 The definition of A255932 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2319,7 +2328,7 @@ end A255932
 
 `2^A292608(n+1)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A255932
@@ -2906,7 +2915,7 @@ end A255934.P7516209670351099320
 /-!
 # A255935: Triangle read by rows: a(n) = Pascal's triangle A007318(n) + A197870(n+1).
 
-The programs for A255935, the canonical program `A255935.P3423858100455783659` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255935 has offset 0).
+The programs for A255935, the canonical program `A255935.P3423858100455783659` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255935 has offset 0).
 
 The definition of A255935 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A197870, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -2938,7 +2947,7 @@ end A255935
 
 `A007318(n)+A197870(n+1)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A255935
@@ -6084,6 +6093,10 @@ namespace A255978
 def P1869633043858617724.Spec : Prop :=
   ∀ n, P1869633043858617724.a n = A255978 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1869633043858617724.correct : P1869633043858617724.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A255978] [A255978.P1869633043858617724.a, A255978.P10061575874709905162.a] [A079978, A079978.P10382542118278163374.a, A253198, A253198.P400360302965520160.a]
+
 end A255978
 
 /-! ## A255978.P5754107531092341204
@@ -6881,6 +6894,10 @@ namespace A255993
 def P17938604341721571913.Spec : Prop :=
   ∀ n, P17938604341721571913.a n = A255993 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17938604341721571913.correct : P17938604341721571913.Spec := by
+  sequence_tactic Tactics.keepers_merged [A255993] [A255993.P17938604341721571913.f2, A255993.P17938604341721571913.f1, A255993.P17938604341721571913.a, A255993.P3830235630027567348.a] []
+
 end A255993
 
 /-! ## A255993.P5675890933575062867
@@ -7258,6 +7275,10 @@ namespace A255993
 /-- `Δ[A051744(n+1)+A000096(n)]` -/
 def P18092248981076387815.Spec : Prop :=
   ∀ n, P18092248981076387815.a n = A255993 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18092248981076387815.correct : P18092248981076387815.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A255993] [A255993.P18092248981076387815.f1, A255993.P18092248981076387815.a, A255993.P3830235630027567348.a] [A000096, A000096.P6925830517264718723.a, A051744, A051744.P3077733476710149678.a]
 
 end A255993
 

@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -92,6 +93,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A255704: Number T(n,k) of n-node rooted trees in which the maximal number of nodes in paths starting at a leaf and ending at the first branching node or at the root equals k; triangle T(n,k), n>=1, 1<=k<=n, read by rows.
@@ -3607,7 +3613,7 @@ end A255747.P9210651693818322902
 /-!
 # A255748: Total number of ON states after n generations of cellular automaton based on triangles in a 60-degree wedge (see Comments lines for definition).
 
-The programs for A255748, the canonical program `A255748.P2587341688457865238` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255748 has offset 1).
+The programs for A255748, the canonical program `A255748.P2587341688457865238` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A255748 has offset 1).
 
 The definition of A255748 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A063915, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3639,7 +3645,7 @@ end A255748
 
 `2*A063915(n)-A000217(n+1)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A255748
@@ -4866,6 +4872,10 @@ namespace A255764
 def P15730066832542560123.Spec : Prop :=
   ∀ n, P15730066832542560123.a n = A255764 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15730066832542560123.correct : P15730066832542560123.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A255764] [A255764.P15730066832542560123.f1, A255764.P15730066832542560123.a, A255764.P15232367168804803588.f1, A255764.P15232367168804803588.a] [A000120, A000120.P2816527436160941581.a, A003951, A003951.P6918298292104625168.a, A255743, A255743.P1815308521634170027.a, A005187, A005187.P3874015513960485494.a]
+
 end A255764
 
 /-! ## A255764.P8247724623819597062
@@ -5077,6 +5087,10 @@ namespace A255765
 /-- `∑[A003952(A000120(n))]` -/
 def P15421241249866844533.Spec : Prop :=
   ∀ n, P15421241249866844533.a n = A255765 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15421241249866844533.correct : P15421241249866844533.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A255765] [A255765.P15421241249866844533.f1, A255765.P15421241249866844533.a, A255765.P4244804889879847090.f1, A255765.P4244804889879847090.a] [A000120, A000120.P2816527436160941581.a, A003952, A003952.P12834842180066252462.a, A255744, A255744.P326173307851122901.a, A005187, A005187.P3874015513960485494.a]
 
 end A255765
 

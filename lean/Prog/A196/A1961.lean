@@ -39,7 +39,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C009
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -87,6 +87,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4547,6 +4548,10 @@ namespace A196199
 /-- `(n-(A020703(1+n)-1))/2` -/
 def P17989805183526529490.Spec : Prop :=
   ∀ n, P17989805183526529490.a n = (A196199 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17989805183526529490.correct : P17989805183526529490.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A196199] [A196199.P17989805183526529490.a, A196199.P3919230471390252242.a] [A020703, A020703.P16958220774647362096.a]
 
 end A196199
 

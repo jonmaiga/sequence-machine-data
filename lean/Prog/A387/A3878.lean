@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -13,22 +14,20 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C048
@@ -85,6 +84,11 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A387802: Number of fundamentally different graceful labelings of the n-ladder graph.
@@ -5089,6 +5093,10 @@ namespace A387883
 /-- `A339623(n+1)+1-A008574(n)` -/
 def P12990483427535762210.Spec : Prop :=
   ∀ n, P12990483427535762210.a n = A387883 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12990483427535762210.correct : P12990483427535762210.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A387883] [A387883.P12990483427535762210.a, A387883.P4371238426291449001.a] [A008574, A008574.P1300280032690682112.a, A339623, A339623.P17134026102361425332.a]
 
 end A387883
 

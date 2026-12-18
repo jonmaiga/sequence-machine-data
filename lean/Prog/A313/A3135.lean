@@ -19,7 +19,6 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -49,7 +48,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
@@ -105,6 +103,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3859,7 +3858,7 @@ end A313523.P486998173784277191
 /-!
 # A313524: Coordination sequence Gal.5.219.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313524, the canonical program `A313524.P713313108680525685` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313524 has offset 0).
+The programs for A313524, the canonical program `A313524.P713313108680525685` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313524 has offset 0).
 
 The definition of A313524 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2416 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3868,7 +3867,7 @@ The definition of A313524 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+3x+3x^2+5x^3+5x^4+9x^5+5x^6+5x^7+3x^8+3x^9+x^10)/(1-2x+3x^2-4x^3+5x^4-6x^5+5x^6-4x^7+3x^8-2x^9+x^10))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313524
@@ -11801,7 +11800,7 @@ end A313567.P5122802178117924221
 /-!
 # A313568: Coordination sequence Gal.3.14.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313568, the canonical program `A313568.P10572576497162449502` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313568 has offset 0).
+The programs for A313568, the canonical program `A313568.P10572576497162449502` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313568 has offset 0).
 
 The definition of A313568 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2433 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11810,7 +11809,7 @@ The definition of A313568 is `conjectured`: the Lean definition is a formula tha
 
 `∑[floor(a(n-5))]` with `a(0)=1, a(1)=4, a(2)=5, a(3)=4, a(4)=5, a(5)=5, a(6)=5`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313568
@@ -11895,6 +11894,10 @@ namespace A313568
 def P13280908348917879736.Spec : Prop :=
   ∀ n, P13280908348917879736.a n = A313568 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13280908348917879736.correct : P13280908348917879736.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313568] [A313568.P13280908348917879736.a, A313568.P10572576497162449502.f1, A313568.P10572576497162449502.a] [A315707, A315707.P2619736626862327509.a]
+
 end A313568
 
 /-! ## A313568.P50133697249329649
@@ -11963,6 +11966,10 @@ namespace A313568
 /-- `A312928(2*n)+n-5*n` -/
 def P9123567659016071745.Spec : Prop :=
   ∀ n, P9123567659016071745.a n = A313568 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9123567659016071745.correct : P9123567659016071745.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313568] [A313568.P9123567659016071745.a, A313568.P10572576497162449502.f1, A313568.P10572576497162449502.a] [A312928, A312928.P657395255871882406.a]
 
 end A313568
 

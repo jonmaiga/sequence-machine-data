@@ -32,7 +32,6 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
@@ -52,6 +51,7 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
@@ -106,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -954,7 +955,7 @@ end A214506
 /-!
 # A214507: a(n) = 1 if n is one or two times an even square, -1 if one or two times an odd square else 0.
 
-The programs for A214507, the canonical program `A214507.P600744816074337684` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214507 has offset 0).
+The programs for A214507, the canonical program `A214507.P600744816074337684` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214507 has offset 0).
 
 The definition of A214507 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A093709, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -963,7 +964,7 @@ The definition of A214507 is `conditional`: the Lean definition is an OEIS formu
 
 `(-1)^(n*(n+1)/2)*A093709(n)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A214507
@@ -1351,7 +1352,7 @@ end A214507
 /-!
 # A214509: a(n) = 1 if n is an odd square or twice a nonzero even square, -1 if a nonzero even square or twice an odd square else 0.
 
-The programs for A214509, the canonical program `A214509.P14663359083413328347` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214509 has offset 1).
+The programs for A214509, the canonical program `A214509.P14663359083413328347` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214509 has offset 1).
 
 The definition of A214509 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1360,7 +1361,7 @@ The definition of A214509 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(-1)^((n+1)*(n+2)/2)*(A010052(2*(n+1))-A010052(n+1))`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A214509
@@ -3835,7 +3836,7 @@ end A214525
 /-!
 # A214526: Manhattan distances between n and 1 in a square spiral with positive integers and 1 at the center.
 
-The programs for A214526, the canonical program `A214526.P1775941300151216315` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214526 has offset 1).
+The programs for A214526, the canonical program `A214526.P1775941300151216315` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214526 has offset 1).
 
 The definition of A214526 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3844,7 +3845,7 @@ The definition of A214526 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `abs(A174344(n+1))+abs(A274923(n+1))`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A214526
@@ -5499,7 +5500,7 @@ end A214545.P9814845164250863065
 /-!
 # A214546: First differences of A140472.
 
-The programs for A214546, the canonical program `A214546.P4922243182448489645` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214546 has offset 0).
+The programs for A214546, the canonical program `A214546.P4922243182448489645` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214546 has offset 0).
 
 The definition of A214546 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5713,7 +5714,7 @@ end A214546
 
 `Δ[A140472(n)]`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A214546
@@ -9040,6 +9041,10 @@ namespace A214587
 /-- `gcd(n, A010879(n))` -/
 def P10427115447973429703.Spec : Prop :=
   ∀ n, (P10427115447973429703.a n : ℤ) = A214587 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10427115447973429703.correct : P10427115447973429703.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A214587] [A214587.P10427115447973429703.a, A214587.P11206494941067663590.a] [A010879, A010879.P10561743211919002802.a]
 
 end A214587
 

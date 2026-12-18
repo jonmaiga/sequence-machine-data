@@ -20,20 +20,22 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
@@ -51,7 +53,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -81,7 +82,6 @@ import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
-import Seq.B008.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -109,6 +109,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1870,6 +1872,10 @@ namespace A076507
 def P12967974437446968008.Spec : Prop :=
   ∀ n, P12967974437446968008.a n = A076507 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12967974437446968008.correct : P12967974437446968008.Spec := by
+  sequence_tactic Tactics.keepers_merged [A076507] [A076507.P12967974437446968008.f1, A076507.P12967974437446968008.a, A076507.P13737087136461869714.a] []
+
 end A076507
 
 /-! ## A076507.P12627581733015328623
@@ -1990,6 +1996,10 @@ namespace A076507
 /-- `Δ[A076510(n+2)/9*A057427(n)]` -/
 def P703344979528923278.Spec : Prop :=
   ∀ n, P703344979528923278.a n = (A076507 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P703344979528923278.correct : P703344979528923278.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A076507] [A076507.P703344979528923278.f1, A076507.P703344979528923278.a, A076507.P13737087136461869714.a] [A057427, A057427.P17645173493419391152.a, A076510, A076510.P17032470915015039823.a]
 
 end A076507
 
@@ -4686,6 +4696,10 @@ namespace A076522
 /-- `A076521(2*(n+1))` -/
 def P3482936475246092.Spec : Prop :=
   ∀ n, P3482936475246092.a n = A076522 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3482936475246092.correct : P3482936475246092.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A076522] [A076522.P3482936475246092.a, A076522.P8325656967563149502.a] [A076521, A076521.P4967248313304446533.a]
 
 end A076522
 
@@ -8459,6 +8473,10 @@ namespace A076545
 /-- `∑[xor(1, A007423(1+n))-1]` -/
 def P404806712865153298.Spec : Prop :=
   ∀ n, P404806712865153298.a n = A076545 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P404806712865153298.correct : P404806712865153298.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A076545] [A076545.P404806712865153298.f1, A076545.P404806712865153298.a, A076545.P1356470946309381990.f2, A076545.P1356470946309381990.f1, A076545.P1356470946309381990.a] [A007423, A007423.P17981127199039660822.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a]
 
 end A076545
 
@@ -13400,6 +13418,10 @@ namespace A076578
 /-- `A161680(A114435(n+1)+1)` -/
 def P14833429809948623532.Spec : Prop :=
   ∀ n, P14833429809948623532.a n = A076578 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14833429809948623532.correct : P14833429809948623532.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A076578] [A076578.P14833429809948623532.a, A076578.P10758783548542668324.a] [A000217, A000217.P10269402890581615239.a, A114435, A114435.P11011493823570800103.f1, A114435.P11011493823570800103.f2, A114435.P11011493823570800103.a, A161680, A161680.P17206074215489759881.a, A069904, A069904.P2434558843873151070.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
 
 end A076578
 

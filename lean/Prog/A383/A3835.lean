@@ -17,7 +17,6 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -86,6 +85,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5170,6 +5170,10 @@ namespace A383585
 /-- `Δ[(1+A000217(n+3)+n-A008458(n))²]` -/
 def P1785859049060957147.Spec : Prop :=
   ∀ n, P1785859049060957147.a n = A383585 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1785859049060957147.correct : P1785859049060957147.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A383585] [A383585.P1785859049060957147.f1, A383585.P1785859049060957147.a, A383585.P679580776248636813.a] [A000217, A000217.P10269402890581615239.a, A008458, A008458.P7339383310184415644.a]
 
 end A383585
 

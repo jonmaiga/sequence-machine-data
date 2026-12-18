@@ -12,7 +12,6 @@ import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -22,7 +21,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C030
+import Seq.B000.C029
 import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C042
@@ -93,6 +92,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4749,6 +4749,10 @@ namespace A342568
 def P4401851600712659037.Spec : Prop :=
   ∀ n, P4401851600712659037.a n = A342568 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4401851600712659037.correct : P4401851600712659037.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A342568] [A342568.P4401851600712659037.f1, A342568.P4401851600712659037.a, A342568.P14792481575847093587.a] [A093652, A093652.P15378917478713681621.a]
+
 end A342568
 
 /-! ## A342568.P2426396909142481881
@@ -4774,6 +4778,10 @@ namespace A342568
 /-- `Δ[(n-1)*A001075(n)]` -/
 def P2426396909142481881.Spec : Prop :=
   ∀ n, P2426396909142481881.a n = A342568 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2426396909142481881.correct : P2426396909142481881.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A342568] [A342568.P2426396909142481881.f1, A342568.P2426396909142481881.a, A342568.P14792481575847093587.a] [A001075, A001075.P11337327749206570882.a]
 
 end A342568
 
@@ -4801,6 +4809,10 @@ namespace A342568
 def P2956712346445429701.Spec : Prop :=
   ∀ n, P2956712346445429701.a n = A342568 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2956712346445429701.correct : P2956712346445429701.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A342568] [A342568.P2956712346445429701.f1, A342568.P2956712346445429701.a, A342568.P14792481575847093587.a] [A092184, A092184.P3874901060963972069.a]
+
 end A342568
 
 /-! ## A342568.P8960064140462156584
@@ -4827,6 +4839,10 @@ namespace A342568
 def P8960064140462156584.Spec : Prop :=
   ∀ n, P8960064140462156584.a n = A342568 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8960064140462156584.correct : P8960064140462156584.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A342568] [A342568.P8960064140462156584.f1, A342568.P8960064140462156584.a, A342568.P14792481575847093587.a] [A121401, A121401.P16705120384378547019.a]
+
 end A342568
 
 /-! ## A342568.P4061825292164759055
@@ -4849,6 +4865,10 @@ namespace A342568
 /-- `A001075(n)+n*A001834(n)` -/
 def P4061825292164759055.Spec : Prop :=
   ∀ n, P4061825292164759055.a n = A342568 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4061825292164759055.correct : P4061825292164759055.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A342568] [A342568.P4061825292164759055.a, A342568.P14792481575847093587.a] [A001075, A001075.P11337327749206570882.a, A001834, A001834.P9583742377851660408.a]
 
 end A342568
 
@@ -4873,6 +4893,10 @@ namespace A342568
 def P13325206050294258892.Spec : Prop :=
   ∀ n, P13325206050294258892.a n = A342568 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13325206050294258892.correct : P13325206050294258892.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A342568] [A342568.P13325206050294258892.a, A342568.P14792481575847093587.a] [A002531, A002531.P4762918667796212619.a, A108412, A108412.P3507575666877578854.a]
+
 end A342568
 
 /-! ## A342568.P12715977949357283776
@@ -4895,6 +4919,10 @@ namespace A342568
 /-- `A002531(2*n)+n*A002531(2*n+1)` -/
 def P12715977949357283776.Spec : Prop :=
   ∀ n, P12715977949357283776.a n = A342568 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12715977949357283776.correct : P12715977949357283776.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A342568] [A342568.P12715977949357283776.a, A342568.P14792481575847093587.a] [A002531, A002531.P4762918667796212619.a]
 
 end A342568
 

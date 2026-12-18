@@ -15,11 +15,11 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
+import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
@@ -50,7 +50,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
@@ -108,6 +107,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6427,6 +6427,10 @@ namespace A313127
 def P16813282258754322437.Spec : Prop :=
   ∀ n, P16813282258754322437.a n = A313127 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16813282258754322437.correct : P16813282258754322437.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313127] [A313127.P16813282258754322437.a, A313127.P3112124540791628005.a] [A008574, A008574.P1300280032690682112.a, A008706, A008706.P1571514609299617601.a, A330025, A330025.P8729701065839544525.a]
+
 end A313127
 
 /-! ## A313127.P14718476541060214961
@@ -6518,6 +6522,10 @@ namespace A313127
 /-- `A008458(n)-(A330025(n)+n)` -/
 def P18061897841109241875.Spec : Prop :=
   ∀ n, P18061897841109241875.a n = A313127 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18061897841109241875.correct : P18061897841109241875.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A313127] [A313127.P18061897841109241875.a, A313127.P3112124540791628005.a] [A008458, A008458.P7339383310184415644.a, A008574, A008574.P1300280032690682112.a, A330025, A330025.P8729701065839544525.a]
 
 end A313127
 
@@ -12681,7 +12689,7 @@ end A313171.P16963419899674705583
 /-!
 # A313172: Coordination sequence Gal.5.234.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A313172, the canonical program `A313172.P17382519415439860210` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313172 has offset 0).
+The programs for A313172, the canonical program `A313172.P17382519415439860210` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A313172 has offset 0).
 
 The definition of A313172 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2439 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12690,7 +12698,7 @@ The definition of A313172 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+4x+11x^2+21x^3+29x^4+34x^5+32x^6+24x^7+16x^8+6x^9+2x^10-x^11-2x^12-x^13-x^14)/(1+2x^2-2x^3+x^4-4x^5+x^6-2x^7+2x^8+x^10))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A313172

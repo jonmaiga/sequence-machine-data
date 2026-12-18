@@ -103,6 +103,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7836,6 +7837,10 @@ namespace A115979
 /-- `A096936(n+1)/A033999(n)` -/
 def P4361683379337522876.Spec : Prop :=
   ∀ n, P4361683379337522876.a n = (A115979 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4361683379337522876.correct : P4361683379337522876.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A115979] [A115979.P4361683379337522876.a, A115979.P10695303619460681874.a] [A033999, A033999.P17703899380244199787.a, A096936, A096936.P4269923552205250814.a, A002324, A002324.P17421748272452344756.a, A010684, A010684.P11440423886746696901.a, A001817, A001817.P17940584816690005999.f1, A001817.P17940584816690005999.a, A001822, A001822.P12628064604584355435.f1, A001822.P12628064604584355435.a]
 
 end A115979
 

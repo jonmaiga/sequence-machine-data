@@ -13,13 +13,13 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C027
@@ -39,12 +39,14 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -91,6 +93,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -294,7 +297,7 @@ end A322202.P14150781400575732564
 /-!
 # A322203: a(n) = coefficient of x^n*y^n/n in Sum_{n>=1} -log(1 - (x^n + y^n)), for n >= 1.
 
-The programs for A322203, the canonical program `A322203.P6177819774650873781` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322203 has offset 1).
+The programs for A322203, the canonical program `A322203.P6177819774650873781` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322203 has offset 1).
 
 The definition of A322203 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 168 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -427,7 +430,7 @@ end A322203
 
 `∑{d}[n+1, #*A001700((n+1)/#-1)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A322203
@@ -2187,7 +2190,7 @@ end A322239.P9866430100016740692
 /-!
 # A322240: a(n) = A084605(n)^2, the square of the central coefficient in (1 + x + 4*x^2)^n.
 
-The programs for A322240, the canonical program `A322240.P13376538237752123828` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322240 has offset 0).
+The programs for A322240, the canonical program `A322240.P13376538237752123828` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322240 has offset 0).
 
 The definition of A322240 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2196,7 +2199,7 @@ The definition of A322240 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A084605(n)²`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A322240
@@ -2593,7 +2596,7 @@ end A322242
 /-!
 # A322243: a(n) = A322242(n)^2, the square of the central coefficient in (1 + 3*x + 4x^2)^n.
 
-The programs for A322243, the canonical program `A322243.P4035552024826739149` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322243 has offset 0).
+The programs for A322243, the canonical program `A322243.P4035552024826739149` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322243 has offset 0).
 
 The definition of A322243 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2602,7 +2605,7 @@ The definition of A322243 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A322242(n)²`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A322243
@@ -2765,6 +2768,10 @@ namespace A322243
 def P5290146545717227633.Spec : Prop :=
   ∀ n, P5290146545717227633.a n = A322243 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5290146545717227633.correct : P5290146545717227633.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A322243] [A322243.P5290146545717227633.a, A322243.P4035552024826739149.a] [A004526, A004526.P10084182425416171735.a, A322242, A322242.P17746611047576697019.f1, A322242.P17746611047576697019.a]
+
 end A322243
 
 /-! ## A322243.P10589262285646707755
@@ -2911,7 +2918,7 @@ end A322244
 /-!
 # A322245: a(n) = A322244(n)^2, the square of the central coefficient in (1 + 3*x + 16x^2)^n.
 
-The programs for A322245, the canonical program `A322245.P445531593623967521` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322245 has offset 0).
+The programs for A322245, the canonical program `A322245.P445531593623967521` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322245 has offset 0).
 
 The definition of A322245 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2920,7 +2927,7 @@ The definition of A322245 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A322244(n)²`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A322245
@@ -3157,7 +3164,7 @@ end A322246
 /-!
 # A322247: a(n) = A322246(n)^2, the square of the central coefficient in (1 + 5*x + 9*x^2)^n.
 
-The programs for A322247, the canonical program `A322247.P4341437232239793529` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322247 has offset 0).
+The programs for A322247, the canonical program `A322247.P4341437232239793529` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322247 has offset 0).
 
 The definition of A322247 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3166,7 +3173,7 @@ The definition of A322247 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A322246(n)²`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A322247
@@ -3423,7 +3430,7 @@ end A322248
 /-!
 # A322249: a(n) = A322248(n)^2, the square of the central coefficient in (1 + 5*x + 16*x^2)^n.
 
-The programs for A322249, the canonical program `A322249.P6670257932910732475` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322249 has offset 0).
+The programs for A322249, the canonical program `A322249.P6670257932910732475` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322249 has offset 0).
 
 The definition of A322249 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3432,7 +3439,7 @@ The definition of A322249 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A322248(n)²`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A322249
@@ -5372,6 +5379,10 @@ namespace A322284
 def P2301459560626829507.Spec : Prop :=
   ∀ n, P2301459560626829507.a n = A322284 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2301459560626829507.correct : P2301459560626829507.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A322284] [A322284.P2301459560626829507.a, A322284.P18142658197256458487.a] [A047859, A047859.P14716106944164873878.a, A274638, A274638.P12427839959905943275.a]
+
 end A322284
 
 /-! ## A322284.P7554169085084945601
@@ -5496,6 +5507,10 @@ namespace A322284
 def P12945213978696949854.Spec : Prop :=
   ∀ n, P12945213978696949854.a n = A322284 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12945213978696949854.correct : P12945213978696949854.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A322284] [A322284.P12945213978696949854.a, A322284.P18142658197256458487.a] [A001792, A001792.P8277491211121309808.a, A016116, A016116.P661627231399665482.a]
+
 end A322284
 
 /-! ## A322284.P6820870196995665255
@@ -5616,6 +5631,10 @@ namespace A322284
 /-- `Δ[A016116(n)+A036289(n)/2]` -/
 def P14458180574926485655.Spec : Prop :=
   ∀ n, P14458180574926485655.a n = (A322284 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14458180574926485655.correct : P14458180574926485655.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A322284] [A322284.P14458180574926485655.f1, A322284.P14458180574926485655.a, A322284.P18142658197256458487.a] [A016116, A016116.P661627231399665482.a, A036289, A036289.P13525419631139213940.a]
 
 end A322284
 

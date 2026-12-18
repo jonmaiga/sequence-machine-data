@@ -20,8 +20,10 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
@@ -34,6 +36,7 @@ import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -100,6 +103,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3489,6 +3493,10 @@ namespace A329036
 def P2093294215190878089.Spec : Prop :=
   ∀ n, P2093294215190878089.a n = A329036 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2093294215190878089.correct : P2093294215190878089.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A329036] [A329036.P2093294215190878089.a, A329036.P16887448839036286075.a] [A000005, A000005.P16091521709108585461.a, A122111, A122111.P18124015185857335041.a, A280491, A280491.P4937932659771709306.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A105560, A105560.P10934841406439867276.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A008578, A008578.P3639467937083264764.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a, A158611, A158611.P9275629407611603775.a]
+
 end A329036
 
 /-! ## A329036.P1823581040502765382
@@ -3612,7 +3620,7 @@ end A329036
 /-!
 # A329038: a(n) = A246277(A276086(n)).
 
-The programs for A329038, the canonical program `A329038.P8802876146737808629` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A329038 has offset 0).
+The programs for A329038, the canonical program `A329038.P8802876146737808629` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A329038 has offset 0).
 
 The definition of A329038 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A246277, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3621,7 +3629,7 @@ The definition of A329038 is `conditional`: the Lean definition is an OEIS formu
 
 `A246277(A276086(n))`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A329038

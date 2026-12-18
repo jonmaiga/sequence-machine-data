@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -34,6 +35,7 @@ import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C049
@@ -101,6 +103,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A371700: G.f. satisfies A(x) = 1 + x * A(x)^6 * (1 + A(x)).
@@ -475,7 +482,7 @@ end A371702.P7509909984110049154
 /-!
 # A371704: Heights at which a Minecraft boat-drop will break up.
 
-The programs for A371704, the canonical program `A371704.P4300638849194654958` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371704 has offset 1).
+The programs for A371704, the canonical program `A371704.P10986088758449537193` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A371704 has offset 1).
 
 The definition of A371704 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -483,9 +490,17 @@ The definition of A371704 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A371704.P4300638849194654958
 
 `(50*(n+1)²+50*(n+1)+23-23*(-1)^(n+1)*(1+2*(n+1)))/16`
-
-The canonical program, it is in `Seq.B000.C050`.
 -/
+
+namespace A371704.P4300638849194654958
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((50 * (n + 1) ^ 2 + 50 * (n + 1) + 23 : ℤ) - 23 * (-1) ^ (n + 1) * (1 + 2 * (n + 1) : ℤ) : ℚ) / 16
+
+end
+
+end A371704.P4300638849194654958
 
 namespace A371704
 
@@ -493,28 +508,28 @@ namespace A371704
 def P4300638849194654958.Spec : Prop :=
   ∀ n, P4300638849194654958.a n = (A371704 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4300638849194654958.correct : P4300638849194654958.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A371704] [A371704.P4300638849194654958.a, A371704.P10986088758449537193.a] [A008795, A008795.P16567676001428834522.a, A154292, A154292.P8296375152774946056.a]
+
 end A371704
 
 /-! ## A371704.P10986088758449537193
 
 `A154292(n+1)+A008795(n)`
+
+The canonical program, it is in `Seq.B001.C014`.
 -/
-
-namespace A371704.P10986088758449537193
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A154292 (n + 1) + A008795 n
-
-end
-
-end A371704.P10986088758449537193
 
 namespace A371704
 
 /-- `A154292(n+1)+A008795(n)` -/
 def P10986088758449537193.Spec : Prop :=
   ∀ n, P10986088758449537193.a n = A371704 (n + 1)
+
+theorem P10986088758449537193.correct : P10986088758449537193.Spec := by
+  intro n
+  simp only [A371704, Nat.add_sub_cancel]
 
 end A371704
 

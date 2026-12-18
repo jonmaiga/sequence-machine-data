@@ -16,12 +16,14 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
@@ -33,7 +35,7 @@ import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C048
+import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -43,6 +45,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
@@ -92,6 +95,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -100,7 +104,7 @@ set_option linter.unreachableTactic false
 /-!
 # A266400: Indices of primes in A005097.
 
-The programs for A266400, the canonical program `A266400.P10626207752406824023` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A266400 has offset 1).
+The programs for A266400, the canonical program `A266400.P10626207752406824023` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A266400 has offset 1).
 
 The definition of A266400 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1222 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -135,7 +139,7 @@ end A266400
 
 `A020900(A072192(n+1))`
 
-The canonical program, it is in `Seq.B010.C000`.
+The canonical program, it is in `Seq.B009.C000`.
 -/
 
 namespace A266400
@@ -5165,6 +5169,10 @@ namespace A266436
 def P12067700588738928575.Spec : Prop :=
   ∀ n, P12067700588738928575.a n = A266436 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12067700588738928575.correct : P12067700588738928575.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A266436] [A266436.P12067700588738928575.a, A266436.P15470136924961579453.a] [A062157, A062157.P13834877263571195293.a, A266302, A266302.P16451850026423998787.a]
+
 end A266436
 
 /-! ## A266436.P9964412080350106740
@@ -9160,6 +9168,10 @@ namespace A266451
 /-- `∩[A088707(n+1)-1, A281824(n+1)]` -/
 def P2442368583572884788.Spec : Prop :=
   ∀ n, (P2442368583572884788.a n : ℤ) = A266451 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2442368583572884788.correct : P2442368583572884788.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A266451] [A266451.P2442368583572884788.f1, A266451.P2442368583572884788.f2, A266451.P2442368583572884788.a, A266451.P15700298305381084490.f1, A266451.P15700298305381084490.f2, A266451.P15700298305381084490.a] [A001358, A001358.P632087320844056370.a, A088707, A088707.P7291141647877559993.a, A281824, A281824.P1008752639434888392.a, A100493, A100493.P3342029395979233194.f1, A100493.P3342029395979233194.a, A118717, A118717.P5086267492730795154.a, A072000, A072000.P3706059858088101648.a, A056811, A056811.P3378557342044572151.a, A072613, A072613.P9908731566658722715.f2, A072613.P9908731566658722715.f1, A072613.P9908731566658722715.a]
 
 end A266451
 

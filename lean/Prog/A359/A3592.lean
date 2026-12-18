@@ -50,10 +50,10 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -108,6 +108,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -116,7 +117,7 @@ set_option linter.unreachableTactic false
 /-!
 # A359200: Triangle read by rows: T(n, k) = A358125(n,k)*binomial(n-1, k), 0 <= k <= n-1.
 
-The programs for A359200, the canonical program `A359200.P4547510697141550794` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359200 has offset 1).
+The programs for A359200, the canonical program `A359200.P4547510697141550794` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359200 has offset 1).
 
 The definition of A359200 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A358125(C(row(n)+1, 2)+col(n)+1)*C(row(n), col(n))` (program `A359200.P4547510697141550794`, by `A359200.P4547510697141550794.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -125,7 +126,7 @@ The definition of A359200 is `verified`: the Lean definition is proven equivalen
 
 `A358125(C(row(n)+1, 2)+col(n)+1)*C(row(n), col(n))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359200
@@ -4136,7 +4137,7 @@ end A359238
 /-!
 # A359239: Number of divisors of 3*n-2 of form 3*k+2.
 
-The programs for A359239, the canonical program `A359239.P16669171904061520890` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359239 has offset 1).
+The programs for A359239, the canonical program `A359239.P16669171904061520890` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359239 has offset 1).
 
 The definition of A359239 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A001822, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4145,7 +4146,7 @@ The definition of A359239 is `conditional`: the Lean definition is an OEIS formu
 
 `A001822(3*n+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359239
@@ -4731,7 +4732,7 @@ end A359240
 /-!
 # A359241: Number of divisors of 5*n-4 of form 5*k+4.
 
-The programs for A359241, the canonical program `A359241.P900198645163222013` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359241 has offset 1).
+The programs for A359241, the canonical program `A359241.P900198645163222013` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359241 has offset 1).
 
 The definition of A359241 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A001899, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4740,7 +4741,7 @@ The definition of A359241 is `conditional`: the Lean definition is an OEIS formu
 
 `A001899(5*(n+1)-4)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359241
@@ -4778,6 +4779,10 @@ namespace A359241
 /-- `∑{d}[5*n+1, C(#, 4)%5]` -/
 def P16057682165697199807.Spec : Prop :=
   ∀ n, (P16057682165697199807.a n : ℤ) = A359241 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16057682165697199807.correct : P16057682165697199807.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A359241] [A359241.P16057682165697199807.f1, A359241.P16057682165697199807.a, A359241.P900198645163222013.a] [A001899, A001899.P11284131779432279770.f1, A001899.P11284131779432279770.a]
 
 end A359241
 
@@ -5617,7 +5622,7 @@ end A359255.P8631364238010608004
 /-!
 # A359257: First differences of A002476.
 
-The programs for A359257, the canonical program `A359257.P13904488083809820998` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359257 has offset 1).
+The programs for A359257, the canonical program `A359257.P13904488083809820998` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359257 has offset 1).
 
 The definition of A359257 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -5626,7 +5631,7 @@ The definition of A359257 is `conditional`: the Lean definition is an OEIS formu
 
 `A002476(n+2)-A002476(n+1)`
 
-The canonical program, it is in `Seq.B009.C000`.
+The canonical program, it is in `Seq.B008.C000`.
 -/
 
 namespace A359257
@@ -7534,6 +7539,10 @@ namespace A359270
 /-- `∑{d}[5*n+2, A079998(#+2)]` -/
 def P9404658643199204612.Spec : Prop :=
   ∀ n, P9404658643199204612.a n = A359270 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9404658643199204612.correct : P9404658643199204612.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A359270] [A359270.P9404658643199204612.f1, A359270.P9404658643199204612.a, A359270.P1071821864642019531.a] [A001878, A001878.P13516976986806296717.f1, A001878.P13516976986806296717.a, A079998, A079998.P5984370107414098605.a]
 
 end A359270
 
@@ -9742,6 +9751,10 @@ namespace A359287
 def P14664625221834700438.Spec : Prop :=
   ∀ n, P14664625221834700438.a n = A359287 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14664625221834700438.correct : P14664625221834700438.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A359287] [A359287.P14664625221834700438.a, A359287.P3521570525725454335.a] [A001877, A001877.P11806035189121010381.f1, A001877.P11806035189121010381.a, A340455, A340455.P8978882349512610872.a, A359288, A359288.P14820786524220264044.a, A001878, A001878.P13516976986806296717.f1, A001878.P13516976986806296717.a, A047412, A047412.P4762915060399373107.a, A079998, A079998.P5984370107414098605.a]
+
 end A359287
 
 /-! ## A359287.P16065542665596743581
@@ -9860,6 +9873,10 @@ namespace A359288
 /-- `A359287(1+n)-A340455(n)` -/
 def P795121539880115857.Spec : Prop :=
   ∀ n, P795121539880115857.a n = A359288 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P795121539880115857.correct : P795121539880115857.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A359288] [A359288.P795121539880115857.a, A359288.P14820786524220264044.a] [A001878, A001878.P13516976986806296717.f1, A001878.P13516976986806296717.a, A340455, A340455.P8978882349512610872.a, A359287, A359287.P3521570525725454335.a, A001877, A001877.P11806035189121010381.f1, A001877.P11806035189121010381.a, A079998, A079998.P5984370107414098605.a, A047412, A047412.P4762915060399373107.a]
 
 end A359288
 

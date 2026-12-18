@@ -4,12 +4,14 @@ import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C003
 import Seq.B000.C004
+import Seq.B000.C005
 import Seq.B000.C008
 import Seq.B001.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C010
 import Seq.Opaque.C014
 import Seq.Opaque.C017
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -316,6 +318,10 @@ namespace A019839
 /-- `ceil(5*a(n-1)+A000079(n)*A005059(n+1))` -/
 def P330901081130418779.Spec : Prop :=
   ∀ n, P330901081130418779.a n = A019839 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P330901081130418779.correct : P330901081130418779.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A019839] [A019839.P330901081130418779.a, A019839.P16995963402675635299.a] [A000079, A000079.P10855139691139572931.a, A005059, A005059.P6285211703840618083.a]
 
 end A019839
 

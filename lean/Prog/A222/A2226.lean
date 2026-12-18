@@ -72,6 +72,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3434,6 +3435,10 @@ namespace A222655
 /-- `∑[a(n-1)+8]²+4` -/
 def P11415416574704686346.Spec : Prop :=
   ∀ n, (P11415416574704686346.a n : ℤ) = A222655 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P11415416574704686346.correct : P11415416574704686346.Spec := by
+  sequence_tactic Tactics.keepers_merged [A222655] [A222655.P11415416574704686346.f1, A222655.P11415416574704686346.a, A222655.P14478892799853313748.a] []
 
 end A222655
 

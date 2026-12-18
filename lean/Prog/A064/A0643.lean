@@ -24,9 +24,7 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
@@ -100,6 +98,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -884,7 +884,7 @@ end A064309.P14852368625701665242
 /-!
 # A064310: Generalized Catalan numbers C(-1; n).
 
-The programs for A064310, the canonical program `A064310.P11293797498961553950` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064310 has offset 0).
+The programs for A064310, the canonical program `A064310.P11293797498961553950` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064310 has offset 0).
 
 The definition of A064310 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -919,7 +919,7 @@ end A064310
 
 `(-1)^n*∑{#}[n, A039599(C(n+1, 2)+#)*(-2)^#]`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A064310
@@ -977,6 +977,10 @@ namespace A064310
 /-- `A126983(n)/A033999(n)` -/
 def P648442925278441320.Spec : Prop :=
   ∀ n, P648442925278441320.a n = (A064310 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P648442925278441320.correct : P648442925278441320.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A064310] [A064310.P648442925278441320.a, A064310.P11293797498961553950.f1, A064310.P11293797498961553950.a] [A033999, A033999.P17703899380244199787.a, A039599, A039599.P15889498867143993827.a, A126983, A126983.P7461270347805362717.a]
 
 end A064310
 
@@ -2007,7 +2011,7 @@ end A064321
 /-!
 # A064322: Triply triangular numbers.
 
-The programs for A064322, the canonical program `A064322.P5777157630167942361` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064322 has offset 0).
+The programs for A064322, the canonical program `A064322.P5777157630167942361` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064322 has offset 0).
 
 The definition of A064322 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2062,7 +2066,7 @@ end A064322
 
 `A000217(A000217(A000217(n)))`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A064322
@@ -2123,6 +2127,10 @@ namespace A064322
 /-- `C(1+C(1+C(n+1, 2), 2), 2)` -/
 def P15812914264823178482.Spec : Prop :=
   ∀ n, (P15812914264823178482.a n : ℤ) = A064322 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15812914264823178482.correct : P15812914264823178482.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A064322] [A064322.P15812914264823178482.a, A064322.P5777157630167942361.a] [A000217, A000217.P10269402890581615239.a]
 
 end A064322
 
@@ -5354,7 +5362,7 @@ end A064362.P8387191481809009278
 /-!
 # A064363: Number of 2 X 2 regular integer matrices with elements from {0,...,n} up to row and column permutation.
 
-The programs for A064363, the canonical program `A064363.P10112196850495095681` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064363 has offset 0).
+The programs for A064363, the canonical program `A064363.P10112196850495095681` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064363 has offset 0).
 
 The definition of A064363 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 261 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5386,7 +5394,7 @@ end A064363
 
 `∑[∑[3*n²+2]-1]-A064276(n)`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A064363
@@ -6090,7 +6098,7 @@ end A064366
 /-!
 # A064367: a(n) = 2^n mod prime(n).
 
-The programs for A064367, the canonical program `A064367.P11420721315555496674` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064367 has offset 1).
+The programs for A064367, the canonical program `A064367.P11420721315555496674` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A064367 has offset 1).
 
 The definition of A064367 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2^(n+1))%A000040(n+1)` (program `A064367.P11420721315555496674`, by `A064367.P11420721315555496674.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6099,7 +6107,7 @@ The definition of A064367 is `verified`: the Lean definition is proven equivalen
 
 `(2^(n+1))%A000040(n+1)`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A064367
@@ -8158,6 +8166,10 @@ namespace A064385
 /-- `∑[5*a(n-1)]` -/
 def P8245334329328372769.Spec : Prop :=
   ∀ n, (P8245334329328372769.a n : ℤ) = A064385 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P8245334329328372769.correct : P8245334329328372769.Spec := by
+  sequence_tactic Tactics.keepers_merged [A064385] [A064385.P8245334329328372769.f1, A064385.P8245334329328372769.a, A064385.P1222445988099951119.a] []
 
 end A064385
 

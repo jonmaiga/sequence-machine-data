@@ -10,7 +10,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C021
-import Seq.B000.C023
+import Seq.B000.C022
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
@@ -80,6 +80,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1567,6 +1568,10 @@ namespace A401723
 /-- `(n+1)/∏{e}[n+1, #^-#]` -/
 def P14876766505298043689.Spec : Prop :=
   ∀ n, P14876766505298043689.a n = (A401723 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14876766505298043689.correct : P14876766505298043689.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A401723] [A401723.P14876766505298043689.f1, A401723.P14876766505298043689.a, A401723.P14337066620754754660.a] [A112622, A112622.P16165782016318550083.f1, A112622.P16165782016318550083.a]
 
 end A401723
 

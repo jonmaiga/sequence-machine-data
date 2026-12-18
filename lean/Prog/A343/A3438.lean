@@ -16,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -33,7 +34,6 @@ import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
@@ -108,6 +108,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -763,6 +765,10 @@ namespace A343808
 def P2446514793525717316.Spec : Prop :=
   ∀ n, P2446514793525717316.a n = A343808 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2446514793525717316.correct : P2446514793525717316.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A343808] [A343808.P2446514793525717316.f1, A343808.P2446514793525717316.a, A343808.P10845589115286502046.a] [A062074, A062074.P4538995313456586985.a]
+
 end A343808
 
 /-! ## A343808.P10998098182985925217
@@ -788,6 +794,10 @@ namespace A343808
 /-- `∑[A168299(n)-1]` -/
 def P10998098182985925217.Spec : Prop :=
   ∀ n, P10998098182985925217.a n = A343808 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10998098182985925217.correct : P10998098182985925217.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A343808] [A343808.P10998098182985925217.f1, A343808.P10998098182985925217.a, A343808.P10845589115286502046.a] [A168299, A168299.P11582015306639737325.a]
 
 end A343808
 
@@ -841,6 +851,10 @@ namespace A343808
 def P391139164867077804.Spec : Prop :=
   ∀ n, P391139164867077804.a n = A343808 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P391139164867077804.correct : P391139164867077804.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A343808] [A343808.P391139164867077804.f1, A343808.P391139164867077804.a, A343808.P10845589115286502046.a] [A127960, A127960.P1454755808448748578.a]
+
 end A343808
 
 /-! ## A343808.P5508629190430846994
@@ -866,6 +880,10 @@ namespace A343808
 /-- `∑[n²*A036290(n)]` -/
 def P5508629190430846994.Spec : Prop :=
   ∀ n, P5508629190430846994.a n = A343808 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5508629190430846994.correct : P5508629190430846994.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A343808] [A343808.P5508629190430846994.f1, A343808.P5508629190430846994.a, A343808.P10845589115286502046.a] [A036290, A036290.P13464595081009669665.a]
 
 end A343808
 
@@ -1090,6 +1108,10 @@ namespace A343810
 /-- `4*floor(A190642(n)/10)` -/
 def P15644931604710964032.Spec : Prop :=
   ∀ n, P15644931604710964032.a n = A343810 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15644931604710964032.correct : P15644931604710964032.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A343810] [A343810.P15644931604710964032.a, A343810.P16791698285145293433.a] [A007089, A007089.P15426934171605968316.a, A190642, A190642.P16448647623597505211.a]
 
 end A343810
 
@@ -8380,6 +8402,10 @@ namespace A343885
 def P17337722783885576641.Spec : Prop :=
   ∀ n, (P17337722783885576641.a n : ℤ) = A343885 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17337722783885576641.correct : P17337722783885576641.Spec := by
+  sequence_tactic Tactics.keepers_merged [A343885] [A343885.P17337722783885576641.a, A343885.P887640869059184422.a] []
+
 end A343885
 
 /-! ## A343885.P14348204129336304421
@@ -8402,6 +8428,10 @@ namespace A343885
 /-- `a(n-4)+a(n-4)+a(n-5)` -/
 def P14348204129336304421.Spec : Prop :=
   ∀ n, (P14348204129336304421.a n : ℤ) = A343885 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P14348204129336304421.correct : P14348204129336304421.Spec := by
+  sequence_tactic Tactics.keepers_merged [A343885] [A343885.P14348204129336304421.a, A343885.P887640869059184422.a] []
 
 end A343885
 

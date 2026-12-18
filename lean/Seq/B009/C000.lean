@@ -26,6 +26,7 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -6761,37 +6762,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 171 terms. -/
 def A115958.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A120222.P17737264520806580361
-
-`p?[A024899(n+1)+6]-6`
--/
-
-namespace A120222.P17737264520806580361
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024899 (n + 1) + 6
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) - 6
-
-end
-
-end A120222.P17737264520806580361
-
-noncomputable section
-
-/-- A120222: Numbers k such that 6+k and 6*k+1 are prime.
-
-Offset 1, canonical program `A120222.P17737264520806580361`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1511 terms. -/
-def A120222 (n : ℕ) : ℤ :=
-  A120222.P17737264520806580361.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1511 terms. -/
-def A120222.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A124981.P2987283090334451958
 
 `∪[A084109(n+1), A004767(n)]`
@@ -6975,36 +6945,6 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A014574, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A137479.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A139394.P5885882405696362686
-
-`A024899(n+1)-A024898(n+1)`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A139394.P5885882405696362686
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024899 (n + 1) - A024898 (n + 1)
-
-end
-
-end A139394.P5885882405696362686
-
-noncomputable section
-
-/-- A139394: a(n) = A024899(n)-A024898(n).
-
-Offset 1, canonical program `A139394.P5885882405696362686`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A024898, A024899, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
-def A139394 (n : ℕ) : ℤ :=
-  A139394.P5885882405696362686.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A024898, A024899, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
-def A139394.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A143822.P17166437040529136361
 
@@ -7409,41 +7349,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 226 terms. -/
 def A196390.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A199717.P5345418810345977314
-
-`∩[A024899(n+1)+1, A046953(n+1)]`
--/
-
-namespace A199717.P5345418810345977314
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A024899 (n + 1) + 1
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046953 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A199717.P5345418810345977314
-
-noncomputable section
-
-/-- A199717: Numbers k such that 6*k-1 is composite, but 6*k-5 is prime.
-
-Offset 1, canonical program `A199717.P5345418810345977314`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3056 terms. -/
-def A199717 (n : ℕ) : ℤ :=
-  (A199717.P5345418810345977314.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3056 terms. -/
-def A199717.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A205649.P5637511936881667301
 
@@ -11283,34 +11188,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 505 terms. -/
 def A398443.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A002476.P3741233015524542667
-
-`6*A024899(n+1)+1`
--/
-
-namespace A002476.P3741233015524542667
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  6 * A024899 (n + 1) + 1
-
-end
-
-end A002476.P3741233015524542667
-
-noncomputable section
-
-/-- A002476: Primes of the form 6m + 1.
-
-Offset 1, canonical program `A002476.P3741233015524542667`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A024899, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A002476 (n : ℕ) : ℤ :=
-  A002476.P3741233015524542667.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A024899, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A002476.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A002822.P1649574763564528316
 
 `A014574(n+2)/6`
@@ -11407,6 +11284,34 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A003265.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A005385.P12850744102754472242
+
+`2*A005384(n+1)+1`
+-/
+
+namespace A005385.P12850744102754472242
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A005384 (n + 1) + 1
+
+end
+
+end A005385.P12850744102754472242
+
+noncomputable section
+
+/-- A005385: Safe primes p: (p-1)/2 is also prime.
+
+Offset 1, canonical program `A005385.P12850744102754472242`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A005385 (n : ℕ) : ℤ :=
+  A005385.P12850744102754472242.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A005385.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A006954.P4373113173166877548
 
 `A176591(2*n+1-3%(n+2))`
@@ -11494,34 +11399,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 109 terms. -/
 def A015208.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A022759.P8203283099031169534
-
-`A002476(n+1)+A007528(n+1)`
--/
-
-namespace A022759.P8203283099031169534
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002476 (n + 1) + A007528 (n + 1)
-
-end
-
-end A022759.P8203283099031169534
-
-noncomputable section
-
-/-- A022759: n-th 6k+1 prime plus n-th 6k+5 prime.
-
-Offset 1, canonical program `A022759.P8203283099031169534`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A022759 (n : ℕ) : ℤ :=
-  A022759.P8203283099031169534.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A022759.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A025302.P9122936174072266987
 
@@ -11644,6 +11521,34 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A029409.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A033299.P6310949867827519464
+
+`A005385(A156875(1+n)+1)`
+-/
+
+namespace A033299.P6310949867827519464
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (A156875 (1 + n) + 1).toNat
+
+end
+
+end A033299.P6310949867827519464
+
+noncomputable section
+
+/-- A033299: Smallest safe prime ((p-1)/2 is also prime) > n.
+
+Offset 1, canonical program `A033299.P6310949867827519464`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A033299 (n : ℕ) : ℤ :=
+  A033299.P6310949867827519464.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A033299.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A033948.P5912959351970205991
 
@@ -11797,34 +11702,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 586 terms. -/
 def A048259.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A048629.P5752635512016575731
-
-`A002476(n+1)*A007528(n+1)`
--/
-
-namespace A048629.P5752635512016575731
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002476 (n + 1) * A007528 (n + 1)
-
-end
-
-end A048629.P5752635512016575731
-
-noncomputable section
-
-/-- A048629: n-th 6k+1 prime times n-th 6k-1 prime.
-
-Offset 1, canonical program `A048629.P5752635512016575731`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A048629 (n : ℕ) : ℤ :=
-  A048629.P5752635512016575731.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A048629.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A049635.P15281965004979027358
 
@@ -12128,6 +12005,104 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 238 terms. -/
 def A056099.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A059322.P13542755186840824603
+
+`A005385(n+2)-A005385(n+1)`
+-/
+
+namespace A059322.P13542755186840824603
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (n + 2) - A005385 (n + 1)
+
+end
+
+end A059322.P13542755186840824603
+
+noncomputable section
+
+/-- A059322: First differences of sequence of consecutive safe primes.
+
+Offset 1, canonical program `A059322.P13542755186840824603`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005385, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A059322 (n : ℕ) : ℤ :=
+  A059322.P13542755186840824603.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005385, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A059322.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A059323.P8209141103736845805
+
+`∩[A005385(n+1)-12, A005385(n+2)]`
+-/
+
+namespace A059323.P8209141103736845805
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (n + 1) - 12
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (n + 2)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A059323.P8209141103736845805
+
+noncomputable section
+
+/-- A059323: Smaller term of closest safe prime pairs.
+
+Offset 1, canonical program `A059323.P8209141103736845805`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 237 terms. -/
+def A059323 (n : ℕ) : ℤ :=
+  (A059323.P8209141103736845805.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 237 terms. -/
+def A059323.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A059452.P10430348383427026406
+
+`∩[A005385(n+1), A156543(n+1)]`
+-/
+
+namespace A059452.P10430348383427026406
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A156543 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A059452.P10430348383427026406
+
+noncomputable section
+
+/-- A059452: Safe primes (A005385) that are not Sophie Germain primes.
+
+Offset 1, canonical program `A059452.P10430348383427026406`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. -/
+def A059452 (n : ℕ) : ℤ :=
+  (A059452.P10430348383427026406.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. -/
+def A059452.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A066501.P10835887515375313697
 
 `∩[A033948(n+1), A088232(n+1)]`
@@ -12247,6 +12222,96 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A066671, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A066672.provenance : SequenceMachineLib.Provenance := .conditional
 
+/-! ## A066819.P7654898550931030217
+
+`∑[A005384(1+n)]`
+-/
+
+namespace A066819.P7654898550931030217
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (1 + n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A066819.P7654898550931030217
+
+noncomputable section
+
+/-- A066819: Sum of the first n Sophie Germain primes.
+
+Offset 1, canonical program `A066819.P7654898550931030217`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A066819 (n : ℕ) : ℤ :=
+  A066819.P7654898550931030217.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A066819.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A066869.P10177735823969720889
+
+`∑[A005385(1+n)]`
+-/
+
+namespace A066869.P10177735823969720889
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (1 + n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ j ∈ Finset.range (n + 1), f1 j
+
+end
+
+end A066869.P10177735823969720889
+
+noncomputable section
+
+/-- A066869: Sum of the first n safe primes.
+
+Offset 1, canonical program `A066869.P10177735823969720889`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A066869 (n : ℕ) : ℤ :=
+  A066869.P10177735823969720889.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A066869.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A072192.P10191982082423407970
+
+`A000720(A005384(n+1))`
+-/
+
+namespace A072192.P10191982082423407970
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000720 (A005384 (n + 1)).toNat
+
+end
+
+end A072192.P10191982082423407970
+
+noncomputable section
+
+/-- A072192: Indices of Sophie Germain primes: p and 2p+1 are primes.
+
+Offset 1, canonical program `A072192.P10191982082423407970`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A072192 (n : ℕ) : ℤ :=
+  A072192.P10191982082423407970.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A072192.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A072209.P5251402996353045043
 
 `A000010(A000010(A033948(n+1)))`
@@ -12303,33 +12368,64 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A072592.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A078655.P10788547144845651585
+/-! ## A074259.P15261998897029051693
 
-`A000040(A002476(n+1))`
+`Δ[A005384(1+n)]`
 -/
 
-namespace A078655.P10788547144845651585
+namespace A074259.P15261998897029051693
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (1 + n)
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (n + 1) - f1 n
+
+end
+
+end A074259.P15261998897029051693
+
+noncomputable section
+
+/-- A074259: Gaps between primes p such that 2p+1 is also prime, i.e., Sophie-Germain primes A005384.
+
+Offset 1, canonical program `A074259.P15261998897029051693`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A074259 (n : ℕ) : ℤ :=
+  A074259.P15261998897029051693.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A074259.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A077065.P3431251406781570749
+
+`A005385(n+1)-1`
+-/
+
+namespace A077065.P3431251406781570749
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000040 (A002476 (n + 1)).toNat
+  A005385 (n + 1) - 1
 
 end
 
-end A078655.P10788547144845651585
+end A077065.P3431251406781570749
 
 noncomputable section
 
-/-- A078655: a(n) = prime(k) where k = n-th prime congruent to 1 mod 6.
+/-- A077065: Semiprimes of form prime - 1.
 
-Offset 1, canonical program `A078655.P10788547144845651585`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A078655 (n : ℕ) : ℤ :=
-  A078655.P10788547144845651585.a (n - 1)
+Offset 1, canonical program `A077065.P3431251406781570749`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005385, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A077065 (n : ℕ) : ℤ :=
+  A077065.P3431251406781570749.a (n - 1)
 
 end
 
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A078655.provenance : SequenceMachineLib.Provenance := .conditional
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005385, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A077065.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A079617.P2318398505227612818
 
@@ -12599,62 +12695,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 105 terms. -/
 def A093320.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A095267.P18193578268484008841
-
-`a(n-1)*A002476(n)` with `a(0)=12`
--/
-
-namespace A095267.P18193578268484008841
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [12] fun n a =>
-  a (n - 1) * A002476 n
-
-end
-
-end A095267.P18193578268484008841
-
-noncomputable section
-
-/-- A095267: Least perimeter common to 2^n primitive arithmetic triangles, i.e., Heronian triangles whose sides are in arithmetic progression.
-
-Offset 0, canonical program `A095267.P18193578268484008841`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A095267 (n : ℕ) : ℤ :=
-  A095267.P18193578268484008841.a n
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A095267.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A095288.P10658693603951078749
-
-`a(n-1)*A002476(n)` with `a(0)=4`
--/
-
-namespace A095288.P10658693603951078749
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [4] fun n a =>
-  a (n - 1) * A002476 n
-
-end
-
-end A095288.P10658693603951078749
-
-noncomputable section
-
-/-- A095288: Least middle side of 2^n primitive arithmetic triangles, i.e., primitive Heronian triangles whose sides are in arithmetic progression.
-
-Offset 0, canonical program `A095288.P10658693603951078749`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A095288 (n : ℕ) : ℤ :=
-  A095288.P10658693603951078749.a n
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A095288.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A097700.P16427070202235837695
 
 `lt[A216282(n+1), 1]+1`
@@ -12689,6 +12729,65 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A097700.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A100031.P6992441292231894961
+
+`A005384(Δ[n²])`
+-/
+
+namespace A100031.P6992441292231894961
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n ^ 2
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat
+
+end
+
+end A100031.P6992441292231894961
+
+noncomputable section
+
+/-- A100031: Bisection of A005384.
+
+Offset 1, canonical program `A100031.P6992441292231894961`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A100031 (n : ℕ) : ℤ :=
+  A100031.P6992441292231894961.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A100031.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A100032.P5585835796736551971
+
+`A005384(2*(1+n))`
+-/
+
+namespace A100032.P5585835796736551971
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (2 * (1 + n))
+
+end
+
+end A100032.P5585835796736551971
+
+noncomputable section
+
+/-- A100032: Bisection of A005384.
+
+Offset 1, canonical program `A100032.P5585835796736551971`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A100032 (n : ℕ) : ℤ :=
+  A100032.P5585835796736551971.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A100032.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A101428.P10351250407509594824
 
 `A216282(8*n+1)`
@@ -12716,37 +12815,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8193 terms. -/
 def A101428.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A106059.P17377686189513014264
-
-`p?[A120222(n+1)]`
--/
-
-namespace A106059.P17377686189513014264
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A120222 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A106059.P17377686189513014264
-
-noncomputable section
-
-/-- A106059: Primes p such that p + 6 and 6*p + 1 are primes.
-
-Offset 1, canonical program `A106059.P17377686189513014264`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2176 terms. -/
-def A106059 (n : ℕ) : ℤ :=
-  A106059.P17377686189513014264.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2176 terms. -/
-def A106059.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A106458.P14236867750960473555
 
@@ -12803,6 +12871,41 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A113451, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A113472.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A118571.P13619142025454804279
+
+`∩[A005384(n+1), A046704(n+1)]`
+-/
+
+namespace A118571.P13619142025454804279
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A046704 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A118571.P13619142025454804279
+
+noncomputable section
+
+/-- A118571: Sophie Germain primes whose sum of digits is a prime.
+
+Offset 1, canonical program `A118571.P13619142025454804279`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1317 terms. -/
+def A118571 (n : ℕ) : ℤ :=
+  (A118571.P13619142025454804279.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1317 terms. -/
+def A118571.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A119480.P17138932210771603622
 
@@ -12867,6 +12970,34 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 949 terms. -/
 def A119956.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A124485.P12550147880287035741
+
+`(A005384(n+2)+1)/2`
+-/
+
+namespace A124485.P12550147880287035741
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A005384 (n + 2) + 1 : ℚ) / 2
+
+end
+
+end A124485.P12550147880287035741
+
+noncomputable section
+
+/-- A124485: Numbers k such that both 2*k-1 and 4*k-1 are primes.
+
+Offset 1, canonical program `A124485.P12550147880287035741`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A124485 (n : ℕ) : ℤ :=
+  SequenceMachineLib.roundAway (A124485.P12550147880287035741.a (n - 1))
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A124485.provenance : SequenceMachineLib.Provenance := .conditional
+
 /-! ## A124774.P3934546550650410657
 
 `A383718(A006068(n))`
@@ -12929,6 +13060,37 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2054 terms. -/
 def A124982.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A126955.P5687026585390495654
+
+`floor(p?[A014682(A005384(n+1))]/3)`
+-/
+
+namespace A126955.P5687026585390495654
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A014682 (A005384 (n + 1)).toNat
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) : ℚ) / 3⌋
+
+end
+
+end A126955.P5687026585390495654
+
+noncomputable section
+
+/-- A126955: Numbers k such that 2*k+1, 3*k+2 and 4*k+3 are primes.
+
+Offset 1, canonical program `A126955.P5687026585390495654`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 136 terms. -/
+def A126955 (n : ℕ) : ℤ :=
+  A126955.P5687026585390495654.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 136 terms. -/
+def A126955.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A131499.P15973366500604930490
 
@@ -13296,36 +13458,33 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5460 terms. -/
 def A144790.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A145480.P15131600134034301357
+/-! ## A152843.P3860373774675927936
 
-`p?[2*A002476(n+1)-37]`
+`A124485(1+n)-2`
 -/
 
-namespace A145480.P15131600134034301357
+namespace A152843.P3860373774675927936
 noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A002476 (n + 1) - 37
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+  A124485 (1 + n) - 2
 
 end
 
-end A145480.P15131600134034301357
+end A152843.P3860373774675927936
 
 noncomputable section
 
-/-- A145480: Primes p such that (p+37)/2 is prime.
+/-- A152843: Numbers n such that both 2n+3 and 4n+7 are prime.
 
-Offset 1, canonical program `A145480.P15131600134034301357`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2299 terms. -/
-def A145480 (n : ℕ) : ℤ :=
-  A145480.P15131600134034301357.a (n - 1)
+Offset 1, canonical program `A152843.P3860373774675927936`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A152843 (n : ℕ) : ℤ :=
+  A152843.P3860373774675927936.a (n - 1)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2299 terms. -/
-def A145480.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A152843.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A154729.P14889584261807949482
 
@@ -13361,6 +13520,69 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2014 terms. -/
 def A154729.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A156592.P11546580422876167646
+
+`A005384(n+1)*A005385(n+1)`
+-/
+
+namespace A156592.P11546580422876167646
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (n + 1) * A005385 (n + 1)
+
+end
+
+end A156592.P11546580422876167646
+
+noncomputable section
+
+/-- A156592: Product p*q of two primes with q = 2*p + 1.
+
+Offset 1, canonical program `A156592.P11546580422876167646`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, A005385, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+def A156592 (n : ℕ) : ℤ :=
+  A156592.P11546580422876167646.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, A005385, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+def A156592.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A156658.P11973961863335742166
+
+`∪[A005384(n+1), A005385(n+1)]`
+-/
+
+namespace A156658.P11973961863335742166
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∨ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A156658.P11973961863335742166
+
+noncomputable section
+
+/-- A156658: Primes p such that also 2*p+1 or (p-1)/2 is prime.
+
+Offset 1, canonical program `A156658.P11973961863335742166`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A156658 (n : ℕ) : ℤ :=
+  (A156658.P11973961863335742166.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A156658.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A157235.P8865157934849236561
 
@@ -13737,36 +13959,6 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A027642, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A166333.provenance : SequenceMachineLib.Provenance := .conditional
 
-/-! ## A171836.P9010310959875449519
-
-`A002476(A002476(n+1))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A171836.P9010310959875449519
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002476 (A002476 (n + 1)).toNat
-
-end
-
-end A171836.P9010310959875449519
-
-noncomputable section
-
-/-- A171836: a(n) = A002476(A002476(n)).
-
-Offset 1, canonical program `A171836.P9010310959875449519`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A171836 (n : ℕ) : ℤ :=
-  A171836.P9010310959875449519.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A171836.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A172016.P3154640750281185273
 
 `∪[A121764(n+1)-2, A121764(n+1)]`
@@ -13924,6 +14116,65 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1224 terms. -/
 def A173242.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A174241.P13758903175279605930
+
+`p?[A124485(n+1)+1]`
+-/
+
+namespace A174241.P13758903175279605930
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A124485 (n + 1) + 1
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A174241.P13758903175279605930
+
+noncomputable section
+
+/-- A174241: Primes p such that 2*p-3 and 4*p-5 are also prime.
+
+Offset 1, canonical program `A174241.P13758903175279605930`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
+def A174241 (n : ℕ) : ℤ :=
+  A174241.P13758903175279605930.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
+def A174241.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A174838.P9285501517228035014
+
+`A115392(A072192(n+1))`
+-/
+
+namespace A174838.P9285501517228035014
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A115392 (A072192 (n + 1)).toNat
+
+end
+
+end A174838.P9285501517228035014
+
+noncomputable section
+
+/-- A174838: Numbers k such that semiprime(k)+1 is prime, where semiprime(k) is A001358.
+
+Offset 1, canonical program `A174838.P9285501517228035014`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 167 terms. -/
+def A174838 (n : ℕ) : ℤ :=
+  A174838.P9285501517228035014.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 167 terms. -/
+def A174838.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A175063.P16562978643772503991
 
 `p?[A090563(n+1)]`
@@ -13988,6 +14239,62 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A175594.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A175666.P11802829545752177848
+
+`3*A005384(n+1)+1`
+-/
+
+namespace A175666.P11802829545752177848
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  3 * A005384 (n + 1) + 1
+
+end
+
+end A175666.P11802829545752177848
+
+noncomputable section
+
+/-- A175666: Sum of Sophie Germain prime p and corresponding safe prime q=2p+1.
+
+Offset 1, canonical program `A175666.P11802829545752177848`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A175666 (n : ℕ) : ℤ :=
+  A175666.P11802829545752177848.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A175666.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A176045.P10228396740254184789
+
+`A005384(n+1)+1`
+-/
+
+namespace A176045.P10228396740254184789
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (n + 1) + 1
+
+end
+
+end A176045.P10228396740254184789
+
+noncomputable section
+
+/-- A176045: Numbers n such that n-1 and 2*n-1 are both prime.
+
+Offset 1, canonical program `A176045.P10228396740254184789`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A176045 (n : ℕ) : ℤ :=
+  A176045.P10228396740254184789.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A176045.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A176275.P1751405644692594882
 
@@ -14185,6 +14492,41 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 420 terms. -/
 def A180824.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A181602.P7596636819529119247
+
+`∩[A005385(n+1), A229064(n+1)]`
+-/
+
+namespace A181602.P7596636819529119247
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A229064 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A181602.P7596636819529119247
+
+noncomputable section
+
+/-- A181602: Primes p such that p-1 is a semiprime and p+2 is prime or prime squared.
+
+Offset 1, canonical program `A181602.P7596636819529119247`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 951 terms. -/
+def A181602 (n : ℕ) : ℤ :=
+  (A181602.P7596636819529119247.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 951 terms. -/
+def A181602.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A183061.P3437069056470599292
 
 `A183060(n)-A183060(A183060(n)-A151917(n))`
@@ -14341,6 +14683,34 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3577 terms. -/
 def A193305.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A194593.P1917004072533663259
+
+`2*A005385(A028310(n))-C(A047994(n+1), n+1)`
+-/
+
+namespace A194593.P1917004072533663259
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  2 * A005385 (A028310 n).toNat - (Nat.choose (A047994 (n + 1)).toNat (n + 1) : ℤ)
+
+end
+
+end A194593.P1917004072533663259
+
+noncomputable section
+
+/-- A194593: Semiprimes s such that phi(s)/2 is prime.
+
+Offset 1, canonical program `A194593.P1917004072533663259`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A194593 (n : ℕ) : ℤ :=
+  A194593.P1917004072533663259.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A194593.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A194602.P705746156502626667
 
@@ -14860,6 +15230,111 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A167392, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A236103.provenance : SequenceMachineLib.Provenance := .conditional
 
+/-! ## A237810.P17835202582301988657
+
+`∩[A005384(1+n), A023206(n+1)]`
+-/
+
+namespace A237810.P17835202582301988657
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (1 + n)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A023206 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A237810.P17835202582301988657
+
+noncomputable section
+
+/-- A237810: Primes p such that 2*p+1 and 2*p+7 are also prime.
+
+Offset 1, canonical program `A237810.P17835202582301988657`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1268 terms. -/
+def A237810 (n : ℕ) : ℤ :=
+  (A237810.P17835202582301988657.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1268 terms. -/
+def A237810.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A237812.P3160556385371461777
+
+`∩[A005384(n+1), A153081(n+1)]`
+-/
+
+namespace A237812.P3160556385371461777
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153081 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A237812.P3160556385371461777
+
+noncomputable section
+
+/-- A237812: Primes p such that 2*p+1 and 2*p+13 are also prime.
+
+Offset 1, canonical program `A237812.P3160556385371461777`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 159 terms. -/
+def A237812 (n : ℕ) : ℤ :=
+  (A237812.P3160556385371461777.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 159 terms. -/
+def A237812.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A237814.P8527101259238323609
+
+`∩[A005384(n+1), A153145(n+1)]`
+-/
+
+namespace A237814.P8527101259238323609
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005384 (n + 1)
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A153145 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A237814.P8527101259238323609
+
+noncomputable section
+
+/-- A237814: Primes p such that 2*p+1 and 2*p+19 are also prime.
+
+Offset 1, canonical program `A237814.P8527101259238323609`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1603 terms. -/
+def A237814 (n : ℕ) : ℤ :=
+  (A237814.P8527101259238323609.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1603 terms. -/
+def A237814.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A237882.P9717676700873481569
 
 `lt[A330036(n), 2*A087117(n)]`
@@ -15105,36 +15580,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A246674.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A246679.P2013323371671246064
-
-`A246675(2*(n+1))/2`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A246679.P2013323371671246064
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A246675 (2 * (n + 1)) : ℚ) / 2
-
-end
-
-end A246679.P2013323371671246064
-
-noncomputable section
-
-/-- A246679: Permutation of natural numbers, even bisection of A246675 halved: a(n) = A246675(2*n)/2.
-
-Offset 1, canonical program `A246679.P2013323371671246064`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A246675, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A246679 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A246679.P2013323371671246064.a (n - 1))
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A246675, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A246679.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A253064.P4301545185855528044
 
@@ -16014,6 +16459,34 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1366 terms. -/
 def A260889.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A266400.P10626207752406824023
+
+`A020900(A072192(n+1))`
+-/
+
+namespace A266400.P10626207752406824023
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A020900 (A072192 (n + 1)).toNat
+
+end
+
+end A266400.P10626207752406824023
+
+noncomputable section
+
+/-- A266400: Indices of primes in A005097.
+
+Offset 1, canonical program `A266400.P10626207752406824023`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1222 terms. -/
+def A266400 (n : ℕ) : ℤ :=
+  A266400.P10626207752406824023.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1222 terms. -/
+def A266400.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A267114.P4443725254918860643
 
 `eq[A052409(n²+1), A297155(n+1)]+1`
@@ -16047,6 +16520,41 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 171 terms. -/
 def A267114.provenance : SequenceMachineLib.Provenance := .conjectured
+
+/-! ## A274381.P13109682840946942016
+
+`∩[A005385(n+1)-24, A005385(n+1)]`
+-/
+
+namespace A274381.P13109682840946942016
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (n + 1) - 24
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A005385 (n + 1)
+
+open Classical in
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
+
+end
+
+end A274381.P13109682840946942016
+
+noncomputable section
+
+/-- A274381: Safe primes p such that p + 24 is also a safe prime.
+
+Offset 1, canonical program `A274381.P13109682840946942016`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 387 terms. -/
+def A274381 (n : ℕ) : ℤ :=
+  (A274381.P13109682840946942016.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 387 terms. -/
+def A274381.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A278135.P18295220365039268091
 
@@ -16853,6 +17361,34 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2283 terms. -/
 def A315728.provenance : SequenceMachineLib.Provenance := .conjectured
 
+/-! ## A317626.P14555448525980414570
+
+`ceil(A005384(n+3)/3)`
+-/
+
+namespace A317626.P14555448525980414570
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌈(A005384 (n + 3) : ℚ) / 3⌉
+
+end
+
+end A317626.P14555448525980414570
+
+noncomputable section
+
+/-- A317626: Intersections with the x-axis of a bouncing ball on a Sophie Germain billiard table.
+
+Offset 1, canonical program `A317626.P14555448525980414570`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A317626 (n : ℕ) : ℤ :=
+  A317626.P14555448525980414570.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A317626.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A319450.P261748575354384773
 
 `A033948(eq[1, A033948(n+2)-A033948(n+1)]+1)`
@@ -17115,6 +17651,37 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A326478, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A326584.provenance : SequenceMachineLib.Provenance := .conditional
 
+/-! ## A329551.P1499580506998869095
+
+`p?[floor(A126955(n+1)/2)]`
+-/
+
+namespace A329551.P1499580506998869095
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ⌊(A126955 (n + 1) : ℚ) / 2⌋
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
+
+end
+
+end A329551.P1499580506998869095
+
+noncomputable section
+
+/-- A329551: Primes p such that 4*p+3, 6*p+5 and 8*p+7 are all primes.
+
+Offset 1, canonical program `A329551.P1499580506998869095`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 303 terms. -/
+def A329551 (n : ℕ) : ℤ :=
+  A329551.P1499580506998869095.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 303 terms. -/
+def A329551.provenance : SequenceMachineLib.Provenance := .conjectured
+
 /-! ## A332512.P6000169834190555387
 
 `∩[A066498(n+1), A172019(n+1)]`
@@ -17339,34 +17906,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6463 terms. -/
 def A341329.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A342457.P14372910194705672452
-
-`2*A329038(A329886(n))`
--/
-
-namespace A342457.P14372910194705672452
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A329038 (A329886 n).toNat
-
-end
-
-end A342457.P14372910194705672452
-
-noncomputable section
-
-/-- A342457: Terms of A342456 prime-shifted so far towards lower primes that they become even: a(n) = 2*A246277(A342456(n)).
-
-Offset 0, canonical program `A342457.P14372910194705672452`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A329038, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A342457 (n : ℕ) : ℤ :=
-  A342457.P14372910194705672452.a n
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A329038, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A342457.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A345674.P823125279381487032
 
 `A000010(n+1)-A046144(n+1)`
@@ -17424,6 +17963,62 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A046073, A081754, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
 def A348417.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A349668.P12887909393031099828
+
+`A005385(n+1)%(n+1)`
+-/
+
+namespace A349668.P12887909393031099828
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A005385 (n + 1)) (n + 1 : ℤ)
+
+end
+
+end A349668.P12887909393031099828
+
+noncomputable section
+
+/-- A349668: a(n) is the n-th safe prime reduced mod n.
+
+Offset 1, canonical program `A349668.P12887909393031099828`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005385, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A349668 (n : ℕ) : ℤ :=
+  A349668.P12887909393031099828.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005385, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A349668.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A349669.P12956614078268560054
+
+`A005384(n+1)%(n+1)`
+-/
+
+namespace A349669.P12956614078268560054
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A005384 (n + 1)) (n + 1 : ℤ)
+
+end
+
+end A349669.P12956614078268560054
+
+noncomputable section
+
+/-- A349669: a(n) is the n-th Sophie Germain prime reduced mod n.
+
+Offset 1, canonical program `A349669.P12956614078268560054`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A349669 (n : ℕ) : ℤ :=
+  A349669.P12956614078268560054.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A349669.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A352954.P6065376693423034420
 
@@ -17548,34 +18143,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 878 terms. -/
 def A358988.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A359257.P13904488083809820998
-
-`A002476(n+2)-A002476(n+1)`
--/
-
-namespace A359257.P13904488083809820998
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A002476 (n + 2) - A002476 (n + 1)
-
-end
-
-end A359257.P13904488083809820998
-
-noncomputable section
-
-/-- A359257: First differences of A002476.
-
-Offset 1, canonical program `A359257.P13904488083809820998`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A359257 (n : ℕ) : ℤ :=
-  A359257.P13904488083809820998.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A002476, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A359257.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A363403.P7562790022413852153
 
@@ -17915,6 +18482,34 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A359550, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A371084.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A371981.P11010678312078871024
+
+`A000720(A005384(n+2))-A000720(A005384(n+1))-1`
+-/
+
+namespace A371981.P11010678312078871024
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000720 (A005384 (n + 2)).toNat - A000720 (A005384 (n + 1)).toNat - 1
+
+end
+
+end A371981.P11010678312078871024
+
+noncomputable section
+
+/-- A371981: Number of primes between two successive Sophie Germain primes, with Sophie Germain primes not themselves included in the count.
+
+Offset 1, canonical program `A371981.P11010678312078871024`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A371981 (n : ℕ) : ℤ :=
+  A371981.P11010678312078871024.a (n - 1)
+
+end
+
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A371981.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A374041.P6846905405428319102
 
@@ -18905,65 +19500,6 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005382, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A005383.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A005384.P4537023799186511760
-
-`p?[A348511(n+1)]`
--/
-
-namespace A005384.P4537023799186511760
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A348511 (n + 1)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n)
-
-end
-
-end A005384.P4537023799186511760
-
-noncomputable section
-
-/-- A005384: Sophie Germain primes p: 2p+1 is also prime.
-
-Offset 1, canonical program `A005384.P4537023799186511760`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7746 terms. -/
-def A005384 (n : ℕ) : ℤ :=
-  A005384.P4537023799186511760.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7746 terms. -/
-def A005384.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A005385.P12850744102754472242
-
-`2*A005384(n+1)+1`
--/
-
-namespace A005385.P12850744102754472242
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  2 * A005384 (n + 1) + 1
-
-end
-
-end A005385.P12850744102754472242
-
-noncomputable section
-
-/-- A005385: Safe primes p: (p-1)/2 is also prime.
-
-Offset 1, canonical program `A005385.P12850744102754472242`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A005385 (n : ℕ) : ℤ :=
-  A005385.P12850744102754472242.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A005385.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A006955.P14651284410774946476
 
@@ -20027,65 +20563,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A063468.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A066819.P7654898550931030217
-
-`∑[A005384(1+n)]`
--/
-
-namespace A066819.P7654898550931030217
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005384 (1 + n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A066819.P7654898550931030217
-
-noncomputable section
-
-/-- A066819: Sum of the first n Sophie Germain primes.
-
-Offset 1, canonical program `A066819.P7654898550931030217`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A066819 (n : ℕ) : ℤ :=
-  A066819.P7654898550931030217.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A066819.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A072192.P10191982082423407970
-
-`A000720(A005384(n+1))`
--/
-
-namespace A072192.P10191982082423407970
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (A005384 (n + 1)).toNat
-
-end
-
-end A072192.P10191982082423407970
-
-noncomputable section
-
-/-- A072192: Indices of Sophie Germain primes: p and 2p+1 are primes.
-
-Offset 1, canonical program `A072192.P10191982082423407970`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A072192 (n : ℕ) : ℤ :=
-  A072192.P10191982082423407970.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A072192.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A074258.P17491479545300873811
 
 `Δ[A005382(1+n)]`
@@ -20116,37 +20593,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9999 terms. -/
 def A074258.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A074259.P15261998897029051693
-
-`Δ[A005384(1+n)]`
--/
-
-namespace A074259.P15261998897029051693
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005384 (1 + n)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  f1 (n + 1) - f1 n
-
-end
-
-end A074259.P15261998897029051693
-
-noncomputable section
-
-/-- A074259: Gaps between primes p such that 2p+1 is also prime, i.e., Sophie-Germain primes A005384.
-
-Offset 1, canonical program `A074259.P15261998897029051693`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A074259 (n : ℕ) : ℤ :=
-  A074259.P15261998897029051693.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A074259.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A074803.P3346642823134531288
 
@@ -20306,65 +20752,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2468 terms. -/
 def A090562.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A100031.P6992441292231894961
-
-`A005384(Δ[n²])`
--/
-
-namespace A100031.P6992441292231894961
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n ^ 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005384 ((f1 (n + 1) : ℤ) - (f1 n : ℤ)).toNat
-
-end
-
-end A100031.P6992441292231894961
-
-noncomputable section
-
-/-- A100031: Bisection of A005384.
-
-Offset 1, canonical program `A100031.P6992441292231894961`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A100031 (n : ℕ) : ℤ :=
-  A100031.P6992441292231894961.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A100031.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A100032.P5585835796736551971
-
-`A005384(2*(1+n))`
--/
-
-namespace A100032.P5585835796736551971
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005384 (2 * (1 + n))
-
-end
-
-end A100032.P5585835796736551971
-
-noncomputable section
-
-/-- A100032: Bisection of A005384.
-
-Offset 1, canonical program `A100032.P5585835796736551971`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A100032 (n : ℕ) : ℤ :=
-  A100032.P5585835796736551971.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A100032.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A107037.P17259892814395542742
 
 `A107039(n)+a(n-1)` with `a(0)=1`
@@ -20455,19 +20842,19 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A116598.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A118571.P13619142025454804279
+/-! ## A118504.P15004735124841124950
 
-`∩[A005384(n+1), A046704(n+1)]`
+`∩[A078403(n+1), A118571(n+1)]`
 -/
 
-namespace A118571.P13619142025454804279
+namespace A118504.P15004735124841124950
 noncomputable section
 
 def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005384 (n + 1)
+  A078403 (n + 1)
 
 def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A046704 (n + 1)
+  A118571 (n + 1)
 
 open Classical in
 def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
@@ -20475,20 +20862,20 @@ def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
 
 end
 
-end A118571.P13619142025454804279
+end A118504.P15004735124841124950
 
 noncomputable section
 
-/-- A118571: Sophie Germain primes whose sum of digits is a prime.
+/-- A118504: Sophie Germain primes whose sum of digits is also a Sophie Germain prime.
 
-Offset 1, canonical program `A118571.P13619142025454804279`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1317 terms. -/
-def A118571 (n : ℕ) : ℤ :=
-  (A118571.P13619142025454804279.a (n - 1) : ℤ)
+Offset 1, canonical program `A118504.P15004735124841124950`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 777 terms. -/
+def A118504 (n : ℕ) : ℤ :=
+  (A118504.P15004735124841124950.a (n - 1) : ℤ)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1317 terms. -/
-def A118571.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 777 terms. -/
+def A118504.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A118672.P8394530859534413087
 
@@ -20552,65 +20939,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 330 terms. -/
 def A124240.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A124485.P12550147880287035741
-
-`(A005384(n+2)+1)/2`
--/
-
-namespace A124485.P12550147880287035741
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A005384 (n + 2) + 1 : ℚ) / 2
-
-end
-
-end A124485.P12550147880287035741
-
-noncomputable section
-
-/-- A124485: Numbers k such that both 2*k-1 and 4*k-1 are primes.
-
-Offset 1, canonical program `A124485.P12550147880287035741`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A124485 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A124485.P12550147880287035741.a (n - 1))
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A124485.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A126955.P5687026585390495654
-
-`floor(p?[A014682(A005384(n+1))]/3)`
--/
-
-namespace A126955.P5687026585390495654
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A014682 (A005384 (n + 1)).toNat
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌊(f1 (SequenceMachineLib.nth (fun j => (f1 j).toNat.Prime) n) : ℚ) / 3⌋
-
-end
-
-end A126955.P5687026585390495654
-
-noncomputable section
-
-/-- A126955: Numbers k such that 2*k+1, 3*k+2 and 4*k+3 are primes.
-
-Offset 1, canonical program `A126955.P5687026585390495654`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 136 terms. -/
-def A126955 (n : ℕ) : ℤ :=
-  A126955.P5687026585390495654.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 136 terms. -/
-def A126955.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A128732.P11834199392977418506
 
@@ -20970,62 +21298,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 823 terms. -/
 def A172976.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A175666.P11802829545752177848
-
-`3*A005384(n+1)+1`
--/
-
-namespace A175666.P11802829545752177848
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  3 * A005384 (n + 1) + 1
-
-end
-
-end A175666.P11802829545752177848
-
-noncomputable section
-
-/-- A175666: Sum of Sophie Germain prime p and corresponding safe prime q=2p+1.
-
-Offset 1, canonical program `A175666.P11802829545752177848`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A175666 (n : ℕ) : ℤ :=
-  A175666.P11802829545752177848.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A175666.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A176045.P10228396740254184789
-
-`A005384(n+1)+1`
--/
-
-namespace A176045.P10228396740254184789
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005384 (n + 1) + 1
-
-end
-
-end A176045.P10228396740254184789
-
-noncomputable section
-
-/-- A176045: Numbers n such that n-1 and 2*n-1 are both prime.
-
-Offset 1, canonical program `A176045.P10228396740254184789`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A176045 (n : ℕ) : ℤ :=
-  A176045.P10228396740254184789.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A176045.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A185363.P546352270280207742
 
 `sqrt(A032742(A187101(n+1)))`
@@ -21207,111 +21479,6 @@ end
 
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 256 terms. -/
 def A235629.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A237810.P17835202582301988657
-
-`∩[A005384(1+n), A023206(n+1)]`
--/
-
-namespace A237810.P17835202582301988657
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005384 (1 + n)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A023206 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A237810.P17835202582301988657
-
-noncomputable section
-
-/-- A237810: Primes p such that 2*p+1 and 2*p+7 are also prime.
-
-Offset 1, canonical program `A237810.P17835202582301988657`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1268 terms. -/
-def A237810 (n : ℕ) : ℤ :=
-  (A237810.P17835202582301988657.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1268 terms. -/
-def A237810.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A237812.P3160556385371461777
-
-`∩[A005384(n+1), A153081(n+1)]`
--/
-
-namespace A237812.P3160556385371461777
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005384 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153081 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A237812.P3160556385371461777
-
-noncomputable section
-
-/-- A237812: Primes p such that 2*p+1 and 2*p+13 are also prime.
-
-Offset 1, canonical program `A237812.P3160556385371461777`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 159 terms. -/
-def A237812 (n : ℕ) : ℤ :=
-  (A237812.P3160556385371461777.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 159 terms. -/
-def A237812.provenance : SequenceMachineLib.Provenance := .conjectured
-
-/-! ## A237814.P8527101259238323609
-
-`∩[A005384(n+1), A153145(n+1)]`
--/
-
-namespace A237814.P8527101259238323609
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A005384 (n + 1)
-
-def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A153145 (n + 1)
-
-open Classical in
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.nth (fun x => (∃ j, f1 j = (x : ℤ)) ∧ ∃ j, f2 j = (x : ℤ)) n
-
-end
-
-end A237814.P8527101259238323609
-
-noncomputable section
-
-/-- A237814: Primes p such that 2*p+1 and 2*p+19 are also prime.
-
-Offset 1, canonical program `A237814.P8527101259238323609`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1603 terms. -/
-def A237814 (n : ℕ) : ℤ :=
-  (A237814.P8527101259238323609.a (n - 1) : ℤ)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1603 terms. -/
-def A237814.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A245095.P14052526689476985661
 
@@ -21572,34 +21739,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2323 terms. -/
 def A310513.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A317626.P14555448525980414570
-
-`ceil(A005384(n+3)/3)`
--/
-
-namespace A317626.P14555448525980414570
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A005384 (n + 3) : ℚ) / 3⌉
-
-end
-
-end A317626.P14555448525980414570
-
-noncomputable section
-
-/-- A317626: Intersections with the x-axis of a bouncing ball on a Sophie Germain billiard table.
-
-Offset 1, canonical program `A317626.P14555448525980414570`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A317626 (n : ℕ) : ℤ :=
-  A317626.P14555448525980414570.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A317626.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A327929.P12201532374287229299
 
 `lt[1, A341997(n+2)]+2`
@@ -21852,34 +21991,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A342024.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A349669.P12956614078268560054
-
-`A005384(n+1)%(n+1)`
--/
-
-namespace A349669.P12956614078268560054
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  Int.tmod (A005384 (n + 1)) (n + 1 : ℤ)
-
-end
-
-end A349669.P12956614078268560054
-
-noncomputable section
-
-/-- A349669: a(n) is the n-th Sophie Germain prime reduced mod n.
-
-Offset 1, canonical program `A349669.P12956614078268560054`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349669 (n : ℕ) : ℤ :=
-  A349669.P12956614078268560054.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A349669.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A351875.P8085341493502060080
 
 `A005382(n+1)-1`
@@ -22001,34 +22112,6 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A368914, A368915, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
 def A368913.provenance : SequenceMachineLib.Provenance := .conditional
-
-/-! ## A371981.P11010678312078871024
-
-`A000720(A005384(n+2))-A000720(A005384(n+1))-1`
--/
-
-namespace A371981.P11010678312078871024
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000720 (A005384 (n + 2)).toNat - A000720 (A005384 (n + 1)).toNat - 1
-
-end
-
-end A371981.P11010678312078871024
-
-noncomputable section
-
-/-- A371981: Number of primes between two successive Sophie Germain primes, with Sophie Germain primes not themselves included in the count.
-
-Offset 1, canonical program `A371981.P11010678312078871024`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A371981 (n : ℕ) : ℤ :=
-  A371981.P11010678312078871024.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A005384, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A371981.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A376411.P1211652485572987299
 
@@ -25501,34 +25584,6 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A363596, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A091137.provenance : SequenceMachineLib.Provenance := .conditional
 
-/-! ## A100576.P14722533203068367608
-
-`A100573(A024619(n+1))`
--/
-
-namespace A100576.P14722533203068367608
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A100573 (A024619 (n + 1)).toNat
-
-end
-
-end A100576.P14722533203068367608
-
-noncomputable section
-
-/-- A100576: Smallest difference between distinct prime divisors of the n-th non-prime-power.
-
-Offset 1, canonical program `A100576.P14722533203068367608`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
-def A100576 (n : ℕ) : ℤ :=
-  A100576.P14722533203068367608.a (n - 1)
-
-end
-
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. -/
-def A100576.provenance : SequenceMachineLib.Provenance := .conjectured
-
 /-! ## A119313.P2499739147224313022
 
 `∪[A080364(n+1), A397805(n+1)]`
@@ -26292,34 +26347,6 @@ end
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A243071, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A245611.provenance : SequenceMachineLib.Provenance := .conditional
 
-/-! ## A246274.P518949399975886002
-
-`A209268(A246675(n+1))`
--/
-
-namespace A246274.P518949399975886002
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A209268 (A246675 (n + 1)).toNat
-
-end
-
-end A246274.P518949399975886002
-
-noncomputable section
-
-/-- A246274: Inverse of A246273 considered as a permutation of natural numbers.
-
-Offset 1, canonical program `A246274.P518949399975886002`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A209268, A246675, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
-def A246274 (n : ℕ) : ℤ :=
-  A246274.P518949399975886002.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A209268, A246675, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
-def A246274.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A246276.P6048941597672880664
 
 `A055396(n+2)+A246274(n+1)-A246277(n+2)`
@@ -26375,6 +26402,34 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A243071, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A252736.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A252752.P263782589436442659
+
+`A246276(A028310(n))+A057427(n)`
+-/
+
+namespace A252752.P263782589436442659
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A246276 (A028310 n).toNat + A057427 n
+
+end
+
+end A252752.P263782589436442659
+
+noncomputable section
+
+/-- A252752: Inverse permutation to sequence A246278 when it is considered as a permutation of natural numbers (with assumption that a(1) = 1).
+
+Offset 1, canonical program `A252752.P263782589436442659`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A252752 (n : ℕ) : ℤ :=
+  A252752.P263782589436442659.a (n - 1)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+def A252752.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A253892.P16962043896708669236
 
@@ -26519,13 +26574,13 @@ noncomputable section
 
 /-- A275715: Permutation of natural numbers: a(n) = A243071(A249823(n)).
 
-Offset 1, canonical program `A275715.P1041774854945764672`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A243071, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+Offset 1, canonical program `A275715.P1041774854945764672`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A243071, A249823, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
 def A275715 (n : ℕ) : ℤ :=
   A275715.P1041774854945764672.a (n - 1)
 
 end
 
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A243071, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A243071, A249823, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
 def A275715.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A278542.P14194569089620889875

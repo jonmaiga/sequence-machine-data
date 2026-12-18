@@ -67,6 +67,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3409,6 +3410,10 @@ namespace A400485
 /-- `A135287(n)-A001057(2*n)` -/
 def P8797501316226481709.Spec : Prop :=
   ∀ n, P8797501316226481709.a n = A400485 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8797501316226481709.correct : P8797501316226481709.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A400485] [A400485.P8797501316226481709.a, A400485.P3529086219494941568.a] [A001057, A001057.P5698194758103254717.a, A135287, A135287.P6099636221413021975.a]
 
 end A400485
 

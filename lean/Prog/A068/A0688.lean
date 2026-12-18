@@ -42,7 +42,6 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -52,7 +51,6 @@ import Seq.B002.C003
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
-import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -95,6 +93,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4835,6 +4834,10 @@ namespace A068869
 def P18145112414721557916.Spec : Prop :=
   ∀ n, P18145112414721557916.a n = A068869 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18145112414721557916.correct : P18145112414721557916.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A068869] [A068869.P18145112414721557916.a, A068869.P17738796255132670994.a] [A055228, A055228.P5197048720928582146.a]
+
 end A068869
 
 /-! ## A068869.P17738796255132670994
@@ -4876,6 +4879,10 @@ namespace A068869
 /-- `A240939(1+n)+A185012(n)` -/
 def P11032035178708843130.Spec : Prop :=
   ∀ n, P11032035178708843130.a n = A068869 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11032035178708843130.correct : P11032035178708843130.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A068869] [A068869.P11032035178708843130.a, A068869.P17738796255132670994.a] [A055228, A055228.P5197048720928582146.a, A185012, A185012.P4776339623456628527.f1, A185012.P4776339623456628527.a, A240939, A240939.P18104268982431372925.a]
 
 end A068869
 
@@ -4948,6 +4955,10 @@ namespace A068869
 /-- `A055228(n+1)²-A000142(n+1)` -/
 def P16167376949386159541.Spec : Prop :=
   ∀ n, P16167376949386159541.a n = A068869 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16167376949386159541.correct : P16167376949386159541.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A068869] [A068869.P16167376949386159541.a, A068869.P17738796255132670994.a] [A000142, A000142.P3272619076580183195.a, A055228, A055228.P5197048720928582146.a]
 
 end A068869
 

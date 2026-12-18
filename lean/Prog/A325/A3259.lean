@@ -12,6 +12,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -22,14 +23,13 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
@@ -40,7 +40,7 @@ import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C049
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -109,6 +109,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -708,6 +710,10 @@ namespace A325911
 def P6272730368410581505.Spec : Prop :=
   ∀ n, P6272730368410581505.a n = A325911 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6272730368410581505.correct : P6272730368410581505.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325911] [A325911.P6272730368410581505.a, A325911.P4943304661791504299.a] [A131865, A131865.P2415271176131871089.a]
+
 end A325911
 
 /-! ## A325911.P4972232904921970885
@@ -776,6 +782,10 @@ namespace A325911
 def P15071933813200886782.Spec : Prop :=
   ∀ n, (P15071933813200886782.a n : ℤ) = A325911 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15071933813200886782.correct : P15071933813200886782.Spec := by
+  sequence_tactic Tactics.keepers_merged [A325911] [A325911.P15071933813200886782.f1, A325911.P15071933813200886782.a, A325911.P4943304661791504299.a] []
+
 end A325911
 
 /-! ## A325911.P5150696272975891361
@@ -798,6 +808,10 @@ namespace A325911
 /-- `16*a(n-1)+10` -/
 def P5150696272975891361.Spec : Prop :=
   ∀ n, (P5150696272975891361.a n : ℤ) = A325911 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5150696272975891361.correct : P5150696272975891361.Spec := by
+  sequence_tactic Tactics.keepers_merged [A325911] [A325911.P5150696272975891361.a, A325911.P4943304661791504299.a] []
 
 end A325911
 
@@ -2787,7 +2801,7 @@ end A325930.P6308317446871260989
 /-!
 # A325931: Signs of first differences of A076042.
 
-The programs for A325931, the canonical program `A325931.P2951204676948888343` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325931 has offset 1).
+The programs for A325931, the canonical program `A325931.P2951204676948888343` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325931 has offset 1).
 
 The definition of A325931 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2822,7 +2836,7 @@ end A325931
 
 `Δ[A076042(n)]%(n+2)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325931
@@ -5342,7 +5356,7 @@ end A325942.P2754554194262534296
 /-!
 # A325943: a(n) = floor(n / omega(n)) where omega = A001221.
 
-The programs for A325943, the canonical program `A325943.P7234983070192388028` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325943 has offset 2).
+The programs for A325943, the canonical program `A325943.P7234983070192388028` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325943 has offset 2).
 
 The definition of A325943 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+2)/A001221(n+2))` (program `A325943.P7234983070192388028`, by `A325943.P7234983070192388028.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5351,7 +5365,7 @@ The definition of A325943 is `verified`: the Lean definition is proven equivalen
 
 `floor((n+2)/A001221(n+2))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325943
@@ -6339,6 +6353,10 @@ namespace A325958
 def P12183209484366333210.Spec : Prop :=
   ∀ n, (P12183209484366333210.a n : ℤ) = A325958 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12183209484366333210.correct : P12183209484366333210.Spec := by
+  sequence_tactic Tactics.keepers_merged [A325958] [A325958.P12183209484366333210.f1, A325958.P12183209484366333210.a, A325958.P3897492207661601591.a] []
+
 end A325958
 
 /-! ## A325958.P15045239530694286316
@@ -6364,6 +6382,10 @@ namespace A325958
 /-- `4*(∑[a(n-1)+8]+1)` -/
 def P15045239530694286316.Spec : Prop :=
   ∀ n, (P15045239530694286316.a n : ℤ) = A325958 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15045239530694286316.correct : P15045239530694286316.Spec := by
+  sequence_tactic Tactics.keepers_merged [A325958] [A325958.P15045239530694286316.f1, A325958.P15045239530694286316.a, A325958.P3897492207661601591.a] []
 
 end A325958
 
@@ -6502,6 +6524,10 @@ namespace A325958
 /-- `Δ[4*A332698(n)]` -/
 def P11283965215048457929.Spec : Prop :=
   ∀ n, P11283965215048457929.a n = A325958 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11283965215048457929.correct : P11283965215048457929.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325958] [A325958.P11283965215048457929.f1, A325958.P11283965215048457929.a, A325958.P3897492207661601591.a] [A332698, A332698.P15566740099388016085.a]
 
 end A325958
 

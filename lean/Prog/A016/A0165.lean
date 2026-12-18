@@ -1,6 +1,6 @@
 import SequenceMachineLib.Basic
 import Seq.B000.C005
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.Opaque.C006
 
 /-!

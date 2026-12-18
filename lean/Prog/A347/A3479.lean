@@ -14,7 +14,6 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -30,21 +29,19 @@ import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -96,6 +93,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -201,6 +199,10 @@ namespace A347902
 /-- `A111572(n+2)+A111572(n+6)+A111571(n+9)` -/
 def P7558165465822409902.Spec : Prop :=
   ∀ n, P7558165465822409902.a n = A347902 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7558165465822409902.correct : P7558165465822409902.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A347902] [A347902.P7558165465822409902.a, A347902.P12320210847358190094.a] [A111571, A111571.P5678665651128799681.a, A111572, A111572.P10732248676196147343.a]
 
 end A347902
 
@@ -2943,6 +2945,10 @@ namespace A347950
 /-- `char[row(n)*(row(n)+col(n))-1]` -/
 def P169025770714085124.Spec : Prop :=
   ∀ n, (P169025770714085124.a n : ℤ) = A347950 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P169025770714085124.correct : P169025770714085124.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A347950] [A347950.P169025770714085124.f1, A347950.P169025770714085124.a, A347950.P18371532176146364720.f1, A347950.P18371532176146364720.a] [A100345, A100345.P12526129573146748191.a]
 
 end A347950
 

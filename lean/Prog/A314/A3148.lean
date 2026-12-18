@@ -53,7 +53,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -115,6 +114,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3983,6 +3984,10 @@ namespace A314829
 def P9583029645484286240.Spec : Prop :=
   ∀ n, P9583029645484286240.a n = A314829 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9583029645484286240.correct : P9583029645484286240.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A314829] [A314829.P9583029645484286240.a, A314829.P8333159363270422796.a] [A188510, A188510.P15031766466053517854.a, A312943, A312943.P15149972139158582154.a]
+
 end A314829
 
 /-! ## A314829.P1731248805804639017
@@ -4005,6 +4010,10 @@ namespace A314829
 /-- `(A315306(n)+A008574(n))/2` -/
 def P1731248805804639017.Spec : Prop :=
   ∀ n, P1731248805804639017.a n = (A314829 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1731248805804639017.correct : P1731248805804639017.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A314829] [A314829.P1731248805804639017.a, A314829.P8333159363270422796.a] [A008574, A008574.P1300280032690682112.a, A315306, A315306.P10875420157204109728.a]
 
 end A314829
 
@@ -4074,6 +4083,10 @@ namespace A314829
 /-- `A008458(n)+A008486(n)-A312943(n)` -/
 def P11865741262428607956.Spec : Prop :=
   ∀ n, P11865741262428607956.a n = A314829 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11865741262428607956.correct : P11865741262428607956.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A314829] [A314829.P11865741262428607956.a, A314829.P8333159363270422796.a] [A008458, A008458.P7339383310184415644.a, A008486, A008486.P11623131867527198563.a, A312943, A312943.P15149972139158582154.a]
 
 end A314829
 
@@ -4292,6 +4305,10 @@ namespace A314829
 def P16467301120725840079.Spec : Prop :=
   ∀ n, P16467301120725840079.a n = A314829 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16467301120725840079.correct : P16467301120725840079.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A314829] [A314829.P16467301120725840079.a, A314829.P8333159363270422796.a] [A008706, A008706.P1571514609299617601.a, A314161, A314161.P400528877634276167.a]
+
 end A314829
 
 /-! ## A314829.P11370898562970312858
@@ -4338,6 +4355,10 @@ namespace A314829
 def P3638614050368134938.Spec : Prop :=
   ∀ n, P3638614050368134938.a n = A314829 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3638614050368134938.correct : P3638614050368134938.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A314829] [A314829.P3638614050368134938.a, A314829.P8333159363270422796.a] [A008458, A008458.P7339383310184415644.a, A008574, A008574.P1300280032690682112.a, A314161, A314161.P400528877634276167.a]
+
 end A314829
 
 /-! ## A314829.P1867391553943440287
@@ -4360,6 +4381,10 @@ namespace A314829
 /-- `A315520(n)-n` -/
 def P1867391553943440287.Spec : Prop :=
   ∀ n, P1867391553943440287.a n = A314829 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1867391553943440287.correct : P1867391553943440287.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A314829] [A314829.P1867391553943440287.a, A314829.P8333159363270422796.a] [A315520, A315520.P6308930368191913586.a]
 
 end A314829
 
@@ -7091,6 +7116,10 @@ namespace A314840
 def P958838815364950568.Spec : Prop :=
   ∀ n, (P958838815364950568.a n : ℤ) = A314840 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P958838815364950568.correct : P958838815364950568.Spec := by
+  sequence_tactic Tactics.keepers_merged [A314840] [A314840.P958838815364950568.f1, A314840.P958838815364950568.a, A314840.P11580699341813323691.a] []
+
 end A314840
 
 /-! ## A314840.P17528652010598550811
@@ -7278,6 +7307,10 @@ namespace A314840
 def P14026965906972794828.Spec : Prop :=
   ∀ n, P14026965906972794828.a n = A314840 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14026965906972794828.correct : P14026965906972794828.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A314840] [A314840.P14026965906972794828.a, A314840.P11580699341813323691.a] [A008486, A008486.P11623131867527198563.a, A047448, A047448.P12851231882716690150.a]
+
 end A314840
 
 /-! ## A314840.P13294312067856754212
@@ -7369,6 +7402,10 @@ namespace A314840
 /-- `A000007(n)+A231001(n)-n` -/
 def P5558820852653968229.Spec : Prop :=
   ∀ n, P5558820852653968229.a n = A314840 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5558820852653968229.correct : P5558820852653968229.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A314840] [A314840.P5558820852653968229.a, A314840.P11580699341813323691.a] [A000007, A000007.P6599383543502402472.a, A231001, A231001.P4905478160859478518.a]
 
 end A314840
 
@@ -13852,7 +13889,7 @@ end A314892.P10830849864802409802
 /-!
 # A314893: Coordination sequence Gal.6.259.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314893, the canonical program `A314893.P688468552923915457` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314893 has offset 0).
+The programs for A314893, the canonical program `A314893.P688468552923915457` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314893 has offset 0).
 
 The definition of A314893 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2441 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13907,7 +13944,7 @@ end A314893
 
 `abs(A008592(n)-(A312896(n)+n))`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A314893
@@ -14329,7 +14366,7 @@ end A314893
 /-!
 # A314894: Coordination sequence Gal.6.194.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314894, the canonical program `A314894.P7570080516091398476` is in `Seq.B002.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314894 has offset 0).
+The programs for A314894, the canonical program `A314894.P7570080516091398476` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314894 has offset 0).
 
 The definition of A314894 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2316 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14338,7 +14375,7 @@ The definition of A314894 is `conjectured`: the Lean definition is a formula tha
 
 `abs(A008592(n)-A314117(n))`
 
-The canonical program, it is in `Seq.B002.C007`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A314894

@@ -7,6 +7,7 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -34,7 +35,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
@@ -53,6 +54,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -106,6 +108,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3452,6 +3456,10 @@ namespace A322940
 def P9551199281388278768.Spec : Prop :=
   ∀ n, P9551199281388278768.a n = A322940 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P9551199281388278768.correct : P9551199281388278768.Spec := by
+  sequence_tactic Tactics.keepers_merged [A322940] [A322940.P9551199281388278768.a, A322940.P10617762001897037796.a] []
+
 end A322940
 
 /-! ## A322940.P9581586346092149952
@@ -3475,6 +3483,10 @@ namespace A322940
 def P9581586346092149952.Spec : Prop :=
   ∀ n, P9581586346092149952.a n = A322940 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9581586346092149952.correct : P9581586346092149952.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A322940] [A322940.P9581586346092149952.a, A322940.P10617762001897037796.a] [A189736, A189736.P2213471092382747631.a]
+
 end A322940
 
 /-! ## A322940.P11032535718922804297
@@ -3497,6 +3509,10 @@ namespace A322940
 /-- `A189604(n)-a(n-1)` -/
 def P11032535718922804297.Spec : Prop :=
   ∀ n, P11032535718922804297.a n = A322940 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11032535718922804297.correct : P11032535718922804297.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A322940] [A322940.P11032535718922804297.a, A322940.P10617762001897037796.a] [A189604, A189604.P17677737635600031219.a]
 
 end A322940
 
@@ -4990,7 +5006,7 @@ end A322975.P12836905894177570878
 /-!
 # A322976: Number of divisors d of n such that d+2 is prime.
 
-The programs for A322976, the canonical program `A322976.P11203224560119339199` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322976 has offset 1).
+The programs for A322976, the canonical program `A322976.P11203224560119339199` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A322976 has offset 1).
 
 The definition of A322976 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4999,7 +5015,7 @@ The definition of A322976 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{d}[n+1, A010051(#+2)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A322976

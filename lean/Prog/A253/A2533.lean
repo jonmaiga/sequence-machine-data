@@ -8,7 +8,6 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
@@ -21,7 +20,7 @@ import Seq.B000.C025
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C034
+import Seq.B000.C033
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C044
@@ -70,6 +69,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -353,6 +353,10 @@ namespace A253304
 /-- `∑[A010684(n)*A070997(n)]` -/
 def P17523641261589992296.Spec : Prop :=
   ∀ n, P17523641261589992296.a n = A253304 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17523641261589992296.correct : P17523641261589992296.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A253304] [A253304.P17523641261589992296.f1, A253304.P17523641261589992296.a, A253304.P9352522508536238177.a] [A010684, A010684.P11440423886746696901.a, A070997, A070997.P10308215639543342380.a]
 
 end A253304
 

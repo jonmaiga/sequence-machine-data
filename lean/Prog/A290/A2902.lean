@@ -42,7 +42,6 @@ import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
@@ -105,6 +104,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6167,6 +6167,10 @@ namespace A290258
 def P2632746469302259468.Spec : Prop :=
   ∀ n, P2632746469302259468.a n = A290258 (n + 2)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2632746469302259468.correct : P2632746469302259468.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A290258] [A290258.P2632746469302259468.a, A290258.P9500743634387484747.a] [A003714, A003714.P565032106299634425.a, A277335, A277335.P13601565206693033398.a, A003849, A003849.P15070805603138295355.a, A193564, A193564.P7428461359431683456.f1, A193564.P7428461359431683456.a]
+
 end A290258
 
 /-! ## A290258.P13766416461588227433
@@ -7960,6 +7964,10 @@ namespace A290270
 def P16086909069961045952.Spec : Prop :=
   ∀ n, P16086909069961045952.a n = A290270 (n + 3)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16086909069961045952.correct : P16086909069961045952.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A290270] [A290270.P16086909069961045952.a, A290270.P13601967349858252972.a] [A253413, A253413.P12360331439079474260.a]
+
 end A290270
 
 /-! ## A290270.P15180365330843568182
@@ -8189,6 +8197,10 @@ namespace A290273
 /-- `A080013(n+1)+A080013(n+3)+A080013(n+4)` -/
 def P18220586280512022810.Spec : Prop :=
   ∀ n, P18220586280512022810.a n = A290273 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18220586280512022810.correct : P18220586280512022810.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A290273] [A290273.P18220586280512022810.a, A290273.P16565057124678505801.a] [A080013, A080013.P14681329481030823303.a]
 
 end A290273
 

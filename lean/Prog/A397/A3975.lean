@@ -6,6 +6,7 @@ import Seq.B000.C002
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
+import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -15,7 +16,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C023
-import Seq.B000.C030
+import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C039
 import Seq.B000.C041
@@ -28,12 +29,12 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C003
 import Seq.B002.C004
@@ -80,6 +81,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3422,7 +3424,7 @@ end A397574
 /-!
 # A397579: a(n) = (4*Fibonacci(n) + Fibonacci(n+1))*Fibonacci(n+1)^3.
 
-The programs for A397579, the canonical program `A397579.P16677952923156298384` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397579 has offset 0).
+The programs for A397579, the canonical program `A397579.P16677952923156298384` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397579 has offset 0).
 
 The definition of A397579 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(4*A000045(n)+A000045(n+1))*A000045(n+1)^3` (program `A397579.P16677952923156298384`, by `A397579.P16677952923156298384.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3500,7 +3502,7 @@ end A397579
 
 `(4*A000045(n)+A000045(n+1))*A000045(n+1)^3`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A397579
@@ -3587,7 +3589,7 @@ end A397579
 /-!
 # A397580: a(n) = n*A122649(n) = n*((2*n - 1)!! - (2*n - 2)!!).
 
-The programs for A397580, the canonical program `A397580.P8035210197760338808` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397580 has offset 1).
+The programs for A397580, the canonical program `A397580.P8035210197760338808` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A397580 has offset 1).
 
 The definition of A397580 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3596,7 +3598,7 @@ The definition of A397580 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A122649(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A397580
@@ -3933,6 +3935,10 @@ namespace A397583
 /-- `a(n-1)+a(n-2)+A397582(n-1)` -/
 def P14583695297127086039.Spec : Prop :=
   ∀ n, P14583695297127086039.a n = A397583 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14583695297127086039.correct : P14583695297127086039.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A397583] [A397583.P14583695297127086039.a, A397583.P3242268447449069761.a] [A397582, A397582.P4468427538435157681.a]
 
 end A397583
 

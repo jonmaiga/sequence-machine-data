@@ -18,10 +18,10 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C023
+import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C027
-import Seq.B000.C029
+import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -29,6 +29,7 @@ import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C041
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
@@ -44,7 +45,7 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C007
 import Seq.B001.C009
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
@@ -94,6 +95,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2716,6 +2718,10 @@ namespace A383343
 /-- `A104743(n)-A006001(n)` -/
 def P12541205631813101285.Spec : Prop :=
   ∀ n, P12541205631813101285.a n = A383343 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12541205631813101285.correct : P12541205631813101285.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A383343] [A383343.P12541205631813101285.a, A383343.P7916194274906324814.a] [A006001, A006001.P6523047965900260365.a, A104743, A104743.P17964489936834295293.a]
 
 end A383343
 

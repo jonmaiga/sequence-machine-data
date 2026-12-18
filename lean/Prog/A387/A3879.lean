@@ -23,12 +23,12 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C030
-import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C040
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -94,6 +94,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2190,23 +2191,37 @@ end A387938.P13155046676838996828
 /-!
 # A387939: a(n) = 2^n*(n^2/4+n/4+4) - Fibonacci(n+4).
 
-The programs for A387939, the canonical program `A387939.P1991994683815980825` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387939 has offset 0).
+The programs for A387939, the canonical program `A387939.P1854000045561914536` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387939 has offset 0).
 
-The definition of A387939 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A387939 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2^n*(n²/4+n/4+4)-A000045(n+4)` (program `A387939.P1991994683815980825`, by `A387939.P1991994683815980825.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A387939.P1991994683815980825
 
 `2^n*(n²/4+n/4+4)-A000045(n+4)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
+
+namespace A387939.P1991994683815980825
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 ^ n : ℚ) * ((n ^ 2 : ℚ) / 4 + (n : ℚ) / 4 + 4) - (A000045 (n + 4) : ℚ)
+
+end
+
+end A387939.P1991994683815980825
 
 namespace A387939
 
 /-- `2^n*(n²/4+n/4+4)-A000045(n+4)` -/
 def P1991994683815980825.Spec : Prop :=
   ∀ n, P1991994683815980825.a n = (A387939 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1991994683815980825.correct : P1991994683815980825.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A387939] [A387939.P1991994683815980825.a, A387939.P1854000045561914536.a] [A000045, A000045.P11838749114346432762.a, A049611, A049611.P9845609520617594600.a, A079282, A079282.P9213534698011007782.a]
 
 end A387939
 
@@ -2236,23 +2251,19 @@ end A387939
 /-! ## A387939.P1854000045561914536
 
 `A049611(n+2)-A079282(n+1)`
+
+The canonical program, it is in `Seq.B002.C008`.
 -/
-
-namespace A387939.P1854000045561914536
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A049611 (n + 2) - A079282 (n + 1)
-
-end
-
-end A387939.P1854000045561914536
 
 namespace A387939
 
 /-- `A049611(n+2)-A079282(n+1)` -/
 def P1854000045561914536.Spec : Prop :=
   ∀ n, P1854000045561914536.a n = A387939 n
+
+theorem P1854000045561914536.correct : P1854000045561914536.Spec := by
+  intro n
+  simp only [A387939]
 
 end A387939
 

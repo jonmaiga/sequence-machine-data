@@ -14,16 +14,16 @@ import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C036
+import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C043
@@ -62,6 +62,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1388,6 +1389,10 @@ namespace A200324
 /-- `floor(Δ[sqrt(20*A001750(n+1))])` -/
 def P617216187161267469.Spec : Prop :=
   ∀ n, P617216187161267469.a n = A200324 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P617216187161267469.correct : P617216187161267469.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A200324] [A200324.P617216187161267469.f1, A200324.P617216187161267469.a, A200324.P2863043177810328631.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001750, A001750.P4133817528224649628.f1, A001750.P4133817528224649628.a]
 
 end A200324
 

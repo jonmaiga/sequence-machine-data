@@ -25,7 +25,6 @@ import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
@@ -35,7 +34,6 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
@@ -101,6 +99,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -704,6 +703,10 @@ namespace A374702
 /-- `A007980(n)-A001651(n+1)` -/
 def P18129849756333730042.Spec : Prop :=
   ∀ n, P18129849756333730042.a n = A374702 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18129849756333730042.correct : P18129849756333730042.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A374702] [A374702.P18129849756333730042.a, A374702.P8244700033430720558.a] [A001651, A001651.P13723075172717705446.a, A007980, A007980.P3993726415780608331.a]
 
 end A374702
 
@@ -3190,6 +3193,10 @@ namespace A374749
 def P65571953086381417.Spec : Prop :=
   ∀ n, P65571953086381417.a n = A374749 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P65571953086381417.correct : P65571953086381417.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A374749] [A374749.P65571953086381417.a, A374749.P9126795584612520576.a] [A015445, A015445.P17561431580129353232.a]
+
 end A374749
 
 /-! ## A374749.P9126795584612520576
@@ -3234,6 +3241,10 @@ namespace A374749
 /-- `∑[a(n-1)+9*a(n-2)]` -/
 def P14663074317587045148.Spec : Prop :=
   ∀ n, (P14663074317587045148.a n : ℤ) = A374749 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14663074317587045148.correct : P14663074317587045148.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A374749] [A374749.P14663074317587045148.f1, A374749.P14663074317587045148.a, A374749.P9126795584612520576.a] [A015445, A015445.P17561431580129353232.a]
 
 end A374749
 

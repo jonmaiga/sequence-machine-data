@@ -17,11 +17,12 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C031
 import Seq.B000.C034
@@ -29,7 +30,6 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
@@ -44,7 +44,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -102,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1022,6 +1023,10 @@ namespace A369529
 /-- `gcd(∑{digits}[n+1, #], A007954(n+1))` -/
 def P17293868116174348615.Spec : Prop :=
   ∀ n, (P17293868116174348615.a n : ℤ) = A369529 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17293868116174348615.correct : P17293868116174348615.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A369529] [A369529.P17293868116174348615.f1, A369529.P17293868116174348615.a, A369529.P1505549937624039629.a] [A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a, A007954, A007954.P17322577641810457605.a, A187844, A187844.P2226367484960758357.f1, A187844.P2226367484960758357.a]
 
 end A369529
 

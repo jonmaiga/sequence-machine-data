@@ -87,6 +87,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4086,6 +4087,10 @@ namespace A382097
 /-- `2*A110833(1+n)-1` -/
 def P17593094299931130895.Spec : Prop :=
   ∀ n, P17593094299931130895.a n = A382097 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17593094299931130895.correct : P17593094299931130895.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A382097] [A382097.P17593094299931130895.a, A382097.P6504080317338827745.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A110833, A110833.P2318291333998140493.a]
 
 end A382097
 

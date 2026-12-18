@@ -14,24 +14,24 @@ import Seq.B000.C014
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
-import Seq.B000.C035
+import Seq.B000.C034
 import Seq.B000.C048
 import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C008
 import Seq.B001.C012
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -886,7 +886,7 @@ end A396044.P2454301277121835081
 /-!
 # A396045: a(n) = T(n, 2*n), where T(n, m) is the forward-difference table of the Catalan numbers.
 
-The programs for A396045, the canonical program `A396045.P14652935241505845905` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396045 has offset 0).
+The programs for A396045, the canonical program `A396045.P14652935241505845905` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396045 has offset 0).
 
 The definition of A396045 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -895,7 +895,7 @@ The definition of A396045 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*A000108(2*n+#)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A396045
@@ -1001,7 +1001,7 @@ end A396045
 /-!
 # A396046: Numbers not of the form Sum_{k=1..m} floor(m/k^3).
 
-The programs for A396046, the canonical program `A396046.P971276664437156168` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396046 has offset 1).
+The programs for A396046, the canonical program `A396046.P971276664437156168` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396046 has offset 1).
 
 The definition of A396046 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2002 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1010,7 +1010,7 @@ The definition of A396046 is `conjectured`: the Lean definition is a formula tha
 
 `comp[A013937(n)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A396046
@@ -1180,7 +1180,7 @@ end A396055.P1916225956851102762
 /-!
 # A396056: Numbers not of the form Sum_{k=1..m} floor(m/k^4).
 
-The programs for A396056, the canonical program `A396056.P16157198757344682305` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396056 has offset 1).
+The programs for A396056, the canonical program `A396056.P16157198757344682305` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396056 has offset 1).
 
 The definition of A396056 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 818 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1189,7 +1189,7 @@ The definition of A396056 is `conjectured`: the Lean definition is a formula tha
 
 `comp[A013938(n+1)-1]+1`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A396056

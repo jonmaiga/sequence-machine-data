@@ -13,17 +13,16 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
@@ -90,6 +89,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1125,6 +1125,10 @@ namespace A120112
 /-- `1-ceil(2*n*∏{p}[n+1, #/(2*n)])` -/
 def P18140729832215533105.Spec : Prop :=
   ∀ n, P18140729832215533105.a n = A120112 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18140729832215533105.correct : P18140729832215533105.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A120112] [A120112.P18140729832215533105.f1, A120112.P18140729832215533105.a, A120112.P9508476400490244209.a] [A020500, A020500.P12751166166803317150.f1, A020500.P12751166166803317150.a]
 
 end A120112
 

@@ -28,6 +28,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B002.C000
@@ -39,6 +40,7 @@ import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B003.C005
 import Seq.B004.C000
+import Seq.B004.C002
 import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
@@ -73,6 +75,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -769,6 +772,10 @@ namespace A351113
 /-- `A000203(1+n)-A386592(n+1)` -/
 def P16233678205374442002.Spec : Prop :=
   ∀ n, P16233678205374442002.a n = A351113 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16233678205374442002.correct : P16233678205374442002.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A351113] [A351113.P16233678205374442002.a, A351113.P14871538275720612314.f1, A351113.P14871538275720612314.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A351114, A351114.P13024542866936842174.a, A386592, A386592.P13459167421288589562.a, A063524, A063524.P5631347671191003537.a, A289412, A289412.P16736095440430260150.a, A000007, A000007.P6599383543502402472.a, A009223, A009223.P16138447125390320102.a, A062354, A062354.P12090896162141185075.a, A000010, A000010.P4673923239450215316.a]
 
 end A351113
 
@@ -5283,6 +5290,10 @@ namespace A351193
 /-- `∑{p}[n+1, -(#*A000583(#))]/(1-4/2)` -/
 def P240823673541782906.Spec : Prop :=
   ∀ n, P240823673541782906.a n = (A351193 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P240823673541782906.correct : P240823673541782906.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A351193] [A351193.P240823673541782906.f1, A351193.P240823673541782906.a, A351193.P14771539255542503456.f1, A351193.P14771539255542503456.a] [A000583, A000583.P14547500281748394449.a]
 
 end A351193
 

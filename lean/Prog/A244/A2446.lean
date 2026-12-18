@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -15,13 +16,14 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C037
@@ -94,6 +96,11 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A244602: First repdigit number with n digits occurring in the decimal expansion of e, starting after the decimal point.
@@ -3103,6 +3110,10 @@ namespace A244650
 /-- `∑[A124733(A000217(n+2)+3)]` -/
 def P6639957177623052036.Spec : Prop :=
   ∀ n, P6639957177623052036.a n = A244650 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6639957177623052036.correct : P6639957177623052036.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A244650] [A244650.P6639957177623052036.f1, A244650.P6639957177623052036.a, A244650.P16558915796779950750.f1, A244650.P16558915796779950750.a] [A000217, A000217.P10269402890581615239.a, A124733, A124733.P1196958410501390871.a, A110165, A110165.P15324168160387845595.a, A061885, A061885.P4567764245783084005.a, A272866, A272866.P2713885618698112178.a, A026374, A026374.P4122248889901522528.a, A057944, A057944.P16851463738746886639.a, A161983, A161983.P7486085872780093251.a]
 
 end A244650
 

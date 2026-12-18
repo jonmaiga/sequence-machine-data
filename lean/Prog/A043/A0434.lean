@@ -1,4 +1,5 @@
 import SequenceMachineLib.Basic
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -9,6 +10,7 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C018
 import Seq.B000.C019
@@ -81,6 +83,11 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A043401: Numbers whose base-7 representation contains exactly one 2.
@@ -2758,6 +2765,10 @@ namespace A043433
 def P14586850899335945950.Spec : Prop :=
   ∀ n, (P14586850899335945950.a n : ℤ) = A043433 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14586850899335945950.correct : P14586850899335945950.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A043433] [A043433.P14586850899335945950.f1, A043433.P14586850899335945950.f2, A043433.P14586850899335945950.a, A043433.P9795498793324602999.f1, A043433.P9795498793324602999.f3, A043433.P9795498793324602999.f4, A043433.P9795498793324602999.f2, A043433.P9795498793324602999.a] [A007094, A007094.P10071338308652589409.f1, A007094.P10071338308652589409.f2, A007094.P10071338308652589409.a, A102681, A102681.P12754123710607123299.f1, A102681.P12754123710607123299.a, A316864, A316864.P10157610930155290787.f1, A316864.P10157610930155290787.a]
+
 end A043433
 
 /-! ## A043433.P16635591369759059795
@@ -4002,7 +4013,7 @@ end A043447.P11607918498897676795
 /-!
 # A043449: Numbers having one 7 in base 8.
 
-The programs for A043449, the canonical program `A043449.P12380842579223967355` is in `Seq.B004.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043449 has offset 1).
+The programs for A043449, the canonical program `A043449.P12380842579223967355` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A043449 has offset 1).
 
 The definition of A043449 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3243 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4011,7 +4022,7 @@ The definition of A043449 is `conjectured`: the Lean definition is a formula tha
 
 `eq[7, A053585(A338881(n))]`
 
-The canonical program, it is in `Seq.B004.C000`.
+The canonical program, it is in `Seq.B003.C000`.
 -/
 
 namespace A043449

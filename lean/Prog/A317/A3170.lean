@@ -12,20 +12,20 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C034
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
@@ -37,8 +37,9 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -90,6 +91,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5810,6 +5812,10 @@ namespace A317094
 def P10648996431465729299.Spec : Prop :=
   ∀ n, P10648996431465729299.a n = A317094 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10648996431465729299.correct : P10648996431465729299.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A317094] [A317094.P10648996431465729299.f1, A317094.P10648996431465729299.a, A317094.P14704194393009013937.a] [A000290, A000290.P12206242496348924484.a, A002720, A002720.P9188981106848597072.a, A005408, A005408.P17437947328870227736.a, A000262, A000262.P5795723230427946542.a]
+
 end A317094
 
 /-! ## A317094.P3691382458890874859
@@ -5835,6 +5841,10 @@ namespace A317094
 /-- `A002720(n)+Δ[A000330(n)]` -/
 def P3691382458890874859.Spec : Prop :=
   ∀ n, P3691382458890874859.a n = A317094 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3691382458890874859.correct : P3691382458890874859.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A317094] [A317094.P3691382458890874859.f1, A317094.P3691382458890874859.a, A317094.P14704194393009013937.a] [A000290, A000290.P12206242496348924484.a, A000330, A000330.P6574240937923917945.a, A002720, A002720.P9188981106848597072.a, A000262, A000262.P5795723230427946542.a]
 
 end A317094
 

@@ -10,11 +10,11 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -22,7 +22,6 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -105,6 +104,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4757,6 +4758,10 @@ namespace A368923
 def P17124959769224938839.Spec : Prop :=
   ∀ n, P17124959769224938839.a n = A368923 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17124959769224938839.correct : P17124959769224938839.Spec := by
+  sequence_tactic Tactics.keepers_merged [A368923] [A368923.P17124959769224938839.f1, A368923.P17124959769224938839.a, A368923.P5413835815451681948.a] []
+
 end A368923
 
 /-!
@@ -7175,6 +7180,10 @@ namespace A368956
 def P2000512135324123003.Spec : Prop :=
   ∀ n, P2000512135324123003.a n = A368956 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2000512135324123003.correct : P2000512135324123003.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A368956] [A368956.P2000512135324123003.f1, A368956.P2000512135324123003.a, A368956.P10050442384758841331.a] [A001047, A001047.P13659031121335709313.a]
+
 end A368956
 
 /-! ## A368956.P12857444432419704425
@@ -7220,6 +7229,10 @@ namespace A368956
 /-- `2*(A134063(n+1)-2)` -/
 def P4050048341619854480.Spec : Prop :=
   ∀ n, P4050048341619854480.a n = A368956 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4050048341619854480.correct : P4050048341619854480.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A368956] [A368956.P4050048341619854480.a, A368956.P10050442384758841331.a] [A134063, A134063.P4682340820159510411.a]
 
 end A368956
 

@@ -14,23 +14,22 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
-import Seq.B000.C017
+import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C034
-import Seq.B000.C038
+import Seq.B000.C037
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -43,6 +42,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C005
@@ -87,6 +87,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4981,6 +4983,10 @@ namespace A207597
 def P12755620423778296024.Spec : Prop :=
   ∀ n, (P12755620423778296024.a n : ℤ) = A207597 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12755620423778296024.correct : P12755620423778296024.Spec := by
+  sequence_tactic Tactics.keepers_merged [A207597] [A207597.P12755620423778296024.f1, A207597.P12755620423778296024.a, A207597.P13161555835748737737.a] []
+
 end A207597
 
 /-! ## A207597.P18126873182625108654
@@ -5052,6 +5058,10 @@ namespace A207597
 /-- `∑[a(n-1)+10]^2` -/
 def P6481298134591172272.Spec : Prop :=
   ∀ n, (P6481298134591172272.a n : ℤ) = A207597 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P6481298134591172272.correct : P6481298134591172272.Spec := by
+  sequence_tactic Tactics.keepers_merged [A207597] [A207597.P6481298134591172272.f1, A207597.P6481298134591172272.a, A207597.P13161555835748737737.a] []
 
 end A207597
 
@@ -5168,6 +5178,10 @@ namespace A207597
 def P9095503315192174741.Spec : Prop :=
   ∀ n, P9095503315192174741.a n = A207597 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9095503315192174741.correct : P9095503315192174741.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A207597] [A207597.P9095503315192174741.a, A207597.P13161555835748737737.a] [A062938, A062938.P5210963884579662397.a]
+
 end A207597
 
 /-! ## A207597.P2916510354569988932
@@ -5271,6 +5285,10 @@ namespace A207598
 def P4325583708277193672.Spec : Prop :=
   ∀ n, P4325583708277193672.a n = A207598 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4325583708277193672.correct : P4325583708277193672.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A207598] [A207598.P4325583708277193672.a, A207598.P4866717690251908741.a] [A207449, A207449.P658974316993984427.a]
+
 end A207598
 
 /-! ## A207598.P4866717690251908741
@@ -5313,6 +5331,10 @@ namespace A207598
 def P13783132043162338043.Spec : Prop :=
   ∀ n, P13783132043162338043.a n = A207598 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13783132043162338043.correct : P13783132043162338043.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A207598] [A207598.P13783132043162338043.a, A207598.P4866717690251908741.a] [A017569, A017569.P14340039372117997380.a, A081437, A081437.P14818767288704405254.a, A207449, A207449.P658974316993984427.a]
+
 end A207598
 
 /-! ## A207598.P8319698183588685561
@@ -5335,6 +5357,10 @@ namespace A207598
 /-- `40*A016777(n)*A081437(n)` -/
 def P8319698183588685561.Spec : Prop :=
   ∀ n, P8319698183588685561.a n = A207598 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8319698183588685561.correct : P8319698183588685561.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A207598] [A207598.P8319698183588685561.a, A207598.P4866717690251908741.a] [A016777, A016777.P9931792138852554157.a, A081437, A081437.P14818767288704405254.a, A207449, A207449.P658974316993984427.a]
 
 end A207598
 

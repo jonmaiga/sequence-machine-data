@@ -20,13 +20,12 @@ import Seq.B000.C023
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C038
+import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C047
+import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C003
@@ -82,6 +81,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1717,6 +1718,10 @@ namespace A208841
 def P4068272477124450884.Spec : Prop :=
   ∀ n, P4068272477124450884.a n = A208841 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P4068272477124450884.correct : P4068272477124450884.Spec := by
+  sequence_tactic Tactics.keepers_merged [A208841] [A208841.P4068272477124450884.f1, A208841.P4068272477124450884.a, A208841.P1912678388067617975.a] []
+
 end A208841
 
 /-! ## A208841.P4465642530293986091
@@ -1845,6 +1850,10 @@ namespace A208842
 /-- `Δ[ogf(14/(1-2x-12x^2+11x^3))]` -/
 def P15613798083285274539.Spec : Prop :=
   ∀ n, P15613798083285274539.a n = A208842 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15613798083285274539.correct : P15613798083285274539.Spec := by
+  sequence_tactic Tactics.keepers_merged [A208842] [A208842.P15613798083285274539.f1, A208842.P15613798083285274539.a, A208842.P15916203501777869877.a] []
 
 end A208842
 
@@ -5104,6 +5113,10 @@ namespace A208890
 /-- `sqrt(A002894(n))*A004981(n)` -/
 def P8168637626087040519.Spec : Prop :=
   ∀ n, P8168637626087040519.a n = (A208890 n : ℝ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8168637626087040519.correct : P8168637626087040519.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A208890] [A208890.P8168637626087040519.a, A208890.P15905558347705889732.a] [A000984, A000984.P7946844122574426130.a, A002894, A002894.P13776530332623719589.a, A004981, A004981.P3495203524727652138.a]
 
 end A208890
 

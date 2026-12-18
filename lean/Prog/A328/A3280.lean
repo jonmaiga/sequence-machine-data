@@ -6,7 +6,7 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
-import Seq.B000.C008
+import Seq.B000.C007
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -28,7 +28,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
@@ -36,7 +36,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B001.C000
@@ -48,6 +48,7 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
@@ -105,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2782,6 +2784,10 @@ namespace A328034
 /-- `3*(n+1)-2^floor(log2(3*(n+1)))` -/
 def P1986232800270998787.Spec : Prop :=
   ∀ n, P1986232800270998787.a n = A328034 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1986232800270998787.correct : P1986232800270998787.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A328034] [A328034.P1986232800270998787.a, A328034.P17115087386491974071.a] [A053645, A053645.P13234994043849603743.a]
 
 end A328034
 
@@ -6182,6 +6188,10 @@ namespace A328078
 /-- `A328079(n-1)+a(n-1)` -/
 def P18289755588250208263.Spec : Prop :=
   ∀ n, P18289755588250208263.a n = A328078 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18289755588250208263.correct : P18289755588250208263.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A328078] [A328078.P18289755588250208263.a, A328078.P11042232679107505894.a] [A328079, A328079.P9017768457743944213.f1, A328079.P9017768457743944213.a]
 
 end A328078
 

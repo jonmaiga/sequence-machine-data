@@ -7,7 +7,7 @@ import Seq.B000.C003
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
+import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -20,6 +20,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
@@ -37,11 +38,12 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C003
@@ -95,6 +97,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1651,7 +1655,7 @@ end A356717
 /-!
 # A356718: T(n,k) is the total number of prime factors, counted with multiplicity, of k!*(n-k)!, for 0 <= k <= n. Triangle read by rows.
 
-The programs for A356718, the canonical program `A356718.P16571254407735215926` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356718 has offset 0).
+The programs for A356718, the canonical program `A356718.P16571254407735215926` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356718 has offset 0).
 
 The definition of A356718 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1660,7 +1664,7 @@ The definition of A356718 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A001222(col(n)!*(row(n)-col(n))!)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356718
@@ -2518,6 +2522,10 @@ namespace A356728
 def P9641123238668772449.Spec : Prop :=
   ∀ n, P9641123238668772449.a n = A356728 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P9641123238668772449.correct : P9641123238668772449.Spec := by
+  sequence_tactic Tactics.keepers_merged [A356728] [A356728.P9641123238668772449.f2, A356728.P9641123238668772449.f1, A356728.P9641123238668772449.a, A356728.P11203820675646910882.a] []
+
 end A356728
 
 /-! ## A356728.P12191782459870295816
@@ -2593,6 +2601,10 @@ namespace A356728
 def P11027813227968793408.Spec : Prop :=
   ∀ n, P11027813227968793408.a n = A356728 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P11027813227968793408.correct : P11027813227968793408.Spec := by
+  sequence_tactic Tactics.keepers_merged [A356728] [A356728.P11027813227968793408.f2, A356728.P11027813227968793408.f1, A356728.P11027813227968793408.a, A356728.P11203820675646910882.a] []
+
 end A356728
 
 /-! ## A356728.P1707856789005345367
@@ -2621,6 +2633,10 @@ namespace A356728
 /-- `∑[∑[a(n-1)-(2-a(n-1))]]` -/
 def P1707856789005345367.Spec : Prop :=
   ∀ n, P1707856789005345367.a n = A356728 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P1707856789005345367.correct : P1707856789005345367.Spec := by
+  sequence_tactic Tactics.keepers_merged [A356728] [A356728.P1707856789005345367.f2, A356728.P1707856789005345367.f1, A356728.P1707856789005345367.a, A356728.P11203820675646910882.a] []
 
 end A356728
 
@@ -4447,6 +4463,10 @@ namespace A356749
 def P16309926220813349122.Spec : Prop :=
   ∀ n, P16309926220813349122.a n = A356749 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16309926220813349122.correct : P16309926220813349122.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A356749] [A356749.P16309926220813349122.a, A356749.P7001661797573302836.a] [A035614, A035614.P10309424226365457496.a, A083368, A083368.P5965228121584232260.a, A361989, A361989.P2689510740431827614.a, A035612, A035612.P10790304675127339633.a, A130312, A130312.P4153789337100935269.a, A194029, A194029.P3923932250120237143.a, A000045, A000045.P11838749114346432762.a, A022340, A022340.P3334581410869230776.a, A066628, A066628.P4571683134443220888.f1, A066628.P4571683134443220888.a, A072649, A072649.P9617326913925617377.a, A003714, A003714.P565032106299634425.a, A003849, A003849.P15070805603138295355.a, A022342, A022342.P1190268710273068250.a, A108852, A108852.P5937880573768577985.f1, A108852.P5937880573768577985.a]
+
 end A356749
 
 /-! ## A356749.P5564374329883645724
@@ -6036,7 +6056,7 @@ end A356760
 /-!
 # A356761: a(n) = L(2*L(n)) + L(2*L(n+1)), where L(n) is the n-th Lucas number (A000032).
 
-The programs for A356761, the canonical program `A356761.P11169387101489840448` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356761 has offset 0).
+The programs for A356761, the canonical program `A356761.P11169387101489840448` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356761 has offset 0).
 
 The definition of A356761 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6045,7 +6065,7 @@ The definition of A356761 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000032(2*A000032(n))+A000032(2*A000032(n+1))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356761

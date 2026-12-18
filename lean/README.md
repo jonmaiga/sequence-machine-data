@@ -33,7 +33,7 @@ Every sequence has a page that explains its code, e.g. [A000217 in Lean](https:/
 | `Seq/` | the definitions, in the order in which they use each other. `Seq/Opaque` has the undefined sequences |
 | `Prog/` | the programs, their `Spec`s and the proofs found by tactics. `Prog/A000/A0002.lean` has A000200 to A000299 |
 | `Proof/` | the hand-written proofs: anchors, proofs of `Spec`s, facts about sequences and shared lemmas |
-| `Tactics/` | the proof tactics that the release tries on the open `Spec`s |
+| `Tactics/` | the proof tactics that the release tries on the open `Spec`s. A proof `sequence_tactic Tactics.<name> ...` runs the script `<name>.tactic` for its claim |
 | `SequenceMachineLib/` | the operations of the formulas that Mathlib does not have, e.g. recursions and rounding |
 | `provenance/` | the provenance and the programs of each sequence, the open ones with a `?`. The first line of a file explains it |
 | `statistics.tsv` | the number of sequences, programs and proofs by kind |

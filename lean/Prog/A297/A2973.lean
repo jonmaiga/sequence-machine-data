@@ -7,19 +7,20 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C019
+import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -79,6 +80,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4025,6 +4027,10 @@ namespace A297381
 def P12915039849366739370.Spec : Prop :=
   ∀ n, P12915039849366739370.a n = A297381 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12915039849366739370.correct : P12915039849366739370.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A297381] [A297381.P12915039849366739370.a, A297381.P12976311845768696802.f1, A297381.P12976311845768696802.a] [A349431, A349431.P2521683173006061280.a]
+
 end A297381
 
 /-! ## A297381.P8484407989824994297
@@ -4724,7 +4730,7 @@ end A297382
 /-!
 # A297384: Number of Eulerian cycles in the n-antiprism graph.
 
-The programs for A297384, the canonical program `A297384.P12971683271013436262` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A297384 has offset 1).
+The programs for A297384, the canonical program `A297384.P10446228101252758987` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A297384 has offset 1).
 
 The definition of A297384 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4732,17 +4738,9 @@ The definition of A297384 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A297384.P10446228101252758987
 
 `ogf((4-8x-8x^2)/(1-13x+48x^2-52x^3+16x^4))`
+
+The canonical program, it is in `Seq.B000.C044`.
 -/
-
-namespace A297384.P10446228101252758987
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [4, -8, -8] [1, -13, 48, -52, 16] n
-
-end
-
-end A297384.P10446228101252758987
 
 namespace A297384
 
@@ -4750,20 +4748,36 @@ namespace A297384
 def P10446228101252758987.Spec : Prop :=
   ∀ n, P10446228101252758987.a n = A297384 (n + 1)
 
+theorem P10446228101252758987.correct : P10446228101252758987.Spec := by
+  intro n
+  simp only [A297384, Nat.add_sub_cancel]
+
 end A297384
 
 /-! ## A297384.P12971683271013436262
 
 `2^(n+1)*A003500(n+1)-2/3*(2+4^(n+1))`
-
-The canonical program, it is in `Seq.B001.C012`.
 -/
+
+namespace A297384.P12971683271013436262
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((2 ^ (n + 1) : ℤ) * A003500 (n + 1) : ℚ) - (2 : ℚ) / 3 * (2 + 4 ^ (n + 1) : ℚ)
+
+end
+
+end A297384.P12971683271013436262
 
 namespace A297384
 
 /-- `2^(n+1)*A003500(n+1)-2/3*(2+4^(n+1))` -/
 def P12971683271013436262.Spec : Prop :=
   ∀ n, P12971683271013436262.a n = (A297384 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12971683271013436262.correct : P12971683271013436262.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A297384] [A297384.P12971683271013436262.a, A297384.P10446228101252758987.a] [A003500, A003500.P8204487719202750174.a]
 
 end A297384
 

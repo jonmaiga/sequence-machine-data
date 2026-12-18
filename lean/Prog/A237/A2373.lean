@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -12,16 +13,18 @@ import Seq.B000.C016
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C032
-import Seq.B000.C034
+import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
@@ -34,6 +37,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -76,6 +80,11 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A237300: Number of (n+1)X(n+1) 0..2 arrays with the upper median of every 2X2 subblock equal.
@@ -2783,6 +2792,10 @@ namespace A237349
 /-- `∑[∏{d}[1+n, A000005(#)]]` -/
 def P16127181846294293691.Spec : Prop :=
   ∀ n, P16127181846294293691.a n = A237349 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16127181846294293691.correct : P16127181846294293691.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A237349] [A237349.P16127181846294293691.f2, A237349.P16127181846294293691.f1, A237349.P16127181846294293691.a, A237349.P11959194443899847122.f1, A237349.P11959194443899847122.a] [A000005, A000005.P16091521709108585461.a, A211776, A211776.P1441710934550568008.f1, A211776.P1441710934550568008.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A237349
 

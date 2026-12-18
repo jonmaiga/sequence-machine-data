@@ -22,14 +22,15 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -98,6 +99,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2963,6 +2965,10 @@ namespace A113128
 def P10497190547306107028.Spec : Prop :=
   ∀ n, P10497190547306107028.a n = A113128 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10497190547306107028.correct : P10497190547306107028.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A113128] [A113128.P10497190547306107028.a, A113128.P8538014037179517587.a] [A002260, A002260.P9170571874073898642.a, A025581, A025581.P16112744757063613497.a, A122431, A122431.P8686144339882083056.a]
+
 end A113128
 
 /-! ## A113128.P5888422551115917180
@@ -3541,6 +3547,10 @@ namespace A113142
 /-- `(A336705(n)-2)*A062157(n)` -/
 def P14929086156183231685.Spec : Prop :=
   ∀ n, P14929086156183231685.a n = A113142 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14929086156183231685.correct : P14929086156183231685.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A113142] [A113142.P14929086156183231685.a, A113142.P17034970943348861482.a] [A062157, A062157.P13834877263571195293.a, A336705, A336705.P9449591139332398669.a]
 
 end A113142
 
@@ -4839,6 +4849,10 @@ namespace A113166
 /-- `A113486(1+n)+A000045(n)` -/
 def P17745107083525454452.Spec : Prop :=
   ∀ n, P17745107083525454452.a n = A113166 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17745107083525454452.correct : P17745107083525454452.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A113166] [A113166.P17745107083525454452.a, A113166.P15203137074166211675.f1, A113166.P15203137074166211675.a] [A000010, A000010.P4673923239450215316.a, A000045, A000045.P11838749114346432762.a, A113486, A113486.P8546128254641026094.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A113166
 

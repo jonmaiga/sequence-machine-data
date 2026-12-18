@@ -5,6 +5,7 @@ import Seq.B000.C005
 import Seq.B000.C024
 import Seq.Opaque.C018
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -199,6 +200,10 @@ namespace A016633
 def P9915652166086759198.Spec : Prop :=
   ∀ n, P9915652166086759198.a n = (A016633 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9915652166086759198.correct : P9915652166086759198.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A016633] [A016633.P9915652166086759198.a, A016633.P13745256763483574386.a] [A139740, A139740.P17446501700137771525.a]
+
 end A016633
 
 /-! ## A016633.P6547488161586371271
@@ -221,6 +226,10 @@ namespace A016633
 /-- `A016197(n+1)+a(n-1)+a(n-1)` -/
 def P6547488161586371271.Spec : Prop :=
   ∀ n, P6547488161586371271.a n = A016633 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6547488161586371271.correct : P6547488161586371271.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A016633] [A016633.P6547488161586371271.a, A016633.P13745256763483574386.a] [A016197, A016197.P3762851250638389126.a]
 
 end A016633
 

@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -10,20 +11,18 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C013
+import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C053
 import Seq.B001.C000
@@ -87,6 +86,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A052000: Fibonacci(k) starting with digits of its index number k.
@@ -1015,6 +1019,10 @@ namespace A052005
 /-- `runs[floor(log2(A000045(n+1)))]` -/
 def P3208706096258461444.Spec : Prop :=
   ∀ n, (P3208706096258461444.a n : ℤ) = A052005 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3208706096258461444.correct : P3208706096258461444.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A052005] [A052005.P3208706096258461444.f1, A052005.P3208706096258461444.a, A052005.P16282294393093731712.f1, A052005.P16282294393093731712.a] [A000045, A000045.P11838749114346432762.a, A020909, A020909.P9971739814397576493.a]
 
 end A052005
 

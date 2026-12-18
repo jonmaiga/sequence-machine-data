@@ -46,7 +46,6 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -104,6 +103,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5088,6 +5088,10 @@ namespace A363974
 /-- `∑{d}[(n+1)/2^val(n+1, 2), A008805(#)]` -/
 def P17552620363558689967.Spec : Prop :=
   ∀ n, P17552620363558689967.a n = A363974 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17552620363558689967.correct : P17552620363558689967.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A363974] [A363974.P17552620363558689967.f1, A363974.P17552620363558689967.a, A363974.P1318836168123044624.f1, A363974.P1318836168123044624.a] [A000265, A000265.P16482698636471710744.a, A008805, A008805.P1560584299711762519.a]
 
 end A363974
 

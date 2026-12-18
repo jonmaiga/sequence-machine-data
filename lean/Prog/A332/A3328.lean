@@ -18,7 +18,6 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
@@ -34,6 +33,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -96,6 +96,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8821,6 +8823,10 @@ namespace A332884
 def P17070865512257303253.Spec : Prop :=
   ∀ n, P17070865512257303253.a n = A332884 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17070865512257303253.correct : P17070865512257303253.Spec := by
+  sequence_tactic Tactics.keepers_merged [A332884] [A332884.P17070865512257303253.f1, A332884.P17070865512257303253.a, A332884.P10942697147783267681.a] []
+
 end A332884
 
 /-! ## A332884.P13810925825470639255
@@ -8922,6 +8928,10 @@ namespace A332884
 def P7790199940828308966.Spec : Prop :=
   ∀ n, P7790199940828308966.a n = A332884 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7790199940828308966.correct : P7790199940828308966.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A332884] [A332884.P7790199940828308966.f1, A332884.P7790199940828308966.a, A332884.P10942697147783267681.a] [A004277, A004277.P16884561295845951342.a]
+
 end A332884
 
 /-! ## A332884.P1568537488709366075
@@ -9003,6 +9013,10 @@ namespace A332884
 /-- `∑[20-A028310(2*n)]` -/
 def P7652908140629849636.Spec : Prop :=
   ∀ n, P7652908140629849636.a n = A332884 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7652908140629849636.correct : P7652908140629849636.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A332884] [A332884.P7652908140629849636.f1, A332884.P7652908140629849636.a, A332884.P10942697147783267681.a] [A028310, A028310.P18130301328277559831.a]
 
 end A332884
 

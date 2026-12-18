@@ -15,12 +15,15 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
+import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -29,12 +32,12 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -45,7 +48,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -100,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -349,7 +352,7 @@ end A226802.P7797710849513370864
 /-!
 # A226804: Expansion of 1/((1-3x)(1-9x)(1-27x)(1-81x)).
 
-The programs for A226804, the canonical program `A226804.P4181519889275872936` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226804 has offset 0).
+The programs for A226804, the canonical program `A226804.P12221862574965291164` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A226804 has offset 0).
 
 The definition of A226804 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -357,9 +360,17 @@ The definition of A226804 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A226804.P4181519889275872936
 
 `3^n*(3^(n+1)-1)*(3^(n+2)-1)*(3^(n+3)-1)/416`
-
-The canonical program, it is in `Seq.B000.C037`.
 -/
+
+namespace A226804.P4181519889275872936
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((3 ^ n : ℤ) * ((3 ^ (n + 1) : ℤ) - 1) * ((3 ^ (n + 2) : ℤ) - 1) * ((3 ^ (n + 3) : ℤ) - 1) : ℚ) / 416
+
+end
+
+end A226804.P4181519889275872936
 
 namespace A226804
 
@@ -367,31 +378,28 @@ namespace A226804
 def P4181519889275872936.Spec : Prop :=
   ∀ n, P4181519889275872936.a n = (A226804 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4181519889275872936.correct : P4181519889275872936.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A226804] [A226804.P4181519889275872936.a, A226804.P12221862574965291164.f1, A226804.P12221862574965291164.a] [A227524, A227524.P6626248125694864595.a]
+
 end A226804
 
 /-! ## A226804.P12221862574965291164
 
 `3^n*∑[A227524(n)]`
+
+The canonical program, it is in `Seq.B001.C010`.
 -/
-
-namespace A226804.P12221862574965291164
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A227524 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (3 ^ n : ℤ) * (∑ j ∈ Finset.range (n + 1), f1 j)
-
-end
-
-end A226804.P12221862574965291164
 
 namespace A226804
 
 /-- `3^n*∑[A227524(n)]` -/
 def P12221862574965291164.Spec : Prop :=
   ∀ n, P12221862574965291164.a n = A226804 n
+
+theorem P12221862574965291164.correct : P12221862574965291164.Spec := by
+  intro n
+  simp only [A226804]
 
 end A226804
 
@@ -3468,6 +3476,10 @@ namespace A226843
 /-- `A000040(A040976(n+2))` -/
 def P5020590446181109442.Spec : Prop :=
   ∀ n, P5020590446181109442.a n = A226843 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5020590446181109442.correct : P5020590446181109442.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A226843] [A226843.P5020590446181109442.a, A226843.P13041054188376916294.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A040976, A040976.P11599754272797435513.a]
 
 end A226843
 

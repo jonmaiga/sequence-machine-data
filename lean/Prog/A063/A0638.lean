@@ -23,16 +23,14 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
+import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C043
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -44,6 +42,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -92,6 +91,8 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1387,6 +1388,10 @@ namespace A063823
 def P773999138711268093.Spec : Prop :=
   ∀ n, P773999138711268093.a n = A063823 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P773999138711268093.correct : P773999138711268093.Spec := by
+  sequence_tactic Tactics.keepers_merged [A063823] [A063823.P773999138711268093.a, A063823.P17099221139023686430.a] []
+
 end A063823
 
 /-! ## A063823.P6258198663068347666
@@ -2304,7 +2309,7 @@ end A063835.P12674985559873112367
 /-!
 # A063838: Numbers k such that mu(k) + mu(k+1) + mu(k+2) = 3.
 
-The programs for A063838, the canonical program `A063838.P11837040950556454731` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063838 has offset 1).
+The programs for A063838, the canonical program `A063838.P11837040950556454731` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063838 has offset 1).
 
 The definition of A063838 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 752 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2421,7 +2426,7 @@ end A063838
 
 `eq[2, n-1-a(n-1)*A008683(n+2)]` with `a(0)=0`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A063838
@@ -5683,6 +5688,10 @@ namespace A063882
 def P4547531238964081031.Spec : Prop :=
   ∀ n, P4547531238964081031.a n = A063882 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4547531238964081031.correct : P4547531238964081031.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A063882] [A063882.P4547531238964081031.a, A063882.P3070067966620141214.a] [A136036, A136036.P4686225280415602955.a]
+
 end A063882
 
 /-! ## A063882.P18248859825535285856
@@ -6802,7 +6811,7 @@ end A063895.P10955054476724125739
 /-!
 # A063896: a(n) = 2^Fibonacci(n) - 1.
 
-The programs for A063896, the canonical program `A063896.P3317555825366484470` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063896 has offset 0).
+The programs for A063896, the canonical program `A063896.P3317555825366484470` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063896 has offset 0).
 
 The definition of A063896 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A063896.anchor (n : ℕ) : (A063896 n : ℚ) = (2 : ℚ) ^ (A000045 n : ℤ) - 1` in `Proof.A063.A063896`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6857,7 +6866,7 @@ end A063896
 
 `2^A000045(n)-1`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A063896
