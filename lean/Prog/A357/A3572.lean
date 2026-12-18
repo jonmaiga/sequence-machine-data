@@ -31,6 +31,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
@@ -106,6 +107,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -330,7 +332,7 @@ end A357209.P724658057857312183
 /-!
 # A357210: a(n) = Sum_{k=1..n} prime(k/gcd(n,k)).
 
-The programs for A357210, the canonical program `A357210.P16230417101924823243` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357210 has offset 1).
+The programs for A357210, the canonical program `A357210.P16230417101924823243` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357210 has offset 1).
 
 The definition of A357210 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, A000040((#+1)/gcd(n+1, #+1))]` (program `A357210.P16230417101924823243`, by `A357210.P16230417101924823243.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -365,7 +367,7 @@ end A357210
 
 `∑{#}[n, A000040((#+1)/gcd(n+1, #+1))]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357210
@@ -737,6 +739,10 @@ namespace A357213
 /-- `A004736(n+1)*A011782(A002262(n))` -/
 def P14614558870726982426.Spec : Prop :=
   ∀ n, P14614558870726982426.a n = A357213 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14614558870726982426.correct : P14614558870726982426.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A357213] [A357213.P14614558870726982426.a, A357213.P15462031759184962589.a] [A002262, A002262.P17823619022233514403.a, A004736, A004736.P10337537277358081527.a, A011782, A011782.P7461078519819856082.a, A232089, A232089.P13658100046472038826.a, A000217, A000217.P10269402890581615239.a, A002024, A002024.P11700297927830783882.a]
 
 end A357213
 
@@ -1298,7 +1304,7 @@ end A357214
 /-!
 # A357215: a(n) = number of nonempty subsets S of {1, 2, ..., n} that contain only primes.
 
-The programs for A357215, the canonical program `A357215.P13758064934684103236` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357215 has offset 1).
+The programs for A357215, the canonical program `A357215.P13758064934684103236` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357215 has offset 1).
 
 The definition of A357215 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1307,7 +1313,7 @@ The definition of A357215 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2^A000720(n+1)-1`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357215
@@ -3349,7 +3355,7 @@ end A357237.P9568392618099212904
 /-!
 # A357238: Inverse Moebius transform of tribonacci numbers (A000073).
 
-The programs for A357238, the canonical program `A357238.P1681123937721153411` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357238 has offset 1).
+The programs for A357238, the canonical program `A357238.P1681123937721153411` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357238 has offset 1).
 
 The definition of A357238 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3358,7 +3364,7 @@ The definition of A357238 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{d}[n+1, A000073(#)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357238
@@ -3477,7 +3483,7 @@ end A357238
 /-!
 # A357239: Inverse Moebius transform of tetranacci number (A000078).
 
-The programs for A357239, the canonical program `A357239.P6265313027198735255` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357239 has offset 1).
+The programs for A357239, the canonical program `A357239.P6265313027198735255` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357239 has offset 1).
 
 The definition of A357239 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3486,7 +3492,7 @@ The definition of A357239 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{d}[n+1, A000078(#)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357239
@@ -6316,6 +6322,10 @@ namespace A357282
 def P14099949559491080757.Spec : Prop :=
   ∀ n, P14099949559491080757.a n = A357282 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14099949559491080757.correct : P14099949559491080757.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A357282] [A357282.P14099949559491080757.a, A357282.P6009955975916913852.a] [A014844, A014844.P9751159147757894953.a, A084172, A084172.P9800446366735436527.a]
+
 end A357282
 
 /-!
@@ -6464,6 +6474,10 @@ namespace A357283
 def P11907909257907909759.Spec : Prop :=
   ∀ n, P11907909257907909759.a n = A357283 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11907909257907909759.correct : P11907909257907909759.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A357283] [A357283.P11907909257907909759.a, A357283.P12959766481639502027.a] [A063757, A063757.P10025757676693359246.a, A100314, A100314.P9525572227045906692.a]
+
 end A357283
 
 /-! ## A357283.P6936739735750230523
@@ -6565,6 +6579,10 @@ namespace A357283
 def P10875498107049025264.Spec : Prop :=
   ∀ n, P10875498107049025264.a n = A357283 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10875498107049025264.correct : P10875498107049025264.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A357283] [A357283.P10875498107049025264.a, A357283.P12959766481639502027.a] [A000225, A000225.P6535533121115206393.a, A247619, A247619.P7380383791181226722.a, A247905, A247905.P5380540676079125116.a, A027383, A027383.P10469167402787846246.a]
+
 end A357283
 
 /-! ## A357283.P14991279728082833532
@@ -6662,6 +6680,10 @@ namespace A357283
 /-- `∑[A027556(n)]-A027556(n)` -/
 def P4365984132203269408.Spec : Prop :=
   ∀ n, P4365984132203269408.a n = A357283 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4365984132203269408.correct : P4365984132203269408.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A357283] [A357283.P4365984132203269408.f1, A357283.P4365984132203269408.a, A357283.P12959766481639502027.a] [A027556, A027556.P13941062591336109548.a, A027383, A027383.P10469167402787846246.a]
 
 end A357283
 

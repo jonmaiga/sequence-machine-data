@@ -31,6 +31,7 @@ import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -41,9 +42,11 @@ import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
+import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
+import Seq.B001.C008
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -98,6 +101,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4269,6 +4274,10 @@ namespace A384288
 def P5960826921347385251.Spec : Prop :=
   ∀ n, (P5960826921347385251.a n : ℤ) = A384288 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5960826921347385251.correct : P5960826921347385251.Spec := by
+  sequence_tactic Tactics.keepers_merged [A384288] [A384288.P5960826921347385251.f1, A384288.P5960826921347385251.a, A384288.P14524936850200947228.a] []
+
 end A384288
 
 /-! ## A384288.P7627270087292737869
@@ -4325,6 +4334,10 @@ namespace A384288
 def P4806015075533009261.Spec : Prop :=
   ∀ n, P4806015075533009261.a n = A384288 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4806015075533009261.correct : P4806015075533009261.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A384288] [A384288.P4806015075533009261.f1, A384288.P4806015075533009261.a, A384288.P14524936850200947228.a] [A061804, A061804.P16305426185761710400.a]
+
 end A384288
 
 /-! ## A384288.P7826855519981327363
@@ -4350,6 +4363,10 @@ namespace A384288
 /-- `∑[4*A061317(n)]` -/
 def P7826855519981327363.Spec : Prop :=
   ∀ n, P7826855519981327363.a n = A384288 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7826855519981327363.correct : P7826855519981327363.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A384288] [A384288.P7826855519981327363.f1, A384288.P7826855519981327363.a, A384288.P14524936850200947228.a] [A061317, A061317.P8488168899613189018.a]
 
 end A384288
 

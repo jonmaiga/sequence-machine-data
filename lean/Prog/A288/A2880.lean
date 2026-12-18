@@ -92,6 +92,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2252,7 +2254,7 @@ end A288020
 /-!
 # A288021: Prime p1 of consecutive primes p1, p2, where p2 - p1 = 4, and p1, p2 are in different decades.
 
-The programs for A288021, the canonical program `A288021.P12489024142868757379` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288021 has offset 1).
+The programs for A288021, the canonical program `A288021.P12489024142868757379` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288021 has offset 1).
 
 The definition of A288021 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2313,7 +2315,7 @@ end A288021
 
 `p?[A045428(n+1)-4]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288021
@@ -4363,6 +4365,10 @@ namespace A288038
 def P2007602327407855915.Spec : Prop :=
   ∀ n, P2007602327407855915.a n = A288038 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P2007602327407855915.correct : P2007602327407855915.Spec := by
+  sequence_tactic Tactics.keepers_merged [A288038] [A288038.P2007602327407855915.f1, A288038.P2007602327407855915.a, A288038.P16181383783703015949.a] []
+
 end A288038
 
 /-! ## A288038.P9429028849261847932
@@ -4629,6 +4635,10 @@ namespace A288038
 /-- `(A048479(n+1)-A087323(n+1))/2` -/
 def P4824871842573496083.Spec : Prop :=
   ∀ n, P4824871842573496083.a n = (A288038 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4824871842573496083.correct : P4824871842573496083.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A288038] [A288038.P4824871842573496083.a, A288038.P16181383783703015949.a] [A048479, A048479.P1911745015479396287.a, A087323, A087323.P14968093904984587548.a]
 
 end A288038
 

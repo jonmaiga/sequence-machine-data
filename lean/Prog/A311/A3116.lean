@@ -23,7 +23,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C025
+import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
@@ -42,7 +42,7 @@ import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
-import Seq.B000.C051
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -105,6 +105,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -194,7 +195,7 @@ end A311600.P4100283531660814608
 /-!
 # A311601: Coordination sequence Gal.6.230.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A311601, the canonical program `A311601.P11258940366750771835` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A311601 has offset 0).
+The programs for A311601, the canonical program `A311601.P11258940366750771835` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A311601 has offset 0).
 
 The definition of A311601 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -203,7 +204,7 @@ The definition of A311601 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+2x+2x^2+2x^3+4x^4+4x^6+2x^7+2x^8+2x^9+x^10)/(1-2x+2x^2-2x^3+2x^4-2x^5+2x^6-2x^7+2x^8-2x^9+x^10))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A311601
@@ -3208,6 +3209,10 @@ namespace A311626
 def P9989166286283292441.Spec : Prop :=
   ∀ n, P9989166286283292441.a n = A311626 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9989166286283292441.correct : P9989166286283292441.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A311626] [A311626.P9989166286283292441.a, A311626.P4232212837314164961.a] [A005843, A005843.P3167286115683555970.a, A008574, A008574.P1300280032690682112.a, A311523, A311523.P10353843342915218177.a, A008592, A008592.P4981059802862696142.a, A315743, A315743.P14010390675010090140.f1, A315743.P14010390675010090140.a, A011864, A011864.P3547417513882699266.a, A315695, A315695.P671725202491789356.a, A311889, A311889.P1219721333135851208.a, A313722, A313722.P17589787555355658090.f1, A313722.P17589787555355658090.a]
+
 end A311626
 
 /-! ## A311626.P7389294304275284264
@@ -6160,7 +6165,7 @@ end A311665.P12808532998142556052
 /-!
 # A311666: Coordination sequence Gal.4.108.1 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A311666, the canonical program `A311666.P12618906243585303923` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A311666 has offset 0).
+The programs for A311666, the canonical program `A311666.P12618906243585303923` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A311666 has offset 0).
 
 The definition of A311666 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2561 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6169,7 +6174,7 @@ The definition of A311666 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+4x+8x^2+13x^3+14x^4+21x^5+27x^6+25x^7+26x^8+14x^9+13x^10+10x^11+3x^12+3x^13-2x^15)/(1-x^6-x^7+x^13))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A311666

@@ -106,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1652,6 +1653,10 @@ namespace A325225
 def P14443977259877716091.Spec : Prop :=
   ∀ n, P14443977259877716091.a n = A325225 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14443977259877716091.correct : P14443977259877716091.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325225] [A325225.P14443977259877716091.a, A325225.P11031710889816755494.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A061395, A061395.P8431317036300486107.a, A263297, A263297.P5892193695346266279.a, A029837, A029837.P1050578713049589.a, A087207, A087207.P11502774318173954539.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A055396, A055396.P17826085050628259744.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A049084, A049084.P10934933317972537770.a]
+
 end A325225
 
 /-! ## A325225.P12931789508562103044
@@ -1892,6 +1897,10 @@ namespace A325226
 def P1880884202936794617.Spec : Prop :=
   ∀ n, P1880884202936794617.a n = A325226 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1880884202936794617.correct : P1880884202936794617.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325226] [A325226.P1880884202936794617.f1, A325226.P1880884202936794617.a, A325226.P4472600260495826987.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A071178, A071178.P17375525505785378954.a, A006530, A006530.P7497384957521200611.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
+
 end A325226
 
 /-! ## A325226.P3062787060141484872
@@ -1983,6 +1992,10 @@ namespace A325226
 /-- `A001222(n+1)-val(n+1, A006530(2*(n+1)))` -/
 def P12814959535663161538.Spec : Prop :=
   ∀ n, P12814959535663161538.a n = A325226 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12814959535663161538.correct : P12814959535663161538.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325226] [A325226.P12814959535663161538.a, A325226.P4472600260495826987.a] [A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A006530, A006530.P7497384957521200611.a, A071178, A071178.P17375525505785378954.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
 
 end A325226
 
@@ -6199,7 +6212,7 @@ end A325259.P16497857046482227310
 /-!
 # A325260: Number of integer partitions of n whose omega-sequence covers an initial interval of positive integers.
 
-The programs for A325260, the canonical program `A325260.P13011178329351078032` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325260 has offset 0).
+The programs for A325260, the canonical program `A325260.P13011178329351078032` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325260 has offset 0).
 
 The definition of A325260 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 9997 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6254,7 +6267,7 @@ end A325260
 
 `A127002(n+4)+Δ[A267528(n+1)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325260
@@ -9350,7 +9363,7 @@ end A325298.P1158428299407705161
 /-!
 # A325299: a(n) = 9 * sigma(n).
 
-The programs for A325299, the canonical program `A325299.P10354057562905532224` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325299 has offset 1).
+The programs for A325299, the canonical program `A325299.P10354057562905532224` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325299 has offset 1).
 
 The definition of A325299 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `9*A000203(n+1)` (program `A325299.P10354057562905532224`, by `A325299.P10354057562905532224.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9389,7 +9402,7 @@ end A325299
 
 `9*A000203(n+1)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325299

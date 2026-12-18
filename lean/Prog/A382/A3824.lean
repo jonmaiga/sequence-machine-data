@@ -20,7 +20,7 @@ import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
@@ -101,6 +101,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -642,6 +643,10 @@ namespace A382409
 def P14990149634676860329.Spec : Prop :=
   ∀ n, P14990149634676860329.a n = A382409 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14990149634676860329.correct : P14990149634676860329.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A382409] [A382409.P14990149634676860329.a, A382409.P14744368662865210790.a] [A000032, A000032.P8352177345629330861.a]
+
 end A382409
 
 /-! ## A382409.P10869657754907248620
@@ -664,6 +669,10 @@ namespace A382409
 /-- `A382379(n)+A000032(n)` -/
 def P10869657754907248620.Spec : Prop :=
   ∀ n, P10869657754907248620.a n = A382409 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10869657754907248620.correct : P10869657754907248620.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A382409] [A382409.P10869657754907248620.a, A382409.P14744368662865210790.a] [A000032, A000032.P8352177345629330861.a, A382379, A382379.P10739304604407682157.a]
 
 end A382409
 
@@ -710,6 +719,10 @@ namespace A382409
 /-- `A001254(n)+A001254(n)-A000032(n)` -/
 def P9200363780433924686.Spec : Prop :=
   ∀ n, P9200363780433924686.a n = A382409 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9200363780433924686.correct : P9200363780433924686.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A382409] [A382409.P9200363780433924686.a, A382409.P14744368662865210790.a] [A000032, A000032.P8352177345629330861.a, A001254, A001254.P2744266004556785989.a]
 
 end A382409
 
@@ -1909,7 +1922,7 @@ end A382415
 /-!
 # A382416: Numbers with at least one zero in their base-6 representation.
 
-The programs for A382416, the canonical program `A382416.P17563004800430157031` is in `Seq.B003.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A382416 has offset 1).
+The programs for A382416, the canonical program `A382416.P17563004800430157031` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A382416 has offset 1).
 
 The definition of A382416 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1918,7 +1931,7 @@ The definition of A382416 is `conjectured`: the Lean definition is a formula tha
 
 `comp[A248910(1+n)]`
 
-The canonical program, it is in `Seq.B003.C006`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A382416

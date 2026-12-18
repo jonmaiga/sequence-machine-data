@@ -28,7 +28,6 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C043
@@ -102,6 +101,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -736,6 +737,10 @@ namespace A319512
 def P15341893105329830309.Spec : Prop :=
   ∀ n, P15341893105329830309.a n = A319512 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15341893105329830309.correct : P15341893105329830309.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A319512] [A319512.P15341893105329830309.a, A319512.P12714734316770768982.a] [A215143, A215143.P6465041324424134257.a, A215493, A215493.P3913813385355686854.a]
+
 end A319512
 
 /-! ## A319512.P17542265964289320942
@@ -762,6 +767,10 @@ namespace A319512
 def P17542265964289320942.Spec : Prop :=
   ∀ n, P17542265964289320942.a n = A319512 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17542265964289320942.correct : P17542265964289320942.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A319512] [A319512.P17542265964289320942.f1, A319512.P17542265964289320942.a, A319512.P12714734316770768982.a] [A215008, A215008.P15413971604075836098.a]
+
 end A319512
 
 /-! ## A319512.P4421100943750333639
@@ -784,6 +793,10 @@ namespace A319512
 /-- `2*A122068(n+1)-A215007(n)` -/
 def P4421100943750333639.Spec : Prop :=
   ∀ n, P4421100943750333639.a n = A319512 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4421100943750333639.correct : P4421100943750333639.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A319512] [A319512.P4421100943750333639.a, A319512.P12714734316770768982.a] [A122068, A122068.P6281034815194245229.a, A215007, A215007.P11283037352574402620.a]
 
 end A319512
 
@@ -808,6 +821,10 @@ namespace A319512
 def P3363095968593731194.Spec : Prop :=
   ∀ n, P3363095968593731194.a n = A319512 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3363095968593731194.correct : P3363095968593731194.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A319512] [A319512.P3363095968593731194.a, A319512.P12714734316770768982.a] [A215008, A215008.P15413971604075836098.a]
+
 end A319512
 
 /-! ## A319512.P14757073176938103420
@@ -830,6 +847,10 @@ namespace A319512
 /-- `A215007(n)+A217274(n)-A215008(n)` -/
 def P14757073176938103420.Spec : Prop :=
   ∀ n, P14757073176938103420.a n = A319512 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14757073176938103420.correct : P14757073176938103420.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A319512] [A319512.P14757073176938103420.a, A319512.P12714734316770768982.a] [A215007, A215007.P11283037352574402620.a, A215008, A215008.P15413971604075836098.a, A217274, A217274.P7064990857302689228.a]
 
 end A319512
 
@@ -859,6 +880,10 @@ namespace A319512
 /-- `Δ[Δ[A215493(n)]]-A215493(n+1)` -/
 def P16091943090449769089.Spec : Prop :=
   ∀ n, P16091943090449769089.a n = A319512 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16091943090449769089.correct : P16091943090449769089.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A319512] [A319512.P16091943090449769089.f2, A319512.P16091943090449769089.f1, A319512.P16091943090449769089.a, A319512.P12714734316770768982.a] [A215493, A215493.P3913813385355686854.a]
 
 end A319512
 
@@ -1915,6 +1940,10 @@ namespace A319527
 /-- `7/∑{d}[n+1, #]^-1` -/
 def P11394858805668056683.Spec : Prop :=
   ∀ n, P11394858805668056683.a n = (A319527 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11394858805668056683.correct : P11394858805668056683.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A319527] [A319527.P11394858805668056683.f1, A319527.P11394858805668056683.a, A319527.P18010082604810730284.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A319527
 
@@ -4453,6 +4482,10 @@ namespace A319556
 def P1971585425544545369.Spec : Prop :=
   ∀ n, P1971585425544545369.a n = (A319556 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P1971585425544545369.correct : P1971585425544545369.Spec := by
+  sequence_tactic Tactics.keepers_merged [A319556] [A319556.P1971585425544545369.a, A319556.P16977657756078503717.a] []
+
 end A319556
 
 /-! ## A319556.P5805645558019473722
@@ -4655,6 +4688,10 @@ namespace A319556
 def P9630303789401758639.Spec : Prop :=
   ∀ n, P9630303789401758639.a n = A319556 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P9630303789401758639.correct : P9630303789401758639.Spec := by
+  sequence_tactic Tactics.keepers_merged [A319556] [A319556.P9630303789401758639.f2, A319556.P9630303789401758639.f1, A319556.P9630303789401758639.a, A319556.P16977657756078503717.a] []
+
 end A319556
 
 /-! ## A319556.P9621781463739895712
@@ -4704,6 +4741,10 @@ namespace A319556
 def P15972284195117427165.Spec : Prop :=
   ∀ n, P15972284195117427165.a n = A319556 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15972284195117427165.correct : P15972284195117427165.Spec := by
+  sequence_tactic Tactics.keepers_merged [A319556] [A319556.P15972284195117427165.a, A319556.P16977657756078503717.a] []
+
 end A319556
 
 /-! ## A319556.P1484271850628296096
@@ -4726,6 +4767,10 @@ namespace A319556
 /-- `n-(a(n-1)-(-1)^n)` -/
 def P1484271850628296096.Spec : Prop :=
   ∀ n, P1484271850628296096.a n = A319556 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P1484271850628296096.correct : P1484271850628296096.Spec := by
+  sequence_tactic Tactics.keepers_merged [A319556] [A319556.P1484271850628296096.a, A319556.P16977657756078503717.a] []
 
 end A319556
 
@@ -4776,6 +4821,10 @@ namespace A319556
 def P9032688403997520294.Spec : Prop :=
   ∀ n, P9032688403997520294.a n = A319556 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P9032688403997520294.correct : P9032688403997520294.Spec := by
+  sequence_tactic Tactics.keepers_merged [A319556] [A319556.P9032688403997520294.f1, A319556.P9032688403997520294.a, A319556.P16977657756078503717.a] []
+
 end A319556
 
 /-! ## A319556.P12307816273080619466
@@ -4800,6 +4849,10 @@ namespace A319556
 /-- `floor(n-(a((n+1)%2)+a(n-1)))` -/
 def P12307816273080619466.Spec : Prop :=
   ∀ n, P12307816273080619466.a n = A319556 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12307816273080619466.correct : P12307816273080619466.Spec := by
+  sequence_tactic Tactics.keepers_merged [A319556] [A319556.P12307816273080619466.a, A319556.P16977657756078503717.a] []
 
 end A319556
 
@@ -6440,6 +6493,10 @@ namespace A319575
 def P12974333313927437791.Spec : Prop :=
   ∀ n, (P12974333313927437791.a n : ℤ) = A319575 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12974333313927437791.correct : P12974333313927437791.Spec := by
+  sequence_tactic Tactics.keepers_merged [A319575] [A319575.P12974333313927437791.a, A319575.P15823261250650836285.a] []
+
 end A319575
 
 /-! ## A319575.P3353084960521863099
@@ -6531,6 +6588,10 @@ namespace A319575
 /-- `A266395(n+1)+A005843(n)+A000332(n)` -/
 def P8719929298110013952.Spec : Prop :=
   ∀ n, P8719929298110013952.a n = A319575 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8719929298110013952.correct : P8719929298110013952.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A319575] [A319575.P8719929298110013952.a, A319575.P15823261250650836285.a] [A000332, A000332.P5946310388023661265.a, A005843, A005843.P3167286115683555970.a, A266395, A266395.P12467806828299645530.a]
 
 end A319575
 

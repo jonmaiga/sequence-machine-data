@@ -16,10 +16,10 @@ import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C029
+import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C036
-import Seq.B000.C038
+import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C045
@@ -31,6 +31,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
@@ -975,7 +976,7 @@ end A234615.P10078967179532030572
 /-!
 # A234617: Numbers of undirected cycles in the 2n-crossed prism graph.
 
-The programs for A234617, the canonical program `A234617.P14389326993764515837` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234617 has offset 1).
+The programs for A234617, the canonical program `A234617.P14389326993764515837` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234617 has offset 1).
 
 The definition of A234617 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -984,7 +985,7 @@ The definition of A234617 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2^n+4^(n+1)+(2^(n+2)-3)*(n+1)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234617

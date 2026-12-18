@@ -17,12 +17,13 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -92,6 +93,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1001,6 +1003,10 @@ namespace A297219
 def P16433347129103592786.Spec : Prop :=
   ∀ n, P16433347129103592786.a n = A297219 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16433347129103592786.correct : P16433347129103592786.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A297219] [A297219.P16433347129103592786.a, A297219.P14632594709769856912.a] [A003476, A003476.P2292513190132847327.a]
+
 end A297219
 
 /-! ## A297219.P591210135285778096
@@ -1023,6 +1029,10 @@ namespace A297219
 /-- `A203175(2*n+1)+A203175(2*n+3)` -/
 def P591210135285778096.Spec : Prop :=
   ∀ n, P591210135285778096.a n = A297219 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P591210135285778096.correct : P591210135285778096.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A297219] [A297219.P591210135285778096.a, A297219.P14632594709769856912.a] [A203175, A203175.P7939555074624790896.a]
 
 end A297219
 
@@ -7672,6 +7682,10 @@ namespace A297272
 /-- `lt[A182324(n), A010879(n)+n]` -/
 def P9055707574202257417.Spec : Prop :=
   ∀ n, (P9055707574202257417.a n : ℤ) = A297272 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9055707574202257417.correct : P9055707574202257417.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A297272] [A297272.P9055707574202257417.f1, A297272.P9055707574202257417.f2, A297272.P9055707574202257417.a, A297272.P14216999233893223508.f1, A297272.P14216999233893223508.f2, A297272.P14216999233893223508.a] [A000030, A000030.P4990867543733972260.a, A010879, A010879.P10561743211919002802.a, A182324, A182324.P68523715600839783.a]
 
 end A297272
 

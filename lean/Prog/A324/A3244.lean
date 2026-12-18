@@ -11,17 +11,16 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C013
+import Seq.B000.C012
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
-import Seq.B000.C023
+import Seq.B000.C022
 import Seq.B000.C024
-import Seq.B000.C027
+import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -33,7 +32,7 @@ import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C049
-import Seq.B000.C053
+import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -98,6 +97,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2027,7 +2027,7 @@ end A324444.P10568600227281278534
 /-!
 # A324445: Number of labeled cyclic chord diagrams with n chords such that the minimal chord length equals one.
 
-The programs for A324445, the canonical program `A324445.P6189098538037595142` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324445 has offset 1).
+The programs for A324445, the canonical program `A324445.P6189098538037595142` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324445 has offset 1).
 
 The definition of A324445 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2036,7 +2036,7 @@ The definition of A324445 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A001147(n+1)-A003436(n+1)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324445
@@ -4956,6 +4956,10 @@ namespace A324470
 def P897175030206423579.Spec : Prop :=
   ∀ n, P897175030206423579.a n = A324470 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P897175030206423579.correct : P897175030206423579.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A324470] [A324470.P897175030206423579.f1, A324470.P897175030206423579.a, A324470.P11516600818281016258.f1, A324470.P11516600818281016258.a] [A092782, A092782.P12994304615251165252.a, A317198, A317198.P16178072195932306559.a, A317193, A317193.P18004838650772544633.a, A057078, A057078.P4951435475119423572.a, A356898, A356898.P16091136273710875746.a, A003796, A003796.P430726989961333611.f1, A003796.P430726989961333611.f2, A003796.P430726989961333611.a]
+
 end A324470
 
 /-! ## A324470.P11516600818281016258
@@ -6033,6 +6037,10 @@ namespace A324484
 def P2461870926021587915.Spec : Prop :=
   ∀ n, P2461870926021587915.a n = A324484 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2461870926021587915.correct : P2461870926021587915.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A324484] [A324484.P2461870926021587915.f1, A324484.P2461870926021587915.a, A324484.P17848701621266271838.f1, A324484.P17848701621266271838.a] [A001350, A001350.P9806914175357381787.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A152152, A152152.P6350815298251437724.a]
+
 end A324484
 
 /-! ## A324484.P15673028785830318931
@@ -6206,7 +6214,7 @@ end A324486.P11676976864441996102
 /-!
 # A324487: a(n) = A001350(n)^3.
 
-The programs for A324487, the canonical program `A324487.P9094464048076715283` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324487 has offset 0).
+The programs for A324487, the canonical program `A324487.P9094464048076715283` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324487 has offset 0).
 
 The definition of A324487 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6215,7 +6223,7 @@ The definition of A324487 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A001350(n)^3`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324487
@@ -6682,7 +6690,7 @@ end A324487
 /-!
 # A324488: Inflation orbit counts b^{(3)}_n for Danzer's F-type tiling and other 3D cut and project patterns with tau-inflation.
 
-The programs for A324488, the canonical program `A324488.P3538692599654446844` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324488 has offset 1).
+The programs for A324488, the canonical program `A324488.P3538692599654446844` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324488 has offset 1).
 
 The definition of A324488 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6743,7 +6751,7 @@ end A324488
 
 `∑{d}[n+1, A008683((n+1)/#)*(A000032(#)-1-(-1)^#)^3]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324488

@@ -13,11 +13,10 @@ import Seq.B000.C009
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C019
+import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C023
 import Seq.B000.C027
@@ -26,6 +25,7 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C039
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
@@ -37,6 +37,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -99,6 +100,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7090,6 +7092,10 @@ namespace A340781
 def P9420046103509076942.Spec : Prop :=
   ∀ n, P9420046103509076942.a n = A340781 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9420046103509076942.correct : P9420046103509076942.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A340781] [A340781.P9420046103509076942.a, A340781.P2221060451037075781.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A306192, A306192.P5294822725065282697.a]
+
 end A340781
 
 /-! ## A340781.P9612960792120673130
@@ -9206,6 +9212,10 @@ namespace A340793
 /-- `A000203(1+n)-∑{d}[n, #]` -/
 def P2463855370226660957.Spec : Prop :=
   ∀ n, P2463855370226660957.a n = A340793 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2463855370226660957.correct : P2463855370226660957.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A340793] [A340793.P2463855370226660957.f1, A340793.P2463855370226660957.a, A340793.P11261700506435021643.f2, A340793.P11261700506435021643.f1, A340793.P11261700506435021643.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A340793
 

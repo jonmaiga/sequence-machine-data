@@ -14,6 +14,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
@@ -86,6 +87,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1148,6 +1150,10 @@ namespace A057434
 /-- `∑[A127473(1+n)]` -/
 def P12868328664019422423.Spec : Prop :=
   ∀ n, P12868328664019422423.a n = A057434 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12868328664019422423.correct : P12868328664019422423.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A057434] [A057434.P12868328664019422423.f1, A057434.P12868328664019422423.a, A057434.P11510506966022849158.f1, A057434.P11510506966022849158.a] [A121048, A121048.P10222907602682812102.a, A127473, A127473.P9698007400369304439.a, A000010, A000010.P4673923239450215316.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A057434
 

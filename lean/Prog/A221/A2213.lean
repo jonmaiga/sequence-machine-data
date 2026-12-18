@@ -18,7 +18,6 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
@@ -33,7 +32,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C048
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C004
@@ -75,6 +74,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -891,6 +891,10 @@ namespace A221313
 /-- `Δ[ogf(1/(1-2x-2x^2+x^3+2x^4+x^5))]` -/
 def P17781444555649955824.Spec : Prop :=
   ∀ n, P17781444555649955824.a n = A221313 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17781444555649955824.correct : P17781444555649955824.Spec := by
+  sequence_tactic Tactics.keepers_merged [A221313] [A221313.P17781444555649955824.f1, A221313.P17781444555649955824.a, A221313.P12106026692440237956.a] []
 
 end A221313
 

@@ -24,6 +24,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C025
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -49,7 +50,6 @@ import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B001.C014
@@ -60,6 +60,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C006
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -106,6 +107,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2294,6 +2296,10 @@ namespace A260636
 /-- `A005809(n+1)%(n+1)` -/
 def P3049609340350449541.Spec : Prop :=
   ∀ n, P3049609340350449541.a n = A260636 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3049609340350449541.correct : P3049609340350449541.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A260636] [A260636.P3049609340350449541.a, A260636.P14850210884062990980.a] [A005809, A005809.P15087077436016713419.a]
 
 end A260636
 
@@ -6619,6 +6625,10 @@ namespace A260683
 /-- `A265157(n)+A059841(n+1)` -/
 def P8563309266969346989.Spec : Prop :=
   ∀ n, P8563309266969346989.a n = A260683 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8563309266969346989.correct : P8563309266969346989.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A260683] [A260683.P8563309266969346989.a, A260683.P1450554479988976395.a] [A000079, A000079.P10855139691139572931.a, A059841, A059841.P7264174615531153985.a, A081603, A081603.P9418366050176887204.a, A265157, A265157.P8146945990280447041.a, A000035, A000035.P2023072528413494694.a, A053735, A053735.P3640341592284089632.a, A062756, A062756.P3953090966624310992.a, A054861, A054861.P6137810495506521191.a]
 
 end A260683
 

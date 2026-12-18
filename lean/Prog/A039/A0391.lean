@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -26,9 +27,10 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
-import Seq.B000.C031
+import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -93,6 +95,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A039100: Numbers whose base-9 representation has the same number of 3's and 7's.
@@ -9676,6 +9683,10 @@ namespace A039143
 /-- `eq[A316865(n), A316868(n)]` -/
 def P11884818884610295156.Spec : Prop :=
   ∀ n, (P11884818884610295156.a n : ℤ) = A039143 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11884818884610295156.correct : P11884818884610295156.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A039143] [A039143.P11884818884610295156.f1, A039143.P11884818884610295156.f2, A039143.P11884818884610295156.a, A039143.P17636215594540323729.f1, A039143.P17636215594540323729.f2, A039143.P17636215594540323729.a] [A027387, A027387.P17347744252739824845.a, A027388, A027388.P5030534524750753246.a, A316865, A316865.P16119977982805478621.f1, A316865.P16119977982805478621.a, A316868, A316868.P13169481673058173866.f1, A316868.P13169481673058173866.a, A027386, A027386.P13022936192587829036.f1, A027386.P13022936192587829036.a, A033484, A033484.P10856640375789116383.a, A332813, A332813.P10985166550549235178.a, A048675, A048675.P14660327672949980217.a]
 
 end A039143
 

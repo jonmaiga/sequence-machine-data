@@ -113,6 +113,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4643,6 +4644,10 @@ namespace A351353
 def P12249688597278720750.Spec : Prop :=
   ∀ n, P12249688597278720750.a n = A351353 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12249688597278720750.correct : P12249688597278720750.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A351353] [A351353.P12249688597278720750.a, A351353.P13445924526858251388.a] [A077262, A077262.P10910696547349677381.a]
+
 end A351353
 
 /-! ## A351353.P11065312159233849024
@@ -5077,6 +5082,10 @@ namespace A351354
 def P379856868839144048.Spec : Prop :=
   ∀ n, P379856868839144048.a n = A351354 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P379856868839144048.correct : P379856868839144048.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A351354] [A351354.P379856868839144048.a, A351354.P2002835541238274344.a] [A077259, A077259.P8574207951338613798.a]
+
 end A351354
 
 /-! ## A351354.P2002835541238274344
@@ -5357,6 +5366,10 @@ namespace A351354
 /-- `(A190949(n+1)+1)/2` -/
 def P5024239984940229611.Spec : Prop :=
   ∀ n, P5024239984940229611.a n = (A351354 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5024239984940229611.correct : P5024239984940229611.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A351354] [A351354.P5024239984940229611.a, A351354.P2002835541238274344.a] [A190949, A190949.P12045969265448107205.a]
 
 end A351354
 
@@ -8243,6 +8256,10 @@ namespace A351381
 /-- `(A002262(n)+1)*(A025581(n)+2)²` -/
 def P1223766805412395575.Spec : Prop :=
   ∀ n, P1223766805412395575.a n = A351381 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1223766805412395575.correct : P1223766805412395575.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A351381] [A351381.P1223766805412395575.a, A351381.P11997091252509131668.a] [A002262, A002262.P17823619022233514403.a, A025581, A025581.P16112744757063613497.a]
 
 end A351381
 

@@ -11,13 +11,12 @@ import Seq.B000.C011
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C048
@@ -27,13 +26,13 @@ import Seq.B001.C001
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
 import Seq.B002.C005
-import Seq.B003.C000
 import Seq.B003.C002
 import Seq.B004.C001
 import Seq.B005.C000
@@ -60,6 +59,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1255,6 +1255,10 @@ namespace A251122
 /-- `3*A111314(n+3)+A000124(n)-1` -/
 def P8436978645172465434.Spec : Prop :=
   ∀ n, P8436978645172465434.a n = A251122 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8436978645172465434.correct : P8436978645172465434.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A251122] [A251122.P8436978645172465434.a, A251122.P1468921088716064169.f1, A251122.P1468921088716064169.a] [A000124, A000124.P675563980313077261.a, A111314, A111314.P12517068158908780936.a]
 
 end A251122
 
@@ -5194,6 +5198,10 @@ namespace A251194
 /-- `A052960(n+2)+A052960(n+3)` -/
 def P13222080264198205811.Spec : Prop :=
   ∀ n, P13222080264198205811.a n = A251194 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13222080264198205811.correct : P13222080264198205811.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A251194] [A251194.P13222080264198205811.a, A251194.P17370084217435329156.a] [A052960, A052960.P13713803081637027407.a]
 
 end A251194
 

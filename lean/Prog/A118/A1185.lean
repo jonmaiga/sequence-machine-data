@@ -16,20 +16,17 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
-import Seq.B000.C045
 import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
@@ -43,6 +40,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -64,6 +62,7 @@ import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -92,6 +91,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -260,7 +261,7 @@ end A118503.P8100651787641931015
 /-!
 # A118504: Sophie Germain primes whose sum of digits is also a Sophie Germain prime.
 
-The programs for A118504, the canonical program `A118504.P15004735124841124950` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A118504 has offset 1).
+The programs for A118504, the canonical program `A118504.P15004735124841124950` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A118504 has offset 1).
 
 The definition of A118504 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 777 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -299,7 +300,7 @@ end A118504
 
 `∩[A078403(n+1), A118571(n+1)]`
 
-The canonical program, it is in `Seq.B010.C000`.
+The canonical program, it is in `Seq.B009.C000`.
 -/
 
 namespace A118504
@@ -1313,6 +1314,10 @@ namespace A118510
 def P2567777388757032467.Spec : Prop :=
   ∀ n, (P2567777388757032467.a n : ℤ) = A118510 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P2567777388757032467.correct : P2567777388757032467.Spec := by
+  sequence_tactic Tactics.keepers_merged [A118510] [A118510.P2567777388757032467.f1, A118510.P2567777388757032467.a, A118510.P10498874333416473558.a] []
+
 end A118510
 
 /-! ## A118510.P6753531871900544976
@@ -1436,6 +1441,10 @@ namespace A118510
 def P593108896475916513.Spec : Prop :=
   ∀ n, P593108896475916513.a n = A118510 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P593108896475916513.correct : P593108896475916513.Spec := by
+  sequence_tactic Tactics.keepers_merged [A118510] [A118510.P593108896475916513.f1, A118510.P593108896475916513.a, A118510.P10498874333416473558.a] []
+
 end A118510
 
 /-! ## A118510.P15076300823970501606
@@ -1462,6 +1471,10 @@ namespace A118510
 def P15076300823970501606.Spec : Prop :=
   ∀ n, P15076300823970501606.a n = A118510 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15076300823970501606.correct : P15076300823970501606.Spec := by
+  sequence_tactic Tactics.keepers_merged [A118510] [A118510.P15076300823970501606.f1, A118510.P15076300823970501606.a, A118510.P10498874333416473558.a] []
+
 end A118510
 
 /-! ## A118510.P12726045321383601235
@@ -1484,6 +1497,10 @@ namespace A118510
 /-- `1-(a(n-1)-18*n)` -/
 def P12726045321383601235.Spec : Prop :=
   ∀ n, P12726045321383601235.a n = A118510 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12726045321383601235.correct : P12726045321383601235.Spec := by
+  sequence_tactic Tactics.keepers_merged [A118510] [A118510.P12726045321383601235.a, A118510.P10498874333416473558.a] []
 
 end A118510
 
@@ -1712,6 +1729,10 @@ namespace A118510
 def P9845977960561458697.Spec : Prop :=
   ∀ n, P9845977960561458697.a n = A118510 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9845977960561458697.correct : P9845977960561458697.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A118510] [A118510.P9845977960561458697.a, A118510.P10498874333416473558.a] [A010690, A010690.P13921233467683753912.a]
+
 end A118510
 
 /-! ## A118510.P7912062064675474443
@@ -1789,6 +1810,10 @@ namespace A118510
 /-- `∑[A022974(a(n-1))]` -/
 def P12423916539515746415.Spec : Prop :=
   ∀ n, P12423916539515746415.a n = A118510 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12423916539515746415.correct : P12423916539515746415.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A118510] [A118510.P12423916539515746415.f1, A118510.P12423916539515746415.a, A118510.P10498874333416473558.a] [A022974, A022974.P14645839109965910227.a]
 
 end A118510
 
@@ -2695,6 +2720,10 @@ namespace A118538
 def P3141734969057402613.Spec : Prop :=
   ∀ n, P3141734969057402613.a n = A118538 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3141734969057402613.correct : P3141734969057402613.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A118538] [A118538.P3141734969057402613.a, A118538.P16184586288289674409.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A154115, A154115.P220062109648616098.a, A086801, A086801.P17699144881820784956.a]
+
 end A118538
 
 /-! ## A118538.P10149712709098202986
@@ -2717,6 +2746,10 @@ namespace A118538
 /-- `A065091(1+n)-6` -/
 def P10149712709098202986.Spec : Prop :=
   ∀ n, P10149712709098202986.a n = A118538 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10149712709098202986.correct : P10149712709098202986.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A118538] [A118538.P10149712709098202986.a, A118538.P16184586288289674409.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A065091, A065091.P6971844946592549357.a]
 
 end A118538
 

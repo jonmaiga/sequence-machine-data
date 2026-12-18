@@ -12,20 +12,20 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C027
+import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
+import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -66,6 +66,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3134,7 +3135,7 @@ end A234466
 /-!
 # A234467: a(n) = 9*binomial(8*n + 9,n)/(8*n + 9).
 
-The programs for A234467, the canonical program `A234467.P13819058097301829321` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234467 has offset 0).
+The programs for A234467, the canonical program `A234467.P13819058097301829321` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234467 has offset 0).
 
 The definition of A234467 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234467.anchor (n : ℕ) : (A234467 n : ℚ) = (9 * Nat.choose (8 * n + 9) n : ℚ) / (8 * n + 9 : ℚ)` in `Proof.A234.A234467`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3143,7 +3144,7 @@ The definition of A234467 is `verified`: an anchor theorem with a hand-written p
 
 `9*C(8*n+9, n)/(8*n+9)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234467
@@ -3788,7 +3789,7 @@ end A234482.P17031232779212840357
 /-!
 # A234483: Number of (n+1) X (1+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 2 (constant-stress 1 X 1 tilings).
 
-The programs for A234483, the canonical program `A234483.P15806752830530674786` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234483 has offset 1).
+The programs for A234483, the canonical program `A234483.P15806752830530674786` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234483 has offset 1).
 
 The definition of A234483 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 164 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3850,7 +3851,7 @@ end A234483
 
 `7*a(n-1)-9*a(n-2)-12*a(n-3)` with `a(0)=62, a(1)=242, a(2)=944`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234483
@@ -3886,6 +3887,10 @@ namespace A234483
 def P352041019674164530.Spec : Prop :=
   ∀ n, P352041019674164530.a n = A234483 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P352041019674164530.correct : P352041019674164530.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234483] [A234483.P352041019674164530.a, A234483.P15806752830530674786.a] [A004171, A004171.P4825528214568774058.a, A155116, A155116.P6846200436500610728.a]
+
 end A234483
 
 /-! ## A234483.P13517071402380139919
@@ -3908,6 +3913,10 @@ namespace A234483
 /-- `A155116(n+3)+A000079(2*n+5)` -/
 def P13517071402380139919.Spec : Prop :=
   ∀ n, P13517071402380139919.a n = A234483 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13517071402380139919.correct : P13517071402380139919.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234483] [A234483.P13517071402380139919.a, A234483.P15806752830530674786.a] [A000079, A000079.P10855139691139572931.a, A155116, A155116.P6846200436500610728.a]
 
 end A234483
 

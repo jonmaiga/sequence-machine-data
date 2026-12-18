@@ -9,8 +9,8 @@ import Seq.B000.C006
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
-import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C020
@@ -27,7 +27,7 @@ import Seq.B000.C038
 import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C051
+import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -88,6 +88,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -96,7 +97,7 @@ set_option linter.unreachableTactic false
 /-!
 # A376901: a(n) = (n*(n-1)+(-1)^n+5)/2.
 
-The programs for A376901, the canonical program `A376901.P12821249002666012520` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376901 has offset 0).
+The programs for A376901, the canonical program `A376901.P12821249002666012520` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376901 has offset 0).
 
 The definition of A376901 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n*(n-1)+(-1)^n+5)/2` (program `A376901.P7007714196151462732`, by `A376901.P7007714196151462732.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -373,6 +374,10 @@ namespace A376901
 def P6151988464473474597.Spec : Prop :=
   ∀ n, P6151988464473474597.a n = A376901 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P6151988464473474597.correct : P6151988464473474597.Spec := by
+  sequence_tactic Tactics.keepers_merged [A376901] [A376901.P6151988464473474597.f1, A376901.P6151988464473474597.a, A376901.P12821249002666012520.a] []
+
 end A376901
 
 /-! ## A376901.P990878652759204157
@@ -398,6 +403,10 @@ namespace A376901
 /-- `3-∑[a(n-2)-2]` -/
 def P990878652759204157.Spec : Prop :=
   ∀ n, P990878652759204157.a n = A376901 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P990878652759204157.correct : P990878652759204157.Spec := by
+  sequence_tactic Tactics.keepers_merged [A376901] [A376901.P990878652759204157.f1, A376901.P990878652759204157.a, A376901.P12821249002666012520.a] []
 
 end A376901
 
@@ -544,6 +553,10 @@ namespace A376901
 def P3252103832929265882.Spec : Prop :=
   ∀ n, P3252103832929265882.a n = A376901 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P3252103832929265882.correct : P3252103832929265882.Spec := by
+  sequence_tactic Tactics.keepers_merged [A376901] [A376901.P3252103832929265882.a, A376901.P12821249002666012520.a] []
+
 end A376901
 
 /-! ## A376901.P9917711742879833912
@@ -566,6 +579,10 @@ namespace A376901
 /-- `2*n-(3-a(n-2))` -/
 def P9917711742879833912.Spec : Prop :=
   ∀ n, P9917711742879833912.a n = A376901 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P9917711742879833912.correct : P9917711742879833912.Spec := by
+  sequence_tactic Tactics.keepers_merged [A376901] [A376901.P9917711742879833912.a, A376901.P12821249002666012520.a] []
 
 end A376901
 
@@ -603,7 +620,7 @@ end A376901
 
 `a(n-2)-(3-n-n)` with `a(0)=3, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A376901
@@ -641,6 +658,10 @@ namespace A376901
 /-- `(n+1)%2+∑[n-1]+3` -/
 def P3248475844339572306.Spec : Prop :=
   ∀ n, P3248475844339572306.a n = A376901 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P3248475844339572306.correct : P3248475844339572306.Spec := by
+  sequence_tactic Tactics.keepers_merged [A376901] [A376901.P3248475844339572306.f1, A376901.P3248475844339572306.a, A376901.P12821249002666012520.a] []
 
 end A376901
 
@@ -976,7 +997,7 @@ end A376918.P3364699297143018872
 /-!
 # A376919: The nonpowers of 3.
 
-The programs for A376919, the canonical program `A376919.P796769613853549818` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376919 has offset 0).
+The programs for A376919, the canonical program `A376919.P796769613853549818` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376919 has offset 0).
 
 The definition of A376919 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -985,7 +1006,7 @@ The definition of A376919 is `conjectured`: the Lean definition is a formula tha
 
 `comp[3^n]`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A376919
@@ -2595,7 +2616,7 @@ end A376940.P15643802188904370131
 /-!
 # A376951: Characteristic polynomial of the Pappus graph: a(n) = (n-3)*n^4*(n+3)*(n^2-3)^6.
 
-The programs for A376951, the canonical program `A376951.P16228833019865854251` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376951 has offset 0).
+The programs for A376951, the canonical program `A376951.P16228833019865854251` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A376951 has offset 0).
 
 The definition of A376951 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n-3)*n^4*(n+3)*(n²-3)^6` (program `A376951.P16228833019865854251`, by `A376951.P16228833019865854251.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2634,7 +2655,7 @@ end A376951
 
 `(n-3)*n^4*(n+3)*(n²-3)^6`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A376951

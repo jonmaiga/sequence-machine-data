@@ -17,7 +17,6 @@ import Seq.B000.C013
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -29,12 +28,10 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C047
-import Seq.B000.C049
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -170,25 +167,17 @@ end A235000.P2032708557421468145
 /-!
 # A235001: Odious squares.
 
-The programs for A235001, the canonical program `A235001.P4979446370708647522` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235001 has offset 1).
+The programs for A235001, the canonical program `A235001.P5386256768261346497` is in `Seq.B005.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235001 has offset 1).
 
-The definition of A235001 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A235001 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A235331, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A235001.P5386256768261346497
 
 `A235331(n+1)²`
+
+The canonical program, it is in `Seq.B005.C001`.
 -/
-
-namespace A235001.P5386256768261346497
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A235331 (n + 1) ^ 2
-
-end
-
-end A235001.P5386256768261346497
 
 namespace A235001
 
@@ -196,24 +185,38 @@ namespace A235001
 def P5386256768261346497.Spec : Prop :=
   ∀ n, P5386256768261346497.a n = A235001 (n + 1)
 
+theorem P5386256768261346497.correct : P5386256768261346497.Spec := by
+  intro n
+  simp only [A235001, Nat.add_sub_cancel]
+
 end A235001
 
 /-! ## A235001.P4979446370708647522
 
 `lt[0, A228039(n)]²`
-
-The canonical program, it is in `Seq.B004.C002`.
 -/
+
+namespace A235001.P4979446370708647522
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  0
+
+def f2 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A228039 n
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => (f1 j : ℤ) < f2 j) n ^ 2
+
+end
+
+end A235001.P4979446370708647522
 
 namespace A235001
 
 /-- `lt[0, A228039(n)]²` -/
 def P4979446370708647522.Spec : Prop :=
   ∀ n, (P4979446370708647522.a n : ℤ) = A235001 (n + 1)
-
-theorem P4979446370708647522.correct : P4979446370708647522.Spec := by
-  intro n
-  simp only [A235001, Nat.add_sub_cancel]
 
 end A235001
 
@@ -1065,7 +1068,7 @@ end A235010.P10028472545356672553
 /-!
 # A235011: Number of (n+1) X (2+1) 0..4 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 3, with no adjacent elements equal (constant-stress tilted 1 X 1 tilings).
 
-The programs for A235011, the canonical program `A235011.P12462568280131026712` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235011 has offset 1).
+The programs for A235011, the canonical program `A235011.P12462568280131026712` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235011 has offset 1).
 
 The definition of A235011 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 240 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1074,7 +1077,7 @@ The definition of A235011 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((104-88x-600x^2+208x^3+832x^4)/(1-3x-4x^2+14x^3+4x^4-16x^5))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235011
@@ -7182,7 +7185,7 @@ end A235079.P4682751954588993279
 /-!
 # A235080: Number of (n+1) X (1+1) 0..4 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 4, with no adjacent elements equal (constant-stress tilted 1 X 1 tilings).
 
-The programs for A235080, the canonical program `A235080.P14937879198440639663` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235080 has offset 1).
+The programs for A235080, the canonical program `A235080.P14937879198440639663` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235080 has offset 1).
 
 The definition of A235080 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 258 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7244,7 +7247,7 @@ end A235080
 
 `2*a(n-1)+6*a(n-2)-10*a(n-3)-5*a(n-4)` with `a(0)=38, a(1)=90, a(2)=202, a(3)=478`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235080
@@ -7512,7 +7515,7 @@ end A235086.P241735466575718020
 /-!
 # A235088: a(n)*Pi is the total length of irregular spiral (center points: 1, 2, 3, 4) after n rotations.
 
-The programs for A235088, the canonical program `A235088.P15003846086016300947` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235088 has offset 1).
+The programs for A235088, the canonical program `A235088.P15003846086016300947` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235088 has offset 1).
 
 The definition of A235088 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7590,7 +7593,7 @@ end A235088
 
 `∑[and(record[xor(3, n)], -5)]`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235088
@@ -8009,7 +8012,7 @@ end A235088
 /-!
 # A235089: a(n)*Pi is the total length of irregular spiral (center points: 2, 1, 3, 4) after n rotations.
 
-The programs for A235089, the canonical program `A235089.P997155930788155875` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235089 has offset 1).
+The programs for A235089, the canonical program `A235089.P997155930788155875` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235089 has offset 1).
 
 The definition of A235089 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8087,7 +8090,7 @@ end A235089
 
 `∑[floor(7/gcd(2, n))]`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235089

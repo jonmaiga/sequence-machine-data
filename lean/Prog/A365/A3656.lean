@@ -7,6 +7,7 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C006
 import Seq.B000.C008
+import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -15,7 +16,6 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
@@ -98,6 +98,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -705,6 +706,10 @@ namespace A365606
 /-- `1/10*8^(n+1)+16/15*3^(n+1)+4` -/
 def P18165792887115922581.Spec : Prop :=
   ∀ n, P18165792887115922581.a n = (A365606 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18165792887115922581.correct : P18165792887115922581.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A365606] [A365606.P18165792887115922581.a, A365606.P601564546117692872.a] [A381517, A381517.P15118458078056138431.a]
 
 end A365606
 
@@ -6193,6 +6198,10 @@ namespace A365679
 def P55186632579291823.Spec : Prop :=
   ∀ n, P55186632579291823.a n = A365679 (n + 2)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P55186632579291823.correct : P55186632579291823.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A365679] [A365679.P55186632579291823.a, A365679.P18014666904836412421.a] [A058582, A058582.P7890681402605512508.a, A060546, A060546.P1654444225821562750.a, A016116, A016116.P661627231399665482.a]
+
 end A365679
 
 /-! ## A365679.P535570243094305868
@@ -6215,6 +6224,10 @@ namespace A365679
 /-- `A058582(n+1)+A016116(n+1)` -/
 def P535570243094305868.Spec : Prop :=
   ∀ n, P535570243094305868.a n = A365679 (n + 2)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P535570243094305868.correct : P535570243094305868.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A365679] [A365679.P535570243094305868.a, A365679.P18014666904836412421.a] [A016116, A016116.P661627231399665482.a, A058582, A058582.P7890681402605512508.a]
 
 end A365679
 

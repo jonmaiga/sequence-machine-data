@@ -12,9 +12,8 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C013
+import Seq.B000.C012
 import Seq.B000.C014
-import Seq.B000.C015
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
@@ -28,6 +27,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C034
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -35,7 +35,6 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
@@ -44,7 +43,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
@@ -73,7 +71,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -99,6 +96,8 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -351,6 +350,10 @@ namespace A159007
 def P3694079129358138978.Spec : Prop :=
   ∀ n, (P3694079129358138978.a n : ℤ) = A159007 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P3694079129358138978.correct : P3694079129358138978.Spec := by
+  sequence_tactic Tactics.keepers_merged [A159007] [A159007.P3694079129358138978.a, A159007.P17154249970505728623.a] []
+
 end A159007
 
 /-! ## A159007.P11427851187303364008
@@ -373,6 +376,10 @@ namespace A159007
 /-- `73*n-a(n-1)` -/
 def P11427851187303364008.Spec : Prop :=
   ∀ n, P11427851187303364008.a n = A159007 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P11427851187303364008.correct : P11427851187303364008.Spec := by
+  sequence_tactic Tactics.keepers_merged [A159007] [A159007.P11427851187303364008.a, A159007.P17154249970505728623.a] []
 
 end A159007
 
@@ -618,6 +625,10 @@ namespace A159008
 def P17588384456303423723.Spec : Prop :=
   ∀ n, (P17588384456303423723.a n : ℤ) = A159008 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17588384456303423723.correct : P17588384456303423723.Spec := by
+  sequence_tactic Tactics.keepers_merged [A159008] [A159008.P17588384456303423723.a, A159008.P12723805894944972699.a] []
+
 end A159008
 
 /-! ## A159008.P138379903141872990
@@ -646,6 +657,10 @@ namespace A159008
 def P138379903141872990.Spec : Prop :=
   ∀ n, (P138379903141872990.a n : ℤ) = A159008 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P138379903141872990.correct : P138379903141872990.Spec := by
+  sequence_tactic Tactics.keepers_merged [A159008] [A159008.P138379903141872990.f1, A159008.P138379903141872990.a, A159008.P12723805894944972699.a] []
+
 end A159008
 
 /-! ## A159008.P436846172185467241
@@ -668,6 +683,10 @@ namespace A159008
 /-- `89*n-a(n-1)` -/
 def P436846172185467241.Spec : Prop :=
   ∀ n, P436846172185467241.a n = A159008 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P436846172185467241.correct : P436846172185467241.Spec := by
+  sequence_tactic Tactics.keepers_merged [A159008] [A159008.P436846172185467241.a, A159008.P12723805894944972699.a] []
 
 end A159008
 
@@ -714,6 +733,10 @@ namespace A159008
 /-- `A156797(n+1)+A047621(n+1)` -/
 def P1084409401926685417.Spec : Prop :=
   ∀ n, P1084409401926685417.a n = A159008 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1084409401926685417.correct : P1084409401926685417.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A159008] [A159008.P1084409401926685417.a, A159008.P12723805894944972699.a] [A047621, A047621.P12506404987835227544.a, A156797, A156797.P15976869345263982027.a]
 
 end A159008
 
@@ -3161,6 +3184,10 @@ namespace A159035
 def P7534133587688833476.Spec : Prop :=
   ∀ n, P7534133587688833476.a n = A159035 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7534133587688833476.correct : P7534133587688833476.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A159035] [A159035.P7534133587688833476.a, A159035.P16587480534937130279.a] [A115390, A115390.P12342190980019003233.a, A117189, A117189.P1901729098156263523.a, A159036, A159036.P16671267747354040259.f1, A159036.P16671267747354040259.a]
+
 end A159035
 
 /-! ## A159035.P6413512935153865906
@@ -3256,6 +3283,10 @@ namespace A159036
 /-- `A115390(n)+A117189(n)-A159035(n)` -/
 def P16038515748672162553.Spec : Prop :=
   ∀ n, P16038515748672162553.a n = A159036 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16038515748672162553.correct : P16038515748672162553.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A159036] [A159036.P16038515748672162553.a, A159036.P16671267747354040259.f1, A159036.P16671267747354040259.a] [A115390, A115390.P12342190980019003233.a, A117189, A117189.P1901729098156263523.a, A159035, A159035.P16587480534937130279.a]
 
 end A159036
 
@@ -3444,6 +3475,10 @@ namespace A159038
 /-- `Δ[8*∑[n!]]` -/
 def P13877839593124371072.Spec : Prop :=
   ∀ n, P13877839593124371072.a n = A159038 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13877839593124371072.correct : P13877839593124371072.Spec := by
+  sequence_tactic Tactics.keepers_merged [A159038] [A159038.P13877839593124371072.f2, A159038.P13877839593124371072.f1, A159038.P13877839593124371072.a, A159038.P13522070455269874881.a] []
 
 end A159038
 
@@ -7241,7 +7276,7 @@ end A159069
 /-!
 # A159070: Count of numbers k in the range 1 < k <= n such that set of proper divisors of k is a subset of the set of proper divisors of n.
 
-The programs for A159070, the canonical program `A159070.P14087736070823545534` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A159070 has offset 1).
+The programs for A159070, the canonical program `A159070.P14087736070823545534` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A159070 has offset 1).
 
 The definition of A159070 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A158973, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -7250,7 +7285,7 @@ The definition of A159070 is `conditional`: the Lean definition is an OEIS formu
 
 `A158973(n+1)-1`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B007.C000`.
 -/
 
 namespace A159070
@@ -7285,6 +7320,10 @@ namespace A159070
 /-- `n-A158974(1+n)` -/
 def P3629533132855665265.Spec : Prop :=
   ∀ n, P3629533132855665265.a n = A159070 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3629533132855665265.correct : P3629533132855665265.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A159070] [A159070.P3629533132855665265.a, A159070.P14087736070823545534.a] [A158973, A158973.P9222141241825856291.a, A158974, A158974.P7638121648330144615.a, A000005, A000005.P16091521709108585461.a, A004788, A004788.P5157892371252489899.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A243074, A243074.P6910029884229255604.a, A341642, A341642.P2700734323703374879.a, A006530, A006530.P7497384957521200611.a, A051119, A051119.P33126866714900772.a, A051731, A051731.P11318043630102858095.a, A267866, A267866.P16873809520453890487.f2, A267866.P16873809520453890487.f1, A267866.P16873809520453890487.a, A341591, A341591.P13420993346828835362.f1, A341591.P13420993346828835362.a]
 
 end A159070
 
@@ -7378,13 +7417,6 @@ namespace A159070
 def P9115712998697662985.Spec : Prop :=
   ∀ n, P9115712998697662985.a n = A159070 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P9115712998697662985.correct : P9115712998697662985.Spec := by
-  intro n
-  simp only [A159070, Nat.add_sub_cancel, A159070.P9115712998697662985.a, A159070.P14087736070823545534.a, A004788, A004788.P5157892371252489899.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A158973, A158973.P9222141241825856291.a, A000005, A000005.P16091521709108585461.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A051731, A051731.P11318043630102858095.a, A243074, A243074.P6910029884229255604.a, A341642, A341642.P2700734323703374879.a, A000007, A000007.P6599383543502402472.a, A006530, A006530.P7497384957521200611.a, A048158, A048158.P1757030368331788429.a, A051119, A051119.P33126866714900772.a, A267866, A267866.P16873809520453890487.f2, A267866.P16873809520453890487.f1, A267866.P16873809520453890487.a, A341591, A341591.P13420993346828835362.f1, A341591.P13420993346828835362.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A053585, A053585.P10057542052652531507.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
-
 end A159070
 
 /-! ## A159070.P7265139402906809270
@@ -7434,13 +7466,6 @@ namespace A159070
 def P5104117919931512951.Spec : Prop :=
   ∀ n, P5104117919931512951.a n = A159070 (n + 1)
 
-/-- Found by the tactic `unfold_references`. -/
-theorem P5104117919931512951.correct : P5104117919931512951.Spec := by
-  intro n
-  simp only [A159070, Nat.add_sub_cancel, A159070.P5104117919931512951.a, A159070.P14087736070823545534.a, A000005, A000005.P16091521709108585461.a, A004788, A004788.P5157892371252489899.a, A158973, A158973.P9222141241825856291.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A243074, A243074.P6910029884229255604.a, A341642, A341642.P2700734323703374879.a, A006530, A006530.P7497384957521200611.a, A051119, A051119.P33126866714900772.a, A051731, A051731.P11318043630102858095.a, A267866, A267866.P16873809520453890487.f2, A267866.P16873809520453890487.f1, A267866.P16873809520453890487.a, A341591, A341591.P13420993346828835362.f1, A341591.P13420993346828835362.a, A000007, A000007.P6599383543502402472.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A048158, A048158.P1757030368331788429.a, A053585, A053585.P10057542052652531507.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
-
 end A159070
 
 /-! ## A159070.P17409844049484383634
@@ -7463,13 +7488,6 @@ namespace A159070
 /-- `A004788(n)-A049820(n+1)+n` -/
 def P17409844049484383634.Spec : Prop :=
   ∀ n, P17409844049484383634.a n = A159070 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P17409844049484383634.correct : P17409844049484383634.Spec := by
-  intro n
-  simp only [A159070, Nat.add_sub_cancel, A159070.P17409844049484383634.a, A159070.P14087736070823545534.a, A004788, A004788.P5157892371252489899.a, A049820, A049820.P9428372222244335888.a, A158973, A158973.P9222141241825856291.a, A000005, A000005.P16091521709108585461.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A243074, A243074.P6910029884229255604.a, A341642, A341642.P2700734323703374879.a, A006530, A006530.P7497384957521200611.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051119, A051119.P33126866714900772.a, A267866, A267866.P16873809520453890487.f2, A267866.P16873809520453890487.f1, A267866.P16873809520453890487.a, A341591, A341591.P13420993346828835362.f1, A341591.P13420993346828835362.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A051731, A051731.P11318043630102858095.a, A053585, A053585.P10057542052652531507.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A159070
 

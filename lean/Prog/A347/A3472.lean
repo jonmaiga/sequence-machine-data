@@ -22,7 +22,6 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
@@ -34,7 +33,7 @@ import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C041
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B001.C000
@@ -42,7 +41,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
@@ -108,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2437,6 +2436,10 @@ namespace A347231
 /-- `gcd(A000203(n+1), A001615(n+1))-A347230(n+1)` -/
 def P12235863618446298913.Spec : Prop :=
   ∀ n, P12235863618446298913.a n = A347231 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12235863618446298913.correct : P12235863618446298913.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A347231] [A347231.P12235863618446298913.a, A347231.P3260467072259426006.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A001615, A001615.P12078511981713404634.a, A344695, A344695.P9470126833009122734.a, A347230, A347230.P8147019484845196700.f1, A347230.P8147019484845196700.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a]
 
 end A347231
 
@@ -8324,6 +8327,10 @@ namespace A347286
 /-- `1-∑{d}[n+1, and(1, #)]+n` -/
 def P6355145814042472308.Spec : Prop :=
   ∀ n, P6355145814042472308.a n = A347286 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6355145814042472308.correct : P6355145814042472308.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A347286] [A347286.P6355145814042472308.f1, A347286.P6355145814042472308.a, A347286.P5792309838125408870.a] [A001227, A001227.P17291574635237243988.f1, A001227.P17291574635237243988.a]
 
 end A347286
 

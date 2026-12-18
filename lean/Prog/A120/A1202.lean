@@ -13,7 +13,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -36,7 +35,6 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
@@ -45,7 +43,6 @@ import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -53,6 +50,7 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -78,7 +76,6 @@ import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
 import Seq.B007.C001
-import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -105,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1609,7 +1607,7 @@ end A120221.P5390618600436572876
 /-!
 # A120222: Numbers k such that 6+k and 6*k+1 are prime.
 
-The programs for A120222, the canonical program `A120222.P17737264520806580361` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120222 has offset 1).
+The programs for A120222, the canonical program `A120222.P17737264520806580361` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A120222 has offset 1).
 
 The definition of A120222 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1511 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1618,7 +1616,7 @@ The definition of A120222 is `conjectured`: the Lean definition is a formula tha
 
 `p?[A024899(n+1)+6]-6`
 
-The canonical program, it is in `Seq.B009.C000`.
+The canonical program, it is in `Seq.B007.C000`.
 -/
 
 namespace A120222
@@ -2706,6 +2704,10 @@ namespace A120227
 /-- `p?[A081759(n+1)+6]-5` -/
 def P13709077287574053586.Spec : Prop :=
   ∀ n, P13709077287574053586.a n = A120227 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13709077287574053586.correct : P13709077287574053586.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A120227] [A120227.P13709077287574053586.f1, A120227.P13709077287574053586.a, A120227.P17218014583784792360.f1, A120227.P17218014583784792360.a] [A024894, A024894.P2872051670384874786.f1, A024894.P2872051670384874786.a, A081759, A081759.P5262704237643684243.a]
 
 end A120227
 
@@ -8805,6 +8807,10 @@ namespace A120297
 /-- `A001911(2*(n+1))-A168193(n+1)` -/
 def P17062384510634119215.Spec : Prop :=
   ∀ n, P17062384510634119215.a n = A120297 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17062384510634119215.correct : P17062384510634119215.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A120297] [A120297.P17062384510634119215.a, A120297.P9281654738352181791.a] [A000045, A000045.P11838749114346432762.a, A001911, A001911.P2299546665043418976.a, A168193, A168193.P10033512296613066054.a]
 
 end A120297
 

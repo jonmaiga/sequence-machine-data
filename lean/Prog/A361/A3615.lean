@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -17,7 +18,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C029
@@ -25,12 +25,13 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
@@ -41,7 +42,7 @@ import Seq.B001.C002
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -91,6 +92,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A361500: Number of orbifold points of order 3 in Prym-Teichmuller curve W_D(4) of discriminant D = A361169(n).
@@ -3413,6 +3419,10 @@ namespace A361559
 /-- `∑{#}[A000040(n+1)-1-1, floor((#+1)^5/A000040(n+1))]` -/
 def P2283475645409305534.Spec : Prop :=
   ∀ n, P2283475645409305534.a n = A361559 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2283475645409305534.correct : P2283475645409305534.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A361559] [A361559.P2283475645409305534.f1, A361559.P2283475645409305534.a, A361559.P394873779684351699.f1, A361559.P394873779684351699.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A361559
 

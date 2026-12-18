@@ -23,6 +23,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
@@ -33,18 +34,16 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C042
-import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -98,6 +97,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -616,7 +617,7 @@ end A123850.P5654799891181450187
 /-!
 # A123851: A cubic recurrence: a(0) = 1, a(n) = n*a(n-1)^3 for n >= 1.
 
-The programs for A123851, the canonical program `A123851.P600451430497544359` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123851 has offset 0).
+The programs for A123851, the canonical program `A123851.P600451430497544359` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123851 has offset 0).
 
 The definition of A123851 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n*a(n-1)^3` (program `A123851.P600451430497544359`, by `A123851.P600451430497544359.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -625,7 +626,7 @@ The definition of A123851 is `verified`: the Lean definition is proven equivalen
 
 `n*a(n-1)^3` with `a(0)=1, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123851
@@ -1733,7 +1734,7 @@ end A123864
 /-!
 # A123865: a(n) = n^4 - 1.
 
-The programs for A123865, the canonical program `A123865.P509384507853173445` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123865 has offset 1).
+The programs for A123865, the canonical program `A123865.P509384507853173445` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123865 has offset 1).
 
 The definition of A123865 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n+1)^4-1` (program `A123865.P509384507853173445`, by `A123865.P509384507853173445.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1742,7 +1743,7 @@ The definition of A123865 is `verified`: the Lean definition is proven equivalen
 
 `(n+1)^4-1`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123865
@@ -2216,6 +2217,10 @@ namespace A123865
 def P8307204294617105008.Spec : Prop :=
   ∀ n, P8307204294617105008.a n = A123865 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P8307204294617105008.correct : P8307204294617105008.Spec := by
+  sequence_tactic Tactics.keepers_merged [A123865] [A123865.P8307204294617105008.f1, A123865.P8307204294617105008.a, A123865.P509384507853173445.a] []
+
 end A123865
 
 /-! ## A123865.P4181783036516996871
@@ -2244,7 +2249,7 @@ end A123865
 /-!
 # A123866: a(n) = n^6 - 1.
 
-The programs for A123866, the canonical program `A123866.P11621378827014358143` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123866 has offset 1).
+The programs for A123866, the canonical program `A123866.P11621378827014358143` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123866 has offset 1).
 
 The definition of A123866 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n+1)^6-1` (program `A123866.P11621378827014358143`, by `A123866.P11621378827014358143.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2253,7 +2258,7 @@ The definition of A123866 is `verified`: the Lean definition is proven equivalen
 
 `(n+1)^6-1`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123866
@@ -2796,7 +2801,7 @@ end A123866
 /-!
 # A123867: a(n) = n^10 - 1.
 
-The programs for A123867, the canonical program `A123867.P12834477226728945745` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123867 has offset 1).
+The programs for A123867, the canonical program `A123867.P12834477226728945745` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123867 has offset 1).
 
 The definition of A123867 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n+1)^10-1` (program `A123867.P12834477226728945745`, by `A123867.P12834477226728945745.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2805,7 +2810,7 @@ The definition of A123867 is `verified`: the Lean definition is proven equivalen
 
 `(n+1)^10-1`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123867
@@ -3108,6 +3113,10 @@ namespace A123867
 def P544592512031389623.Spec : Prop :=
   ∀ n, P544592512031389623.a n = A123867 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P544592512031389623.correct : P544592512031389623.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123867] [A123867.P544592512031389623.f2, A123867.P544592512031389623.f1, A123867.P544592512031389623.a, A123867.P12834477226728945745.a] [A000584, A000584.P5477385692209315495.a]
+
 end A123867
 
 /-! ## A123867.P14151084456283351079
@@ -3318,7 +3327,7 @@ end A123867
 /-!
 # A123868: a(n) = n^12 - 1.
 
-The programs for A123868, the canonical program `A123868.P18082159345305852257` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123868 has offset 1).
+The programs for A123868, the canonical program `A123868.P18082159345305852257` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123868 has offset 1).
 
 The definition of A123868 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n+1)^12-1` (program `A123868.P18082159345305852257`, by `A123868.P18082159345305852257.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3327,7 +3336,7 @@ The definition of A123868 is `verified`: the Lean definition is proven equivalen
 
 `(n+1)^12-1`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123868
@@ -3543,6 +3552,10 @@ namespace A123868
 def P16832532396233593165.Spec : Prop :=
   ∀ n, P16832532396233593165.a n = A123868 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16832532396233593165.correct : P16832532396233593165.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123868] [A123868.P16832532396233593165.f2, A123868.P16832532396233593165.f1, A123868.P16832532396233593165.a, A123868.P18082159345305852257.a] [A024010, A024010.P1201866457356709084.a]
+
 end A123868
 
 /-! ## A123868.P1551950557249411573
@@ -3734,6 +3747,10 @@ namespace A123868
 def P15700298809432119094.Spec : Prop :=
   ∀ n, P15700298809432119094.a n = A123868 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15700298809432119094.correct : P15700298809432119094.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123868] [A123868.P15700298809432119094.a, A123868.P18082159345305852257.a] [A123866, A123866.P11621378827014358143.a]
+
 end A123868
 
 /-!
@@ -3766,7 +3783,7 @@ end A123870
 /-!
 # A123871: Expansion of g.f.: (1+x+x^2)/(1-4*x-4*x^2).
 
-The programs for A123871, the canonical program `A123871.P9233886458662254045` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123871 has offset 0).
+The programs for A123871, the canonical program `A123871.P9233886458662254045` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123871 has offset 0).
 
 The definition of A123871 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+x+x^2)/(1-4x-4x^2))` (program `A123871.P9233886458662254045`, by `A123871.P9233886458662254045.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3775,7 +3792,7 @@ The definition of A123871 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1+x+x^2)/(1-4x-4x^2))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123871
@@ -3917,6 +3934,10 @@ namespace A123871
 def P17007736811504036705.Spec : Prop :=
   ∀ n, P17007736811504036705.a n = (A123871 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17007736811504036705.correct : P17007736811504036705.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123871] [A123871.P17007736811504036705.a, A123871.P9233886458662254045.a] [A000129, A000129.P3563729298025900801.a, A084215, A084215.P17935689327445096835.a]
+
 end A123871
 
 /-! ## A123871.P12410341454210822601
@@ -3963,6 +3984,10 @@ namespace A123871
 def P11511168289982207019.Spec : Prop :=
   ∀ n, P11511168289982207019.a n = A123871 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11511168289982207019.correct : P11511168289982207019.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123871] [A123871.P11511168289982207019.a, A123871.P9233886458662254045.a] [A057087, A057087.P11299298562210971782.a, A155117, A155117.P4553343644277525618.a]
+
 end A123871
 
 /-! ## A123871.P8311190327334682168
@@ -3985,6 +4010,10 @@ namespace A123871
 /-- `2*A057087(n)-A155117(n)` -/
 def P8311190327334682168.Spec : Prop :=
   ∀ n, P8311190327334682168.a n = A123871 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8311190327334682168.correct : P8311190327334682168.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123871] [A123871.P8311190327334682168.a, A123871.P9233886458662254045.a] [A057087, A057087.P11299298562210971782.a, A155117, A155117.P4553343644277525618.a]
 
 end A123871
 
@@ -4033,7 +4062,7 @@ end A123873.P17685451661972027510
 /-!
 # A123876: Riordan array (1/(1+2*x), x*(1+x)/(1+2*x)^2).
 
-The programs for A123876, the canonical program `A123876.P14613620136212716990` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123876 has offset 0).
+The programs for A123876, the canonical program `A123876.P14613620136212716990` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123876 has offset 0).
 
 The definition of A123876 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4042,7 +4071,7 @@ The definition of A123876 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k-1)-4*T(n-1,k)+T(n-2,k-1)-4*T(n-2,k)` with `a(0)=1, a(1)=-2`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123876
@@ -4313,7 +4342,7 @@ end A123876
 /-!
 # A123877: Expansion of (1+2*x)/(1+3*x+3*x^2).
 
-The programs for A123877, the canonical program `A123877.P16576122408399591432` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123877 has offset 0).
+The programs for A123877, the canonical program `A123877.P16576122408399591432` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123877 has offset 0).
 
 The definition of A123877 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+2x)/(1+3x+3x^2))` (program `A123877.P16576122408399591432`, by `A123877.P16576122408399591432.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4322,7 +4351,7 @@ The definition of A123877 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1+2x)/(1+3x+3x^2))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123877
@@ -4361,6 +4390,10 @@ namespace A123877
 def P14341730543568802042.Spec : Prop :=
   ∀ n, P14341730543568802042.a n = A123877 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P14341730543568802042.correct : P14341730543568802042.Spec := by
+  sequence_tactic Tactics.keepers_merged [A123877] [A123877.P14341730543568802042.f1, A123877.P14341730543568802042.a, A123877.P16576122408399591432.a] []
+
 end A123877
 
 /-! ## A123877.P13959265095892084077
@@ -4386,6 +4419,10 @@ namespace A123877
 /-- `Δ[3*(1-a(n-1)-a(n-2))]` -/
 def P13959265095892084077.Spec : Prop :=
   ∀ n, P13959265095892084077.a n = A123877 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13959265095892084077.correct : P13959265095892084077.Spec := by
+  sequence_tactic Tactics.keepers_merged [A123877] [A123877.P13959265095892084077.f1, A123877.P13959265095892084077.a, A123877.P16576122408399591432.a] []
 
 end A123877
 
@@ -4837,6 +4874,10 @@ namespace A123877
 def P7210086447242031922.Spec : Prop :=
   ∀ n, P7210086447242031922.a n = A123877 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7210086447242031922.correct : P7210086447242031922.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123877] [A123877.P7210086447242031922.a, A123877.P16576122408399591432.a] [A334656, A334656.P13745379952582008951.a]
+
 end A123877
 
 /-!
@@ -4869,7 +4910,7 @@ end A123878
 /-!
 # A123879: Expansion of (1-2*x+2*x^2-x^3)/(1-3*x+5*x^2-3*x^3+x^4).
 
-The programs for A123879, the canonical program `A123879.P14302803576459566036` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123879 has offset 0).
+The programs for A123879, the canonical program `A123879.P14302803576459566036` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123879 has offset 0).
 
 The definition of A123879 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-2x+2x^2-x^3)/(1-3x+5x^2-3x^3+x^4))` (program `A123879.P14302803576459566036`, by `A123879.P14302803576459566036.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4878,7 +4919,7 @@ The definition of A123879 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1-2x+2x^2-x^3)/(1-3x+5x^2-3x^3+x^4))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123879
@@ -4966,6 +5007,10 @@ namespace A123879
 /-- `A101496(2*n)` -/
 def P12157337431785735438.Spec : Prop :=
   ∀ n, P12157337431785735438.a n = A123879 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12157337431785735438.correct : P12157337431785735438.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123879] [A123879.P12157337431785735438.a, A123879.P14302803576459566036.a] [A101496, A101496.P8409245159284991448.a]
 
 end A123879
 
@@ -5448,6 +5493,10 @@ namespace A123884
 /-- `(-1)^n*A248886(n)` -/
 def P15302841562605434489.Spec : Prop :=
   ∀ n, P15302841562605434489.a n = A123884 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15302841562605434489.correct : P15302841562605434489.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123884] [A123884.P15302841562605434489.a, A123884.P10243261106257034172.a] [A093829, A093829.P14089070398035005194.a, A248886, A248886.P18163405162273270776.a, A038502, A038502.P13149226578735079959.a, A112848, A112848.P9414413279454382001.f1, A112848.P9414413279454382001.a, A049347, A049347.P9996747395155426839.a, A117188, A117188.P8831629070024374832.a]
 
 end A123884
 
@@ -6025,7 +6074,7 @@ end A123886.P7561632961900596463
 /-!
 # A123887: Expansion of g.f.: (1+x+x^2)/(1-5*x-5*x^2).
 
-The programs for A123887, the canonical program `A123887.P15984071449224940310` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123887 has offset 0).
+The programs for A123887, the canonical program `A123887.P15984071449224940310` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123887 has offset 0).
 
 The definition of A123887 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+x+x^2)/(1-5x-5x^2))` (program `A123887.P15984071449224940310`, by `A123887.P15984071449224940310.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6034,7 +6083,7 @@ The definition of A123887 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1+x+x^2)/(1-5x-5x^2))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123887
@@ -6146,6 +6195,10 @@ namespace A123887
 def P15687994380421310536.Spec : Prop :=
   ∀ n, P15687994380421310536.a n = A123887 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15687994380421310536.correct : P15687994380421310536.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123887] [A123887.P15687994380421310536.a, A123887.P15984071449224940310.a] [A057088, A057088.P10533869752876412118.a, A155119, A155119.P13486849663267032112.a]
+
 end A123887
 
 /-! ## A123887.P3980403623193391674
@@ -6169,12 +6222,16 @@ namespace A123887
 def P3980403623193391674.Spec : Prop :=
   ∀ n, P3980403623193391674.a n = A123887 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3980403623193391674.correct : P3980403623193391674.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123887] [A123887.P3980403623193391674.a, A123887.P15984071449224940310.a] [A057088, A057088.P10533869752876412118.a, A155119, A155119.P13486849663267032112.a]
+
 end A123887
 
 /-!
 # A123888: Expansion of g.f.: x/((1-x^2)^3 -1+x).
 
-The programs for A123888, the canonical program `A123888.P10439402512236980989` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123888 has offset 0).
+The programs for A123888, the canonical program `A123888.P10439402512236980989` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123888 has offset 0).
 
 The definition of A123888 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-3x+3x^3-x^5))` (program `A123888.P10439402512236980989`, by `A123888.P10439402512236980989.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6183,7 +6240,7 @@ The definition of A123888 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-3x+3x^3-x^5))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123888
@@ -6328,7 +6385,7 @@ end A123888
 /-!
 # A123889: Expansion of g.f.: x/((1-x^2)^4 -1+x).
 
-The programs for A123889, the canonical program `A123889.P357951394814132540` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123889 has offset 0).
+The programs for A123889, the canonical program `A123889.P357951394814132540` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123889 has offset 0).
 
 The definition of A123889 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-4x+6x^3-4x^5+x^7))` (program `A123889.P357951394814132540`, by `A123889.P357951394814132540.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6337,7 +6394,7 @@ The definition of A123889 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-4x+6x^3-4x^5+x^7))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123889
@@ -6401,7 +6458,7 @@ end A123889
 /-!
 # A123890: Expansion of g.f.: x/((1-x^2)^5 - 1 + x).
 
-The programs for A123890, the canonical program `A123890.P13243768704351353792` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123890 has offset 0).
+The programs for A123890, the canonical program `A123890.P13243768704351353792` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123890 has offset 0).
 
 The definition of A123890 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-5x+10x^3-10x^5+5x^7-x^9))` (program `A123890.P13243768704351353792`, by `A123890.P13243768704351353792.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6410,7 +6467,7 @@ The definition of A123890 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-5x+10x^3-10x^5+5x^7-x^9))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123890
@@ -6451,7 +6508,7 @@ end A123890
 /-!
 # A123891: Expansion of (1-3*x^2+x^3)/(1-3*x+x^3).
 
-The programs for A123891, the canonical program `A123891.P12058581169349682614` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123891 has offset 0).
+The programs for A123891, the canonical program `A123891.P12058581169349682614` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123891 has offset 0).
 
 The definition of A123891 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1-3x^2+x^3)/(1-3x+x^3))` (program `A123891.P12058581169349682614`, by `A123891.P12058581169349682614.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6460,7 +6517,7 @@ The definition of A123891 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1-3x^2+x^3)/(1-3x+x^3))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123891
@@ -6618,6 +6675,10 @@ namespace A123891
 def P15442471451280089113.Spec : Prop :=
   ∀ n, P15442471451280089113.a n = A123891 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15442471451280089113.correct : P15442471451280089113.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123891] [A123891.P15442471451280089113.a, A123891.P12058581169349682614.a] [A000007, A000007.P6599383543502402472.a, A052536, A052536.P4388754108064257520.a, A122100, A122100.P5267791835643118732.a]
+
 end A123891
 
 /-! ## A123891.P14098592801040697719
@@ -6641,6 +6702,10 @@ namespace A123891
 def P14098592801040697719.Spec : Prop :=
   ∀ n, P14098592801040697719.a n = A123891 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14098592801040697719.correct : P14098592801040697719.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123891] [A123891.P14098592801040697719.a, A123891.P12058581169349682614.a] [A052536, A052536.P4388754108064257520.a, A057427, A057427.P17645173493419391152.a, A122100, A122100.P5267791835643118732.a]
+
 end A123891
 
 /-! ## A123891.P7364243980281148419
@@ -6663,6 +6728,10 @@ namespace A123891
 /-- `A215885(n)-a(n-1)` -/
 def P7364243980281148419.Spec : Prop :=
   ∀ n, P7364243980281148419.a n = A123891 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7364243980281148419.correct : P7364243980281148419.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A123891] [A123891.P7364243980281148419.a, A123891.P12058581169349682614.a] [A215885, A215885.P13055485216990390806.a]
 
 end A123891
 
@@ -6692,7 +6761,7 @@ end A123891
 /-!
 # A123892: Expansion of g.f.: (1+x^2)*(1+2*x^2)/(1-3*x+3*x^2-6*x^3+2*x^4-2*x^5).
 
-The programs for A123892, the canonical program `A123892.P3175531316572455070` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123892 has offset 0).
+The programs for A123892, the canonical program `A123892.P3175531316572455070` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123892 has offset 0).
 
 The definition of A123892 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+3x^2+2x^4)/(1-3x+3x^2-6x^3+2x^4-2x^5))` (program `A123892.P3175531316572455070`, by `A123892.P3175531316572455070.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6701,7 +6770,7 @@ The definition of A123892 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1+3x^2+2x^4)/(1-3x+3x^2-6x^3+2x^4-2x^5))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123892
@@ -6771,7 +6840,7 @@ end A123892
 /-!
 # A123893: Expansion of g.f.: (1+x^2)*(1+2*x^2)*(1+3*x^2)/(1-4*x+6*x^2-18*x^3 +11*x^4-22*x^5+6*x^6-6*x^7).
 
-The programs for A123893, the canonical program `A123893.P14527472888730411030` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123893 has offset 0).
+The programs for A123893, the canonical program `A123893.P14527472888730411030` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123893 has offset 0).
 
 The definition of A123893 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+6x^2+11x^4+6x^6)/(1-4x+6x^2-18x^3+11x^4-22x^5+6x^6-6x^7))` (program `A123893.P14527472888730411030`, by `A123893.P14527472888730411030.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6780,7 +6849,7 @@ The definition of A123893 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1+6x^2+11x^4+6x^6)/(1-4x+6x^2-18x^3+11x^4-22x^5+6x^6-6x^7))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123893
@@ -6847,7 +6916,7 @@ end A123893
 /-!
 # A123894: Expansion of g.f.: (1+x^2)*(1+2*x^2)*(1+3*x^2)*(1+4*x^2)/(1-5*x+10*x^2 -40*x^3+35*x^4-105*x^5 +50*x^6-100*x^7+24*x^8-24*x^9).
 
-The programs for A123894, the canonical program `A123894.P10267483204355062876` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123894 has offset 0).
+The programs for A123894, the canonical program `A123894.P10267483204355062876` is in `Seq.B000.C021`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A123894 has offset 0).
 
 The definition of A123894 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+10x^2+35x^4+50x^6+24x^8)/(1-5x+10x^2-40x^3+35x^4-105x^5+50x^6-100x^7+24x^8-24x^9))` (program `A123894.P10267483204355062876`, by `A123894.P10267483204355062876.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6856,7 +6925,7 @@ The definition of A123894 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1+10x^2+35x^4+50x^6+24x^8)/(1-5x+10x^2-40x^3+35x^4-105x^5+50x^6-100x^7+24x^8-24x^9))`
 
-The canonical program, it is in `Seq.B000.C022`.
+The canonical program, it is in `Seq.B000.C021`.
 -/
 
 namespace A123894

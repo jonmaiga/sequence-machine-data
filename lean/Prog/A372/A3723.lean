@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -44,7 +45,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -108,6 +108,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A372302: Numbers k for which the Zeckendorf representation A014417(k) ends with "1001".
@@ -231,6 +236,10 @@ namespace A372302
 /-- `5*floor((n+1)*ϕ)+3*n+1` -/
 def P12580674500522143423.Spec : Prop :=
   ∀ n, P12580674500522143423.a n = A372302 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12580674500522143423.correct : P12580674500522143423.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A372302] [A372302.P12580674500522143423.a, A372302.P1592687612405792873.a] [A035338, A035338.P2157780946682709003.a]
 
 end A372302
 

@@ -1,4 +1,5 @@
 import SequenceMachineLib.Basic
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -6,6 +7,7 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -35,6 +37,7 @@ import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
@@ -85,6 +88,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A385400: a(n) is the number of free polyominoids that have faces aligned to precisely 3 planes.
@@ -2487,6 +2495,10 @@ namespace A385455
 /-- `lt[A275925(n+1), 6]-(n+1)` -/
 def P8113854337237356581.Spec : Prop :=
   ∀ n, P8113854337237356581.a n = A385455 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8113854337237356581.correct : P8113854337237356581.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A385455] [A385455.P8113854337237356581.f1, A385455.P8113854337237356581.f2, A385455.P8113854337237356581.a, A385455.P1114424316181033930.a] [A275925, A275925.P1014596103965212206.a, A351631, A351631.P11342261309472884604.f1, A351631.P11342261309472884604.f2, A351631.P11342261309472884604.a, A003796, A003796.P430726989961333611.f1, A003796.P430726989961333611.f2, A003796.P430726989961333611.a, A056974, A056974.P14269005406388105579.a, A014082, A014082.P16446960074050354385.a, A035327, A035327.P258997810375859489.a]
 
 end A385455
 

@@ -23,10 +23,10 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -41,7 +41,7 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -106,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -387,7 +388,7 @@ end A309906.P10999032626306360328
 /-!
 # A309907: a(n) is the square of the number consisting of one 1 and n 3's: (133...3)^2.
 
-The programs for A309907, the canonical program `A309907.P13166570784609991471` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A309907 has offset 0).
+The programs for A309907, the canonical program `A309907.P4286895544789976919` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A309907 has offset 0).
 
 The definition of A309907 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -395,15 +396,27 @@ The definition of A309907 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A309907.P13166570784609991471
 
 `((4*10^n-1)/3)²`
-
-The canonical program, it is in `Seq.B000.C045`.
 -/
+
+namespace A309907.P13166570784609991471
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((4 * 10 ^ n : ℤ) - 1 : ℚ) / 3) ^ 2
+
+end
+
+end A309907.P13166570784609991471
 
 namespace A309907
 
 /-- `((4*10^n-1)/3)²` -/
 def P13166570784609991471.Spec : Prop :=
   ∀ n, P13166570784609991471.a n = (A309907 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13166570784609991471.correct : P13166570784609991471.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A309907] [A309907.P13166570784609991471.a, A309907.P4286895544789976919.a] [A097166, A097166.P5005728686269694733.a]
 
 end A309907
 
@@ -436,23 +449,19 @@ end A309907
 /-! ## A309907.P4286895544789976919
 
 `A097166(n)^2`
+
+The canonical program, it is in `Seq.B001.C012`.
 -/
-
-namespace A309907.P4286895544789976919
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A097166 n ^ 2
-
-end
-
-end A309907.P4286895544789976919
 
 namespace A309907
 
 /-- `A097166(n)^2` -/
 def P4286895544789976919.Spec : Prop :=
   ∀ n, P4286895544789976919.a n = A309907 n
+
+theorem P4286895544789976919.correct : P4286895544789976919.Spec := by
+  intro n
+  simp only [A309907]
 
 end A309907
 

@@ -24,7 +24,6 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
@@ -97,6 +96,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4404,6 +4404,10 @@ namespace A262862
 def P2783756949641508034.Spec : Prop :=
   ∀ n, P2783756949641508034.a n = A262862 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2783756949641508034.correct : P2783756949641508034.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A262862] [A262862.P2783756949641508034.a, A262862.P14418862743875080538.a] [A000034, A000034.P10773112074177680709.a, A007583, A007583.P12280822276545964020.a, A037481, A037481.P10494666032556963771.a]
+
 end A262862
 
 /-! ## A262862.P17082795350775455016
@@ -4426,6 +4430,10 @@ namespace A262862
 /-- `A267926(n)-2*A015521(n)` -/
 def P17082795350775455016.Spec : Prop :=
   ∀ n, P17082795350775455016.a n = A262862 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17082795350775455016.correct : P17082795350775455016.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A262862] [A262862.P17082795350775455016.a, A262862.P14418862743875080538.a] [A015521, A015521.P14492886075719711219.a, A267926, A267926.P3358842161293284433.f1, A267926.P3358842161293284433.a]
 
 end A262862
 
@@ -4505,6 +4513,10 @@ namespace A262863
 /-- `A267623(n)-a(n-2)` -/
 def P6679284059625653501.Spec : Prop :=
   ∀ n, P6679284059625653501.a n = A262863 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6679284059625653501.correct : P6679284059625653501.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A262863] [A262863.P6679284059625653501.a, A262863.P4197755064092921261.a] [A267623, A267623.P14376251249606670418.a]
 
 end A262863
 
@@ -4921,6 +4933,10 @@ namespace A262864
 def P7185577911741063149.Spec : Prop :=
   ∀ n, P7185577911741063149.a n = A262864 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7185577911741063149.correct : P7185577911741063149.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A262864] [A262864.P7185577911741063149.f1, A262864.P7185577911741063149.a, A262864.P12534188343390947826.a] [A016029, A016029.P17561948932601970067.a]
+
 end A262864
 
 /-! ## A262864.P16652329619020324260
@@ -4947,6 +4963,10 @@ namespace A262864
 def P16652329619020324260.Spec : Prop :=
   ∀ n, P16652329619020324260.a n = (A262864 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16652329619020324260.correct : P16652329619020324260.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A262864] [A262864.P16652329619020324260.f1, A262864.P16652329619020324260.a, A262864.P12534188343390947826.a] [A100088, A100088.P16898438507576814989.a]
+
 end A262864
 
 /-! ## A262864.P16678710399423042525
@@ -4969,6 +4989,10 @@ namespace A262864
 /-- `A083329(n)-a(n-2)` -/
 def P16678710399423042525.Spec : Prop :=
   ∀ n, P16678710399423042525.a n = A262864 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16678710399423042525.correct : P16678710399423042525.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A262864] [A262864.P16678710399423042525.a, A262864.P12534188343390947826.a] [A083329, A083329.P4694049377414067129.a]
 
 end A262864
 
@@ -5110,6 +5134,10 @@ namespace A262864
 /-- `∑[A007910(n+1)-A000079(n)]` -/
 def P5555346712296807436.Spec : Prop :=
   ∀ n, P5555346712296807436.a n = A262864 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5555346712296807436.correct : P5555346712296807436.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A262864] [A262864.P5555346712296807436.f1, A262864.P5555346712296807436.a, A262864.P12534188343390947826.a] [A000079, A000079.P10855139691139572931.a, A007910, A007910.P14724443002774358306.a]
 
 end A262864
 

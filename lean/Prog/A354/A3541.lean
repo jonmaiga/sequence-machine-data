@@ -33,6 +33,7 @@ import Seq.B000.C037
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -109,6 +110,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3444,6 +3447,10 @@ namespace A354131
 def P15337134817742412986.Spec : Prop :=
   ∀ n, (P15337134817742412986.a n : ℤ) = A354131 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15337134817742412986.correct : P15337134817742412986.Spec := by
+  sequence_tactic Tactics.keepers_merged [A354131] [A354131.P15337134817742412986.a, A354131.P9248415867984586130.a] []
+
 end A354131
 
 /-! ## A354131.P3405878798731245017
@@ -3466,6 +3473,10 @@ namespace A354131
 /-- `3*(2-(2*(1-a(n-2))-a(n-1)))` -/
 def P3405878798731245017.Spec : Prop :=
   ∀ n, P3405878798731245017.a n = A354131 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P3405878798731245017.correct : P3405878798731245017.Spec := by
+  sequence_tactic Tactics.keepers_merged [A354131] [A354131.P3405878798731245017.a, A354131.P9248415867984586130.a] []
 
 end A354131
 
@@ -3492,6 +3503,10 @@ namespace A354131
 /-- `Δ[A083858(n)]` -/
 def P18360658527603668733.Spec : Prop :=
   ∀ n, P18360658527603668733.a n = A354131 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18360658527603668733.correct : P18360658527603668733.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A354131] [A354131.P18360658527603668733.f1, A354131.P18360658527603668733.a, A354131.P9248415867984586130.a] [A083858, A083858.P7938592878406307187.a]
 
 end A354131
 
@@ -3542,6 +3557,10 @@ namespace A354131
 def P15919212644334746491.Spec : Prop :=
   ∀ n, P15919212644334746491.a n = A354131 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15919212644334746491.correct : P15919212644334746491.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A354131] [A354131.P15919212644334746491.a, A354131.P9248415867984586130.a] [A180141, A180141.P17295838885344035598.a]
+
 end A354131
 
 /-! ## A354131.P9849385099096779941
@@ -3564,6 +3583,10 @@ namespace A354131
 /-- `A083858(n+1)-A083858(n)` -/
 def P9849385099096779941.Spec : Prop :=
   ∀ n, P9849385099096779941.a n = A354131 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9849385099096779941.correct : P9849385099096779941.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A354131] [A354131.P9849385099096779941.a, A354131.P9248415867984586130.a] [A083858, A083858.P7938592878406307187.a]
 
 end A354131
 
@@ -8266,7 +8289,7 @@ end A354184
 /-!
 # A354185: Möbius transform of A348717.
 
-The programs for A354185, the canonical program `A354185.P4089196723141090092` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A354185 has offset 1).
+The programs for A354185, the canonical program `A354185.P4089196723141090092` is in `Seq.B006.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A354185 has offset 1).
 
 The definition of A354185 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A348717, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -8275,7 +8298,7 @@ The definition of A354185 is `conditional`: the Lean definition is an OEIS formu
 
 `∑{d}[n+1, A008683((n+1)/#)*A348717(#)]`
 
-The canonical program, it is in `Seq.B007.C001`.
+The canonical program, it is in `Seq.B006.C002`.
 -/
 
 namespace A354185

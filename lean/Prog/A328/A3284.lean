@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -8,6 +9,7 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
@@ -20,6 +22,7 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -101,6 +104,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A328400: Smallest number with the same set of distinct prime exponents as n.
@@ -9590,6 +9598,10 @@ namespace A328493
 /-- `2*A082669(1+n)-1` -/
 def P6985868911874467737.Spec : Prop :=
   ∀ n, P6985868911874467737.a n = A328493 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6985868911874467737.correct : P6985868911874467737.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A328493] [A328493.P6985868911874467737.a, A328493.P13594218802109558231.a] [A082669, A082669.P14570956005503308455.a, A126251, A126251.P11782927030317961986.a, A006512, A006512.P8157243218962949380.a, A001359, A001359.P8865495035699438537.a, A077800, A077800.P16009445446139691322.a]
 
 end A328493
 

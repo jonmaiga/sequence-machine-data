@@ -16,9 +16,8 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C023
-import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -34,7 +33,7 @@ import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C004
-import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C010
 import Seq.B002.C000
@@ -72,6 +71,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3077,6 +3077,10 @@ namespace A252970
 /-- `∑[A000389(n)+(∑[n]-2)*C(n, 2)]` -/
 def P2738325942618740375.Spec : Prop :=
   ∀ n, P2738325942618740375.a n = A252970 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2738325942618740375.correct : P2738325942618740375.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A252970] [A252970.P2738325942618740375.f2, A252970.P2738325942618740375.f1, A252970.P2738325942618740375.a, A252970.P17127633440235983922.f2, A252970.P17127633440235983922.f1, A252970.P17127633440235983922.a] [A000389, A000389.P15450220129395289428.a]
 
 end A252970
 

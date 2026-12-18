@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -14,7 +15,7 @@ import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C019
+import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -27,15 +28,13 @@ import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
@@ -85,6 +84,11 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A316100: Numbers k such that k is deficient but k+1 is abundant, that is, a deficient number followed by an abundant number.
@@ -3042,6 +3046,10 @@ namespace A316160
 /-- `2*Δ[A060747(n)*A111297(n)]` -/
 def P13123242928267186193.Spec : Prop :=
   ∀ n, P13123242928267186193.a n = A316160 (n + 3)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13123242928267186193.correct : P13123242928267186193.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A316160] [A316160.P13123242928267186193.f1, A316160.P13123242928267186193.a, A316160.P3384596665128637693.a] [A060747, A060747.P16920431360270313306.a, A111297, A111297.P3373144259820617431.a]
 
 end A316160
 

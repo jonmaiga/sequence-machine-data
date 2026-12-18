@@ -20,13 +20,14 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C041
@@ -49,6 +50,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -105,6 +107,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4283,7 +4286,7 @@ end A174240.P11115088480298943623
 /-!
 # A174241: Primes p such that 2*p-3 and 4*p-5 are also prime.
 
-The programs for A174241, the canonical program `A174241.P13758903175279605930` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A174241 has offset 1).
+The programs for A174241, the canonical program `A174241.P13758903175279605930` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A174241 has offset 1).
 
 The definition of A174241 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4292,7 +4295,7 @@ The definition of A174241 is `conjectured`: the Lean definition is a formula tha
 
 `p?[A124485(n+1)+1]`
 
-The canonical program, it is in `Seq.B010.C000`.
+The canonical program, it is in `Seq.B009.C000`.
 -/
 
 namespace A174241
@@ -4330,6 +4333,10 @@ namespace A174241
 /-- `p?[A152843(n+1)+3]` -/
 def P17352316463895957314.Spec : Prop :=
   ∀ n, P17352316463895957314.a n = A174241 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17352316463895957314.correct : P17352316463895957314.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A174241] [A174241.P17352316463895957314.f1, A174241.P17352316463895957314.a, A174241.P13758903175279605930.f1, A174241.P13758903175279605930.a] [A124485, A124485.P12550147880287035741.a, A152843, A152843.P3860373774675927936.a, A005384, A005384.P4537023799186511760.f1, A005384.P4537023799186511760.a, A348511, A348511.P16032306020572469586.f1, A348511.P16032306020572469586.f2, A348511.P16032306020572469586.a, A246277, A246277.P3450750564944014413.a]
 
 end A174241
 

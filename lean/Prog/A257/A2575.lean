@@ -16,7 +16,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C018
+import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -29,6 +29,7 @@ import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
@@ -49,7 +50,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -106,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3181,7 +3182,7 @@ end A257521.P9163452581289856058
 /-!
 # A257522: Table T(i,j) = denominator of (1/i + 1/j) = i*j/gcd(i*j,i+j) read by antidiagonals (i >= 1, j >= 1).
 
-The programs for A257522, the canonical program `A257522.P1857815431269029601` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257522 has offset 1).
+The programs for A257522, the canonical program `A257522.P1857815431269029601` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257522 has offset 1).
 
 The definition of A257522 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3190,7 +3191,7 @@ The definition of A257522 is `conjectured`: the Lean definition is a formula tha
 
 `A003991(n+1)/gcd(A003991(n+1), A141387(n))`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A257522
@@ -7404,6 +7405,10 @@ namespace A257567
 def P11566071362034009189.Spec : Prop :=
   ∀ n, (P11566071362034009189.a n : ℤ) = A257567 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11566071362034009189.correct : P11566071362034009189.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A257567] [A257567.P11566071362034009189.a, A257567.P6211609735986924028.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A007949, A007949.P16509802526550351827.a, A061725, A061725.P7248628641150990420.a]
+
 end A257567
 
 /-! ## A257567.P6211609735986924028
@@ -7445,6 +7450,10 @@ namespace A257567
 /-- `val(A061725(n+1), 3)` -/
 def P4532601609499404014.Spec : Prop :=
   ∀ n, (P4532601609499404014.a n : ℤ) = A257567 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4532601609499404014.correct : P4532601609499404014.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A257567] [A257567.P4532601609499404014.a, A257567.P6211609735986924028.a] [A007949, A007949.P16509802526550351827.a, A061725, A061725.P7248628641150990420.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A257567
 
@@ -9178,7 +9187,7 @@ end A257588
 /-!
 # A257589: a(n) = (2n+1)^2*Catalan(n).
 
-The programs for A257589, the canonical program `A257589.P4597580534810124875` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257589 has offset 0).
+The programs for A257589, the canonical program `A257589.P4597580534810124875` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A257589 has offset 0).
 
 The definition of A257589 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(2*n+1)²*A000108(n)` (program `A257589.P4597580534810124875`, by `A257589.P4597580534810124875.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9187,7 +9196,7 @@ The definition of A257589 is `verified`: the Lean definition is proven equivalen
 
 `(2*n+1)²*A000108(n)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A257589
@@ -9646,6 +9655,10 @@ namespace A257589
 /-- `A000108(n)/(1/A005408(n))²` -/
 def P8418783436280083506.Spec : Prop :=
   ∀ n, P8418783436280083506.a n = (A257589 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8418783436280083506.correct : P8418783436280083506.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A257589] [A257589.P8418783436280083506.a, A257589.P4597580534810124875.a] [A000108, A000108.P17551949696095299361.a, A005408, A005408.P17437947328870227736.a]
 
 end A257589
 

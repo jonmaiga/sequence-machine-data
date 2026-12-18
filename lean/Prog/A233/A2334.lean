@@ -18,7 +18,6 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C024
@@ -45,6 +44,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C010
@@ -90,6 +90,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3595,6 +3596,10 @@ namespace A233450
 def P3848389844489935827.Spec : Prop :=
   ∀ n, P3848389844489935827.a n = A233450 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3848389844489935827.correct : P3848389844489935827.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A233450] [A233450.P3848389844489935827.f1, A233450.P3848389844489935827.a, A233450.P5186238525161446861.a] [A080872, A080872.P4709834132088589509.a]
+
 end A233450
 
 /-! ## A233450.P2683176506382705315
@@ -3617,6 +3622,10 @@ namespace A233450
 /-- `A129444(n+2)-1` -/
 def P2683176506382705315.Spec : Prop :=
   ∀ n, P2683176506382705315.a n = A233450 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2683176506382705315.correct : P2683176506382705315.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A233450] [A233450.P2683176506382705315.a, A233450.P5186238525161446861.a] [A129444, A129444.P9566826332152955817.a]
 
 end A233450
 
@@ -3797,6 +3806,10 @@ namespace A233450
 def P1031678910538396707.Spec : Prop :=
   ∀ n, P1031678910538396707.a n = (A233450 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1031678910538396707.correct : P1031678910538396707.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A233450] [A233450.P1031678910538396707.a, A233450.P5186238525161446861.a] [A136331, A136331.P14148735285691192047.a]
+
 end A233450
 
 /-! ## A233450.P16663854407439629201
@@ -3843,6 +3856,10 @@ namespace A233450
 def P16169883542888993162.Spec : Prop :=
   ∀ n, P16169883542888993162.a n = A233450 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16169883542888993162.correct : P16169883542888993162.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A233450] [A233450.P16169883542888993162.a, A233450.P5186238525161446861.a] [A077291, A077291.P18405443492975437405.a, A080806, A080806.P3674201817425840537.a]
+
 end A233450
 
 /-! ## A233450.P6574942168260942447
@@ -3866,6 +3883,10 @@ namespace A233450
 def P6574942168260942447.Spec : Prop :=
   ∀ n, P6574942168260942447.a n = A233450 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6574942168260942447.correct : P6574942168260942447.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A233450] [A233450.P6574942168260942447.a, A233450.P5186238525161446861.a] [A179934, A179934.P8884875064244638553.a, A181442, A181442.P7107322903478687717.a]
+
 end A233450
 
 /-! ## A233450.P15508445346470082978
@@ -3888,6 +3909,10 @@ namespace A233450
 /-- `A216073(n+2)-(A179934(n+1)+A080806(n+2))` -/
 def P15508445346470082978.Spec : Prop :=
   ∀ n, P15508445346470082978.a n = A233450 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15508445346470082978.correct : P15508445346470082978.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A233450] [A233450.P15508445346470082978.a, A233450.P5186238525161446861.a] [A080806, A080806.P3674201817425840537.a, A179934, A179934.P8884875064244638553.a, A216073, A216073.P7734071452460885848.a]
 
 end A233450
 
@@ -4586,6 +4611,10 @@ namespace A233468
 /-- `Δ[A038194(1+n)]` -/
 def P5694477865458927826.Spec : Prop :=
   ∀ n, P5694477865458927826.a n = A233468 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5694477865458927826.correct : P5694477865458927826.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A233468] [A233468.P5694477865458927826.f1, A233468.P5694477865458927826.a, A233468.P18238673532543275021.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A010888, A010888.P12602340911021437531.a, A038194, A038194.P4142280690409945291.a]
 
 end A233468
 

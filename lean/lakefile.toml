@@ -16,6 +16,12 @@ linter.unusedVariables = false
 [[lean_lib]]
 name = "SequenceMachineLib"
 
+# The proof tactics: Tactics/Run.lean runs the script of a tactic where a proof calls it (`sequence_tactic
+# Tactics.<name> ...`), Tactics/<name>.lean is generated from the script Tactics/<name>.tactic.
+[[lean_lib]]
+name = "Tactics"
+globs = ["Tactics.+"]
+
 # Generated: per sequence, the canonical program and definition.
 [[lean_lib]]
 name = "Seq"
@@ -26,6 +32,11 @@ globs = ["Seq.+"]
 [[lean_lib]]
 name = "Prog"
 globs = ["Prog.+"]
+# One theorem at a time: the `lean` command elaborates the theorems of a file in parallel by default, and a file
+# with many tactic proofs then takes several times the processor time and more memory (a file with 190 of them:
+# 2,200 s and 9.9 GB, against 511 s and 6.4 GB). A build runs many files at once instead. Weak: not part of what
+# makes lake build a file again.
+weakLeanArgs = ["-DElab.async=false"]
 
 # Hand-written proofs, never written by the generator. One theorem per file: Proof/A000/A000045.lean holds the anchor
 # `A000045.anchor`, Proof/A000/A000217/P<hash>.lean the proof `A000217.P<hash>.correct` of a claim (`Spec`) in Prog.

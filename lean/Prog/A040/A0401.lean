@@ -1,4 +1,5 @@
 import SequenceMachineLib.Basic
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -11,7 +12,7 @@ import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C018
+import Seq.B000.C017
 import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C032
@@ -33,7 +34,6 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
-import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
@@ -46,9 +46,9 @@ import Seq.B004.C003
 import Seq.B004.C004
 import Seq.B005.C000
 import Seq.B005.C002
+import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
-import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
 import Seq.Opaque.C001
@@ -75,6 +75,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A040100: Primes p such that x^4 = 2 has no solution mod p.
@@ -2009,6 +2014,10 @@ namespace A040117
 /-- `A017581(A167055(n+1))` -/
 def P4407097547394052502.Spec : Prop :=
   ∀ n, P4407097547394052502.a n = A040117 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4407097547394052502.correct : P4407097547394052502.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A040117] [A040117.P4407097547394052502.a, A040117.P5220825624674158384.f1, A040117.P5220825624674158384.a] [A017581, A017581.P8854877261644846518.a, A167055, A167055.P8738677862289622729.a]
 
 end A040117
 

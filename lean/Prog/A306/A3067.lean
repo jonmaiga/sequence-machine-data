@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -33,7 +32,7 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C006
-import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -56,7 +55,6 @@ import Seq.B005.C001
 import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B007.C000
 import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
@@ -85,6 +83,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3816,6 +3815,10 @@ namespace A306771
 def P5435164665220882716.Spec : Prop :=
   ∀ n, (P5435164665220882716.a n : ℤ) = A306771 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5435164665220882716.correct : P5435164665220882716.Spec := by
+  sequence_tactic Tactics.keepers_merged [A306771] [A306771.P5435164665220882716.a, A306771.P35156319757117047.a] []
+
 end A306771
 
 /-! ## A306771.P15631998168735181613
@@ -3864,6 +3867,10 @@ namespace A306771
 /-- `∑[18-a(n-1)]` -/
 def P16140142757552968365.Spec : Prop :=
   ∀ n, P16140142757552968365.a n = A306771 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P16140142757552968365.correct : P16140142757552968365.Spec := by
+  sequence_tactic Tactics.keepers_merged [A306771] [A306771.P16140142757552968365.f1, A306771.P16140142757552968365.a, A306771.P35156319757117047.a] []
 
 end A306771
 
@@ -4069,6 +4076,10 @@ namespace A306771
 /-- `3*(n%2+3*n+1)` -/
 def P18233198797488024568.Spec : Prop :=
   ∀ n, (P18233198797488024568.a n : ℤ) = A306771 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P18233198797488024568.correct : P18233198797488024568.Spec := by
+  sequence_tactic Tactics.keepers_merged [A306771] [A306771.P18233198797488024568.a, A306771.P35156319757117047.a] []
 
 end A306771
 

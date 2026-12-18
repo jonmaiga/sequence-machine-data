@@ -26,7 +26,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C033
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -97,6 +97,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2559,6 +2560,10 @@ namespace A304726
 /-- `(∑[a(n-1)-2]-3)²-1` -/
 def P7407318184625599856.Spec : Prop :=
   ∀ n, P7407318184625599856.a n = A304726 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P7407318184625599856.correct : P7407318184625599856.Spec := by
+  sequence_tactic Tactics.keepers_merged [A304726] [A304726.P7407318184625599856.f1, A304726.P7407318184625599856.a, A304726.P3688958258049521962.a] []
 
 end A304726
 

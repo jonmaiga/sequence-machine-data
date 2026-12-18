@@ -18,6 +18,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
@@ -26,7 +27,6 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
@@ -80,6 +80,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2271,6 +2273,10 @@ namespace A250352
 def P13204943338219121223.Spec : Prop :=
   ∀ n, (P13204943338219121223.a n : ℤ) = A250352 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13204943338219121223.correct : P13204943338219121223.Spec := by
+  sequence_tactic Tactics.keepers_merged [A250352] [A250352.P13204943338219121223.f2, A250352.P13204943338219121223.f1, A250352.P13204943338219121223.a, A250352.P15280124122934098730.a] []
+
 end A250352
 
 /-! ## A250352.P16712786943168881830
@@ -2479,6 +2485,10 @@ namespace A250352
 def P3585515084226360090.Spec : Prop :=
   ∀ n, P3585515084226360090.a n = A250352 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3585515084226360090.correct : P3585515084226360090.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A250352] [A250352.P3585515084226360090.a, A250352.P15280124122934098730.a] [A027620, A027620.P6451220114165535432.a, A061222, A061222.P12905291855604016356.a]
+
 end A250352
 
 /-! ## A250352.P11604305289007670688
@@ -2501,6 +2511,10 @@ namespace A250352
 /-- `2*(A027480(n+1)+1)` -/
 def P11604305289007670688.Spec : Prop :=
   ∀ n, P11604305289007670688.a n = A250352 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11604305289007670688.correct : P11604305289007670688.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A250352] [A250352.P11604305289007670688.a, A250352.P15280124122934098730.a] [A027480, A027480.P4665495128858654812.a]
 
 end A250352
 

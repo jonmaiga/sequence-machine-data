@@ -14,20 +14,19 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
@@ -106,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -158,6 +158,10 @@ namespace A361000
 /-- `A321014(1+n)+A096737(n+1)` -/
 def P14833762425923584365.Spec : Prop :=
   ∀ n, P14833762425923584365.a n = A361000 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14833762425923584365.correct : P14833762425923584365.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A361000] [A361000.P14833762425923584365.a, A361000.P4616030779628208533.f1, A361000.P4616030779628208533.f2, A361000.P4616030779628208533.a] [A096737, A096737.P12937358250781418513.f1, A096737.P12937358250781418513.a, A321014, A321014.P587063987289819860.f1, A321014.P587063987289819860.a]
 
 end A361000
 
@@ -3756,6 +3760,10 @@ namespace A361025
 /-- `A336937(n+1)-A007814(n+1)` -/
 def P152739747742070564.Spec : Prop :=
   ∀ n, P152739747742070564.a n = A361025 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P152739747742070564.correct : P152739747742070564.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A361025] [A361025.P152739747742070564.a, A361025.P363613384465024841.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A007814, A007814.P13537437864234730737.a, A336937, A336937.P4577035631224528791.a, A001511, A001511.P17146462531039486101.a, A286357, A286357.P14769850405548421969.a, A006519, A006519.P10435570611646570274.a, A171977, A171977.P14092944863121073856.a]
 
 end A361025
 

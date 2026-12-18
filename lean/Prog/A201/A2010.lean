@@ -24,15 +24,17 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C044
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -100,6 +102,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -108,7 +111,7 @@ set_option linter.unreachableTactic false
 /-!
 # A201003: Triangular numbers, T(m), that are four-fifths of another triangular number: T(m) such that 5*T(m) = 4*T(k) for some k.
 
-The programs for A201003, the canonical program `A201003.P15443204175329768226` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201003 has offset 0).
+The programs for A201003, the canonical program `A201003.P15443204175329768226` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201003 has offset 0).
 
 The definition of A201003 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -170,7 +173,7 @@ end A201003
 
 `322*a(n-1)-a(n-2)+36` with `a(0)=0, a(1)=36`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A201003
@@ -205,6 +208,10 @@ namespace A201003
 /-- `36*A298271(n)` -/
 def P6480703742143337273.Spec : Prop :=
   ∀ n, P6480703742143337273.a n = A201003 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6480703742143337273.correct : P6480703742143337273.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201003] [A201003.P6480703742143337273.a, A201003.P15443204175329768226.a] [A298271, A298271.P2586412904252829200.a]
 
 end A201003
 
@@ -255,12 +262,16 @@ namespace A201003
 def P15941723962347857166.Spec : Prop :=
   ∀ n, P15941723962347857166.a n = A201003 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15941723962347857166.correct : P15941723962347857166.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201003] [A201003.P15941723962347857166.f1, A201003.P15941723962347857166.a, A201003.P15443204175329768226.a] [A207832, A207832.P8036040487885689871.a]
+
 end A201003
 
 /-!
 # A201004: Triangular numbers, T(m), that are five-quarters of another triangular number; T(m) such that 4*T(m) = 5*T(k) for some k.
 
-The programs for A201004, the canonical program `A201004.P18406557629316356662` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201004 has offset 0).
+The programs for A201004, the canonical program `A201004.P18406557629316356662` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201004 has offset 0).
 
 The definition of A201004 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -322,7 +333,7 @@ end A201004
 
 `322*a(n-1)-a(n-2)+45` with `a(0)=0, a(1)=45`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A201004
@@ -358,6 +369,10 @@ namespace A201004
 def P14355071387322721814.Spec : Prop :=
   ∀ n, P14355071387322721814.a n = A201004 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14355071387322721814.correct : P14355071387322721814.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201004] [A201004.P14355071387322721814.a, A201004.P18406557629316356662.a] [A298271, A298271.P2586412904252829200.a]
+
 end A201004
 
 /-! ## A201004.P3300352485779221015
@@ -380,6 +395,10 @@ namespace A201004
 /-- `5/4*A201003(n)` -/
 def P3300352485779221015.Spec : Prop :=
   ∀ n, P3300352485779221015.a n = (A201004 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3300352485779221015.correct : P3300352485779221015.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201004] [A201004.P3300352485779221015.a, A201004.P18406557629316356662.a] [A201003, A201003.P15443204175329768226.a]
 
 end A201004
 
@@ -930,7 +949,7 @@ end A201007.P10084978373185649498
 /-!
 # A201008: Triangular numbers, T(m), that are five-sixths of another triangular number: T(m) such that 6*T(m) = 5*T(k) for some k.
 
-The programs for A201008, the canonical program `A201008.P8240038144861656259` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201008 has offset 0).
+The programs for A201008, the canonical program `A201008.P8240038144861656259` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201008 has offset 0).
 
 The definition of A201008 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -992,7 +1011,7 @@ end A201008
 
 `482*a(n-1)-a(n-2)+55` with `a(0)=0, a(1)=55`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A201008
@@ -5904,7 +5923,7 @@ end A201041.P8018479076960708597
 /-!
 # A201043: Number of -n..n arrays of 4 elements with adjacent element differences also in -n..n.
 
-The programs for A201043, the canonical program `A201043.P15963477748496504032` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201043 has offset 1).
+The programs for A201043, the canonical program `A201043.P15963477748496504032` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201043 has offset 1).
 
 The definition of A201043 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5936,7 +5955,7 @@ end A201043
 
 `29/4*(n+1)^4+29/2*(n+1)^3+51/4*(n+1)²+11/2*(n+1)+1`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A201043
@@ -5973,7 +5992,7 @@ end A201043
 /-!
 # A201044: Number of -n..n arrays of 5 elements with adjacent element differences also in -n..n.
 
-The programs for A201044, the canonical program `A201044.P4855246329398533956` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201044 has offset 1).
+The programs for A201044, the canonical program `A201044.P4855246329398533956` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201044 has offset 1).
 
 The definition of A201044 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5982,7 +6001,7 @@ The definition of A201044 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((99+567x+602x^2+78x^3+7x^4-x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A201044
@@ -8628,7 +8647,7 @@ end A201078.P6864292904319939828
 /-!
 # A201081: Number of -1..1 arrays of n elements with first and second differences also in -1..1.
 
-The programs for A201081, the canonical program `A201081.P7926656445555104519` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201081 has offset 1).
+The programs for A201081, the canonical program `A201081.P7926656445555104519` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201081 has offset 1).
 
 The definition of A201081 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 358 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8637,7 +8656,7 @@ The definition of A201081 is `conjectured`: the Lean definition is a formula tha
 
 `2*a(n-1)-a(n-2)+a(n-3)+a(n-4)` with `a(0)=3, a(1)=7, a(2)=13, a(3)=25`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A201081
@@ -8861,7 +8880,7 @@ end A201081
 /-!
 # A201082: Number of -2..2 arrays of n elements with first and second differences also in -2..2.
 
-The programs for A201082, the canonical program `A201082.P18326038171689948527` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201082 has offset 1).
+The programs for A201082, the canonical program `A201082.P18326038171689948527` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201082 has offset 1).
 
 The definition of A201082 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 204 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8870,7 +8889,7 @@ The definition of A201082 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((5+4x-5x^2-5x^3-7x^4-9x^5+x^6+7x^7+3x^8)/(1-3x-x^2+2x^3+2x^5+4x^6-2x^8-x^9))`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A201082

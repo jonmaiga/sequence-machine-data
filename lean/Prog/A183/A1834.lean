@@ -8,7 +8,6 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
@@ -17,10 +16,11 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -36,7 +36,6 @@ import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C051
@@ -45,7 +44,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C006
 import Seq.B001.C008
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B002.C000
 import Seq.B002.C002
 import Seq.B002.C004
@@ -79,6 +78,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1854,6 +1854,10 @@ namespace A183425
 /-- `A004171(n)+(n+1)²%3` -/
 def P12215039163991644084.Spec : Prop :=
   ∀ n, P12215039163991644084.a n = A183425 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12215039163991644084.correct : P12215039163991644084.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A183425] [A183425.P12215039163991644084.a, A183425.P398023806096275593.a] [A004171, A004171.P4825528214568774058.a]
 
 end A183425
 
@@ -5755,6 +5759,10 @@ namespace A183494
 /-- `A106624(2*n)+A106624(A005131(n))` -/
 def P11521810921662319466.Spec : Prop :=
   ∀ n, P11521810921662319466.a n = A183494 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11521810921662319466.correct : P11521810921662319466.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A183494] [A183494.P11521810921662319466.a, A183494.P3190851867238133307.a] [A000079, A000079.P10855139691139572931.a, A005131, A005131.P14294973501855526929.a, A106624, A106624.P14898792505523328215.a]
 
 end A183494
 

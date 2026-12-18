@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -10,26 +11,24 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
+import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B000.C053
@@ -84,6 +83,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A008102: Coordination sequence T7 for Zeolite Code EUO.
@@ -780,6 +784,10 @@ namespace A008123
 def P2596226814372911583.Spec : Prop :=
   ∀ n, P2596226814372911583.a n = A008123 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2596226814372911583.correct : P2596226814372911583.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A008123] [A008123.P2596226814372911583.f1, A008123.P2596226814372911583.a, A008123.P1715340732610126611.f1, A008123.P1715340732610126611.a] [A005893, A005893.P12560717778126936227.a, A113127, A113127.P4880380330183245715.a, A289139, A289139.P15065679328476845038.a]
+
 end A008123
 
 /-! ## A008123.P17582496217241333144
@@ -832,6 +840,10 @@ namespace A008123
 def P6843979098982210419.Spec : Prop :=
   ∀ n, P6843979098982210419.a n = A008123 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6843979098982210419.correct : P6843979098982210419.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A008123] [A008123.P6843979098982210419.f1, A008123.P6843979098982210419.a, A008123.P1715340732610126611.f1, A008123.P1715340732610126611.a] [A005893, A005893.P12560717778126936227.a, A105343, A105343.P8549059243923286326.a, A289139, A289139.P15065679328476845038.a]
+
 end A008123
 
 /-! ## A008123.P5352509436498296594
@@ -857,6 +869,10 @@ namespace A008123
 /-- `A333574(2*n+1)-∑[A289139(n)]` -/
 def P5352509436498296594.Spec : Prop :=
   ∀ n, P5352509436498296594.a n = A008123 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5352509436498296594.correct : P5352509436498296594.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A008123] [A008123.P5352509436498296594.f1, A008123.P5352509436498296594.a, A008123.P1715340732610126611.f1, A008123.P1715340732610126611.a] [A005893, A005893.P12560717778126936227.a, A289139, A289139.P15065679328476845038.a, A333574, A333574.P2117337091251710815.a]
 
 end A008123
 

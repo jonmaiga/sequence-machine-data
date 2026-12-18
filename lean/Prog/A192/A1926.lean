@@ -12,7 +12,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
-import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -21,7 +21,6 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -102,6 +101,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3629,7 +3629,7 @@ end A192654
 /-!
 # A192655: Floor-Sqrt transform of central binomial coefficients (A000984).
 
-The programs for A192655, the canonical program `A192655.P14527991431701777898` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A192655 has offset 0).
+The programs for A192655, the canonical program `A192655.P16943909988978456992` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A192655 has offset 0).
 
 The definition of A192655 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3637,9 +3637,17 @@ The definition of A192655 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A192655.P14527991431701777898
 
 `sqrt(A065738(n))`
-
-The canonical program, it is in `Seq.B003.C003`.
 -/
+
+namespace A192655.P14527991431701777898
+noncomputable section
+
+def a : ℕ → ℝ := SequenceMachineLib.memo fun n =>
+  Real.sqrt (A065738 n : ℝ)
+
+end
+
+end A192655.P14527991431701777898
 
 namespace A192655
 
@@ -3647,28 +3655,28 @@ namespace A192655
 def P14527991431701777898.Spec : Prop :=
   ∀ n, P14527991431701777898.a n = (A192655 n : ℝ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14527991431701777898.correct : P14527991431701777898.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A192655] [A192655.P14527991431701777898.a, A192655.P16943909988978456992.a] [A065738, A065738.P10550845341086057778.a, A000984, A000984.P7946844122574426130.a, A048760, A048760.P9900115946027900201.a, A000196, A000196.P15434771586934192083.a, A000290, A000290.P12206242496348924484.a]
+
 end A192655
 
 /-! ## A192655.P16943909988978456992
 
 `floor(sqrt(C(2*n, n)))`
+
+The canonical program, it is in `Seq.B000.C032`.
 -/
-
-namespace A192655.P16943909988978456992
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.sqrt (Nat.choose (2 * n) n)
-
-end
-
-end A192655.P16943909988978456992
 
 namespace A192655
 
 /-- `floor(sqrt(C(2*n, n)))` -/
 def P16943909988978456992.Spec : Prop :=
   ∀ n, (P16943909988978456992.a n : ℤ) = A192655 n
+
+theorem P16943909988978456992.correct : P16943909988978456992.Spec := by
+  intro n
+  simp only [A192655]
 
 end A192655
 
@@ -4098,7 +4106,7 @@ end A192655
 /-!
 # A192656: Partial sums of the Floor-Sqrt transform of central binomial coefficients.
 
-The programs for A192656, the canonical program `A192656.P15892552188693503180` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A192656 has offset 0).
+The programs for A192656, the canonical program `A192656.P15892552188693503180` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A192656 has offset 0).
 
 The definition of A192656 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 334 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4107,7 +4115,7 @@ The definition of A192656 is `conjectured`: the Lean definition is a formula tha
 
 `∑[A192655(n)]`
 
-The canonical program, it is in `Seq.B004.C002`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A192656
@@ -5030,6 +5038,10 @@ namespace A192663
 /-- `floor(sqrt(A005809(n)))` -/
 def P4494546551923171668.Spec : Prop :=
   ∀ n, P4494546551923171668.a n = A192663 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4494546551923171668.correct : P4494546551923171668.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A192663] [A192663.P4494546551923171668.a, A192663.P10056951974513112194.a] [A005809, A005809.P15087077436016713419.a]
 
 end A192663
 
@@ -7802,6 +7814,10 @@ namespace A192675
 def P9790306627289673565.Spec : Prop :=
   ∀ n, P9790306627289673565.a n = A192675 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9790306627289673565.correct : P9790306627289673565.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A192675] [A192675.P9790306627289673565.a, A192675.P9034443192618425155.a] [A000196, A000196.P15434771586934192083.a, A000957, A000957.P17024256012114130201.a]
+
 end A192675
 
 /-!
@@ -9351,6 +9367,10 @@ namespace A192685
 /-- `A000196(A051286(n))` -/
 def P4151470102402630892.Spec : Prop :=
   ∀ n, P4151470102402630892.a n = A192685 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4151470102402630892.correct : P4151470102402630892.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A192685] [A192685.P4151470102402630892.a, A192685.P16290214080054611926.a] [A000196, A000196.P15434771586934192083.a, A051286, A051286.P11633578616648757307.f1, A051286.P11633578616648757307.a]
 
 end A192685
 

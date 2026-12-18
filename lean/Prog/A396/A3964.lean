@@ -7,14 +7,13 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C009
 import Seq.B000.C010
-import Seq.B000.C011
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C041
 import Seq.B000.C044
@@ -24,11 +23,11 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C010
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C004
@@ -2298,7 +2297,7 @@ end A396466.P5690423837971250336
 /-!
 # A396467: a(n) is the number of distinct triples of triangles chosen from n^2 unit triangles of a triangular grid up to rotation and excluding the centers of three triangles in a same symmetrical axis.
 
-The programs for A396467, the canonical program `A396467.P1293345253100451359` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396467 has offset 1).
+The programs for A396467, the canonical program `A396467.P1293345253100451359` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396467 has offset 1).
 
 The definition of A396467 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2307,7 +2306,7 @@ The definition of A396467 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A396285(n+1)-C(n+1, 3)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A396467
@@ -2325,7 +2324,7 @@ end A396467
 /-!
 # A396468: a(n) is the number of distinct triples of triangles chosen from n^2 unit triangles of a triangular grid up to rotation and triples in which all three triangles lie in the same row parallel to a side of the grid.
 
-The programs for A396468, the canonical program `A396468.P381070870614237921` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396468 has offset 1).
+The programs for A396468, the canonical program `A396468.P381070870614237921` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A396468 has offset 1).
 
 The definition of A396468 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2334,7 +2333,7 @@ The definition of A396468 is `conjectured`: the Lean definition is a formula tha
 
 `A396285(n+1)-∑[A000447(n)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A396468

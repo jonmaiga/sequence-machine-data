@@ -21,11 +21,13 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C034
+import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C048
+import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -91,6 +93,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -591,6 +594,10 @@ namespace A279312
 def P17248264482863322949.Spec : Prop :=
   ∀ n, P17248264482863322949.a n = A279312 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17248264482863322949.correct : P17248264482863322949.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A279312] [A279312.P17248264482863322949.a, A279312.P18329410404252926570.a] [A060546, A060546.P1654444225821562750.a, A103609, A103609.P15544429394990847361.a, A016116, A016116.P661627231399665482.a]
+
 end A279312
 
 /-! ## A279312.P8508047453212737726
@@ -685,6 +692,10 @@ namespace A279312
 /-- `A171648(n+3)/2` -/
 def P2283755247582107721.Spec : Prop :=
   ∀ n, P2283755247582107721.a n = (A279312 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2283755247582107721.correct : P2283755247582107721.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A279312] [A279312.P2283755247582107721.a, A279312.P18329410404252926570.a] [A171648, A171648.P6878134349275744200.a]
 
 end A279312
 
@@ -5269,6 +5280,10 @@ namespace A279364
 /-- `∑{d}[1+n, #^5]-A000584(n+1)` -/
 def P4035807441527529261.Spec : Prop :=
   ∀ n, P4035807441527529261.a n = A279364 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4035807441527529261.correct : P4035807441527529261.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A279364] [A279364.P4035807441527529261.f1, A279364.P4035807441527529261.a, A279364.P12642884651805125480.a] [A000584, A000584.P5477385692209315495.a, A001160, A001160.P12560755524347550975.f1, A001160.P12560755524347550975.a]
 
 end A279364
 

@@ -14,6 +14,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C021
@@ -23,7 +24,6 @@ import Seq.B000.C024
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -40,7 +40,6 @@ import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -48,6 +47,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -95,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -542,6 +543,10 @@ namespace A323703
 /-- `1+2*floor(A000040(n+1)/3)` -/
 def P13610528321050110996.Spec : Prop :=
   ∀ n, P13610528321050110996.a n = A323703 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13610528321050110996.correct : P13610528321050110996.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323703] [A323703.P13610528321050110996.a, A323703.P6035892061997347735.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A144769, A144769.P5896699175257808564.a]
 
 end A323703
 
@@ -4131,6 +4136,10 @@ namespace A323741
 def P8766460328178088523.Spec : Prop :=
   ∀ n, P8766460328178088523.a n = A323741 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8766460328178088523.correct : P8766460328178088523.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323741] [A323741.P8766460328178088523.a, A323741.P16006173371429215656.a] [A016754, A016754.P2987865549988322084.a, A049711, A049711.P13725828664549977506.a, A151799, A151799.P1836476777957611455.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a]
+
 end A323741
 
 /-! ## A323741.P1408696284178171924
@@ -4491,6 +4500,10 @@ namespace A323744
 def P17935706133106176181.Spec : Prop :=
   ∀ n, P17935706133106176181.a n = A323744 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17935706133106176181.correct : P17935706133106176181.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323744] [A323744.P17935706133106176181.a, A323744.P11711399709266750721.a] [A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A006880, A006880.P1375622950831351857.a]
+
 end A323744
 
 /-!
@@ -4598,7 +4611,7 @@ end A323752.P2072492302067948868
 /-!
 # A323756: a(1) = 2; for n >= 2, if a(n-1) has not yet been assigned, then a(n-1) = 1 and a(2*n-1) = 2, otherwise a(2*n) = 3.
 
-The programs for A323756, the canonical program `A323756.P14008206563678290255` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323756 has offset 1).
+The programs for A323756, the canonical program `A323756.P14008206563678290255` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323756 has offset 1).
 
 The definition of A323756 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 210 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4630,7 +4643,7 @@ end A323756
 
 `3-(A091830(2+n)+1)%3`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A323756
@@ -7045,7 +7058,7 @@ end A323798
 /-!
 # A323799: Number of permutations p of [n] such that max_{j=1..n} |p(j)-j| = 3.
 
-The programs for A323799, the canonical program `A323799.P9825825779617932644` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323799 has offset 3).
+The programs for A323799, the canonical program `A323799.P9825825779617932644` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323799 has offset 3).
 
 The definition of A323799 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7054,7 +7067,7 @@ The definition of A323799 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A002526(n+3)-A002524(n+3)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A323799

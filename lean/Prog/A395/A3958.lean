@@ -15,13 +15,15 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C030
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C047
+import Seq.B000.C046
 import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
@@ -78,6 +80,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1179,7 +1182,7 @@ end A395824.P12328206251840883629
 /-!
 # A395827: a(n) is the number of possible outcomes having a run of 2 or more sixes when a die is rolled n times.
 
-The programs for A395827, the canonical program `A395827.P16679499213790510204` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395827 has offset 0).
+The programs for A395827, the canonical program `A395827.P16679499213790510204` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395827 has offset 0).
 
 The definition of A395827 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1205,13 +1208,17 @@ namespace A395827
 def P4844105220945454858.Spec : Prop :=
   ∀ n, P4844105220945454858.a n = A395827 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4844105220945454858.correct : P4844105220945454858.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A395827] [A395827.P4844105220945454858.a, A395827.P16679499213790510204.a] [A180033, A180033.P8469766671820775151.a]
+
 end A395827
 
 /-! ## A395827.P16679499213790510204
 
 `6^n-A180033(n)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395827
@@ -1275,7 +1282,7 @@ end A395827
 /-!
 # A395828: Number of septenary strings of length n that contain a specific string xx (where x is a single digit).
 
-The programs for A395828, the canonical program `A395828.P2810719931447247323` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395828 has offset 0).
+The programs for A395828, the canonical program `A395828.P2810719931447247323` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395828 has offset 0).
 
 The definition of A395828 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1301,13 +1308,17 @@ namespace A395828
 def P13025221715129599963.Spec : Prop :=
   ∀ n, P13025221715129599963.a n = A395828 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13025221715129599963.correct : P13025221715129599963.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A395828] [A395828.P13025221715129599963.a, A395828.P2810719931447247323.a] [A180167, A180167.P5597444822315288477.a]
+
 end A395828
 
 /-! ## A395828.P2810719931447247323
 
 `7^n-A180167(n)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395828
@@ -1325,7 +1336,7 @@ end A395828
 /-!
 # A395829: Number of octal strings of length n that contain a specific string xx (where x is a single digit).
 
-The programs for A395829, the canonical program `A395829.P11120994273887423255` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395829 has offset 0).
+The programs for A395829, the canonical program `A395829.P11120994273887423255` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395829 has offset 0).
 
 The definition of A395829 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1377,7 +1388,7 @@ end A395829
 
 `8^n-A395831(n)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395829
@@ -1616,6 +1627,10 @@ namespace A395831
 def P10598274016419348780.Spec : Prop :=
   ∀ n, P10598274016419348780.a n = (A395831 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10598274016419348780.correct : P10598274016419348780.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A395831] [A395831.P10598274016419348780.a, A395831.P5367024056611957966.a] [A301402, A301402.P5725263456662410360.a]
+
 end A395831
 
 /-! ## A395831.P417589406479396274
@@ -1639,6 +1654,10 @@ namespace A395831
 def P417589406479396274.Spec : Prop :=
   ∀ n, P417589406479396274.a n = (A395831 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P417589406479396274.correct : P417589406479396274.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A395831] [A395831.P417589406479396274.a, A395831.P5367024056611957966.a] [A155130, A155130.P7791367495976852363.a]
+
 end A395831
 
 /-! ## A395831.P15846430827198181888
@@ -1661,6 +1680,10 @@ namespace A395831
 /-- `A057090(n+1)/7` -/
 def P15846430827198181888.Spec : Prop :=
   ∀ n, P15846430827198181888.a n = (A395831 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15846430827198181888.correct : P15846430827198181888.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A395831] [A395831.P15846430827198181888.a, A395831.P5367024056611957966.a] [A057090, A057090.P18075705426232057456.a]
 
 end A395831
 

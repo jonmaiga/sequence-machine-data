@@ -6,21 +6,23 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
-import Seq.B000.C017
+import Seq.B000.C016
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C030
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C050
 import Seq.B000.C051
+import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C002
@@ -31,6 +33,7 @@ import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C013
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -80,6 +83,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -88,7 +92,7 @@ set_option linter.unreachableTactic false
 /-!
 # A395700: k is term if and only if k = gcd(k^2, k!) / gcd(k^2, k!/floor(k/2)!^2).
 
-The programs for A395700, the canonical program `A395700.P10863328374740441814` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395700 has offset 1).
+The programs for A395700, the canonical program `A395700.P10863328374740441814` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395700 has offset 1).
 
 The definition of A395700 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 552 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -97,7 +101,7 @@ The definition of A395700 is `conjectured`: the Lean definition is a formula tha
 
 `eq[n, A181859(n)]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395700
@@ -115,7 +119,7 @@ end A395700
 /-!
 # A395701: Triangle read by rows: T(n, k) = binomial(n, k) * k^k.
 
-The programs for A395701, the canonical program `A395701.P16713284021052508335` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395701 has offset 0).
+The programs for A395701, the canonical program `A395701.P16713284021052508335` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395701 has offset 0).
 
 The definition of A395701 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(row(n), col(n))*col(n)^col(n)` (program `A395701.P16713284021052508335`, by `A395701.P16713284021052508335.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -124,7 +128,7 @@ The definition of A395701 is `verified`: the Lean definition is proven equivalen
 
 `C(row(n), col(n))*col(n)^col(n)`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395701
@@ -242,6 +246,10 @@ namespace A395701
 /-- `A000312(A002262(n))*A007318(n)` -/
 def P15020081891721421638.Spec : Prop :=
   ∀ n, P15020081891721421638.a n = A395701 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15020081891721421638.correct : P15020081891721421638.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A395701] [A395701.P15020081891721421638.a, A395701.P16713284021052508335.a] [A000312, A000312.P3932771318196185165.a, A002262, A002262.P17823619022233514403.a, A007318, A007318.P11755526479805562006.a]
 
 end A395701
 
@@ -378,7 +386,7 @@ end A395702.P6890323422887315398
 /-!
 # A395704: Expansion of g^4*(2*g-1)/(3-2*g)^4, where g = 1+x*g^3 is the g.f. of A001764.
 
-The programs for A395704, the canonical program `A395704.P16133964373773942356` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395704 has offset 0).
+The programs for A395704, the canonical program `A395704.P16133964373773942356` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395704 has offset 0).
 
 The definition of A395704 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -387,7 +395,7 @@ The definition of A395704 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A036829(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395704
@@ -454,7 +462,7 @@ end A395704
 /-!
 # A395705: Expansion of g^5*(3*g-2)/(4-3*g)^4, where g = 1+x*g^4 is the g.f. of A002293.
 
-The programs for A395705, the canonical program `A395705.P15236237571732691539` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395705 has offset 0).
+The programs for A395705, the canonical program `A395705.P15236237571732691539` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395705 has offset 0).
 
 The definition of A395705 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -463,7 +471,7 @@ The definition of A395705 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A308523(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395705
@@ -507,7 +515,7 @@ end A395705
 /-!
 # A395706: Expansion of g^6*(4*g-3)/(5-4*g)^4, where g = 1+x*g^5 is the g.f. of A002294.
 
-The programs for A395706, the canonical program `A395706.P726234389815810436` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395706 has offset 0).
+The programs for A395706, the canonical program `A395706.P726234389815810436` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395706 has offset 0).
 
 The definition of A395706 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -516,7 +524,7 @@ The definition of A395706 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A386367(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395706
@@ -612,7 +620,7 @@ end A395706
 /-!
 # A395707: Expansion of g^7*(5*g-4)/(6-5*g)^4, where g = 1+x*g^6 is the g.f. of A002295.
 
-The programs for A395707, the canonical program `A395707.P1084172933383618630` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395707 has offset 0).
+The programs for A395707, the canonical program `A395707.P1084172933383618630` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395707 has offset 0).
 
 The definition of A395707 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -621,7 +629,7 @@ The definition of A395707 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A386368(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395707
@@ -665,7 +673,7 @@ end A395707
 /-!
 # A395708: Expansion of g^4*(4*g-3)/(3-2*g)^4, where g = 1+x*g^3 is the g.f. of A001764.
 
-The programs for A395708, the canonical program `A395708.P4395769601045900910` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395708 has offset 0).
+The programs for A395708, the canonical program `A395708.P4395769601045900910` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395708 has offset 0).
 
 The definition of A395708 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -674,7 +682,7 @@ The definition of A395708 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A062236(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395708
@@ -767,7 +775,7 @@ end A395708
 /-!
 # A395709: Expansion of g^5*(5*g-4)/(4-3*g)^4, where g = 1+x*g^4 is the g.f. of A002293.
 
-The programs for A395709, the canonical program `A395709.P9088190485973165721` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395709 has offset 0).
+The programs for A395709, the canonical program `A395709.P9088190485973165721` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395709 has offset 0).
 
 The definition of A395709 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -776,7 +784,7 @@ The definition of A395709 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A386565(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395709
@@ -820,7 +828,7 @@ end A395709
 /-!
 # A395710: Expansion of g^6*(6*g-5)/(5-4*g)^4, where g = 1+x*g^5 is the g.f. of A002294.
 
-The programs for A395710, the canonical program `A395710.P3437402016473658810` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395710 has offset 0).
+The programs for A395710, the canonical program `A395710.P3437402016473658810` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395710 has offset 0).
 
 The definition of A395710 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -829,7 +837,7 @@ The definition of A395710 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A386566(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395710
@@ -873,7 +881,7 @@ end A395710
 /-!
 # A395711: Expansion of g^7*(7*g-6)/(6-5*g)^4, where g = 1+x*g^6 is the g.f. of A002295.
 
-The programs for A395711, the canonical program `A395711.P18341920642502358831` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395711 has offset 0).
+The programs for A395711, the canonical program `A395711.P18341920642502358831` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395711 has offset 0).
 
 The definition of A395711 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -882,7 +890,7 @@ The definition of A395711 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A386567(n+1)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395711
@@ -1258,7 +1266,7 @@ end A395726.P10352436272724436727
 /-!
 # A395735: Expansion of (Sum_{k>=0} binomial(5*k,k) * x^k)^4.
 
-The programs for A395735, the canonical program `A395735.P5281444884193598993` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395735 has offset 0).
+The programs for A395735, the canonical program `A395735.P5281444884193598993` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395735 has offset 0).
 
 The definition of A395735 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1267,7 +1275,7 @@ The definition of A395735 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, 4^#*C(#+2, 2)*C(5*n+3, n-#)]`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395735
@@ -1285,7 +1293,7 @@ end A395735
 /-!
 # A395736: Expansion of (Sum_{k>=0} binomial(5*k,k) * x^k)^5.
 
-The programs for A395736, the canonical program `A395736.P794965471441195686` is in `Seq.B000.C053`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395736 has offset 0).
+The programs for A395736, the canonical program `A395736.P794965471441195686` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395736 has offset 0).
 
 The definition of A395736 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1294,7 +1302,7 @@ The definition of A395736 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, 4^#*C(#+3, 3)*C(5*n+4, n-#)]`
 
-The canonical program, it is in `Seq.B000.C053`.
+The canonical program, it is in `Seq.B000.C052`.
 -/
 
 namespace A395736
@@ -3338,7 +3346,7 @@ end A395787
 /-!
 # A395788: Numbers k for which sopfr(2*k) = sopfr(k + 2) where sopfr = A001414.
 
-The programs for A395788, the canonical program `A395788.P12615804194688799175` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395788 has offset 1).
+The programs for A395788, the canonical program `A395788.P12615804194688799175` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395788 has offset 1).
 
 The definition of A395788 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 217 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3405,7 +3413,7 @@ end A395788
 
 `eq[A001414(2*(n+2)), A001414(A008574(n))]`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395788

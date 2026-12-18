@@ -46,7 +46,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
@@ -100,6 +99,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3293,6 +3293,10 @@ namespace A244042
 /-- `n-A005823(A289814(n)+1)` -/
 def P3823402589889522139.Spec : Prop :=
   ∀ n, P3823402589889522139.a n = A244042 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3823402589889522139.correct : P3823402589889522139.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A244042] [A244042.P3823402589889522139.a, A244042.P9314766524248185345.a] [A005823, A005823.P15253501149959078210.a, A005836, A005836.P12367569128854000442.a, A289814, A289814.P11371932108795153936.a]
 
 end A244042
 

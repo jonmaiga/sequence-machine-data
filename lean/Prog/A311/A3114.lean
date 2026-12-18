@@ -14,12 +14,10 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -31,6 +29,7 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C039
@@ -104,6 +103,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8186,6 +8186,10 @@ namespace A311475
 def P8314211909771552730.Spec : Prop :=
   ∀ n, P8314211909771552730.a n = A311475 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8314211909771552730.correct : P8314211909771552730.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A311475] [A311475.P8314211909771552730.a, A311475.P11971039949641938868.f1, A311475.P11971039949641938868.a] [A008486, A008486.P11623131867527198563.a, A008576, A008576.P14557774928279059610.a, A022003, A022003.P8302093470414743033.a, A312950, A312950.P6413655452689753570.a]
+
 end A311475
 
 /-! ## A311475.P15459979557278136143
@@ -9710,7 +9714,7 @@ end A311490.P11612248513630827681
 /-!
 # A311491: Coordination sequence Gal.5.91.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A311491, the canonical program `A311491.P5893824222412412935` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A311491 has offset 0).
+The programs for A311491, the canonical program `A311491.P5893824222412412935` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A311491 has offset 0).
 
 The definition of A311491 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2537 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9719,7 +9723,7 @@ The definition of A311491 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+3x+5x^2+6x^3+7x^4+7x^5+5x^6+5x^7+3x^9-2x^10+2x^11-2x^12+2x^13-2x^14+x^15-x^16+x^17-x^18)/(1-x+x^2-2x^3+2x^4-2x^5+x^6-x^7+x^8))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A311491

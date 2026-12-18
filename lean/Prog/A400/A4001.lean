@@ -17,20 +17,18 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C047
@@ -103,6 +101,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6667,6 +6666,10 @@ namespace A400197
 /-- `∑[a(n-1)+2]` -/
 def P2157859732328883562.Spec : Prop :=
   ∀ n, (P2157859732328883562.a n : ℤ) = A400197 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P2157859732328883562.correct : P2157859732328883562.Spec := by
+  sequence_tactic Tactics.keepers_merged [A400197] [A400197.P2157859732328883562.f1, A400197.P2157859732328883562.a, A400197.P16747218055785228810.a] []
 
 end A400197
 

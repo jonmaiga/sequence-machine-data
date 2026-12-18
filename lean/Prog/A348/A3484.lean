@@ -28,7 +28,6 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -52,7 +51,6 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -110,6 +108,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -452,6 +451,10 @@ namespace A348405
 def P5085317829175345953.Spec : Prop :=
   ∀ n, P5085317829175345953.a n = A348405 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5085317829175345953.correct : P5085317829175345953.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A348405] [A348405.P5085317829175345953.a, A348405.P5127267331767513362.a] [A113405, A113405.P8021731065096771962.a]
+
 end A348405
 
 /-! ## A348405.P15424298574740018539
@@ -474,6 +477,10 @@ namespace A348405
 /-- `A328284(n)-a(n-3)` -/
 def P15424298574740018539.Spec : Prop :=
   ∀ n, P15424298574740018539.a n = A348405 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15424298574740018539.correct : P15424298574740018539.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A348405] [A348405.P15424298574740018539.a, A348405.P5127267331767513362.a] [A328284, A328284.P11134419020034761192.a]
 
 end A348405
 
@@ -8620,6 +8627,10 @@ namespace A348495
 /-- `gcd(∑{#}[n, gcd(#+1, n+1)], A347130(n+1))` -/
 def P3850452215569056233.Spec : Prop :=
   ∀ n, (P3850452215569056233.a n : ℤ) = A348495 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3850452215569056233.correct : P3850452215569056233.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A348495] [A348495.P3850452215569056233.f1, A348495.P3850452215569056233.a, A348495.P4852488823322459190.a] [A018804, A018804.P4748681952283325633.f1, A018804.P4748681952283325633.a, A347130, A347130.P18048451962218069273.f1, A347130.P18048451962218069273.a, A003415, A003415.P13310047267010681054.f1, A003415.P13310047267010681054.a, A349394, A349394.P210516795435731064.a, A003557, A003557.P6364735403900941810.a, A069513, A069513.P8111133275882580857.f1, A069513.P8111133275882580857.a]
 
 end A348495
 

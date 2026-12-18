@@ -22,16 +22,13 @@ import Seq.B000.C021
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C036
 import Seq.B000.C037
-import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
@@ -74,6 +71,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3193,6 +3191,10 @@ namespace A264544
 def P17467261081206950015.Spec : Prop :=
   ∀ n, P17467261081206950015.a n = A264544 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17467261081206950015.correct : P17467261081206950015.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A264544] [A264544.P17467261081206950015.f2, A264544.P17467261081206950015.f1, A264544.P17467261081206950015.a, A264544.P13248643358970042654.a] [A008999, A008999.P9781322241096637079.a]
+
 end A264544
 
 /-! ## A264544.P13339848661649161165
@@ -3552,6 +3554,10 @@ namespace A264551
 /-- `A264570(n+3)/4` -/
 def P11912116709817825565.Spec : Prop :=
   ∀ n, P11912116709817825565.a n = (A264551 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11912116709817825565.correct : P11912116709817825565.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A264551] [A264551.P11912116709817825565.a, A264551.P1806395327726589184.a] [A264570, A264570.P11362510428778450365.a]
 
 end A264551
 
@@ -4442,6 +4448,10 @@ namespace A264570
 /-- `A264551(n+3)/2-A264551(n+2)` -/
 def P14909199800244310771.Spec : Prop :=
   ∀ n, P14909199800244310771.a n = (A264570 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14909199800244310771.correct : P14909199800244310771.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A264570] [A264570.P14909199800244310771.a, A264570.P11362510428778450365.a] [A264551, A264551.P1806395327726589184.a]
 
 end A264570
 

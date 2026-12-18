@@ -13,7 +13,6 @@ import Seq.B000.C011
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
@@ -23,6 +22,7 @@ import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
@@ -72,6 +72,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2195,6 +2197,10 @@ namespace A195460
 def P14351028099195543060.Spec : Prop :=
   ∀ n, P14351028099195543060.a n = A195460 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P14351028099195543060.correct : P14351028099195543060.Spec := by
+  sequence_tactic Tactics.keepers_merged [A195460] [A195460.P14351028099195543060.a, A195460.P8865239545503888614.a] []
+
 end A195460
 
 /-! ## A195460.P8865239545503888614
@@ -2279,6 +2285,10 @@ namespace A195460
 def P13005773708034299433.Spec : Prop :=
   ∀ n, P13005773708034299433.a n = A195460 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13005773708034299433.correct : P13005773708034299433.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195460] [A195460.P13005773708034299433.a, A195460.P8865239545503888614.a] [A052539, A052539.P3422248518252475595.a]
+
 end A195460
 
 /-! ## A195460.P277496509991114488
@@ -2301,6 +2311,10 @@ namespace A195460
 /-- `2*a(n-1)+1+4^(n+1)` -/
 def P277496509991114488.Spec : Prop :=
   ∀ n, (P277496509991114488.a n : ℤ) = A195460 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P277496509991114488.correct : P277496509991114488.Spec := by
+  sequence_tactic Tactics.keepers_merged [A195460] [A195460.P277496509991114488.a, A195460.P8865239545503888614.a] []
 
 end A195460
 
@@ -2373,6 +2387,10 @@ namespace A195460
 /-- `∑[A003945(n)*A134067(n)]` -/
 def P9350526625541365732.Spec : Prop :=
   ∀ n, P9350526625541365732.a n = A195460 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9350526625541365732.correct : P9350526625541365732.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195460] [A195460.P9350526625541365732.f1, A195460.P9350526625541365732.a, A195460.P8865239545503888614.a] [A003945, A003945.P12788170286662564492.a, A134067, A134067.P7250719761547310803.a]
 
 end A195460
 
@@ -2807,6 +2825,10 @@ namespace A195463
 def P7801891035632194863.Spec : Prop :=
   ∀ n, P7801891035632194863.a n = A195463 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7801891035632194863.correct : P7801891035632194863.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195463] [A195463.P7801891035632194863.a, A195463.P13623636874483988418.a] [A168415, A168415.P15469723963420890649.a]
+
 end A195463
 
 /-! ## A195463.P3787936044187152713
@@ -2971,6 +2993,10 @@ namespace A195463
 def P7027834157805556059.Spec : Prop :=
   ∀ n, P7027834157805556059.a n = (A195463 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7027834157805556059.correct : P7027834157805556059.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195463] [A195463.P7027834157805556059.a, A195463.P13623636874483988418.a] [A250737, A250737.P1285217340800884059.a]
+
 end A195463
 
 /-! ## A195463.P13191286370201818439
@@ -2999,6 +3025,10 @@ namespace A195463
 /-- `Δ[∑[A000079(n)²]+7*n]` -/
 def P13191286370201818439.Spec : Prop :=
   ∀ n, P13191286370201818439.a n = A195463 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13191286370201818439.correct : P13191286370201818439.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195463] [A195463.P13191286370201818439.f2, A195463.P13191286370201818439.f1, A195463.P13191286370201818439.a, A195463.P13623636874483988418.a] [A000079, A000079.P10855139691139572931.a]
 
 end A195463
 
@@ -3049,6 +3079,10 @@ namespace A195463
 def P8492589156980391839.Spec : Prop :=
   ∀ n, P8492589156980391839.a n = (A195463 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8492589156980391839.correct : P8492589156980391839.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195463] [A195463.P8492589156980391839.a, A195463.P13623636874483988418.a] [A145071, A145071.P13247220487925818536.a]
+
 end A195463
 
 /-! ## A195463.P16530787887326856808
@@ -3072,6 +3106,10 @@ namespace A195463
 def P16530787887326856808.Spec : Prop :=
   ∀ n, P16530787887326856808.a n = (A195463 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16530787887326856808.correct : P16530787887326856808.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195463] [A195463.P16530787887326856808.a, A195463.P13623636874483988418.a] [A185346, A185346.P8390841429819542791.a, A231643, A231643.P11920559642325864734.a]
+
 end A195463
 
 /-! ## A195463.P11965155347365456520
@@ -3094,6 +3132,10 @@ namespace A195463
 /-- `(A122041(2*n+1)-A173873(2*n+1))/2` -/
 def P11965155347365456520.Spec : Prop :=
   ∀ n, P11965155347365456520.a n = (A195463 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11965155347365456520.correct : P11965155347365456520.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195463] [A195463.P11965155347365456520.a, A195463.P13623636874483988418.a] [A122041, A122041.P11946366216932726882.a, A173873, A173873.P7416192542268757021.a]
 
 end A195463
 
@@ -3216,6 +3258,10 @@ namespace A195464
 /-- `(A001576(2*(n+1))+5)/2` -/
 def P13911791119492882600.Spec : Prop :=
   ∀ n, P13911791119492882600.a n = (A195464 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13911791119492882600.correct : P13911791119492882600.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A195464] [A195464.P13911791119492882600.a, A195464.P16835135140776271904.a] [A001576, A001576.P9239399266946801083.a]
 
 end A195464
 

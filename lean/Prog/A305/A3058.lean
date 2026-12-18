@@ -36,7 +36,6 @@ import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -47,6 +46,7 @@ import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -104,6 +104,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2527,6 +2529,10 @@ namespace A305818
 /-- `∑{d}[n+1, A101264(#)]-A101264(n+1)` -/
 def P15738816487274573770.Spec : Prop :=
   ∀ n, P15738816487274573770.a n = A305818 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15738816487274573770.correct : P15738816487274573770.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A305818] [A305818.P15738816487274573770.f1, A305818.P15738816487274573770.a, A305818.P980438037680171813.a] [A086668, A086668.P4494545918892902591.f1, A086668.P4494545918892902591.a, A101264, A101264.P9977125953316836564.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a]
 
 end A305818
 
@@ -6932,6 +6938,10 @@ namespace A305861
 def P6725484794940868469.Spec : Prop :=
   ∀ n, P6725484794940868469.a n = A305861 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P6725484794940868469.correct : P6725484794940868469.Spec := by
+  sequence_tactic Tactics.keepers_merged [A305861] [A305861.P6725484794940868469.f1, A305861.P6725484794940868469.a, A305861.P5856555801838127674.a] []
+
 end A305861
 
 /-! ## A305861.P9265122998793502784
@@ -8860,7 +8870,7 @@ end A305895.P8261094313078672811
 /-!
 # A305897: Lexicographically earliest infinite sequence such that a(i) = a(j) => A348717(i) = A348717(j), for all i, j >= 1.
 
-The programs for A305897, the canonical program `A305897.P5485760769053305634` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A305897 has offset 1).
+The programs for A305897, the canonical program `A305897.P5485760769053305634` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A305897 has offset 1).
 
 The definition of A305897 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8869,7 +8879,7 @@ The definition of A305897 is `conjectured`: the Lean definition is a formula tha
 
 `1+A246277(1+n)`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A305897
@@ -8904,13 +8914,6 @@ namespace A305897
 /-- `floor(A348717(1+n)/2)+1` -/
 def P8568996900825782984.Spec : Prop :=
   ∀ n, P8568996900825782984.a n = A305897 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P8568996900825782984.correct : P8568996900825782984.Spec := by
-  intro n
-  simp only [A305897, Nat.add_sub_cancel, A305897.P8568996900825782984.a, A305897.P5485760769053305634.a, A246277, A246277.P3450750564944014413.a, A348717, A348717.P703712104273003584.a, A122111, A122111.P18124015185857335041.a, A243074, A243074.P6910029884229255604.a, A006530, A006530.P7497384957521200611.a, A051119, A051119.P33126866714900772.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A105560, A105560.P10934841406439867276.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A008578, A008578.P3639467937083264764.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A053585, A053585.P10057542052652531507.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A305897
 

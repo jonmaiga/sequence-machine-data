@@ -7,7 +7,6 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
-import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -16,7 +15,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C021
@@ -27,6 +25,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
@@ -47,6 +46,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3936,6 +3937,10 @@ namespace A323158
 def P6272620192863403123.Spec : Prop :=
   ∀ n, P6272620192863403123.a n = A323158 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6272620192863403123.correct : P6272620192863403123.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323158] [A323158.P6272620192863403123.a, A323158.P16175357172864216776.a] [A000005, A000005.P16091521709108585461.a, A049820, A049820.P9428372222244335888.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
+
 end A323158
 
 /-! ## A323158.P4533736055224082463
@@ -4467,6 +4472,10 @@ namespace A323159
 def P5731114062272202659.Spec : Prop :=
   ∀ n, (P5731114062272202659.a n : ℤ) = A323159 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5731114062272202659.correct : P5731114062272202659.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323159] [A323159.P5731114062272202659.f1, A323159.P5731114062272202659.f2, A323159.P5731114062272202659.a, A323159.P15063359225251792079.a] [A034448, A034448.P10900256174600810407.f1, A034448.P10900256174600810407.a, A034460, A034460.P1958235575820581513.a, A048250, A048250.P17960441032552816313.f1, A048250.P17960441032552816313.a, A254503, A254503.P16877197465467938331.a, A002618, A002618.P8397693677428532773.a, A384050, A384050.P7808103291810137926.a, A000010, A000010.P4673923239450215316.a, A055231, A055231.P8962300905713718501.a, A057521, A057521.P7284310941140114823.a]
+
 end A323159
 
 /-! ## A323159.P3265990703706889747
@@ -4908,6 +4917,10 @@ namespace A323160
 def P11129040921363423220.Spec : Prop :=
   ∀ n, (P11129040921363423220.a n : ℤ) = A323160 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11129040921363423220.correct : P11129040921363423220.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323160] [A323160.P11129040921363423220.a, A323160.P16832328256614807770.a] [A034448, A034448.P10900256174600810407.f1, A034448.P10900256174600810407.a, A048250, A048250.P17960441032552816313.f1, A048250.P17960441032552816313.a, A323159, A323159.P15063359225251792079.a, A254503, A254503.P16877197465467938331.a, A002618, A002618.P8397693677428532773.a, A384050, A384050.P7808103291810137926.a, A000010, A000010.P4673923239450215316.a, A055231, A055231.P8962300905713718501.a, A057521, A057521.P7284310941140114823.a]
+
 end A323160
 
 /-! ## A323160.P5436671948875161942
@@ -5335,7 +5348,7 @@ end A323161
 /-!
 # A323162: a(n) = 1 if both n and n-1 are composite, 0 otherwise.
 
-The programs for A323162, the canonical program `A323162.P4199434762193306250` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323162 has offset 1).
+The programs for A323162, the canonical program `A323162.P4199434762193306250` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323162 has offset 1).
 
 The definition of A323162 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5461,7 +5474,7 @@ end A323162
 
 `A066247(or(1, n))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A323162
@@ -8701,6 +8714,10 @@ namespace A323178
 /-- `A081345(10*n)` -/
 def P18192702692913633842.Spec : Prop :=
   ∀ n, P18192702692913633842.a n = A323178 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18192702692913633842.correct : P18192702692913633842.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323178] [A323178.P18192702692913633842.a, A323178.P2135116130192440510.a] [A081345, A081345.P5734202957701632400.a]
 
 end A323178
 

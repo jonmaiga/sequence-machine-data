@@ -18,19 +18,18 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C034
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B001.C000
@@ -105,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -369,6 +369,10 @@ namespace A329301
 /-- `A331394(n+2)-a(n-1)` -/
 def P5123998412616238345.Spec : Prop :=
   ∀ n, P5123998412616238345.a n = A329301 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5123998412616238345.correct : P5123998412616238345.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A329301] [A329301.P5123998412616238345.a, A329301.P10999869463885093202.a] [A331394, A331394.P6839862184123509438.a]
 
 end A329301
 
@@ -5652,7 +5656,7 @@ end A329370.P12052565832972188087
 /-!
 # A329371: Dirichlet convolution of the identity function with A246277.
 
-The programs for A329371, the canonical program `A329371.P9455100730504659270` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A329371 has offset 1).
+The programs for A329371, the canonical program `A329371.P9455100730504659270` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A329371 has offset 1).
 
 The definition of A329371 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A246277, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -5661,7 +5665,7 @@ The definition of A329371 is `conditional`: the Lean definition is an OEIS formu
 
 `∑{d}[n+1, #*A246277((n+1)/#)]`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A329371

@@ -14,7 +14,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -30,6 +29,7 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -48,13 +48,12 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C012
-import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C003
 import Seq.B002.C004
@@ -88,6 +87,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -924,6 +924,10 @@ namespace A201812
 def P7499015052828543286.Spec : Prop :=
   ∀ n, P7499015052828543286.a n = (A201812 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7499015052828543286.correct : P7499015052828543286.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201812] [A201812.P7499015052828543286.a, A201812.P12243601586345694468.a] [A192793, A192793.P50660454118742065.a]
+
 end A201812
 
 /-! ## A201812.P13521283107348379237
@@ -973,6 +977,10 @@ namespace A201812
 def P15036295859207589549.Spec : Prop :=
   ∀ n, P15036295859207589549.a n = A201812 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15036295859207589549.correct : P15036295859207589549.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201812] [A201812.P15036295859207589549.f1, A201812.P15036295859207589549.a, A201812.P12243601586345694468.a] [A027689, A027689.P1842390006618827741.a]
+
 end A201812
 
 /-! ## A201812.P9552823317215536617
@@ -998,6 +1006,10 @@ namespace A201812
 /-- `Δ[A270868(n)-A034262(n)]` -/
 def P9552823317215536617.Spec : Prop :=
   ∀ n, P9552823317215536617.a n = A201812 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9552823317215536617.correct : P9552823317215536617.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201812] [A201812.P9552823317215536617.f1, A201812.P9552823317215536617.a, A201812.P12243601586345694468.a] [A034262, A034262.P1986901683698587680.a, A270868, A270868.P820105942268167776.a]
 
 end A201812
 
@@ -1071,6 +1083,10 @@ namespace A201812
 /-- `Δ[A028552(n²+2+n)+n]` -/
 def P2777474056430137736.Spec : Prop :=
   ∀ n, P2777474056430137736.a n = A201812 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2777474056430137736.correct : P2777474056430137736.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201812] [A201812.P2777474056430137736.f1, A201812.P2777474056430137736.a, A201812.P12243601586345694468.a] [A028552, A028552.P13982725828206412774.a]
 
 end A201812
 
@@ -1255,6 +1271,10 @@ namespace A201813
 /-- `Δ[∑[5*A008532(n)]+n]` -/
 def P7036722332148181430.Spec : Prop :=
   ∀ n, P7036722332148181430.a n = A201813 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7036722332148181430.correct : P7036722332148181430.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201813] [A201813.P7036722332148181430.f2, A201813.P7036722332148181430.f1, A201813.P7036722332148181430.a, A201813.P2794979695643565960.a] [A008532, A008532.P7941238656224235068.a]
 
 end A201813
 
@@ -6021,7 +6041,7 @@ end A201863
 /-!
 # A201864: a(n) = ((F(n-1)+F(n-2))-1)/2 if F(n) is odd, otherwise a(n) = ((F(n-1)+F(n-2))-2)/2, where F(n) = A000045(n) is the n-th Fibonacci number.
 
-The programs for A201864, the canonical program `A201864.P17315140707414157825` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201864 has offset 1).
+The programs for A201864, the canonical program `A201864.P1306433764721354140` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201864 has offset 1).
 
 The definition of A201864 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6029,17 +6049,9 @@ The definition of A201864 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A201864.P1306433764721354140
 
 `ogf((x^3+x^4)/(1-x-x^2-x^3+x^4+x^5))`
+
+The canonical program, it is in `Seq.B000.C034`.
 -/
-
-namespace A201864.P1306433764721354140
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 0, 0, 1, 1] [1, -1, -1, -1, 1, 1] n
-
-end
-
-end A201864.P1306433764721354140
 
 namespace A201864
 
@@ -6047,20 +6059,36 @@ namespace A201864
 def P1306433764721354140.Spec : Prop :=
   ∀ n, P1306433764721354140.a n = A201864 (n + 1)
 
+theorem P1306433764721354140.correct : P1306433764721354140.Spec := by
+  intro n
+  simp only [A201864, Nat.add_sub_cancel]
+
 end A201864
 
 /-! ## A201864.P17315140707414157825
 
 `1/2*(A000045(n+1)-A131534(n+2))`
-
-The canonical program, it is in `Seq.B001.C009`.
 -/
+
+namespace A201864.P17315140707414157825
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 : ℚ) / 2 * (A000045 (n + 1) - A131534 (n + 2) : ℚ)
+
+end
+
+end A201864.P17315140707414157825
 
 namespace A201864
 
 /-- `1/2*(A000045(n+1)-A131534(n+2))` -/
 def P17315140707414157825.Spec : Prop :=
   ∀ n, P17315140707414157825.a n = (A201864 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17315140707414157825.correct : P17315140707414157825.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A201864] [A201864.P17315140707414157825.a, A201864.P1306433764721354140.a] [A000045, A000045.P11838749114346432762.a, A131534, A131534.P9796451474263753488.a]
 
 end A201864
 

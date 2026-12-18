@@ -15,6 +15,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -29,6 +30,7 @@ import Seq.B000.C030
 import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C042
@@ -42,10 +44,10 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -102,6 +104,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -903,6 +906,10 @@ namespace A352025
 def P5236377188026105770.Spec : Prop :=
   ∀ n, P5236377188026105770.a n = A352025 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5236377188026105770.correct : P5236377188026105770.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A352025] [A352025.P5236377188026105770.a, A352025.P14630994978296992965.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000196, A000196.P15434771586934192083.a, A138636, A138636.P18275506092715506513.a]
+
 end A352025
 
 /-! ## A352025.P5682406313023977167
@@ -925,6 +932,10 @@ namespace A352025
 /-- `A000196(6*A000040(n+1))` -/
 def P5682406313023977167.Spec : Prop :=
   ∀ n, P5682406313023977167.a n = A352025 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5682406313023977167.correct : P5682406313023977167.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A352025] [A352025.P5682406313023977167.a, A352025.P14630994978296992965.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000196, A000196.P15434771586934192083.a]
 
 end A352025
 

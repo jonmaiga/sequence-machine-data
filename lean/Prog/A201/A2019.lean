@@ -6,6 +6,7 @@ import Seq.B000.C002
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C011
 import Seq.B000.C012
@@ -15,7 +16,6 @@ import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C027
@@ -65,6 +65,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2069,6 +2070,10 @@ namespace A201975
 def P12306683468002837865.Spec : Prop :=
   ∀ n, P12306683468002837865.a n = A201975 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12306683468002837865.correct : P12306683468002837865.Spec := by
+  sequence_tactic Tactics.keepers_merged [A201975] [A201975.P12306683468002837865.a, A201975.P8699609633938881539.f1, A201975.P8699609633938881539.a] []
+
 end A201975
 
 /-! ## A201975.P17602203443804444022
@@ -2092,6 +2097,10 @@ namespace A201975
 def P17602203443804444022.Spec : Prop :=
   ∀ n, P17602203443804444022.a n = (A201975 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17602203443804444022.correct : P17602203443804444022.Spec := by
+  sequence_tactic Tactics.keepers_merged [A201975] [A201975.P17602203443804444022.a, A201975.P8699609633938881539.f1, A201975.P8699609633938881539.a] []
+
 end A201975
 
 /-! ## A201975.P13393330812320921213
@@ -2114,6 +2123,10 @@ namespace A201975
 /-- `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` -/
 def P13393330812320921213.Spec : Prop :=
   ∀ n, P13393330812320921213.a n = A201975 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13393330812320921213.correct : P13393330812320921213.Spec := by
+  sequence_tactic Tactics.keepers_merged [A201975] [A201975.P13393330812320921213.a, A201975.P8699609633938881539.f1, A201975.P8699609633938881539.a] []
 
 end A201975
 
@@ -2156,6 +2169,10 @@ namespace A201975
 /-- `C(n, 3)+2*(n+2)*(4*n+1)` -/
 def P12298884709983348584.Spec : Prop :=
   ∀ n, (P12298884709983348584.a n : ℤ) = A201975 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12298884709983348584.correct : P12298884709983348584.Spec := by
+  sequence_tactic Tactics.keepers_merged [A201975] [A201975.P12298884709983348584.a, A201975.P8699609633938881539.f1, A201975.P8699609633938881539.a] []
 
 end A201975
 

@@ -26,7 +26,6 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -52,15 +51,14 @@ import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C002
@@ -101,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -10790,6 +10789,10 @@ namespace A187340
 def P12274302296944132182.Spec : Prop :=
   ∀ n, P12274302296944132182.a n = A187340 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12274302296944132182.correct : P12274302296944132182.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A187340] [A187340.P12274302296944132182.a, A187340.P17712514664383084894.a] [A110665, A110665.P12712309309728189405.a, A164611, A164611.P9081225818591639872.a, A010892, A010892.P4802983290749115514.a]
+
 end A187340
 
 /-! ## A187340.P15982477637456932053
@@ -10839,6 +10842,10 @@ namespace A187340
 def P18126955214043146557.Spec : Prop :=
   ∀ n, P18126955214043146557.a n = A187340 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18126955214043146557.correct : P18126955214043146557.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A187340] [A187340.P18126955214043146557.a, A187340.P17712514664383084894.a] [A057079, A057079.P8845361426589427543.a, A109265, A109265.P10394710317900431522.a]
+
 end A187340
 
 /-! ## A187340.P8778584326379197188
@@ -10861,6 +10868,10 @@ namespace A187340
 /-- `A164611(n)-n*A010892(n)` -/
 def P8778584326379197188.Spec : Prop :=
   ∀ n, P8778584326379197188.a n = A187340 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8778584326379197188.correct : P8778584326379197188.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A187340] [A187340.P8778584326379197188.a, A187340.P17712514664383084894.a] [A010892, A010892.P4802983290749115514.a, A164611, A164611.P9081225818591639872.a]
 
 end A187340
 
@@ -10885,6 +10896,10 @@ namespace A187340
 def P2314765252677413025.Spec : Prop :=
   ∀ n, P2314765252677413025.a n = A187340 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2314765252677413025.correct : P2314765252677413025.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A187340] [A187340.P2314765252677413025.a, A187340.P17712514664383084894.a] [A087204, A087204.P12496729143361995151.a, A165202, A165202.P2112009354091090733.a]
+
 end A187340
 
 /-! ## A187340.P13928641271885065252
@@ -10907,6 +10922,10 @@ namespace A187340
 /-- `A165202(n)-n*A100051(n)` -/
 def P13928641271885065252.Spec : Prop :=
   ∀ n, P13928641271885065252.a n = A187340 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13928641271885065252.correct : P13928641271885065252.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A187340] [A187340.P13928641271885065252.a, A187340.P17712514664383084894.a] [A100051, A100051.P2524829308642187681.a, A165202, A165202.P2112009354091090733.a]
 
 end A187340
 
@@ -15340,7 +15359,7 @@ end A187384.P2038481831068270125
 /-!
 # A187385: a(n) = floor(r*n), where r=1+sqrt(3)+sqrt(2); complement of A187386.
 
-The programs for A187385, the canonical program `A187385.P9348827551069510067` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187385 has offset 1).
+The programs for A187385, the canonical program `A187385.P9348827551069510067` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187385 has offset 1).
 
 The definition of A187385 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15349,7 +15368,7 @@ The definition of A187385 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((n+1)*(1+sqrt(2)+sqrt(3)))`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A187385
@@ -15588,7 +15607,7 @@ end A187385
 /-!
 # A187386: a(n) = floor(s*n), where s=1+sqrt(3)-sqrt(2); complement of A187385.
 
-The programs for A187386, the canonical program `A187386.P4335957662308116662` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187386 has offset 1).
+The programs for A187386, the canonical program `A187386.P4335957662308116662` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187386 has offset 1).
 
 The definition of A187386 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -15597,7 +15616,7 @@ The definition of A187386 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((n+1)*(sqrt(3)-sqrt(2)+1))`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A187386
@@ -16780,7 +16799,7 @@ end A187390
 /-!
 # A187391: Floor(r*n), where r=1+sqrt(8)+sqrt(7); complement of A187392.
 
-The programs for A187391, the canonical program `A187391.P4184659058899346799` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187391 has offset 1).
+The programs for A187391, the canonical program `A187391.P4184659058899346799` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187391 has offset 1).
 
 The definition of A187391 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -16789,7 +16808,7 @@ The definition of A187391 is `conjectured`: the Lean definition is a formula tha
 
 `floor((sqrt(7)+sqrt(8)+1)*(n+1))`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A187391
@@ -16860,7 +16879,7 @@ end A187391
 /-!
 # A187392: Floor(s*n), where s=1+sqrt(8)-sqrt(7); complement of A189391.
 
-The programs for A187392, the canonical program `A187392.P9306323828828325239` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187392 has offset 1).
+The programs for A187392, the canonical program `A187392.P9306323828828325239` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187392 has offset 1).
 
 The definition of A187392 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -16869,7 +16888,7 @@ The definition of A187392 is `conjectured`: the Lean definition is a formula tha
 
 `floor((n+1)/(sqrt(7)+sqrt(8)))+1+n`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A187392
@@ -17037,7 +17056,7 @@ end A187392
 /-!
 # A187393: a(n) = floor(r*n), where r = 4 + sqrt(8); complement of A187394.
 
-The programs for A187393, the canonical program `A187393.P10803278105815627147` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187393 has offset 1).
+The programs for A187393, the canonical program `A187393.P10803278105815627147` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187393 has offset 1).
 
 The definition of A187393 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -17046,7 +17065,7 @@ The definition of A187393 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((n+1)*(4+sqrt(8)))`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A187393
@@ -17513,7 +17532,7 @@ end A187393
 /-!
 # A187394: a(n) = floor(s*n), where s = 4 - sqrt(8); complement of A187393.
 
-The programs for A187394, the canonical program `A187394.P8217502889447136355` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187394 has offset 1).
+The programs for A187394, the canonical program `A187394.P8217502889447136355` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A187394 has offset 1).
 
 The definition of A187394 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -17522,7 +17541,7 @@ The definition of A187394 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((n+1)*(4-sqrt(8)))`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A187394

@@ -22,11 +22,12 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C034
+import Seq.B000.C036
 import Seq.B000.C038
-import Seq.B000.C043
+import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
@@ -40,7 +41,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C014
 import Seq.B002.C000
@@ -90,6 +90,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2715,6 +2716,10 @@ namespace A385977
 /-- `ogf((4-52x-164x^2+84x^3)/(1-41x+246x^2-246x^3+41x^4-x^5))` -/
 def P1972533825051831529.Spec : Prop :=
   ∀ n, P1972533825051831529.a n = A385977 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1972533825051831529.correct : P1972533825051831529.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A385977] [A385977.P1972533825051831529.a, A385977.P16877403268120504790.a] [A002315, A002315.P5084403563182278193.a]
 
 end A385977
 

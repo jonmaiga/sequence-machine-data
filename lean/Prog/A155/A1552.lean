@@ -16,10 +16,10 @@ import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C020
 import Seq.B000.C024
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -74,6 +74,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -452,7 +453,7 @@ end A155211.P3914249665505351538
 /-!
 # A155212: a(n) = (n^2 + 9*n + 4)/2.
 
-The programs for A155212, the canonical program `A155212.P18289356943293586603` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A155212 has offset 0).
+The programs for A155212, the canonical program `A155212.P18289356943293586603` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A155212 has offset 0).
 
 The definition of A155212 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n²+9*n+4)/2` (program `A155212.P4387845708213689030`, by `A155212.P4387845708213689030.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -559,7 +560,7 @@ end A155212
 
 `3*a(n-1)-3*a(n-2)+a(n-3)` with `a(0)=2, a(1)=7, a(2)=13`
 
-The canonical program, it is in `Seq.B000.C027`.
+The canonical program, it is in `Seq.B000.C026`.
 -/
 
 namespace A155212
@@ -673,6 +674,10 @@ namespace A155212
 def P6082993678012793891.Spec : Prop :=
   ∀ n, (P6082993678012793891.a n : ℤ) = A155212 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P6082993678012793891.correct : P6082993678012793891.Spec := by
+  sequence_tactic Tactics.keepers_merged [A155212] [A155212.P6082993678012793891.f1, A155212.P6082993678012793891.a, A155212.P18289356943293586603.a] []
+
 end A155212
 
 /-! ## A155212.P13174090325525163452
@@ -695,6 +700,10 @@ namespace A155212
 /-- `4+a(n-1)+n` -/
 def P13174090325525163452.Spec : Prop :=
   ∀ n, (P13174090325525163452.a n : ℤ) = A155212 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13174090325525163452.correct : P13174090325525163452.Spec := by
+  sequence_tactic Tactics.keepers_merged [A155212] [A155212.P13174090325525163452.a, A155212.P18289356943293586603.a] []
 
 end A155212
 
@@ -721,6 +730,10 @@ namespace A155212
 /-- `∑[ogf((2+x-2x^2)/(1-2x+x^2))]` -/
 def P1573706994786276878.Spec : Prop :=
   ∀ n, P1573706994786276878.a n = A155212 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P1573706994786276878.correct : P1573706994786276878.Spec := by
+  sequence_tactic Tactics.keepers_merged [A155212] [A155212.P1573706994786276878.f1, A155212.P1573706994786276878.a, A155212.P18289356943293586603.a] []
 
 end A155212
 
@@ -829,6 +842,10 @@ namespace A155212
 def P2166638643582432734.Spec : Prop :=
   ∀ n, P2166638643582432734.a n = A155212 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P2166638643582432734.correct : P2166638643582432734.Spec := by
+  sequence_tactic Tactics.keepers_merged [A155212] [A155212.P2166638643582432734.f2, A155212.P2166638643582432734.f1, A155212.P2166638643582432734.a, A155212.P18289356943293586603.a] []
+
 end A155212
 
 /-! ## A155212.P16105789508553214136
@@ -907,6 +924,10 @@ namespace A155212
 def P5207528262152836167.Spec : Prop :=
   ∀ n, P5207528262152836167.a n = A155212 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5207528262152836167.correct : P5207528262152836167.Spec := by
+  sequence_tactic Tactics.keepers_merged [A155212] [A155212.P5207528262152836167.f1, A155212.P5207528262152836167.a, A155212.P18289356943293586603.a] []
+
 end A155212
 
 /-! ## A155212.P11246088351182329472
@@ -984,6 +1005,10 @@ namespace A155212
 /-- `2-∑[a(n-1)-1]` -/
 def P640694805769629245.Spec : Prop :=
   ∀ n, P640694805769629245.a n = A155212 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P640694805769629245.correct : P640694805769629245.Spec := by
+  sequence_tactic Tactics.keepers_merged [A155212] [A155212.P640694805769629245.f1, A155212.P640694805769629245.a, A155212.P18289356943293586603.a] []
 
 end A155212
 

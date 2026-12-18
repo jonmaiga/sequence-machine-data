@@ -95,6 +95,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -11103,6 +11104,10 @@ namespace A024771
 /-- `∑[A016186(n+1)-Δ[A016256(n)]]` -/
 def P986944271776092097.Spec : Prop :=
   ∀ n, P986944271776092097.a n = A024771 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P986944271776092097.correct : P986944271776092097.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A024771] [A024771.P986944271776092097.f2, A024771.P986944271776092097.f1, A024771.P986944271776092097.a, A024771.P8398239268274632509.a] [A016186, A016186.P10502437946572276164.a, A016256, A016256.P2089718486846924794.a]
 
 end A024771
 

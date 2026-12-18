@@ -12,11 +12,12 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C030
@@ -26,7 +27,6 @@ import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
@@ -7764,7 +7764,7 @@ end A265577.P8152115086227736289
 /-!
 # A265578: LCM-transform of number of divisors function (A000005).
 
-The programs for A265578, the canonical program `A265578.P11461218880546600637` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265578 has offset 1).
+The programs for A265578, the canonical program `A265578.P11461218880546600637` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265578 has offset 1).
 
 The definition of A265578 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7773,7 +7773,7 @@ The definition of A265578 is `conjectured`: the Lean definition is a formula tha
 
 `ratio[lcm(-a(n-1), ∏{e}[n, #+1])]` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A265578
@@ -8187,7 +8187,7 @@ end A265582.P6596920487886368938
 /-!
 # A265583: Array T(n,k) = k*(k-1)^(n-1) read by ascending antidiagonals; k,n >= 1.
 
-The programs for A265583, the canonical program `A265583.P7634211700866370062` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265583 has offset 1).
+The programs for A265583, the canonical program `A265583.P7634211700866370062` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265583 has offset 1).
 
 The definition of A265583 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A265583.anchor (n : ℕ) : (A265583 (n + 1) : ℚ) = (SequenceMachineLib.triCol n + 1 : ℚ) * (SequenceMachineLib.triCol n : ℚ) ^ ((SequenceMachineLib.triRow n : ℤ) - (SequenceMachineLib.triCol n : ℤ) : ℤ)` in `Proof.A265.A265583`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8196,7 +8196,7 @@ The definition of A265583 is `verified`: an anchor theorem with a hand-written p
 
 `(col(n)+1)*col(n)^(row(n)-col(n))`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A265583

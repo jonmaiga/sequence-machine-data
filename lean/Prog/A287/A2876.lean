@@ -18,16 +18,15 @@ import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C025
 import Seq.B000.C028
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C036
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -35,10 +34,8 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
@@ -100,6 +97,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1067,7 +1065,7 @@ end A287617.P5669614325471070238
 /-!
 # A287618: Triangle read by rows: T(j,k) is the number of distinct edge segments in a j X k rectangular grid.
 
-The programs for A287618, the canonical program `A287618.P888519761362367504` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287618 has offset 1).
+The programs for A287618, the canonical program `A287618.P888519761362367504` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287618 has offset 1).
 
 The definition of A287618 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1076,7 +1074,7 @@ The definition of A287618 is `conjectured`: the Lean definition is a formula tha
 
 `A110654(A002024(n+1))+A110654(A048151(n+1))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287618
@@ -3658,7 +3656,7 @@ end A287656.P11314600461268875907
 /-!
 # A287657: {0->01, 1->10}-transform of the infinite Fibonacci word A003849.
 
-The programs for A287657, the canonical program `A287657.P14767657760280168455` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287657 has offset 1).
+The programs for A287657, the canonical program `A287657.P14767657760280168455` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287657 has offset 1).
 
 The definition of A287657 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3822,7 +3820,7 @@ end A287657
 
 `xor(n%2, A003849(floor(n/2)))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287657
@@ -4623,7 +4621,7 @@ end A287658
 /-!
 # A287659: Positions of 1 in A287657; complement of A287658.
 
-The programs for A287659, the canonical program `A287659.P10046964900207517982` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287659 has offset 1).
+The programs for A287659, the canonical program `A287659.P10046964900207517982` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287659 has offset 1).
 
 The definition of A287659 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4632,7 +4630,7 @@ The definition of A287659 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*(n+1)-A003849(n)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287659
@@ -4803,6 +4801,10 @@ namespace A287659
 /-- `Δ[floor(ϕ*(n+1))]+lcm(2, 2*n)` -/
 def P12174133036685277862.Spec : Prop :=
   ∀ n, P12174133036685277862.a n = A287659 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12174133036685277862.correct : P12174133036685277862.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A287659] [A287659.P12174133036685277862.f1, A287659.P12174133036685277862.a, A287659.P10046964900207517982.a] [A003849, A003849.P15070805603138295355.a]
 
 end A287659
 
@@ -5555,7 +5557,7 @@ end A287663
 /-!
 # A287664: Positions of 0's in A287663; complement of A287665.
 
-The programs for A287664, the canonical program `A287664.P15191477513936064077` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287664 has offset 1).
+The programs for A287664, the canonical program `A287664.P15191477513936064077` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287664 has offset 1).
 
 The definition of A287664 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5821,7 +5823,7 @@ end A287664
 
 `A004956(A002264(n)+1)+n`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287664
@@ -6712,7 +6714,7 @@ end A287673.P11191485196069907027
 /-!
 # A287674: {0->1, 1->001}-transform of the infinite Fibonacci word A003849.
 
-The programs for A287674, the canonical program `A287674.P4910867926422161195` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287674 has offset 1).
+The programs for A287674, the canonical program `A287674.P4910867926422161195` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A287674 has offset 1).
 
 The definition of A287674 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6910,7 +6912,7 @@ end A287674
 
 `A287663(n+1)+A221151(n)`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A287674

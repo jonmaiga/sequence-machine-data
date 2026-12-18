@@ -20,6 +20,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -28,19 +29,20 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C045
-import Seq.B000.C047
+import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -95,6 +97,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -128,6 +131,10 @@ namespace A209400
 /-- `ogf((2x^4+x^5)/(1-3x+x^2+2x^3-x^4+x^5+2x^6))` -/
 def P9000456635018410266.Spec : Prop :=
   ∀ n, P9000456635018410266.a n = A209400 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9000456635018410266.correct : P9000456635018410266.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A209400] [A209400.P9000456635018410266.a, A209400.P11197854543313356138.a] [A164387, A164387.P8345450026453253617.a]
 
 end A209400
 
@@ -381,6 +388,10 @@ namespace A209403
 /-- `A343531(1+n)+A014342(n+1)` -/
 def P13929123897409932767.Spec : Prop :=
   ∀ n, P13929123897409932767.a n = A209403 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13929123897409932767.correct : P13929123897409932767.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A209403] [A209403.P13929123897409932767.a, A209403.P8951471698674280974.f1, A209403.P8951471698674280974.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A014342, A014342.P5534725002753522700.a, A065091, A065091.P6971844946592549357.a, A343531, A343531.P1692635214477491133.f1, A343531.P1692635214477491133.a]
 
 end A209403
 

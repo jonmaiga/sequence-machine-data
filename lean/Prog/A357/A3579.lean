@@ -16,9 +16,10 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
@@ -27,6 +28,7 @@ import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
@@ -34,12 +36,14 @@ import Seq.B000.C045
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
+import Seq.B000.C052
 import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
+import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C013
@@ -96,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2913,7 +2918,7 @@ end A357944.P17335469506417375711
 /-!
 # A357946: a(n) is the number in the infinite multiplication table that the chess knight reaches in n moves, starting from the number 1, the angle between adjacent segments being 90 degrees alternately changing direction to the left and to the right.
 
-The programs for A357946, the canonical program `A357946.P9178191136096238206` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357946 has offset 0).
+The programs for A357946, the canonical program `A357946.P9178191136096238206` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357946 has offset 0).
 
 The definition of A357946 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2945,7 +2950,7 @@ end A357946
 
 `A001651(n+1)*A052938(n)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357946
@@ -3056,6 +3061,10 @@ namespace A357946
 /-- `A347365(n)+A263807(n)` -/
 def P11284039577600224585.Spec : Prop :=
   ∀ n, P11284039577600224585.a n = A357946 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11284039577600224585.correct : P11284039577600224585.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A357946] [A357946.P11284039577600224585.a, A357946.P9178191136096238206.a] [A001651, A001651.P13723075172717705446.a, A052938, A052938.P15385682642359846143.a, A263807, A263807.P11266358441854257011.a, A347365, A347365.P3727264330530101463.a]
 
 end A357946
 
@@ -3577,7 +3586,7 @@ end A357955
 /-!
 # A357956: a(n) = 5*A005259(n) - 2*A005258(n).
 
-The programs for A357956, the canonical program `A357956.P1795721528041560476` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357956 has offset 0).
+The programs for A357956, the canonical program `A357956.P1795721528041560476` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357956 has offset 0).
 
 The definition of A357956 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5*A005259(n)-2*A005258(n)` (program `A357956.P1795721528041560476`, by `A357956.P1795721528041560476.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3622,7 +3631,7 @@ end A357956
 
 `5*A005259(n)-2*A005258(n)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357956
@@ -3640,7 +3649,7 @@ end A357956
 /-!
 # A357958: a(n) = 5*A005259(n) + 14*A005258(n-1).
 
-The programs for A357958, the canonical program `A357958.P3177006655839292342` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357958 has offset 1).
+The programs for A357958, the canonical program `A357958.P3177006655839292342` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357958 has offset 1).
 
 The definition of A357958 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5*A005259(n+1)+14*A005258(n)` (program `A357958.P3177006655839292342`, by `A357958.P3177006655839292342.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3649,7 +3658,7 @@ The definition of A357958 is `verified`: the Lean definition is proven equivalen
 
 `5*A005259(n+1)+14*A005258(n)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357958
@@ -3667,7 +3676,7 @@ end A357958
 /-!
 # A357959: a(n) = 5*A005259(n-1) + 2*A005258(n).
 
-The programs for A357959, the canonical program `A357959.P2037039759874617514` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357959 has offset 1).
+The programs for A357959, the canonical program `A357959.P2037039759874617514` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357959 has offset 1).
 
 The definition of A357959 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5*A005259(n)+2*A005258(n+1)` (program `A357959.P2037039759874617514`, by `A357959.P2037039759874617514.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3676,7 +3685,7 @@ The definition of A357959 is `verified`: the Lean definition is proven equivalen
 
 `5*A005259(n)+2*A005258(n+1)`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357959

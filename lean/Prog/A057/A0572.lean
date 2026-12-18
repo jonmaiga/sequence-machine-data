@@ -8,19 +8,19 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C026
+import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C041
 import Seq.B000.C047
@@ -86,6 +86,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -468,6 +469,10 @@ namespace A057211
 /-- `A002024(n+1)%2` -/
 def P16834618241177136553.Spec : Prop :=
   ∀ n, P16834618241177136553.a n = A057211 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16834618241177136553.correct : P16834618241177136553.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A057211] [A057211.P16834618241177136553.a, A057211.P13662060525465798747.a] [A000035, A000035.P2023072528413494694.a, A002024, A002024.P11700297927830783882.a]
 
 end A057211
 

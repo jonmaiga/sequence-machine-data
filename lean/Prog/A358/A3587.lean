@@ -27,7 +27,7 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C029
+import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
@@ -43,7 +43,7 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C049
+import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
@@ -116,6 +116,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -124,7 +125,7 @@ set_option linter.unreachableTactic false
 /-!
 # A358700: a(n) is the number of binary digits of n^2.
 
-The programs for A358700, the canonical program `A358700.P15587326783897008239` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358700 has offset 0).
+The programs for A358700, the canonical program `A358700.P15587326783897008239` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358700 has offset 0).
 
 The definition of A358700 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -370,7 +371,7 @@ end A358700
 
 `floor(log2(A058331(n)))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A358700
@@ -497,6 +498,10 @@ namespace A358700
 /-- `floor(log2(A075855(2*n+1)))` -/
 def P705936231618969525.Spec : Prop :=
   ∀ n, (P705936231618969525.a n : ℤ) = A358700 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P705936231618969525.correct : P705936231618969525.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A358700] [A358700.P705936231618969525.a, A358700.P15587326783897008239.a] [A058331, A058331.P11448505833250118096.a, A075855, A075855.P12372021429780826060.a]
 
 end A358700
 
@@ -2977,7 +2982,7 @@ end A358732.P17614224298691599293
 /-!
 # A358734: Number of down-steps (1,-1) among all n-length nondecreasing Dyck paths with air pockets.
 
-The programs for A358734, the canonical program `A358734.P14021583140207721852` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358734 has offset 2).
+The programs for A358734, the canonical program `A358734.P14021583140207721852` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358734 has offset 2).
 
 The definition of A358734 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2986,7 +2991,7 @@ The definition of A358734 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-5x+9x^2-7x^3+2x^4+x^5-x^6)/(1-5x+7x^2-4x^4))`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A358734
@@ -8450,7 +8455,7 @@ end A358760
 /-!
 # A358761: Numbers k for which bigomega(k) == 1 (mod 4).
 
-The programs for A358761, the canonical program `A358761.P2610314439349655853` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358761 has offset 1).
+The programs for A358761, the canonical program `A358761.P2610314439349655853` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358761 has offset 1).
 
 The definition of A358761 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8517,7 +8522,7 @@ end A358761
 
 `eq[1, A001222(1+n)%4]+1`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A358761
@@ -15536,7 +15541,7 @@ end A358779.P10634698257372418345
 /-!
 # A358780: Dirichlet g.f.: zeta(s) * zeta(2*s) * zeta(3*s) * zeta(4*s).
 
-The programs for A358780, the canonical program `A358780.P16925951259113054868` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358780 has offset 1).
+The programs for A358780, the canonical program `A358780.P16925951259113054868` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358780 has offset 1).
 
 The definition of A358780 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15545,7 +15550,7 @@ The definition of A358780 is `conjectured`: the Lean definition is a formula tha
 
 `∏{e}[n+1, A001400(#)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A358780
@@ -16142,7 +16147,7 @@ end A358790.P581506878319261684
 /-!
 # A358791: a(n) = n!*Sum_{m=0..floor(n/2)} binomial(n,2*m)^(-1).
 
-The programs for A358791, the canonical program `A358791.P11777005298523102462` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358791 has offset 0).
+The programs for A358791, the canonical program `A358791.P11777005298523102462` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358791 has offset 0).
 
 The definition of A358791 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16151,7 +16156,7 @@ The definition of A358791 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), C(n, 2*#)^-1]`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A358791
@@ -16191,7 +16196,7 @@ end A358791
 /-!
 # A358793: Lexicographically earliest sequence of positive and unique integers such that 2*Sum_{k = 1..n} a(k) = Sum_{k = 1..n} a(a(k)) for n > 1 and a(1) = 1.
 
-The programs for A358793, the canonical program `A358793.P8805738342434944397` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358793 has offset 1).
+The programs for A358793, the canonical program `A358793.P8805738342434944397` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A358793 has offset 1).
 
 The definition of A358793 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16200,7 +16205,7 @@ The definition of A358793 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x+7x^2+4x^3+7x^4+x^5+8x^6+3x^7-4x^8+2x^9-x^10+x^11-3x^12+x^14)/(1-x^3-x^6+x^9))`
 
-The canonical program, it is in `Seq.B000.C049`.
+The canonical program, it is in `Seq.B000.C048`.
 -/
 
 namespace A358793

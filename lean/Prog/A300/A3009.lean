@@ -14,7 +14,7 @@ import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C018
+import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -25,9 +25,10 @@ import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C036
-import Seq.B000.C038
+import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C050
 import Seq.B001.C000
@@ -35,10 +36,11 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C006
+import Seq.B001.C005
+import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
@@ -93,6 +95,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -286,7 +289,7 @@ end A300904.P18061366264917869091
 
 The programs for A300905, the canonical program `A300905.P9758388862821370311` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A300905 has offset 1).
 
-The definition of A300905 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A300905 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `((n+1)^A000203(n+1))%(A000203(n+1)^(n+1))` (program `A300905.P6725969612229307112`, by `A300905.P6725969612229307112.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A300905.P9758388862821370311
@@ -330,6 +333,10 @@ namespace A300905
 /-- `((n+1)^A000203(n+1))%(A000203(n+1)^(n+1))` -/
 def P6725969612229307112.Spec : Prop :=
   ∀ n, P6725969612229307112.a n = A300905 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6725969612229307112.correct : P6725969612229307112.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A300905] [A300905.P6725969612229307112.a, A300905.P9758388862821370311.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A100879, A100879.P18333379165810020226.a, A217872, A217872.P13109514654712081140.a]
 
 end A300905
 

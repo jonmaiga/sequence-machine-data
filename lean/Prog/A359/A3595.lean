@@ -21,6 +21,7 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
@@ -53,6 +54,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -112,6 +114,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -568,7 +571,7 @@ end A359506
 /-!
 # A359507: a(n) is the least integer k such that there exists a strictly increasing integer sequence n = b_1 < b_2 < ... < b_t = n + k with the property that b_1 XOR b_2 XOR ... XOR b_t = 0.
 
-The programs for A359507, the canonical program `A359507.P5582106978947893081` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359507 has offset 0).
+The programs for A359507, the canonical program `A359507.P5582106978947893081` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359507 has offset 0).
 
 The definition of A359507 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A359506, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -577,7 +580,7 @@ The definition of A359507 is `conditional`: the Lean definition is an OEIS formu
 
 `A359506(n)-n`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359507
@@ -845,7 +848,7 @@ end A359507
 /-!
 # A359508: a(n) = log_2(A359507(n) - 1).
 
-The programs for A359508, the canonical program `A359508.P10292830697766331420` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359508 has offset 1).
+The programs for A359508, the canonical program `A359508.P10292830697766331420` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359508 has offset 1).
 
 The definition of A359508 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A378218, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -854,7 +857,7 @@ The definition of A359508 is `conditional`: the Lean definition is an OEIS formu
 
 `abs(A378218(n+2))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359508
@@ -4918,7 +4921,7 @@ end A359547.P2394489577020297559
 /-!
 # A359548: Dirichlet inverse of A053866, where A053866(n) gives the parity of sigma(n).
 
-The programs for A359548, the canonical program `A359548.P8998178660707063399` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359548 has offset 1).
+The programs for A359548, the canonical program `A359548.P8998178660707063399` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A359548 has offset 1).
 
 The definition of A359548 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A323239, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4950,7 +4953,7 @@ end A359548
 
 `∑{d}[n+1, A008683((n+1)/#)*A323239(#)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A359548
@@ -9742,6 +9745,10 @@ namespace A359584
 def P3222449389639206976.Spec : Prop :=
   ∀ n, (P3222449389639206976.a n : ℤ) = A359584 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3222449389639206976.correct : P3222449389639206976.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A359584] [A359584.P3222449389639206976.f1, A359584.P3222449389639206976.f2, A359584.P3222449389639206976.a, A359584.P1245814250677808468.f1, A359584.P1245814250677808468.f2, A359584.P1245814250677808468.a] [A329697, A329697.P2581860713454041978.a, A359583, A359583.P16521673374742263581.a, A087436, A087436.P13287701826401831056.a, A336466, A336466.P16200719452775638290.a, A000265, A000265.P16482698636471710744.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A003958, A003958.P196685604458257440.a, A007814, A007814.P13537437864234730737.a, A001511, A001511.P17146462531039486101.a, A125131, A125131.P14592714030717739392.f1, A125131.P14592714030717739392.a]
+
 end A359584
 
 /-! ## A359584.P1662926197629895292
@@ -10284,6 +10291,10 @@ namespace A359585
 /-- `eq[0, A329697(n+1)%2]+1` -/
 def P1966231297330739320.Spec : Prop :=
   ∀ n, (P1966231297330739320.a n : ℤ) = A359585 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1966231297330739320.correct : P1966231297330739320.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A359585] [A359585.P1966231297330739320.f1, A359585.P1966231297330739320.f2, A359585.P1966231297330739320.a, A359585.P8054096044166302466.f1, A359585.P8054096044166302466.f2, A359585.P8054096044166302466.a] [A329697, A329697.P2581860713454041978.a, A359583, A359583.P16521673374742263581.a, A087436, A087436.P13287701826401831056.a, A336466, A336466.P16200719452775638290.a, A000265, A000265.P16482698636471710744.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A003958, A003958.P196685604458257440.a, A007814, A007814.P13537437864234730737.a, A001511, A001511.P17146462531039486101.a, A125131, A125131.P14592714030717739392.f1, A125131.P14592714030717739392.a]
 
 end A359585
 

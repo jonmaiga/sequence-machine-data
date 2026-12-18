@@ -21,6 +21,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C026
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -37,14 +38,13 @@ import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C011
-import Seq.B001.C012
+import Seq.B001.C010
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -94,6 +94,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3398,7 +3400,7 @@ end A214439.P10047585542773187686
 /-!
 # A214441: Catalan numbers at square positions: a(n) = A000108(n^2).
 
-The programs for A214441, the canonical program `A214441.P16344468953018238025` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214441 has offset 0).
+The programs for A214441, the canonical program `A214441.P16344468953018238025` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214441 has offset 0).
 
 The definition of A214441 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000108(n²)` (program `A214441.P16344468953018238025`, by `A214441.P16344468953018238025.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3407,7 +3409,7 @@ The definition of A214441 is `verified`: the Lean definition is proven equivalen
 
 `A000108(n²)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A214441
@@ -3871,6 +3873,10 @@ namespace A214446
 def P15126422242139153427.Spec : Prop :=
   ∀ n, P15126422242139153427.a n = A214446 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15126422242139153427.correct : P15126422242139153427.Spec := by
+  sequence_tactic Tactics.keepers_merged [A214446] [A214446.P15126422242139153427.f2, A214446.P15126422242139153427.f1, A214446.P15126422242139153427.a, A214446.P3976769411482421604.a] []
+
 end A214446
 
 /-! ## A214446.P9412387730992763601
@@ -3899,6 +3905,10 @@ namespace A214446
 /-- `∑[∑[ogf((-2+6x+2x^2)/(1-2x+x^2))]]` -/
 def P9412387730992763601.Spec : Prop :=
   ∀ n, P9412387730992763601.a n = A214446 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P9412387730992763601.correct : P9412387730992763601.Spec := by
+  sequence_tactic Tactics.keepers_merged [A214446] [A214446.P9412387730992763601.f2, A214446.P9412387730992763601.f1, A214446.P9412387730992763601.a, A214446.P3976769411482421604.a] []
 
 end A214446
 
@@ -4002,6 +4012,10 @@ namespace A214446
 def P2718407471145615436.Spec : Prop :=
   ∀ n, P2718407471145615436.a n = A214446 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P2718407471145615436.correct : P2718407471145615436.Spec := by
+  sequence_tactic Tactics.keepers_merged [A214446] [A214446.P2718407471145615436.f2, A214446.P2718407471145615436.f1, A214446.P2718407471145615436.a, A214446.P3976769411482421604.a] []
+
 end A214446
 
 /-! ## A214446.P15289463542412952748
@@ -4027,6 +4041,10 @@ namespace A214446
 /-- `∑[C(2*n, 2)-(2-n²)]` -/
 def P15289463542412952748.Spec : Prop :=
   ∀ n, P15289463542412952748.a n = A214446 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15289463542412952748.correct : P15289463542412952748.Spec := by
+  sequence_tactic Tactics.keepers_merged [A214446] [A214446.P15289463542412952748.f1, A214446.P15289463542412952748.a, A214446.P3976769411482421604.a] []
 
 end A214446
 
@@ -4151,6 +4169,10 @@ namespace A214446
 /-- `∑[(Δ[C(2*n, 2)]-(n-1))*(n-1)]` -/
 def P5164540547838972021.Spec : Prop :=
   ∀ n, P5164540547838972021.a n = A214446 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5164540547838972021.correct : P5164540547838972021.Spec := by
+  sequence_tactic Tactics.keepers_merged [A214446] [A214446.P5164540547838972021.f2, A214446.P5164540547838972021.f1, A214446.P5164540547838972021.a, A214446.P3976769411482421604.a] []
 
 end A214446
 
@@ -4890,6 +4912,10 @@ namespace A214456
 /-- `A118271(n)/A033999(n)` -/
 def P5495300681811082652.Spec : Prop :=
   ∀ n, P5495300681811082652.a n = (A214456 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5495300681811082652.correct : P5495300681811082652.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A214456] [A214456.P5495300681811082652.a, A214456.P18248152091604706347.a] [A033999, A033999.P17703899380244199787.a, A118271, A118271.P15667360513198469418.a, A005843, A005843.P3167286115683555970.a, A224225, A224225.P16980916458667229926.f1, A224225.P16980916458667229926.a, A125061, A125061.P7994544263987546612.a, A028310, A028310.P18130301328277559831.a, A138952, A138952.P8845093039142531308.a]
 
 end A214456
 
@@ -5757,7 +5783,7 @@ end A214488.P14044399881424833330
 /-!
 # A214489: Numbers m such that A070939(m) = A070939(m + A070939(m)), A070939 = length of binary representation.
 
-The programs for A214489, the canonical program `A214489.P13760201785312530605` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214489 has offset 1).
+The programs for A214489, the canonical program `A214489.P13760201785312530605` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A214489 has offset 1).
 
 The definition of A214489 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5876,7 +5902,7 @@ end A214489
 
 `lt[A006257(n), A006257(2*A046699(n+1))]`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A214489

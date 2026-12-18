@@ -26,10 +26,9 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C033
 import Seq.B000.C036
-import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -96,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3621,6 +3621,10 @@ namespace A046520
 def P9070652141153942295.Spec : Prop :=
   ∀ n, P9070652141153942295.a n = A046520 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9070652141153942295.correct : P9070652141153942295.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A046520] [A046520.P9070652141153942295.a, A046520.P408125302691526791.a] [A000005, A000005.P16091521709108585461.a, A000010, A000010.P4673923239450215316.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A048146, A048146.P9985884013456677192.a, A063085, A063085.P6521993689276977213.a, A003557, A003557.P6364735403900941810.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A034448, A034448.P10900256174600810407.f1, A034448.P10900256174600810407.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A051731, A051731.P11318043630102858095.a, A254503, A254503.P16877197465467938331.a, A000007, A000007.P6599383543502402472.a, A002618, A002618.P8397693677428532773.a, A048158, A048158.P1757030368331788429.a, A384050, A384050.P7808103291810137926.a]
+
 end A046520
 
 /-! ## A046520.P13317298784029477383
@@ -3703,6 +3707,10 @@ namespace A046520
 /-- `A051612(n+1)-A000005(n+1)` -/
 def P8187062754172557824.Spec : Prop :=
   ∀ n, P8187062754172557824.a n = A046520 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8187062754172557824.correct : P8187062754172557824.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A046520] [A046520.P8187062754172557824.a, A046520.P408125302691526791.a] [A000005, A000005.P16091521709108585461.a, A000010, A000010.P4673923239450215316.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A051612, A051612.P4135239823752248514.a, A003557, A003557.P6364735403900941810.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A046520
 
@@ -4754,7 +4762,7 @@ end A046523
 /-!
 # A046524: Number of coverings of Klein bottle with n lists.
 
-The programs for A046524, the canonical program `A046524.P2188047089783141020` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A046524 has offset 1).
+The programs for A046524, the canonical program `A046524.P2188047089783141020` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A046524 has offset 1).
 
 The definition of A046524 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4763,7 +4771,7 @@ The definition of A046524 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[1+n, A008619(A133622(#))]`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A046524

@@ -11,14 +11,14 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
-import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -36,7 +36,7 @@ import Seq.B000.C043
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
-import Seq.B000.C050
+import Seq.B000.C049
 import Seq.B000.C052
 import Seq.B001.C000
 import Seq.B001.C001
@@ -111,6 +111,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2405,6 +2406,10 @@ namespace A353810
 /-- `A000035(A001222(A000203(n+1)))` -/
 def P1107962309306616309.Spec : Prop :=
   ∀ n, P1107962309306616309.a n = A353810 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1107962309306616309.correct : P1107962309306616309.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A353810] [A353810.P1107962309306616309.a, A353810.P10357715078653884361.a] [A000035, A000035.P2023072528413494694.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A058063, A058063.P11490708493934352292.a]
 
 end A353810
 
@@ -5392,6 +5397,10 @@ namespace A353817
 /-- `floor(∏{e}[n+1, #/n]*n)%2` -/
 def P2038450867328340025.Spec : Prop :=
   ∀ n, P2038450867328340025.a n = A353817 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2038450867328340025.correct : P2038450867328340025.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A353817] [A353817.P2038450867328340025.f1, A353817.P2038450867328340025.a, A353817.P1077257915894490728.a] [A100995, A100995.P515386377817646012.f1, A100995.P515386377817646012.a]
 
 end A353817
 

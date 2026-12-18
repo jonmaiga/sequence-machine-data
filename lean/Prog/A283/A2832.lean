@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -56,6 +57,7 @@ import Seq.B005.C002
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B007.C000
+import Seq.B007.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -83,6 +85,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3346,6 +3349,10 @@ namespace A283233
 def P12124608370780899807.Spec : Prop :=
   ∀ n, P12124608370780899807.a n = A283233 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12124608370780899807.correct : P12124608370780899807.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A283233] [A283233.P12124608370780899807.f2, A283233.P12124608370780899807.f1, A283233.P12124608370780899807.a, A283233.P10814312052704964947.f1, A283233.P10814312052704964947.a] [A001468, A001468.P12360075344960480253.a, A026351, A026351.P16838321733923579855.a]
+
 end A283233
 
 /-!
@@ -5538,7 +5545,7 @@ end A283266.P14608390151414916390
 /-!
 # A283267: Smallest b-a such that a < prime(n) < b, where a,b are semiprimes.
 
-The programs for A283267, the canonical program `A283267.P1232210080466933230` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283267 has offset 3).
+The programs for A283267, the canonical program `A283267.P1232210080466933230` is in `Seq.B007.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A283267 has offset 3).
 
 The definition of A283267 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A102414, A102415, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -5547,7 +5554,7 @@ The definition of A283267 is `conditional`: the Lean definition is an OEIS formu
 
 `A102414(n+3)-A102415(n+3)`
 
-The canonical program, it is in `Seq.B007.C000`.
+The canonical program, it is in `Seq.B007.C001`.
 -/
 
 namespace A283267

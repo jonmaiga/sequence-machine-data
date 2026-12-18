@@ -24,7 +24,7 @@ import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
-import Seq.B000.C028
+import Seq.B000.C027
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
@@ -33,15 +33,14 @@ import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
+import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
@@ -106,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -693,7 +693,7 @@ end A234503.P14259615306037209834
 /-!
 # A234505: a(n) = 2*binomial(9*n+2,n)/(9*n+2).
 
-The programs for A234505, the canonical program `A234505.P5188876153610910442` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234505 has offset 0).
+The programs for A234505, the canonical program `A234505.P5188876153610910442` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234505 has offset 0).
 
 The definition of A234505 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234505.anchor (n : ℕ) : (A234505 n : ℚ) = (2 * Nat.choose (9 * n + 2) n : ℚ) / (9 * n + 2 : ℚ)` in `Proof.A234.A234505`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -702,7 +702,7 @@ The definition of A234505 is `verified`: an anchor theorem with a hand-written p
 
 `2*C(9*n+2, n)/(9*n+2)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234505
@@ -762,7 +762,7 @@ end A234505
 /-!
 # A234506: a(n) = binomial(9*n+3, n)/(3*n+1).
 
-The programs for A234506, the canonical program `A234506.P11009094261416888985` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234506 has offset 0).
+The programs for A234506, the canonical program `A234506.P11009094261416888985` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234506 has offset 0).
 
 The definition of A234506 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234506.anchor (n : ℕ) : (A234506 n : ℚ) = (Nat.choose (9 * n + 3) n : ℚ) / (3 * n + 1 : ℚ)` in `Proof.A234.A234506`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -771,7 +771,7 @@ The definition of A234506 is `verified`: an anchor theorem with a hand-written p
 
 `C(9*n+3, n)/(3*n+1)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234506
@@ -857,7 +857,7 @@ end A234506
 /-!
 # A234507: a(n) = 4*binomial(9*n+4,n)/(9*n+4).
 
-The programs for A234507, the canonical program `A234507.P1571797451760932957` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234507 has offset 0).
+The programs for A234507, the canonical program `A234507.P1571797451760932957` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234507 has offset 0).
 
 The definition of A234507 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234507.anchor (n : ℕ) : (A234507 n : ℚ) = (4 * Nat.choose (9 * n + 4) n : ℚ) / (9 * n + 4 : ℚ)` in `Proof.A234.A234507`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -866,7 +866,7 @@ The definition of A234507 is `verified`: an anchor theorem with a hand-written p
 
 `4*C(9*n+4, n)/(9*n+4)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234507
@@ -926,7 +926,7 @@ end A234507
 /-!
 # A234508: a(n) = 5*binomial(9*n+5,n)/(9*n+5).
 
-The programs for A234508, the canonical program `A234508.P15157110799197174239` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234508 has offset 0).
+The programs for A234508, the canonical program `A234508.P15157110799197174239` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234508 has offset 0).
 
 The definition of A234508 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234508.anchor (n : ℕ) : (A234508 n : ℚ) = (5 * Nat.choose (9 * n + 5) n : ℚ) / (9 * n + 5 : ℚ)` in `Proof.A234.A234508`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -935,7 +935,7 @@ The definition of A234508 is `verified`: an anchor theorem with a hand-written p
 
 `5*C(9*n+5, n)/(9*n+5)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234508
@@ -1105,7 +1105,7 @@ end A234508
 /-!
 # A234509: a(n) = 2*binomial(9*n+6,n)/(3*n+2).
 
-The programs for A234509, the canonical program `A234509.P4234925250788776153` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234509 has offset 0).
+The programs for A234509, the canonical program `A234509.P4234925250788776153` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234509 has offset 0).
 
 The definition of A234509 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234509.anchor (n : ℕ) : (A234509 n : ℚ) = (2 * Nat.choose (9 * n + 6) n : ℚ) / (3 * n + 2 : ℚ)` in `Proof.A234.A234509`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1114,7 +1114,7 @@ The definition of A234509 is `verified`: an anchor theorem with a hand-written p
 
 `2*C(9*n+6, n)/(3*n+2)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234509
@@ -1174,7 +1174,7 @@ end A234509
 /-!
 # A234510: a(n) = 7*binomial(9*n+7,n)/(9*n+7).
 
-The programs for A234510, the canonical program `A234510.P3065776263212345378` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234510 has offset 0).
+The programs for A234510, the canonical program `A234510.P3065776263212345378` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234510 has offset 0).
 
 The definition of A234510 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234510.anchor (n : ℕ) : (A234510 n : ℚ) = (7 * Nat.choose (9 * n + 7) n : ℚ) / (9 * n + 7 : ℚ)` in `Proof.A234.A234510`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1183,7 +1183,7 @@ The definition of A234510 is `verified`: an anchor theorem with a hand-written p
 
 `7*C(9*n+7, n)/(9*n+7)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234510
@@ -1218,7 +1218,7 @@ end A234511.P17206588625693832822
 /-!
 # A234513: a(n) = 8*binomial(9*n+8,n)/(9*n+8).
 
-The programs for A234513, the canonical program `A234513.P3119452035174331306` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234513 has offset 0).
+The programs for A234513, the canonical program `A234513.P3119452035174331306` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234513 has offset 0).
 
 The definition of A234513 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234513.anchor (n : ℕ) : (A234513 n : ℚ) = (8 * Nat.choose (9 * n + 8) n : ℚ) / (9 * n + 8 : ℚ)` in `Proof.A234.A234513`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1250,7 +1250,7 @@ end A234513
 
 `8*C(9*n+8, n)/(9*n+8)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234513
@@ -1680,7 +1680,7 @@ end A234524.P1846849293729064462
 /-!
 # A234525: a(n) = binomial(10*n+2,n)/(5*n+1).
 
-The programs for A234525, the canonical program `A234525.P3264981415550836132` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234525 has offset 0).
+The programs for A234525, the canonical program `A234525.P3264981415550836132` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234525 has offset 0).
 
 The definition of A234525 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234525.anchor (n : ℕ) : (A234525 n : ℚ) = (Nat.choose (10 * n + 2) n : ℚ) / (5 * n + 1 : ℚ)` in `Proof.A234.A234525`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1689,7 +1689,7 @@ The definition of A234525 is `verified`: an anchor theorem with a hand-written p
 
 `C(10*n+2, n)/(5*n+1)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234525
@@ -1703,7 +1703,7 @@ end A234525
 /-!
 # A234526: a(n) = 3*binomial(10*n+3,n)/(10*n+3).
 
-The programs for A234526, the canonical program `A234526.P5556790500387693121` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234526 has offset 0).
+The programs for A234526, the canonical program `A234526.P5556790500387693121` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234526 has offset 0).
 
 The definition of A234526 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234526.anchor (n : ℕ) : (A234526 n : ℚ) = (3 * Nat.choose (10 * n + 3) n : ℚ) / (10 * n + 3 : ℚ)` in `Proof.A234.A234526`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1712,7 +1712,7 @@ The definition of A234526 is `verified`: an anchor theorem with a hand-written p
 
 `3*C(10*n+3, n)/(10*n+3)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234526
@@ -1749,7 +1749,7 @@ end A234526
 /-!
 # A234527: a(n) = 2*binomial(10*n+4,n)/(5*n+2).
 
-The programs for A234527, the canonical program `A234527.P693331108529264397` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234527 has offset 0).
+The programs for A234527, the canonical program `A234527.P693331108529264397` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234527 has offset 0).
 
 The definition of A234527 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234527.anchor (n : ℕ) : (A234527 n : ℚ) = (2 * Nat.choose (10 * n + 4) n : ℚ) / (5 * n + 2 : ℚ)` in `Proof.A234.A234527`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1758,7 +1758,7 @@ The definition of A234527 is `verified`: an anchor theorem with a hand-written p
 
 `2*C(10*n+4, n)/(5*n+2)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234527
@@ -1772,7 +1772,7 @@ end A234527
 /-!
 # A234528: a(n) = binomial(10*n+5,n)/(2*n+1).
 
-The programs for A234528, the canonical program `A234528.P4635117636086265632` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234528 has offset 0).
+The programs for A234528, the canonical program `A234528.P4635117636086265632` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234528 has offset 0).
 
 The definition of A234528 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234528.anchor (n : ℕ) : (A234528 n : ℚ) = (Nat.choose (10 * n + 5) n : ℚ) / (2 * n + 1 : ℚ)` in `Proof.A234.A234528`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1781,7 +1781,7 @@ The definition of A234528 is `verified`: an anchor theorem with a hand-written p
 
 `C(10*n+5, n)/(2*n+1)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234528
@@ -1818,7 +1818,7 @@ end A234528
 /-!
 # A234529: a(n) = 3*binomial(10*n+6,n)/(5*n+3).
 
-The programs for A234529, the canonical program `A234529.P17281859709367344883` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234529 has offset 0).
+The programs for A234529, the canonical program `A234529.P17281859709367344883` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234529 has offset 0).
 
 The definition of A234529 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234529.anchor (n : ℕ) : (A234529 n : ℚ) = (3 * Nat.choose (10 * n + 6) n : ℚ) / (5 * n + 3 : ℚ)` in `Proof.A234.A234529`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1827,7 +1827,7 @@ The definition of A234529 is `verified`: an anchor theorem with a hand-written p
 
 `3*C(10*n+6, n)/(5*n+3)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234529
@@ -2431,7 +2431,7 @@ end A234537
 /-!
 # A234538: (Number of positive digits of n written in base 3) modulo 3.
 
-The programs for A234538, the canonical program `A234538.P7848866361536063857` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234538 has offset 0).
+The programs for A234538, the canonical program `A234538.P7848866361536063857` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234538 has offset 0).
 
 The definition of A234538 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2440,7 +2440,7 @@ The definition of A234538 is `conjectured`: the Lean definition is a formula tha
 
 `(a(floor(n/3))+n²%3)%3` with `a(0)=0`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234538
@@ -3838,7 +3838,7 @@ end A234567.P7089567974478745423
 /-!
 # A234568: Sum_{k=0..n} (n-k)^(2*k).
 
-The programs for A234568, the canonical program `A234568.P174715081067963260` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234568 has offset 0).
+The programs for A234568, the canonical program `A234568.P174715081067963260` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234568 has offset 0).
 
 The definition of A234568 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (n-#)^(2*#)]` (program `A234568.P174715081067963260`, by `A234568.P174715081067963260.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3847,7 +3847,7 @@ The definition of A234568 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, (n-#)^(2*#)]`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234568
@@ -4007,7 +4007,7 @@ end A234569.P5812050892914931366
 /-!
 # A234570: a(n) = 7*binomial(10*n+7,n)/(10*n+7).
 
-The programs for A234570, the canonical program `A234570.P12813262806252969297` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234570 has offset 0).
+The programs for A234570, the canonical program `A234570.P12813262806252969297` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234570 has offset 0).
 
 The definition of A234570 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234570.anchor (n : ℕ) : (A234570 n : ℚ) = (7 * Nat.choose (10 * n + 7) n : ℚ) / (10 * n + 7 : ℚ)` in `Proof.A234.A234570`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4016,7 +4016,7 @@ The definition of A234570 is `verified`: an anchor theorem with a hand-written p
 
 `7*C(10*n+7, n)/(10*n+7)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234570
@@ -4030,7 +4030,7 @@ end A234570
 /-!
 # A234571: a(n) = 4*binomial(10*n+8,n)/(5*n+4).
 
-The programs for A234571, the canonical program `A234571.P2626298362651717120` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234571 has offset 0).
+The programs for A234571, the canonical program `A234571.P2626298362651717120` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234571 has offset 0).
 
 The definition of A234571 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234571.anchor (n : ℕ) : (A234571 n : ℚ) = (4 * Nat.choose (10 * n + 8) n : ℚ) / (5 * n + 4 : ℚ)` in `Proof.A234.A234571`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4039,7 +4039,7 @@ The definition of A234571 is `verified`: an anchor theorem with a hand-written p
 
 `4*C(10*n+8, n)/(5*n+4)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234571
@@ -4074,7 +4074,7 @@ end A234572.P2139922449018769782
 /-!
 # A234573: a(n) = 9*binomial(10*n+9,n)/(10*n+9).
 
-The programs for A234573, the canonical program `A234573.P2537565463048657075` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234573 has offset 0).
+The programs for A234573, the canonical program `A234573.P2537565463048657075` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234573 has offset 0).
 
 The definition of A234573 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A234573.anchor (n : ℕ) : (A234573 n : ℚ) = (9 * Nat.choose (10 * n + 9) n : ℚ) / (10 * n + 9 : ℚ)` in `Proof.A234.A234573`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4083,7 +4083,7 @@ The definition of A234573 is `verified`: an anchor theorem with a hand-written p
 
 `9*C(10*n+9, n)/(10*n+9)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234573
@@ -4169,7 +4169,7 @@ end A234573
 /-!
 # A234575: Triangle T(n, k) read by rows: T(n, k) = floor(n/k) + n mod k.
 
-The programs for A234575, the canonical program `A234575.P14529585527392317832` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234575 has offset 1).
+The programs for A234575, the canonical program `A234575.P14529585527392317832` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234575 has offset 1).
 
 The definition of A234575 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((row(n)+1)/(col(n)+1))+(row(n)+1)%(col(n)+1)` (program `A234575.P14529585527392317832`, by `A234575.P14529585527392317832.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4201,7 +4201,7 @@ end A234575
 
 `floor((row(n)+1)/(col(n)+1))+(row(n)+1)%(col(n)+1)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234575
@@ -4610,7 +4610,7 @@ end A234575
 /-!
 # A234576: Number of Weyl group elements, not containing s_1 or s_2, which contribute nonzero terms to Kostant's weight multiplicity formula when computing the multiplicity of the zero-weight in the adjoint representation for the Lie algebra of type D and rank n.
 
-The programs for A234576, the canonical program `A234576.P5242596916492470615` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234576 has offset 4).
+The programs for A234576, the canonical program `A234576.P5242596916492470615` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234576 has offset 4).
 
 The definition of A234576 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4672,7 +4672,7 @@ end A234576
 
 `a(n-1)+a(n-2)+3*a(n-3)+a(n-4)` with `a(0)=4, a(1)=7, a(2)=14, a(3)=34`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234576
@@ -4708,6 +4708,10 @@ namespace A234576
 def P8857516242168877571.Spec : Prop :=
   ∀ n, P8857516242168877571.a n = A234576 (n + 4)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8857516242168877571.correct : P8857516242168877571.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234576] [A234576.P8857516242168877571.a, A234576.P5242596916492470615.a] [A196423, A196423.P4451480349490247433.a, A232165, A232165.P15779423753795597952.a]
+
 end A234576
 
 /-! ## A234576.P8966701770844489825
@@ -4730,6 +4734,10 @@ namespace A234576
 /-- `A234597(n+4)-a(n-1)` -/
 def P8966701770844489825.Spec : Prop :=
   ∀ n, P8966701770844489825.a n = A234576 (n + 4)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8966701770844489825.correct : P8966701770844489825.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234576] [A234576.P8966701770844489825.a, A234576.P5242596916492470615.a] [A234597, A234597.P4303821682388581585.a]
 
 end A234576
 
@@ -4757,6 +4765,10 @@ namespace A234576
 def P3735564410542594970.Spec : Prop :=
   ∀ n, P3735564410542594970.a n = A234576 (n + 4)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3735564410542594970.correct : P3735564410542594970.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234576] [A234576.P3735564410542594970.f1, A234576.P3735564410542594970.a, A234576.P5242596916492470615.a] [A214663, A214663.P16292696381909009037.a, A232164, A232164.P5845593849868041813.a]
+
 end A234576
 
 /-! ## A234576.P15296352851378708084
@@ -4782,6 +4794,10 @@ namespace A234576
 /-- `A232164(n)+Δ[A232164(n+3)]` -/
 def P15296352851378708084.Spec : Prop :=
   ∀ n, P15296352851378708084.a n = A234576 (n + 4)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15296352851378708084.correct : P15296352851378708084.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234576] [A234576.P15296352851378708084.f1, A234576.P15296352851378708084.a, A234576.P5242596916492470615.a] [A232164, A232164.P5845593849868041813.a]
 
 end A234576
 
@@ -4841,6 +4857,10 @@ namespace A234576
 /-- `Δ[A196423(n+1)+∑[A243094(n)]]` -/
 def P4505564984308520962.Spec : Prop :=
   ∀ n, P4505564984308520962.a n = A234576 (n + 4)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4505564984308520962.correct : P4505564984308520962.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234576] [A234576.P4505564984308520962.f2, A234576.P4505564984308520962.f1, A234576.P4505564984308520962.a, A234576.P5242596916492470615.a] [A196423, A196423.P4451480349490247433.a, A243094, A243094.P4463870826964132106.a]
 
 end A234576
 
@@ -5884,7 +5904,7 @@ end A234587
 /-!
 # A234589: Expansion of g.f.: (1+x^6+x^7)/(1-2*x+x^6-x^7-x^8).
 
-The programs for A234589, the canonical program `A234589.P18260223798493864587` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234589 has offset 0).
+The programs for A234589, the canonical program `A234589.P18260223798493864587` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234589 has offset 0).
 
 The definition of A234589 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+x^6+x^7)/(1-2x+x^6-x^7-x^8))` (program `A234589.P18260223798493864587`, by `A234589.P18260223798493864587.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5893,7 +5913,7 @@ The definition of A234589 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1+x^6+x^7)/(1-2x+x^6-x^7-x^8))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234589
@@ -5964,7 +5984,7 @@ end A234589
 /-!
 # A234590: Number of binary words of length n which have no 0^b 1 1 0^a 1 0 1 0^b - matches, where a=0, b=2.
 
-The programs for A234590, the canonical program `A234590.P12100743694328349369` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234590 has offset 0).
+The programs for A234590, the canonical program `A234590.P12100743694328349369` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234590 has offset 0).
 
 The definition of A234590 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6026,7 +6046,7 @@ end A234590
 
 `2*a(n-1)-a(n-7)+a(n-8)+a(n-9)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=8, a(4)=16, a(5)=32, a(6)=64, a(7)=128, a(8)=256`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234590
@@ -6044,7 +6064,7 @@ end A234590
 /-!
 # A234591: Number of binary words of length n which have no 0^b 1 1 0^a 1 0 1 0^b - matches, where a=1, b=2.
 
-The programs for A234591, the canonical program `A234591.P16712786208938603051` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234591 has offset 0).
+The programs for A234591, the canonical program `A234591.P16712786208938603051` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234591 has offset 0).
 
 The definition of A234591 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6106,7 +6126,7 @@ end A234591
 
 `2*a(n-1)-a(n-8)+a(n-9)+a(n-10)` with `a(0)=1, a(1)=2, a(2)=4, a(3)=8, a(4)=16, a(5)=32, a(6)=64, a(7)=128, a(8)=256, a(9)=512`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234591
@@ -6196,7 +6216,7 @@ end A234591
 /-!
 # A234592: Number of binary words of length n which have no 0^b 1 1 0^a 1 0 1 0^b - matches, where a=b=2.
 
-The programs for A234592, the canonical program `A234592.P4626662778653179907` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234592 has offset 0).
+The programs for A234592, the canonical program `A234592.P4626662778653179907` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234592 has offset 0).
 
 The definition of A234592 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6205,7 +6225,7 @@ The definition of A234592 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x^9+x^10)/(1-2x+x^9-x^10-x^11))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234592
@@ -6349,7 +6369,7 @@ end A234596.P13729861282080870768
 /-!
 # A234597: Number of Weyl group elements, not containing an s_1 factor, which contribute nonzero terms to Kostant's weight multiplicity formula when computing the multiplicity of the zero-weight in the adjoint representation for the Lie algebra of type D and rank n.
 
-The programs for A234597, the canonical program `A234597.P4303821682388581585` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234597 has offset 4).
+The programs for A234597, the canonical program `A234597.P4303821682388581585` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A234597 has offset 4).
 
 The definition of A234597 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6411,7 +6431,7 @@ end A234597
 
 `a(n-1)+a(n-2)+3*a(n-3)+a(n-4)` with `a(0)=5, a(1)=11, a(2)=21, a(3)=48`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A234597
@@ -6477,6 +6497,10 @@ namespace A234597
 def P2871137707045258580.Spec : Prop :=
   ∀ n, P2871137707045258580.a n = A234597 (n + 4)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2871137707045258580.correct : P2871137707045258580.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234597] [A234597.P2871137707045258580.a, A234597.P4303821682388581585.a] [A214663, A214663.P16292696381909009037.a, A232162, A232162.P4643264864054769089.a]
+
 end A234597
 
 /-! ## A234597.P9617863149538210563
@@ -6499,6 +6523,10 @@ namespace A234597
 /-- `A214663(n+3)+A232165(n)-A214663(n+1)` -/
 def P9617863149538210563.Spec : Prop :=
   ∀ n, P9617863149538210563.a n = A234597 (n + 4)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9617863149538210563.correct : P9617863149538210563.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234597] [A234597.P9617863149538210563.a, A234597.P4303821682388581585.a] [A214663, A214663.P16292696381909009037.a, A232165, A232165.P15779423753795597952.a]
 
 end A234597
 
@@ -6523,6 +6551,10 @@ namespace A234597
 def P8506976541496739304.Spec : Prop :=
   ∀ n, P8506976541496739304.a n = A234597 (n + 4)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8506976541496739304.correct : P8506976541496739304.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234597] [A234597.P8506976541496739304.a, A234597.P4303821682388581585.a] [A196423, A196423.P4451480349490247433.a, A232165, A232165.P15779423753795597952.a, A234576, A234576.P5242596916492470615.a]
+
 end A234597
 
 /-! ## A234597.P17455926383063097536
@@ -6545,6 +6577,10 @@ namespace A234597
 /-- `A196423(n+1)+A196423(n+1)+A196423(n+2)` -/
 def P17455926383063097536.Spec : Prop :=
   ∀ n, P17455926383063097536.a n = A234597 (n + 4)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17455926383063097536.correct : P17455926383063097536.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234597] [A234597.P17455926383063097536.a, A234597.P4303821682388581585.a] [A196423, A196423.P4451480349490247433.a]
 
 end A234597
 
@@ -6576,6 +6612,10 @@ namespace A234598
 /-- `ogf((9+9x+8x^2+2x^3)/(1-x-x^2-3x^3-x^4))` -/
 def P7459548056805776509.Spec : Prop :=
   ∀ n, P7459548056805776509.a n = A234598 (n + 4)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7459548056805776509.correct : P7459548056805776509.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234598] [A234598.P7459548056805776509.a, A234598.P11113428965064186318.a] [A234576, A234576.P5242596916492470615.a, A234597, A234597.P4303821682388581585.a]
 
 end A234598
 
@@ -6619,6 +6659,10 @@ namespace A234598
 def P12712940769948101911.Spec : Prop :=
   ∀ n, P12712940769948101911.a n = A234598 (n + 4)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12712940769948101911.correct : P12712940769948101911.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234598] [A234598.P12712940769948101911.a, A234598.P11113428965064186318.a] [A234576, A234576.P5242596916492470615.a, A234597, A234597.P4303821682388581585.a, A243094, A243094.P4463870826964132106.a]
+
 end A234598
 
 /-! ## A234598.P5604616389990887970
@@ -6644,6 +6688,10 @@ namespace A234598
 /-- `A234597(n+4)+A232164(n)+Δ[A214663(n+2)]` -/
 def P5604616389990887970.Spec : Prop :=
   ∀ n, P5604616389990887970.a n = A234598 (n + 4)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5604616389990887970.correct : P5604616389990887970.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234598] [A234598.P5604616389990887970.f1, A234598.P5604616389990887970.a, A234598.P11113428965064186318.a] [A214663, A214663.P16292696381909009037.a, A232164, A232164.P5845593849868041813.a, A234576, A234576.P5242596916492470615.a, A234597, A234597.P4303821682388581585.a]
 
 end A234598
 
@@ -6716,6 +6764,10 @@ namespace A234598
 /-- `A234597(n+4)+A232165(n+1)+A196423(n+2)` -/
 def P3265411964992132672.Spec : Prop :=
   ∀ n, P3265411964992132672.a n = A234598 (n + 4)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3265411964992132672.correct : P3265411964992132672.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A234598] [A234598.P3265411964992132672.a, A234598.P11113428965064186318.a] [A196423, A196423.P4451480349490247433.a, A232165, A232165.P15779423753795597952.a, A234576, A234576.P5242596916492470615.a, A234597, A234597.P4303821682388581585.a]
 
 end A234598
 

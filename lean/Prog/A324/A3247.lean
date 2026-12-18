@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -19,8 +18,8 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
@@ -45,9 +44,8 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
-import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -107,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7438,6 +7437,10 @@ namespace A324771
 def P17747645127188283094.Spec : Prop :=
   ∀ n, (P17747645127188283094.a n : ℤ) = A324771 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17747645127188283094.correct : P17747645127188283094.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A324771] [A324771.P17747645127188283094.f1, A324771.P17747645127188283094.f2, A324771.P17747645127188283094.a, A324771.P13594597293343037890.f1, A324771.P13594597293343037890.f2, A324771.P13594597293343037890.a] [A000035, A000035.P2023072528413494694.a, A324852, A324852.P9108547436775433016.f1, A324852.P9108547436775433016.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A019431, A019431.P14463002170413750271.a]
+
 end A324771
 
 /-! ## A324771.P6751570829303238264
@@ -7476,7 +7479,7 @@ end A324771
 /-!
 # A324772: The "Octanacci" sequence: Trajectory of 0 under the morphism 0->{0,1,0}, 1->{0}.
 
-The programs for A324772, the canonical program `A324772.P12007812803262844099` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324772 has offset 0).
+The programs for A324772, the canonical program `A324772.P12007812803262844099` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324772 has offset 0).
 
 The definition of A324772 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7759,7 +7762,7 @@ end A324772
 
 `Δ[n-A049473(n)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324772
@@ -9931,7 +9934,7 @@ end A324793.P5126051851930683156
 /-!
 # A324795: a(n) = 2*p(n)*p(n+2) - p(n+1)^2 where p(k) = k-th prime.
 
-The programs for A324795, the canonical program `A324795.P13520528308914604177` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324795 has offset 1).
+The programs for A324795, the canonical program `A324795.P13520528308914604177` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324795 has offset 1).
 
 The definition of A324795 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*A000040(n+1)*A000040(n+3)-A000040(n+2)²` (program `A324795.P13520528308914604177`, by `A324795.P13520528308914604177.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -9940,7 +9943,7 @@ The definition of A324795 is `verified`: the Lean definition is proven equivalen
 
 `2*A000040(n+1)*A000040(n+3)-A000040(n+2)²`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324795
@@ -10348,7 +10351,7 @@ end A324797.P7237585162475099756
 /-!
 # A324798: a(n) = floor(sqrt(2)*prime(n)) - prime(n+1).
 
-The programs for A324798, the canonical program `A324798.P8760629088300732592` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324798 has offset 1).
+The programs for A324798, the canonical program `A324798.P8760629088300732592` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324798 has offset 1).
 
 The definition of A324798 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor(sqrt(2)*A000040(n+1))-A000040(n+2)` (program `A324798.P8760629088300732592`, by `A324798.P8760629088300732592.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10357,7 +10360,7 @@ The definition of A324798 is `verified`: the Lean definition is proven equivalen
 
 `floor(sqrt(2)*A000040(n+1))-A000040(n+2)`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324798
@@ -10584,7 +10587,7 @@ end A324798
 /-!
 # A324799: Symmetric square array read by antidiagonals: T(n,k) = p(n)*p(k)-p(n*k), where p(i) = prime(i), for n>=1, k>=1.
 
-The programs for A324799, the canonical program `A324799.P6569599340855671660` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324799 has offset 1).
+The programs for A324799, the canonical program `A324799.P6569599340855671660` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324799 has offset 1).
 
 The definition of A324799 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(col(n)+1)*A000040(row(n)-col(n)+1)-A000040((col(n)+1)*(row(n)-col(n)+1))` (program `A324799.P6569599340855671660`, by `A324799.P6569599340855671660.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10593,7 +10596,7 @@ The definition of A324799 is `verified`: the Lean definition is proven equivalen
 
 `A000040(col(n)+1)*A000040(row(n)-col(n)+1)-A000040((col(n)+1)*(row(n)-col(n)+1))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324799

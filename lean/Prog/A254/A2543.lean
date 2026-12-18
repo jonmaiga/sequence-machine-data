@@ -12,7 +12,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C016
+import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -26,9 +26,8 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C033
-import Seq.B000.C034
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C039
@@ -41,7 +40,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -91,6 +89,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1605,6 +1605,10 @@ namespace A254332
 /-- `A005668(n+1)-A222390(n+1)` -/
 def P11437149531096176771.Spec : Prop :=
   ∀ n, P11437149531096176771.a n = A254332 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11437149531096176771.correct : P11437149531096176771.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A254332] [A254332.P11437149531096176771.a, A254332.P8855001665865996786.a] [A005668, A005668.P16454621697673047627.a, A222390, A222390.P8927852132431872865.a]
 
 end A254332
 
@@ -5035,6 +5039,10 @@ namespace A254371
 def P14014606038706970730.Spec : Prop :=
   ∀ n, P14014606038706970730.a n = (A254371 n : ℚ)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P14014606038706970730.correct : P14014606038706970730.Spec := by
+  sequence_tactic Tactics.keepers_merged [A254371] [A254371.P14014606038706970730.f1, A254371.P14014606038706970730.a, A254371.P14441672750536308122.a] []
+
 end A254371
 
 /-! ## A254371.P7073986590848258017
@@ -5063,6 +5071,10 @@ namespace A254371
 /-- `∑[n]*∑[a(n-1)+8]` -/
 def P7073986590848258017.Spec : Prop :=
   ∀ n, (P7073986590848258017.a n : ℤ) = A254371 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P7073986590848258017.correct : P7073986590848258017.Spec := by
+  sequence_tactic Tactics.keepers_merged [A254371] [A254371.P7073986590848258017.f1, A254371.P7073986590848258017.f2, A254371.P7073986590848258017.a, A254371.P14441672750536308122.a] []
 
 end A254371
 

@@ -6,6 +6,7 @@ import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -37,12 +38,14 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
 import Seq.B000.C044
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C004
 import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
 import Seq.B001.C010
@@ -81,6 +84,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1375,6 +1379,10 @@ namespace A241204
 /-- `A118417(n)-A151821(n+1)` -/
 def P10657642945787998251.Spec : Prop :=
   ∀ n, P10657642945787998251.a n = A241204 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10657642945787998251.correct : P10657642945787998251.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A241204] [A241204.P10657642945787998251.a, A241204.P16377557186874419405.a] [A118417, A118417.P9530151106302004125.a, A151821, A151821.P6425832466505603123.a]
 
 end A241204
 

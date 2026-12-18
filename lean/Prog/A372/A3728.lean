@@ -18,7 +18,6 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
-import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -92,6 +91,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2126,7 +2126,7 @@ end A372851.P12860625411747001172
 /-!
 # A372852: a(n) is the total number of runs of ascents over all flattened Catalan words of length n.
 
-The programs for A372852, the canonical program `A372852.P7705018397727502091` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A372852 has offset 1).
+The programs for A372852, the canonical program `A372852.P15104788530967950264` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A372852 has offset 1).
 
 The definition of A372852 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2134,15 +2134,27 @@ The definition of A372852 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A372852.P7705018397727502091
 
 `(3^n+1)*(n+2)/4`
-
-The canonical program, it is in `Seq.B000.C050`.
 -/
+
+namespace A372852.P7705018397727502091
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((3 ^ n + 1) * (n + 2) : ℚ) / 4
+
+end
+
+end A372852.P7705018397727502091
 
 namespace A372852
 
 /-- `(3^n+1)*(n+2)/4` -/
 def P7705018397727502091.Spec : Prop :=
   ∀ n, P7705018397727502091.a n = (A372852 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7705018397727502091.correct : P7705018397727502091.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A372852] [A372852.P7705018397727502091.a, A372852.P15104788530967950264.a] [A082133, A082133.P6488610623601259447.a, A372872, A372872.P5209676324782287963.a]
 
 end A372852
 
@@ -2244,23 +2256,19 @@ end A372852
 /-! ## A372852.P15104788530967950264
 
 `A372872(n+1)+A082133(n)`
+
+The canonical program, it is in `Seq.B001.C014`.
 -/
-
-namespace A372852.P15104788530967950264
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A372872 (n + 1) + A082133 n
-
-end
-
-end A372852.P15104788530967950264
 
 namespace A372852
 
 /-- `A372872(n+1)+A082133(n)` -/
 def P15104788530967950264.Spec : Prop :=
   ∀ n, P15104788530967950264.a n = A372852 (n + 1)
+
+theorem P15104788530967950264.correct : P15104788530967950264.Spec := by
+  intro n
+  simp only [A372852, Nat.add_sub_cancel]
 
 end A372852
 
@@ -3129,6 +3137,10 @@ namespace A372872
 def P10462660002340709526.Spec : Prop :=
   ∀ n, P10462660002340709526.a n = A372872 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10462660002340709526.correct : P10462660002340709526.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A372872] [A372872.P10462660002340709526.f1, A372872.P10462660002340709526.a, A372872.P5209676324782287963.a] [A003462, A003462.P13985754852886705544.a, A121365, A121365.P3487118667794837779.a]
+
 end A372872
 
 /-! ## A372872.P8247196146220727342
@@ -3151,6 +3163,10 @@ namespace A372872
 /-- `(3^n+1)*(n+2)/4-A082133(n)` -/
 def P8247196146220727342.Spec : Prop :=
   ∀ n, P8247196146220727342.a n = (A372872 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8247196146220727342.correct : P8247196146220727342.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A372872] [A372872.P8247196146220727342.a, A372872.P5209676324782287963.a] [A082133, A082133.P6488610623601259447.a]
 
 end A372872
 
@@ -4057,6 +4073,10 @@ namespace A372884
 /-- `A262592(n)+3*a(n-1)` -/
 def P14349574340272234893.Spec : Prop :=
   ∀ n, P14349574340272234893.a n = A372884 (n + 3)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14349574340272234893.correct : P14349574340272234893.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A372884] [A372884.P14349574340272234893.a, A372884.P4192122307330677999.a] [A262592, A262592.P8753985879385726584.a]
 
 end A372884
 

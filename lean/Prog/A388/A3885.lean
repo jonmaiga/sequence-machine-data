@@ -1,9 +1,9 @@
 import SequenceMachineLib.Basic
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C015
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C050
 import Seq.B000.C052
 import Seq.B001.C000
@@ -21,6 +21,11 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A388530: Coefficient of x^n in the expansion of ( (1+x)^4 + x^2 )^n.
@@ -435,6 +440,10 @@ namespace A388539
 def P16286870519422796087.Spec : Prop :=
   ∀ n, (P16286870519422796087.a n : ℤ) = A388539 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16286870519422796087.correct : P16286870519422796087.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A388539] [A388539.P16286870519422796087.f1, A388539.P16286870519422796087.a, A388539.P17116264068590608702.a] [A007598, A007598.P12226372241189459830.a, A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a, A000045, A000045.P11838749114346432762.a]
+
 end A388539
 
 /-! ## A388539.P17085724409366822242
@@ -460,6 +469,10 @@ namespace A388539
 /-- `∑{digits}[A000045(n)², #]` -/
 def P17085724409366822242.Spec : Prop :=
   ∀ n, (P17085724409366822242.a n : ℤ) = A388539 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17085724409366822242.correct : P17085724409366822242.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A388539] [A388539.P17085724409366822242.f1, A388539.P17085724409366822242.a, A388539.P17116264068590608702.a] [A000045, A000045.P11838749114346432762.a, A007598, A007598.P12226372241189459830.a, A007953, A007953.P17470406891730602483.f1, A007953.P17470406891730602483.a]
 
 end A388539
 

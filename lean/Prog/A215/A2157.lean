@@ -21,7 +21,7 @@ import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
-import Seq.B000.C027
+import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C033
@@ -37,8 +37,8 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
+import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -95,6 +95,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1559,6 +1560,10 @@ namespace A215721
 def P6925523454425611880.Spec : Prop :=
   ∀ n, P6925523454425611880.a n = A215721 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6925523454425611880.correct : P6925523454425611880.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A215721] [A215721.P6925523454425611880.a, A215721.P14403419992635260802.a] [A274161, A274161.P12587098420841140029.a]
+
 end A215721
 
 /-! ## A215721.P1265136553735349219
@@ -2809,7 +2814,7 @@ end A215746.P3458985601760369136
 /-!
 # A215747: a(n) = (-2)^n mod n.
 
-The programs for A215747, the canonical program `A215747.P14723553648550715807` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A215747 has offset 1).
+The programs for A215747, the canonical program `A215747.P14723553648550715807` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A215747 has offset 1).
 
 The definition of A215747 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2818,7 +2823,7 @@ The definition of A215747 is `conjectured`: the Lean definition is a formula tha
 
 `(xor(1, n+1)*A015910(n+1))%(n+1)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A215747

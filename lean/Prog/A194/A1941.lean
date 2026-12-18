@@ -13,6 +13,7 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
@@ -23,6 +24,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -40,6 +42,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C051
@@ -48,7 +51,6 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
@@ -57,7 +59,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
-import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -77,7 +79,7 @@ import Seq.B005.C000
 import Seq.B005.C001
 import Seq.B006.C000
 import Seq.B006.C001
-import Seq.B008.C000
+import Seq.B007.C001
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -102,6 +104,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -12022,6 +12025,10 @@ namespace A194166
 /-- `∑[floor(∑[∑[ϕ-A001468(n)]])]` -/
 def P6766009572211089838.Spec : Prop :=
   ∀ n, P6766009572211089838.a n = A194166 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6766009572211089838.correct : P6766009572211089838.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A194166] [A194166.P6766009572211089838.f3, A194166.P6766009572211089838.f2, A194166.P6766009572211089838.f1, A194166.P6766009572211089838.a, A194166.P8079006873190912893.f1, A194166.P8079006873190912893.a] [A001468, A001468.P12360075344960480253.a, A194165, A194165.P9655520461940932840.f2, A194165.P9655520461940932840.f1, A194165.P9655520461940932840.a]
 
 end A194166
 

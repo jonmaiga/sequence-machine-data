@@ -19,6 +19,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C029
 import Seq.B000.C030
@@ -26,7 +27,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C039
-import Seq.B000.C041
+import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
@@ -43,7 +44,6 @@ import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -97,6 +97,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3637,6 +3638,10 @@ namespace A338467
 def P677853706619869092.Spec : Prop :=
   ∀ n, P677853706619869092.a n = A338467 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P677853706619869092.correct : P677853706619869092.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A338467] [A338467.P677853706619869092.a, A338467.P10429500536160376014.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A078916, A078916.P17748288243755169363.a]
+
 end A338467
 
 /-! ## A338467.P12849378075180832409
@@ -5978,6 +5983,10 @@ namespace A338490
 /-- `A066328((n+1)/2^val(n+1, 2))` -/
 def P10545185083854352100.Spec : Prop :=
   ∀ n, P10545185083854352100.a n = A338490 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10545185083854352100.correct : P10545185083854352100.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A338490] [A338490.P10545185083854352100.a, A338490.P6074584885069442355.a] [A000265, A000265.P16482698636471710744.a, A066328, A066328.P12696213530568252908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A056239, A056239.P13287054745083951466.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A108951, A108951.P1294613322156543690.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a]
 
 end A338490
 

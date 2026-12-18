@@ -25,12 +25,11 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
-import Seq.B000.C040
+import Seq.B000.C039
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C049
-import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -43,7 +42,9 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C014
+import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -89,6 +90,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3307,7 +3309,7 @@ end A367367.P9143394132425430946
 /-!
 # A367368: a(n) = Sum_{(n - k) does not divide n, 0 <= k <= n} k.
 
-The programs for A367368, the canonical program `A367368.P16924250336018666860` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A367368 has offset 0).
+The programs for A367368, the canonical program `A367368.P16924250336018666860` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A367368 has offset 0).
 
 The definition of A367368 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3316,7 +3318,7 @@ The definition of A367368 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[n, #-n]+∑[n]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A367368
@@ -4457,7 +4459,7 @@ end A367391.P16324605657946460789
 /-!
 # A367392: a(n) = Sum_{k=0..n} (-1)^k * binomial(n, k) * (n - k)^(2*n + 1).
 
-The programs for A367392, the canonical program `A367392.P5717131944863656828` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A367392 has offset 0).
+The programs for A367392, the canonical program `A367392.P5717131944863656828` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A367392 has offset 0).
 
 The definition of A367392 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (-1)^#*C(n, #)*(n-#)^(2*n+1)]` (program `A367392.P5717131944863656828`, by `A367392.P5717131944863656828.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4466,7 +4468,7 @@ The definition of A367392 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, (-1)^#*C(n, #)*(n-#)^(2*n+1)]`
 
-The canonical program, it is in `Seq.B000.C050`.
+The canonical program, it is in `Seq.B000.C049`.
 -/
 
 namespace A367392
@@ -4814,6 +4816,10 @@ namespace A367396
 def P9114003548189967665.Spec : Prop :=
   ∀ n, P9114003548189967665.a n = A367396 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9114003548189967665.correct : P9114003548189967665.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A367396] [A367396.P9114003548189967665.a, A367396.P3258263714388146902.a] [A367400, A367400.P12110256212531602540.a, A112575, A112575.P15248625132262373415.a]
+
 end A367396
 
 /-! ## A367396.P3258263714388146902
@@ -4881,6 +4887,10 @@ namespace A367396
 /-- `A000225(n)-∑[A112575(n)]` -/
 def P7152574653970732790.Spec : Prop :=
   ∀ n, P7152574653970732790.a n = A367396 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7152574653970732790.correct : P7152574653970732790.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A367396] [A367396.P7152574653970732790.f1, A367396.P7152574653970732790.a, A367396.P3258263714388146902.a] [A000225, A000225.P6535533121115206393.a, A112575, A112575.P15248625132262373415.a, A367400, A367400.P12110256212531602540.a]
 
 end A367396
 

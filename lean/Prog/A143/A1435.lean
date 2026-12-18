@@ -25,6 +25,7 @@ import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
+import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
@@ -35,6 +36,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
@@ -42,7 +44,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -109,6 +110,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4660,6 +4662,10 @@ namespace A143538
 def P7247261165591965121.Spec : Prop :=
   ∀ n, P7247261165591965121.a n = A143538 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7247261165591965121.correct : P7247261165591965121.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A143538] [A143538.P7247261165591965121.a, A143538.P17358070422668101230.a] [A002260, A002260.P9170571874073898642.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a]
+
 end A143538
 
 /-! ## A143538.P8336056047345859784
@@ -5306,6 +5312,10 @@ namespace A143541
 /-- `A010051(A002260(n+1))*A143536(n+1)` -/
 def P23331508060660585.Spec : Prop :=
   ∀ n, P23331508060660585.a n = A143541 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P23331508060660585.correct : P23331508060660585.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A143541] [A143541.P23331508060660585.a, A143541.P9927726300466279270.a] [A002260, A002260.P9170571874073898642.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A143536, A143536.P10176546795708840351.f1, A143536.P10176546795708840351.a, A143538, A143538.P17358070422668101230.a]
 
 end A143541
 

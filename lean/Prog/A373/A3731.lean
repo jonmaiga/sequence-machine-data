@@ -14,6 +14,7 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
+import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -120,6 +121,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -464,6 +466,10 @@ namespace A373110
 /-- `∑[A059841(n)+14*n+3]+1` -/
 def P13171331660500262556.Spec : Prop :=
   ∀ n, P13171331660500262556.a n = A373110 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13171331660500262556.correct : P13171331660500262556.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A373110] [A373110.P13171331660500262556.f1, A373110.P13171331660500262556.a, A373110.P4251786922359027503.f1, A373110.P4251786922359027503.a] [A059841, A059841.P7264174615531153985.a, A255413, A255413.P3784071912138322477.a]
 
 end A373110
 
@@ -8522,7 +8528,7 @@ end A373155
 /-!
 # A373156: a(n) = 1 if the 2-adic and the 3-adic valuations of n are equal, otherwise 0.
 
-The programs for A373156, the canonical program `A373156.P12007324002122430818` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A373156 has offset 1).
+The programs for A373156, the canonical program `A373156.P12007324002122430818` is in `Seq.B002.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A373156 has offset 1).
 
 The definition of A373156 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8643,7 +8649,7 @@ end A373156
 
 `C(A214681(n+1), n+1)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B002.C008`.
 -/
 
 namespace A373156
@@ -12641,6 +12647,10 @@ namespace A373198
 /-- `A112930(n+2)-A112930(n+1)` -/
 def P5530209379766272811.Spec : Prop :=
   ∀ n, P5530209379766272811.a n = A373198 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5530209379766272811.correct : P5530209379766272811.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A373198] [A373198.P5530209379766272811.a, A373198.P11417829531777717316.a] [A061398, A061398.P14693318756630178419.a, A112930, A112930.P7724142458570744921.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A013928, A013928.P10879382919085182663.f1, A013928.P10879382919085182663.a, A071403, A071403.P15817908968978529389.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A112929, A112929.P128816744454326581.a]
 
 end A373198
 

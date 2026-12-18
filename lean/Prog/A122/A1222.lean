@@ -14,7 +14,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -22,7 +21,7 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C024
-import Seq.B000.C026
+import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
@@ -44,6 +43,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -96,6 +96,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1525,7 +1526,7 @@ end A122217.P10608263234330325949
 /-!
 # A122218: Pascal array A(n,p,k) for selection of k elements from two sets L and U with n elements in total whereat the nl = n - p elements in L are labeled and the nu = p elements in U are unlabeled and (in this example) with p = 2 (read by rows).
 
-The programs for A122218, the canonical program `A122218.P3700712301954717953` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122218 has offset 0).
+The programs for A122218, the canonical program `A122218.P3700712301954717953` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122218 has offset 0).
 
 The definition of A122218 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1603,7 +1604,7 @@ end A122218
 
 `A072405(n)-A130716(n)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A122218
@@ -4056,7 +4057,7 @@ end A122247
 /-!
 # A122248: a(n) - a(n-1) = A113474(n).
 
-The programs for A122248, the canonical program `A122248.P3723099654744921739` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122248 has offset 0).
+The programs for A122248, the canonical program `A122248.P3723099654744921739` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122248 has offset 0).
 
 The definition of A122248 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A122247, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4065,7 +4066,7 @@ The definition of A122248 is `conditional`: the Lean definition is an OEIS formu
 
 `A122247(n)-C(n, 2)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A122248
@@ -4508,7 +4509,7 @@ end A122248
 /-!
 # A122249: Numerators of Hankel transform of 1/(2n+1).
 
-The programs for A122249, the canonical program `A122249.P11506506410736040305` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122249 has offset 0).
+The programs for A122249, the canonical program `A122249.P11506506410736040305` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122249 has offset 0).
 
 The definition of A122249 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A122247, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -4517,7 +4518,7 @@ The definition of A122249 is `conditional`: the Lean definition is an OEIS formu
 
 `4^A122247(n)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A122249
@@ -5185,7 +5186,7 @@ end A122250
 /-!
 # A122251: Numerators of Hankel transform of 1/(3n+1) (conjecture).
 
-The programs for A122251, the canonical program `A122251.P8285076149538175054` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122251 has offset 0).
+The programs for A122251, the canonical program `A122251.P8285076149538175054` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122251 has offset 0).
 
 The definition of A122251 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A122250, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -5194,7 +5195,7 @@ The definition of A122251 is `conditional`: the Lean definition is an OEIS formu
 
 `9^A122250(n)`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A122251
@@ -6921,6 +6922,10 @@ namespace A122258
 def P12272482520431194452.Spec : Prop :=
   ∀ n, P12272482520431194452.a n = A122258 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12272482520431194452.correct : P12272482520431194452.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122258] [A122258.P12272482520431194452.f1, A122258.P12272482520431194452.a, A122258.P18386772693195947685.f1, A122258.P18386772693195947685.a] [A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A122255, A122255.P582623873584825635.a, A122257, A122257.P4437493794124437711.a, A000010, A000010.P4673923239450215316.a, A065333, A065333.P12642496708140984404.f1, A065333.P12642496708140984404.a, A003557, A003557.P6364735403900941810.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+
 end A122258
 
 /-! ## A122258.P16127032614297315726
@@ -7550,7 +7555,7 @@ end A122259
 /-!
 # A122260: Multiplicative closure of Pierpont primes.
 
-The programs for A122260, the canonical program `A122260.P1226289541384129242` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122260 has offset 1).
+The programs for A122260, the canonical program `A122260.P1226289541384129242` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122260 has offset 1).
 
 The definition of A122260 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3535 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7559,7 +7564,7 @@ The definition of A122260 is `conjectured`: the Lean definition is a formula tha
 
 `lt[A173557(A173557(n+1)), 3]+1`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A122260
@@ -8525,7 +8530,7 @@ end A122262
 /-!
 # A122263: a(n) = 2*a(n-1) - a(n-2) + 2*(prime(n+1)-prime(n)); a(1) = 2, a(2) = 3.
 
-The programs for A122263, the canonical program `A122263.P6299244702669654542` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122263 has offset 1).
+The programs for A122263, the canonical program `A122263.P6299244702669654542` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122263 has offset 1).
 
 The definition of A122263 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*a(n-1)-a(n-2)+2*(A000040(n+2)-A000040(n+1))` (program `A122263.P6299244702669654542`, by `A122263.P6299244702669654542.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -8534,7 +8539,7 @@ The definition of A122263 is `verified`: the Lean definition is proven equivalen
 
 `2*a(n-1)-a(n-2)+2*(A000040(n+2)-A000040(n+1))` with `a(0)=2, a(1)=3`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A122263
@@ -9672,7 +9677,7 @@ end A122275.P7406303329464590810
 /-!
 # A122276: If b(n-1) + b(n-2) < n then a(n) = 0, otherwise a(n) = 1, where b(i) = A096535(i).
 
-The programs for A122276, the canonical program `A122276.P10869181094470073014` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122276 has offset 2).
+The programs for A122276, the canonical program `A122276.P10869181094470073014` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122276 has offset 2).
 
 The definition of A122276 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9681,7 +9686,7 @@ The definition of A122276 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((A096535(n+1)+A096535(n))/(n+2))`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A122276

@@ -60,6 +60,7 @@ import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
+import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
@@ -113,6 +114,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1063,7 +1066,7 @@ end A188009
 /-!
 # A188010: Positions of 0 in A188009; complement of A101866.
 
-The programs for A188010, the canonical program `A188010.P5856067489415805661` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188010 has offset 1).
+The programs for A188010, the canonical program `A188010.P5856067489415805661` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188010 has offset 1).
 
 The definition of A188010 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1131,7 +1134,7 @@ end A188010
 
 `floor(∑[ϕ/a(n-1)])` with `a(0)=1, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A188010
@@ -2087,7 +2090,7 @@ end A188011
 /-!
 # A188012: Positions of 0 in A188011; complement of A188013.
 
-The programs for A188012, the canonical program `A188012.P704335326196897509` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188012 has offset 1).
+The programs for A188012, the canonical program `A188012.P704335326196897509` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188012 has offset 1).
 
 The definition of A188012 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2096,7 +2099,7 @@ The definition of A188012 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*floor(n*ϕ)+2*n+3`
 
-The canonical program, it is in `Seq.B000.C032`.
+The canonical program, it is in `Seq.B000.C031`.
 -/
 
 namespace A188012
@@ -6076,6 +6079,10 @@ namespace A188021
 def P1479898634659888552.Spec : Prop :=
   ∀ n, P1479898634659888552.a n = A188021 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1479898634659888552.correct : P1479898634659888552.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P1479898634659888552.a, A188021.P11951133369711768480.a] [A187498, A187498.P2547254439826637731.a]
+
 end A188021
 
 /-! ## A188021.P10312308867904684078
@@ -6155,6 +6162,10 @@ namespace A188021
 def P7655536537027279480.Spec : Prop :=
   ∀ n, (P7655536537027279480.a n : ℤ) = A188021 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P7655536537027279480.correct : P7655536537027279480.Spec := by
+  sequence_tactic Tactics.keepers_merged [A188021] [A188021.P7655536537027279480.f1, A188021.P7655536537027279480.a, A188021.P11951133369711768480.a] []
+
 end A188021
 
 /-! ## A188021.P12293256882934332301
@@ -6178,6 +6189,10 @@ namespace A188021
 def P12293256882934332301.Spec : Prop :=
   ∀ n, (P12293256882934332301.a n : ℤ) = A188021 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12293256882934332301.correct : P12293256882934332301.Spec := by
+  sequence_tactic Tactics.keepers_merged [A188021] [A188021.P12293256882934332301.a, A188021.P11951133369711768480.a] []
+
 end A188021
 
 /-! ## A188021.P6021732048722166919
@@ -6200,6 +6215,10 @@ namespace A188021
 /-- `A187496(3*n+2)` -/
 def P6021732048722166919.Spec : Prop :=
   ∀ n, P6021732048722166919.a n = A188021 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6021732048722166919.correct : P6021732048722166919.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P6021732048722166919.a, A188021.P11951133369711768480.a] [A187496, A187496.P846918191889463809.a]
 
 end A188021
 
@@ -6250,6 +6269,10 @@ namespace A188021
 def P1531109122307586131.Spec : Prop :=
   ∀ n, P1531109122307586131.a n = A188021 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1531109122307586131.correct : P1531109122307586131.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P1531109122307586131.f1, A188021.P1531109122307586131.a, A188021.P11951133369711768480.a] [A052931, A052931.P8197643211734053952.a, A188048, A188048.P15387653882527825682.a]
+
 end A188021
 
 /-! ## A188021.P15386963206471131617
@@ -6275,6 +6298,10 @@ namespace A188021
 /-- `∑[A052931(n)-A187497(3*n+1)]` -/
 def P15386963206471131617.Spec : Prop :=
   ∀ n, P15386963206471131617.a n = A188021 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15386963206471131617.correct : P15386963206471131617.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P15386963206471131617.f1, A188021.P15386963206471131617.a, A188021.P11951133369711768480.a] [A052931, A052931.P8197643211734053952.a, A187497, A187497.P5167370357762348075.a]
 
 end A188021
 
@@ -6302,6 +6329,10 @@ namespace A188021
 def P17832634303817066122.Spec : Prop :=
   ∀ n, P17832634303817066122.a n = A188021 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17832634303817066122.correct : P17832634303817066122.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P17832634303817066122.f1, A188021.P17832634303817066122.a, A188021.P11951133369711768480.a] [A061551, A061551.P15914493708777200643.a, A188048, A188048.P15387653882527825682.a]
+
 end A188021
 
 /-! ## A188021.P14878634035363307355
@@ -6324,6 +6355,10 @@ namespace A188021
 /-- `A188022(n+1)-A061551(n)` -/
 def P14878634035363307355.Spec : Prop :=
   ∀ n, P14878634035363307355.a n = A188021 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14878634035363307355.correct : P14878634035363307355.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P14878634035363307355.a, A188021.P11951133369711768480.a] [A061551, A061551.P15914493708777200643.a, A188022, A188022.P8007241463055667073.a]
 
 end A188021
 
@@ -6351,6 +6386,10 @@ namespace A188021
 def P12255884418424087830.Spec : Prop :=
   ∀ n, P12255884418424087830.a n = A188021 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12255884418424087830.correct : P12255884418424087830.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P12255884418424087830.f1, A188021.P12255884418424087830.a, A188021.P11951133369711768480.a] [A061551, A061551.P15914493708777200643.a, A187497, A187497.P5167370357762348075.a]
+
 end A188021
 
 /-! ## A188021.P6545479396717134540
@@ -6373,6 +6412,10 @@ namespace A188021
 /-- `A188048(n+1)+A052931(n)-A061551(n+1)` -/
 def P6545479396717134540.Spec : Prop :=
   ∀ n, P6545479396717134540.a n = A188021 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6545479396717134540.correct : P6545479396717134540.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P6545479396717134540.a, A188021.P11951133369711768480.a] [A052931, A052931.P8197643211734053952.a, A061551, A061551.P15914493708777200643.a, A188048, A188048.P15387653882527825682.a]
 
 end A188021
 
@@ -6400,6 +6443,10 @@ namespace A188021
 def P6652548275483764024.Spec : Prop :=
   ∀ n, P6652548275483764024.a n = A188021 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6652548275483764024.correct : P6652548275483764024.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P6652548275483764024.f1, A188021.P6652548275483764024.a, A188021.P11951133369711768480.a] [A061551, A061551.P15914493708777200643.a]
+
 end A188021
 
 /-! ## A188021.P14033894594115345939
@@ -6422,6 +6469,10 @@ namespace A188021
 /-- `A217733(n+1)-A065455(n+1)` -/
 def P14033894594115345939.Spec : Prop :=
   ∀ n, P14033894594115345939.a n = A188021 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14033894594115345939.correct : P14033894594115345939.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P14033894594115345939.a, A188021.P11951133369711768480.a] [A065455, A065455.P777768816140198286.a, A217733, A217733.P2409440368573080498.a]
 
 end A188021
 
@@ -6451,6 +6502,10 @@ namespace A188021
 /-- `A217733(n)-Δ[Δ[A217733(n)]]` -/
 def P14594623505669257495.Spec : Prop :=
   ∀ n, P14594623505669257495.a n = A188021 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14594623505669257495.correct : P14594623505669257495.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188021] [A188021.P14594623505669257495.f2, A188021.P14594623505669257495.f1, A188021.P14594623505669257495.a, A188021.P11951133369711768480.a] [A217733, A217733.P2409440368573080498.a]
 
 end A188021
 
@@ -6581,6 +6636,10 @@ namespace A188022
 def P108143430437621412.Spec : Prop :=
   ∀ n, P108143430437621412.a n = A188022 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P108143430437621412.correct : P108143430437621412.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188022] [A188022.P108143430437621412.a, A188022.P8007241463055667073.a] [A187498, A187498.P2547254439826637731.a]
+
 end A188022
 
 /-! ## A188022.P16050334855195793300
@@ -6710,6 +6769,10 @@ namespace A188022
 def P5138314159895725511.Spec : Prop :=
   ∀ n, P5138314159895725511.a n = A188022 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5138314159895725511.correct : P5138314159895725511.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188022] [A188022.P5138314159895725511.a, A188022.P8007241463055667073.a] [A187497, A187497.P5167370357762348075.a]
+
 end A188022
 
 /-! ## A188022.P8307763135351386885
@@ -6758,6 +6821,10 @@ namespace A188022
 /-- `A188048(n-1)+a(n-1)` -/
 def P8682687081306677546.Spec : Prop :=
   ∀ n, P8682687081306677546.a n = A188022 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8682687081306677546.correct : P8682687081306677546.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188022] [A188022.P8682687081306677546.a, A188022.P8007241463055667073.a] [A188048, A188048.P15387653882527825682.a]
 
 end A188022
 
@@ -6831,6 +6898,10 @@ namespace A188022
 /-- `∑[A188048(n)]-A188048(n)` -/
 def P11089572624645495568.Spec : Prop :=
   ∀ n, P11089572624645495568.a n = A188022 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11089572624645495568.correct : P11089572624645495568.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188022] [A188022.P11089572624645495568.f1, A188022.P11089572624645495568.a, A188022.P8007241463055667073.a] [A188048, A188048.P15387653882527825682.a]
 
 end A188022
 
@@ -16118,6 +16189,10 @@ namespace A188045
 def P3421952146294636000.Spec : Prop :=
   ∀ n, P3421952146294636000.a n = A188045 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3421952146294636000.correct : P3421952146294636000.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188045] [A188045.P3421952146294636000.a, A188045.P18393744390427798970.a] [A004526, A004526.P10084182425416171735.a, A005843, A005843.P3167286115683555970.a, A188298, A188298.P9941952907407986934.a, A001951, A001951.P3206377842744091648.a, A000196, A000196.P15434771586934192083.a]
+
 end A188045
 
 /-! ## A188045.P2093190052794118071
@@ -16140,6 +16215,10 @@ namespace A188045
 /-- `A005408(A188298(n+1))-A008619(n)` -/
 def P2093190052794118071.Spec : Prop :=
   ∀ n, P2093190052794118071.a n = A188045 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2093190052794118071.correct : P2093190052794118071.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188045] [A188045.P2093190052794118071.a, A188045.P18393744390427798970.a] [A004526, A004526.P10084182425416171735.a, A005408, A005408.P17437947328870227736.a, A008619, A008619.P16053834178911111118.a, A188298, A188298.P9941952907407986934.a, A001951, A001951.P3206377842744091648.a, A000196, A000196.P15434771586934192083.a]
 
 end A188045
 
@@ -16820,6 +16899,10 @@ namespace A188048
 def P15563908439700615548.Spec : Prop :=
   ∀ n, P15563908439700615548.a n = A188048 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15563908439700615548.correct : P15563908439700615548.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188048] [A188048.P15563908439700615548.a, A188048.P15387653882527825682.a] [A187497, A187497.P5167370357762348075.a]
+
 end A188048
 
 /-! ## A188048.P5322114304091647957
@@ -17195,6 +17278,10 @@ namespace A188050
 def P14056674870894654317.Spec : Prop :=
   ∀ n, P14056674870894654317.a n = A188050 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14056674870894654317.correct : P14056674870894654317.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P14056674870894654317.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a]
+
 end A188050
 
 /-! ## A188050.P9905047676319896381
@@ -17217,6 +17304,10 @@ namespace A188050
 /-- `10/3*n*(n+1)*(2*n+1)` -/
 def P9905047676319896381.Spec : Prop :=
   ∀ n, P9905047676319896381.a n = (A188050 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9905047676319896381.correct : P9905047676319896381.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P9905047676319896381.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a]
 
 end A188050
 
@@ -17309,6 +17400,10 @@ namespace A188050
 def P1487188306987071363.Spec : Prop :=
   ∀ n, (P1487188306987071363.a n : ℤ) = A188050 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1487188306987071363.correct : P1487188306987071363.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P1487188306987071363.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a]
+
 end A188050
 
 /-! ## A188050.P2744353009887281125
@@ -17337,6 +17432,10 @@ namespace A188050
 /-- `5*∑[∑[a(n-1)+8]]` -/
 def P2744353009887281125.Spec : Prop :=
   ∀ n, (P2744353009887281125.a n : ℤ) = A188050 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2744353009887281125.correct : P2744353009887281125.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P2744353009887281125.f2, A188050.P2744353009887281125.f1, A188050.P2744353009887281125.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a]
 
 end A188050
 
@@ -17416,6 +17515,10 @@ namespace A188050
 def P5803312389115409657.Spec : Prop :=
   ∀ n, P5803312389115409657.a n = A188050 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5803312389115409657.correct : P5803312389115409657.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P5803312389115409657.f1, A188050.P5803312389115409657.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a, A195322, A195322.P14642345599838426870.a]
+
 end A188050
 
 /-! ## A188050.P2881925421029737369
@@ -17438,6 +17541,10 @@ namespace A188050
 /-- `A063497(n)/3` -/
 def P2881925421029737369.Spec : Prop :=
   ∀ n, P2881925421029737369.a n = (A188050 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2881925421029737369.correct : P2881925421029737369.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P2881925421029737369.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a, A063497, A063497.P14189921204005272401.a]
 
 end A188050
 
@@ -17465,6 +17572,10 @@ namespace A188050
 def P5730381320368177612.Spec : Prop :=
   ∀ n, P5730381320368177612.a n = A188050 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5730381320368177612.correct : P5730381320368177612.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P5730381320368177612.f1, A188050.P5730381320368177612.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a, A158493, A158493.P15053320901918141336.a]
+
 end A188050
 
 /-! ## A188050.P1216048315957429455
@@ -17490,6 +17601,10 @@ namespace A188050
 /-- `∑[A017270(n)/5]` -/
 def P1216048315957429455.Spec : Prop :=
   ∀ n, P1216048315957429455.a n = (A188050 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1216048315957429455.correct : P1216048315957429455.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P1216048315957429455.f1, A188050.P1216048315957429455.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a, A017270, A017270.P17011890906423583366.a]
 
 end A188050
 
@@ -17517,6 +17632,10 @@ namespace A188050
 def P3629102292734535218.Spec : Prop :=
   ∀ n, P3629102292734535218.a n = A188050 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3629102292734535218.correct : P3629102292734535218.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P3629102292734535218.f1, A188050.P3629102292734535218.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A008602, A008602.P10803716924039054280.a, A016755, A016755.P5941101717872313811.a]
+
 end A188050
 
 /-! ## A188050.P5404492249666151147
@@ -17539,6 +17658,10 @@ namespace A188050
 /-- `5*A300758(n)/3` -/
 def P5404492249666151147.Spec : Prop :=
   ∀ n, P5404492249666151147.a n = (A188050 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5404492249666151147.correct : P5404492249666151147.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P5404492249666151147.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a, A300758, A300758.P12177003143173864216.a]
 
 end A188050
 
@@ -17566,6 +17689,10 @@ namespace A188050
 def P3638739958245841172.Spec : Prop :=
   ∀ n, P3638739958245841172.a n = A188050 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3638739958245841172.correct : P3638739958245841172.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P3638739958245841172.f1, A188050.P3638739958245841172.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a, A244631, A244631.P16156651558373966406.a]
+
 end A188050
 
 /-! ## A188050.P12608398171479398521
@@ -17592,6 +17719,10 @@ namespace A188050
 def P12608398171479398521.Spec : Prop :=
   ∀ n, P12608398171479398521.a n = A188050 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12608398171479398521.correct : P12608398171479398521.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P12608398171479398521.f1, A188050.P12608398171479398521.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a, A064762, A064762.P18116716922960969571.a]
+
 end A188050
 
 /-! ## A188050.P6831057320686026025
@@ -17614,6 +17745,10 @@ namespace A188050
 /-- `A095265(n+1)-(n+1)` -/
 def P6831057320686026025.Spec : Prop :=
   ∀ n, P6831057320686026025.a n = A188050 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6831057320686026025.correct : P6831057320686026025.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P6831057320686026025.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a, A095265, A095265.P4213372364129457285.a]
 
 end A188050
 
@@ -17638,6 +17773,10 @@ namespace A188050
 def P11669734789972283608.Spec : Prop :=
   ∀ n, P11669734789972283608.a n = A188050 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11669734789972283608.correct : P11669734789972283608.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P11669734789972283608.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A016755, A016755.P5941101717872313811.a, A056220, A056220.P5045014962229294692.a, A371532, A371532.P1408315877249718398.a]
+
 end A188050
 
 /-! ## A188050.P7758373603180058664
@@ -17660,6 +17799,10 @@ namespace A188050
 /-- `A005904(n)-A005902(n)` -/
 def P7758373603180058664.Spec : Prop :=
   ∀ n, P7758373603180058664.a n = A188050 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7758373603180058664.correct : P7758373603180058664.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188050] [A188050.P7758373603180058664.a, A188050.P2437867071037647755.a] [A001845, A001845.P9018449198624787926.a, A005902, A005902.P17180095149968854473.a, A005904, A005904.P6150330656000877991.a, A016755, A016755.P5941101717872313811.a, A000290, A000290.P12206242496348924484.a, A100174, A100174.P14392812240721064556.a]
 
 end A188050
 
@@ -20345,6 +20488,10 @@ namespace A188069
 def P8522172725377668153.Spec : Prop :=
   ∀ n, P8522172725377668153.a n = A188069 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8522172725377668153.correct : P8522172725377668153.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A188069] [A188069.P8522172725377668153.a, A188069.P9280577057709919834.a] [A004277, A004277.P16884561295845951342.a, A198081, A198081.P4251584572868697765.a]
+
 end A188069
 
 /-! ## A188069.P8603160562345871910
@@ -21389,7 +21536,7 @@ end A188071
 /-!
 # A188072: Positions of 0 in A188071; complement of A188073.
 
-The programs for A188072, the canonical program `A188072.P9285876619016988220` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188072 has offset 1).
+The programs for A188072, the canonical program `A188072.P9285876619016988220` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188072 has offset 1).
 
 The definition of A188072 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -21502,7 +21649,7 @@ end A188072
 
 `A172475(A052928(n))+1+n`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188072
@@ -24424,7 +24571,7 @@ end A188081
 /-!
 # A188082: [nr+kr]-[nr]-[kr], where r=sqrt(3), k=1, [ ]=floor.
 
-The programs for A188082, the canonical program `A188082.P12794095922554801028` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188082 has offset 1).
+The programs for A188082, the canonical program `A188082.P12794095922554801028` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188082 has offset 1).
 
 The definition of A188082 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -24644,7 +24791,7 @@ end A188082
 
 `Δ[fp[A003511(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188082
@@ -24909,7 +25056,7 @@ end A188082
 /-!
 # A188083: [nr+kr]-[nr]-[kr], where r=sqrt(3), k=2, [ ]=floor.
 
-The programs for A188083, the canonical program `A188083.P8593130762785517257` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188083 has offset 1).
+The programs for A188083, the canonical program `A188083.P8593130762785517257` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188083 has offset 1).
 
 The definition of A188083 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -24974,7 +25121,7 @@ end A188083
 
 `A144612(A138466(n+1))`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188083
@@ -25261,7 +25408,7 @@ end A188083
 /-!
 # A188084: Positions of 0 in A188083; complement of A188084.
 
-The programs for A188084, the canonical program `A188084.P3866804258431948867` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188084 has offset 1).
+The programs for A188084, the canonical program `A188084.P3866804258431948867` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188084 has offset 1).
 
 The definition of A188084 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -25320,7 +25467,7 @@ end A188084
 
 `A198081(∑[(n+1)%2])+n`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188084
@@ -25784,7 +25931,7 @@ end A188084
 /-!
 # A188085: Positions of 1 in A188083; complement of A188084.
 
-The programs for A188085, the canonical program `A188085.P9626362073996813523` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188085 has offset 1).
+The programs for A188085, the canonical program `A188085.P9626362073996813523` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188085 has offset 1).
 
 The definition of A188085 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -25816,7 +25963,7 @@ end A188085
 
 `∑[floor(3/Δ[A195129(n)])]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188085
@@ -26287,7 +26434,7 @@ end A188085
 /-!
 # A188086: [nr+kr]-[nr]-[kr], where r=sqrt(3), k=3, [ ]=floor.
 
-The programs for A188086, the canonical program `A188086.P10127461063612971264` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188086 has offset 1).
+The programs for A188086, the canonical program `A188086.P10127461063612971264` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188086 has offset 1).
 
 The definition of A188086 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -26379,7 +26526,7 @@ end A188086
 
 `Δ[A195120(n)-A195120(A195120(n))]`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188086
@@ -26633,7 +26780,7 @@ end A188086
 /-!
 # A188087: Positions of 0 in A188086; complement of A188088.
 
-The programs for A188087, the canonical program `A188087.P8249051813491709595` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188087 has offset 1).
+The programs for A188087, the canonical program `A188087.P8249051813491709595` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188087 has offset 1).
 
 The definition of A188087 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -26698,7 +26845,7 @@ end A188087
 
 `A215781(round((n+2)/3))+n`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188087
@@ -27368,7 +27515,7 @@ end A188088
 /-!
 # A188089: Positions of 0 in the zero-one sequence [nr+4r]-[nr]-[4r], where r=sqrt(3), n>=1.
 
-The programs for A188089, the canonical program `A188089.P18310189432462336947` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188089 has offset 1).
+The programs for A188089, the canonical program `A188089.P18310189432462336947` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A188089 has offset 1).
 
 The definition of A188089 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -27452,7 +27599,7 @@ end A188089
 
 `4*A003512(n+1)-(n+1)`
 
-The canonical program, it is in `Seq.B001.C008`.
+The canonical program, it is in `Seq.B001.C009`.
 -/
 
 namespace A188089

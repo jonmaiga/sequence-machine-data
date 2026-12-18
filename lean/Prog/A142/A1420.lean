@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -16,7 +17,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -102,6 +102,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A142000: Primes congruent to 24 mod 29.
@@ -6859,6 +6864,10 @@ namespace A142033
 /-- `31*A108979(n+1)+29` -/
 def P864900753961361201.Spec : Prop :=
   ∀ n, P864900753961361201.a n = A142033 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P864900753961361201.correct : P864900753961361201.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A142033] [A142033.P864900753961361201.a, A142033.P5035171021861625087.f1, A142033.P5035171021861625087.a] [A108979, A108979.P16884793668270795336.a]
 
 end A142033
 

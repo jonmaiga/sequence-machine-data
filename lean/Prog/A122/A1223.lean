@@ -11,11 +11,9 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
-import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -25,7 +23,7 @@ import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
@@ -79,6 +77,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6358,6 +6357,10 @@ namespace A122367
 def P17138117868469877251.Spec : Prop :=
   ∀ n, P17138117868469877251.a n = A122367 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17138117868469877251.correct : P17138117868469877251.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122367] [A122367.P17138117868469877251.a, A122367.P7867433205098725434.a] [A000045, A000045.P11838749114346432762.a]
+
 end A122367
 
 /-! ## A122367.P16092624668149478876
@@ -6380,6 +6383,10 @@ namespace A122367
 /-- `A000045(n)²+A000045(n+1)²` -/
 def P16092624668149478876.Spec : Prop :=
   ∀ n, P16092624668149478876.a n = A122367 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16092624668149478876.correct : P16092624668149478876.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122367] [A122367.P16092624668149478876.a, A122367.P7867433205098725434.a] [A000045, A000045.P11838749114346432762.a]
 
 end A122367
 
@@ -6654,6 +6661,10 @@ namespace A122367
 def P657911955633013740.Spec : Prop :=
   ∀ n, P657911955633013740.a n = A122367 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P657911955633013740.correct : P657911955633013740.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122367] [A122367.P657911955633013740.f1, A122367.P657911955633013740.a, A122367.P7867433205098725434.a] [A088305, A088305.P15158109030213123408.a]
+
 end A122367
 
 /-! ## A122367.P9095236157409048467
@@ -6679,6 +6690,10 @@ namespace A122367
 /-- `Δ[A001906(n)]` -/
 def P9095236157409048467.Spec : Prop :=
   ∀ n, P9095236157409048467.a n = A122367 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9095236157409048467.correct : P9095236157409048467.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122367] [A122367.P9095236157409048467.f1, A122367.P9095236157409048467.a, A122367.P7867433205098725434.a] [A001906, A001906.P15149022156944616941.a]
 
 end A122367
 
@@ -6706,6 +6721,10 @@ namespace A122367
 def P10029605892652778901.Spec : Prop :=
   ∀ n, P10029605892652778901.a n = A122367 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10029605892652778901.correct : P10029605892652778901.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122367] [A122367.P10029605892652778901.f1, A122367.P10029605892652778901.a, A122367.P7867433205098725434.a] [A055588, A055588.P6976673877998069316.a]
+
 end A122367
 
 /-! ## A122367.P14513742812508550000
@@ -6731,6 +6750,10 @@ namespace A122367
 /-- `Δ[A249450(n)]` -/
 def P14513742812508550000.Spec : Prop :=
   ∀ n, P14513742812508550000.a n = A122367 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14513742812508550000.correct : P14513742812508550000.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122367] [A122367.P14513742812508550000.f1, A122367.P14513742812508550000.a, A122367.P7867433205098725434.a] [A249450, A249450.P8410916202522237215.a, A000045, A000045.P11838749114346432762.a]
 
 end A122367
 
@@ -6789,7 +6812,7 @@ end A122367
 /-!
 # A122368: Dimension of 4-variable non-commutative harmonics (twisted derivative). The dimension of the space of non-commutative polynomials in 4 variables which are killed by all symmetric differential operators (where for a monomial w, d_{xi} ( xi w ) = w and d_{xi} ( xj w ) = 0 for i/=j).
 
-The programs for A122368, the canonical program `A122368.P5676242027812293193` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122368 has offset 1).
+The programs for A122368, the canonical program `A122368.P5676242027812293193` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A122368 has offset 1).
 
 The definition of A122368 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 170 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6868,7 +6891,7 @@ end A122368
 
 `Δ[Δ[A124292(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C005`.
+The canonical program, it is in `Seq.B001.C006`.
 -/
 
 namespace A122368
@@ -6909,6 +6932,10 @@ namespace A122368
 /-- `A025192(n)+Δ[Δ[A208737(n)]]` -/
 def P6779781465685183659.Spec : Prop :=
   ∀ n, P6779781465685183659.a n = A122368 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6779781465685183659.correct : P6779781465685183659.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122368] [A122368.P6779781465685183659.f2, A122368.P6779781465685183659.f1, A122368.P6779781465685183659.a, A122368.P5676242027812293193.f2, A122368.P5676242027812293193.f1, A122368.P5676242027812293193.a] [A025192, A025192.P8781029619259186440.a, A124292, A124292.P3982799112335551492.a, A208737, A208737.P2602793139901619243.a, A124302, A124302.P7197067930557024172.a]
 
 end A122368
 

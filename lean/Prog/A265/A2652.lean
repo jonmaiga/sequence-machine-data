@@ -30,7 +30,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -100,6 +100,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1044,6 +1046,10 @@ namespace A265207
 /-- `∑[2*a(n-2)]` -/
 def P5647956389318849137.Spec : Prop :=
   ∀ n, (P5647956389318849137.a n : ℤ) = A265207 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5647956389318849137.correct : P5647956389318849137.Spec := by
+  sequence_tactic Tactics.keepers_merged [A265207] [A265207.P5647956389318849137.f1, A265207.P5647956389318849137.a, A265207.P13496285613480635499.a] []
 
 end A265207
 
@@ -3013,6 +3019,10 @@ namespace A265227
 def P12845627008466990187.Spec : Prop :=
   ∀ n, (P12845627008466990187.a n : ℤ) = A265227 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P12845627008466990187.correct : P12845627008466990187.Spec := by
+  sequence_tactic Tactics.keepers_merged [A265227] [A265227.P12845627008466990187.a, A265227.P9793585144549180262.a] []
+
 end A265227
 
 /-! ## A265227.P13712783030701320222
@@ -3041,6 +3051,10 @@ namespace A265227
 def P13712783030701320222.Spec : Prop :=
   ∀ n, (P13712783030701320222.a n : ℤ) = A265227 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13712783030701320222.correct : P13712783030701320222.Spec := by
+  sequence_tactic Tactics.keepers_merged [A265227] [A265227.P13712783030701320222.f1, A265227.P13712783030701320222.a, A265227.P9793585144549180262.a] []
+
 end A265227
 
 /-! ## A265227.P16722506893165570266
@@ -3066,6 +3080,10 @@ namespace A265227
 /-- `∑[a(n-5)%4]` -/
 def P16722506893165570266.Spec : Prop :=
   ∀ n, (P16722506893165570266.a n : ℤ) = A265227 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P16722506893165570266.correct : P16722506893165570266.Spec := by
+  sequence_tactic Tactics.keepers_merged [A265227] [A265227.P16722506893165570266.f1, A265227.P16722506893165570266.a, A265227.P9793585144549180262.a] []
 
 end A265227
 
@@ -3119,6 +3137,10 @@ namespace A265227
 /-- `∑[A076839(n+1)]-1` -/
 def P17092976499513495229.Spec : Prop :=
   ∀ n, P17092976499513495229.a n = A265227 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17092976499513495229.correct : P17092976499513495229.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A265227] [A265227.P17092976499513495229.f1, A265227.P17092976499513495229.a, A265227.P9793585144549180262.a] [A076839, A076839.P1236699306668572076.a]
 
 end A265227
 
@@ -6665,7 +6687,7 @@ end A265277.P6626605990336666595
 /-!
 # A265278: Expansion of (x^4+x^3-x^2+x)/(x^3+x^2-3*x+1).
 
-The programs for A265278, the canonical program `A265278.P18058736191649799729` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265278 has offset 0).
+The programs for A265278, the canonical program `A265278.P18058736191649799729` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265278 has offset 0).
 
 The definition of A265278 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((x-x^2+x^3+x^4)/(1-3x+x^2+x^3))` (program `A265278.P18058736191649799729`, by `A265278.P18058736191649799729.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6674,7 +6696,7 @@ The definition of A265278 is `verified`: the Lean definition is proven equivalen
 
 `ogf((x-x^2+x^3+x^4)/(1-3x+x^2+x^3))`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A265278
@@ -6942,6 +6964,10 @@ namespace A265278
 /-- `A001333(n)-A060576(n)` -/
 def P12075910175358344931.Spec : Prop :=
   ∀ n, P12075910175358344931.a n = A265278 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12075910175358344931.correct : P12075910175358344931.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A265278] [A265278.P12075910175358344931.a, A265278.P18058736191649799729.a] [A001333, A001333.P7655660048620087713.a, A060576, A060576.P1912365932169338834.a]
 
 end A265278
 
@@ -7665,7 +7691,7 @@ end A265282
 /-!
 # A265283: Number of ON (black) cells in the n-th iteration of the "Rule 94" elementary cellular automaton starting with a single ON (black) cell.
 
-The programs for A265283, the canonical program `A265283.P12682073165113960783` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265283 has offset 0).
+The programs for A265283, the canonical program `A265283.P12682073165113960783` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265283 has offset 0).
 
 The definition of A265283 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7720,7 +7746,7 @@ end A265283
 
 `∑[C(2, gcd(n, n%2))]`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A265283
@@ -8162,7 +8188,7 @@ end A265283
 /-!
 # A265284: Total number of ON (black) cells after n iterations of the "Rule 94" elementary cellular automaton starting with a single ON (black) cell.
 
-The programs for A265284, the canonical program `A265284.P89022152341892254` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265284 has offset 0).
+The programs for A265284, the canonical program `A265284.P89022152341892254` is in `Seq.B000.C040`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A265284 has offset 0).
 
 The definition of A265284 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8217,7 +8243,7 @@ end A265284
 
 `∑[∑[C(2, gcd(n, n%2))]]`
 
-The canonical program, it is in `Seq.B000.C041`.
+The canonical program, it is in `Seq.B000.C040`.
 -/
 
 namespace A265284

@@ -7,13 +7,13 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C017
 import Seq.B000.C018
@@ -31,7 +31,6 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C050
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
@@ -88,6 +87,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1520,6 +1521,10 @@ namespace A144831
 def P15426371137594927916.Spec : Prop :=
   ∀ n, P15426371137594927916.a n = A144831 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15426371137594927916.correct : P15426371137594927916.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A144831] [A144831.P15426371137594927916.a, A144831.P7474642275724404831.a] [A007491, A007491.P2456272852996360084.a, A007918, A007918.P9623913995348804173.f2, A007918.P9623913995348804173.f1, A007918.P9623913995348804173.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000290, A000290.P12206242496348924484.a, A008864, A008864.P9177617808325052279.a]
+
 end A144831
 
 /-! ## A144831.P1435874003277418658
@@ -1851,6 +1856,10 @@ namespace A144834
 /-- `A006512(1+n)-3` -/
 def P17017633738007574052.Spec : Prop :=
   ∀ n, P17017633738007574052.a n = A144834 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17017633738007574052.correct : P17017633738007574052.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A144834] [A144834.P17017633738007574052.a, A144834.P8121320371945032170.a] [A001359, A001359.P8865495035699438537.a, A006512, A006512.P8157243218962949380.a, A077800, A077800.P16009445446139691322.a, A096281, A096281.P9870488552655544131.a, A008619, A008619.P16053834178911111118.a, A014574, A014574.P4587706211531852143.a]
 
 end A144834
 
@@ -3411,6 +3420,10 @@ namespace A144844
 def P5295330199168173308.Spec : Prop :=
   ∀ n, P5295330199168173308.a n = A144844 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5295330199168173308.correct : P5295330199168173308.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A144844] [A144844.P5295330199168173308.a, A144844.P5517475767698692087.a] [A062112, A062112.P3126490636662587271.a]
+
 end A144844
 
 /-!
@@ -4492,6 +4505,10 @@ namespace A144864
 def P13712847354568754188.Spec : Prop :=
   ∀ n, P13712847354568754188.a n = A144864 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13712847354568754188.correct : P13712847354568754188.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A144864] [A144864.P13712847354568754188.a, A144864.P17008004331978144058.a] [A002450, A002450.P11965591501849022414.a]
+
 end A144864
 
 /-! ## A144864.P10910849326159911898
@@ -4540,6 +4557,10 @@ namespace A144864
 /-- `∑{#}[2*n, 4^#]` -/
 def P6802540103626406280.Spec : Prop :=
   ∀ n, (P6802540103626406280.a n : ℤ) = A144864 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P6802540103626406280.correct : P6802540103626406280.Spec := by
+  sequence_tactic Tactics.keepers_merged [A144864] [A144864.P6802540103626406280.f1, A144864.P6802540103626406280.a, A144864.P17008004331978144058.a] []
 
 end A144864
 
@@ -4635,6 +4656,10 @@ namespace A144864
 /-- `∑[16*a(n-1)]` -/
 def P11115295815267542263.Spec : Prop :=
   ∀ n, (P11115295815267542263.a n : ℤ) = A144864 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P11115295815267542263.correct : P11115295815267542263.Spec := by
+  sequence_tactic Tactics.keepers_merged [A144864] [A144864.P11115295815267542263.f1, A144864.P11115295815267542263.a, A144864.P17008004331978144058.a] []
 
 end A144864
 

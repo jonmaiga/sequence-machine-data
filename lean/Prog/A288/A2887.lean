@@ -18,11 +18,13 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -52,7 +54,6 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
@@ -103,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -767,7 +769,7 @@ end A288702.P6769777732385910439
 /-!
 # A288703: Number of (undirected) paths in the n-barbell graph.
 
-The programs for A288703, the canonical program `A288703.P13620747763556395744` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288703 has offset 1).
+The programs for A288703, the canonical program `A288703.P13620747763556395744` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288703 has offset 1).
 
 The definition of A288703 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -776,7 +778,7 @@ The definition of A288703 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000522(n)²+A000522(n+1)-(n+1)-1`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288703
@@ -1746,7 +1748,7 @@ end A288708
 /-!
 # A288709: Positions of 1's in A288707; complement of A288708.
 
-The programs for A288709, the canonical program `A288709.P1297102667889351994` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288709 has offset 1).
+The programs for A288709, the canonical program `A288709.P1297102667889351994` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288709 has offset 1).
 
 The definition of A288709 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1858,7 +1860,7 @@ end A288709
 
 `floor(sqrt(A004767(n)*A188012(n+1)+1))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288709
@@ -5176,6 +5178,10 @@ namespace A288732
 def P9963622473114085271.Spec : Prop :=
   ∀ n, (P9963622473114085271.a n : ℤ) = A288732 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P9963622473114085271.correct : P9963622473114085271.Spec := by
+  sequence_tactic Tactics.keepers_merged [A288732] [A288732.P9963622473114085271.a, A288732.P2978209834823806513.a] []
+
 end A288732
 
 /-! ## A288732.P17443391649798058384
@@ -5202,6 +5208,10 @@ namespace A288732
 def P17443391649798058384.Spec : Prop :=
   ∀ n, (P17443391649798058384.a n : ℤ) = A288732 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17443391649798058384.correct : P17443391649798058384.Spec := by
+  sequence_tactic Tactics.keepers_merged [A288732] [A288732.P17443391649798058384.f1, A288732.P17443391649798058384.a, A288732.P2978209834823806513.a] []
+
 end A288732
 
 /-! ## A288732.P17438301710295595658
@@ -5227,6 +5237,10 @@ namespace A288732
 /-- `∑[a(n-4)+a(n-4)]` -/
 def P17438301710295595658.Spec : Prop :=
   ∀ n, (P17438301710295595658.a n : ℤ) = A288732 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17438301710295595658.correct : P17438301710295595658.Spec := by
+  sequence_tactic Tactics.keepers_merged [A288732] [A288732.P17438301710295595658.f1, A288732.P17438301710295595658.a, A288732.P2978209834823806513.a] []
 
 end A288732
 
@@ -10786,7 +10800,7 @@ end A288776.P12639533243663996973
 /-!
 # A288777: Triangle read by rows in which column k lists the positive multiples of the factorial of k, with 1 <= k <= n.
 
-The programs for A288777, the canonical program `A288777.P6924503654309227296` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288777 has offset 1).
+The programs for A288777, the canonical program `A288777.P6924503654309227296` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288777 has offset 1).
 
 The definition of A288777 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10795,7 +10809,7 @@ The definition of A288777 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A288778(C(row(n)+1, 2)+col(n)+1)+A000142(col(n))`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288777
@@ -12029,7 +12043,7 @@ end A288784.P17761588286362115025
 /-!
 # A288785: Number of blocks of size >= three in all set partitions of n.
 
-The programs for A288785, the canonical program `A288785.P15066215169072072667` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288785 has offset 3).
+The programs for A288785, the canonical program `A288785.P15066215169072072667` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288785 has offset 3).
 
 The definition of A288785 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12038,7 +12052,7 @@ The definition of A288785 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+3, #)*A000110(#)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288785
@@ -12111,7 +12125,7 @@ end A288785
 /-!
 # A288786: Number of blocks of size >= four in all set partitions of n.
 
-The programs for A288786, the canonical program `A288786.P16427876029999672860` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288786 has offset 4).
+The programs for A288786, the canonical program `A288786.P16427876029999672860` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288786 has offset 4).
 
 The definition of A288786 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12120,7 +12134,7 @@ The definition of A288786 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+4, #)*A000110(#)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288786
@@ -12184,7 +12198,7 @@ end A288786
 /-!
 # A288787: Number of blocks of size >= five in all set partitions of n.
 
-The programs for A288787, the canonical program `A288787.P8721721585984495433` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288787 has offset 5).
+The programs for A288787, the canonical program `A288787.P8721721585984495433` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288787 has offset 5).
 
 The definition of A288787 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12193,7 +12207,7 @@ The definition of A288787 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+5, #)*A000110(#)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288787
@@ -12234,7 +12248,7 @@ end A288787
 /-!
 # A288788: Number of blocks of size >= six in all set partitions of n.
 
-The programs for A288788, the canonical program `A288788.P2700038048302485371` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288788 has offset 6).
+The programs for A288788, the canonical program `A288788.P2700038048302485371` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288788 has offset 6).
 
 The definition of A288788 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12243,7 +12257,7 @@ The definition of A288788 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+6, #)*A000110(#)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288788
@@ -12290,7 +12304,7 @@ end A288788
 /-!
 # A288789: Number of blocks of size >= seven in all set partitions of n.
 
-The programs for A288789, the canonical program `A288789.P13911605209125242184` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288789 has offset 7).
+The programs for A288789, the canonical program `A288789.P13911605209125242184` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288789 has offset 7).
 
 The definition of A288789 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12299,7 +12313,7 @@ The definition of A288789 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+7, #)*A000110(#)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288789
@@ -12346,7 +12360,7 @@ end A288789
 /-!
 # A288790: Number of blocks of size >= eight in all set partitions of n.
 
-The programs for A288790, the canonical program `A288790.P2034258890309195980` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288790 has offset 8).
+The programs for A288790, the canonical program `A288790.P2034258890309195980` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288790 has offset 8).
 
 The definition of A288790 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12355,7 +12369,7 @@ The definition of A288790 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+8, #)*A000110(#)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288790
@@ -12425,7 +12439,7 @@ end A288790
 /-!
 # A288791: Number of blocks of size >= nine in all set partitions of n.
 
-The programs for A288791, the canonical program `A288791.P11821518087653563656` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288791 has offset 9).
+The programs for A288791, the canonical program `A288791.P11821518087653563656` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288791 has offset 9).
 
 The definition of A288791 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12434,7 +12448,7 @@ The definition of A288791 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+9, #)*A000110(#)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288791
@@ -12481,7 +12495,7 @@ end A288791
 /-!
 # A288792: Number of blocks of size >= ten in all set partitions of n.
 
-The programs for A288792, the canonical program `A288792.P571360824915094122` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288792 has offset 10).
+The programs for A288792, the canonical program `A288792.P571360824915094122` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A288792 has offset 10).
 
 The definition of A288792 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12490,7 +12504,7 @@ The definition of A288792 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n+10, #)*A000110(#)]`
 
-The canonical program, it is in `Seq.B001.C011`.
+The canonical program, it is in `Seq.B001.C012`.
 -/
 
 namespace A288792

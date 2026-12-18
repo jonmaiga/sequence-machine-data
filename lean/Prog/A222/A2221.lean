@@ -22,15 +22,17 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
+import Seq.B000.C025
 import Seq.B000.C026
+import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
+import Seq.B000.C032
 import Seq.B000.C033
-import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C042
+import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
@@ -88,6 +90,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1889,6 +1893,10 @@ namespace A222122
 /-- `A060961(n+2)+A060961(n)` -/
 def P12459411408887182056.Spec : Prop :=
   ∀ n, P12459411408887182056.a n = A222122 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12459411408887182056.correct : P12459411408887182056.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A222122] [A222122.P12459411408887182056.a, A222122.P13446302275151819103.a] [A060961, A060961.P12113453787156718328.a]
 
 end A222122
 
@@ -6125,6 +6133,10 @@ namespace A222182
 def P11378848863486430910.Spec : Prop :=
   ∀ n, P11378848863486430910.a n = A222182 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P11378848863486430910.correct : P11378848863486430910.Spec := by
+  sequence_tactic Tactics.keepers_merged [A222182] [A222182.P11378848863486430910.f1, A222182.P11378848863486430910.a, A222182.P8414222339941885344.a] []
+
 end A222182
 
 /-! ## A222182.P7897770610926410752
@@ -6309,6 +6321,10 @@ namespace A222182
 /-- `Δ[A006331(n)-(n+3)²]` -/
 def P3103994334145643429.Spec : Prop :=
   ∀ n, P3103994334145643429.a n = A222182 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3103994334145643429.correct : P3103994334145643429.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A222182] [A222182.P3103994334145643429.f1, A222182.P3103994334145643429.a, A222182.P8414222339941885344.a] [A006331, A006331.P17861476964948562924.a]
 
 end A222182
 

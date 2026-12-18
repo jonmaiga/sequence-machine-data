@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -17,6 +18,7 @@ import Seq.B000.C018
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -91,6 +93,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A391100: Expansion of g/(1 - x^3*g^3), where g = 1+x*g^4 is the g.f. of A002293.
@@ -470,6 +477,10 @@ namespace A391105
 /-- `A051036(4*n)-A005809(n)` -/
 def P8613784555845466651.Spec : Prop :=
   ∀ n, P8613784555845466651.a n = A391105 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8613784555845466651.correct : P8613784555845466651.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A391105] [A391105.P8613784555845466651.a, A391105.P9636538939398143610.a] [A005809, A005809.P15087077436016713419.a, A051036, A051036.P18202131986206384769.a]
 
 end A391105
 

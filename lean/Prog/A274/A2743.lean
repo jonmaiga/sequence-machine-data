@@ -32,10 +32,11 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C037
+import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C048
@@ -105,6 +106,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2799,6 +2802,10 @@ namespace A274324
 def P3277925725406064975.Spec : Prop :=
   ∀ n, P3277925725406064975.a n = A274324 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P3277925725406064975.correct : P3277925725406064975.Spec := by
+  sequence_tactic Tactics.keepers_merged [A274324] [A274324.P3277925725406064975.f2, A274324.P3277925725406064975.f1, A274324.P3277925725406064975.a, A274324.P17569220236766290205.a] []
+
 end A274324
 
 /-! ## A274324.P3461980727422515015
@@ -2988,6 +2995,10 @@ namespace A274324
 /-- `A057566(n+1)-∑[n]` -/
 def P16682451995672012315.Spec : Prop :=
   ∀ n, P16682451995672012315.a n = A274324 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16682451995672012315.correct : P16682451995672012315.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A274324] [A274324.P16682451995672012315.f1, A274324.P16682451995672012315.a, A274324.P17569220236766290205.a] [A057566, A057566.P10282080245066323852.a]
 
 end A274324
 
@@ -6207,7 +6218,7 @@ end A274380
 /-!
 # A274381: Safe primes p such that p + 24 is also a safe prime.
 
-The programs for A274381, the canonical program `A274381.P13109682840946942016` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A274381 has offset 1).
+The programs for A274381, the canonical program `A274381.P13109682840946942016` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A274381 has offset 1).
 
 The definition of A274381 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 387 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6216,7 +6227,7 @@ The definition of A274381 is `conjectured`: the Lean definition is a formula tha
 
 `∩[A005385(n+1)-24, A005385(n+1)]`
 
-The canonical program, it is in `Seq.B010.C000`.
+The canonical program, it is in `Seq.B009.C000`.
 -/
 
 namespace A274381

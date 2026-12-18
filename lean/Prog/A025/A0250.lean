@@ -25,15 +25,14 @@ import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C043
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C051
@@ -85,6 +84,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -971,7 +971,7 @@ end A025008.P775655675285920463
 /-!
 # A025009: Expansion of 1/((1-x)(1-9x)(1-10x)(1-11x)).
 
-The programs for A025009, the canonical program `A025009.P17912761409874267176` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A025009 has offset 0).
+The programs for A025009, the canonical program `A025009.P12734742941306305801` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A025009 has offset 0).
 
 The definition of A025009 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -979,9 +979,17 @@ The definition of A025009 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A025009.P17912761409874267176
 
 `(36*11^(n+3)-80*10^(n+3)+45*9^(n+3)-1)/720`
-
-The canonical program, it is in `Seq.B000.C006`.
 -/
+
+namespace A025009.P17912761409874267176
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((36 * 11 ^ (n + 3) : ℤ) - (80 * 10 ^ (n + 3) : ℤ) + (45 * 9 ^ (n + 3) : ℤ) - 1 : ℚ) / 720
+
+end
+
+end A025009.P17912761409874267176
 
 namespace A025009
 
@@ -989,31 +997,28 @@ namespace A025009
 def P17912761409874267176.Spec : Prop :=
   ∀ n, P17912761409874267176.a n = (A025009 n : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17912761409874267176.correct : P17912761409874267176.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A025009] [A025009.P17912761409874267176.a, A025009.P12734742941306305801.f1, A025009.P12734742941306305801.a] [A020982, A020982.P14037398491337518063.a]
+
 end A025009
 
 /-! ## A025009.P12734742941306305801
 
 `∑[A020982(n)]`
+
+The canonical program, it is in `Seq.B001.C001`.
 -/
-
-namespace A025009.P12734742941306305801
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A020982 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A025009.P12734742941306305801
 
 namespace A025009
 
 /-- `∑[A020982(n)]` -/
 def P12734742941306305801.Spec : Prop :=
   ∀ n, P12734742941306305801.a n = A025009 n
+
+theorem P12734742941306305801.correct : P12734742941306305801.Spec := by
+  intro n
+  simp only [A025009]
 
 end A025009
 
@@ -2587,7 +2592,7 @@ end A025030
 /-!
 # A025031: Expansion of 1/((1-x)*(1-9*x)*(1-10*x)*(1-12*x)).
 
-The programs for A025031, the canonical program `A025031.P17676341836520948138` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A025031 has offset 0).
+The programs for A025031, the canonical program `A025031.P6300144614068062351` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A025031 has offset 0).
 
 The definition of A025031 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2595,15 +2600,27 @@ The definition of A025031 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A025031.P17676341836520948138
 
 `(12^(n+4)-44*10^(n+3)+33*9^(n+3)-1)/792`
-
-The canonical program, it is in `Seq.B000.C006`.
 -/
+
+namespace A025031.P17676341836520948138
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((12 ^ (n + 4) : ℤ) - (44 * 10 ^ (n + 3) : ℤ) + (33 * 9 ^ (n + 3) : ℤ) - 1 : ℚ) / 792
+
+end
+
+end A025031.P17676341836520948138
 
 namespace A025031
 
 /-- `(12^(n+4)-44*10^(n+3)+33*9^(n+3)-1)/792` -/
 def P17676341836520948138.Spec : Prop :=
   ∀ n, P17676341836520948138.a n = (A025031 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17676341836520948138.correct : P17676341836520948138.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A025031] [A025031.P17676341836520948138.a, A025031.P6300144614068062351.a] [A016263, A016263.P7684716094559499683.a]
 
 end A025031
 
@@ -2636,23 +2653,19 @@ end A025031
 /-! ## A025031.P6300144614068062351
 
 `A016263(n)+10*a(n-1)` with `a(0)=1`
+
+The canonical program, it is in `Seq.B001.C001`.
 -/
-
-namespace A025031.P6300144614068062351
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A016263 n + 10 * a (n - 1)
-
-end
-
-end A025031.P6300144614068062351
 
 namespace A025031
 
 /-- `A016263(n)+10*a(n-1)` -/
 def P6300144614068062351.Spec : Prop :=
   ∀ n, P6300144614068062351.a n = A025031 n
+
+theorem P6300144614068062351.correct : P6300144614068062351.Spec := by
+  intro n
+  simp only [A025031]
 
 end A025031
 
@@ -6314,6 +6327,10 @@ namespace A025082
 /-- `A024458(n+3)-A006498(n+2)` -/
 def P13554214605339044065.Spec : Prop :=
   ∀ n, P13554214605339044065.a n = A025082 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13554214605339044065.correct : P13554214605339044065.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A025082] [A025082.P13554214605339044065.a, A025082.P11802128794640137597.a] [A006498, A006498.P9116683713513709684.a, A024458, A024458.P17431312950390362789.a, A024591, A024591.P8048384923733651491.a, A000045, A000045.P11838749114346432762.a]
 
 end A025082
 

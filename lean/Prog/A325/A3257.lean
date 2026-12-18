@@ -22,12 +22,11 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C043
@@ -43,10 +42,9 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
-import Seq.B001.C008
+import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
-import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
 import Seq.B002.C000
@@ -70,6 +68,7 @@ import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
 import Seq.B006.C002
+import Seq.B007.C000
 import Seq.B007.C001
 import Seq.B008.C000
 import Seq.B009.C000
@@ -99,6 +98,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2066,7 +2066,7 @@ end A325731.P14786526059267533808
 /-!
 # A325732: First term of n-th difference sequence of (floor(k*r)), r = sqrt(3/4), k >= 0.
 
-The programs for A325732, the canonical program `A325732.P12818335351362565461` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325732 has offset 1).
+The programs for A325732, the canonical program `A325732.P12818335351362565461` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325732 has offset 1).
 
 The definition of A325732 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2075,7 +2075,7 @@ The definition of A325732 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n+1, (-1)^(n+1-#)*C(n+1, #)*A172475(#)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325732
@@ -2526,6 +2526,10 @@ namespace A325735
 def P3884570410362613478.Spec : Prop :=
   ∀ n, P3884570410362613478.a n = A325735 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3884570410362613478.correct : P3884570410362613478.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325735] [A325735.P3884570410362613478.a, A325735.P5522167531649896352.a] [A000035, A000035.P2023072528413494694.a, A010673, A010673.P315411129155871031.a, A325734, A325734.P3067547037199599621.f1, A325734.P3067547037199599621.a, A276859, A276859.P16064687056217830407.a, A022843, A022843.P5357273111751487291.a]
+
 end A325735
 
 /-! ## A325735.P1389408084885265164
@@ -2868,7 +2872,7 @@ end A325738.P7309559620032230986
 /-!
 # A325739: First term of n-th difference sequence of (floor(Pi*k)), k >= 0.
 
-The programs for A325739, the canonical program `A325739.P16619809019071974333` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325739 has offset 1).
+The programs for A325739, the canonical program `A325739.P16619809019071974333` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325739 has offset 1).
 
 The definition of A325739 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2877,7 +2881,7 @@ The definition of A325739 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n+1, (-1)^(n+1-#)*C(n+1, #)*A022844(#)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325739
@@ -2989,7 +2993,7 @@ end A325739
 /-!
 # A325740: First term of n-th difference sequence of (floor(2*Pi*k)), k >= 0.
 
-The programs for A325740, the canonical program `A325740.P7805137328812836510` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325740 has offset 1).
+The programs for A325740, the canonical program `A325740.P7805137328812836510` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325740 has offset 1).
 
 The definition of A325740 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2998,7 +3002,7 @@ The definition of A325740 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*A276861(#+1)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325740
@@ -3113,7 +3117,7 @@ end A325740
 /-!
 # A325741: First term of n-th difference sequence of (floor(Pi*k/2)), k >= 0.
 
-The programs for A325741, the canonical program `A325741.P5643646184438527015` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325741 has offset 1).
+The programs for A325741, the canonical program `A325741.P5643646184438527015` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325741 has offset 1).
 
 The definition of A325741 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3122,7 +3126,7 @@ The definition of A325741 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n+1, (-1)^(n+1-#)*C(n+1, #)*A140758(#)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325741
@@ -3228,7 +3232,7 @@ end A325741
 /-!
 # A325742: First term of n-th difference sequence of (floor(Pi*k/3)), k >= 0.
 
-The programs for A325742, the canonical program `A325742.P689544651269639015` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325742 has offset 1).
+The programs for A325742, the canonical program `A325742.P689544651269639015` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325742 has offset 1).
 
 The definition of A325742 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3237,7 +3241,7 @@ The definition of A325742 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n+1, (-1)^(n+1-#)*C(n+1, #)*A274399(#)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325742
@@ -3864,6 +3868,10 @@ namespace A325746
 def P3485912175961978631.Spec : Prop :=
   ∀ n, P3485912175961978631.a n = A325746 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3485912175961978631.correct : P3485912175961978631.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325746] [A325746.P3485912175961978631.a, A325746.P408427966861518829.a] [A033999, A033999.P17703899380244199787.a, A325745, A325745.P14230244834708689632.a, A124841, A124841.P1775165306399297179.f1, A124841.P1775165306399297179.a, A005614, A005614.P5927283876123815402.a, A005206, A005206.P7910201692454662432.a]
+
 end A325746
 
 /-! ## A325746.P8337625600043317736
@@ -4406,7 +4414,7 @@ end A325747
 /-!
 # A325748: First term of n-th difference sequence of (floor(k/e)), k >= 0.
 
-The programs for A325748, the canonical program `A325748.P14482845730569794889` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325748 has offset 1).
+The programs for A325748, the canonical program `A325748.P14482845730569794889` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325748 has offset 1).
 
 The definition of A325748 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4415,7 +4423,7 @@ The definition of A325748 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n+1, (-1)^(n+1-#)*C(n+1, #)*A032634(#)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325748

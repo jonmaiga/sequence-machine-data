@@ -9,7 +9,6 @@ import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
-import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
@@ -37,7 +36,6 @@ import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B000.C052
 import Seq.B001.C000
-import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
@@ -65,6 +63,7 @@ import Seq.B005.C002
 import Seq.B005.C003
 import Seq.B006.C000
 import Seq.B006.C001
+import Seq.B008.C000
 import Seq.B009.C000
 import Seq.B010.C000
 import Seq.Opaque.C000
@@ -91,6 +90,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -393,6 +393,10 @@ namespace A386906
 def P1785088435242659536.Spec : Prop :=
   ∀ n, P1785088435242659536.a n = A386906 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1785088435242659536.correct : P1785088435242659536.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386906] [A386906.P1785088435242659536.a, A386906.P4759804718753343731.a] [A016777, A016777.P9931792138852554157.a, A060544, A060544.P10494938980490359141.a]
+
 end A386906
 
 /-! ## A386906.P14794365024887496327
@@ -415,6 +419,10 @@ namespace A386906
 /-- `A060544(n+1)+A008585(n)*A060544(n+1)` -/
 def P14794365024887496327.Spec : Prop :=
   ∀ n, P14794365024887496327.a n = A386906 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14794365024887496327.correct : P14794365024887496327.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386906] [A386906.P14794365024887496327.a, A386906.P4759804718753343731.a] [A008585, A008585.P13732812384316341435.a, A060544, A060544.P10494938980490359141.a]
 
 end A386906
 
@@ -439,6 +447,10 @@ namespace A386906
 def P17980401885788153258.Spec : Prop :=
   ∀ n, P17980401885788153258.a n = A386906 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17980401885788153258.correct : P17980401885788153258.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386906] [A386906.P17980401885788153258.a, A386906.P4759804718753343731.a] [A000326, A000326.P15785277619453972366.a, A060544, A060544.P10494938980490359141.a]
+
 end A386906
 
 /-! ## A386906.P2938639322040416880
@@ -461,6 +473,10 @@ namespace A386906
 /-- `(A060544(n+1)-A081266(n))*A060544(n+1)` -/
 def P2938639322040416880.Spec : Prop :=
   ∀ n, P2938639322040416880.a n = A386906 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2938639322040416880.correct : P2938639322040416880.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386906] [A386906.P2938639322040416880.a, A386906.P4759804718753343731.a] [A060544, A060544.P10494938980490359141.a, A081266, A081266.P4675071685135098826.a]
 
 end A386906
 
@@ -1428,7 +1444,7 @@ end A386937
 /-!
 # A386938: a(n) = Sum_{k=0..n} binomial(4*n+1,k) * binomial(2*n-k-1,n-k).
 
-The programs for A386938, the canonical program `A386938.P16494097616805990697` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386938 has offset 0).
+The programs for A386938, the canonical program `A386938.P16494097616805990697` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386938 has offset 0).
 
 The definition of A386938 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1437,7 +1453,7 @@ The definition of A386938 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, 2^#*(-1)^(n-#)*C(4*n+1, #)*C(3*n-#+1, n-#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386938
@@ -1497,7 +1513,7 @@ end A386938
 /-!
 # A386939: a(n) = Sum_{k=0..n} binomial(4*n+1,k) * binomial(3*n-k-1,n-k).
 
-The programs for A386939, the canonical program `A386939.P3389894398548554576` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386939 has offset 0).
+The programs for A386939, the canonical program `A386939.P3389894398548554576` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386939 has offset 0).
 
 The definition of A386939 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1506,7 +1522,7 @@ The definition of A386939 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, 2^#*(-1)^(n-#)*C(4*n+1, #)*C(2*n-#+1, n-#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386939
@@ -1588,7 +1604,7 @@ end A386941.P7154173684037349367
 /-!
 # A386942: a(n) = Sum_{k=0..n} (2*k+1) * binomial(2*k,k) * binomial(2*n-k,n-k).
 
-The programs for A386942, the canonical program `A386942.P16246911342488131167` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386942 has offset 0).
+The programs for A386942, the canonical program `A386942.P16246911342488131167` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386942 has offset 0).
 
 The definition of A386942 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (2*#+1)*C(2*#, #)*C(2*n-#, n)]` (program `A386942.P16246911342488131167`, by `A386942.P16246911342488131167.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1597,7 +1613,7 @@ The definition of A386942 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, (2*#+1)*C(2*#, #)*C(2*n-#, n)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386942
@@ -2211,7 +2227,7 @@ end A386953.P7283543047684688221
 /-!
 # A386955: a(n) = Sum_{k=0..n} (k+1) * 2^k * binomial(2*n+1,n-k).
 
-The programs for A386955, the canonical program `A386955.P9638700172802993504` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386955 has offset 0).
+The programs for A386955, the canonical program `A386955.P9638700172802993504` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386955 has offset 0).
 
 The definition of A386955 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (#+1)*2^#*C(2*n+1, n-#)]` (program `A386955.P9638700172802993504`, by `A386955.P9638700172802993504.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2220,7 +2236,7 @@ The definition of A386955 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, (#+1)*2^#*C(2*n+1, n-#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386955
@@ -2310,7 +2326,7 @@ end A386955
 /-!
 # A386956: a(n) = Sum_{k=0..n} (k+1) * 8^k * binomial(2*n+1,n-k).
 
-The programs for A386956, the canonical program `A386956.P18000454545673307609` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386956 has offset 0).
+The programs for A386956, the canonical program `A386956.P18000454545673307609` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386956 has offset 0).
 
 The definition of A386956 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (#+1)*8^#*C(2*n+1, n-#)]` (program `A386956.P18000454545673307609`, by `A386956.P18000454545673307609.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2319,7 +2335,7 @@ The definition of A386956 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, (#+1)*8^#*C(2*n+1, n-#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386956
@@ -2337,7 +2353,7 @@ end A386956
 /-!
 # A386957: a(n) = Sum_{k=0..n} 8^k * binomial(2*n+1,n-k).
 
-The programs for A386957, the canonical program `A386957.P2833018561881983158` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386957 has offset 0).
+The programs for A386957, the canonical program `A386957.P2833018561881983158` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386957 has offset 0).
 
 The definition of A386957 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, 8^#*C(2*n+1, n-#)]` (program `A386957.P2833018561881983158`, by `A386957.P2833018561881983158.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2372,7 +2388,7 @@ end A386957
 
 `∑{#}[n, 8^#*C(2*n+1, n-#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386957
@@ -2435,7 +2451,7 @@ end A386959.P4800458283032254924
 /-!
 # A386960: a(n) = Sum_{k=0..n} 8^k * binomial(2*n,n-k).
 
-The programs for A386960, the canonical program `A386960.P10425783500568909975` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386960 has offset 0).
+The programs for A386960, the canonical program `A386960.P10425783500568909975` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386960 has offset 0).
 
 The definition of A386960 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, 8^#*C(2*n, n-#)]` (program `A386960.P10425783500568909975`, by `A386960.P10425783500568909975.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2444,7 +2460,7 @@ The definition of A386960 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[n, 8^#*C(2*n, n-#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386960
@@ -2665,6 +2681,10 @@ namespace A386963
 def P15753458823766359389.Spec : Prop :=
   ∀ n, P15753458823766359389.a n = A386963 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15753458823766359389.correct : P15753458823766359389.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386963] [A386963.P15753458823766359389.f1, A386963.P15753458823766359389.a, A386963.P9105300058504622331.f1, A386963.P9105300058504622331.a] [A153041, A153041.P433349409674986607.a, A153043, A153043.P5345895486069451585.f1, A153043.P5345895486069451585.f2, A153043.P5345895486069451585.a, A101264, A101264.P9977125953316836564.a, A153051, A153051.P7478814321744945977.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A153049, A153049.P14080699835261422462.a, A153044, A153044.P7393711447746452452.a]
+
 end A386963
 
 /-! ## A386963.P9105300058504622331
@@ -2710,6 +2730,10 @@ namespace A386963
 def P8894888385147801197.Spec : Prop :=
   ∀ n, P8894888385147801197.a n = A386963 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8894888385147801197.correct : P8894888385147801197.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386963] [A386963.P8894888385147801197.f1, A386963.P8894888385147801197.a, A386963.P9105300058504622331.f1, A386963.P9105300058504622331.a] [A153043, A153043.P5345895486069451585.f1, A153043.P5345895486069451585.f2, A153043.P5345895486069451585.a, A153044, A153044.P7393711447746452452.a, A101264, A101264.P9977125953316836564.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a]
+
 end A386963
 
 /-! ## A386963.P14003987549803323902
@@ -2736,6 +2760,10 @@ namespace A386963
 def P14003987549803323902.Spec : Prop :=
   ∀ n, P14003987549803323902.a n = A386963 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14003987549803323902.correct : P14003987549803323902.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386963] [A386963.P14003987549803323902.f1, A386963.P14003987549803323902.a, A386963.P9105300058504622331.f1, A386963.P9105300058504622331.a] [A153043, A153043.P5345895486069451585.f1, A153043.P5345895486069451585.f2, A153043.P5345895486069451585.a, A153049, A153049.P14080699835261422462.a, A101264, A101264.P9977125953316836564.a, A153044, A153044.P7393711447746452452.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a]
+
 end A386963
 
 /-! ## A386963.P2756812378785095145
@@ -2761,6 +2789,10 @@ namespace A386963
 /-- `Δ[A153051(n+1)]+1` -/
 def P2756812378785095145.Spec : Prop :=
   ∀ n, P2756812378785095145.a n = A386963 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2756812378785095145.correct : P2756812378785095145.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386963] [A386963.P2756812378785095145.f1, A386963.P2756812378785095145.a, A386963.P9105300058504622331.f1, A386963.P9105300058504622331.a] [A153043, A153043.P5345895486069451585.f1, A153043.P5345895486069451585.f2, A153043.P5345895486069451585.a, A153051, A153051.P7478814321744945977.a, A101264, A101264.P9977125953316836564.a, A153049, A153049.P14080699835261422462.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A153044, A153044.P7393711447746452452.a]
 
 end A386963
 
@@ -2838,6 +2870,10 @@ namespace A386963
 def P10148491160003456853.Spec : Prop :=
   ∀ n, P10148491160003456853.a n = A386963 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10148491160003456853.correct : P10148491160003456853.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386963] [A386963.P10148491160003456853.a, A386963.P9105300058504622331.f1, A386963.P9105300058504622331.a] [A153040, A153040.P13541441976638226219.a, A153043, A153043.P5345895486069451585.f1, A153043.P5345895486069451585.f2, A153043.P5345895486069451585.a, A053726, A053726.P6824905761757210776.a, A101264, A101264.P9977125953316836564.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A047845, A047845.P10472410554983521945.f1, A047845.P10472410554983521945.f2, A047845.P10472410554983521945.a]
+
 end A386963
 
 /-! ## A386963.P5740113689647102833
@@ -2883,6 +2919,10 @@ namespace A386963
 /-- `A153047(n+1)-A153049(n+1)` -/
 def P442811203303504978.Spec : Prop :=
   ∀ n, P442811203303504978.a n = A386963 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P442811203303504978.correct : P442811203303504978.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386963] [A386963.P442811203303504978.a, A386963.P9105300058504622331.f1, A386963.P9105300058504622331.a] [A153043, A153043.P5345895486069451585.f1, A153043.P5345895486069451585.f2, A153043.P5345895486069451585.a, A153047, A153047.P9242014248011288963.a, A153049, A153049.P14080699835261422462.a, A101264, A101264.P9977125953316836564.a, A153039, A153039.P10077823413876233326.a, A153044, A153044.P7393711447746452452.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A053726, A053726.P6824905761757210776.a, A047845, A047845.P10472410554983521945.f1, A047845.P10472410554983521945.f2, A047845.P10472410554983521945.a]
 
 end A386963
 
@@ -2952,6 +2992,10 @@ namespace A386963
 /-- `A153041(n+2)-A153051(n+1)` -/
 def P6311425203817910549.Spec : Prop :=
   ∀ n, P6311425203817910549.a n = A386963 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6311425203817910549.correct : P6311425203817910549.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A386963] [A386963.P6311425203817910549.a, A386963.P9105300058504622331.f1, A386963.P9105300058504622331.a] [A153041, A153041.P433349409674986607.a, A153043, A153043.P5345895486069451585.f1, A153043.P5345895486069451585.f2, A153043.P5345895486069451585.a, A153051, A153051.P7478814321744945977.a, A101264, A101264.P9977125953316836564.a, A153049, A153049.P14080699835261422462.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a, A153044, A153044.P7393711447746452452.a]
 
 end A386963
 
@@ -3127,7 +3171,7 @@ end A386965
 /-!
 # A386969: A variant of Recamán's sequence (A005132): a(0) = 0; for n > 0, a(n) = a(n-1) - n if nonnegative and not already in the sequence, otherwise a(n) = a(n-1) + n + 3.
 
-The programs for A386969, the canonical program `A386969.P3127109942203368591` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386969 has offset 0).
+The programs for A386969, the canonical program `A386969.P3127109942203368591` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386969 has offset 0).
 
 The definition of A386969 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3136,7 +3180,7 @@ The definition of A386969 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((4x+2x^2+11x^4-2x^5-9x^6)/(1-2x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386969
@@ -3415,7 +3459,7 @@ end A386975.P12586985536760738701
 /-!
 # A386976: a(n) = Sum_{k=0..n} binomial(3*n+2,4*k).
 
-The programs for A386976, the canonical program `A386976.P2983254470567502829` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386976 has offset 0).
+The programs for A386976, the canonical program `A386976.P2983254470567502829` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386976 has offset 0).
 
 The definition of A386976 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, C(3*n+2, 4*#)]` (program `A386976.P2983254470567502829`, by `A386976.P2983254470567502829.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3493,7 +3537,7 @@ end A386976
 
 `∑{#}[n, C(3*n+2, 4*#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386976
@@ -3667,7 +3711,7 @@ end A386981.P11587558739837153944
 /-!
 # A386983: E.g.f. A(x) satisfies A(x) = exp(x^2 * (1+x)^2 * A(x)).
 
-The programs for A386983, the canonical program `A386983.P1477984844589480860` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386983 has offset 0).
+The programs for A386983, the canonical program `A386983.P1477984844589480860` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386983 has offset 0).
 
 The definition of A386983 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3676,7 +3720,7 @@ The definition of A386983 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[floor(n/2), (#+1)^(#-1)*C(2*#, n-2*#)/#!]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386983
@@ -3820,7 +3864,7 @@ end A386984.P1191250189248257316
 /-!
 # A386986: a(n) = Sum_{k=0..n} (k+1) * 8^k * binomial(2*n+2,n-k).
 
-The programs for A386986, the canonical program `A386986.P5166707167477354796` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386986 has offset 0).
+The programs for A386986, the canonical program `A386986.P5166707167477354796` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A386986 has offset 0).
 
 The definition of A386986 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (#+1)*8^#*C(2*n+2, n-#)]` (program `A386986.P5166707167477354796`, by `A386986.P5166707167477354796.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3855,7 +3899,7 @@ end A386986
 
 `∑{#}[n, (#+1)*8^#*C(2*n+2, n-#)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A386986

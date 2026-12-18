@@ -23,7 +23,6 @@ import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C039
 import Seq.B000.C040
@@ -33,7 +32,6 @@ import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
-import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C008
@@ -77,6 +75,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1091,6 +1090,10 @@ namespace A119016
 def P18220382126058720074.Spec : Prop :=
   ∀ n, P18220382126058720074.a n = A119016 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P18220382126058720074.correct : P18220382126058720074.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A119016] [A119016.P18220382126058720074.a, A119016.P1320719277521536636.a] [A002965, A002965.P15097078351005189053.a]
+
 end A119016
 
 /-! ## A119016.P6416225049445278623
@@ -1117,6 +1120,10 @@ namespace A119016
 def P6416225049445278623.Spec : Prop :=
   ∀ n, P6416225049445278623.a n = A119016 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6416225049445278623.correct : P6416225049445278623.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A119016] [A119016.P6416225049445278623.f1, A119016.P6416225049445278623.a, A119016.P1320719277521536636.a] [A002965, A002965.P15097078351005189053.a]
+
 end A119016
 
 /-! ## A119016.P7491422322728416068
@@ -1139,6 +1146,10 @@ namespace A119016
 /-- `A143607(n+2)-2*A082766(n+2)` -/
 def P7491422322728416068.Spec : Prop :=
   ∀ n, P7491422322728416068.a n = A119016 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7491422322728416068.correct : P7491422322728416068.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A119016] [A119016.P7491422322728416068.a, A119016.P1320719277521536636.a] [A082766, A082766.P396328281695764804.a, A143607, A143607.P7330589250483350144.a]
 
 end A119016
 

@@ -35,14 +35,13 @@ import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
 import Seq.B000.C045
-import Seq.B000.C047
-import Seq.B000.C051
+import Seq.B000.C046
+import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C002
 import Seq.B001.C003
@@ -103,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6712,6 +6712,10 @@ namespace A244472
 /-- `2*a(n-1)-a(n-3)` -/
 def P17906289734691824162.Spec : Prop :=
   ∀ n, P17906289734691824162.a n = A244472 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P17906289734691824162.correct : P17906289734691824162.Spec := by
+  sequence_tactic Tactics.keepers_merged [A244472] [A244472.P17906289734691824162.a, A244472.P5886913330211217155.a] []
 
 end A244472
 

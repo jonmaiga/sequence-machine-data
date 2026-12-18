@@ -20,20 +20,18 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C044
 import Seq.B000.C049
 import Seq.B000.C050
@@ -41,7 +39,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -101,6 +98,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -530,6 +528,10 @@ namespace A370008
 /-- `A000040(A020901(1+n))` -/
 def P5872745781459539120.Spec : Prop :=
   ∀ n, P5872745781459539120.a n = A370008 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5872745781459539120.correct : P5872745781459539120.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A370008] [A370008.P5872745781459539120.a, A370008.P5008556663384047119.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A020901, A020901.P13099463135205159022.a]
 
 end A370008
 
@@ -1087,6 +1089,10 @@ namespace A370010
 /-- `A000040(A020934(n+1))` -/
 def P6004689018864776677.Spec : Prop :=
   ∀ n, P6004689018864776677.a n = A370010 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6004689018864776677.correct : P6004689018864776677.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A370010] [A370010.P6004689018864776677.a, A370010.P16054036097129189126.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A020934, A020934.P9339839976458675404.a, A001749, A001749.P16106244962881767471.a]
 
 end A370010
 

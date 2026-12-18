@@ -48,7 +48,7 @@ import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C006
+import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
@@ -106,6 +106,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5120,7 +5121,7 @@ end A311942.P11258512004925151095
 /-!
 # A311943: Coordination sequence Gal.4.80.4 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A311943, the canonical program `A311943.P806535565075685350` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A311943 has offset 0).
+The programs for A311943, the canonical program `A311943.P806535565075685350` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A311943 has offset 0).
 
 The definition of A311943 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2576 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5182,7 +5183,7 @@ end A311943
 
 `a(n-1)+a(n-3)-2*a(n-4)+a(n-5)+a(n-7)-a(n-8)` with `a(0)=1, a(1)=4, a(2)=8, a(3)=13, a(4)=17, a(5)=22, a(6)=27, a(7)=30, a(8)=35`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A311943
@@ -7677,6 +7678,10 @@ namespace A311964
 /-- `A008576(n)+A313076(n)-A008486(n)` -/
 def P9211734617554493834.Spec : Prop :=
   ∀ n, P9211734617554493834.a n = A311964 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9211734617554493834.correct : P9211734617554493834.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A311964] [A311964.P9211734617554493834.a, A311964.P9332770168287071000.a] [A008486, A008486.P11623131867527198563.a, A008576, A008576.P14557774928279059610.a, A008593, A008593.P2680892499938115192.a, A313076, A313076.P9761117632768940615.f1, A313076.P9761117632768940615.a, A315697, A315697.P15638358996916271384.a, A022003, A022003.P8302093470414743033.a]
 
 end A311964
 

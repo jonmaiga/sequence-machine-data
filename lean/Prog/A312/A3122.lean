@@ -100,6 +100,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1738,6 +1739,10 @@ namespace A312208
 def P8798805139726367616.Spec : Prop :=
   ∀ n, P8798805139726367616.a n = A312208 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8798805139726367616.correct : P8798805139726367616.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A312208] [A312208.P8798805139726367616.a, A312208.P17267733597513165212.a] [A008574, A008574.P1300280032690682112.a, A008706, A008706.P1571514609299617601.a, A253262, A253262.P6184646248567078382.a]
+
 end A312208
 
 /-! ## A312208.P10885678683991072600
@@ -1876,6 +1881,10 @@ namespace A312208
 def P5316567174450226245.Spec : Prop :=
   ∀ n, P5316567174450226245.a n = A312208 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5316567174450226245.correct : P5316567174450226245.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A312208] [A312208.P5316567174450226245.a, A312208.P17267733597513165212.a] [A008458, A008458.P7339383310184415644.a, A008574, A008574.P1300280032690682112.a, A253262, A253262.P6184646248567078382.a]
+
 end A312208
 
 /-! ## A312208.P17267733597513165212
@@ -1963,6 +1972,10 @@ namespace A312208
 /-- `A008458(n)+A008574(n)-A315668(n)` -/
 def P7123236420923624860.Spec : Prop :=
   ∀ n, P7123236420923624860.a n = A312208 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7123236420923624860.correct : P7123236420923624860.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A312208] [A312208.P7123236420923624860.a, A312208.P17267733597513165212.a] [A008458, A008458.P7339383310184415644.a, A008574, A008574.P1300280032690682112.a, A253262, A253262.P6184646248567078382.a, A315668, A315668.P3744435370898828979.a]
 
 end A312208
 
@@ -3148,7 +3161,7 @@ end A312225.P6660365520280109119
 /-!
 # A312226: Coordination sequence Gal.3.18.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A312226, the canonical program `A312226.P13889821138070948653` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A312226 has offset 0).
+The programs for A312226, the canonical program `A312226.P13889821138070948653` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A312226 has offset 0).
 
 The definition of A312226 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2597 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3157,7 +3170,7 @@ The definition of A312226 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+4x+8x^2+14x^3+13x^4+17x^5+12x^6+12x^7+2x^8+3x^9-2x^10)/(1-x^4-x^5+x^9))`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A312226
@@ -7858,7 +7871,7 @@ end A312288.P18362739221577502151
 /-!
 # A312289: Coordination sequence Gal.6.527.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A312289, the canonical program `A312289.P7287197696662422831` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A312289 has offset 0).
+The programs for A312289, the canonical program `A312289.P7287197696662422831` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A312289 has offset 0).
 
 The definition of A312289 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2611 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7920,7 +7933,7 @@ end A312289
 
 `a(n-1)+a(n-7)-a(n-8)` with `a(0)=1, a(1)=4, a(2)=8, a(3)=14, a(4)=16, a(5)=22, a(6)=26, a(7)=30, a(8)=34`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A312289

@@ -18,6 +18,7 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
 import Seq.B000.C023
+import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C030
 import Seq.B000.C032
@@ -35,7 +36,6 @@ import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
@@ -91,6 +91,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2221,7 +2222,7 @@ end A324336.P152043166100715328
 /-!
 # A324337: a(n) = A002487(A006068(n)).
 
-The programs for A324337, the canonical program `A324337.P2577203300185584379` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324337 has offset 0).
+The programs for A324337, the canonical program `A324337.P2577203300185584379` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324337 has offset 0).
 
 The definition of A324337 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A002487(A006068(n))` (program `A324337.P2577203300185584379`, by `A324337.P2577203300185584379.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2230,7 +2231,7 @@ The definition of A324337 is `verified`: the Lean definition is proven equivalen
 
 `A002487(A006068(n))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324337
@@ -2530,7 +2531,7 @@ end A324337
 /-!
 # A324338: a(n) = A002487(1+A006068(n)).
 
-The programs for A324338, the canonical program `A324338.P10012383172274989098` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324338 has offset 0).
+The programs for A324338, the canonical program `A324338.P10012383172274989098` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324338 has offset 0).
 
 The definition of A324338 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A002487(1+A006068(n))` (program `A324338.P10012383172274989098`, by `A324338.P10012383172274989098.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2539,7 +2540,7 @@ The definition of A324338 is `verified`: the Lean definition is proven equivalen
 
 `A002487(1+A006068(n))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324338
@@ -4043,6 +4044,10 @@ namespace A324351
 /-- `A276085(A324350(n))` -/
 def P1673813677219976192.Spec : Prop :=
   ∀ n, P1673813677219976192.a n = A324351 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1673813677219976192.correct : P1673813677219976192.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A324351] [A324351.P1673813677219976192.a, A324351.P13774853700420342644.a] [A276085, A276085.P15454204715786806768.a, A276086, A276086.P2628529171982043184.a, A324350, A324350.P402921888503177643.a, A002110, A002110.P13704446489392701398.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A053669, A053669.P10326959857469451860.f1, A053669.P10326959857469451860.a, A055396, A055396.P17826085050628259744.a, A067029, A067029.P8935409760018782162.a, A276084, A276084.P15799807898370521007.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A049084, A049084.P10934933317972537770.a, A257993, A257993.P18260690725132556195.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a]
 
 end A324351
 
@@ -6654,7 +6659,7 @@ end A324375.P7536496563838216645
 /-!
 # A324377: a(0) = 0; for n > 0, a(n) = A000265(A005187(n)).
 
-The programs for A324377, the canonical program `A324377.P15215388195248965144` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324377 has offset 0).
+The programs for A324377, the canonical program `A324377.P15215388195248965144` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324377 has offset 0).
 
 The definition of A324377 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5004 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6663,7 +6668,7 @@ The definition of A324377 is `conjectured`: the Lean definition is a formula tha
 
 `gcd(A005187(n), A191871(A005187(n)))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324377
@@ -6773,7 +6778,7 @@ end A324377
 /-!
 # A324378: a(n) = A000265(1+A005187(n)).
 
-The programs for A324378, the canonical program `A324378.P5229486026381007195` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324378 has offset 0).
+The programs for A324378, the canonical program `A324378.P5229486026381007195` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A324378 has offset 0).
 
 The definition of A324378 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000265(1+A005187(n))` (program `A324378.P5229486026381007195`, by `A324378.P5229486026381007195.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6782,7 +6787,7 @@ The definition of A324378 is `verified`: the Lean definition is proven equivalen
 
 `A000265(1+A005187(n))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A324378

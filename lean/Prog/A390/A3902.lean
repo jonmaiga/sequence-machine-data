@@ -10,6 +10,7 @@ import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C010
 import Seq.B000.C011
+import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
@@ -103,6 +104,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3604,6 +3606,10 @@ namespace A390255
 def P14043110654443922627.Spec : Prop :=
   ∀ n, P14043110654443922627.a n = A390255 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14043110654443922627.correct : P14043110654443922627.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A390255] [A390255.P14043110654443922627.a, A390255.P6521273475090389833.a] [A057979, A057979.P16537735927241777837.a]
+
 end A390255
 
 /-! ## A390255.P10280454692045635522
@@ -3629,6 +3635,10 @@ namespace A390255
 /-- `∑[n]-A385083(n)` -/
 def P10280454692045635522.Spec : Prop :=
   ∀ n, P10280454692045635522.a n = A390255 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10280454692045635522.correct : P10280454692045635522.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A390255] [A390255.P10280454692045635522.f1, A390255.P10280454692045635522.a, A390255.P6521273475090389833.a] [A385083, A385083.P11683610328444123227.a]
 
 end A390255
 

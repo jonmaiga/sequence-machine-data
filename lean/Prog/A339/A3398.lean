@@ -106,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1232,6 +1233,10 @@ namespace A339813
 /-- `A000035(n)*A339814(A008619(n))` -/
 def P9031619871657884220.Spec : Prop :=
   ∀ n, P9031619871657884220.a n = A339813 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9031619871657884220.correct : P9031619871657884220.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A339813] [A339813.P9031619871657884220.a, A339813.P10748615880818821302.a] [A000035, A000035.P2023072528413494694.a, A004526, A004526.P10084182425416171735.a, A008619, A008619.P16053834178911111118.a, A339814, A339814.P8159572788568852315.a, A332382, A332382.P10140371250986470604.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A339813
 
@@ -4677,6 +4682,10 @@ namespace A339828
 /-- `∑[A341240(n+1)]-n` -/
 def P13533936186353310781.Spec : Prop :=
   ∀ n, P13533936186353310781.a n = A339828 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13533936186353310781.correct : P13533936186353310781.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A339828] [A339828.P13533936186353310781.f1, A339828.P13533936186353310781.a, A339828.P12876896372689063447.a] [A341240, A341240.P12380797080244869133.a]
 
 end A339828
 
@@ -10538,6 +10547,10 @@ namespace A339893
 /-- `floor(log2(n+1))-∑{e}[n+1, #]` -/
 def P1503842250245446946.Spec : Prop :=
   ∀ n, P1503842250245446946.a n = A339893 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1503842250245446946.correct : P1503842250245446946.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A339893] [A339893.P1503842250245446946.f1, A339893.P1503842250245446946.a, A339893.P4828235221648378328.a] [A000523, A000523.P3314682526375882520.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a]
 
 end A339893
 

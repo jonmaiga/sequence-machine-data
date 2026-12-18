@@ -23,7 +23,6 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
-import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
@@ -104,6 +103,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -819,7 +819,7 @@ end A344001.P11416406892682710052
 /-!
 # A344004: Number of ordered subsequences of {1,...,n} containing at least three elements and such that the first differences contain only odd numbers.
 
-The programs for A344004, the canonical program `A344004.P10352822077855909537` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A344004 has offset 1).
+The programs for A344004, the canonical program `A344004.P10386530845747843030` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A344004 has offset 1).
 
 The definition of A344004 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -827,15 +827,27 @@ The definition of A344004 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A344004.P10352822077855909537
 
 `A000045(n+4)-(2*(n+1)*(n+5)+(-1)^(n+1)+15)/8`
-
-The canonical program, it is in `Seq.B001.C013`.
 -/
+
+namespace A344004.P10352822077855909537
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000045 (n + 4) : ℚ) - ((2 * (n + 1) * (n + 5) : ℤ) + (-1) ^ (n + 1) + 15 : ℚ) / 8
+
+end
+
+end A344004.P10352822077855909537
 
 namespace A344004
 
 /-- `A000045(n+4)-(2*(n+1)*(n+5)+(-1)^(n+1)+15)/8` -/
 def P10352822077855909537.Spec : Prop :=
   ∀ n, P10352822077855909537.a n = (A344004 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10352822077855909537.correct : P10352822077855909537.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A344004] [A344004.P10352822077855909537.a, A344004.P10386530845747843030.a] [A000045, A000045.P11838749114346432762.a]
 
 end A344004
 
@@ -1141,23 +1153,19 @@ end A344004
 /-! ## A344004.P10386530845747843030
 
 `a(n-2)+A000045(n+3)-(n+2)` with `a(0)=0, a(1)=0`
+
+The canonical program, it is in `Seq.B001.C013`.
 -/
-
-namespace A344004.P10386530845747843030
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [0, 0] fun n a =>
-  a (n - 2) + (A000045 (n + 3) - (n + 2 : ℤ))
-
-end
-
-end A344004.P10386530845747843030
 
 namespace A344004
 
 /-- `a(n-2)+A000045(n+3)-(n+2)` -/
 def P10386530845747843030.Spec : Prop :=
   ∀ n, P10386530845747843030.a n = A344004 (n + 1)
+
+theorem P10386530845747843030.correct : P10386530845747843030.Spec := by
+  intro n
+  simp only [A344004, Nat.add_sub_cancel]
 
 end A344004
 

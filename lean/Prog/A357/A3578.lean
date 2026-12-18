@@ -27,8 +27,8 @@ import Seq.B000.C035
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
+import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
@@ -46,6 +46,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C003
@@ -450,7 +451,7 @@ end A357810.P17940074513525703163
 /-!
 # A357812: Number of subsets of [n] in which exactly half of the elements are powers of 2.
 
-The programs for A357812, the canonical program `A357812.P13525390406441646513` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357812 has offset 0).
+The programs for A357812, the canonical program `A357812.P13525390406441646513` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357812 has offset 0).
 
 The definition of A357812 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -459,7 +460,7 @@ The definition of A357812 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `C(n, A029837(n+1))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357812
@@ -683,7 +684,7 @@ end A357813.P4489265088584524959
 /-!
 # A357814: Triangular array read by rows: T(n,k) is the quotient on division of Fib(n) by Fib(k) for 1 <= k <= n, where Fib(k) = A000045(k).
 
-The programs for A357814, the canonical program `A357814.P9348877783443171026` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357814 has offset 1).
+The programs for A357814, the canonical program `A357814.P9348877783443171026` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357814 has offset 1).
 
 The definition of A357814 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -692,7 +693,7 @@ The definition of A357814 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor(A000045(row(n)+1)/A000045(col(n)+1))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A357814

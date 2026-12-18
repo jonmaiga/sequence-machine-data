@@ -13,12 +13,14 @@ import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
+import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
@@ -33,6 +35,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
@@ -103,6 +106,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6825,6 +6829,10 @@ namespace A044951
 /-- `∑[runs[A301336(n)]]` -/
 def P14740657604010949218.Spec : Prop :=
   ∀ n, (P14740657604010949218.a n : ℤ) = A044951 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14740657604010949218.correct : P14740657604010949218.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A044951] [A044951.P14740657604010949218.f2, A044951.P14740657604010949218.f1, A044951.P14740657604010949218.a, A044951.P14342552118597486436.f2, A044951.P14342552118597486436.f1, A044951.P14342552118597486436.a] [A268289, A268289.P17910930367041413554.a, A301336, A301336.P12381687914768118623.a, A037861, A037861.P603769739827553154.a, A000120, A000120.P2816527436160941581.a, A023416, A023416.P8124303482289229133.a, A005187, A005187.P3874015513960485494.a, A070939, A070939.P14677302147902843740.a]
 
 end A044951
 

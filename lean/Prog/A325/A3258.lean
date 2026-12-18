@@ -26,11 +26,12 @@ import Seq.B000.C025
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
+import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
@@ -44,7 +45,6 @@ import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
-import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
@@ -103,6 +103,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5245,6 +5246,10 @@ namespace A325840
 def P2148941341721228077.Spec : Prop :=
   ∀ n, P2148941341721228077.a n = A325840 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2148941341721228077.correct : P2148941341721228077.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325840] [A325840.P2148941341721228077.a, A325840.P1074566428874449817.a] [A325664, A325664.P11682768259019606822.f1, A325664.P11682768259019606822.a, A325665, A325665.P14972648515377972069.a, A325674, A325674.P17649311668160666877.f1, A325674.P17649311668160666877.a, A325675, A325675.P13930413776080203791.a, A001951, A001951.P3206377842744091648.a, A033999, A033999.P17703899380244199787.a, A276858, A276858.P4876479302285241086.f1, A276858.P4876479302285241086.a, A000196, A000196.P15434771586934192083.a, A195177, A195177.P651983526202513123.a]
+
 end A325840
 
 /-! ## A325840.P4626886950506872810
@@ -5382,7 +5387,7 @@ end A325841
 /-!
 # A325842: First term of n-th difference sequence of (round(k*sqrt(5))), k >= 0.
 
-The programs for A325842, the canonical program `A325842.P8353042505785645263` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325842 has offset 1).
+The programs for A325842, the canonical program `A325842.P8353042505785645263` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325842 has offset 1).
 
 The definition of A325842 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5391,7 +5396,7 @@ The definition of A325842 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*A214861(#+1)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325842
@@ -5431,7 +5436,7 @@ end A325842
 /-!
 # A325843: First term of n-th difference sequence of (round(k*sqrt(6))), k >= 0.
 
-The programs for A325843, the canonical program `A325843.P17664925815449778049` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325843 has offset 1).
+The programs for A325843, the canonical program `A325843.P17664925815449778049` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A325843 has offset 1).
 
 The definition of A325843 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 200 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5440,7 +5445,7 @@ The definition of A325843 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n+1, (-1)^(n+1-#)*C(n+1, #)*A022849(#)]`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A325843
@@ -5853,6 +5858,10 @@ namespace A325845
 /-- `A000035(n+1)-A000035(n)+A325736(n+1)+A325735(n+1)` -/
 def P585353159044362745.Spec : Prop :=
   ∀ n, P585353159044362745.a n = A325845 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P585353159044362745.correct : P585353159044362745.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A325845] [A325845.P585353159044362745.a, A325845.P3709242830473062068.a] [A000035, A000035.P2023072528413494694.a, A325734, A325734.P3067547037199599621.f1, A325734.P3067547037199599621.a, A325735, A325735.P5522167531649896352.a, A325736, A325736.P9446005474037578402.f1, A325736.P9446005474037578402.a, A010673, A010673.P315411129155871031.a, A276859, A276859.P16064687056217830407.a, A276860, A276860.P15539453745138386374.a, A022843, A022843.P5357273111751487291.a, A276853, A276853.P13809500962673387750.a]
 
 end A325845
 

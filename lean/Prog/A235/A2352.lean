@@ -15,7 +15,6 @@ import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
-import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -34,7 +33,7 @@ import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
-import Seq.B000.C047
+import Seq.B000.C046
 import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
@@ -87,6 +86,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -899,7 +899,7 @@ end A235215.P5591191517055983248
 /-!
 # A235216: Number of (n+1) X (1+1) 0..2 arrays with 2 X 2 edge jumps all no more than +1 in one of the clockwise or counterclockwise directions or both.
 
-The programs for A235216, the canonical program `A235216.P11988694124005069464` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235216 has offset 1).
+The programs for A235216, the canonical program `A235216.P11988694124005069464` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235216 has offset 1).
 
 The definition of A235216 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 116 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -908,7 +908,7 @@ The definition of A235216 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((59+73x-56x^2-18x^3)/(1-6x-9x^2+6x^3+2x^4))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235216
@@ -6229,7 +6229,7 @@ end A235266.P7960117969622567370
 /-!
 # A235269: a(n) = floor(s*t/(s+t)), where s(n) are the squares, t(n) the triangular numbers.
 
-The programs for A235269, the canonical program `A235269.P6337577745942419446` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235269 has offset 1).
+The programs for A235269, the canonical program `A235269.P6337577745942419446` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235269 has offset 1).
 
 The definition of A235269 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6238,7 +6238,7 @@ The definition of A235269 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor((9*(n+1)²+6*(n+1)-2)/27)`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235269
@@ -6566,7 +6566,7 @@ end A235270.P2479622094621030632
 /-!
 # A235271: Number of (n+1) X (1+1) 0..4 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 5 (constant-stress 1 X 1 tilings).
 
-The programs for A235271, the canonical program `A235271.P1580980051207819105` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235271 has offset 1).
+The programs for A235271, the canonical program `A235271.P1580980051207819105` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235271 has offset 1).
 
 The definition of A235271 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 253 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6575,7 +6575,7 @@ The definition of A235271 is `conjectured`: the Lean definition is a formula tha
 
 `10*a(n-2)-24*a(n-4)` with `a(0)=40, a(1)=100, a(2)=208, a(3)=520`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235271
@@ -7173,6 +7173,10 @@ namespace A235282
 def P4902377996950515442.Spec : Prop :=
   ∀ n, P4902377996950515442.a n = A235282 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4902377996950515442.correct : P4902377996950515442.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A235282] [A235282.P4902377996950515442.a, A235282.P12075057285622094097.a] [A029744, A029744.P1115822501332250061.a, A038754, A038754.P7116722868587840909.a]
+
 end A235282
 
 /-! ## A235282.P11017599392599050059
@@ -7196,6 +7200,10 @@ namespace A235282
 def P11017599392599050059.Spec : Prop :=
   ∀ n, P11017599392599050059.a n = A235282 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11017599392599050059.correct : P11017599392599050059.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A235282] [A235282.P11017599392599050059.a, A235282.P12075057285622094097.a] [A029744, A029744.P1115822501332250061.a, A038754, A038754.P7116722868587840909.a]
+
 end A235282
 
 /-! ## A235282.P16295932750633380569
@@ -7218,6 +7226,10 @@ namespace A235282
 /-- `A153339(n+4)+A000079(n+3)` -/
 def P16295932750633380569.Spec : Prop :=
   ∀ n, P16295932750633380569.a n = A235282 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16295932750633380569.correct : P16295932750633380569.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A235282] [A235282.P16295932750633380569.a, A235282.P12075057285622094097.a] [A000079, A000079.P10855139691139572931.a, A029744, A029744.P1115822501332250061.a, A038754, A038754.P7116722868587840909.a, A153339, A153339.P7783239639608075471.a]
 
 end A235282
 
@@ -7261,6 +7273,10 @@ namespace A235282
 def P122581726057714483.Spec : Prop :=
   ∀ n, P122581726057714483.a n = A235282 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P122581726057714483.correct : P122581726057714483.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A235282] [A235282.P122581726057714483.a, A235282.P12075057285622094097.a] [A000079, A000079.P10855139691139572931.a, A029744, A029744.P1115822501332250061.a, A038754, A038754.P7116722868587840909.a]
+
 end A235282
 
 /-! ## A235282.P122035493317688970
@@ -7283,6 +7299,10 @@ namespace A235282
 /-- `A182751(n+2)+A182751(n+4)+A000079(n+3)` -/
 def P122035493317688970.Spec : Prop :=
   ∀ n, P122035493317688970.a n = A235282 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P122035493317688970.correct : P122035493317688970.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A235282] [A235282.P122035493317688970.a, A235282.P12075057285622094097.a] [A000079, A000079.P10855139691139572931.a, A029744, A029744.P1115822501332250061.a, A038754, A038754.P7116722868587840909.a, A182751, A182751.P12947367879903260152.a]
 
 end A235282
 
@@ -7330,6 +7350,10 @@ namespace A235282
 def P7101811071816792856.Spec : Prop :=
   ∀ n, P7101811071816792856.a n = A235282 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P7101811071816792856.correct : P7101811071816792856.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A235282] [A235282.P7101811071816792856.a, A235282.P12075057285622094097.a] [A000079, A000079.P10855139691139572931.a, A029744, A029744.P1115822501332250061.a, A038754, A038754.P7116722868587840909.a, A060647, A060647.P3350534032327216351.a]
+
 end A235282
 
 /-! ## A235282.P6858520137000190157
@@ -7358,7 +7382,7 @@ end A235282
 /-!
 # A235283: Number of (n+1) X (2+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 4 (constant-stress 1 X 1 tilings).
 
-The programs for A235283, the canonical program `A235283.P13491122564006078046` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235283 has offset 1).
+The programs for A235283, the canonical program `A235283.P13491122564006078046` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235283 has offset 1).
 
 The definition of A235283 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 328 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7367,7 +7391,7 @@ The definition of A235283 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((40-52x-220x^2+272x^3+288x^4-336x^5)/(1-3x-3x^2+15x^3-4x^4-18x^5+12x^6))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235283
@@ -7736,7 +7760,7 @@ end A235290.P9033642803876097701
 /-!
 # A235291: Number of (n+1) X (1+1) 0..3 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 3 (constant-stress 1 X 1 tilings).
 
-The programs for A235291, the canonical program `A235291.P14290486763489408850` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235291 has offset 1).
+The programs for A235291, the canonical program `A235291.P14290486763489408850` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235291 has offset 1).
 
 The definition of A235291 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 219 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7745,7 +7769,7 @@ The definition of A235291 is `conjectured`: the Lean definition is a formula tha
 
 `14*a(n-2)-48*a(n-4)` with `a(0)=40, a(1)=108, a(2)=272, a(3)=744`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235291

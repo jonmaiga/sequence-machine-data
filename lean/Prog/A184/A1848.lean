@@ -21,7 +21,7 @@ import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
-import Seq.B000.C022
+import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
@@ -54,6 +54,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -106,6 +107,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -13098,6 +13101,10 @@ namespace A184882
 def P14419535376389116418.Spec : Prop :=
   ∀ n, P14419535376389116418.a n = A184882 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P14419535376389116418.correct : P14419535376389116418.Spec := by
+  sequence_tactic Tactics.keepers_merged [A184882] [A184882.P14419535376389116418.f1, A184882.P14419535376389116418.a, A184882.P3234641631961328159.a] []
+
 end A184882
 
 /-! ## A184882.P5557442829275919804
@@ -13123,6 +13130,10 @@ namespace A184882
 /-- `∑[ogf((1-10x+x^2)/(1-2x+x^2))]` -/
 def P5557442829275919804.Spec : Prop :=
   ∀ n, P5557442829275919804.a n = A184882 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5557442829275919804.correct : P5557442829275919804.Spec := by
+  sequence_tactic Tactics.keepers_merged [A184882] [A184882.P5557442829275919804.f1, A184882.P5557442829275919804.a, A184882.P3234641631961328159.a] []
 
 end A184882
 
@@ -13360,6 +13371,10 @@ namespace A184882
 /-- `∑[4-A281813(n)]` -/
 def P8282812458764109222.Spec : Prop :=
   ∀ n, P8282812458764109222.a n = A184882 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P8282812458764109222.correct : P8282812458764109222.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A184882] [A184882.P8282812458764109222.f1, A184882.P8282812458764109222.a, A184882.P3234641631961328159.a] [A281813, A281813.P11148302781538210946.a]
 
 end A184882
 

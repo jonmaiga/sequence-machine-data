@@ -25,9 +25,9 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
@@ -51,6 +51,7 @@ import Seq.B001.C009
 import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
+import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -103,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -559,6 +561,10 @@ namespace A323901
 /-- `A331749(n)+A295515(2*n+1)` -/
 def P3624731203259133014.Spec : Prop :=
   ∀ n, P3624731203259133014.a n = A323901 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3624731203259133014.correct : P3624731203259133014.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323901] [A323901.P3624731203259133014.a, A323901.P12439125084005686553.a] [A002487, A002487.P14011177000981426228.a, A163511, A163511.P5635496813650871695.a, A295515, A295515.P11785583445350184235.a, A331749, A331749.P3262571390583388432.a, A145342, A145342.P11180459690303212781.a, A253563, A253563.P8520361847049590329.a, A003557, A003557.P6364735403900941810.a, A057335, A057335.P1378643245781663048.a, A145341, A145341.P17834554394848515737.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000120, A000120.P2816527436160941581.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A030101, A030101.P16184294017372777612.a]
 
 end A323901
 
@@ -1530,7 +1536,7 @@ end A323907
 /-!
 # A323908: Reversing binary representation of A004718, Per Nørgård's "infinity sequence".
 
-The programs for A323908, the canonical program `A323908.P4867872489218427352` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323908 has offset 0).
+The programs for A323908, the canonical program `A323908.P4867872489218427352` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323908 has offset 0).
 
 The definition of A323908 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5001 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1562,7 +1568,7 @@ end A323908
 
 `xor(2*A004718(2*n), A004718(2*n))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A323908
@@ -4720,6 +4726,10 @@ namespace A323936
 def P17645866644051884081.Spec : Prop :=
   ∀ n, P17645866644051884081.a n = A323936 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17645866644051884081.correct : P17645866644051884081.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323936] [A323936.P17645866644051884081.a, A323936.P11777817486946171275.a] [A084861, A084861.P1174036714811825226.a, A122742, A122742.P18050239888988560079.a]
+
 end A323936
 
 /-! ## A323936.P10528485154972873278
@@ -5326,7 +5336,7 @@ end A323951
 /-!
 # A323952: Regular triangle read by rows where if k > 1 then T(n, k) is the number of connected subgraphs of an n-cycle with any number of vertices other than 2 through k - 1, n >= 1, 1 <= k <= n - 1. Otherwise T(n, 1) = n.
 
-The programs for A323952, the canonical program `A323952.P1977647580741173646` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323952 has offset 1).
+The programs for A323952, the canonical program `A323952.P1977647580741173646` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323952 has offset 1).
 
 The definition of A323952 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1275 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5384,7 +5394,7 @@ end A323952
 
 `A130296(n+1)+A095834(A028310(n))`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A323952
@@ -5679,6 +5689,10 @@ namespace A323956
 /-- `A095834(1+n)+1` -/
 def P14202704122055690796.Spec : Prop :=
   ∀ n, P14202704122055690796.a n = A323956 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P14202704122055690796.correct : P14202704122055690796.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A323956] [A323956.P14202704122055690796.a, A323956.P11197926771404492179.a] [A095834, A095834.P817103610530576889.a]
 
 end A323956
 
@@ -7689,7 +7703,7 @@ end A323988
 /-!
 # A323989: Partial alternating sums modulo 3 of the Kolakoski sequence A000002.
 
-The programs for A323989, the canonical program `A323989.P17465591494244090833` is in `Seq.B001.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323989 has offset 1).
+The programs for A323989, the canonical program `A323989.P17465591494244090833` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A323989 has offset 1).
 
 The definition of A323989 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 106 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -7995,7 +8009,7 @@ end A323989
 
 `∑[A000079(n+1-A156253(n+1))]%3`
 
-The canonical program, it is in `Seq.B001.C012`.
+The canonical program, it is in `Seq.B001.C013`.
 -/
 
 namespace A323989

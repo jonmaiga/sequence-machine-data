@@ -18,7 +18,6 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C020
 import Seq.B000.C021
-import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C026
 import Seq.B000.C027
@@ -50,7 +49,6 @@ import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
 import Seq.B002.C008
-import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C003
 import Seq.B003.C004
@@ -5389,7 +5387,7 @@ end A252751
 /-!
 # A252752: Inverse permutation to sequence A246278 when it is considered as a permutation of natural numbers (with assumption that a(1) = 1).
 
-The programs for A252752, the canonical program `A252752.P263782589436442659` is in `Seq.B010.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252752 has offset 1).
+The programs for A252752, the canonical program `A252752.P263782589436442659` is in `Seq.B009.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252752 has offset 1).
 
 The definition of A252752 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5398,7 +5396,7 @@ The definition of A252752 is `conjectured`: the Lean definition is a formula tha
 
 `A246276(A028310(n))+A057427(n)`
 
-The canonical program, it is in `Seq.B010.C000`.
+The canonical program, it is in `Seq.B009.C000`.
 -/
 
 namespace A252752
@@ -6143,7 +6141,7 @@ end A252758.P5341695145600239165
 /-!
 # A252759: Manhattan distance of n in array A246278 from the top left corner: a(1) = 0; for n>1: a(n) = A055396(n) + A246277(n) - 1.
 
-The programs for A252759, the canonical program `A252759.P8909959225924921105` is in `Seq.B008.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252759 has offset 1).
+The programs for A252759, the canonical program `A252759.P8909959225924921105` is in `Seq.B007.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A252759 has offset 1).
 
 The definition of A252759 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -6152,7 +6150,7 @@ The definition of A252759 is `conjectured`: the Lean definition is a formula tha
 
 `A055396(n+1)+(A246277(n+1)+n)%(n+1)`
 
-The canonical program, it is in `Seq.B008.C000`.
+The canonical program, it is in `Seq.B007.C000`.
 -/
 
 namespace A252759

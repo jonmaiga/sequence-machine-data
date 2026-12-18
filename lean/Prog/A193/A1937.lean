@@ -22,10 +22,11 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
-import Seq.B000.C027
+import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C037
@@ -90,6 +91,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -206,7 +209,7 @@ end A193702.P9800104407569930364
 /-!
 # A193703: Number of arrays of -1..1 integers x(1..n) with every x(i) in a subsequence of length 1, 2, 3 or 4 with sum zero.
 
-The programs for A193703, the canonical program `A193703.P12265291394221060254` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193703 has offset 1).
+The programs for A193703, the canonical program `A193703.P12265291394221060254` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193703 has offset 1).
 
 The definition of A193703 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 237 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -215,7 +218,7 @@ The definition of A193703 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+x+2x^2+4x^3+5x^4+7x^5+4x^6)/(1-2x-x^2-2x^3+x^4-3x^6-4x^7))`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193703
@@ -1286,7 +1289,7 @@ end A193715
 /-!
 # A193722: Triangular array: the fusion of (x+1)^n and (x+2)^n; see Comments for the definition of fusion.
 
-The programs for A193722, the canonical program `A193722.P17641466338086153155` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193722 has offset 0).
+The programs for A193722, the canonical program `A193722.P17641466338086153155` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193722 has offset 0).
 
 The definition of A193722 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1295,7 +1298,7 @@ The definition of A193722 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k-1)+T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193722
@@ -1462,7 +1465,7 @@ end A193722
 /-!
 # A193723: Mirror of the fusion triangle A193722.
 
-The programs for A193723, the canonical program `A193723.P9321591250898106811` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193723 has offset 0).
+The programs for A193723, the canonical program `A193723.P9321591250898106811` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193723 has offset 0).
 
 The definition of A193723 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1471,7 +1474,7 @@ The definition of A193723 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193723
@@ -1614,7 +1617,7 @@ end A193723
 /-!
 # A193724: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x)=(x+2)^n and q(n,x)=(x+1)^n.
 
-The programs for A193724, the canonical program `A193724.P4273244623331356182` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193724 has offset 0).
+The programs for A193724, the canonical program `A193724.P4273244623331356182` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193724 has offset 0).
 
 The definition of A193724 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1623,7 +1626,7 @@ The definition of A193724 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k-1)+2*T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193724
@@ -1740,7 +1743,7 @@ end A193724
 /-!
 # A193725: Mirror of the triangle A193724.
 
-The programs for A193725, the canonical program `A193725.P16993124865302032133` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193725 has offset 0).
+The programs for A193725, the canonical program `A193725.P16993124865302032133` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193725 has offset 0).
 
 The definition of A193725 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1749,7 +1752,7 @@ The definition of A193725 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193725
@@ -1997,7 +2000,7 @@ end A193725
 /-!
 # A193726: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x)=(x+2)^n and q(n,x)=(x+2)^n.
 
-The programs for A193726, the canonical program `A193726.P16722150253372667413` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193726 has offset 0).
+The programs for A193726, the canonical program `A193726.P16722150253372667413` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193726 has offset 0).
 
 The definition of A193726 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2006,7 +2009,7 @@ The definition of A193726 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `5*T(n-1,k-1)+2*T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193726
@@ -2047,7 +2050,7 @@ end A193726
 /-!
 # A193727: Mirror of the triangle A193726.
 
-The programs for A193727, the canonical program `A193727.P13646280353157627052` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193727 has offset 0).
+The programs for A193727, the canonical program `A193727.P13646280353157627052` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193727 has offset 0).
 
 The definition of A193727 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2056,7 +2059,7 @@ The definition of A193727 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k-1)+5*T(n-1,k)` with `a(0)=1, a(1)=2, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193727
@@ -2097,7 +2100,7 @@ end A193727
 /-!
 # A193728: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x) = (x+2)^n and q(n,x) = (2*x+1)^n.
 
-The programs for A193728, the canonical program `A193728.P10760343288366630317` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193728 has offset 0).
+The programs for A193728, the canonical program `A193728.P10760343288366630317` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193728 has offset 0).
 
 The definition of A193728 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2106,7 +2109,7 @@ The definition of A193728 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1, a(1)=2, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193728
@@ -2308,7 +2311,7 @@ end A193728
 /-!
 # A193729: Mirror of the triangle A193728.
 
-The programs for A193729, the canonical program `A193729.P10474708994189197345` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193729 has offset 0).
+The programs for A193729, the canonical program `A193729.P10474708994189197345` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193729 has offset 0).
 
 The definition of A193729 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2317,7 +2320,7 @@ The definition of A193729 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `4*T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193729
@@ -2496,7 +2499,7 @@ end A193729
 /-!
 # A193730: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x) = (2x+1)^n and q(n,x) = (2x+1)^n.
 
-The programs for A193730, the canonical program `A193730.P18101665117064784670` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193730 has offset 0).
+The programs for A193730, the canonical program `A193730.P18101665117064784670` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193730 has offset 0).
 
 The definition of A193730 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2505,7 +2508,7 @@ The definition of A193730 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k-1)+2*T(n-1,k)` with `a(0)=1, a(1)=2, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193730
@@ -2760,7 +2763,7 @@ end A193730
 /-!
 # A193731: Mirror of the triangle A193730.
 
-The programs for A193731, the canonical program `A193731.P14502063409570705098` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193731 has offset 0).
+The programs for A193731, the canonical program `A193731.P14502063409570705098` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193731 has offset 0).
 
 The definition of A193731 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2769,7 +2772,7 @@ The definition of A193731 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k-1)+3*T(n-1,k)` with `a(0)=1, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193731
@@ -3390,7 +3393,7 @@ end A193732
 /-!
 # A193734: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x)=(2x+1)^n and q(n,x)=(x+2)^n.
 
-The programs for A193734, the canonical program `A193734.P9600871570133858842` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193734 has offset 0).
+The programs for A193734, the canonical program `A193734.P9600871570133858842` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193734 has offset 0).
 
 The definition of A193734 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3399,7 +3402,7 @@ The definition of A193734 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `4*T(n-1,k-1)+T(n-1,k)` with `a(0)=1, a(1)=1, a(2)=2`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193734
@@ -3647,7 +3650,7 @@ end A193734
 /-!
 # A193735: Mirror of the triangle A193734.
 
-The programs for A193735, the canonical program `A193735.P14890065270986245984` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193735 has offset 0).
+The programs for A193735, the canonical program `A193735.P14890065270986245984` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193735 has offset 0).
 
 The definition of A193735 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3656,7 +3659,7 @@ The definition of A193735 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k-1)+4*T(n-1,k)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193735
@@ -3904,7 +3907,7 @@ end A193735
 /-!
 # A193736: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x) = (n+1)-st Fibonacci polynomial and q(n,x) = (x+1)^n.
 
-The programs for A193736, the canonical program `A193736.P6184378175373610872` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193736 has offset 0).
+The programs for A193736, the canonical program `A193736.P6184378175373610872` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193736 has offset 0).
 
 The definition of A193736 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3913,7 +3916,7 @@ The definition of A193736 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1, a(4)=2, a(5)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193736
@@ -4053,7 +4056,7 @@ end A193736
 /-!
 # A193737: Mirror of the triangle A193736.
 
-The programs for A193737, the canonical program `A193737.P8250066242998762577` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193737 has offset 0).
+The programs for A193737, the canonical program `A193737.P8250066242998762577` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193737 has offset 0).
 
 The definition of A193737 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4062,7 +4065,7 @@ The definition of A193737 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(n-2,k)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193737
@@ -4287,7 +4290,7 @@ end A193737
 /-!
 # A193738: Triangular array: the fusion of polynomial sequences P and Q given by p(n,x)=q(n,x)=x^n+x^(n-1)+...+x+1.
 
-The programs for A193738, the canonical program `A193738.P13649006134602916258` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193738 has offset 0).
+The programs for A193738, the canonical program `A193738.P13649006134602916258` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193738 has offset 0).
 
 The definition of A193738 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4296,7 +4299,7 @@ The definition of A193738 is `conjectured`: the Lean definition is a formula tha
 
 `1+T(n-1,k-1)` with `a(0)=1, a(1)=1, a(2)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193738
@@ -4785,7 +4788,7 @@ end A193738
 /-!
 # A193739: Mirror of the triangle A193738.
 
-The programs for A193739, the canonical program `A193739.P9019614009349243777` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193739 has offset 0).
+The programs for A193739, the canonical program `A193739.P9019614009349243777` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193739 has offset 0).
 
 The definition of A193739 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4794,7 +4797,7 @@ The definition of A193739 is `conjectured`: the Lean definition is a formula tha
 
 `1+T(n-1,k)` with `a(0)=1, a(1)=1`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193739
@@ -5343,7 +5346,7 @@ end A193741.P6422210075074438533
 /-!
 # A193744: Partial sum of Perrin numbers.
 
-The programs for A193744, the canonical program `A193744.P12295441859421964604` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193744 has offset 0).
+The programs for A193744, the canonical program `A193744.P12295441859421964604` is in `Seq.B000.C032`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A193744 has offset 0).
 
 The definition of A193744 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5405,7 +5408,7 @@ end A193744
 
 `a(n-1)+a(n-2)-a(n-4)` with `a(0)=3, a(1)=3, a(2)=5, a(3)=8`
 
-The canonical program, it is in `Seq.B000.C033`.
+The canonical program, it is in `Seq.B000.C032`.
 -/
 
 namespace A193744
@@ -5444,6 +5447,10 @@ namespace A193744
 def P9110931836521871836.Spec : Prop :=
   ∀ n, P9110931836521871836.a n = A193744 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P9110931836521871836.correct : P9110931836521871836.Spec := by
+  sequence_tactic Tactics.keepers_merged [A193744] [A193744.P9110931836521871836.f1, A193744.P9110931836521871836.a, A193744.P12295441859421964604.a] []
+
 end A193744
 
 /-! ## A193744.P14592939420337048958
@@ -5470,6 +5477,10 @@ namespace A193744
 def P14592939420337048958.Spec : Prop :=
   ∀ n, (P14592939420337048958.a n : ℤ) = A193744 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P14592939420337048958.correct : P14592939420337048958.Spec := by
+  sequence_tactic Tactics.keepers_merged [A193744] [A193744.P14592939420337048958.f1, A193744.P14592939420337048958.a, A193744.P12295441859421964604.a] []
+
 end A193744
 
 /-! ## A193744.P5929957179054875872
@@ -5492,6 +5503,10 @@ namespace A193744
 /-- `2+a(n-2)+a(n-3)` -/
 def P5929957179054875872.Spec : Prop :=
   ∀ n, (P5929957179054875872.a n : ℤ) = A193744 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5929957179054875872.correct : P5929957179054875872.Spec := by
+  sequence_tactic Tactics.keepers_merged [A193744] [A193744.P5929957179054875872.a, A193744.P12295441859421964604.a] []
 
 end A193744
 
@@ -5519,6 +5534,10 @@ namespace A193744
 def P4414531781804713167.Spec : Prop :=
   ∀ n, P4414531781804713167.a n = A193744 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P4414531781804713167.correct : P4414531781804713167.Spec := by
+  sequence_tactic Tactics.keepers_merged [A193744] [A193744.P4414531781804713167.f1, A193744.P4414531781804713167.a, A193744.P12295441859421964604.a] []
+
 end A193744
 
 /-! ## A193744.P1280830529702068566
@@ -5545,6 +5564,10 @@ namespace A193744
 def P1280830529702068566.Spec : Prop :=
   ∀ n, P1280830529702068566.a n = A193744 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1280830529702068566.correct : P1280830529702068566.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A193744] [A193744.P1280830529702068566.f1, A193744.P1280830529702068566.a, A193744.P12295441859421964604.a] [A001608, A001608.P2790496269249641655.a]
+
 end A193744
 
 /-! ## A193744.P16579643820747919547
@@ -5567,6 +5590,10 @@ namespace A193744
 /-- `A001608(n+5)-2` -/
 def P16579643820747919547.Spec : Prop :=
   ∀ n, P16579643820747919547.a n = A193744 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16579643820747919547.correct : P16579643820747919547.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A193744] [A193744.P16579643820747919547.a, A193744.P12295441859421964604.a] [A001608, A001608.P2790496269249641655.a]
 
 end A193744
 
@@ -5591,6 +5618,10 @@ namespace A193744
 def P6684680045871829871.Spec : Prop :=
   ∀ n, P6684680045871829871.a n = A193744 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6684680045871829871.correct : P6684680045871829871.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A193744] [A193744.P6684680045871829871.a, A193744.P12295441859421964604.a] [A290612, A290612.P15556737993705798272.a]
+
 end A193744
 
 /-! ## A193744.P6332082633242337266
@@ -5613,6 +5644,10 @@ namespace A193744
 /-- `A054405(n+1)+A000931(n)` -/
 def P6332082633242337266.Spec : Prop :=
   ∀ n, P6332082633242337266.a n = A193744 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6332082633242337266.correct : P6332082633242337266.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A193744] [A193744.P6332082633242337266.a, A193744.P12295441859421964604.a] [A000931, A000931.P8773435820604439870.a, A054405, A054405.P17452862411664086916.a]
 
 end A193744
 
@@ -5637,6 +5672,10 @@ namespace A193744
 def P17044013471038448058.Spec : Prop :=
   ∀ n, P17044013471038448058.a n = A193744 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17044013471038448058.correct : P17044013471038448058.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A193744] [A193744.P17044013471038448058.a, A193744.P12295441859421964604.a] [A054405, A054405.P17452862411664086916.a, A078027, A078027.P18304454840992456444.a]
+
 end A193744
 
 /-! ## A193744.P15791124845219362113
@@ -5660,6 +5699,10 @@ namespace A193744
 def P15791124845219362113.Spec : Prop :=
   ∀ n, P15791124845219362113.a n = A193744 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15791124845219362113.correct : P15791124845219362113.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A193744] [A193744.P15791124845219362113.a, A193744.P12295441859421964604.a] [A000931, A000931.P8773435820604439870.a, A168637, A168637.P16284751033868336252.a]
+
 end A193744
 
 /-! ## A193744.P9678436573524474309
@@ -5682,6 +5725,10 @@ namespace A193744
 /-- `A023434(n+1)+A134816(n+1)+A023434(n+1)` -/
 def P9678436573524474309.Spec : Prop :=
   ∀ n, P9678436573524474309.a n = A193744 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P9678436573524474309.correct : P9678436573524474309.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A193744] [A193744.P9678436573524474309.a, A193744.P12295441859421964604.a] [A023434, A023434.P18426791889283594592.a, A134816, A134816.P8825365697420007670.a]
 
 end A193744
 
@@ -7500,6 +7547,10 @@ namespace A193771
 def P6090939835043672088.Spec : Prop :=
   ∀ n, P6090939835043672088.a n = A193771 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6090939835043672088.correct : P6090939835043672088.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A193771] [A193771.P6090939835043672088.a, A193771.P17113379205466901926.a] [A023434, A023434.P18426791889283594592.a]
+
 end A193771
 
 /-! ## A193771.P9690510309662424038
@@ -7981,6 +8032,10 @@ namespace A193773
 /-- `ceil(A099774(n+1)/2)` -/
 def P5323527971537187247.Spec : Prop :=
   ∀ n, P5323527971537187247.a n = A193773 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5323527971537187247.correct : P5323527971537187247.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A193773] [A193773.P5323527971537187247.a, A193773.P5335748704601439126.a] [A000005, A000005.P16091521709108585461.a, A099774, A099774.P6953595514890795505.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A193773
 

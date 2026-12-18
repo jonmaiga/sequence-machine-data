@@ -14,6 +14,7 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C031
+import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C040
@@ -23,9 +24,10 @@ import Seq.B000.C045
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
+import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C004
-import Seq.B001.C005
+import Seq.B001.C006
 import Seq.B001.C013
 import Seq.B002.C000
 import Seq.B003.C000
@@ -56,6 +58,8 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
+import Tactics.keepers_merged
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -725,6 +729,10 @@ namespace A184218
 def P2610244233758410473.Spec : Prop :=
   ∀ n, (P2610244233758410473.a n : ℤ) = A184218 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P2610244233758410473.correct : P2610244233758410473.Spec := by
+  sequence_tactic Tactics.keepers_merged [A184218] [A184218.P2610244233758410473.a, A184218.P10879986465669603609.a] []
+
 end A184218
 
 /-! ## A184218.P1568530265565106332
@@ -870,6 +878,10 @@ namespace A184218
 def P15674819056092942932.Spec : Prop :=
   ∀ n, P15674819056092942932.a n = A184218 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15674819056092942932.correct : P15674819056092942932.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A184218] [A184218.P15674819056092942932.f1, A184218.P15674819056092942932.a, A184218.P10879986465669603609.a] [A130543, A130543.P6521367802147579919.a]
+
 end A184218
 
 /-! ## A184218.P18254381927997701610
@@ -918,6 +930,10 @@ namespace A184218
 /-- `A130543(n)*A212342(n)` -/
 def P17986206533419164822.Spec : Prop :=
   ∀ n, P17986206533419164822.a n = A184218 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17986206533419164822.correct : P17986206533419164822.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A184218] [A184218.P17986206533419164822.a, A184218.P10879986465669603609.a] [A130543, A130543.P6521367802147579919.a, A212342, A212342.P14933831444903639263.a]
 
 end A184218
 

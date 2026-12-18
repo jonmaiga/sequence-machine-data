@@ -4128,3 +4128,5 @@ Tactics/unfold_omega.tactic	jonmaiga	54817785		2026-12-14
 Tactics/unfold_references.tactic	jonmaiga	54817785		2026-12-14	
 Tactics/unfold_ring.tactic	jonmaiga	54817785		2026-12-14	
 Tactics/unfold_simp.tactic	jonmaiga	54817785		2026-12-14	
+Tactics/keepers_merged.tactic	McCune1	35783409	25	2026-12-17	
+Tactics/keepers_merged_references.tactic	McCune1	35783409	25	2026-12-17	

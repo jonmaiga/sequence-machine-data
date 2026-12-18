@@ -13,7 +13,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C020
-import Seq.B000.C029
+import Seq.B000.C028
 import Seq.B000.C035
 import Seq.B000.C041
 import Seq.B001.C000
@@ -41,6 +41,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -629,6 +630,10 @@ namespace A041924
 def P5180983486033598126.Spec : Prop :=
   ∀ n, P5180983486033598126.a n = A041924 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5180983486033598126.correct : P5180983486033598126.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A041924] [A041924.P5180983486033598126.a, A041924.P3482193164427378553.a] [A041925, A041925.P15583635226805764172.a]
+
 end A041924
 
 /-!
@@ -828,6 +833,10 @@ namespace A041926
 def P13229049253762124469.Spec : Prop :=
   ∀ n, P13229049253762124469.a n = A041926 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13229049253762124469.correct : P13229049253762124469.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A041926] [A041926.P13229049253762124469.a, A041926.P18378061131540132933.a] [A041092, A041092.P609023304953382211.a]
+
 end A041926
 
 /-! ## A041926.P831393259043464438
@@ -962,6 +971,10 @@ namespace A041927
 /-- `A041093(3*n+2)/3` -/
 def P16031361698726470050.Spec : Prop :=
   ∀ n, P16031361698726470050.a n = (A041927 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16031361698726470050.correct : P16031361698726470050.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A041927] [A041927.P16031361698726470050.a, A041927.P8228691205783633000.a] [A041093, A041093.P613047313186584759.a]
 
 end A041927
 
@@ -1130,6 +1143,10 @@ namespace A041930
 /-- `(3-A000034(n))*A041220(n)` -/
 def P641523812375436252.Spec : Prop :=
   ∀ n, P641523812375436252.a n = A041930 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P641523812375436252.correct : P641523812375436252.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A041930] [A041930.P641523812375436252.a, A041930.P16156986222730919826.a] [A000034, A000034.P10773112074177680709.a, A041220, A041220.P11159118918413616512.a]
 
 end A041930
 

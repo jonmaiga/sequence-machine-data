@@ -26,7 +26,6 @@ import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C035
@@ -36,7 +35,6 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -102,6 +100,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1129,7 +1128,7 @@ end A272416.P9258809423473630134
 /-!
 # A272417: Number of active (ON, black) cells at stage 2^n-1 of the two-dimensional cellular automaton defined by "Rule 469", based on the 5-celled von Neumann neighborhood.
 
-The programs for A272417, the canonical program `A272417.P15488189795061203812` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A272417 has offset 0).
+The programs for A272417, the canonical program `A272417.P15488189795061203812` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A272417 has offset 0).
 
 The definition of A272417 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1161,7 +1160,7 @@ end A272417
 
 `4/3-2^(2+n)+11*4^n/3`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A272417
@@ -4587,7 +4586,7 @@ end A272458.P2626140557805758759
 /-!
 # A272459: The total number of different isosceles trapezoids, excluding squares, that can be drawn on an n X n square grid where the corners of each individual trapezoid lie on a lattice point.
 
-The programs for A272459, the canonical program `A272459.P12152592022395120154` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A272459 has offset 1).
+The programs for A272459, the canonical program `A272459.P12152592022395120154` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A272459 has offset 1).
 
 The definition of A272459 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4596,7 +4595,7 @@ The definition of A272459 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x+5x^2+3x^3+x^4)/(1-2x-x^2+4x^3-x^4-2x^5+x^6))`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A272459
@@ -4778,6 +4777,10 @@ namespace A272459
 def P10864310502257067384.Spec : Prop :=
   ∀ n, P10864310502257067384.a n = A272459 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10864310502257067384.correct : P10864310502257067384.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A272459] [A272459.P10864310502257067384.a, A272459.P12152592022395120154.a] [A212692, A212692.P360741472597932802.a]
+
 end A272459
 
 /-! ## A272459.P9391571563400841864
@@ -4878,6 +4881,10 @@ namespace A272459
 /-- `A011934(n)-A006584(n)` -/
 def P1339314499526654287.Spec : Prop :=
   ∀ n, P1339314499526654287.a n = A272459 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1339314499526654287.correct : P1339314499526654287.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A272459] [A272459.P1339314499526654287.a, A272459.P12152592022395120154.a] [A006584, A006584.P13803816958389081077.a, A011934, A011934.P12139813371651458028.a]
 
 end A272459
 
@@ -5832,6 +5839,10 @@ namespace A272470
 def P2882345315430935542.Spec : Prop :=
   ∀ n, P2882345315430935542.a n = A272470 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2882345315430935542.correct : P2882345315430935542.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A272470] [A272470.P2882345315430935542.a, A272470.P18354335613044509669.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A129073, A129073.P9510338880644237870.a]
+
 end A272470
 
 /-! ## A272470.P6030467447693516054
@@ -5958,6 +5969,10 @@ namespace A272470
 /-- `7*sqrt(A001248(n+1))` -/
 def P2835751763031602810.Spec : Prop :=
   ∀ n, P2835751763031602810.a n = (A272470 (n + 1) : ℝ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2835751763031602810.correct : P2835751763031602810.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A272470] [A272470.P2835751763031602810.a, A272470.P18354335613044509669.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A001248, A001248.P16278241061688229202.a]
 
 end A272470
 
@@ -7959,7 +7974,7 @@ end A272486.P2177857456697381568
 /-!
 # A272492: Number of ordered set partitions of [n] with nondecreasing block sizes and maximal block size equal to two.
 
-The programs for A272492, the canonical program `A272492.P953968435264940373` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A272492 has offset 2).
+The programs for A272492, the canonical program `A272492.P953968435264940373` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A272492 has offset 2).
 
 The definition of A272492 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7968,7 +7983,7 @@ The definition of A272492 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+2)!*(1+((-1)^(n+2)*(sqrt(2)-1)-sqrt(2)-1)/2^((n+2)/2+1))`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A272492

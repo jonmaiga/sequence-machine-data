@@ -18,6 +18,7 @@ import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -28,7 +29,7 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C030
-import Seq.B000.C033
+import Seq.B000.C032
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -37,7 +38,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
-import Seq.B000.C048
+import Seq.B000.C047
 import Seq.B000.C049
 import Seq.B000.C050
 import Seq.B000.C052
@@ -107,6 +108,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -983,6 +985,10 @@ namespace A293206
 /-- `A000040(n+1)+A000040(n+2)*A215848(n+1)` -/
 def P3888370452946439670.Spec : Prop :=
   ∀ n, P3888370452946439670.a n = A293206 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3888370452946439670.correct : P3888370452946439670.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A293206] [A293206.P3888370452946439670.a, A293206.P17581408903572913072.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A215848, A215848.P17068717743202425727.a]
 
 end A293206
 
