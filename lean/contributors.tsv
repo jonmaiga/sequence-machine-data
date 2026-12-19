@@ -4130,3 +4130,6 @@ Tactics/unfold_ring.tactic	jonmaiga	54817785		2026-12-14
 Tactics/unfold_simp.tactic	jonmaiga	54817785		2026-12-14	
 Tactics/keepers_merged.tactic	McCune1	35783409	25	2026-12-17	
 Tactics/keepers_merged_references.tactic	McCune1	35783409	25	2026-12-17	
+Tactics/window7_closers_references.tactic	McCune1	35783409	26	2026-12-18	
+Tactics/offset_window_closers_references.tactic	McCune1	35783409	26	2026-12-18	
+Tactics/offset_window_closers.tactic	McCune1	35783409	26	2026-12-18	
