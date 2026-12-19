@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2430,6 +2431,10 @@ namespace A294627
 /-- `A226308(n)-(A341905(n)+A049347(n+1))` -/
 def P13694733628281291686.Spec : Prop :=
   ∀ n, P13694733628281291686.a n = A294627 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P13694733628281291686.correct : P13694733628281291686.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A294627] [A294627.P13694733628281291686.a, A294627.P1494089058818655852.a] [A049347, A049347.P9996747395155426839.a, A226308, A226308.P9220947622834644365.a, A341905, A341905.P6425134035811713941.a]
 
 end A294627
 

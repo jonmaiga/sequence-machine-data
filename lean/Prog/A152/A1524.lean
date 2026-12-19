@@ -101,6 +101,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1042,7 +1043,7 @@ end A152416.P14121474179602706685
 
 The programs for A152417, the canonical program `A152417.P13986350356121717189` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152417 has offset 0).
 
-The definition of A152417 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152417 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(5^n-1)/2^(3-n%2)` (program `A152417.P15507766914753172167`, by `A152417.P15507766914753172167.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152417.P15547668428511403337
@@ -1139,6 +1140,10 @@ namespace A152417
 /-- `(5^n-1)/2^(3-n%2)` -/
 def P15507766914753172167.Spec : Prop :=
   ∀ n, P15507766914753172167.a n = (A152417 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15507766914753172167.correct : P15507766914753172167.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A152417] [A152417.P15507766914753172167.a, A152417.P13986350356121717189.a] []
 
 end A152417
 
@@ -1269,7 +1274,7 @@ end A152417
 
 The programs for A152418, the canonical program `A152418.P7795374843270061562` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152418 has offset 0).
 
-The definition of A152418 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152418 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(7^n-1)/2^(4-3*n%2)` (program `A152418.P1855499424077690792`, by `A152418.P1855499424077690792.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152418.P12637370557410298271
@@ -1348,6 +1353,10 @@ namespace A152418
 def P1855499424077690792.Spec : Prop :=
   ∀ n, P1855499424077690792.a n = (A152418 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1855499424077690792.correct : P1855499424077690792.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A152418] [A152418.P1855499424077690792.a, A152418.P7795374843270061562.a] []
+
 end A152418
 
 /-! ## A152418.P7795374843270061562
@@ -1389,6 +1398,10 @@ namespace A152418
 /-- `(7^n-1)/2^(2-n%2)²` -/
 def P3211853690418612306.Spec : Prop :=
   ∀ n, P3211853690418612306.a n = (A152418 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3211853690418612306.correct : P3211853690418612306.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A152418] [A152418.P3211853690418612306.a, A152418.P7795374843270061562.a] []
 
 end A152418
 
@@ -2784,25 +2797,17 @@ end A152433.P16601390613209280492
 /-!
 # A152435: a(n) = (11^n - 1)/(5*2^(3 - 2*(n mod 2))).
 
-The programs for A152435, the canonical program `A152435.P4237484060888688777` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152435 has offset 0).
+The programs for A152435, the canonical program `A152435.P1462824924337280860` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152435 has offset 0).
 
-The definition of A152435 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152435 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(11^n-1)/(5*2^(3-2*n%2))` (program `A152435.P8161087015070141938`, by `A152435.P8161087015070141938.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152435.P1462824924337280860
 
 `ogf((x+3x^2+11x^3)/(1-122x^2+121x^4))`
+
+The canonical program, it is in `Seq.B000.C026`.
 -/
-
-namespace A152435.P1462824924337280860
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 3, 11] [1, 0, -122, 0, 121] n
-
-end
-
-end A152435.P1462824924337280860
 
 namespace A152435
 
@@ -2810,14 +2815,26 @@ namespace A152435
 def P1462824924337280860.Spec : Prop :=
   ∀ n, P1462824924337280860.a n = A152435 n
 
+theorem P1462824924337280860.correct : P1462824924337280860.Spec := by
+  intro n
+  simp only [A152435]
+
 end A152435
 
 /-! ## A152435.P4237484060888688777
 
 `(11^n-1)/(5*(3*(-1)^n+5))`
-
-The canonical program, it is in `Seq.B000.C026`.
 -/
+
+namespace A152435.P4237484060888688777
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((11 ^ n : ℤ) - 1 : ℚ) / (5 * (3 * (-1) ^ n + 5) : ℚ)
+
+end
+
+end A152435.P4237484060888688777
 
 namespace A152435
 
@@ -2849,6 +2866,10 @@ namespace A152435
 /-- `(11^n-1)/(5*2^(3-2*n%2))` -/
 def P8161087015070141938.Spec : Prop :=
   ∀ n, P8161087015070141938.a n = (A152435 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8161087015070141938.correct : P8161087015070141938.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A152435] [A152435.P8161087015070141938.a, A152435.P1462824924337280860.a] []
 
 end A152435
 
@@ -2883,7 +2904,7 @@ end A152435
 
 The programs for A152436, the canonical program `A152436.P6501730669138673355` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152436 has offset 0).
 
-The definition of A152436 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152436 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(13^n-1)/(3*2^(3-n%2))` (program `A152436.P12769297751434019446`, by `A152436.P12769297751434019446.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152436.P17537173094929052714
@@ -3023,6 +3044,10 @@ namespace A152436
 def P12769297751434019446.Spec : Prop :=
   ∀ n, P12769297751434019446.a n = (A152436 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12769297751434019446.correct : P12769297751434019446.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A152436] [A152436.P12769297751434019446.a, A152436.P6501730669138673355.a] []
+
 end A152436
 
 /-!
@@ -3030,7 +3055,7 @@ end A152436
 
 The programs for A152437, the canonical program `A152437.P8709001470442739968` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A152437 has offset 0).
 
-The definition of A152437 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A152437 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(17^n-1)/2^(5-n%2)` (program `A152437.P7386225107064653845`, by `A152437.P7386225107064653845.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A152437.P6592862718655887468
@@ -3127,6 +3152,10 @@ namespace A152437
 /-- `(17^n-1)/2^(5-n%2)` -/
 def P7386225107064653845.Spec : Prop :=
   ∀ n, P7386225107064653845.a n = (A152437 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7386225107064653845.correct : P7386225107064653845.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A152437] [A152437.P7386225107064653845.a, A152437.P8709001470442739968.a] []
 
 end A152437
 

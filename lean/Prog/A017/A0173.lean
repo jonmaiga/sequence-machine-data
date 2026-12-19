@@ -29,6 +29,7 @@ import Seq.B000.C046
 import Seq.B001.C011
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1616,7 +1617,7 @@ end A017304
 /-!
 # A017305: a(n) = 10*n + 3.
 
-The programs for A017305, the canonical program `A017305.P18400868229800390008` is in `Seq.B000.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017305 has offset 0).
+The programs for A017305, the canonical program `A017305.P18400868229800390008` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A017305 has offset 0).
 
 The definition of A017305 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `10*n+3` (program `A017305.P18400868229800390008`, by `A017305.P18400868229800390008.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1625,7 +1626,7 @@ The definition of A017305 is `verified`: the Lean definition is proven equivalen
 
 `10*n+3`
 
-The canonical program, it is in `Seq.B000.C004`.
+The canonical program, it is in `Seq.B000.C003`.
 -/
 
 namespace A017305
@@ -12157,6 +12158,10 @@ namespace A017330
 /-- `(5*(2*n+1))^(2%(n+3))` -/
 def P5425103145146756896.Spec : Prop :=
   ∀ n, (P5425103145146756896.a n : ℤ) = A017330 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5425103145146756896.correct : P5425103145146756896.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A017330] [A017330.P5425103145146756896.a, A017330.P10434817311625232981.a] []
 
 end A017330
 

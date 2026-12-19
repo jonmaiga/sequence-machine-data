@@ -105,6 +105,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6085,6 +6087,10 @@ namespace A304974
 def P6350085601969243880.Spec : Prop :=
   ∀ n, P6350085601969243880.a n = (A304974 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P6350085601969243880.correct : P6350085601969243880.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A304974] [A304974.P6350085601969243880.f1, A304974.P6350085601969243880.a, A304974.P17883165039520731159.a] [A038754, A038754.P7116722868587840909.a, A094388, A094388.P16914362371361978954.a, A182522, A182522.P14682687547002529594.a, A305750, A305750.P16265421090738274738.a]
+
 end A304974
 
 /-!
@@ -6270,6 +6276,10 @@ namespace A304975
 /-- `A305751(n)-∑[A034008(n)/(A000035(n)+1)]` -/
 def P12930996043895019479.Spec : Prop :=
   ∀ n, P12930996043895019479.a n = (A304975 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P12930996043895019479.correct : P12930996043895019479.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A304975] [A304975.P12930996043895019479.f1, A304975.P12930996043895019479.a, A304975.P8256716132214659542.a] [A000035, A000035.P2023072528413494694.a, A034008, A034008.P3865077651518371232.a, A305750, A305750.P16265421090738274738.a, A305751, A305751.P16351866337366111292.a]
 
 end A304975
 
@@ -8034,6 +8044,10 @@ namespace A304993
 /-- `∑[3*C(n, 2)]+∑[∑[4*n]]` -/
 def P4253749067070768662.Spec : Prop :=
   ∀ n, (P4253749067070768662.a n : ℤ) = A304993 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4253749067070768662.correct : P4253749067070768662.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A304993] [A304993.P4253749067070768662.f1, A304993.P4253749067070768662.f3, A304993.P4253749067070768662.f2, A304993.P4253749067070768662.a, A304993.P13883220675694656387.a] []
 
 end A304993
 

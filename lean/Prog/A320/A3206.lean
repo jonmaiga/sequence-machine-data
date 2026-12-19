@@ -20,6 +20,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -107,6 +108,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6206,6 +6209,10 @@ namespace A320661
 def P10502133615388142995.Spec : Prop :=
   ∀ n, (P10502133615388142995.a n : ℤ) = A320661 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10502133615388142995.correct : P10502133615388142995.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A320661] [A320661.P10502133615388142995.f1, A320661.P10502133615388142995.a, A320661.P10572897147368588178.a] []
+
 end A320661
 
 /-! ## A320661.P8824658075848915403
@@ -6930,6 +6937,10 @@ namespace A320667
 def P2821833504445824418.Spec : Prop :=
   ∀ n, P2821833504445824418.a n = A320667 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2821833504445824418.correct : P2821833504445824418.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A320667] [A320667.P2821833504445824418.f1, A320667.P2821833504445824418.a, A320667.P12312987098822007039.a] [A066194, A066194.P15313669370463354763.a, A292600, A292600.P3914548694480041296.a, A006068, A006068.P433290056721054414.a]
+
 end A320667
 
 /-! ## A320667.P13329923967903162212
@@ -6955,6 +6966,10 @@ namespace A320667
 /-- `2-Δ[A292601(2*n)]` -/
 def P13329923967903162212.Spec : Prop :=
   ∀ n, P13329923967903162212.a n = A320667 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13329923967903162212.correct : P13329923967903162212.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A320667] [A320667.P13329923967903162212.f1, A320667.P13329923967903162212.a, A320667.P12312987098822007039.a] [A066194, A066194.P15313669370463354763.a, A292601, A292601.P906998299720976826.a, A006068, A006068.P433290056721054414.a, A292600, A292600.P3914548694480041296.a]
 
 end A320667
 

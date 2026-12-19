@@ -2025,7 +2025,7 @@ end A091522
 /-!
 # A091523: Graham-Pollak sequence with initial term 8.
 
-The programs for A091523, the canonical program `A091523.P9169834996209670357` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091523 has offset 1).
+The programs for A091523, the canonical program `A091523.P9169834996209670357` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091523 has offset 1).
 
 The definition of A091523 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 658 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -2034,7 +2034,7 @@ The definition of A091523 is `conjectured`: the Lean definition is a formula tha
 
 `floor((1+2*a(n-1))/sqrt(2))` with `a(0)=8`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A091523
@@ -2424,7 +2424,7 @@ end A091526.P13058798286871128258
 /-!
 # A091527: a(n) = ((3*n)!/n!^2)*(Gamma(1+n/2)/Gamma(1+3n/2)).
 
-The programs for A091527, the canonical program `A091527.P16700300424327959789` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091527 has offset 0).
+The programs for A091527, the canonical program `A091527.P16700300424327959789` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091527 has offset 0).
 
 The definition of A091527 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2456,7 +2456,7 @@ end A091527
 
 `∑{#}[n, 2^#*(-1)^(n-#)*C(3*n, #)*C(2*n-#, n)]`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A091527
@@ -3038,7 +3038,7 @@ end A091532.P17468691986594533683
 /-!
 # A091533: Triangle read by rows, related to Pascal's triangle, starting with rows 1; 1,1.
 
-The programs for A091533, the canonical program `A091533.P6947284197636788157` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091533 has offset 0).
+The programs for A091533, the canonical program `A091533.P6947284197636788157` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091533 has offset 0).
 
 The definition of A091533 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3047,7 +3047,7 @@ The definition of A091533 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(n-2,k)+T(n-2,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A091533
@@ -3329,7 +3329,7 @@ end A091534.P5419438591761100971
 /-!
 # A091535: First column (k=2) of array A091534 ((5,2)-Stirling2).
 
-The programs for A091535, the canonical program `A091535.P1323740006367527819` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091535 has offset 1).
+The programs for A091535, the canonical program `A091535.P1323740006367527819` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091535 has offset 1).
 
 The definition of A091535 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3338,7 +3338,7 @@ The definition of A091535 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(3*(n+1)-1)*(3*(n+1)-2)*a(n-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A091535
@@ -4086,7 +4086,7 @@ end A091544.P2470187250488355922
 /-!
 # A091545: First column sequence of the array (7,2)-Stirling2 A091747.
 
-The programs for A091545, the canonical program `A091545.P15043921488118006016` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091545 has offset 1).
+The programs for A091545, the canonical program `A091545.P15043921488118006016` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091545 has offset 1).
 
 The definition of A091545 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4095,7 +4095,7 @@ The definition of A091545 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(5*(n+1)-3)*(5*(n+1)-4)*a(n-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A091545
@@ -4314,7 +4314,7 @@ end A091548.P4910608263448782755
 /-!
 # A091549: Second column (k=3) sequence of array A078740 ((3,2)-Stirling2) divided by 6.
 
-The programs for A091549, the canonical program `A091549.P4798609910140299869` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091549 has offset 2).
+The programs for A091549, the canonical program `A091549.P4798609910140299869` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091549 has offset 2).
 
 The definition of A091549 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4323,7 +4323,7 @@ The definition of A091549 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+2)!*(n+3)!*((n+4)*(n+3)/2-3)/36`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A091549
@@ -5268,7 +5268,7 @@ end A091561.P7086027357137661555
 /-!
 # A091562: Triangle read by rows, related to Pascal's triangle, starting with 1, 0, 0.
 
-The programs for A091562, the canonical program `A091562.P17728142258791477634` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091562 has offset 0).
+The programs for A091562, the canonical program `A091562.P17728142258791477634` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091562 has offset 0).
 
 The definition of A091562 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5277,7 +5277,7 @@ The definition of A091562 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+T(n-1,k-1)+T(n-2,k)+T(n-2,k-1)+T(row(n)-2, col(n)-2)` with `a(0)=1, a(1)=0, a(2)=0`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A091562
@@ -7405,7 +7405,7 @@ end A091572
 /-!
 # A091573: Poincaré series [or Poincare series] of the preprojective algebra of an extended Dynkin diagram of type E_6.
 
-The programs for A091573, the canonical program `A091573.P9622999454958180880` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091573 has offset 0).
+The programs for A091573, the canonical program `A091573.P9622999454958180880` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A091573 has offset 0).
 
 The definition of A091573 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7467,7 +7467,7 @@ end A091573
 
 `2*a(n-1)-2*a(n-2)+2*a(n-3)-a(n-4)` with `a(0)=7, a(1)=12, a(2)=17, a(3)=24`
 
-The canonical program, it is in `Seq.B000.C017`.
+The canonical program, it is in `Seq.B000.C016`.
 -/
 
 namespace A091573

@@ -17,6 +17,7 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
+import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -108,6 +109,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2362,7 +2364,7 @@ end A173432
 /-!
 # A173433: a(n) = (A000045(n)+A173432(n))/2.
 
-The programs for A173433, the canonical program `A173433.P8809888979316886333` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173433 has offset 1).
+The programs for A173433, the canonical program `A173433.P3636729724624074500` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A173433 has offset 1).
 
 The definition of A173433 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2371,14 +2373,28 @@ The definition of A173433 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(A000045(n+1)+A173432(n+1))/2`
 
-The canonical program, it is in `Seq.B001.C008`.
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
+
+namespace A173433.P8809888979316886333
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000045 (n + 1) + A173432 (n + 1) : ℚ) / 2
+
+end
+
+end A173433.P8809888979316886333
 
 namespace A173433
 
 /-- `(A000045(n+1)+A173432(n+1))/2` -/
 def P8809888979316886333.Spec : Prop :=
   ∀ n, P8809888979316886333.a n = (A173433 (n + 1) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8809888979316886333.correct : P8809888979316886333.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173433] [A173433.P8809888979316886333.a, A173433.P3636729724624074500.a] [A000045, A000045.P11838749114346432762.a, A173432, A173432.P11309562438191916177.a]
 
 end A173433
 
@@ -2431,23 +2447,19 @@ end A173433
 /-! ## A173433.P3636729724624074500
 
 `A000045(n)+1-a(n-3)` with `a(0)=1, a(1)=1, a(2)=2`
+
+The canonical program, it is in `Seq.B001.C008`.
 -/
-
-namespace A173433.P3636729724624074500
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 1, 2] fun n a =>
-  A000045 n + (1 - a (n - 3))
-
-end
-
-end A173433.P3636729724624074500
 
 namespace A173433
 
 /-- `A000045(n)+1-a(n-3)` -/
 def P3636729724624074500.Spec : Prop :=
   ∀ n, P3636729724624074500.a n = A173433 (n + 1)
+
+theorem P3636729724624074500.correct : P3636729724624074500.Spec := by
+  intro n
+  simp only [A173433, Nat.add_sub_cancel]
 
 end A173433
 
@@ -2939,6 +2951,10 @@ namespace A173434
 /-- `(A000045(n+1)-A173432(n+1))/2` -/
 def P3819476353380469582.Spec : Prop :=
   ∀ n, P3819476353380469582.a n = (A173434 (n + 1) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3819476353380469582.correct : P3819476353380469582.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173434] [A173434.P3819476353380469582.a, A173434.P2348795158739368342.a] [A000045, A000045.P11838749114346432762.a, A173432, A173432.P11309562438191916177.a]
 
 end A173434
 
@@ -3699,6 +3715,10 @@ namespace A173438
 /-- `A000005(n+1)-A000005(gcd(2*n+1-n, A155085(n+1)))` -/
 def P5218426289639349072.Spec : Prop :=
   ∀ n, P5218426289639349072.a n = A173438 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5218426289639349072.correct : P5218426289639349072.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A173438] [A173438.P5218426289639349072.a, A173438.P11158591540045006980.a] [A000005, A000005.P16091521709108585461.a, A073802, A073802.P5532415741210097139.a, A155085, A155085.P2440965829929837208.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A009194, A009194.P14144043731484759061.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A173438
 

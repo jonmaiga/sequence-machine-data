@@ -40,7 +40,6 @@ import Seq.B000.C038
 import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
-import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
@@ -123,6 +122,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1405,6 +1406,10 @@ namespace A062708
 /-- `C(3*n, 2)-n` -/
 def P7270484280709703527.Spec : Prop :=
   ∀ n, P7270484280709703527.a n = A062708 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7270484280709703527.correct : P7270484280709703527.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A062708] [A062708.P7270484280709703527.a, A062708.P5225757423091398055.a] []
 
 end A062708
 
@@ -5376,6 +5381,10 @@ namespace A062725
 def P7518500841171254653.Spec : Prop :=
   ∀ n, (P7518500841171254653.a n : ℤ) = A062725 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7518500841171254653.correct : P7518500841171254653.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A062725] [A062725.P7518500841171254653.a, A062725.P4340676513485192541.a] []
+
 end A062725
 
 /-! ## A062725.P2985556810363833558
@@ -6116,6 +6125,10 @@ namespace A062728
 def P13061680867838484965.Spec : Prop :=
   ∀ n, P13061680867838484965.a n = A062728 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13061680867838484965.correct : P13061680867838484965.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A062728] [A062728.P13061680867838484965.a, A062728.P1978771371578681059.a] []
+
 end A062728
 
 /-! ## A062728.P9095151183032871482
@@ -6228,6 +6241,10 @@ namespace A062728
 /-- `9*(n²-C(n, 2))-n` -/
 def P5453608477272846956.Spec : Prop :=
   ∀ n, P5453608477272846956.a n = A062728 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5453608477272846956.correct : P5453608477272846956.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A062728] [A062728.P5453608477272846956.a, A062728.P1978771371578681059.a] []
 
 end A062728
 
@@ -9529,6 +9546,10 @@ namespace A062741
 def P17234380136634186176.Spec : Prop :=
   ∀ n, (P17234380136634186176.a n : ℤ) = A062741 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17234380136634186176.correct : P17234380136634186176.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A062741] [A062741.P17234380136634186176.a, A062741.P8795457046949095258.a] []
+
 end A062741
 
 /-! ## A062741.P4735508434724400785
@@ -10544,6 +10565,10 @@ namespace A062748
 /-- `C(n+4, 3)-1` -/
 def P3143614420979166925.Spec : Prop :=
   ∀ n, P3143614420979166925.a n = A062748 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3143614420979166925.correct : P3143614420979166925.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A062748] [A062748.P3143614420979166925.a, A062748.P14956383250975312494.a] []
 
 end A062748
 
@@ -17856,6 +17881,10 @@ namespace A062777
 def P12750992423234809680.Spec : Prop :=
   ∀ n, P12750992423234809680.a n = (A062777 (n + 1) : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12750992423234809680.correct : P12750992423234809680.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A062777] [A062777.P12750992423234809680.a, A062777.P8405652242778700290.a] [A000079, A000079.P10855139691139572931.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A127511, A127511.P5037785664011029634.a]
+
 end A062777
 
 /-!
@@ -18036,6 +18065,10 @@ namespace A062779
 /-- `A001563(2*n)` -/
 def P14498853543184353461.Spec : Prop :=
   ∀ n, P14498853543184353461.a n = A062779 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14498853543184353461.correct : P14498853543184353461.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A062779] [A062779.P14498853543184353461.a, A062779.P12352062528915645241.a] []
 
 end A062779
 

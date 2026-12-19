@@ -13,7 +13,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -9525,7 +9524,7 @@ end A072573
 /-!
 # A072574: Triangle T(n,k) of number of compositions (ordered partitions) of n into exactly k distinct parts, 1<=k<=n.
 
-The programs for A072574, the canonical program `A072574.P7815325334154286073` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072574 has offset 1).
+The programs for A072574, the canonical program `A072574.P7815325334154286073` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072574 has offset 1).
 
 The definition of A072574 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9534,7 +9533,7 @@ The definition of A072574 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(row(n)-(col(n)+1), col(n))+(col(n)+1)*T(row(n)-(col(n)+1), col(n)-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A072574
@@ -11501,7 +11500,7 @@ end A072585
 /-!
 # A072586: Number of numbers <= n having prime factors with odd exponents only.
 
-The programs for A072586, the canonical program `A072586.P1593351019713305712` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072586 has offset 1).
+The programs for A072586, the canonical program `A072586.P1593351019713305712` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072586 has offset 1).
 
 The definition of A072586 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11510,7 +11509,7 @@ The definition of A072586 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∏{e}[1+n, #%2]]-1`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A072586
@@ -12850,7 +12849,7 @@ end A072589
 /-!
 # A072590: Table T(n,k) giving number of spanning trees in complete bipartite graph K(n,k), read by antidiagonals.
 
-The programs for A072590, the canonical program `A072590.P13918242876786338671` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072590 has offset 1).
+The programs for A072590, the canonical program `A072590.P13918242876786338671` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072590 has offset 1).
 
 The definition of A072590 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12859,7 +12858,7 @@ The definition of A072590 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(col(n)+1)^(row(n)-col(n))*(row(n)-col(n)+1)^col(n)`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A072590

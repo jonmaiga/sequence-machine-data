@@ -119,6 +119,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2136,6 +2137,10 @@ namespace A038812
 def P4742624178663077705.Spec : Prop :=
   ∀ n, P4742624178663077705.a n = A038812 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4742624178663077705.correct : P4742624178663077705.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A038812] [A038812.P4742624178663077705.a, A038812.P17631679600982750051.a] []
+
 end A038812
 
 /-! ## A038812.P7922596193569637602
@@ -2412,6 +2417,10 @@ namespace A038814
 /-- `A038812(50*2*(n+1))` -/
 def P6581548820650958797.Spec : Prop :=
   ∀ n, P6581548820650958797.a n = A038814 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6581548820650958797.correct : P6581548820650958797.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A038814] [A038814.P6581548820650958797.a, A038814.P15162502239294799101.a] []
 
 end A038814
 
@@ -5685,6 +5694,10 @@ namespace A038845
 def P8119086613011859609.Spec : Prop :=
   ∀ n, P8119086613011859609.a n = (A038845 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8119086613011859609.correct : P8119086613011859609.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A038845] [A038845.P8119086613011859609.a, A038845.P10136250894992964610.a] []
+
 end A038845
 
 /-! ## A038845.P14196640718671740947
@@ -6176,6 +6189,10 @@ namespace A038846
 /-- `∑[∑[1+n]]*4^n` -/
 def P15994356866699472366.Spec : Prop :=
   ∀ n, (P15994356866699472366.a n : ℤ) = A038846 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15994356866699472366.correct : P15994356866699472366.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A038846] [A038846.P15994356866699472366.f2, A038846.P15994356866699472366.f1, A038846.P15994356866699472366.a, A038846.P5565282016912556467.a] []
 
 end A038846
 

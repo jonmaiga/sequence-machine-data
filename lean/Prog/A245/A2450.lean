@@ -5,6 +5,7 @@ import Seq.B000.C001
 import Seq.B000.C002
 import Seq.B000.C003
 import Seq.B000.C004
+import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
@@ -99,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2872,6 +2874,10 @@ namespace A245031
 /-- `∑[A004189(n)*A040001(n)]` -/
 def P2305259862274857844.Spec : Prop :=
   ∀ n, P2305259862274857844.a n = A245031 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2305259862274857844.correct : P2305259862274857844.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A245031] [A245031.P2305259862274857844.f1, A245031.P2305259862274857844.a, A245031.P3506580596923822327.a] [A004189, A004189.P15540389601031025057.a, A040001, A040001.P3736219326973752799.a]
 
 end A245031
 

@@ -88,6 +88,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3049,7 +3050,7 @@ end A377553
 /-!
 # A377554: Expansion of e.g.f. (1/x) * Series_Reversion( x/(1 + x*exp(x))^3 ).
 
-The programs for A377554, the canonical program `A377554.P9109042365597171914` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377554 has offset 0).
+The programs for A377554, the canonical program `A377554.P9109042365597171914` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377554 has offset 0).
 
 The definition of A377554 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3058,7 +3059,7 @@ The definition of A377554 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!/(n+1)*∑{#}[n, #^(n-#)*C(3*n+3, #)/(n-#)!]`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A377554
@@ -3789,7 +3790,7 @@ end A377572.P2444995470371646283
 /-!
 # A377573: Cogrowth sequence for the 14-element dihedral group D7 = <S,T | S^7, T^2, (ST)^2>.
 
-The programs for A377573, the canonical program `A377573.P12843555955694303188` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377573 has offset 0).
+The programs for A377573, the canonical program `A377573.P12843555955694303188` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377573 has offset 0).
 
 The definition of A377573 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3798,7 +3799,7 @@ The definition of A377573 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-x-3x^2+2x^3+x^4)/(1-x-4x^2+3x^3+2x^4))`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A377573
@@ -3879,6 +3880,10 @@ namespace A377573
 /-- `A094659(n)/A040000(n)` -/
 def P9212606952430078515.Spec : Prop :=
   ∀ n, P9212606952430078515.a n = (A377573 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P9212606952430078515.correct : P9212606952430078515.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A377573] [A377573.P9212606952430078515.a, A377573.P12843555955694303188.a] [A040000, A040000.P13981935369101830614.a, A094659, A094659.P6368568436238809265.a]
 
 end A377573
 
@@ -4000,7 +4005,7 @@ end A377573
 /-!
 # A377574: E.g.f. satisfies A(x) = (1 + x * exp(x) * A(x))^2.
 
-The programs for A377574, the canonical program `A377574.P13948254939633196890` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377574 has offset 0).
+The programs for A377574, the canonical program `A377574.P13948254939633196890` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377574 has offset 0).
 
 The definition of A377574 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4009,7 +4014,7 @@ The definition of A377574 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[n, #^(n-#)*C(2*#+2, #)/((#+1)*(n-#)!)]`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A377574
@@ -4044,7 +4049,7 @@ end A377575.P4457658960203039765
 /-!
 # A377576: E.g.f. satisfies A(x) = (1 + x * exp(x) * A(x))^4.
 
-The programs for A377576, the canonical program `A377576.P11587896979789703645` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377576 has offset 0).
+The programs for A377576, the canonical program `A377576.P11587896979789703645` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377576 has offset 0).
 
 The definition of A377576 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4053,7 +4058,7 @@ The definition of A377576 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `n!*∑{#}[n, #^(n-#)*C(4*#+4, #)/((#+1)*(n-#)!)]`
 
-The canonical program, it is in `Seq.B000.C051`.
+The canonical program, it is in `Seq.B000.C050`.
 -/
 
 namespace A377576

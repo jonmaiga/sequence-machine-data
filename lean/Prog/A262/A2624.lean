@@ -47,7 +47,6 @@ import Seq.B000.C053
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
-import Seq.B001.C003
 import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
@@ -101,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -457,6 +457,10 @@ namespace A262402
 /-- `∑[A014641(n)-A047241(n+1)]` -/
 def P16190544229962435201.Spec : Prop :=
   ∀ n, P16190544229962435201.a n = A262402 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16190544229962435201.correct : P16190544229962435201.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A262402] [A262402.P16190544229962435201.f1, A262402.P16190544229962435201.a, A262402.P6386755188255622924.a] [A014641, A014641.P17401664217162026339.a, A047241, A047241.P5476610723129142598.a]
 
 end A262402
 

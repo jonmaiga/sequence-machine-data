@@ -30,7 +30,7 @@ import Seq.B000.C028
 import Seq.B000.C030
 import Seq.B000.C031
 import Seq.B000.C032
-import Seq.B000.C035
+import Seq.B000.C034
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -11183,28 +11183,28 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1594 terms. -/
 def A031453.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A032189.P10074528383651059138
+/-! ## A032189.P9660535523191535024
 
-`A000358(n+1)-(1+(-1)^(n+1))/2`
+`A000358(1+n)-n%2`
 -/
 
-namespace A032189.P10074528383651059138
+namespace A032189.P9660535523191535024
 noncomputable section
 
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (A000358 (n + 1) : ℚ) - (1 + (-1) ^ (n + 1) : ℚ) / 2
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  A000358 (1 + n) - ((n % 2 : ℕ) : ℤ)
 
 end
 
-end A032189.P10074528383651059138
+end A032189.P9660535523191535024
 
 noncomputable section
 
 /-- A032189: Number of ways to partition n elements into pie slices each with an odd number of elements.
 
-Offset 1, canonical program `A032189.P10074528383651059138`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A000358, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+Offset 1, canonical program `A032189.P9660535523191535024`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A000358, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A032189 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A032189.P10074528383651059138.a (n - 1))
+  A032189.P9660535523191535024.a (n - 1)
 
 end
 

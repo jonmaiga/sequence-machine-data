@@ -111,6 +111,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -10359,6 +10360,10 @@ namespace A175255
 def P1996567333261754558.Spec : Prop :=
   ∀ n, P1996567333261754558.a n = A175255 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1996567333261754558.correct : P1996567333261754558.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A175255] [A175255.P1996567333261754558.f1, A175255.P1996567333261754558.a, A175255.P13065520558509346176.a] [A103982, A103982.P552433682598118556.f1, A103982.P552433682598118556.f2, A103982.P552433682598118556.a, A175256, A175256.P11830746487656023509.f1, A175256.P11830746487656023509.a, A103981, A103981.P618022532631533443.f2, A103981.P618022532631533443.f1, A103981.P618022532631533443.a]
+
 end A175255
 
 /-! ## A175255.P16873152149076024368
@@ -10416,6 +10421,10 @@ namespace A175255
 /-- `p?[eq[2, A103981(n)]]²` -/
 def P10797052461475461342.Spec : Prop :=
   ∀ n, (P10797052461475461342.a n : ℤ) = A175255 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P10797052461475461342.correct : P10797052461475461342.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A175255] [A175255.P10797052461475461342.f2, A175255.P10797052461475461342.f3, A175255.P10797052461475461342.f1, A175255.P10797052461475461342.a, A175255.P13065520558509346176.a] [A103981, A103981.P618022532631533443.f2, A103981.P618022532631533443.f1, A103981.P618022532631533443.a, A175256, A175256.P11830746487656023509.f1, A175256.P11830746487656023509.a, A103982, A103982.P552433682598118556.f1, A103982.P552433682598118556.f2, A103982.P552433682598118556.a]
 
 end A175255
 
@@ -10900,7 +10909,7 @@ end A175255
 
 The programs for A175256, the canonical program `A175256.P11830746487656023509` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A175256 has offset 1).
 
-The definition of A175256 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 6535 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A175256 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A175255, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A175256.P189772592712157047
@@ -10925,6 +10934,10 @@ namespace A175256
 /-- `sqrt(A175255(n+1))` -/
 def P189772592712157047.Spec : Prop :=
   ∀ n, P189772592712157047.a n = (A175256 (n + 1) : ℝ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P189772592712157047.correct : P189772592712157047.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A175256] [A175256.P189772592712157047.a, A175256.P11830746487656023509.f1, A175256.P11830746487656023509.a] [A103982, A103982.P552433682598118556.f1, A103982.P552433682598118556.f2, A103982.P552433682598118556.a, A175255, A175255.P13065520558509346176.a, A103981, A103981.P618022532631533443.f2, A103981.P618022532631533443.f1, A103981.P618022532631533443.a]
 
 end A175256
 
@@ -16109,6 +16122,10 @@ namespace A175298
 /-- `or(n, A030101(n))` -/
 def P10216170709719973169.Spec : Prop :=
   ∀ n, P10216170709719973169.a n = A175298 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10216170709719973169.correct : P10216170709719973169.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A175298] [A175298.P10216170709719973169.a, A175298.P14996771315134995194.a] []
 
 end A175298
 

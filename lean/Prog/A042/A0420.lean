@@ -7,7 +7,7 @@ import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C011
 import Seq.B000.C016
-import Seq.B000.C024
+import Seq.B000.C023
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C031
@@ -33,6 +33,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C024
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -450,6 +451,10 @@ namespace A042011
 def P2535187165488104358.Spec : Prop :=
   ∀ n, P2535187165488104358.a n = (A042011 n : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2535187165488104358.correct : P2535187165488104358.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A042011] [A042011.P2535187165488104358.a, A042011.P5938054614525699218.a] [A000034, A000034.P10773112074177680709.a, A041241, A041241.P10604670515868450582.a]
+
 end A042011
 
 /-! ## A042011.P7076150845165363484
@@ -473,6 +478,10 @@ namespace A042011
 def P7076150845165363484.Spec : Prop :=
   ∀ n, P7076150845165363484.a n = (A042011 n : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7076150845165363484.correct : P7076150845165363484.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A042011] [A042011.P7076150845165363484.a, A042011.P5938054614525699218.a] [A000035, A000035.P2023072528413494694.a, A041241, A041241.P10604670515868450582.a]
+
 end A042011
 
 /-! ## A042011.P12481103499503028934
@@ -495,6 +504,10 @@ namespace A042011
 /-- `A041241(n)/A040001(n+1)` -/
 def P12481103499503028934.Spec : Prop :=
   ∀ n, P12481103499503028934.a n = (A042011 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12481103499503028934.correct : P12481103499503028934.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A042011] [A042011.P12481103499503028934.a, A042011.P5938054614525699218.a] [A040001, A040001.P3736219326973752799.a, A041241, A041241.P10604670515868450582.a]
 
 end A042011
 

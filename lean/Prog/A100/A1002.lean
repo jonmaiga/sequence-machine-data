@@ -11163,7 +11163,7 @@ end A100279
 /-!
 # A100280: Inverse permutation to A099896.
 
-The programs for A100280, the canonical program `A100280.P9371418973308847882` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100280 has offset 0).
+The programs for A100280, the canonical program `A100280.P9371418973308847882` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100280 has offset 0).
 
 The definition of A100280 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8192 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -11195,7 +11195,7 @@ end A100280
 
 `A006068(xor(n, a(floor(n/4))))` with `a(0)=0`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A100280

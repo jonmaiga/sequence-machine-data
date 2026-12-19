@@ -12,7 +12,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
@@ -84,6 +83,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7537,7 +7537,7 @@ end A139163
 /-!
 # A139164: a(n) = (prime(n)!+6)/6.
 
-The programs for A139164, the canonical program `A139164.P16127144022618689803` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139164 has offset 2).
+The programs for A139164, the canonical program `A139164.P16127144022618689803` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139164 has offset 2).
 
 The definition of A139164 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7546,7 +7546,7 @@ The definition of A139164 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(A000040(n+2)!+6)/6`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A139164
@@ -7698,7 +7698,7 @@ end A139165.P17631748812600657529
 /-!
 # A139166: a(n) = (prime(n)!+8)/8.
 
-The programs for A139166, the canonical program `A139166.P10230724260589450500` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139166 has offset 3).
+The programs for A139166, the canonical program `A139166.P10230724260589450500` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139166 has offset 3).
 
 The definition of A139166 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7707,7 +7707,7 @@ The definition of A139166 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(A000040(n+3)!+8)/8`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A139166
@@ -7813,7 +7813,7 @@ end A139166
 /-!
 # A139168: a(n) = (prime(n)! + 10)/10.
 
-The programs for A139168, the canonical program `A139168.P14886487286884899385` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139168 has offset 3).
+The programs for A139168, the canonical program `A139168.P14886487286884899385` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139168 has offset 3).
 
 The definition of A139168 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -7822,7 +7822,7 @@ The definition of A139168 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(A000040(n+3)!+10)/10`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A139168
@@ -10633,7 +10633,7 @@ end A139185
 /-!
 # A139189: a(n) = prime(n)!-1.
 
-The programs for A139189, the canonical program `A139189.P270170874357845193` is in `Seq.B001.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139189 has offset 1).
+The programs for A139189, the canonical program `A139189.P270170874357845193` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A139189 has offset 1).
 
 The definition of A139189 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000040(n+1)!-1` (program `A139189.P270170874357845193`, by `A139189.P270170874357845193.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10659,13 +10659,17 @@ namespace A139189
 def P239424354536354143.Spec : Prop :=
   ∀ n, P239424354536354143.a n = A139189 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P239424354536354143.correct : P239424354536354143.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A139189] [A139189.P239424354536354143.a, A139189.P270170874357845193.a] []
+
 end A139189
 
 /-! ## A139189.P270170874357845193
 
 `A000040(n+1)!-1`
 
-The canonical program, it is in `Seq.B001.C006`.
+The canonical program, it is in `Seq.B001.C007`.
 -/
 
 namespace A139189

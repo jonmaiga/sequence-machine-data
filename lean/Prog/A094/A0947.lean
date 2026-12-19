@@ -109,6 +109,9 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1133,6 +1136,10 @@ namespace A094705
 def P15789343437519719822.Spec : Prop :=
   ∀ n, P15789343437519719822.a n = A094705 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15789343437519719822.correct : P15789343437519719822.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094705] [A094705.P15789343437519719822.f2, A094705.P15789343437519719822.f1, A094705.P15789343437519719822.a, A094705.P6205004324361361156.a] [A093833, A093833.P10897547034452739328.a]
+
 end A094705
 
 /-! ## A094705.P14522624639376547179
@@ -1519,6 +1526,10 @@ namespace A094706
 /-- `∑[∑[A156664(n)]-A156664(n)]` -/
 def P6582858053104326959.Spec : Prop :=
   ∀ n, P6582858053104326959.a n = A094706 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P6582858053104326959.correct : P6582858053104326959.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A094706] [A094706.P6582858053104326959.f2, A094706.P6582858053104326959.f1, A094706.P6582858053104326959.a, A094706.P604253351711443591.a] [A000129, A000129.P3563729298025900801.a, A156664, A156664.P8435972975703296166.a]
 
 end A094706
 
@@ -3720,6 +3731,10 @@ namespace A094723
 def P17897344803369391268.Spec : Prop :=
   ∀ n, P17897344803369391268.a n = A094723 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P17897344803369391268.correct : P17897344803369391268.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A094723] [A094723.P17897344803369391268.a, A094723.P8528676837735626446.a] [A000129, A000129.P3563729298025900801.a, A000295, A000295.P9955939544913215267.a, A129589, A129589.P17786864021087815234.a]
+
 end A094723
 
 /-! ## A094723.P8897672366264417594
@@ -3986,6 +4001,10 @@ namespace A094726
 /-- `a(n-1)+a(n-1)+a(n-2)/(1/3)²` -/
 def P18112312797659416632.Spec : Prop :=
   ∀ n, P18112312797659416632.a n = (A094726 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P18112312797659416632.correct : P18112312797659416632.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A094726] [A094726.P18112312797659416632.a, A094726.P3974197819166346047.a] []
 
 end A094726
 
@@ -5856,6 +5875,10 @@ namespace A094734
 def P6296543468456873033.Spec : Prop :=
   ∀ n, P6296543468456873033.a n = A094734 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6296543468456873033.correct : P6296543468456873033.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094734] [A094734.P6296543468456873033.a, A094734.P15058109410242893930.a] [A062157, A062157.P13834877263571195293.a, A094033, A094033.P8500141743841796110.a]
+
 end A094734
 
 /-! ## A094734.P6708540852795246018
@@ -5878,6 +5901,10 @@ namespace A094734
 /-- `A094033(n)+log2(A040000(n))` -/
 def P6708540852795246018.Spec : Prop :=
   ∀ n, P6708540852795246018.a n = (A094734 n : ℝ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P6708540852795246018.correct : P6708540852795246018.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A094734] [A094734.P6708540852795246018.a, A094734.P15058109410242893930.a] [A040000, A040000.P13981935369101830614.a, A094033, A094033.P8500141743841796110.a]
 
 end A094734
 
@@ -11678,6 +11705,10 @@ namespace A094789
 /-- `A094790(n+1)+A052547(2*n+1)` -/
 def P7402135770215351243.Spec : Prop :=
   ∀ n, P7402135770215351243.a n = A094789 (n + 1)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P7402135770215351243.correct : P7402135770215351243.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A094789] [A094789.P7402135770215351243.a, A094789.P7592324606686746429.a] [A052547, A052547.P12121530465901065862.a, A094790, A094790.P6376287070715282765.a]
 
 end A094789
 

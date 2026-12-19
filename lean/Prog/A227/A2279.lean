@@ -111,6 +111,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6502,6 +6504,10 @@ namespace A227978
 def P15696794702864396157.Spec : Prop :=
   ∀ n, P15696794702864396157.a n = A227978 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15696794702864396157.correct : P15696794702864396157.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A227978] [A227978.P15696794702864396157.f1, A227978.P15696794702864396157.a, A227978.P8745630215526480970.a] [A129953, A129953.P2036751280986642059.a, A129952, A129952.P17553488655830504930.a]
+
 end A227978
 
 /-! ## A227978.P12363227446250154021
@@ -8089,7 +8095,7 @@ end A227990
 /-!
 # A227991: Highest power of 3 dividing prime(n)+1.
 
-The programs for A227991, the canonical program `A227991.P607222595589635829` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A227991 has offset 1).
+The programs for A227991, the canonical program `A227991.P12876042888289972500` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A227991 has offset 1).
 
 The definition of A227991 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8097,9 +8103,17 @@ The definition of A227991 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A227991.P607222595589635829
 
 `3^A227990(n+1)`
-
-The canonical program, it is in `Seq.B003.C003`.
 -/
+
+namespace A227991.P607222595589635829
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (3 : ℚ) ^ (A227990 (n + 1) : ℤ)
+
+end
+
+end A227991.P607222595589635829
 
 namespace A227991
 
@@ -8107,28 +8121,28 @@ namespace A227991
 def P607222595589635829.Spec : Prop :=
   ∀ n, P607222595589635829.a n = (A227991 (n + 1) : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P607222595589635829.correct : P607222595589635829.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A227991] [A227991.P607222595589635829.a, A227991.P12876042888289972500.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A227990, A227990.P15467407999104537429.a, A007949, A007949.P16509802526550351827.a, A008864, A008864.P9177617808325052279.a]
+
 end A227991
 
 /-! ## A227991.P12876042888289972500
 
 `3^val(A000040(n+1)+1, 3)`
+
+The canonical program, it is in `Seq.B001.C010`.
 -/
-
-namespace A227991.P12876042888289972500
-noncomputable section
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  3 ^ SequenceMachineLib.valuation (A000040 (n + 1) + 1).toNat 3
-
-end
-
-end A227991.P12876042888289972500
 
 namespace A227991
 
 /-- `3^val(A000040(n+1)+1, 3)` -/
 def P12876042888289972500.Spec : Prop :=
   ∀ n, (P12876042888289972500.a n : ℤ) = A227991 (n + 1)
+
+theorem P12876042888289972500.correct : P12876042888289972500.Spec := by
+  intro n
+  simp only [A227991, Nat.add_sub_cancel]
 
 end A227991
 
@@ -9246,6 +9260,10 @@ namespace A227995
 /-- `C(4*n, n)-a(n-1)` -/
 def P16953290831600448403.Spec : Prop :=
   ∀ n, P16953290831600448403.a n = A227995 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16953290831600448403.correct : P16953290831600448403.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A227995] [A227995.P16953290831600448403.a, A227995.P329768956790891278.a] []
 
 end A227995
 

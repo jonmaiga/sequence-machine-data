@@ -79,6 +79,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1927,6 +1928,10 @@ namespace A200047
 def P6766645716436514261.Spec : Prop :=
   ∀ n, P6766645716436514261.a n = A200047 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6766645716436514261.correct : P6766645716436514261.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A200047] [A200047.P6766645716436514261.a, A200047.P10441421293782454144.a] [A000045, A000045.P11838749114346432762.a, A000930, A000930.P1809025983395262284.a, A058278, A058278.P13103122703430390268.a]
+
 end A200047
 
 /-! ## A200047.P7202299125548075855
@@ -1976,6 +1981,10 @@ namespace A200047
 /-- `A000045(n)+A107458(n)-A013979(n)` -/
 def P17223782120534273969.Spec : Prop :=
   ∀ n, P17223782120534273969.a n = A200047 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17223782120534273969.correct : P17223782120534273969.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A200047] [A200047.P17223782120534273969.a, A200047.P10441421293782454144.a] [A000045, A000045.P11838749114346432762.a, A013979, A013979.P2913254575632178338.a, A107458, A107458.P1968559194221478417.a]
 
 end A200047
 
@@ -2029,6 +2038,10 @@ namespace A200047
 /-- `Δ[A000071(n+1)-A000930(n)]` -/
 def P441600840031289610.Spec : Prop :=
   ∀ n, P441600840031289610.a n = A200047 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P441600840031289610.correct : P441600840031289610.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A200047] [A200047.P441600840031289610.f1, A200047.P441600840031289610.a, A200047.P10441421293782454144.a] [A000071, A000071.P17543778731970887199.a, A000930, A000930.P1809025983395262284.a, A000045, A000045.P11838749114346432762.a]
 
 end A200047
 
@@ -2087,6 +2100,10 @@ namespace A200047
 /-- `Δ[Δ[a(n-1)+A000045(n-2)+a(n-3)]]` -/
 def P9746311966438242777.Spec : Prop :=
   ∀ n, P9746311966438242777.a n = A200047 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9746311966438242777.correct : P9746311966438242777.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A200047] [A200047.P9746311966438242777.f2, A200047.P9746311966438242777.f1, A200047.P9746311966438242777.a, A200047.P10441421293782454144.a] [A000045, A000045.P11838749114346432762.a]
 
 end A200047
 

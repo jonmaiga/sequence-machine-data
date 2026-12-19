@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -78,6 +79,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A010330: Numbers k such that C(k,3) = C(x,3) + C(y,3) is solvable.
@@ -2703,6 +2709,10 @@ namespace A010368
 /-- `ceil(A008416(2*n)/8)` -/
 def P3567695665872912610.Spec : Prop :=
   ∀ n, P3567695665872912610.a n = A010368 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3567695665872912610.correct : P3567695665872912610.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A010368] [A010368.P3567695665872912610.a, A010368.P5465867737350595894.a] []
 
 end A010368
 

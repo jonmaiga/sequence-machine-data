@@ -4454,6 +4454,36 @@ namespace A110034
 def P15932779079586370267.Spec : Prop :=
   ∀ n, P15932779079586370267.a n = A110034 n
 
+/-- Found by the tactic `generating_function`. -/
+theorem P15932779079586370267.correct : P15932779079586370267.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A110034, Nat.add_sub_cancel, A110034.P15932779079586370267.a, A110034.P1499386322616092355.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 4 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 4) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 2 - 1 = m + 1 by omega, show m + 1 < m + 2 by omega, show m + 2 - 2 = m by omega, show m < m + 2 by omega, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 4) _ _ (by simp)]
+        simp only [show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+
 end A110034
 
 /-! ## A110034.P3385178936015836752
@@ -4526,6 +4556,10 @@ namespace A110034
 def P13813712289315260100.Spec : Prop :=
   ∀ n, P13813712289315260100.a n = A110034 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P13813712289315260100.correct : P13813712289315260100.Spec := by
+  sequence_tactic Tactics.keepers_merged [A110034] [A110034.P13813712289315260100.f1, A110034.P13813712289315260100.a, A110034.P1499386322616092355.a] []
+
 end A110034
 
 /-! ## A110034.P8853325399600072961
@@ -4575,6 +4609,10 @@ namespace A110034
 def P294036134137617883.Spec : Prop :=
   ∀ n, P294036134137617883.a n = A110034 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P294036134137617883.correct : P294036134137617883.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A110034] [A110034.P294036134137617883.f1, A110034.P294036134137617883.a, A110034.P1499386322616092355.a] [A295671, A295671.P5336275724757938247.a]
+
 end A110034
 
 /-! ## A110034.P12255920247419870487
@@ -4597,6 +4635,10 @@ namespace A110034
 /-- `A128587(2*n)-a(n-1)` -/
 def P12255920247419870487.Spec : Prop :=
   ∀ n, P12255920247419870487.a n = A110034 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12255920247419870487.correct : P12255920247419870487.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A110034] [A110034.P12255920247419870487.a, A110034.P1499386322616092355.a] [A128587, A128587.P7309852469290401665.a, A118658, A118658.P8652943087803871292.a]
 
 end A110034
 
@@ -4644,6 +4686,27 @@ namespace A110034
 def P10962711845458935769.Spec : Prop :=
   ∀ n, P10962711845458935769.a n = A110034 n
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P10962711845458935769.correct : P10962711845458935769.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A110034, Nat.add_sub_cancel, A110034.P10962711845458935769.a, A110034.P1499386322616092355.a, A001519, A001519.P3024448327137573148.a, A064831, A064831.P15565744250995574709.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num
+    | m + 4 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 4) [1, -3, -1, 2] [1, -3, 0, 3, -1] [1] [1, -3, 0, 3, -1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd]
+      try simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 2 - 1 = m + 1 by omega, show m + 1 < m + 2 by omega, show m + 2 - 2 = m by omega, show m < m + 2 by omega, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 3 = m + 1 by omega, show m + 1 < m + 4 by omega, show m + 4 - 4 = m by omega, show m < m + 4 by omega, ↓reduceIte]
+      try push_cast
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
+
 end A110034
 
 /-! ## A110034.P7318827786318961856
@@ -4666,6 +4729,27 @@ namespace A110034
 /-- `A166516(n)-A001906(n)` -/
 def P7318827786318961856.Spec : Prop :=
   ∀ n, P7318827786318961856.a n = A110034 n
+
+/-- Found by the tactic `common_recurrence`. -/
+theorem P7318827786318961856.correct : P7318827786318961856.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A110034, Nat.add_sub_cancel, A110034.P7318827786318961856.a, A110034.P1499386322616092355.a, A001906, A001906.P15149022156944616941.a, A166516, A166516.P17722900836852842197.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num
+    | m + 4 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 4) [1, -3, -1, 2] [1, -3, 0, 3, -1] [1] [1, -3, 0, 3, -1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd]
+      try simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 2 - 1 = m + 1 by omega, show m + 1 < m + 2 by omega, show m + 2 - 2 = m by omega, show m < m + 2 by omega, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 3 = m + 1 by omega, show m + 1 < m + 4 by omega, show m + 4 - 4 = m by omega, show m < m + 4 by omega, ↓reduceIte]
+      try push_cast
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
 
 end A110034
 
@@ -4693,6 +4777,10 @@ namespace A110034
 def P11131844227709725820.Spec : Prop :=
   ∀ n, P11131844227709725820.a n = A110034 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11131844227709725820.correct : P11131844227709725820.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A110034] [A110034.P11131844227709725820.f1, A110034.P11131844227709725820.a, A110034.P1499386322616092355.a] [A001519, A001519.P3024448327137573148.a, A001654, A001654.P2587154079132953885.a]
+
 end A110034
 
 /-! ## A110034.P15980227711031102244
@@ -4715,6 +4803,10 @@ namespace A110034
 /-- `A129905(n)-A192068(n+1)` -/
 def P15980227711031102244.Spec : Prop :=
   ∀ n, P15980227711031102244.a n = A110034 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P15980227711031102244.correct : P15980227711031102244.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A110034] [A110034.P15980227711031102244.a, A110034.P1499386322616092355.a] [A129905, A129905.P12695801977508136445.a, A192068, A192068.P1473345249248209365.a, A000045, A000045.P11838749114346432762.a]
 
 end A110034
 
@@ -4739,6 +4831,10 @@ namespace A110034
 def P1940189986025082224.Spec : Prop :=
   ∀ n, P1940189986025082224.a n = A110034 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1940189986025082224.correct : P1940189986025082224.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A110034] [A110034.P1940189986025082224.a, A110034.P1499386322616092355.a] [A059840, A059840.P6850656294531445308.a, A099016, A099016.P11074582352199998274.a]
+
 end A110034
 
 /-! ## A110034.P14822146162763462363
@@ -4762,6 +4858,29 @@ namespace A110034
 def P14822146162763462363.Spec : Prop :=
   ∀ n, P14822146162763462363.a n = A110034 n
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P14822146162763462363.correct : P14822146162763462363.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A110034, Nat.add_sub_cancel, A110034.P14822146162763462363.a, A110034.P1499386322616092355.a, A001519, A001519.P3024448327137573148.a, A038990, A038990.P825621198314392982.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num
+    | m + 4 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 4) [1, -3, -1, 2] [1, -3, 0, 3, -1] [1] [1, -3, 0, 3, -1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd]
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 4) [1, -1, -1, 2] [1, -3, 0, 3, -1] [1] [1, -3, 0, 3, -1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+      try simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 2 - 1 = m + 1 by omega, show m + 1 < m + 2 by omega, show m + 2 - 2 = m by omega, show m < m + 2 by omega, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 4 - 1 = m + 3 by omega, show m + 3 < m + 4 by omega, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, ↓reduceIte]
+      try push_cast
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
+
 end A110034
 
 /-! ## A110034.P2325027779278006698
@@ -4784,6 +4903,10 @@ namespace A110034
 /-- `A166516(n)-A000045(2*n)` -/
 def P2325027779278006698.Spec : Prop :=
   ∀ n, P2325027779278006698.a n = A110034 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2325027779278006698.correct : P2325027779278006698.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A110034] [A110034.P2325027779278006698.a, A110034.P1499386322616092355.a] [A000045, A000045.P11838749114346432762.a, A166516, A166516.P17722900836852842197.a]
 
 end A110034
 

@@ -32,7 +32,6 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C042
 import Seq.B000.C046
 import Seq.B000.C047
@@ -90,6 +89,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2818,6 +2818,10 @@ namespace A180857
 def P6788039625853988412.Spec : Prop :=
   ∀ n, P6788039625853988412.a n = A180857 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6788039625853988412.correct : P6788039625853988412.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A180857] [A180857.P6788039625853988412.f1, A180857.P6788039625853988412.a, A180857.P17168249748716765138.a] [A317614, A317614.P13895256107807707819.a]
+
 end A180857
 
 /-! ## A180857.P12371425581824572034
@@ -3437,6 +3441,10 @@ namespace A180861
 def P12077839774142314039.Spec : Prop :=
   ∀ n, P12077839774142314039.a n = A180861 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12077839774142314039.correct : P12077839774142314039.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A180861] [A180861.P12077839774142314039.f2, A180861.P12077839774142314039.f1, A180861.P12077839774142314039.a, A180861.P13785153694488419393.a] [A145051, A145051.P9897658964892846846.a]
+
 end A180861
 
 /-! ## A180861.P12129837162411739593
@@ -3540,6 +3548,10 @@ namespace A180861
 /-- `∑[A000035(n)+∑[A029579(n)]]` -/
 def P12836065139129332550.Spec : Prop :=
   ∀ n, P12836065139129332550.a n = A180861 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12836065139129332550.correct : P12836065139129332550.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A180861] [A180861.P12836065139129332550.f2, A180861.P12836065139129332550.f1, A180861.P12836065139129332550.a, A180861.P13785153694488419393.a] [A000035, A000035.P2023072528413494694.a, A029579, A029579.P18035164306793945485.a]
 
 end A180861
 

@@ -8,7 +8,6 @@ import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
-import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
@@ -100,6 +99,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -719,6 +720,10 @@ namespace A340215
 def P3742706888516484948.Spec : Prop :=
   ∀ n, P3742706888516484948.a n = A340215 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3742706888516484948.correct : P3742706888516484948.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A340215] [A340215.P3742706888516484948.f1, A340215.P3742706888516484948.a, A340215.P8583781060442723777.a] [A164421, A164421.P18066691477411697098.a, A164477, A164477.P10418596633984336571.a]
+
 end A340215
 
 /-! ## A340215.P3724234537806288911
@@ -747,6 +752,10 @@ namespace A340215
 /-- `Δ[Δ[A164477(n+4)-A020718(n+1)]]` -/
 def P3724234537806288911.Spec : Prop :=
   ∀ n, P3724234537806288911.a n = A340215 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3724234537806288911.correct : P3724234537806288911.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A340215] [A340215.P3724234537806288911.f2, A340215.P3724234537806288911.f1, A340215.P3724234537806288911.a, A340215.P8583781060442723777.a] [A020718, A020718.P14910920242116792938.a, A164477, A164477.P10418596633984336571.a]
 
 end A340215
 
@@ -3420,6 +3429,10 @@ namespace A340257
 /-- `∑[∑[n+1]*Δ[2*a(n-1)]]` -/
 def P5602474700314202734.Spec : Prop :=
   ∀ n, P5602474700314202734.a n = A340257 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5602474700314202734.correct : P5602474700314202734.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A340257] [A340257.P5602474700314202734.f2, A340257.P5602474700314202734.f3, A340257.P5602474700314202734.f1, A340257.P5602474700314202734.a, A340257.P4923736256052234749.a] []
 
 end A340257
 

@@ -19,6 +19,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
@@ -104,6 +105,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -349,7 +352,7 @@ end A037121.P1159466100666251192
 /-!
 # A037123: a(n) = a(n-1) + sum of digits of n.
 
-The programs for A037123, the canonical program `A037123.P656767004676487668` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037123 has offset 0).
+The programs for A037123, the canonical program `A037123.P656767004676487668` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037123 has offset 0).
 
 The definition of A037123 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -358,7 +361,7 @@ The definition of A037123 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑{digits}[n, #]]`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A037123
@@ -922,7 +925,7 @@ end A037123
 /-!
 # A037124: Numbers that contain only one nonzero digit.
 
-The programs for A037124, the canonical program `A037124.P10531659379818548989` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037124 has offset 1).
+The programs for A037124, the canonical program `A037124.P10531659379818548989` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037124 has offset 1).
 
 The definition of A037124 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -954,7 +957,7 @@ end A037124
 
 `10*a(n-9)` with `a(0)=1, a(1)=2, a(2)=3, a(3)=4, a(4)=5, a(5)=6, a(6)=7, a(7)=8, a(8)=9`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A037124
@@ -3452,6 +3455,10 @@ namespace A037140
 def P202253870691954898.Spec : Prop :=
   ∀ n, P202253870691954898.a n = A037140 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P202253870691954898.correct : P202253870691954898.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A037140] [A037140.P202253870691954898.a, A037140.P3050859849392477551.a] [A000045, A000045.P11838749114346432762.a]
+
 end A037140
 
 /-! ## A037140.P3050859849392477551
@@ -3983,7 +3990,7 @@ end A037140
 /-!
 # A037141: Convolution of natural numbers n >= 1 with Fibonacci numbers F(k), for k >= -5, with F(-n)=(-1)^(n+1)*F(n);.
 
-The programs for A037141, the canonical program `A037141.P16849334896881435502` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037141 has offset 0).
+The programs for A037141, the canonical program `A037141.P16849334896881435502` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037141 has offset 0).
 
 The definition of A037141 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3992,7 +3999,7 @@ The definition of A037141 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((5-8x)/(1-3x+2x^2+x^3-x^4))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A037141
@@ -5755,7 +5762,7 @@ end A037144
 /-!
 # A037145: Expansion of 1/((1-x^2)*(1-x^3)*(1-x^4)*(1-x^5)*(1-x^6)).
 
-The programs for A037145, the canonical program `A037145.P14292097428719380923` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037145 has offset 0).
+The programs for A037145, the canonical program `A037145.P14292097428719380923` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037145 has offset 0).
 
 The definition of A037145 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x^2-x^3-x^4+2x^7+2x^8+x^9-x^11-2x^12-2x^13+x^16+x^17+x^18-x^20))` (program `A037145.P14292097428719380923`, by `A037145.P14292097428719380923.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5764,7 +5771,7 @@ The definition of A037145 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x^2-x^3-x^4+2x^7+2x^8+x^9-x^11-2x^12-2x^13+x^16+x^17+x^18-x^20))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A037145
@@ -6814,7 +6821,7 @@ end A037155.P9046367454338866878
 /-!
 # A037156: a(n) = 10^n*(10^n+1)/2.
 
-The programs for A037156, the canonical program `A037156.P2936529416865772698` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037156 has offset 0).
+The programs for A037156, the canonical program `A037156.P2936529416865772698` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037156 has offset 0).
 
 The definition of A037156 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `10^n*(10^n+1)/2` (program `A037156.P15848968868545289750`, by `A037156.P15848968868545289750.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6876,7 +6883,7 @@ end A037156
 
 `110*a(n-1)-1000*a(n-2)` with `a(0)=1, a(1)=55`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A037156
@@ -8190,6 +8197,10 @@ namespace A037165
 def P14386136476686773654.Spec : Prop :=
   ∀ n, P14386136476686773654.a n = A037165 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14386136476686773654.correct : P14386136476686773654.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A037165] [A037165.P14386136476686773654.a, A037165.P6513622621090832271.a] []
+
 end A037165
 
 /-! ## A037165.P4067696996459882634
@@ -9313,6 +9324,10 @@ namespace A037167
 def P4719406931946246110.Spec : Prop :=
   ∀ n, P4719406931946246110.a n = A037167 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4719406931946246110.correct : P4719406931946246110.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A037167] [A037167.P4719406931946246110.a, A037167.P4374457487449018136.a] []
+
 end A037167
 
 /-! ## A037167.P18369240265802589919
@@ -9817,6 +9832,10 @@ namespace A037168
 /-- `A100484(n+1)-2` -/
 def P13576184599886110943.Spec : Prop :=
   ∀ n, P13576184599886110943.a n = A037168 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13576184599886110943.correct : P13576184599886110943.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A037168] [A037168.P13576184599886110943.a, A037168.P225285487484933431.a] []
 
 end A037168
 

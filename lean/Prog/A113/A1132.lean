@@ -108,6 +108,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1936,6 +1937,10 @@ namespace A113224
 def P5627682648101870068.Spec : Prop :=
   ∀ n, P5627682648101870068.a n = A113224 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P5627682648101870068.correct : P5627682648101870068.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A113224] [A113224.P5627682648101870068.f1, A113224.P5627682648101870068.a, A113224.P17804576340316238589.a] [A000035, A000035.P2023072528413494694.a, A001333, A001333.P7655660048620087713.a, A137199, A137199.P4171463353060273449.a]
+
 end A113224
 
 /-! ## A113224.P5226054948094284723
@@ -2105,6 +2110,10 @@ namespace A113224
 def P8396130745229214807.Spec : Prop :=
   ∀ n, P8396130745229214807.a n = A113224 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P8396130745229214807.correct : P8396130745229214807.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A113224] [A113224.P8396130745229214807.a, A113224.P17804576340316238589.a] [A000035, A000035.P2023072528413494694.a, A001333, A001333.P7655660048620087713.a, A010673, A010673.P315411129155871031.a, A100828, A100828.P408839149086892561.a]
+
 end A113224
 
 /-! ## A113224.P5004146897994183305
@@ -2157,6 +2166,10 @@ namespace A113224
 /-- `∑[A111954(n)+A000129(n)]` -/
 def P2245840120044105757.Spec : Prop :=
   ∀ n, P2245840120044105757.a n = A113224 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P2245840120044105757.correct : P2245840120044105757.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A113224] [A113224.P2245840120044105757.f1, A113224.P2245840120044105757.a, A113224.P17804576340316238589.a] [A000035, A000035.P2023072528413494694.a, A000129, A000129.P3563729298025900801.a, A001333, A001333.P7655660048620087713.a, A111954, A111954.P2161245122123074090.a]
 
 end A113224
 

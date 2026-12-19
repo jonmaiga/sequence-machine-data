@@ -115,6 +115,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1802,6 +1803,10 @@ namespace A082907
 def P7962444343792081678.Spec : Prop :=
   ∀ n, (P7962444343792081678.a n : ℤ) = A082907 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7962444343792081678.correct : P7962444343792081678.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A082907] [A082907.P7962444343792081678.a, A082907.P13189701143916682602.a] []
+
 end A082907
 
 /-! ## A082907.P9429556529742000364
@@ -3110,6 +3115,10 @@ namespace A082910
 /-- `A000040(A001223(n+1))` -/
 def P2751225742922623237.Spec : Prop :=
   ∀ n, P2751225742922623237.a n = A082910 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2751225742922623237.correct : P2751225742922623237.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A082910] [A082910.P2751225742922623237.a, A082910.P3727827180533650238.a] []
 
 end A082910
 
@@ -12075,6 +12084,10 @@ namespace A082986
 def P7892965002526330704.Spec : Prop :=
   ∀ n, P7892965002526330704.a n = A082986 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7892965002526330704.correct : P7892965002526330704.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A082986] [A082986.P7892965002526330704.a, A082986.P388309829072256619.f3, A082986.P388309829072256619.f2, A082986.P388309829072256619.f1, A082986.P388309829072256619.a] []
+
 end A082986
 
 /-! ## A082986.P9343234027829069290
@@ -13699,6 +13712,10 @@ namespace A082996
 /-- `∑[A185014(∑{e}[n+1, #])]` -/
 def P13218804255517616000.Spec : Prop :=
   ∀ n, P13218804255517616000.a n = A082996 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13218804255517616000.correct : P13218804255517616000.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A082996] [A082996.P13218804255517616000.f2, A082996.P13218804255517616000.f1, A082996.P13218804255517616000.a, A082996.P4943741705967343667.f1, A082996.P4943741705967343667.a] []
 
 end A082996
 

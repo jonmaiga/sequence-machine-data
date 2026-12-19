@@ -108,6 +108,9 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1608,6 +1611,10 @@ namespace A100304
 def P17968460427137628802.Spec : Prop :=
   ∀ n, P17968460427137628802.a n = (A100304 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P17968460427137628802.correct : P17968460427137628802.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A100304] [A100304.P17968460427137628802.a, A100304.P4616277992626189445.a] [A040000, A040000.P13981935369101830614.a, A100303, A100303.P1884561300210039514.a]
+
 end A100304
 
 /-! ## A100304.P584695447458849992
@@ -1654,6 +1661,10 @@ namespace A100304
 def P5334927742256474816.Spec : Prop :=
   ∀ n, P5334927742256474816.a n = (A100304 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P5334927742256474816.correct : P5334927742256474816.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A100304] [A100304.P5334927742256474816.a, A100304.P4616277992626189445.a] [A100303, A100303.P1884561300210039514.a, A104435, A104435.P924208720899666777.a]
+
 end A100304
 
 /-! ## A100304.P742320452483767046
@@ -1676,6 +1687,10 @@ namespace A100304
 /-- `A100303(n)/A280560(2*n)` -/
 def P742320452483767046.Spec : Prop :=
   ∀ n, P742320452483767046.a n = (A100304 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P742320452483767046.correct : P742320452483767046.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A100304] [A100304.P742320452483767046.a, A100304.P4616277992626189445.a] [A100303, A100303.P1884561300210039514.a, A280560, A280560.P9369232891189533004.a]
 
 end A100304
 
@@ -4463,6 +4478,10 @@ namespace A100314
 /-- `abs(1-A176691(n))` -/
 def P11241999694365632555.Spec : Prop :=
   ∀ n, P11241999694365632555.a n = A100314 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11241999694365632555.correct : P11241999694365632555.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A100314] [A100314.P11241999694365632555.a, A100314.P9525572227045906692.a] [A176691, A176691.P17064043536026468314.a]
 
 end A100314
 
@@ -9216,6 +9235,10 @@ namespace A100335
 def P16782952732257478322.Spec : Prop :=
   ∀ n, P16782952732257478322.a n = A100335 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16782952732257478322.correct : P16782952732257478322.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A100335] [A100335.P16782952732257478322.a, A100335.P4873476801702266139.a] [A010892, A010892.P4802983290749115514.a, A131708, A131708.P14691691622728672737.a, A137221, A137221.P907163541740090224.a]
+
 end A100335
 
 /-! ## A100335.P14805499639843272140
@@ -12589,6 +12612,10 @@ namespace A100368
 def P8371070712072046887.Spec : Prop :=
   ∀ n, P8371070712072046887.a n = A100368 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8371070712072046887.correct : P8371070712072046887.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A100368] [A100368.P8371070712072046887.a, A100368.P13264735113197873513.a] [A000027, A000027.P10331202704469894836.a, A038550, A038550.P2945403005886742259.f1, A038550.P2945403005886742259.f2, A038550.P2945403005886742259.a, A087436, A087436.P13287701826401831056.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A007814, A007814.P13537437864234730737.a, A001511, A001511.P17146462531039486101.a]
+
 end A100368
 
 /-! ## A100368.P11707205397905569775
@@ -14899,6 +14926,10 @@ namespace A100381
 def P9384559987602520607.Spec : Prop :=
   ∀ n, P9384559987602520607.a n = (A100381 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P9384559987602520607.correct : P9384559987602520607.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A100381] [A100381.P9384559987602520607.a, A100381.P11000662029855507408.a] []
+
 end A100381
 
 /-! ## A100381.P15587709638786228528
@@ -15597,7 +15628,7 @@ end A100387
 /-!
 # A100388: a(n) = Bell(n) + Fibonacci(n).
 
-The programs for A100388, the canonical program `A100388.P3433262729925208208` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100388 has offset 0).
+The programs for A100388, the canonical program `A100388.P3433262729925208208` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100388 has offset 0).
 
 The definition of A100388 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000110(n)+A000045(n)` (program `A100388.P3433262729925208208`, by `A100388.P3433262729925208208.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -15636,7 +15667,7 @@ end A100388
 
 `A000110(n)+A000045(n)`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A100388
@@ -15856,7 +15887,7 @@ end A100388
 /-!
 # A100389: a(n) = Bell(n) - Fibonacci(n).
 
-The programs for A100389, the canonical program `A100389.P1875209427902554330` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100389 has offset 0).
+The programs for A100389, the canonical program `A100389.P1875209427902554330` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100389 has offset 0).
 
 The definition of A100389 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000110(n)-A000045(n)` (program `A100389.P1875209427902554330`, by `A100389.P1875209427902554330.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -15865,7 +15896,7 @@ The definition of A100389 is `verified`: the Lean definition is proven equivalen
 
 `A000110(n)-A000045(n)`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A100389
@@ -17469,6 +17500,10 @@ namespace A100394
 def P1880373662043632610.Spec : Prop :=
   ∀ n, P1880373662043632610.a n = A100394 (n + 1)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P1880373662043632610.correct : P1880373662043632610.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A100394] [A100394.P1880373662043632610.a, A100394.P7851725404528444770.a] [A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A006530, A006530.P7497384957521200611.a, A023590, A023590.P10993388026348196137.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a, A072055, A072055.P8252801676711237860.a]
+
 end A100394
 
 /-! ## A100394.P15010663607219049715
@@ -17709,7 +17744,7 @@ end A100397.P12991693226645681288
 /-!
 # A100399: a(n) = Fibonacci(n)^n.
 
-The programs for A100399, the canonical program `A100399.P867976258850218576` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100399 has offset 0).
+The programs for A100399, the canonical program `A100399.P867976258850218576` is in `Seq.B001.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A100399 has offset 0).
 
 The definition of A100399 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000045(n)^n` (program `A100399.P867976258850218576`, by `A100399.P867976258850218576.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -17718,7 +17753,7 @@ The definition of A100399 is `verified`: the Lean definition is proven equivalen
 
 `A000045(n)^n`
 
-The canonical program, it is in `Seq.B001.C004`.
+The canonical program, it is in `Seq.B001.C005`.
 -/
 
 namespace A100399

@@ -19,6 +19,7 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
+import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
 import Seq.B000.C024
@@ -110,6 +111,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2846,6 +2849,10 @@ namespace A133820
 def P9029933150439119708.Spec : Prop :=
   ∀ n, P9029933150439119708.a n = (A133820 (n + 1) : ℝ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9029933150439119708.correct : P9029933150439119708.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A133820] [A133820.P9029933150439119708.a, A133820.P16676047363186325377.a] [A002260, A002260.P9170571874073898642.a]
+
 end A133820
 
 /-! ## A133820.P5017336434284129527
@@ -4085,6 +4092,10 @@ namespace A133823
 /-- `A004737(A000027(n+1))²*A004737(n+1)` -/
 def P10155640830278019799.Spec : Prop :=
   ∀ n, P10155640830278019799.a n = A133823 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10155640830278019799.correct : P10155640830278019799.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A133823] [A133823.P10155640830278019799.a, A133823.P6955847078214213763.a] [A000027, A000027.P10331202704469894836.a, A004737, A004737.P12416270940268694316.a, A028391, A028391.P17198271841435315725.a, A053615, A053615.P2131948520812356575.a]
 
 end A133823
 
@@ -6715,6 +6726,10 @@ namespace A133851
 /-- `a(n-3)/(1/2)²` -/
 def P17843799797083876285.Spec : Prop :=
   ∀ n, P17843799797083876285.a n = (A133851 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17843799797083876285.correct : P17843799797083876285.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A133851] [A133851.P17843799797083876285.a, A133851.P11327651455349499787.a] []
 
 end A133851
 

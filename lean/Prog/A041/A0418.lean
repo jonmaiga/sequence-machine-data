@@ -34,6 +34,7 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1131,6 +1132,10 @@ namespace A041839
 /-- `A041199(n)/Δ[A001651(n+1)]` -/
 def P10279032974662183541.Spec : Prop :=
   ∀ n, P10279032974662183541.a n = (A041839 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10279032974662183541.correct : P10279032974662183541.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041839] [A041839.P10279032974662183541.f1, A041839.P10279032974662183541.a, A041839.P6147353731586544628.a] [A001651, A001651.P13723075172717705446.a, A041199, A041199.P16928882617088267696.a]
 
 end A041839
 

@@ -41,7 +41,6 @@ import Seq.B000.C040
 import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
-import Seq.B000.C047
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -105,6 +104,8 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2732,6 +2733,10 @@ namespace A098219
 def P7557240245940565595.Spec : Prop :=
   ∀ n, P7557240245940565595.a n = A098219 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7557240245940565595.correct : P7557240245940565595.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A098219] [A098219.P7557240245940565595.f1, A098219.P7557240245940565595.a, A098219.P11141698969919353704.a] []
+
 end A098219
 
 /-! ## A098219.P17946235837121502547
@@ -4025,6 +4030,10 @@ namespace A098231
 /-- `A098815(n+1)-4` -/
 def P12869632736671658526.Spec : Prop :=
   ∀ n, P12869632736671658526.a n = A098231 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12869632736671658526.correct : P12869632736671658526.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A098231] [A098231.P12869632736671658526.a, A098231.P11769522618136244573.a] [A001348, A001348.P1877427726897930232.a, A098815, A098815.P1447780009717290044.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A000225, A000225.P6535533121115206393.a]
 
 end A098231
 
@@ -6390,6 +6399,10 @@ namespace A098245
 /-- `∑[A154597(Δ[n²])]` -/
 def P3445400445754125987.Spec : Prop :=
   ∀ n, P3445400445754125987.a n = A098245 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P3445400445754125987.correct : P3445400445754125987.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A098245] [A098245.P3445400445754125987.f2, A098245.P3445400445754125987.f1, A098245.P3445400445754125987.a, A098245.P9653090317324793767.a] [A154597, A154597.P11727462255335555935.a]
 
 end A098245
 

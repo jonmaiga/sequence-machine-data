@@ -120,6 +120,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -128,7 +130,7 @@ set_option linter.unreachableTactic false
 /-!
 # A072600: Numbers which in base 2 have fewer 0's than 1's.
 
-The programs for A072600, the canonical program `A072600.P7876839337563508187` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072600 has offset 1).
+The programs for A072600, the canonical program `A072600.P7876839337563508187` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072600 has offset 1).
 
 The definition of A072600 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -137,7 +139,7 @@ The definition of A072600 is `conjectured`: the Lean definition is a formula tha
 
 `lt[0, a(floor(n/2))-(-1)^n]` with `a(0)=0`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A072600
@@ -706,7 +708,7 @@ end A072600
 /-!
 # A072601: Numbers which in base 2 have at least as many 1's as 0's.
 
-The programs for A072601, the canonical program `A072601.P5617687946353484983` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072601 has offset 1).
+The programs for A072601, the canonical program `A072601.P5617687946353484983` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072601 has offset 1).
 
 The definition of A072601 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -715,7 +717,7 @@ The definition of A072601 is `conjectured`: the Lean definition is a formula tha
 
 `lt[or(1, n), 4*a(and(n, n-1))]` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A072601
@@ -1281,7 +1283,7 @@ end A072601
 /-!
 # A072602: Numbers such that in base 2 the number of 0's is >= the number of 1's.
 
-The programs for A072602, the canonical program `A072602.P3826960900777268043` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072602 has offset 1).
+The programs for A072602, the canonical program `A072602.P3826960900777268043` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072602 has offset 1).
 
 The definition of A072602 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1319,7 +1321,7 @@ end A072602
 
 `lt[a(floor(n/2))-(-1)^n, 0]` with `a(0)=0, a(1)=0`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A072602
@@ -1848,7 +1850,7 @@ end A072602
 /-!
 # A072603: Numbers which in base 2 have more 0's than 1's.
 
-The programs for A072603, the canonical program `A072603.P14089491065683936383` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072603 has offset 1).
+The programs for A072603, the canonical program `A072603.P14089491065683936383` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072603 has offset 1).
 
 The definition of A072603 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1857,7 +1859,7 @@ The definition of A072603 is `conjectured`: the Lean definition is a formula tha
 
 `lt[a(floor(n/2))-(-1)^n, 0]` with `a(0)=0`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A072603
@@ -4136,7 +4138,7 @@ end A072612.P8835780668226707607
 /-!
 # A072613: Number of numbers of the form p*q (p, q distinct primes) less than or equal to n.
 
-The programs for A072613, the canonical program `A072613.P9908731566658722715` is in `Seq.B000.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072613 has offset 1).
+The programs for A072613, the canonical program `A072613.P9908731566658722715` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A072613 has offset 1).
 
 The definition of A072613 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -4145,7 +4147,7 @@ The definition of A072613 is `conjectured`: the Lean definition is a formula tha
 
 `∑[val(∑{e}[n+1, #²]+n+1, n+3)]`
 
-The canonical program, it is in `Seq.B000.C014`.
+The canonical program, it is in `Seq.B000.C013`.
 -/
 
 namespace A072613
@@ -14810,6 +14812,10 @@ namespace A072677
 def P11705217386368564478.Spec : Prop :=
   ∀ n, P11705217386368564478.a n = A072677 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11705217386368564478.correct : P11705217386368564478.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A072677] [A072677.P11705217386368564478.a, A072677.P15673832818154318701.a] []
+
 end A072677
 
 /-! ## A072677.P3833441683542452947
@@ -16010,6 +16016,10 @@ namespace A072682
 /-- `A072708(n+4)-45` -/
 def P13962151964381161452.Spec : Prop :=
   ∀ n, P13962151964381161452.a n = A072682 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13962151964381161452.correct : P13962151964381161452.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A072682] [A072682.P13962151964381161452.a, A072682.P2654826876211273636.a] [A072708, A072708.P11217869569009491459.a]
 
 end A072682
 

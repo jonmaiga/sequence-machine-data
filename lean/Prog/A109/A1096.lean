@@ -98,6 +98,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2974,6 +2976,10 @@ namespace A109620
 def P2450439805135047849.Spec : Prop :=
   ∀ n, P2450439805135047849.a n = A109620 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2450439805135047849.correct : P2450439805135047849.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A109620] [A109620.P2450439805135047849.a, A109620.P1295860084629213716.a] []
+
 end A109620
 
 /-! ## A109620.P7727804532240030678
@@ -2996,6 +3002,10 @@ namespace A109620
 /-- `2*C(n, 3)-1-n` -/
 def P7727804532240030678.Spec : Prop :=
   ∀ n, P7727804532240030678.a n = A109620 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7727804532240030678.correct : P7727804532240030678.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A109620] [A109620.P7727804532240030678.a, A109620.P1295860084629213716.a] []
 
 end A109620
 
@@ -3045,6 +3055,10 @@ namespace A109620
 /-- `C(n, 3)+C(n, 3)-(n+1)` -/
 def P17909703942188994541.Spec : Prop :=
   ∀ n, P17909703942188994541.a n = A109620 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17909703942188994541.correct : P17909703942188994541.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A109620] [A109620.P17909703942188994541.a, A109620.P1295860084629213716.a] []
 
 end A109620
 
@@ -3681,6 +3695,10 @@ namespace A109622
 /-- `∑[∑[1-a(n-1)]²]-n` -/
 def P6158379355532732216.Spec : Prop :=
   ∀ n, P6158379355532732216.a n = A109622 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6158379355532732216.correct : P6158379355532732216.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A109622] [A109622.P6158379355532732216.f2, A109622.P6158379355532732216.f1, A109622.P6158379355532732216.a, A109622.P8458736904500256362.a] [A005993, A005993.P1030123146035920100.a]
 
 end A109622
 

@@ -1,4 +1,5 @@
 import SequenceMachineLib.Basic
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -17,7 +18,6 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C022
-import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
@@ -91,6 +91,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.window7_closers_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A380600: Irregular table T(n, k), n > 0, k = 1..A000005(n) read by rows: the n-th row lists the numbers of the form n * (d-1) / d with d a positive divisor of n.
@@ -4585,6 +4590,10 @@ namespace A380696
 /-- `Δ[A115339(n+2)]²` -/
 def P6209706427698542413.Spec : Prop :=
   ∀ n, P6209706427698542413.a n = A380696 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6209706427698542413.correct : P6209706427698542413.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A380696] [A380696.P6209706427698542413.f1, A380696.P6209706427698542413.a, A380696.P9925339631947342696.f1, A380696.P9925339631947342696.a] [A115339, A115339.P4563225933081427391.a]
 
 end A380696
 

@@ -30,7 +30,7 @@ import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
-import Seq.B000.C032
+import Seq.B000.C031
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C036
@@ -110,6 +110,9 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4256,6 +4259,10 @@ namespace A052127
 def P12506651494240327153.Spec : Prop :=
   ∀ n, P12506651494240327153.a n = A052127 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12506651494240327153.correct : P12506651494240327153.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A052127] [A052127.P12506651494240327153.a, A052127.P60015521498032768.a] []
+
 end A052127
 
 /-! ## A052127.P11772312079868733241
@@ -8075,6 +8082,10 @@ namespace A052150
 def P1902441016159666905.Spec : Prop :=
   ∀ n, P1902441016159666905.a n = A052150 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P1902441016159666905.correct : P1902441016159666905.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A052150] [A052150.P1902441016159666905.f2, A052150.P1902441016159666905.f1, A052150.P1902441016159666905.a, A052150.P2564806244058261931.a] [A120463, A120463.P10013612852783825773.a]
+
 end A052150
 
 /-! ## A052150.P11462404992304330203
@@ -9480,6 +9491,10 @@ namespace A052156
 def P14416718432363768521.Spec : Prop :=
   ∀ n, P14416718432363768521.a n = (A052156 n : ℝ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14416718432363768521.correct : P14416718432363768521.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A052156] [A052156.P14416718432363768521.a, A052156.P6548149786995819042.a] []
+
 end A052156
 
 /-! ## A052156.P17431405744911474644
@@ -9811,6 +9826,10 @@ namespace A052156
 /-- `A025579(n+1)/A373565(n)` -/
 def P5879592290028299090.Spec : Prop :=
   ∀ n, P5879592290028299090.a n = (A052156 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5879592290028299090.correct : P5879592290028299090.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A052156] [A052156.P5879592290028299090.a, A052156.P6548149786995819042.a] [A025579, A025579.P2385008044274395620.a, A373565, A373565.P16782235386161217431.a]
 
 end A052156
 
@@ -11559,6 +11578,10 @@ namespace A052161
 def P6201458900312380504.Spec : Prop :=
   ∀ n, P6201458900312380504.a n = A052161 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P6201458900312380504.correct : P6201458900312380504.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A052161] [A052161.P6201458900312380504.f2, A052161.P6201458900312380504.f1, A052161.P6201458900312380504.a, A052161.P17942717720509901001.a] [A052992, A052992.P16930724636165562146.a]
+
 end A052161
 
 /-! ## A052161.P3384987513177811647
@@ -11588,6 +11611,10 @@ namespace A052161
 def P3384987513177811647.Spec : Prop :=
   ∀ n, P3384987513177811647.a n = A052161 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P3384987513177811647.correct : P3384987513177811647.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A052161] [A052161.P3384987513177811647.f2, A052161.P3384987513177811647.f1, A052161.P3384987513177811647.a, A052161.P17942717720509901001.a] [A097074, A097074.P10849779832449656330.a]
+
 end A052161
 
 /-! ## A052161.P11505213449761559075
@@ -11616,6 +11643,10 @@ namespace A052161
 /-- `∑[∑[A097163(2*n)]]` -/
 def P11505213449761559075.Spec : Prop :=
   ∀ n, P11505213449761559075.a n = A052161 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P11505213449761559075.correct : P11505213449761559075.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A052161] [A052161.P11505213449761559075.f2, A052161.P11505213449761559075.f1, A052161.P11505213449761559075.a, A052161.P17942717720509901001.a] [A097163, A097163.P15039010162723198516.a]
 
 end A052161
 

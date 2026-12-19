@@ -95,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2285,6 +2286,10 @@ namespace A249547
 /-- `∑[∑[∑[ogf((2x+3x^2)/(1+x))]]]` -/
 def P2417368125451934179.Spec : Prop :=
   ∀ n, P2417368125451934179.a n = A249547 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2417368125451934179.correct : P2417368125451934179.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A249547] [A249547.P2417368125451934179.f3, A249547.P2417368125451934179.f2, A249547.P2417368125451934179.f1, A249547.P2417368125451934179.a, A249547.P16378207673906961832.a] []
 
 end A249547
 

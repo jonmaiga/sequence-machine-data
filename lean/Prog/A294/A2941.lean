@@ -40,6 +40,7 @@ import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
+import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B001.C000
@@ -102,6 +103,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5107,6 +5110,10 @@ namespace A294143
 def P14343265428512616735.Spec : Prop :=
   ∀ n, P14343265428512616735.a n = A294143 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14343265428512616735.correct : P14343265428512616735.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A294143] [A294143.P14343265428512616735.a, A294143.P64165350304359617.f1, A294143.P64165350304359617.a] [A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A294146, A294146.P12191969975998250759.f1, A294146.P12191969975998250759.a]
+
 end A294143
 
 /-! ## A294143.P9925055430655712424
@@ -6856,6 +6863,10 @@ namespace A294152
 def P12455333347471354375.Spec : Prop :=
   ∀ n, P12455333347471354375.a n = A294152 (n + 1)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P12455333347471354375.correct : P12455333347471354375.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A294152] [A294152.P12455333347471354375.f1, A294152.P12455333347471354375.a, A294152.P3234085941456159962.a] [A301653, A301653.P18243183182147642949.a]
+
 end A294152
 
 /-! ## A294152.P4175332547194047640
@@ -6884,6 +6895,10 @@ namespace A294152
 /-- `∑[∑[A004146(n)]]+n²` -/
 def P4175332547194047640.Spec : Prop :=
   ∀ n, P4175332547194047640.a n = A294152 (n + 1)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P4175332547194047640.correct : P4175332547194047640.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A294152] [A294152.P4175332547194047640.f2, A294152.P4175332547194047640.f1, A294152.P4175332547194047640.a, A294152.P3234085941456159962.a] [A004146, A004146.P7346826017881566823.a, A000032, A000032.P8352177345629330861.a]
 
 end A294152
 

@@ -104,6 +104,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4592,6 +4593,10 @@ namespace A287839
 /-- `Δ[Δ[A015589(n)/8]]` -/
 def P2316615355323812688.Spec : Prop :=
   ∀ n, P2316615355323812688.a n = (A287839 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P2316615355323812688.correct : P2316615355323812688.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A287839] [A287839.P2316615355323812688.f2, A287839.P2316615355323812688.f1, A287839.P2316615355323812688.a, A287839.P16634011496877621402.a] [A015589, A015589.P15664377898830511896.a]
 
 end A287839
 

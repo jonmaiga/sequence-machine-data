@@ -116,6 +116,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -198,6 +200,10 @@ namespace A001000
 /-- `A033638(A083479(n)+1+n)+A000007(n)` -/
 def P4884112813712690542.Spec : Prop :=
   ∀ n, P4884112813712690542.a n = A001000 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4884112813712690542.correct : P4884112813712690542.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A001000] [A001000.P4884112813712690542.a, A001000.P11683531770071818407.a] []
 
 end A001000
 
@@ -7193,6 +7199,10 @@ namespace A001045
 def P5037403718627139952.Spec : Prop :=
   ∀ n, P5037403718627139952.a n = (A001045 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5037403718627139952.correct : P5037403718627139952.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A001045] [A001045.P5037403718627139952.a, A001045.P7867134490160464591.a] []
+
 end A001045
 
 /-! ## A001045.P17618712876288893538
@@ -10783,6 +10793,10 @@ namespace A001065
 def P4124327715024950932.Spec : Prop :=
   ∀ n, P4124327715024950932.a n = A001065 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P4124327715024950932.correct : P4124327715024950932.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A001065] [A001065.P4124327715024950932.f1, A001065.P4124327715024950932.a, A001065.P4097147489331274860.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A111490, A111490.P12273219940558635463.f2, A111490.P12273219940558635463.f1, A111490.P12273219940558635463.a]
+
 end A001065
 
 /-! ## A001065.P8136016614112400130
@@ -12015,6 +12029,10 @@ namespace A001075
 def P208024278101351508.Spec : Prop :=
   ∀ n, P208024278101351508.a n = (A001075 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P208024278101351508.correct : P208024278101351508.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A001075] [A001075.P208024278101351508.a, A001075.P11337327749206570882.a] []
+
 end A001075
 
 /-! ## A001075.P15382792359752084469
@@ -12598,6 +12616,10 @@ namespace A001076
 def P6508792796797471500.Spec : Prop :=
   ∀ n, P6508792796797471500.a n = (A001076 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6508792796797471500.correct : P6508792796797471500.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A001076] [A001076.P6508792796797471500.a, A001076.P17701824972558233071.a] []
+
 end A001076
 
 /-! ## A001076.P14919694126289536763
@@ -13166,6 +13188,10 @@ namespace A001077
 /-- `a(n-2)+a(n-1)/(1/2)²` -/
 def P17746794997827599046.Spec : Prop :=
   ∀ n, P17746794997827599046.a n = (A001077 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17746794997827599046.correct : P17746794997827599046.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A001077] [A001077.P17746794997827599046.a, A001077.P9735676340896861968.a] []
 
 end A001077
 
@@ -14662,6 +14688,10 @@ namespace A001080
 /-- `a(n-1)/(1/4)²-a(n-2)` -/
 def P3683972286571489538.Spec : Prop :=
   ∀ n, P3683972286571489538.a n = (A001080 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3683972286571489538.correct : P3683972286571489538.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A001080] [A001080.P3683972286571489538.a, A001080.P4242873644044324586.a] []
 
 end A001080
 
@@ -19246,6 +19276,10 @@ namespace A001099
 /-- `Δ[a(n-2)+n^n]` -/
 def P4762151895941297922.Spec : Prop :=
   ∀ n, P4762151895941297922.a n = A001099 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4762151895941297922.correct : P4762151895941297922.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A001099] [A001099.P4762151895941297922.f1, A001099.P4762151895941297922.a, A001099.P4553267375155591398.a] []
 
 end A001099
 

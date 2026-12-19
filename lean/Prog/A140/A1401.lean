@@ -13,7 +13,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C018
@@ -103,6 +102,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2415,6 +2416,10 @@ namespace A140107
 /-- `∑[∑[1+n]]*7^n` -/
 def P6853191234826214498.Spec : Prop :=
   ∀ n, (P6853191234826214498.a n : ℤ) = A140107 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6853191234826214498.correct : P6853191234826214498.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A140107] [A140107.P6853191234826214498.f2, A140107.P6853191234826214498.f1, A140107.P6853191234826214498.a, A140107.P10115161827165814844.a] []
 
 end A140107
 
@@ -12921,6 +12926,10 @@ namespace A140165
 def P10462529125738992898.Spec : Prop :=
   ∀ n, P10462529125738992898.a n = (A140165 (n + 1) : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10462529125738992898.correct : P10462529125738992898.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A140165] [A140165.P10462529125738992898.a, A140165.P15759146862510106229.a] []
+
 end A140165
 
 /-! ## A140165.P4999555569690360250
@@ -13591,6 +13600,10 @@ namespace A140167
 /-- `A006130(n)/(A008346(n+1)-A000045(n+1))` -/
 def P14950277492616751935.Spec : Prop :=
   ∀ n, P14950277492616751935.a n = (A140167 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P14950277492616751935.correct : P14950277492616751935.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A140167] [A140167.P14950277492616751935.a, A140167.P5487309893553693771.a] [A000045, A000045.P11838749114346432762.a, A006130, A006130.P11919030218141454006.a, A008346, A008346.P8004040718753913505.a]
 
 end A140167
 

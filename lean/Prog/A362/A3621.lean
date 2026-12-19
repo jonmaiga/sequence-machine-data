@@ -90,6 +90,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2435,7 +2437,7 @@ end A362148
 /-!
 # A362153: Number of skew shapes in a 3 X n rectangle with no empty rows or columns.
 
-The programs for A362153, the canonical program `A362153.P17756087658822904137` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362153 has offset 1).
+The programs for A362153, the canonical program `A362153.P16424415582956874736` is in `Seq.B000.C049`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A362153 has offset 1).
 
 The definition of A362153 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2443,15 +2445,27 @@ The definition of A362153 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A362153.P17756087658822904137
 
 `n*(n+1)*(n+5)*(n+6)/12+1`
-
-The canonical program, it is in `Seq.B000.C049`.
 -/
+
+namespace A362153.P17756087658822904137
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n * (n + 1) * (n + 5) * (n + 6) : ℚ) / 12 + 1
+
+end
+
+end A362153.P17756087658822904137
 
 namespace A362153
 
 /-- `n*(n+1)*(n+5)*(n+6)/12+1` -/
 def P17756087658822904137.Spec : Prop :=
   ∀ n, P17756087658822904137.a n = (A362153 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17756087658822904137.correct : P17756087658822904137.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A362153] [A362153.P17756087658822904137.a, A362153.P16424415582956874736.f1, A362153.P16424415582956874736.a] []
 
 end A362153
 
@@ -2484,26 +2498,19 @@ end A362153
 /-! ## A362153.P16424415582956874736
 
 `∑[(n+1)*(n+3)]+a(n-1)-(n+3)` with `a(0)=1`
+
+The canonical program, it is in `Seq.B000.C049`.
 -/
-
-namespace A362153.P16424415582956874736
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (n + 1) * (n + 3)
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  ((∑ j ∈ Finset.range (n + 1), f1 j : ℕ) : ℤ) + a (n - 1) - (n + 3 : ℤ)
-
-end
-
-end A362153.P16424415582956874736
 
 namespace A362153
 
 /-- `∑[(n+1)*(n+3)]+a(n-1)-(n+3)` -/
 def P16424415582956874736.Spec : Prop :=
   ∀ n, P16424415582956874736.a n = A362153 (n + 1)
+
+theorem P16424415582956874736.correct : P16424415582956874736.Spec := by
+  intro n
+  simp only [A362153, Nat.add_sub_cancel]
 
 end A362153
 
@@ -2814,6 +2821,10 @@ namespace A362160
 /-- `A105081(A281589(n+1))-1` -/
 def P15380301765590826685.Spec : Prop :=
   ∀ n, P15380301765590826685.a n = A362160 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15380301765590826685.correct : P15380301765590826685.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A362160] [A362160.P15380301765590826685.a, A362160.P10614222443023867370.a] [A003188, A003188.P10544524695508875182.a, A105081, A105081.P13201815104131715710.a, A281589, A281589.P10233469596152794852.a, A119608, A119608.P13313804277254006300.a, A065620, A065620.P132964274324401119.a, A280995, A280995.P6106047691923245664.a, A010060, A010060.P3080921269106500717.a, A055945, A055945.P5963763732554067333.a, A265263, A265263.P13560857298709796040.a]
 
 end A362160
 
@@ -4243,6 +4254,10 @@ namespace A362193
 def P6473330555185852559.Spec : Prop :=
   ∀ n, P6473330555185852559.a n = A362193 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6473330555185852559.correct : P6473330555185852559.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A362193] [A362193.P6473330555185852559.a, A362193.P3557037656051491592.a] [A055795, A055795.P17285801603062217731.a]
+
 end A362193
 
 /-! ## A362193.P3875823729028762713
@@ -4341,6 +4356,10 @@ namespace A362194
 /-- `∑{#}[6, C(n, #)]-n` -/
 def P3689300171200487385.Spec : Prop :=
   ∀ n, P3689300171200487385.a n = A362194 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3689300171200487385.correct : P3689300171200487385.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A362194] [A362194.P3689300171200487385.f1, A362194.P3689300171200487385.a, A362194.P824322354515658544.a] []
 
 end A362194
 

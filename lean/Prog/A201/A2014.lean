@@ -24,6 +24,7 @@ import Seq.B000.C025
 import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
+import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C037
 import Seq.B000.C040
@@ -69,6 +70,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1263,6 +1265,10 @@ namespace A201455
 /-- `4*(a(n-1)-(a(n-1)/4-a(n-2)))` -/
 def P4319932289978479168.Spec : Prop :=
   ∀ n, P4319932289978479168.a n = (A201455 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4319932289978479168.correct : P4319932289978479168.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A201455] [A201455.P4319932289978479168.a, A201455.P10168158698911757785.a] []
 
 end A201455
 

@@ -96,6 +96,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -614,6 +616,10 @@ namespace A169703
 /-- `Δ[A269709(n)]-A169704(n)` -/
 def P10694930432328948443.Spec : Prop :=
   ∀ n, P10694930432328948443.a n = A169703 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10694930432328948443.correct : P10694930432328948443.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A169703] [A169703.P10694930432328948443.f1, A169703.P10694930432328948443.a, A169703.P13390613285210414476.a] [A029579, A029579.P18035164306793945485.a, A110654, A110654.P360289776162656549.a, A147582, A147582.P8026772899085515765.a, A160410, A160410.P2265682032129566440.f1, A160410.P2265682032129566440.a, A169704, A169704.P14470906211956367627.f1, A169704.P14470906211956367627.a, A269709, A269709.P13202328295007541821.f1, A269709.P13202328295007541821.a, A048883, A048883.P5685372570370684853.a, A053644, A053644.P1707366427427647095.a]
 
 end A169703
 
@@ -2100,6 +2106,10 @@ namespace A169711
 /-- `∑[∑[36+a(n-1)]]` -/
 def P16623051905562542624.Spec : Prop :=
   ∀ n, (P16623051905562542624.a n : ℤ) = A169711 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16623051905562542624.correct : P16623051905562542624.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A169711] [A169711.P16623051905562542624.f2, A169711.P16623051905562542624.f1, A169711.P16623051905562542624.a, A169711.P3852952923090487921.a] []
 
 end A169711
 
@@ -3893,6 +3903,10 @@ namespace A169721
 /-- `∑[a(n-1)+a(n-1)]²` -/
 def P6736702091593454462.Spec : Prop :=
   ∀ n, (P6736702091593454462.a n : ℤ) = A169721 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6736702091593454462.correct : P6736702091593454462.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A169721] [A169721.P6736702091593454462.f1, A169721.P6736702091593454462.a, A169721.P244076272587699702.a] []
 
 end A169721
 

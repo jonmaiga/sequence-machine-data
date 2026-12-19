@@ -21,6 +21,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C028
@@ -91,6 +92,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -9398,6 +9400,10 @@ namespace A053088
 /-- `a(n-1)+a(n-1)+(n+1)/(-1)^n` -/
 def P2046463779192604210.Spec : Prop :=
   ∀ n, P2046463779192604210.a n = (A053088 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2046463779192604210.correct : P2046463779192604210.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A053088] [A053088.P2046463779192604210.a, A053088.P18334695315146648361.a] []
 
 end A053088
 

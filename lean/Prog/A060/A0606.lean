@@ -9,6 +9,7 @@ import Seq.B000.C005
 import Seq.B000.C006
 import Seq.B000.C007
 import Seq.B000.C008
+import Seq.B000.C009
 import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
@@ -110,6 +111,9 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -354,7 +358,7 @@ end A060602
 /-!
 # A060603: Number of ways of expressing an n-cycle in the symmetric group S_n as a product of n+1 transpositions.
 
-The programs for A060603, the canonical program `A060603.P17147901780628367878` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060603 has offset 1).
+The programs for A060603, the canonical program `A060603.P17147901780628367878` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060603 has offset 1).
 
 The definition of A060603 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -363,7 +367,7 @@ The definition of A060603 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `1/24*((n+1)²-1)*(n+1)^(n+2)`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A060603
@@ -544,7 +548,7 @@ end A060604
 /-!
 # A060605: a(n) = sum of lengths of the iteration sequences of Euler totient function from 1 to n.
 
-The programs for A060605, the canonical program `A060605.P5019509305243332605` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060605 has offset 1).
+The programs for A060605, the canonical program `A060605.P5019509305243332605` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060605 has offset 1).
 
 The definition of A060605 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -553,7 +557,7 @@ The definition of A060605 is `conjectured`: the Lean definition is a formula tha
 
 `∑[a((n+1)/∏{p}[n+1, #]*∏{p}[n+1, #-1]-1)+1]` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A060605
@@ -1638,7 +1642,7 @@ end A060611.P197395055834659049
 /-!
 # A060613: Number of n X n {-1,0,1} matrices with no zero rows.
 
-The programs for A060613, the canonical program `A060613.P289559407968424685` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060613 has offset 1).
+The programs for A060613, the canonical program `A060613.P289559407968424685` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060613 has offset 1).
 
 The definition of A060613 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1647,7 +1651,7 @@ The definition of A060613 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(3^(n+1)-1)^(n+1)`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A060613
@@ -1736,6 +1740,10 @@ namespace A060615
 /-- `A246655(n+1)^2-1` -/
 def P11333171029236624879.Spec : Prop :=
   ∀ n, P11333171029236624879.a n = A060615 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P11333171029236624879.correct : P11333171029236624879.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A060615] [A060615.P11333171029236624879.a, A060615.P13306185114690502045.a] [A000961, A000961.P15008477845107890738.f1, A000961.P15008477845107890738.f2, A000961.P15008477845107890738.a, A246655, A246655.P2302191067120461210.a, A000079, A000079.P10855139691139572931.a, A061345, A061345.P12671314331313567408.f1, A061345.P12671314331313567408.a, A081061, A081061.P11142281922485975947.f1, A081061.P11142281922485975947.a, A374134, A374134.P15663071369572716484.f1, A374134.P15663071369572716484.a, A073491, A073491.P11977570695969770324.f1, A073491.P11977570695969770324.f2, A073491.P11977570695969770324.a, A340363, A340363.P15438000431600784952.a]
 
 end A060615
 
@@ -2592,7 +2600,7 @@ end A060620
 /-!
 # A060621: Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here the codimension D-d is equal to 3 and d varies.
 
-The programs for A060621, the canonical program `A060621.P15297741357703152634` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060621 has offset 0).
+The programs for A060621, the canonical program `A060621.P15297741357703152634` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060621 has offset 0).
 
 The definition of A060621 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2644,7 +2652,7 @@ end A060621
 
 `ogf((12-36x+28x^2)/(1-6x+12x^2-8x^3))`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A060621
@@ -3043,6 +3051,10 @@ namespace A060621
 def P7494244946500297022.Spec : Prop :=
   ∀ n, P7494244946500297022.a n = (A060621 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P7494244946500297022.correct : P7494244946500297022.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A060621] [A060621.P7494244946500297022.f1, A060621.P7494244946500297022.a, A060621.P15297741357703152634.a] [A100312, A100312.P4930628716042739121.f1, A100312.P4930628716042739121.a]
+
 end A060621
 
 /-! ## A060621.P13476091301844017104
@@ -3103,7 +3115,7 @@ end A060621
 /-!
 # A060626: Number of right triangles of a given area required to form successively larger squares.
 
-The programs for A060626, the canonical program `A060626.P7741157105463878735` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060626 has offset 0).
+The programs for A060626, the canonical program `A060626.P7741157105463878735` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060626 has offset 0).
 
 The definition of A060626 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3112,7 +3124,7 @@ The definition of A060626 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `4*(n+1)²-2`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A060626
@@ -3720,7 +3732,7 @@ end A060628.P15529967622544453663
 /-!
 # A060629: 1/2+Sum_{n >= 1} a(n)*x^(2*n)/(4^n*(2*n)!) = 1/Pi*EllipticK(x).
 
-The programs for A060629, the canonical program `A060629.P17405335260391260491` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060629 has offset 1).
+The programs for A060629, the canonical program `A060629.P17405335260391260491` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060629 has offset 1).
 
 The definition of A060629 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3729,7 +3741,7 @@ The definition of A060629 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `C(2*(n+1), n+1)*C(2*(n+1)-1, n+1)*(2*(n+1))!/4^(n+1)`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A060629
@@ -4101,6 +4113,10 @@ namespace A060632
 def P1681926907528769360.Spec : Prop :=
   ∀ n, P1681926907528769360.a n = A060632 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1681926907528769360.correct : P1681926907528769360.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A060632] [A060632.P1681926907528769360.f1, A060632.P1681926907528769360.a, A060632.P4006644986864804916.a] [A001316, A001316.P6434973587264609955.f1, A001316.P6434973587264609955.a, A151566, A151566.P2662618975660010276.f1, A151566.P2662618975660010276.a]
+
 end A060632
 
 /-! ## A060632.P1083821900874202123
@@ -4389,7 +4405,7 @@ end A060632
 /-!
 # A060633: Surround numbers of an n X 1 rectangle.
 
-The programs for A060633, the canonical program `A060633.P6797260705081082971` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060633 has offset 1).
+The programs for A060633, the canonical program `A060633.P6797260705081082971` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060633 has offset 1).
 
 The definition of A060633 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4398,7 +4414,7 @@ The definition of A060633 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((16+43x-94x^2+43x^3-2x^4)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A060633
@@ -5366,6 +5382,10 @@ namespace A060635
 def P16861682165155738937.Spec : Prop :=
   ∀ n, P16861682165155738937.a n = A060635 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16861682165155738937.correct : P16861682165155738937.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A060635] [A060635.P16861682165155738937.f1, A060635.P16861682165155738937.a, A060635.P900422356418885628.a] [A001654, A001654.P2587154079132953885.a, A166516, A166516.P17722900836852842197.a]
+
 end A060635
 
 /-! ## A060635.P12642181581343264825
@@ -6217,7 +6237,7 @@ end A060640
 /-!
 # A060641: Surround numbers of a length 2n zig-zag.
 
-The programs for A060641, the canonical program `A060641.P2951048219659939668` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060641 has offset 2).
+The programs for A060641, the canonical program `A060641.P2951048219659939668` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060641 has offset 2).
 
 The definition of A060641 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6269,7 +6289,7 @@ end A060641
 
 `10*(n+2)²+46*(n+2)+29`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A060641
@@ -6516,7 +6536,7 @@ end A060643.P3473231955932433963
 /-!
 # A060644: a(n) = floor((n+1)^(n+1)/n^n).
 
-The programs for A060644, the canonical program `A060644.P6236291808866376183` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060644 has offset 0).
+The programs for A060644, the canonical program `A060644.P6236291808866376183` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060644 has offset 0).
 
 The definition of A060644 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `floor((n+1)^(n+1)/n^n)` (program `A060644.P6236291808866376183`, by `A060644.P6236291808866376183.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6548,7 +6568,7 @@ end A060644
 
 `floor((n+1)^(n+1)/n^n)`
 
-The canonical program, it is in `Seq.B000.C012`.
+The canonical program, it is in `Seq.B000.C011`.
 -/
 
 namespace A060644
@@ -8069,6 +8089,10 @@ namespace A060647
 def P7483324518273210607.Spec : Prop :=
   ∀ n, P7483324518273210607.a n = (A060647 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7483324518273210607.correct : P7483324518273210607.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A060647] [A060647.P7483324518273210607.a, A060647.P3350534032327216351.a] []
+
 end A060647
 
 /-! ## A060647.P7880606652844826068
@@ -8091,6 +8115,10 @@ namespace A060647
 /-- `2-a(n-2)/(2/3-1)` -/
 def P7880606652844826068.Spec : Prop :=
   ∀ n, P7880606652844826068.a n = (A060647 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7880606652844826068.correct : P7880606652844826068.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A060647] [A060647.P7880606652844826068.a, A060647.P3350534032327216351.a] []
 
 end A060647
 
@@ -15701,6 +15729,10 @@ namespace A060685
 /-- `A242560(2*n+3)` -/
 def P7249412612298753332.Spec : Prop :=
   ∀ n, P7249412612298753332.a n = A060685 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7249412612298753332.correct : P7249412612298753332.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A060685] [A060685.P7249412612298753332.a, A060685.P742915557630195102.a] []
 
 end A060685
 

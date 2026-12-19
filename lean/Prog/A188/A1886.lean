@@ -53,6 +53,7 @@ import Seq.B001.C006
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B002.C000
@@ -106,6 +107,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8797,6 +8800,10 @@ namespace A188667
 def P16276479629481847354.Spec : Prop :=
   ∀ n, P16276479629481847354.a n = A188667 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16276479629481847354.correct : P16276479629481847354.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A188667] [A188667.P16276479629481847354.f1, A188667.P16276479629481847354.a, A188667.P3598408033838678507.a] [A000384, A000384.P5392390561999168282.a]
+
 end A188667
 
 /-! ## A188667.P16412463482851060507
@@ -8822,6 +8829,10 @@ namespace A188667
 /-- `A212134(n)-∑[n]²` -/
 def P16412463482851060507.Spec : Prop :=
   ∀ n, P16412463482851060507.a n = A188667 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16412463482851060507.correct : P16412463482851060507.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A188667] [A188667.P16412463482851060507.f1, A188667.P16412463482851060507.a, A188667.P3598408033838678507.a] [A212134, A212134.P2043333068734268830.a]
 
 end A188667
 
@@ -8945,6 +8956,10 @@ namespace A188667
 /-- `A326247(n)+A008911(n)` -/
 def P1059019525140419309.Spec : Prop :=
   ∀ n, P1059019525140419309.a n = A188667 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1059019525140419309.correct : P1059019525140419309.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A188667] [A188667.P1059019525140419309.a, A188667.P3598408033838678507.a] [A008911, A008911.P13273812959186450040.a, A326247, A326247.P14318512984437822961.a]
 
 end A188667
 
@@ -10563,6 +10578,10 @@ namespace A188676
 /-- `C(3*n, n)-a(n-1)` -/
 def P14763533776086903463.Spec : Prop :=
   ∀ n, P14763533776086903463.a n = A188676 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14763533776086903463.correct : P14763533776086903463.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A188676] [A188676.P14763533776086903463.a, A188676.P16157097669964216342.a] []
 
 end A188676
 

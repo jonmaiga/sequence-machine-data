@@ -16,6 +16,7 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
+import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -24,6 +25,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -102,6 +104,7 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6392,6 +6395,10 @@ namespace A285431
 def P402656212428761181.Spec : Prop :=
   ∀ n, P402656212428761181.a n = A285431 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P402656212428761181.correct : P402656212428761181.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A285431] [A285431.P402656212428761181.f1, A285431.P402656212428761181.a, A285431.P11692195529963096330.f1, A285431.P11692195529963096330.a] []
+
 end A285431
 
 /-! ## A285431.P16112900087608873005
@@ -6489,6 +6496,10 @@ namespace A285431
 /-- `A286389(n+1)-A286389(n)` -/
 def P2016231969953240074.Spec : Prop :=
   ∀ n, P2016231969953240074.a n = A285431 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2016231969953240074.correct : P2016231969953240074.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A285431] [A285431.P2016231969953240074.a, A285431.P11692195529963096330.f1, A285431.P11692195529963096330.a] []
 
 end A285431
 
@@ -10873,6 +10884,10 @@ namespace A285475
 /-- `∑[4*a(n-2)]+(n+1)%2` -/
 def P6428767913462074265.Spec : Prop :=
   ∀ n, (P6428767913462074265.a n : ℤ) = A285475 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6428767913462074265.correct : P6428767913462074265.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A285475] [A285475.P6428767913462074265.f1, A285475.P6428767913462074265.a, A285475.P8461351269532435313.a] []
 
 end A285475
 

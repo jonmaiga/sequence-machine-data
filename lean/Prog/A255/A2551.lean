@@ -99,6 +99,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3531,6 +3532,10 @@ namespace A255138
 def P11475842434377263029.Spec : Prop :=
   ∀ n, P11475842434377263029.a n = (A255138 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11475842434377263029.correct : P11475842434377263029.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A255138] [A255138.P11475842434377263029.a, A255138.P7440242567589312820.a] []
+
 end A255138
 
 /-! ## A255138.P7510157355098762231
@@ -3941,6 +3946,10 @@ namespace A255139
 /-- `A000142(n)-A000045(n)` -/
 def P11105971386868030747.Spec : Prop :=
   ∀ n, P11105971386868030747.a n = A255139 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11105971386868030747.correct : P11105971386868030747.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A255139] [A255139.P11105971386868030747.a, A255139.P12832101334896343710.a] []
 
 end A255139
 
@@ -9443,6 +9452,10 @@ namespace A255186
 def P2336941260780184260.Spec : Prop :=
   ∀ n, (P2336941260780184260.a n : ℤ) = A255186 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2336941260780184260.correct : P2336941260780184260.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A255186] [A255186.P2336941260780184260.f1, A255186.P2336941260780184260.a, A255186.P5987820671209072483.a] []
+
 end A255186
 
 /-! ## A255186.P6063659109771732530
@@ -10008,6 +10021,10 @@ namespace A255187
 /-- `∑[27+a(n-1)]` -/
 def P47799877457397093.Spec : Prop :=
   ∀ n, (P47799877457397093.a n : ℤ) = A255187 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P47799877457397093.correct : P47799877457397093.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A255187] [A255187.P47799877457397093.f1, A255187.P47799877457397093.a, A255187.P5987633574955875604.a] []
 
 end A255187
 

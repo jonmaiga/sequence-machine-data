@@ -5085,14 +5085,14 @@ noncomputable section
 
 /-- A324909: Odd numbers k for which sigma(k^2) == 3 (mod 4).
 
-Offset 1, canonical program `A324909.P13185523815898480174`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8133 terms. -/
+Offset 1, canonical program `A324909.P13185523815898480174`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A324899, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A324909 (n : ℕ) : ℤ :=
   (A324909.P13185523815898480174.a (n - 1) : ℤ)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 8133 terms. -/
-def A324909.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A324899, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A324909.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A325837.P10403141756841379382
 

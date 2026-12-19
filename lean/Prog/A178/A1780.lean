@@ -106,6 +106,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4997,6 +4998,10 @@ namespace A178073
 /-- `A006007(n)+∑[n+1]²` -/
 def P14817154259084508148.Spec : Prop :=
   ∀ n, P14817154259084508148.a n = A178073 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14817154259084508148.correct : P14817154259084508148.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A178073] [A178073.P14817154259084508148.f1, A178073.P14817154259084508148.a, A178073.P10066677840681365396.a] [A006007, A006007.P8594361672457255232.a]
 
 end A178073
 

@@ -114,6 +114,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4530,6 +4531,10 @@ namespace A185342
 def P15747291003928654637.Spec : Prop :=
   ∀ n, P15747291003928654637.a n = A185342 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15747291003928654637.correct : P15747291003928654637.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A185342] [A185342.P15747291003928654637.a, A185342.P17628851280790117132.a] [A002260, A002260.P9170571874073898642.a, A002262, A002262.P17823619022233514403.a, A033999, A033999.P17703899380244199787.a, A062157, A062157.P13834877263571195293.a, A193862, A193862.P3137532097195039250.a, A276985, A276985.P13607945102415289488.a]
+
 end A185342
 
 /-! ## A185342.P9016300525772769580
@@ -5902,6 +5907,10 @@ namespace A185355
 def P16771440180317206057.Spec : Prop :=
   ∀ n, P16771440180317206057.a n = A185355 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16771440180317206057.correct : P16771440180317206057.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A185355] [A185355.P16771440180317206057.f2, A185355.P16771440180317206057.f1, A185355.P16771440180317206057.a, A185355.P9510875979661623617.a] [A163102, A163102.P18078649972256092389.a]
+
 end A185355
 
 /-! ## A185355.P2576121714124003456
@@ -6012,6 +6021,10 @@ namespace A185355
 /-- `∑[∑[n²-n]]+n*A000330(n)` -/
 def P7308836420050351800.Spec : Prop :=
   ∀ n, P7308836420050351800.a n = A185355 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7308836420050351800.correct : P7308836420050351800.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A185355] [A185355.P7308836420050351800.f2, A185355.P7308836420050351800.f1, A185355.P7308836420050351800.a, A185355.P9510875979661623617.a] [A000330, A000330.P6574240937923917945.a]
 
 end A185355
 

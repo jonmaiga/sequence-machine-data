@@ -114,6 +114,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1939,6 +1941,10 @@ namespace A151912
 /-- `2^n*∑[A106510(n)*A157142(n)]` -/
 def P824984468945009363.Spec : Prop :=
   ∀ n, P824984468945009363.a n = A151912 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P824984468945009363.correct : P824984468945009363.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A151912] [A151912.P824984468945009363.f1, A151912.P824984468945009363.a, A151912.P6899281180441259542.a] [A106510, A106510.P17145326176693079754.a, A157142, A157142.P6038675094139632517.a]
 
 end A151912
 
@@ -6330,6 +6336,10 @@ namespace A151948
 def P16953978545541845890.Spec : Prop :=
   ∀ n, P16953978545541845890.a n = A151948 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16953978545541845890.correct : P16953978545541845890.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A151948] [A151948.P16953978545541845890.a, A151948.P4452451718552002337.a] []
+
 end A151948
 
 /-! ## A151948.P7561616037466402958
@@ -6352,6 +6362,10 @@ namespace A151948
 /-- `A000005(A062402(n+1))` -/
 def P7561616037466402958.Spec : Prop :=
   ∀ n, P7561616037466402958.a n = A151948 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7561616037466402958.correct : P7561616037466402958.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A151948] [A151948.P7561616037466402958.a, A151948.P4452451718552002337.a] []
 
 end A151948
 
@@ -11390,6 +11404,10 @@ namespace A151977
 def P7404877968543628269.Spec : Prop :=
   ∀ n, P7404877968543628269.a n = A151977 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7404877968543628269.correct : P7404877968543628269.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A151977] [A151977.P7404877968543628269.a, A151977.P8516907949527745725.a] []
+
 end A151977
 
 /-! ## A151977.P3027593741465911708
@@ -16093,6 +16111,10 @@ namespace A151989
 def P5648909011854974162.Spec : Prop :=
   ∀ n, P5648909011854974162.a n = A151989 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5648909011854974162.correct : P5648909011854974162.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A151989] [A151989.P5648909011854974162.a, A151989.P532617368533083636.a] []
+
 end A151989
 
 /-! ## A151989.P9459925899739064512
@@ -16595,7 +16617,7 @@ end A151994.P9966886541261992671
 /-!
 # A151997: a(n) = (n 1's followed by a 3)^2.
 
-The programs for A151997, the canonical program `A151997.P12509459391182809342` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A151997 has offset 0).
+The programs for A151997, the canonical program `A151997.P3275427462822847466` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A151997 has offset 0).
 
 The definition of A151997 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -16603,15 +16625,27 @@ The definition of A151997 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A151997.P12509459391182809342
 
 `(100^(n+1)+340*10^n+289)/81`
-
-The canonical program, it is in `Seq.B000.C026`.
 -/
+
+namespace A151997.P12509459391182809342
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (100 ^ (n + 1) + 340 * 10 ^ n + 289 : ℚ) / 81
+
+end
+
+end A151997.P12509459391182809342
 
 namespace A151997
 
 /-- `(100^(n+1)+340*10^n+289)/81` -/
 def P12509459391182809342.Spec : Prop :=
   ∀ n, P12509459391182809342.a n = (A151997 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12509459391182809342.correct : P12509459391182809342.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A151997] [A151997.P12509459391182809342.a, A151997.P3275427462822847466.f1, A151997.P3275427462822847466.a] []
 
 end A151997
 
@@ -16670,26 +16704,19 @@ end A151997
 /-! ## A151997.P3275427462822847466
 
 `∑[10*a(n-1)]²` with `a(0)=3, a(1)=10`
+
+The canonical program, it is in `Seq.B000.C026`.
 -/
-
-namespace A151997.P3275427462822847466
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [3, 10] fun n f1 =>
-  10 * f1 (n - 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
-
-end
-
-end A151997.P3275427462822847466
 
 namespace A151997
 
 /-- `∑[10*a(n-1)]²` -/
 def P3275427462822847466.Spec : Prop :=
   ∀ n, (P3275427462822847466.a n : ℤ) = A151997 n
+
+theorem P3275427462822847466.correct : P3275427462822847466.Spec := by
+  intro n
+  simp only [A151997]
 
 end A151997
 

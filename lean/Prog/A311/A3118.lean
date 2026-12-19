@@ -26,6 +26,7 @@ import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C029
+import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
@@ -101,6 +102,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1851,6 +1853,10 @@ namespace A311807
 /-- `A265227(n+1)+A072154(n)` -/
 def P8720426577466396116.Spec : Prop :=
   ∀ n, P8720426577466396116.a n = A311807 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8720426577466396116.correct : P8720426577466396116.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A311807] [A311807.P8720426577466396116.a, A311807.P4282728810707661845.f1, A311807.P4282728810707661845.a] [A072154, A072154.P2000532468975015435.f1, A072154.P2000532468975015435.a, A265227, A265227.P9793585144549180262.a]
 
 end A311807
 

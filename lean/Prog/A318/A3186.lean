@@ -103,6 +103,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1946,6 +1948,10 @@ namespace A318610
 def P16915816490761745100.Spec : Prop :=
   ∀ n, P16915816490761745100.a n = (A318610 (n + 1) : ℚ)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P16915816490761745100.correct : P16915816490761745100.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A318610] [A318610.P16915816490761745100.a, A318610.P8437556515789890748.a] [A000244, A000244.P17162167222172810417.a, A128019, A128019.P9974341756969450580.a]
+
 end A318610
 
 /-! ## A318610.P10397623212931135845
@@ -3155,6 +3161,10 @@ namespace A318623
 /-- `A077815(1+n)%(n+1)` -/
 def P9194834434665072602.Spec : Prop :=
   ∀ n, P9194834434665072602.a n = A318623 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9194834434665072602.correct : P9194834434665072602.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A318623] [A318623.P9194834434665072602.a, A318623.P74548259302421611.a] [A000010, A000010.P4673923239450215316.a, A077815, A077815.P4388261198569135926.a, A003557, A003557.P6364735403900941810.a, A173557, A173557.P308518469657070908.f1, A173557.P308518469657070908.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A318623
 
@@ -8248,6 +8258,10 @@ namespace A318666
 /-- `A000079(val(n+1, 3))` -/
 def P12984398214943719500.Spec : Prop :=
   ∀ n, P12984398214943719500.a n = A318666 (n + 1)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12984398214943719500.correct : P12984398214943719500.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A318666] [A318666.P12984398214943719500.a, A318666.P10636262310452932057.a] [A000079, A000079.P10855139691139572931.a]
 
 end A318666
 

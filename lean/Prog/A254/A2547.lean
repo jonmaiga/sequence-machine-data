@@ -48,7 +48,6 @@ import Seq.B001.C002
 import Seq.B001.C003
 import Seq.B001.C005
 import Seq.B001.C006
-import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C013
 import Seq.B002.C000
@@ -92,6 +91,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5317,7 +5317,7 @@ end A254746.P6072629810920731927
 /-!
 # A254747: a(n) = (1 + Sum_{j=0..n} (C(n,j)*C(3*j-1,j))) / 2.
 
-The programs for A254747, the canonical program `A254747.P5350991006749886643` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254747 has offset 0).
+The programs for A254747, the canonical program `A254747.P5350991006749886643` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254747 has offset 0).
 
 The definition of A254747 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 114 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5326,7 +5326,7 @@ The definition of A254747 is `conjectured`: the Lean definition is a formula tha
 
 `ceil(A188686(n)/3)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A254747
@@ -5931,6 +5931,10 @@ namespace A254749
 /-- `Δ[-C(n+1, 4)]+n+1` -/
 def P16465239599909694168.Spec : Prop :=
   ∀ n, P16465239599909694168.a n = A254749 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16465239599909694168.correct : P16465239599909694168.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A254749] [A254749.P16465239599909694168.f1, A254749.P16465239599909694168.a, A254749.P3684778431787933425.a] []
 
 end A254749
 

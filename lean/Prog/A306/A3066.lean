@@ -108,6 +108,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2074,6 +2076,10 @@ namespace A306637
 /-- `(A010892(n)-A010892(n+1))*A000045(n)` -/
 def P14245439140099848014.Spec : Prop :=
   ∀ n, P14245439140099848014.a n = A306637 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14245439140099848014.correct : P14245439140099848014.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A306637] [A306637.P14245439140099848014.a, A306637.P785911528326980778.a] [A000045, A000045.P11838749114346432762.a, A010892, A010892.P4802983290749115514.a, A128834, A128834.P4430347604004376390.a]
 
 end A306637
 
@@ -6694,6 +6700,10 @@ namespace A306694
 def P16182229730944265013.Spec : Prop :=
   ∀ n, P16182229730944265013.a n = A306694 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16182229730944265013.correct : P16182229730944265013.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A306694] [A306694.P16182229730944265013.f1, A306694.P16182229730944265013.a, A306694.P11546645608635060446.f1, A306694.P11546645608635060446.a] []
+
 end A306694
 
 /-! ## A306694.P16724959112421581737
@@ -7453,6 +7463,10 @@ namespace A306695
 /-- `gcd(A000027(A000027(n+1)), A306927(n+1))` -/
 def P6124536418210546133.Spec : Prop :=
   ∀ n, (P6124536418210546133.a n : ℤ) = A306695 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6124536418210546133.correct : P6124536418210546133.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A306695] [A306695.P6124536418210546133.a, A306695.P3980179616297842556.a] [A000027, A000027.P10331202704469894836.a, A001615, A001615.P12078511981713404634.a, A306927, A306927.P17814691939423950955.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
 
 end A306695
 

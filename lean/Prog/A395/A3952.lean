@@ -36,7 +36,6 @@ import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
 import Seq.B001.C013
-import Seq.B001.C014
 import Seq.B001.C015
 import Seq.B002.C000
 import Seq.B002.C001
@@ -86,6 +85,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -268,7 +268,7 @@ end A395203.P12032209248247051800
 /-!
 # A395204: a(n) = (2*n)! * [x^(2*n)] (f(x)^2 + f(-x)^2)/2 and f(x) = 1/sqrt(1 + 2*sqrt(2)*x + x^2).
 
-The programs for A395204, the canonical program `A395204.P11909722987938007791` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395204 has offset 0).
+The programs for A395204, the canonical program `A395204.P11909722987938007791` is in `Seq.B001.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A395204 has offset 0).
 
 The definition of A395204 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -277,7 +277,7 @@ The definition of A395204 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(2*n)!*A002315(n)`
 
-The canonical program, it is in `Seq.B001.C014`.
+The canonical program, it is in `Seq.B001.C015`.
 -/
 
 namespace A395204
@@ -3242,6 +3242,10 @@ namespace A395260
 def P12779049202350826178.Spec : Prop :=
   ∀ n, P12779049202350826178.a n = A395260 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12779049202350826178.correct : P12779049202350826178.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A395260] [A395260.P12779049202350826178.f1, A395260.P12779049202350826178.a, A395260.P1935786938111893379.a] [A049480, A049480.P2420942401070284196.a]
+
 end A395260
 
 /-! ## A395260.P7891565948967004363
@@ -3264,6 +3268,10 @@ namespace A395260
 /-- `A006008(n+2)-(1+n)` -/
 def P7891565948967004363.Spec : Prop :=
   ∀ n, P7891565948967004363.a n = A395260 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7891565948967004363.correct : P7891565948967004363.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A395260] [A395260.P7891565948967004363.a, A395260.P1935786938111893379.a] [A006008, A006008.P4028161414134753983.a]
 
 end A395260
 
@@ -3290,6 +3298,10 @@ namespace A395260
 /-- `∑[A153057(n+1)]+n²` -/
 def P3911429566379039660.Spec : Prop :=
   ∀ n, P3911429566379039660.a n = A395260 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3911429566379039660.correct : P3911429566379039660.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A395260] [A395260.P3911429566379039660.f1, A395260.P3911429566379039660.a, A395260.P1935786938111893379.a] [A153057, A153057.P10101499432001818606.a]
 
 end A395260
 

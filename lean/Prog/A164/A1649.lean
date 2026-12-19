@@ -107,6 +107,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -653,6 +655,10 @@ namespace A164900
 /-- `A129194(n+1)+A000034(n+1)` -/
 def P12095965731780278740.Spec : Prop :=
   ∀ n, P12095965731780278740.a n = A164900 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12095965731780278740.correct : P12095965731780278740.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A164900] [A164900.P12095965731780278740.a, A164900.P15387859163163922071.a] [A000034, A000034.P10773112074177680709.a, A129194, A129194.P14466208917237569440.a]
 
 end A164900
 
@@ -1436,6 +1442,10 @@ namespace A164907
 def P5674277962348303877.Spec : Prop :=
   ∀ n, (P5674277962348303877.a n : ℤ) = A164907 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5674277962348303877.correct : P5674277962348303877.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A164907] [A164907.P5674277962348303877.f1, A164907.P5674277962348303877.a, A164907.P5530758451428404576.a] []
+
 end A164907
 
 /-! ## A164907.P2206461080640385120
@@ -2185,6 +2195,10 @@ namespace A164908
 /-- `a(n-1)/(1/2)²` -/
 def P2305156129222208031.Spec : Prop :=
   ∀ n, P2305156129222208031.a n = (A164908 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2305156129222208031.correct : P2305156129222208031.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A164908] [A164908.P2305156129222208031.a, A164908.P12007200972243363222.a] []
 
 end A164908
 
@@ -4933,6 +4947,10 @@ namespace A164931
 /-- `(n+1)*Δ[A175965(n+1)]` -/
 def P1717352066439070830.Spec : Prop :=
   ∀ n, P1717352066439070830.a n = A164931 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1717352066439070830.correct : P1717352066439070830.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A164931] [A164931.P1717352066439070830.f1, A164931.P1717352066439070830.a, A164931.P11447713035022642152.a] [A008578, A008578.P3639467937083264764.a, A175965, A175965.P13863414929434054363.f1, A175965.P13863414929434054363.a, A158611, A158611.P9275629407611603775.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A164931
 

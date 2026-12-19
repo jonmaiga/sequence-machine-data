@@ -14,7 +14,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -55,6 +54,7 @@ import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C008
 import Seq.B001.C009
+import Seq.B001.C010
 import Seq.B001.C012
 import Seq.B001.C013
 import Seq.B001.C014
@@ -113,6 +113,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1369,6 +1370,10 @@ namespace A179808
 /-- `A138477(n+1)+Δ[Δ[A138477(n+1)]]` -/
 def P13300139632662820288.Spec : Prop :=
   ∀ n, P13300139632662820288.a n = A179808 (n + 3)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13300139632662820288.correct : P13300139632662820288.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A179808] [A179808.P13300139632662820288.f2, A179808.P13300139632662820288.f1, A179808.P13300139632662820288.a, A179808.P7999496494886602539.a] [A138477, A138477.P6950816637406160227.a]
 
 end A179808
 

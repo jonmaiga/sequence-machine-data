@@ -12474,7 +12474,7 @@ end A045086
 /-!
 # A045087: Numbers whose base-4 representation contains no 1's and exactly two 2's.
 
-The programs for A045087, the canonical program `A045087.P14935469155107032310` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045087 has offset 1).
+The programs for A045087, the canonical program `A045087.P14935469155107032310` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045087 has offset 1).
 
 The definition of A045087 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2304 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -12483,7 +12483,7 @@ The definition of A045087 is `conjectured`: the Lean definition is a formula tha
 
 `A023709(A023693(n+1)+1)`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A045087
@@ -13688,7 +13688,7 @@ end A045090
 /-!
 # A045091: Numbers whose base-4 representation contains exactly one 1 and one 2.
 
-The programs for A045091, the canonical program `A045091.P2156200963910194805` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045091 has offset 1).
+The programs for A045091, the canonical program `A045091.P2156200963910194805` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045091 has offset 1).
 
 The definition of A045091 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1744 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13787,7 +13787,7 @@ end A045091
 
 `∩[A023714(n+1), A039004(n+1)]`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A045091
@@ -14270,7 +14270,7 @@ end A045091
 /-!
 # A045092: Numbers whose base-4 representation contains exactly one 1 and two 2's.
 
-The programs for A045092, the canonical program `A045092.P10083997983092686840` is in `Seq.B001.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045092 has offset 1).
+The programs for A045092, the canonical program `A045092.P10083997983092686840` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A045092 has offset 1).
 
 The definition of A045092 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2296 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -14279,7 +14279,7 @@ The definition of A045092 is `conjectured`: the Lean definition is a formula tha
 
 `∩[A023710(1+n), A023715(n+1)]`
 
-The canonical program, it is in `Seq.B001.C001`.
+The canonical program, it is in `Seq.B001.C002`.
 -/
 
 namespace A045092

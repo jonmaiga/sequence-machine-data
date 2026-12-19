@@ -115,6 +115,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4952,6 +4954,10 @@ namespace A046127
 /-- `∑[∑[2*n]]-(C(2*n, 2)-n)` -/
 def P15510712934598779418.Spec : Prop :=
   ∀ n, P15510712934598779418.a n = A046127 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15510712934598779418.correct : P15510712934598779418.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A046127] [A046127.P15510712934598779418.f2, A046127.P15510712934598779418.f1, A046127.P15510712934598779418.a, A046127.P10871150297714877059.a] []
 
 end A046127
 
@@ -17580,6 +17586,10 @@ namespace A046182
 def P12629753441780716620.Spec : Prop :=
   ∀ n, P12629753441780716620.a n = A046182 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12629753441780716620.correct : P12629753441780716620.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A046182] [A046182.P12629753441780716620.f1, A046182.P12629753441780716620.a, A046182.P14059658831483792236.a] [A054320, A054320.P13654860824355659797.a, A146311, A146311.P15529999937921083804.a, A001079, A001079.P5709941662240548588.a]
+
 end A046182
 
 /-! ## A046182.P17786460348863088022
@@ -17605,6 +17615,10 @@ namespace A046182
 /-- `∑[A146311(n)+A087799(n)]-2` -/
 def P17786460348863088022.Spec : Prop :=
   ∀ n, P17786460348863088022.a n = A046182 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17786460348863088022.correct : P17786460348863088022.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A046182] [A046182.P17786460348863088022.f1, A046182.P17786460348863088022.a, A046182.P14059658831483792236.a] [A087799, A087799.P5309062738963451992.a, A146311, A146311.P15529999937921083804.a, A001079, A001079.P5709941662240548588.a]
 
 end A046182
 

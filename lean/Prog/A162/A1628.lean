@@ -97,6 +97,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1689,6 +1691,10 @@ namespace A162813
 /-- `a(n-2)/(1-2/3)` -/
 def P1633500787138351521.Spec : Prop :=
   ∀ n, P1633500787138351521.a n = (A162813 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1633500787138351521.correct : P1633500787138351521.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A162813] [A162813.P1633500787138351521.a, A162813.P9994214254583249832.a] []
 
 end A162813
 
@@ -7908,6 +7914,10 @@ namespace A162899
 def P12291121518494511437.Spec : Prop :=
   ∀ n, P12291121518494511437.a n = A162899 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12291121518494511437.correct : P12291121518494511437.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A162899] [A162899.P12291121518494511437.f1, A162899.P12291121518494511437.a, A162899.P15619249881872990317.a] [A168199, A168199.P10947129303898864519.a]
+
 end A162899
 
 /-! ## A162899.P13028503392913380827
@@ -7976,6 +7986,10 @@ namespace A162899
 /-- `∑[A028242(n+3)²]` -/
 def P3233112979865930570.Spec : Prop :=
   ∀ n, P3233112979865930570.a n = A162899 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3233112979865930570.correct : P3233112979865930570.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A162899] [A162899.P3233112979865930570.f1, A162899.P3233112979865930570.a, A162899.P15619249881872990317.a] [A028242, A028242.P334475472552892041.a]
 
 end A162899
 

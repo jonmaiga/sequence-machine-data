@@ -21,6 +21,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
@@ -90,6 +91,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3961,6 +3963,10 @@ namespace A025718
 /-- `∑[A008619(A136409(n)+n)]` -/
 def P4117768835003362479.Spec : Prop :=
   ∀ n, P4117768835003362479.a n = A025718 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4117768835003362479.correct : P4117768835003362479.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A025718] [A025718.P4117768835003362479.f1, A025718.P4117768835003362479.a, A025718.P898795046028977700.f1, A025718.P898795046028977700.a] []
 
 end A025718
 

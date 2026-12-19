@@ -109,6 +109,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1548,6 +1549,10 @@ namespace A191008
 def P423683242434900172.Spec : Prop :=
   ∀ n, P423683242434900172.a n = A191008 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P423683242434900172.correct : P423683242434900172.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A191008] [A191008.P423683242434900172.f1, A191008.P423683242434900172.a, A191008.P2616592787066840827.a] []
+
 end A191008
 
 /-! ## A191008.P3398627604214912128
@@ -1896,6 +1901,10 @@ namespace A191010
 /-- `∑{#}[n, (-1)^(n+#)*(#+1)*4^#]` -/
 def P16297144042189838886.Spec : Prop :=
   ∀ n, P16297144042189838886.a n = A191010 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16297144042189838886.correct : P16297144042189838886.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A191010] [A191010.P16297144042189838886.f1, A191010.P16297144042189838886.a, A191010.P16954525138975077941.a] []
 
 end A191010
 
@@ -15790,7 +15799,7 @@ end A191065.P14051605349538470830
 /-!
 # A191066: Primes p that have Kronecker symbol (p|30) = -1.
 
-The programs for A191066, the canonical program `A191066.P12295551427309365829` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191066 has offset 1).
+The programs for A191066, the canonical program `A191066.P12295551427309365829` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A191066 has offset 1).
 
 The definition of A191066 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 617 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -15799,7 +15808,7 @@ The definition of A191066 is `conjectured`: the Lean definition is a formula tha
 
 `p?[eq[-A226162(n), A322796(n)]]`
 
-The canonical program, it is in `Seq.B002.C004`.
+The canonical program, it is in `Seq.B002.C005`.
 -/
 
 namespace A191066

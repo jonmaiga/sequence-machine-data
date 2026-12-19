@@ -103,6 +103,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -10303,6 +10304,10 @@ namespace A037074
 def P15138506944741029710.Spec : Prop :=
   ∀ n, P15138506944741029710.a n = A037074 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15138506944741029710.correct : P15138506944741029710.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A037074] [A037074.P15138506944741029710.a, A037074.P14204517585574046059.a] []
+
 end A037074
 
 /-! ## A037074.P14204517585574046059
@@ -11510,7 +11515,7 @@ end A037084.P1821097347785562654
 /-!
 # A037085: Beatty sequence for Pi^2.
 
-The programs for A037085, the canonical program `A037085.P10307067740225399944` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037085 has offset 0).
+The programs for A037085, the canonical program `A037085.P10307067740225399944` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037085 has offset 0).
 
 The definition of A037085 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11519,7 +11524,7 @@ The definition of A037085 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor(n*π²)`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A037085
@@ -11738,7 +11743,7 @@ end A037085
 /-!
 # A037086: Beatty sequence for sqrt(Pi).
 
-The programs for A037086, the canonical program `A037086.P12022782348025281506` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037086 has offset 0).
+The programs for A037086, the canonical program `A037086.P12022782348025281506` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037086 has offset 0).
 
 The definition of A037086 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11747,7 +11752,7 @@ The definition of A037086 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor(n*sqrt(π))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A037086
@@ -11883,7 +11888,7 @@ end A037086
 /-!
 # A037087: Beatty sequence for e^(1/e).
 
-The programs for A037087, the canonical program `A037087.P3414121346300097063` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037087 has offset 0).
+The programs for A037087, the canonical program `A037087.P3414121346300097063` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037087 has offset 0).
 
 The definition of A037087 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11892,7 +11897,7 @@ The definition of A037087 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `floor(n*e^(1/e))`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A037087
@@ -12404,7 +12409,7 @@ end A037094.P17654848624917891838
 /-!
 # A037096: Periodic vertical binary vectors computed for powers of 3: a(n) = Sum_{k=0 .. (2^n)-1} (floor((3^k)/(2^n)) mod 2) * 2^k.
 
-The programs for A037096, the canonical program `A037096.P10314557715155311087` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037096 has offset 0).
+The programs for A037096, the canonical program `A037096.P10314557715155311087` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037096 has offset 0).
 
 The definition of A037096 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[2^n-1, floor(3^#/2^n)%2*2^#]` (program `A037096.P10314557715155311087`, by `A037096.P10314557715155311087.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -12413,7 +12418,7 @@ The definition of A037096 is `verified`: the Lean definition is proven equivalen
 
 `∑{#}[2^n-1, floor(3^#/2^n)%2*2^#]`
 
-The canonical program, it is in `Seq.B000.C008`.
+The canonical program, it is in `Seq.B000.C007`.
 -/
 
 namespace A037096

@@ -100,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3283,6 +3284,10 @@ namespace A387429
 def P14953335018051053892.Spec : Prop :=
   ∀ n, P14953335018051053892.a n = A387429 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14953335018051053892.correct : P14953335018051053892.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A387429] [A387429.P14953335018051053892.f2, A387429.P14953335018051053892.f1, A387429.P14953335018051053892.a, A387429.P14416496335037654380.a] [A008531, A008531.P6720789752039949472.a]
+
 end A387429
 
 /-! ## A387429.P1749929580423998751
@@ -3739,7 +3744,7 @@ end A387452
 /-!
 # A387455: Partial sums of squares of A000975.
 
-The programs for A387455, the canonical program `A387455.P12469050857944564494` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387455 has offset 0).
+The programs for A387455, the canonical program `A387455.P12469050857944564494` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387455 has offset 0).
 
 The definition of A387455 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3748,7 +3753,7 @@ The definition of A387455 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x+4x^3)/(1-5x-x^2+25x^3-16x^4-20x^5+16x^6))`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A387455
@@ -3934,7 +3939,7 @@ end A387455
 /-!
 # A387456: Number of Hamiltonian paths in the n-flower graph.
 
-The programs for A387456, the canonical program `A387456.P2807968142448944874` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387456 has offset 2).
+The programs for A387456, the canonical program `A387456.P2807968142448944874` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387456 has offset 2).
 
 The definition of A387456 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3943,7 +3948,7 @@ The definition of A387456 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((48-72x^2-236x^3+104x^4+136x^5+48x^6+88x^7-112x^8+304x^9-312x^10-44x^11+56x^12-56x^13)/(1-4x+16x^3-14x^4-8x^5+16x^6-32x^7+25x^8+28x^9-32x^10+16x^11-12x^12-16x^13+16x^14))`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A387456
@@ -3961,7 +3966,7 @@ end A387456
 /-!
 # A387458: a(n) = 4*(23 - 17*n + 8*n^2).
 
-The programs for A387458, the canonical program `A387458.P16532837354093161660` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387458 has offset 1).
+The programs for A387458, the canonical program `A387458.P16532837354093161660` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387458 has offset 1).
 
 The definition of A387458 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `4*(23-17*(n+1)+8*(n+1)²)` (program `A387458.P16532837354093161660`, by `A387458.P16532837354093161660.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4013,7 +4018,7 @@ end A387458
 
 `4*(23-17*(n+1)+8*(n+1)²)`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A387458
@@ -4751,7 +4756,7 @@ end A387466.P3427683516532129941
 /-!
 # A387467: a(n) = Sum_{k=0..n} (1-n*i)^k * (1+n*i)^(n-k) * binomial(n,k)^2, where i is the imaginary unit.
 
-The programs for A387467, the canonical program `A387467.P7259101803559444145` is in `Seq.B000.C052`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387467 has offset 0).
+The programs for A387467, the canonical program `A387467.P7259101803559444145` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A387467 has offset 0).
 
 The definition of A387467 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4760,7 +4765,7 @@ The definition of A387467 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor(n/2), n^(2*#)*C(2*(n-#), n-#)*C(n-#, #)]`
 
-The canonical program, it is in `Seq.B000.C052`.
+The canonical program, it is in `Seq.B000.C051`.
 -/
 
 namespace A387467

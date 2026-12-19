@@ -114,6 +114,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1436,7 +1438,7 @@ end A102806.P10532313643937241648
 /-!
 # A102807: a(n) is the square of one plus the number consisting of n 3's.
 
-The programs for A102807, the canonical program `A102807.P7575163158160874326` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102807 has offset 0).
+The programs for A102807, the canonical program `A102807.P666206697201311739` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A102807 has offset 0).
 
 The definition of A102807 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1444,15 +1446,27 @@ The definition of A102807 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A102807.P7575163158160874326
 
 `(10^n+2)²/9`
-
-The canonical program, it is in `Seq.B000.C018`.
 -/
+
+namespace A102807.P7575163158160874326
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((10 ^ n + 2) ^ 2 : ℚ) / 9
+
+end
+
+end A102807.P7575163158160874326
 
 namespace A102807
 
 /-- `(10^n+2)²/9` -/
 def P7575163158160874326.Spec : Prop :=
   ∀ n, P7575163158160874326.a n = (A102807 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7575163158160874326.correct : P7575163158160874326.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A102807] [A102807.P7575163158160874326.a, A102807.P666206697201311739.f1, A102807.P666206697201311739.a] []
 
 end A102807
 
@@ -1508,26 +1522,19 @@ end A102807
 /-! ## A102807.P666206697201311739
 
 `∑[10*a(n-1)]^2` with `a(0)=1, a(1)=3`
+
+The canonical program, it is in `Seq.B000.C018`.
 -/
-
-namespace A102807.P666206697201311739
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [1, 3] fun n f1 =>
-  10 * f1 (n - 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j) ^ 2
-
-end
-
-end A102807.P666206697201311739
 
 namespace A102807
 
 /-- `∑[10*a(n-1)]^2` -/
 def P666206697201311739.Spec : Prop :=
   ∀ n, (P666206697201311739.a n : ℤ) = A102807 n
+
+theorem P666206697201311739.correct : P666206697201311739.Spec := by
+  intro n
+  simp only [A102807]
 
 end A102807
 
@@ -2020,6 +2027,10 @@ namespace A102820
 /-- `A000720(2*A000040(n+2))-A000720(2*A000040(n+1))` -/
 def P9123474423387409401.Spec : Prop :=
   ∀ n, P9123474423387409401.a n = A102820 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P9123474423387409401.correct : P9123474423387409401.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A102820] [A102820.P9123474423387409401.a, A102820.P6198136110421382965.a] []
 
 end A102820
 
@@ -5860,6 +5871,10 @@ namespace A102841
 /-- `∑[A059570(n+1)+2*a(n-1)]` -/
 def P8087430047819644920.Spec : Prop :=
   ∀ n, P8087430047819644920.a n = A102841 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8087430047819644920.correct : P8087430047819644920.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A102841] [A102841.P8087430047819644920.f1, A102841.P8087430047819644920.a, A102841.P9284346486576429099.a] [A059570, A059570.P4870632878782414881.a]
 
 end A102841
 
@@ -10670,6 +10685,10 @@ namespace A102871
 /-- `∑[a(n-1)/(1/2)²-a(n-2)]` -/
 def P6786304312202988702.Spec : Prop :=
   ∀ n, P6786304312202988702.a n = (A102871 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6786304312202988702.correct : P6786304312202988702.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A102871] [A102871.P6786304312202988702.f1, A102871.P6786304312202988702.a, A102871.P8703874535526848163.a] []
 
 end A102871
 

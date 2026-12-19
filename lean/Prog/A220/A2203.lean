@@ -81,6 +81,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2816,6 +2817,10 @@ namespace A220360
 def P6462347872333202291.Spec : Prop :=
   ∀ n, P6462347872333202291.a n = A220360 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6462347872333202291.correct : P6462347872333202291.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A220360] [A220360.P6462347872333202291.f1, A220360.P6462347872333202291.a, A220360.P9177184959357353628.a] [A000045, A000045.P11838749114346432762.a, A020706, A020706.P17542088062975438782.a, A059929, A059929.P14941979031348209831.a]
+
 end A220360
 
 /-! ## A220360.P11401738668835389741
@@ -3009,6 +3014,10 @@ namespace A220360
 /-- `A056570(n+2)-A066258(n+1)` -/
 def P14804222450881353321.Spec : Prop :=
   ∀ n, P14804222450881353321.a n = A220360 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14804222450881353321.correct : P14804222450881353321.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A220360] [A220360.P14804222450881353321.a, A220360.P9177184959357353628.a] [A000045, A000045.P11838749114346432762.a, A056570, A056570.P8836543462792650410.a, A066258, A066258.P1402866479795286772.a]
 
 end A220360
 
@@ -4156,6 +4165,10 @@ namespace A220363
 /-- `A052964(n)+A056570(n)-A054877(n+1)` -/
 def P13884537265028553998.Spec : Prop :=
   ∀ n, P13884537265028553998.a n = A220363 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13884537265028553998.correct : P13884537265028553998.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A220363] [A220363.P13884537265028553998.a, A220363.P12742748643117664161.a] [A000045, A000045.P11838749114346432762.a, A052964, A052964.P14206406884658941454.a, A054877, A054877.P13342566212816044264.a, A056570, A056570.P8836543462792650410.a]
 
 end A220363
 

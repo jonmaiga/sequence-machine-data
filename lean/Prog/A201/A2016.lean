@@ -98,6 +98,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -106,7 +108,7 @@ set_option linter.unreachableTactic false
 /-!
 # A201600: Primes of the form 6n^2 + 5.
 
-The programs for A201600, the canonical program `A201600.P12161152020140595857` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201600 has offset 1).
+The programs for A201600, the canonical program `A201600.P12161152020140595857` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201600 has offset 1).
 
 The definition of A201600 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 102 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -115,7 +117,7 @@ The definition of A201600 is `conjectured`: the Lean definition is a formula tha
 
 `p?[6*n²+5]`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A201600
@@ -185,7 +187,7 @@ end A201600
 /-!
 # A201601: Primes of the form 6n^2 + 7.
 
-The programs for A201601, the canonical program `A201601.P5335339501398035875` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201601 has offset 1).
+The programs for A201601, the canonical program `A201601.P5335339501398035875` is in `Seq.B000.C033`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A201601 has offset 1).
 
 The definition of A201601 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 124 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -194,7 +196,7 @@ The definition of A201601 is `conjectured`: the Lean definition is a formula tha
 
 `p?[6*n²+7]`
 
-The canonical program, it is in `Seq.B000.C034`.
+The canonical program, it is in `Seq.B000.C033`.
 -/
 
 namespace A201601
@@ -5199,6 +5201,10 @@ namespace A201686
 def P13221277622957658097.Spec : Prop :=
   ∀ n, P13221277622957658097.a n = A201686 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13221277622957658097.correct : P13221277622957658097.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A201686] [A201686.P13221277622957658097.a, A201686.P5560453005708353295.a] []
+
 end A201686
 
 /-! ## A201686.P3459665068444066415
@@ -5416,6 +5422,10 @@ namespace A201686
 /-- `Δ[A072100(n+1)]-2` -/
 def P832086153167654617.Spec : Prop :=
   ∀ n, P832086153167654617.a n = A201686 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P832086153167654617.correct : P832086153167654617.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A201686] [A201686.P832086153167654617.f1, A201686.P832086153167654617.a, A201686.P5560453005708353295.a] [A072100, A072100.P14039858533410770621.f1, A072100.P14039858533410770621.a, A001405, A001405.P5205018418992951678.a]
 
 end A201686
 

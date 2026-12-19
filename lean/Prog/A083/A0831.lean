@@ -364,6 +364,10 @@ namespace A083100
 def P3435911384993377923.Spec : Prop :=
   ∀ n, P3435911384993377923.a n = A083100 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P3435911384993377923.correct : P3435911384993377923.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A083100] [A083100.P3435911384993377923.a, A083100.P6437834124928167504.a] [A084136, A084136.P16530498530855374463.a]
+
 end A083100
 
 /-! ## A083100.P16075294353893582869

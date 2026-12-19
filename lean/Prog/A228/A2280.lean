@@ -106,6 +106,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2695,6 +2696,10 @@ namespace A228038
 def P4081429860609285936.Spec : Prop :=
   ∀ n, (P4081429860609285936.a n : ℤ) = A228038 (n + 2)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4081429860609285936.correct : P4081429860609285936.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A228038] [A228038.P4081429860609285936.f1, A228038.P4081429860609285936.a, A228038.P7226811291591007691.a] []
+
 end A228038
 
 /-! ## A228038.P880938785778945295
@@ -2720,6 +2725,10 @@ namespace A228038
 /-- `∑[a(n-1)/(1-1/2)]` -/
 def P880938785778945295.Spec : Prop :=
   ∀ n, P880938785778945295.a n = (A228038 (n + 2) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P880938785778945295.correct : P880938785778945295.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A228038] [A228038.P880938785778945295.f1, A228038.P880938785778945295.a, A228038.P7226811291591007691.a] []
 
 end A228038
 
@@ -2915,6 +2924,10 @@ namespace A228039
 /-- `A000035(A159918(n))` -/
 def P18252915644609256601.Spec : Prop :=
   ∀ n, P18252915644609256601.a n = A228039 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P18252915644609256601.correct : P18252915644609256601.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A228039] [A228039.P18252915644609256601.a, A228039.P4227557278893953699.a] []
 
 end A228039
 
@@ -6579,6 +6592,10 @@ namespace A228078
 /-- `A099036(n)-1` -/
 def P11542837147799092951.Spec : Prop :=
   ∀ n, P11542837147799092951.a n = A228078 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11542837147799092951.correct : P11542837147799092951.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A228078] [A228078.P11542837147799092951.a, A228078.P6171950031239297971.a] []
 
 end A228078
 

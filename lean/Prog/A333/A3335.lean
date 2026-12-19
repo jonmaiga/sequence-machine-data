@@ -15,7 +15,9 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C015
 import Seq.B000.C016
+import Seq.B000.C017
 import Seq.B000.C018
+import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
@@ -93,6 +95,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -671,6 +674,10 @@ namespace A333510
 /-- `ogf((1+2x-5x^2+2x^3+2x^4)/(1-6x+14x^2-16x^3+9x^4-2x^5))` -/
 def P17165264907606575214.Spec : Prop :=
   ∀ n, P17165264907606575214.a n = A333510 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17165264907606575214.correct : P17165264907606575214.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A333510] [A333510.P17165264907606575214.a, A333510.P3762203350232599511.f1, A333510.P3762203350232599511.a] [A308579, A308579.P13357943468873743877.a]
 
 end A333510
 

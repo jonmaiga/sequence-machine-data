@@ -104,6 +104,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4208,6 +4210,10 @@ namespace A267445
 def P15433649413682810792.Spec : Prop :=
   ∀ n, P15433649413682810792.a n = A267445 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15433649413682810792.correct : P15433649413682810792.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A267445] [A267445.P15433649413682810792.a, A267445.P11359933755806335792.a] [A004277, A004277.P16884561295845951342.a, A071051, A071051.P15402444930345305541.a, A267447, A267447.P294490523274346836.f1, A267447.P294490523274346836.a, A036987, A036987.P1789601236562705309.a, A117973, A117973.P11230116199213534894.a, A001316, A001316.P6434973587264609955.f1, A001316.P6434973587264609955.a]
+
 end A267445
 
 /-! ## A267445.P10095762738686312845
@@ -4811,6 +4817,10 @@ namespace A267446
 def P4529637535356952378.Spec : Prop :=
   ∀ n, P4529637535356952378.a n = A267446 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4529637535356952378.correct : P4529637535356952378.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A267446] [A267446.P4529637535356952378.f1, A267446.P4529637535356952378.a, A267446.P12235518874921593537.f1, A267446.P12235518874921593537.a] []
+
 end A267446
 
 /-!
@@ -5402,6 +5412,10 @@ namespace A267448
 /-- `∑[Δ[n²]-A267445(n)]` -/
 def P8975967233969185896.Spec : Prop :=
   ∀ n, P8975967233969185896.a n = A267448 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8975967233969185896.correct : P8975967233969185896.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A267448] [A267448.P8975967233969185896.f2, A267448.P8975967233969185896.f1, A267448.P8975967233969185896.a, A267448.P14106542243018115986.f1, A267448.P14106542243018115986.a] []
 
 end A267448
 

@@ -76,6 +76,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2942,6 +2943,10 @@ namespace A036827
 def P5383749836494806022.Spec : Prop :=
   ∀ n, P5383749836494806022.a n = A036827 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5383749836494806022.correct : P5383749836494806022.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A036827] [A036827.P5383749836494806022.f1, A036827.P5383749836494806022.a, A036827.P11394607514665482824.a] [A097064, A097064.P2572803576421402787.a]
+
 end A036827
 
 /-! ## A036827.P1363571896334140582
@@ -3240,6 +3245,10 @@ namespace A036828
 def P17993450274446863263.Spec : Prop :=
   ∀ n, P17993450274446863263.a n = A036828 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17993450274446863263.correct : P17993450274446863263.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A036828] [A036828.P17993450274446863263.f1, A036828.P17993450274446863263.a, A036828.P9464040272662735202.a] [A097067, A097067.P6070778361575195166.a]
+
 end A036828
 
 /-! ## A036828.P11995250996459733787
@@ -3265,6 +3274,10 @@ namespace A036828
 /-- `∑[n²*A139756(n+1)]` -/
 def P11995250996459733787.Spec : Prop :=
   ∀ n, P11995250996459733787.a n = A036828 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11995250996459733787.correct : P11995250996459733787.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A036828] [A036828.P11995250996459733787.f1, A036828.P11995250996459733787.a, A036828.P9464040272662735202.a] [A139756, A139756.P3003362342514748727.a]
 
 end A036828
 
@@ -3294,6 +3307,10 @@ namespace A036828
 /-- `-∑[Δ[A122958(n)]*A000578(n)]` -/
 def P14951881737326120248.Spec : Prop :=
   ∀ n, P14951881737326120248.a n = A036828 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14951881737326120248.correct : P14951881737326120248.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A036828] [A036828.P14951881737326120248.f2, A036828.P14951881737326120248.f1, A036828.P14951881737326120248.a, A036828.P9464040272662735202.a] [A000578, A000578.P12162961755414704816.a, A122958, A122958.P17438442665224267042.a]
 
 end A036828
 

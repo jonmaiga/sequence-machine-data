@@ -109,6 +109,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6390,6 +6392,10 @@ namespace A000539
 def P5704697188886474715.Spec : Prop :=
   ∀ n, P5704697188886474715.a n = A000539 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5704697188886474715.correct : P5704697188886474715.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A000539] [A000539.P5704697188886474715.a, A000539.P15463173054537593707.a] []
+
 end A000539
 
 /-! ## A000539.P10159701421535198289
@@ -7381,6 +7387,10 @@ namespace A000541
 /-- `n+1-∑[A024005(n)]` -/
 def P16353899495449198938.Spec : Prop :=
   ∀ n, P16353899495449198938.a n = A000541 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P16353899495449198938.correct : P16353899495449198938.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A000541] [A000541.P16353899495449198938.f1, A000541.P16353899495449198938.a, A000541.P3279839016178629115.a] [A024005, A024005.P8923362675459539356.a]
 
 end A000541
 
@@ -11282,6 +11292,10 @@ namespace A000566
 /-- `5*C(n, 2)+n` -/
 def P16742253360263329215.Spec : Prop :=
   ∀ n, (P16742253360263329215.a n : ℤ) = A000566 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16742253360263329215.correct : P16742253360263329215.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A000566] [A000566.P16742253360263329215.a, A000566.P16729495925051193587.a] []
 
 end A000566
 
@@ -18671,7 +18685,7 @@ end A000595.P8037497761671522861
 /-!
 # A000596: Central factorial numbers: A008955(n,2).
 
-The programs for A000596, the canonical program `A000596.P6516375790021542149` is in `Seq.B000.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A000596 has offset 3).
+The programs for A000596, the canonical program `A000596.P15148417396642629369` is in `Seq.B001.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A000596 has offset 3).
 
 The definition of A000596 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -18679,15 +18693,27 @@ The definition of A000596 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A000596.P6516375790021542149
 
 `(n+3)*(n+2)*(n+1)*(2*(n+3)-1)*(2*(n+3)-3)*(5*(n+3)+1)/360`
-
-The canonical program, it is in `Seq.B000.C000`.
 -/
+
+namespace A000596.P6516375790021542149
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((n + 3) * (n + 2) * (n + 1) : ℤ) * ((2 * (n + 3) : ℤ) - 1) * ((2 * (n + 3) : ℤ) - 3) * (5 * (n + 3) + 1 : ℤ) : ℚ) / 360
+
+end
+
+end A000596.P6516375790021542149
 
 namespace A000596
 
 /-- `(n+3)*(n+2)*(n+1)*(2*(n+3)-1)*(2*(n+3)-3)*(5*(n+3)+1)/360` -/
 def P6516375790021542149.Spec : Prop :=
   ∀ n, P6516375790021542149.a n = (A000596 (n + 3) : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P6516375790021542149.correct : P6516375790021542149.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A000596] [A000596.P6516375790021542149.a, A000596.P15148417396642629369.f1, A000596.P15148417396642629369.a] [A000330, A000330.P6574240937923917945.a]
 
 end A000596
 
@@ -18723,26 +18749,19 @@ end A000596
 /-! ## A000596.P15148417396642629369
 
 `∑[A000330(n+1)*(n+2)²]`
+
+The canonical program, it is in `Seq.B001.C000`.
 -/
-
-namespace A000596.P15148417396642629369
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000330 (n + 1) * ((n + 2) ^ 2 : ℤ)
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A000596.P15148417396642629369
 
 namespace A000596
 
 /-- `∑[A000330(n+1)*(n+2)²]` -/
 def P15148417396642629369.Spec : Prop :=
   ∀ n, P15148417396642629369.a n = A000596 (n + 3)
+
+theorem P15148417396642629369.correct : P15148417396642629369.Spec := by
+  intro n
+  simp only [A000596, Nat.add_sub_cancel]
 
 end A000596
 

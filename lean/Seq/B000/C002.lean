@@ -17234,33 +17234,33 @@ end
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A014601.anchor (n : ℕ) : A014601 n = (Nat.nth (fun k => k % 4 ∈ ({0, 3} : Finset ℕ)) (n) : ℤ)` in `Proof.A014.A014601`. -/
 def A014601.provenance : SequenceMachineLib.Provenance := .verified
 
-/-! ## A008533.P3052324603905272466
+/-! ## A014626.P3477622905836536451
 
-`ogf((1+7x+22x^2+22x^3+7x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
+`ogf((x-3x^2+3x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 -/
 
-namespace A008533.P3052324603905272466
+namespace A014626.P3477622905836536451
 noncomputable section
 
 def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, 7, 22, 22, 7, 1] [1, -5, 10, -10, 5, -1] n
+  SequenceMachineLib.ogf [0, 1, -3, 3] [1, -5, 10, -10, 5, -1] n
 
 end
 
-end A008533.P3052324603905272466
+end A014626.P3477622905836536451
 
 noncomputable section
 
-/-- A008533: Coordination sequence for {A_5}* lattice.
+/-- A014626: Number of intersection points of diagonals of an n-gon in general position, plus number of vertices.
 
-Offset 0, canonical program `A008533.P3052324603905272466`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A008533 (n : ℕ) : ℤ :=
-  A008533.P3052324603905272466.a n
+Offset 0, canonical program `A014626.P3477622905836536451`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A014626 (n : ℕ) : ℤ :=
+  A014626.P3477622905836536451.a n
 
 end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A008533.provenance : SequenceMachineLib.Provenance := .assumedProven
+def A014626.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A008534.P17984285758108361728
 

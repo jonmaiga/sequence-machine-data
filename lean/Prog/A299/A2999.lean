@@ -39,6 +39,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
+import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
 import Seq.B000.C050
@@ -96,6 +97,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -755,7 +757,7 @@ end A299908.P10283621204362169184
 /-!
 # A299909: Coordination sequence of node of type 3^6 in 3-uniform tiling #3.54 in the Galebach listing.
 
-The programs for A299909, the canonical program `A299909.P17121766481924184383` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A299909 has offset 0).
+The programs for A299909, the canonical program `A299909.P17121766481924184383` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A299909 has offset 0).
 
 The definition of A299909 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -764,7 +766,7 @@ The definition of A299909 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+5x+7x^2+11x^3+12x^4+6x^5+12x^6+11x^7+7x^8+5x^9+x^10)/(1-x+x^2-x^3-x^7+x^8-x^9+x^10))`
 
-The canonical program, it is in `Seq.B000.C045`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A299909
@@ -897,7 +899,7 @@ end A299909
 /-!
 # A299910: Coordination sequence of point of type 3.3.4.3.4 in 3-uniform tiling #3.54 in the Galebach listing.
 
-The programs for A299910, the canonical program `A299910.P17536990705546819097` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A299910 has offset 0).
+The programs for A299910, the canonical program `A299910.P17536990705546819097` is in `Seq.B000.C044`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A299910 has offset 0).
 
 The definition of A299910 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -906,7 +908,7 @@ The definition of A299910 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((1+4x+6x^2+11x^3+11x^4+12x^5+11x^6+11x^7+6x^8+4x^9+x^10)/(1-x+x^2-x^3-x^7+x^8-x^9+x^10))`
 
-The canonical program, it is in `Seq.B000.C045`.
+The canonical program, it is in `Seq.B000.C044`.
 -/
 
 namespace A299910
@@ -2221,6 +2223,10 @@ namespace A299918
 def P9359266162161495478.Spec : Prop :=
   ∀ n, P9359266162161495478.a n = A299918 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9359266162161495478.correct : P9359266162161495478.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A299918] [A299918.P9359266162161495478.f1, A299918.P9359266162161495478.a, A299918.P3752853738902023478.a] [A001006, A001006.P11199602840237397285.a, A097332, A097332.P7595539259687864480.f1, A097332.P7595539259687864480.a]
+
 end A299918
 
 /-! ## A299918.P12854631560954266234
@@ -3065,6 +3071,10 @@ namespace A299920
 /-- `Δ[A097332(n)]%6` -/
 def P5634153859558811660.Spec : Prop :=
   ∀ n, P5634153859558811660.a n = A299920 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5634153859558811660.correct : P5634153859558811660.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A299920] [A299920.P5634153859558811660.f1, A299920.P5634153859558811660.a, A299920.P4677145065747022215.a] [A001006, A001006.P11199602840237397285.a, A097332, A097332.P7595539259687864480.f1, A097332.P7595539259687864480.a]
 
 end A299920
 
@@ -6133,6 +6143,10 @@ namespace A299991
 /-- `lt[A000005(n+1), A243822(n+1)]+1` -/
 def P3763018643827428407.Spec : Prop :=
   ∀ n, (P3763018643827428407.a n : ℤ) = A299991 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3763018643827428407.correct : P3763018643827428407.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A299991] [A299991.P3763018643827428407.f1, A299991.P3763018643827428407.f2, A299991.P3763018643827428407.a, A299991.P18074344227652042727.f1, A299991.P18074344227652042727.f2, A299991.P18074344227652042727.a] [A000005, A000005.P16091521709108585461.a, A243822, A243822.P11643441440473095318.a, A299990, A299990.P6118966537885348026.a, A010846, A010846.P14508317490206257509.f1, A010846.P14508317490206257509.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A299991
 

@@ -104,6 +104,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1680,6 +1682,10 @@ namespace A303534
 def P11302169564187083730.Spec : Prop :=
   ∀ n, P11302169564187083730.a n = A303534 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11302169564187083730.correct : P11302169564187083730.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A303534] [A303534.P11302169564187083730.a, A303534.P18169794156048057215.a] []
+
 end A303534
 
 /-! ## A303534.P16030157289666609469
@@ -1705,6 +1711,10 @@ namespace A303534
 /-- `n-A006995(∑[A178225(n)])` -/
 def P16030157289666609469.Spec : Prop :=
   ∀ n, P16030157289666609469.a n = A303534 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16030157289666609469.correct : P16030157289666609469.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A303534] [A303534.P16030157289666609469.f1, A303534.P16030157289666609469.a, A303534.P18169794156048057215.a] []
 
 end A303534
 
@@ -1989,6 +1999,10 @@ namespace A303536
 /-- `1+a(n-A206913(n))` -/
 def P13828671630163339596.Spec : Prop :=
   ∀ n, (P13828671630163339596.a n : ℤ) = A303536 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13828671630163339596.correct : P13828671630163339596.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A303536] [A303536.P13828671630163339596.a, A303536.P2429810250037135383.a] []
 
 end A303536
 
@@ -3275,6 +3289,10 @@ namespace A303548
 /-- `∑[n-A236840(n)]-∑[A000120(n)]` -/
 def P7932368751049530978.Spec : Prop :=
   ∀ n, P7932368751049530978.a n = A303548 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7932368751049530978.correct : P7932368751049530978.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A303548] [A303548.P7932368751049530978.f1, A303548.P7932368751049530978.f2, A303548.P7932368751049530978.a, A303548.P8157159056819568346.f1, A303548.P8157159056819568346.a] [A000120, A000120.P2816527436160941581.a, A005811, A005811.P8696411420205566785.a, A236840, A236840.P5330150570220508668.a, A003188, A003188.P10544524695508875182.a, A005187, A005187.P3874015513960485494.a]
 
 end A303548
 

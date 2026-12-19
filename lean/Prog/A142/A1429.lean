@@ -65,6 +65,7 @@ import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
+import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C007
@@ -109,6 +110,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -22748,7 +22751,7 @@ end A142947
 /-!
 # A142948: Primes congruent to 51 mod 64.
 
-The programs for A142948, the canonical program `A142948.P11630965134437301542` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142948 has offset 1).
+The programs for A142948, the canonical program `A142948.P11630965134437301542` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142948 has offset 1).
 
 The definition of A142948 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2497 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -22757,7 +22760,7 @@ The definition of A142948 is `conjectured`: the Lean definition is a formula tha
 
 `A091968(eq[3, and(3, A092022(n+1))]+1)`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142948
@@ -27136,6 +27139,10 @@ namespace A142962
 def P14134083050309185385.Spec : Prop :=
   ∀ n, (P14134083050309185385.a n : ℤ) = A142962 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14134083050309185385.correct : P14134083050309185385.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A142962] [A142962.P14134083050309185385.f2, A142962.P14134083050309185385.f1, A142962.P14134083050309185385.a, A142962.P5533197204044902993.a] []
+
 end A142962
 
 /-! ## A142962.P10671967780988983974
@@ -28225,6 +28232,10 @@ namespace A142964
 def P2120759658141788668.Spec : Prop :=
   ∀ n, (P2120759658141788668.a n : ℤ) = A142964 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2120759658141788668.correct : P2120759658141788668.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A142964] [A142964.P2120759658141788668.f1, A142964.P2120759658141788668.a, A142964.P13021207393841812729.a] []
+
 end A142964
 
 /-! ## A142964.P2320688765235040389
@@ -28959,7 +28970,7 @@ end A142970
 /-!
 # A142971: Triangle read by rows: A061397 with negative signs interleaved with (k-1) zeros.
 
-The programs for A142971, the canonical program `A142971.P11295584291541300663` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142971 has offset 1).
+The programs for A142971, the canonical program `A142971.P11295584291541300663` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A142971 has offset 1).
 
 The definition of A142971 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 117 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -29204,7 +29215,7 @@ end A142971
 
 `-(A051731(n+1)*A061397(A054531(n+1)))`
 
-The canonical program, it is in `Seq.B002.C003`.
+The canonical program, it is in `Seq.B002.C004`.
 -/
 
 namespace A142971
@@ -30233,6 +30244,10 @@ namespace A142975
 def P2981284872837819220.Spec : Prop :=
   ∀ n, P2981284872837819220.a n = (A142975 (n + 1) : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2981284872837819220.correct : P2981284872837819220.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A142975] [A142975.P2981284872837819220.a, A142975.P14975982665471379248.a] [A001654, A001654.P2587154079132953885.a, A118658, A118658.P8652943087803871292.a]
+
 end A142975
 
 /-! ## A142975.P17856526553290442801
@@ -30405,6 +30420,10 @@ namespace A142975
 /-- `A000032(n)+A001654(n)-A000045(n+1)` -/
 def P5770387501496351492.Spec : Prop :=
   ∀ n, P5770387501496351492.a n = A142975 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5770387501496351492.correct : P5770387501496351492.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A142975] [A142975.P5770387501496351492.a, A142975.P14975982665471379248.a] [A000032, A000032.P8352177345629330861.a, A000045, A000045.P11838749114346432762.a, A001654, A001654.P2587154079132953885.a]
 
 end A142975
 

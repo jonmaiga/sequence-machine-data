@@ -95,6 +95,7 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -103,7 +104,7 @@ set_option linter.unreachableTactic false
 /-!
 # A166600: Number of reduced words of length n in Coxeter group on 19 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166600, the canonical program `A166600.P1693476701156299119` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166600 has offset 0).
+The programs for A166600, the canonical program `A166600.P1693476701156299119` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166600 has offset 0).
 
 The definition of A166600 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -112,7 +113,7 @@ The definition of A166600 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-18x+170x^12-153x^13))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166600
@@ -130,7 +131,7 @@ end A166600
 /-!
 # A166601: Number of reduced words of length n in Coxeter group on 20 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166601, the canonical program `A166601.P13441380901992654042` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166601 has offset 0).
+The programs for A166601, the canonical program `A166601.P13441380901992654042` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166601 has offset 0).
 
 The definition of A166601 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -139,7 +140,7 @@ The definition of A166601 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-19x+189x^12-171x^13))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166601
@@ -735,7 +736,7 @@ end A166602
 /-!
 # A166603: Number of reduced words of length n in Coxeter group on 21 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166603, the canonical program `A166603.P15873802377854958222` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166603 has offset 0).
+The programs for A166603, the canonical program `A166603.P15873802377854958222` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166603 has offset 0).
 
 The definition of A166603 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -744,7 +745,7 @@ The definition of A166603 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-20x+209x^12-190x^13))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166603
@@ -1889,6 +1890,10 @@ namespace A166624
 def P4888258883902669353.Spec : Prop :=
   ∀ n, P4888258883902669353.a n = A166624 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4888258883902669353.correct : P4888258883902669353.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A166624] [A166624.P4888258883902669353.f1, A166624.P4888258883902669353.a, A166624.P1659616277658723869.a] []
+
 end A166624
 
 /-! ## A166624.P7625283836050483415
@@ -2420,6 +2425,10 @@ namespace A166625
 /-- `(n+1)*A000302(∑{e}[n+1, #])` -/
 def P6703756825300407369.Spec : Prop :=
   ∀ n, P6703756825300407369.a n = A166625 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6703756825300407369.correct : P6703756825300407369.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A166625] [A166625.P6703756825300407369.f1, A166625.P6703756825300407369.a, A166625.P7535181027789046858.a] []
 
 end A166625
 
@@ -3579,6 +3588,10 @@ namespace A166628
 def P961970673039578544.Spec : Prop :=
   ∀ n, P961970673039578544.a n = A166628 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P961970673039578544.correct : P961970673039578544.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A166628] [A166628.P961970673039578544.f1, A166628.P961970673039578544.a, A166628.P13644220828498247327.a] []
+
 end A166628
 
 /-! ## A166628.P9878323756429463600
@@ -3871,6 +3884,10 @@ namespace A166629
 /-- `(n+1)*A001018(∑{e}[n+1, #])` -/
 def P11786322447669410931.Spec : Prop :=
   ∀ n, P11786322447669410931.a n = A166629 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11786322447669410931.correct : P11786322447669410931.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A166629] [A166629.P11786322447669410931.f1, A166629.P11786322447669410931.a, A166629.P16121335270018523173.a] []
 
 end A166629
 
@@ -4395,6 +4412,10 @@ namespace A166630
 def P11096676033134083401.Spec : Prop :=
   ∀ n, P11096676033134083401.a n = A166630 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11096676033134083401.correct : P11096676033134083401.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A166630] [A166630.P11096676033134083401.f1, A166630.P11096676033134083401.a, A166630.P9833541194897669774.a] []
+
 end A166630
 
 /-! ## A166630.P1809679304459229137
@@ -4802,6 +4823,10 @@ namespace A166631
 /-- `(n+1)*A011557(∑{e}[n+1, #])` -/
 def P5218703170872344056.Spec : Prop :=
   ∀ n, P5218703170872344056.a n = A166631 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5218703170872344056.correct : P5218703170872344056.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A166631] [A166631.P5218703170872344056.f1, A166631.P5218703170872344056.a, A166631.P1808347137960991834.a] []
 
 end A166631
 

@@ -25,7 +25,6 @@ import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
-import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
@@ -87,6 +86,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1224,6 +1224,10 @@ namespace A248205
 /-- `∑[A087799(2*n)/2]` -/
 def P7327432180397243830.Spec : Prop :=
   ∀ n, P7327432180397243830.a n = (A248205 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P7327432180397243830.correct : P7327432180397243830.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A248205] [A248205.P7327432180397243830.f1, A248205.P7327432180397243830.a, A248205.P10934478700610108164.a] [A087799, A087799.P5309062738963451992.a]
 
 end A248205
 

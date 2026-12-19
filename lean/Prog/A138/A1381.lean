@@ -36,7 +36,7 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C037
-import Seq.B000.C039
+import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C043
@@ -116,6 +116,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -13131,6 +13132,10 @@ namespace A138188
 def P14886223642301368715.Spec : Prop :=
   ∀ n, P14886223642301368715.a n = A138188 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14886223642301368715.correct : P14886223642301368715.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A138188] [A138188.P14886223642301368715.a, A138188.P2531455921341013399.a] [A049347, A049347.P9996747395155426839.a, A272071, A272071.P15854052474153654971.a]
+
 end A138188
 
 /-! ## A138188.P4696739811175154631
@@ -13337,6 +13342,10 @@ namespace A138188
 /-- `(A010872(n+2)-1)*A063198(n+2)` -/
 def P8539093357414039556.Spec : Prop :=
   ∀ n, P8539093357414039556.a n = A138188 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8539093357414039556.correct : P8539093357414039556.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A138188] [A138188.P8539093357414039556.a, A138188.P2531455921341013399.a] [A010872, A010872.P9752549328412734763.a, A063198, A063198.P1004289492842817557.a]
 
 end A138188
 
@@ -13681,6 +13690,10 @@ namespace A138189
 /-- `∑[∑[A138187(n)]]` -/
 def P6694268249320258930.Spec : Prop :=
   ∀ n, P6694268249320258930.a n = A138189 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6694268249320258930.correct : P6694268249320258930.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A138189] [A138189.P6694268249320258930.f2, A138189.P6694268249320258930.f1, A138189.P6694268249320258930.a, A138189.P13817563923669611800.a] [A138187, A138187.P7395440667377664149.a]
 
 end A138189
 

@@ -13,7 +13,6 @@ import Seq.B000.C010
 import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C013
-import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
@@ -105,6 +104,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8196,6 +8197,10 @@ namespace A174947
 def P3946399957543125814.Spec : Prop :=
   ∀ n, P3946399957543125814.a n = A174947 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3946399957543125814.correct : P3946399957543125814.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A174947] [A174947.P3946399957543125814.a, A174947.P3508889498750790158.a] []
+
 end A174947
 
 /-! ## A174947.P17920267581730504725
@@ -9646,6 +9651,10 @@ namespace A174959
 def P12113770333121183877.Spec : Prop :=
   ∀ n, P12113770333121183877.a n = A174959 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12113770333121183877.correct : P12113770333121183877.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A174959] [A174959.P12113770333121183877.f1, A174959.P12113770333121183877.a, A174959.P10307397227822754556.a] [A001611, A001611.P16593652898942925329.a, A131575, A131575.P55044588801403838.a, A000045, A000045.P11838749114346432762.a, A131572, A131572.P9577111679709135137.a]
+
 end A174959
 
 /-! ## A174959.P5832128991889077080
@@ -9778,6 +9787,10 @@ namespace A174959
 /-- `A000045(n)+1-∑[A131575(n)]` -/
 def P2177193453672306971.Spec : Prop :=
   ∀ n, P2177193453672306971.a n = A174959 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2177193453672306971.correct : P2177193453672306971.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A174959] [A174959.P2177193453672306971.f1, A174959.P2177193453672306971.a, A174959.P10307397227822754556.a] [A000045, A000045.P11838749114346432762.a, A131575, A131575.P55044588801403838.a, A131572, A131572.P9577111679709135137.a]
 
 end A174959
 

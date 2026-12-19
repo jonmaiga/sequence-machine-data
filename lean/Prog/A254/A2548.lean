@@ -22,6 +22,7 @@ import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
+import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C027
 import Seq.B000.C028
@@ -47,7 +48,7 @@ import Seq.B001.C004
 import Seq.B001.C006
 import Seq.B001.C007
 import Seq.B001.C009
-import Seq.B001.C010
+import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B002.C000
 import Seq.B002.C001
@@ -84,6 +85,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5576,7 +5578,7 @@ end A254883.P16466699009411620908
 /-!
 # A254884: a(n) = Fibonacci(2*n) + ((-1)^n-1)*Fibonacci(n).
 
-The programs for A254884, the canonical program `A254884.P9789992173439780441` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254884 has offset 0).
+The programs for A254884, the canonical program `A254884.P9789992173439780441` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254884 has offset 0).
 
 The definition of A254884 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000045(2*n)+((-1)^n-1)*A000045(n)` (program `A254884.P9789992173439780441`, by `A254884.P9789992173439780441.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5585,7 +5587,7 @@ The definition of A254884 is `verified`: the Lean definition is proven equivalen
 
 `A000045(2*n)+((-1)^n-1)*A000045(n)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The canonical program, it is in `Seq.B001.C011`.
 -/
 
 namespace A254884
@@ -5643,6 +5645,10 @@ namespace A254884
 /-- `(A099925(n)-1)*A000045(n)` -/
 def P9225383241413135283.Spec : Prop :=
   ∀ n, P9225383241413135283.a n = A254884 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9225383241413135283.correct : P9225383241413135283.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A254884] [A254884.P9225383241413135283.a, A254884.P9789992173439780441.a] [A000045, A000045.P11838749114346432762.a, A099925, A099925.P676734222059167749.a, A000032, A000032.P8352177345629330861.a]
 
 end A254884
 
@@ -5758,6 +5764,10 @@ namespace A254884
 /-- `A000045(2*n)+A000045(n+1)-A005247(n+1)` -/
 def P5346942685335247846.Spec : Prop :=
   ∀ n, P5346942685335247846.a n = A254884 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5346942685335247846.correct : P5346942685335247846.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A254884] [A254884.P5346942685335247846.a, A254884.P9789992173439780441.a] [A000045, A000045.P11838749114346432762.a, A005247, A005247.P3125104772990869429.a]
 
 end A254884
 

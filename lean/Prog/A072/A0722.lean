@@ -47,6 +47,7 @@ import Seq.B000.C046
 import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C049
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -114,6 +115,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1434,6 +1437,10 @@ namespace A072203
 /-- `Δ[n-∑[A002819(n)]]` -/
 def P12917993393740984955.Spec : Prop :=
   ∀ n, P12917993393740984955.a n = A072203 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12917993393740984955.correct : P12917993393740984955.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A072203] [A072203.P12917993393740984955.f2, A072203.P12917993393740984955.f1, A072203.P12917993393740984955.a, A072203.P10607381814224179151.a] [A002819, A002819.P4079890940744516666.f1, A002819.P4079890940744516666.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a]
 
 end A072203
 
@@ -3106,6 +3113,10 @@ namespace A072211
 /-- `ceil((n+1)/∏{p}[n+1, (n+3)/#])` -/
 def P11241254552226954564.Spec : Prop :=
   ∀ n, P11241254552226954564.a n = A072211 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11241254552226954564.correct : P11241254552226954564.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A072211] [A072211.P11241254552226954564.f1, A072211.P11241254552226954564.a, A072211.P14229134148904539020.f1, A072211.P14229134148904539020.a] []
 
 end A072211
 
@@ -10612,6 +10623,10 @@ namespace A072261
 def P5481021094462692561.Spec : Prop :=
   ∀ n, P5481021094462692561.a n = (A072261 (n + 1) : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5481021094462692561.correct : P5481021094462692561.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A072261] [A072261.P5481021094462692561.a, A072261.P11500819161934748978.a] []
+
 end A072261
 
 /-! ## A072261.P17781845253358063152
@@ -12237,6 +12252,10 @@ namespace A072265
 /-- `a(n-1)+a(n-2)/(1/2)²` -/
 def P8964992115970670377.Spec : Prop :=
   ∀ n, P8964992115970670377.a n = (A072265 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8964992115970670377.correct : P8964992115970670377.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A072265] [A072265.P8964992115970670377.a, A072265.P9021610257129004148.a] []
 
 end A072265
 

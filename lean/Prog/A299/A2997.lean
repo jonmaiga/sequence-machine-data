@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -85,6 +86,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.window7_closers_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A299700: Squarefree part of 1!*2!*3!*...*n!: The product of factorials one through n divided by its largest square divisor.
@@ -3031,6 +3037,10 @@ namespace A299763
 /-- `(A372054(n)+n)/(n+1)` -/
 def P10405990618130354087.Spec : Prop :=
   ∀ n, P10405990618130354087.a n = (A299763 (n + 1) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10405990618130354087.correct : P10405990618130354087.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A299763] [A299763.P10405990618130354087.a, A299763.P9872008477996207838.a] [A182986, A182986.P2625431067462217415.a, A372054, A372054.P9703510452411439942.a, A054541, A054541.P347795157194570387.a, A046930, A046930.P12832360869812236294.f1, A046930.P12832360869812236294.a, A011974, A011974.P2665693327137284562.a]
 
 end A299763
 

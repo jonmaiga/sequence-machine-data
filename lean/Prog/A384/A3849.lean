@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -79,6 +80,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A384901: Square array A(n,k), n >= 0, k >= 0, read by antidiagonals downwards, where column k is the expansion of B(x)^k, where B(x) is the g.f. of A384896.
@@ -1178,6 +1184,10 @@ namespace A384922
 /-- `floor(3^n/2^n)%10` -/
 def P13874353091735400385.Spec : Prop :=
   ∀ n, P13874353091735400385.a n = A384922 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13874353091735400385.correct : P13874353091735400385.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A384922] [A384922.P13874353091735400385.a, A384922.P6445870207053674092.a] []
 
 end A384922
 

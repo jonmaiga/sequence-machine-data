@@ -33,7 +33,6 @@ import Seq.B000.C031
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C043
@@ -114,6 +113,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7859,6 +7860,10 @@ namespace A104161
 def P9992400104378689634.Spec : Prop :=
   ∀ n, P9992400104378689634.a n = A104161 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P9992400104378689634.correct : P9992400104378689634.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A104161] [A104161.P9992400104378689634.f1, A104161.P9992400104378689634.a, A104161.P5632195011433953415.a] []
+
 end A104161
 
 /-! ## A104161.P17542730592205335641
@@ -10946,6 +10951,10 @@ namespace A104187
 def P6121147753839692514.Spec : Prop :=
   ∀ n, P6121147753839692514.a n = A104187 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6121147753839692514.correct : P6121147753839692514.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A104187] [A104187.P6121147753839692514.a, A104187.P4204112372291445486.a] [A007800, A007800.P2941543183462430859.a, A062544, A062544.P10994328167772763292.a, A325473, A325473.P7376271496463965132.a]
+
 end A104187
 
 /-! ## A104187.P11856196618516837965
@@ -10968,6 +10977,10 @@ namespace A104187
 /-- `A007800(n+1)+A356619(n+1)-A062544(n+1)` -/
 def P11856196618516837965.Spec : Prop :=
   ∀ n, P11856196618516837965.a n = A104187 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11856196618516837965.correct : P11856196618516837965.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A104187] [A104187.P11856196618516837965.a, A104187.P4204112372291445486.a] [A007800, A007800.P2941543183462430859.a, A062544, A062544.P10994328167772763292.a, A356619, A356619.P17145051977590395584.a]
 
 end A104187
 

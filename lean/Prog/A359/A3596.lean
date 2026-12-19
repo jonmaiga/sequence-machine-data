@@ -30,7 +30,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C044
-import Seq.B000.C047
+import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
 import Seq.B000.C050
@@ -97,6 +97,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -264,6 +266,10 @@ namespace A359600
 /-- `A337471(A238745(n+1))` -/
 def P1233254432181575969.Spec : Prop :=
   ∀ n, P1233254432181575969.a n = A359600 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1233254432181575969.correct : P1233254432181575969.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A359600] [A359600.P1233254432181575969.a, A359600.P6656112842617839429.a] []
 
 end A359600
 
@@ -1621,6 +1627,10 @@ namespace A359626
 def P4493471143206958554.Spec : Prop :=
   ∀ n, P4493471143206958554.a n = A359626 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P4493471143206958554.correct : P4493471143206958554.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A359626] [A359626.P4493471143206958554.f2, A359626.P4493471143206958554.f1, A359626.P4493471143206958554.a, A359626.P4092533522345757479.a] [A164965, A164965.P3335458585991084627.a]
+
 end A359626
 
 /-! ## A359626.P3332595993169287378
@@ -1681,6 +1691,10 @@ namespace A359626
 /-- `∑[∑[A128834(n)+1]]` -/
 def P2626078954711109827.Spec : Prop :=
   ∀ n, P2626078954711109827.a n = A359626 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2626078954711109827.correct : P2626078954711109827.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A359626] [A359626.P2626078954711109827.f2, A359626.P2626078954711109827.f1, A359626.P2626078954711109827.a, A359626.P4092533522345757479.a] [A128834, A128834.P4430347604004376390.a]
 
 end A359626
 
@@ -1786,6 +1800,10 @@ namespace A359626
 def P1058112793268971259.Spec : Prop :=
   ∀ n, P1058112793268971259.a n = A359626 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1058112793268971259.correct : P1058112793268971259.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A359626] [A359626.P1058112793268971259.a, A359626.P4092533522345757479.a] [A010892, A010892.P4802983290749115514.a, A055998, A055998.P11381458021141887221.a]
+
 end A359626
 
 /-! ## A359626.P4703112451043250488
@@ -1877,6 +1895,10 @@ namespace A359626
 def P646981799760828031.Spec : Prop :=
   ∀ n, P646981799760828031.a n = A359626 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P646981799760828031.correct : P646981799760828031.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A359626] [A359626.P646981799760828031.a, A359626.P4092533522345757479.a] [A000217, A000217.P10269402890581615239.a, A164965, A164965.P3335458585991084627.a]
+
 end A359626
 
 /-! ## A359626.P2151151966563738675
@@ -1905,6 +1927,10 @@ namespace A359626
 /-- `∑[∑[A021823(n+2)]]` -/
 def P2151151966563738675.Spec : Prop :=
   ∀ n, P2151151966563738675.a n = A359626 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2151151966563738675.correct : P2151151966563738675.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A359626] [A359626.P2151151966563738675.f2, A359626.P2151151966563738675.f1, A359626.P2151151966563738675.a, A359626.P4092533522345757479.a] [A021823, A021823.P10784668450767047098.a]
 
 end A359626
 
@@ -2593,6 +2619,10 @@ namespace A359647
 /-- `A000108(n)*C(4*n, 2*n)` -/
 def P5267609870576506717.Spec : Prop :=
   ∀ n, P5267609870576506717.a n = A359647 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5267609870576506717.correct : P5267609870576506717.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A359647] [A359647.P5267609870576506717.a, A359647.P17524220049966486840.a] []
 
 end A359647
 

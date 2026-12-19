@@ -96,6 +96,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1310,7 +1312,7 @@ end A289321
 
 The programs for A289322, the canonical program `A289322.P11176774597989177038` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A289322 has offset 0).
 
-The definition of A289322 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A088568, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A289322 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A289323, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A289322.P2854109726035707058
@@ -1333,6 +1335,10 @@ namespace A289322
 /-- `(2^n-A289323(n))/2` -/
 def P2854109726035707058.Spec : Prop :=
   ∀ n, P2854109726035707058.a n = (A289322 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2854109726035707058.correct : P2854109726035707058.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A289322] [A289322.P2854109726035707058.a, A289322.P11176774597989177038.a] [A156077, A156077.P10312704143839705778.a, A289323, A289323.P568056266206430904.a, A074286, A074286.P6856108592712522312.a, A054353, A054353.P17073753870339604188.f2, A054353.P17073753870339604188.f1, A054353.P17073753870339604188.a]
 
 end A289322
 
@@ -1476,6 +1482,10 @@ namespace A289323
 def P12203521854573039718.Spec : Prop :=
   ∀ n, P12203521854573039718.a n = A289323 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P12203521854573039718.correct : P12203521854573039718.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A289323] [A289323.P12203521854573039718.a, A289323.P568056266206430904.a] [A088568, A088568.P7969983954604256845.a, A289322, A289322.P11176774597989177038.a, A054353, A054353.P17073753870339604188.f2, A054353.P17073753870339604188.f1, A054353.P17073753870339604188.a, A156077, A156077.P10312704143839705778.a, A074286, A074286.P6856108592712522312.a]
+
 end A289323
 
 /-! ## A289323.P1057502946807769015
@@ -1499,6 +1509,10 @@ namespace A289323
 def P1057502946807769015.Spec : Prop :=
   ∀ n, P1057502946807769015.a n = A289323 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1057502946807769015.correct : P1057502946807769015.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A289323] [A289323.P1057502946807769015.a, A289323.P568056266206430904.a] []
+
 end A289323
 
 /-! ## A289323.P2791828791897292775
@@ -1521,6 +1535,10 @@ namespace A289323
 /-- `2*A054353(2^n)-3*2^n` -/
 def P2791828791897292775.Spec : Prop :=
   ∀ n, P2791828791897292775.a n = A289323 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2791828791897292775.correct : P2791828791897292775.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A289323] [A289323.P2791828791897292775.a, A289323.P568056266206430904.a] [A054353, A054353.P17073753870339604188.f2, A054353.P17073753870339604188.f1, A054353.P17073753870339604188.a, A289322, A289322.P11176774597989177038.a, A156077, A156077.P10312704143839705778.a, A074286, A074286.P6856108592712522312.a]
 
 end A289323
 

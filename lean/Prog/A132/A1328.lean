@@ -31,6 +31,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C033
+import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C038
 import Seq.B000.C040
@@ -108,6 +109,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1152,6 +1155,10 @@ namespace A132805
 def P2907124205503633172.Spec : Prop :=
   ∀ n, P2907124205503633172.a n = A132805 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P2907124205503633172.correct : P2907124205503633172.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A132805] [A132805.P2907124205503633172.a, A132805.P5666018870212362628.a] [A015565, A015565.P7794760274078765809.a, A131090, A131090.P7320947114519578557.a, A131666, A131666.P17333934829367052369.a]
+
 end A132805
 
 /-! ## A132805.P8025067734533700499
@@ -1201,6 +1208,10 @@ namespace A132805
 /-- `3*A133511(3*n)` -/
 def P13380275291345867523.Spec : Prop :=
   ∀ n, P13380275291345867523.a n = A132805 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P13380275291345867523.correct : P13380275291345867523.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A132805] [A132805.P13380275291345867523.a, A132805.P5666018870212362628.a] [A015565, A015565.P7794760274078765809.a, A133511, A133511.P14482885469916783984.a, A113405, A113405.P8021731065096771962.a]
 
 end A132805
 
@@ -9565,6 +9576,10 @@ namespace A132868
 /-- `Δ[A039300(n)]+∑[A092220(n)]` -/
 def P2832268958406692341.Spec : Prop :=
   ∀ n, P2832268958406692341.a n = A132868 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2832268958406692341.correct : P2832268958406692341.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A132868] [A132868.P2832268958406692341.f1, A132868.P2832268958406692341.f2, A132868.P2832268958406692341.a, A132868.P5180020621089758551.a] [A039300, A039300.P12812337894662455855.a, A092220, A092220.P1259677112071512461.a]
 
 end A132868
 

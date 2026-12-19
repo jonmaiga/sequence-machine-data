@@ -16,7 +16,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -33,7 +32,6 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -101,6 +99,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1007,6 +1007,10 @@ namespace A154514
 /-- `A056220(18*(n+1)-1)` -/
 def P1503272511284045812.Spec : Prop :=
   ∀ n, P1503272511284045812.a n = A154514 (n + 1)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P1503272511284045812.correct : P1503272511284045812.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A154514] [A154514.P1503272511284045812.a, A154514.P4536566946415829167.a] [A056220, A056220.P5045014962229294692.a]
 
 end A154514
 
@@ -9320,6 +9324,10 @@ namespace A154589
 /-- `a(n-1)/sqrt(1/4)` -/
 def P6443665294220698099.Spec : Prop :=
   ∀ n, P6443665294220698099.a n = (A154589 n : ℝ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6443665294220698099.correct : P6443665294220698099.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A154589] [A154589.P6443665294220698099.a, A154589.P3879680968054244063.a] [A154570, A154570.P14382788854987615955.a]
 
 end A154589
 

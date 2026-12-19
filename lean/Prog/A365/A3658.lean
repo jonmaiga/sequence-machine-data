@@ -4840,7 +4840,7 @@ end A365856.P17631750945978762492
 
 The programs for A365857, the canonical program `A365857.P2641707062679739397` is in `Seq.B004.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A365857 has offset 1).
 
-The definition of A365857 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A032198, A365859, whose definitions are only conditional or conjectured, so it is only correct if theirs are. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
+The definition of A365857 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 245 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
 
 /-! ## A365857.P7793568458176639549
@@ -4863,13 +4863,6 @@ namespace A365857
 /-- `(A032198(n+1)+A365859(n+1))/2` -/
 def P7793568458176639549.Spec : Prop :=
   ∀ n, P7793568458176639549.a n = (A365857 (n + 1) : ℚ)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P7793568458176639549.correct : P7793568458176639549.Spec := by
-  intro n
-  simp only [A365857, Nat.add_sub_cancel, A365857.P7793568458176639549.a, A365857.P2641707062679739397.a, A032189, A032189.P10074528383651059138.a, A032198, A032198.P9785697460154991402.f1, A032198.P9785697460154991402.a, A365859, A365859.P7072414971746195033.a, A000358, A000358.P4499196172782148842.f1, A000358.P4499196172782148842.a, A032170, A032170.P14058468955918342833.f1, A032170.P14058468955918342833.a, A004146, A004146.P7346826017881566823.a, A006206, A006206.P8021294066967588183.f1, A006206.P8021294066967588183.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A000032, A000032.P8352177345629330861.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A365857
 

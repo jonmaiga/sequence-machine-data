@@ -47,6 +47,8 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -478,7 +480,7 @@ end A041611
 /-!
 # A041612: Numerators of continued fraction convergents to sqrt(325).
 
-The programs for A041612, the canonical program `A041612.P6957339945434818278` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041612 has offset 0).
+The programs for A041612, the canonical program `A041612.P6957339945434818278` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041612 has offset 0).
 
 The definition of A041612 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -540,7 +542,7 @@ end A041612
 
 `36*a(n-1)+a(n-2)` with `a(0)=18, a(1)=649`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041612
@@ -653,7 +655,7 @@ end A041612
 /-!
 # A041613: Denominators of continued fraction convergents to sqrt(325).
 
-The programs for A041613, the canonical program `A041613.P2403638931395594304` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041613 has offset 0).
+The programs for A041613, the canonical program `A041613.P2403638931395594304` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041613 has offset 0).
 
 The definition of A041613 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -715,7 +717,7 @@ end A041613
 
 `36*a(n-1)+a(n-2)` with `a(0)=1, a(1)=36`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041613
@@ -805,7 +807,7 @@ end A041613
 /-!
 # A041614: Numerators of continued fraction convergents to sqrt(326).
 
-The programs for A041614, the canonical program `A041614.P766505394003163839` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041614 has offset 0).
+The programs for A041614, the canonical program `A041614.P766505394003163839` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041614 has offset 0).
 
 The definition of A041614 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -814,7 +816,7 @@ The definition of A041614 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((18+325x+18x^2-x^3)/(1-650x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041614
@@ -832,7 +834,7 @@ end A041614
 /-!
 # A041615: Denominators of continued fraction convergents to sqrt(326).
 
-The programs for A041615, the canonical program `A041615.P3677515370216185125` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041615 has offset 0).
+The programs for A041615, the canonical program `A041615.P3677515370216185125` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041615 has offset 0).
 
 The definition of A041615 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -841,7 +843,7 @@ The definition of A041615 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+18x-x^2)/(1-650x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041615
@@ -859,7 +861,7 @@ end A041615
 /-!
 # A041616: Numerators of continued fraction convergents to sqrt(327).
 
-The programs for A041616, the canonical program `A041616.P342758712750250766` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041616 has offset 0).
+The programs for A041616, the canonical program `A041616.P342758712750250766` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041616 has offset 0).
 
 The definition of A041616 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -868,7 +870,7 @@ The definition of A041616 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((18+217x+18x^2-x^3)/(1-434x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041616
@@ -886,7 +888,7 @@ end A041616
 /-!
 # A041617: Denominators of continued fraction convergents to sqrt(327).
 
-The programs for A041617, the canonical program `A041617.P8468669476725064515` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041617 has offset 0).
+The programs for A041617, the canonical program `A041617.P8468669476725064515` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041617 has offset 0).
 
 The definition of A041617 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -895,7 +897,7 @@ The definition of A041617 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+12x-x^2)/(1-434x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041617
@@ -913,7 +915,7 @@ end A041617
 /-!
 # A041618: Numerators of continued fraction convergents to sqrt(328).
 
-The programs for A041618, the canonical program `A041618.P15192923707100123170` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041618 has offset 0).
+The programs for A041618, the canonical program `A041618.P15192923707100123170` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041618 has offset 0).
 
 The definition of A041618 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -922,7 +924,7 @@ The definition of A041618 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((18+163x+18x^2-x^3)/(1-326x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041618
@@ -1086,6 +1088,10 @@ namespace A041618
 def P16543898383494652063.Spec : Prop :=
   ∀ n, P16543898383494652063.a n = (A041618 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P16543898383494652063.correct : P16543898383494652063.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A041618] [A041618.P16543898383494652063.f1, A041618.P16543898383494652063.a, A041618.P15192923707100123170.a] [A016116, A016116.P661627231399665482.a, A041144, A041144.P15159387347847258268.a]
+
 end A041618
 
 /-! ## A041618.P17333084676513722757
@@ -1138,6 +1144,10 @@ namespace A041618
 def P15990302120937383393.Spec : Prop :=
   ∀ n, P15990302120937383393.a n = (A041618 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P15990302120937383393.correct : P15990302120937383393.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A041618] [A041618.P15990302120937383393.f1, A041618.P15990302120937383393.a, A041618.P15192923707100123170.a] [A016116, A016116.P661627231399665482.a, A041144, A041144.P15159387347847258268.a]
+
 end A041618
 
 /-! ## A041618.P6802213840461935160
@@ -1166,7 +1176,7 @@ end A041618
 /-!
 # A041619: Denominators of continued fraction convergents to sqrt(328).
 
-The programs for A041619, the canonical program `A041619.P6866599115739835418` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041619 has offset 0).
+The programs for A041619, the canonical program `A041619.P6866599115739835418` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041619 has offset 0).
 
 The definition of A041619 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1175,7 +1185,7 @@ The definition of A041619 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+9x-x^2)/(1-326x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041619
@@ -1233,6 +1243,10 @@ namespace A041619
 /-- `A041145(n)/A000034(n)` -/
 def P13217172575346593974.Spec : Prop :=
   ∀ n, P13217172575346593974.a n = (A041619 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13217172575346593974.correct : P13217172575346593974.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041619] [A041619.P13217172575346593974.a, A041619.P6866599115739835418.a] [A000034, A000034.P10773112074177680709.a, A041145, A041145.P849536448268898359.a]
 
 end A041619
 
@@ -1377,7 +1391,7 @@ end A041619
 /-!
 # A041622: Numerators of continued fraction convergents to sqrt(330).
 
-The programs for A041622, the canonical program `A041622.P1917759964948307331` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041622 has offset 0).
+The programs for A041622, the canonical program `A041622.P1917759964948307331` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A041622 has offset 0).
 
 The definition of A041622 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1386,7 +1400,7 @@ The definition of A041622 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((18+109x+18x^2-x^3)/(1-218x^2+x^4))`
 
-The canonical program, it is in `Seq.B000.C009`.
+The canonical program, it is in `Seq.B000.C008`.
 -/
 
 namespace A041622
@@ -1706,6 +1720,10 @@ namespace A041629
 def P17245361478039315616.Spec : Prop :=
   ∀ n, P17245361478039315616.a n = (A041629 n : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17245361478039315616.correct : P17245361478039315616.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041629] [A041629.P17245361478039315616.a, A041629.P5327938912499404061.a] [A010684, A010684.P11440423886746696901.a, A041061, A041061.P6792001639751871967.a]
+
 end A041629
 
 /-! ## A041629.P15694875092828344522
@@ -1732,6 +1750,10 @@ namespace A041629
 def P15694875092828344522.Spec : Prop :=
   ∀ n, P15694875092828344522.a n = (A041629 n : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15694875092828344522.correct : P15694875092828344522.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041629] [A041629.P15694875092828344522.f1, A041629.P15694875092828344522.a, A041629.P5327938912499404061.a] [A041061, A041061.P6792001639751871967.a, A042948, A042948.P9013836715611112494.a]
+
 end A041629
 
 /-! ## A041629.P18354879026637647703
@@ -1754,6 +1776,10 @@ namespace A041629
 /-- `A041061(n)/(A010673(n)+1)` -/
 def P18354879026637647703.Spec : Prop :=
   ∀ n, P18354879026637647703.a n = (A041629 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P18354879026637647703.correct : P18354879026637647703.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041629] [A041629.P18354879026637647703.a, A041629.P5327938912499404061.a] [A010673, A010673.P315411129155871031.a, A041061, A041061.P6792001639751871967.a]
 
 end A041629
 
@@ -1846,6 +1872,10 @@ namespace A041629
 /-- `A041061(n)/(A000035(n)+A000034(n))` -/
 def P14533076081341631968.Spec : Prop :=
   ∀ n, P14533076081341631968.a n = (A041629 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14533076081341631968.correct : P14533076081341631968.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041629] [A041629.P14533076081341631968.a, A041629.P5327938912499404061.a] [A000034, A000034.P10773112074177680709.a, A000035, A000035.P2023072528413494694.a, A041061, A041061.P6792001639751871967.a]
 
 end A041629
 
@@ -2266,6 +2296,10 @@ namespace A041635
 def P15335675596835285685.Spec : Prop :=
   ∀ n, P15335675596835285685.a n = (A041635 n : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15335675596835285685.correct : P15335675596835285685.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041635] [A041635.P15335675596835285685.a, A041635.P1327258254238999232.a] [A000034, A000034.P10773112074177680709.a, A041149, A041149.P10538210814641834334.a]
+
 end A041635
 
 /-! ## A041635.P17192172247556724663
@@ -2291,6 +2325,10 @@ namespace A041635
 /-- `A041149(n)/∑[A165326(n)]` -/
 def P17192172247556724663.Spec : Prop :=
   ∀ n, P17192172247556724663.a n = (A041635 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17192172247556724663.correct : P17192172247556724663.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041635] [A041635.P17192172247556724663.f1, A041635.P17192172247556724663.a, A041635.P1327258254238999232.a] [A041149, A041149.P10538210814641834334.a, A165326, A165326.P7177893560965415136.a]
 
 end A041635
 
@@ -2340,6 +2378,10 @@ namespace A041635
 /-- `A041149(n)/Δ[A001651(n+1)]` -/
 def P4794772947840589307.Spec : Prop :=
   ∀ n, P4794772947840589307.a n = (A041635 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P4794772947840589307.correct : P4794772947840589307.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041635] [A041635.P4794772947840589307.f1, A041635.P4794772947840589307.a, A041635.P1327258254238999232.a] [A001651, A001651.P13723075172717705446.a, A041149, A041149.P10538210814641834334.a]
 
 end A041635
 
@@ -3567,6 +3609,10 @@ namespace A041683
 /-- `A041161(n)/A040001(n+1)` -/
 def P9419664912179032867.Spec : Prop :=
   ∀ n, P9419664912179032867.a n = (A041683 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9419664912179032867.correct : P9419664912179032867.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A041683] [A041683.P9419664912179032867.a, A041683.P3389279564901532009.a] [A040001, A040001.P3736219326973752799.a, A041161, A041161.P9967215436243591298.a]
 
 end A041683
 

@@ -17,7 +17,6 @@ import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -96,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5379,23 +5379,37 @@ end A220885
 /-!
 # A220888: a(n) = F(n+7) - (1/2)*(n^3+2*n^2+13*n+26) where F(i) is a Fibonacci number (A000045).
 
-The programs for A220888, the canonical program `A220888.P9375743571599757579` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A220888 has offset 0).
+The programs for A220888, the canonical program `A220888.P12416441599671793666` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A220888 has offset 0).
 
-The definition of A220888 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A220888 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000045(n+7)-1/2*(n^3+2*n²+13*n+26)` (program `A220888.P9375743571599757579`, by `A220888.P9375743571599757579.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A220888.P9375743571599757579
 
 `A000045(n+7)-1/2*(n^3+2*n²+13*n+26)`
 
-The canonical program, it is in `Seq.B001.C010`.
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
+
+namespace A220888.P9375743571599757579
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000045 (n + 7) : ℚ) - (1 : ℚ) / 2 * (n ^ 3 + 2 * n ^ 2 + 13 * n + 26 : ℚ)
+
+end
+
+end A220888.P9375743571599757579
 
 namespace A220888
 
 /-- `A000045(n+7)-1/2*(n^3+2*n²+13*n+26)` -/
 def P9375743571599757579.Spec : Prop :=
   ∀ n, P9375743571599757579.a n = (A220888 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P9375743571599757579.correct : P9375743571599757579.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A220888] [A220888.P9375743571599757579.a, A220888.P12416441599671793666.a] [A000045, A000045.P11838749114346432762.a, A006003, A006003.P11212673743670392388.a, A163250, A163250.P709852108617925705.a]
 
 end A220888
 
@@ -5451,23 +5465,19 @@ end A220888
 /-! ## A220888.P12416441599671793666
 
 `A163250(n+1)-A006003(n)`
+
+The canonical program, it is in `Seq.B002.C005`.
 -/
-
-namespace A220888.P12416441599671793666
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A163250 (n + 1) - A006003 n
-
-end
-
-end A220888.P12416441599671793666
 
 namespace A220888
 
 /-- `A163250(n+1)-A006003(n)` -/
 def P12416441599671793666.Spec : Prop :=
   ∀ n, P12416441599671793666.a n = A220888 n
+
+theorem P12416441599671793666.correct : P12416441599671793666.Spec := by
+  intro n
+  simp only [A220888]
 
 end A220888
 

@@ -30,6 +30,7 @@ import Seq.Opaque.C006
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -11570,6 +11571,10 @@ namespace A047520
 def P5532006424405155503.Spec : Prop :=
   ∀ n, (P5532006424405155503.a n : ℤ) = A047520 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5532006424405155503.correct : P5532006424405155503.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A047520] [A047520.P5532006424405155503.f2, A047520.P5532006424405155503.f1, A047520.P5532006424405155503.a, A047520.P11197245051998526120.a] []
+
 end A047520
 
 /-! ## A047520.P7824151425017530346
@@ -11714,6 +11719,10 @@ namespace A047520
 def P16516389132779111905.Spec : Prop :=
   ∀ n, P16516389132779111905.a n = (A047520 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16516389132779111905.correct : P16516389132779111905.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A047520] [A047520.P16516389132779111905.a, A047520.P11197245051998526120.a] []
+
 end A047520
 
 /-! ## A047520.P12263419896202213483
@@ -11795,6 +11804,10 @@ namespace A047520
 /-- `∑[∑[a(n-1)+a(n-1)+2]]` -/
 def P11466825997323126785.Spec : Prop :=
   ∀ n, (P11466825997323126785.a n : ℤ) = A047520 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11466825997323126785.correct : P11466825997323126785.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A047520] [A047520.P11466825997323126785.f2, A047520.P11466825997323126785.f1, A047520.P11466825997323126785.a, A047520.P11197245051998526120.a] []
 
 end A047520
 
@@ -14047,6 +14060,10 @@ namespace A047524
 /-- `∑[∑[ogf((2+5x+x^2)/(1+x))]]` -/
 def P1382558547395186586.Spec : Prop :=
   ∀ n, P1382558547395186586.a n = A047524 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1382558547395186586.correct : P1382558547395186586.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A047524] [A047524.P1382558547395186586.f2, A047524.P1382558547395186586.f1, A047524.P1382558547395186586.a, A047524.P16609869201370786483.a] []
 
 end A047524
 

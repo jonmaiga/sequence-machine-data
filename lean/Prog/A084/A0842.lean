@@ -107,6 +107,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -718,7 +720,7 @@ end A084212.P10869904038483248228
 /-!
 # A084213: Binomial transform of A081250.
 
-The programs for A084213, the canonical program `A084213.P2700035328788463105` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084213 has offset 0).
+The programs for A084213, the canonical program `A084213.P2700035328788463105` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084213 has offset 0).
 
 The definition of A084213 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -727,7 +729,7 @@ The definition of A084213 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1-2x+2x^2)/(1-6x+8x^2))`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A084213
@@ -1221,7 +1223,7 @@ end A084213
 /-!
 # A084214: Inverse binomial transform of a math magic problem.
 
-The programs for A084214, the canonical program `A084214.P17183988949145241867` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084214 has offset 0).
+The programs for A084214, the canonical program `A084214.P17183988949145241867` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084214 has offset 0).
 
 The definition of A084214 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1283,7 +1285,7 @@ end A084214
 
 `a(n-1)+2*a(n-2)` with `a(0)=1, a(1)=1, a(2)=4`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A084214
@@ -1373,6 +1375,10 @@ namespace A084214
 def P12475497165229951184.Spec : Prop :=
   ∀ n, P12475497165229951184.a n = (A084214 n : ℝ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12475497165229951184.correct : P12475497165229951184.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A084214] [A084214.P12475497165229951184.a, A084214.P17183988949145241867.a] []
+
 end A084214
 
 /-! ## A084214.P3207657331670867222
@@ -1425,6 +1431,10 @@ namespace A084214
 /-- `a(n-1)-a(n-2)/(1/2-1)` -/
 def P17629093882444868798.Spec : Prop :=
   ∀ n, P17629093882444868798.a n = (A084214 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17629093882444868798.correct : P17629093882444868798.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A084214] [A084214.P17629093882444868798.a, A084214.P17183988949145241867.a] []
 
 end A084214
 
@@ -1759,7 +1769,7 @@ end A084214
 /-!
 # A084215: Expansion of g.f.: (1+x^2)/(1-2*x).
 
-The programs for A084215, the canonical program `A084215.P17935689327445096835` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084215 has offset 0).
+The programs for A084215, the canonical program `A084215.P17935689327445096835` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084215 has offset 0).
 
 The definition of A084215 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf((1+x^2)/(1-2x))` (program `A084215.P17935689327445096835`, by `A084215.P17935689327445096835.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1768,7 +1778,7 @@ The definition of A084215 is `verified`: the Lean definition is proven equivalen
 
 `ogf((1+x^2)/(1-2x))`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A084215
@@ -2597,7 +2607,7 @@ end A084218
 /-!
 # A084219: Inverse binomial transform of A053088.
 
-The programs for A084219, the canonical program `A084219.P4998431460634842161` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084219 has offset 0).
+The programs for A084219, the canonical program `A084219.P4998431460634842161` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084219 has offset 0).
 
 The definition of A084219 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2761,7 +2771,7 @@ end A084219
 
 `4*(1-a(n-1)-a(n-2))` with `a(0)=1, a(1)=-1`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A084219
@@ -2825,6 +2835,10 @@ namespace A084219
 /-- `∑[A045623(n)/(-1)^n]` -/
 def P6105380961514226622.Spec : Prop :=
   ∀ n, P6105380961514226622.a n = (A084219 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P6105380961514226622.correct : P6105380961514226622.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A084219] [A084219.P6105380961514226622.f1, A084219.P6105380961514226622.a, A084219.P4998431460634842161.a] [A045623, A045623.P6583215818188714141.a]
 
 end A084219
 
@@ -2985,7 +2999,7 @@ end A084220
 /-!
 # A084221: a(n+2) = 4*a(n), with a(0)=1, a(1)=3.
 
-The programs for A084221, the canonical program `A084221.P15507329157837771757` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084221 has offset 0).
+The programs for A084221, the canonical program `A084221.P15507329157837771757` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084221 has offset 0).
 
 The definition of A084221 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2994,7 +3008,7 @@ The definition of A084221 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+3x)/(1-4x^2))`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A084221
@@ -3646,7 +3660,7 @@ end A084221
 /-!
 # A084222: a(n) = -2*a(n-1) + 3*a(n-2), with a(0)=1, a(1)=2.
 
-The programs for A084222, the canonical program `A084222.P59924733229623195` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084222 has offset 0).
+The programs for A084222, the canonical program `A084222.P59924733229623195` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084222 has offset 0).
 
 The definition of A084222 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `-2*a(n-1)+3*a(n-2)` (program `A084222.P59924733229623195`, by `A084222.P59924733229623195.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3735,7 +3749,7 @@ end A084222
 
 `-2*a(n-1)+3*a(n-2)` with `a(0)=1, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A084222
@@ -6142,6 +6156,10 @@ namespace A084240
 def P15998848635735270027.Spec : Prop :=
   ∀ n, P15998848635735270027.a n = A084240 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P15998848635735270027.correct : P15998848635735270027.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A084240] [A084240.P15998848635735270027.a, A084240.P11115372360745740639.a] [A084247, A084247.P3128533902584007237.a, A133730, A133730.P13989920916846744840.a, A133684, A133684.P15309708026615829844.a]
+
 end A084240
 
 /-! ## A084240.P13408306992927570632
@@ -6245,6 +6263,10 @@ namespace A084240
 /-- `A002450(n)/A033999(n+1)-A033999(n+1)` -/
 def P18042311747167137189.Spec : Prop :=
   ∀ n, P18042311747167137189.a n = (A084240 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P18042311747167137189.correct : P18042311747167137189.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A084240] [A084240.P18042311747167137189.a, A084240.P11115372360745740639.a] [A002450, A002450.P11965591501849022414.a, A033999, A033999.P17703899380244199787.a]
 
 end A084240
 
@@ -7167,6 +7189,10 @@ namespace A084244
 /-- `a(n-1)/(2/3-1)` -/
 def P12228240887926129369.Spec : Prop :=
   ∀ n, P12228240887926129369.a n = (A084244 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12228240887926129369.correct : P12228240887926129369.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A084244] [A084244.P12228240887926129369.a, A084244.P18278010967446381286.a] []
 
 end A084244
 
@@ -9086,6 +9112,10 @@ namespace A084263
 def P2107494217731181246.Spec : Prop :=
   ∀ n, (P2107494217731181246.a n : ℤ) = A084263 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2107494217731181246.correct : P2107494217731181246.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A084263] [A084263.P2107494217731181246.f1, A084263.P2107494217731181246.a, A084263.P17157487116850151729.a] []
+
 end A084263
 
 /-! ## A084263.P2606020031227328949
@@ -9818,6 +9848,10 @@ namespace A084264
 /-- `A007466(n+1)/A040000(n)` -/
 def P14602773652770279906.Spec : Prop :=
   ∀ n, P14602773652770279906.a n = (A084264 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P14602773652770279906.correct : P14602773652770279906.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A084264] [A084264.P14602773652770279906.a, A084264.P4266875326527675862.a] [A007466, A007466.P401447649073645809.a, A040000, A040000.P13981935369101830614.a]
 
 end A084264
 
@@ -12160,6 +12194,10 @@ namespace A084290
 /-- `A077800(2*n+1)-A088175(n+1)` -/
 def P10491637696390681818.Spec : Prop :=
   ∀ n, P10491637696390681818.a n = A084290 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10491637696390681818.correct : P10491637696390681818.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A084290] [A084290.P10491637696390681818.a, A084290.P2513378409261515287.a] []
 
 end A084290
 

@@ -31,7 +31,6 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
-import Seq.B000.C035
 import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
@@ -109,6 +108,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1358,6 +1358,10 @@ namespace A210518
 /-- `A000720(floor(10^(n/4)))` -/
 def P10982032795913615435.Spec : Prop :=
   ∀ n, P10982032795913615435.a n = A210518 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10982032795913615435.correct : P10982032795913615435.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A210518] [A210518.P10982032795913615435.a, A210518.P1998245345614669449.a] []
 
 end A210518
 
@@ -7334,6 +7338,10 @@ namespace A210569
 def P3277549853232173275.Spec : Prop :=
   ∀ n, (P3277549853232173275.a n : ℤ) = A210569 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3277549853232173275.correct : P3277549853232173275.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A210569] [A210569.P3277549853232173275.f1, A210569.P3277549853232173275.a, A210569.P2904850707922656817.a] []
+
 end A210569
 
 /-! ## A210569.P18207251200772503640
@@ -7446,6 +7454,10 @@ namespace A210569
 /-- `n*A000332(n)-A000389(n)` -/
 def P1859964472175393056.Spec : Prop :=
   ∀ n, P1859964472175393056.a n = A210569 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1859964472175393056.correct : P1859964472175393056.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A210569] [A210569.P1859964472175393056.a, A210569.P2904850707922656817.a] []
 
 end A210569
 
@@ -9392,7 +9404,7 @@ end A210595
 /-!
 # A210596: Triangle read by rows of coefficients of polynomials v(n,x) jointly generated with A210221; see the Formula section.
 
-The programs for A210596, the canonical program `A210596.P12159262786100200245` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A210596 has offset 1).
+The programs for A210596, the canonical program `A210596.P12159262786100200245` is in `Seq.B000.C034`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A210596 has offset 1).
 
 The definition of A210596 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9401,7 +9413,7 @@ The definition of A210596 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k)+2*T(n-1,k-1)+T(n-2,k)-2*T(n-2,k-1)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C035`.
+The canonical program, it is in `Seq.B000.C034`.
 -/
 
 namespace A210596

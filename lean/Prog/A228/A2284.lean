@@ -108,6 +108,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5294,6 +5295,10 @@ namespace A228462
 /-- `ogf((17-11x+19x^2-14x^3+6x^4-x^5)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))` -/
 def P12667157457451909279.Spec : Prop :=
   ∀ n, P12667157457451909279.a n = A228462 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12667157457451909279.correct : P12667157457451909279.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A228462] [A228462.P12667157457451909279.a, A228462.P17652966939301378118.f1, A228462.P17652966939301378118.a] [A225007, A225007.P9213276259308995054.a]
 
 end A228462
 

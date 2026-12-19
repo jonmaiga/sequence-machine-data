@@ -104,6 +104,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5129,6 +5130,10 @@ namespace A246934
 def P12617748697067504550.Spec : Prop :=
   ∀ n, P12617748697067504550.a n = A246934 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12617748697067504550.correct : P12617748697067504550.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A246934] [A246934.P12617748697067504550.a, A246934.P11483146417876506612.a] []
+
 end A246934
 
 /-! ## A246934.P11965883782074055636
@@ -7931,6 +7936,10 @@ namespace A246961
 /-- `((3^n-1)*(5^(n+1)-2*3^(n+1))+5^n-3^n)/4` -/
 def P5003375115707748217.Spec : Prop :=
   ∀ n, P5003375115707748217.a n = (A246961 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5003375115707748217.correct : P5003375115707748217.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A246961] [A246961.P5003375115707748217.a, A246961.P12274593761469156777.a] [A007798, A007798.P3646928430632063612.a, A134939, A134939.P11873495624785176083.a, A003462, A003462.P13985754852886705544.a]
 
 end A246961
 

@@ -112,6 +112,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2384,6 +2385,10 @@ namespace A353810
 def P4028336494524807071.Spec : Prop :=
   ∀ n, P4028336494524807071.a n = A353810 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4028336494524807071.correct : P4028336494524807071.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A353810] [A353810.P4028336494524807071.a, A353810.P10357715078653884361.a] []
+
 end A353810
 
 /-! ## A353810.P1107962309306616309
@@ -2521,6 +2526,10 @@ namespace A353810
 def P11962030135250346842.Spec : Prop :=
   ∀ n, P11962030135250346842.a n = A353810 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11962030135250346842.correct : P11962030135250346842.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A353810] [A353810.P11962030135250346842.a, A353810.P10357715078653884361.a] []
+
 end A353810
 
 /-! ## A353810.P5989241675055943271
@@ -2624,6 +2633,10 @@ namespace A353810
 /-- `A001222(∑{d}[n+1, #])%2` -/
 def P13909388274278671357.Spec : Prop :=
   ∀ n, P13909388274278671357.a n = A353810 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13909388274278671357.correct : P13909388274278671357.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A353810] [A353810.P13909388274278671357.f1, A353810.P13909388274278671357.a, A353810.P10357715078653884361.a] []
 
 end A353810
 
@@ -4577,6 +4590,10 @@ namespace A353815
 /-- `A072861(n+1)%3` -/
 def P15013449924033221830.Spec : Prop :=
   ∀ n, P15013449924033221830.a n = A353815 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15013449924033221830.correct : P15013449924033221830.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A353815] [A353815.P15013449924033221830.a, A353815.P2689922941255411122.a] []
 
 end A353815
 

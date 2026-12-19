@@ -24,6 +24,7 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C040
+import Seq.B000.C042
 import Seq.B000.C043
 import Seq.B000.C051
 import Seq.B000.C052
@@ -97,6 +98,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4362,6 +4365,10 @@ namespace A394499
 def P9574830977822694127.Spec : Prop :=
   ∀ n, P9574830977822694127.a n = A394499 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9574830977822694127.correct : P9574830977822694127.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A394499] [A394499.P9574830977822694127.a, A394499.P7830385450786944049.f2, A394499.P7830385450786944049.f1, A394499.P7830385450786944049.a] [A049486, A049486.P15779660224283629680.a, A060576, A060576.P1912365932169338834.a]
+
 end A394499
 
 /-! ## A394499.P17555690822473993217
@@ -4417,6 +4424,10 @@ namespace A394499
 /-- `A058331(n)+Δ[A123108(n)]` -/
 def P3821342491386871475.Spec : Prop :=
   ∀ n, P3821342491386871475.a n = A394499 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3821342491386871475.correct : P3821342491386871475.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A394499] [A394499.P3821342491386871475.f1, A394499.P3821342491386871475.a, A394499.P7830385450786944049.f2, A394499.P7830385450786944049.f1, A394499.P7830385450786944049.a] [A058331, A058331.P11448505833250118096.a, A123108, A123108.P8709889862737691449.a]
 
 end A394499
 
@@ -4517,6 +4528,10 @@ namespace A394499
 /-- `A105812(2*n+1)+A104563(2*n)` -/
 def P2543164566315106113.Spec : Prop :=
   ∀ n, P2543164566315106113.a n = A394499 (n + 1)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P2543164566315106113.correct : P2543164566315106113.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A394499] [A394499.P2543164566315106113.a, A394499.P7830385450786944049.f2, A394499.P7830385450786944049.f1, A394499.P7830385450786944049.a] [A104563, A104563.P2588928169929013683.a, A105812, A105812.P7161717771964409208.a]
 
 end A394499
 

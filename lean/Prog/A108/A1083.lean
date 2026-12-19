@@ -22,7 +22,6 @@ import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
-import Seq.B000.C024
 import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
@@ -114,6 +113,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -301,6 +301,10 @@ namespace A108300
 /-- `Δ[a(n-2)+a(n-1)/(1-2/3)]` -/
 def P13794528588799683820.Spec : Prop :=
   ∀ n, P13794528588799683820.a n = (A108300 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13794528588799683820.correct : P13794528588799683820.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A108300] [A108300.P13794528588799683820.f1, A108300.P13794528588799683820.a, A108300.P1521954395106743104.a] []
 
 end A108300
 

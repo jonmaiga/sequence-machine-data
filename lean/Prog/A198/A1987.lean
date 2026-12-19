@@ -86,6 +86,7 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4069,6 +4070,10 @@ namespace A198766
 def P762357918371608666.Spec : Prop :=
   ∀ n, P762357918371608666.a n = (A198766 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P762357918371608666.correct : P762357918371608666.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A198766] [A198766.P762357918371608666.a, A198766.P17643450014160485828.a] []
+
 end A198766
 
 /-! ## A198766.P4530288631126354904
@@ -4091,6 +4096,10 @@ namespace A198766
 /-- `2-a(n-1)/(4/5-1)` -/
 def P4530288631126354904.Spec : Prop :=
   ∀ n, P4530288631126354904.a n = (A198766 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4530288631126354904.correct : P4530288631126354904.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A198766] [A198766.P4530288631126354904.a, A198766.P17643450014160485828.a] []
 
 end A198766
 
@@ -5697,6 +5706,10 @@ namespace A198769
 def P12985664208605551777.Spec : Prop :=
   ∀ n, P12985664208605551777.a n = (A198769 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12985664208605551777.correct : P12985664208605551777.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A198769] [A198769.P12985664208605551777.a, A198769.P1848153444329093452.a] []
+
 end A198769
 
 /-! ## A198769.P14879271465341022587
@@ -6750,6 +6763,10 @@ namespace A198771
 def P11730536000396091975.Spec : Prop :=
   ∀ n, P11730536000396091975.a n = (A198771 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11730536000396091975.correct : P11730536000396091975.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A198771] [A198771.P11730536000396091975.a, A198771.P7909184750834446064.a] []
+
 end A198771
 
 /-! ## A198771.P536740569731282313
@@ -6772,6 +6789,10 @@ namespace A198771
 /-- `2-a(n-1)/(4/5-1)` -/
 def P536740569731282313.Spec : Prop :=
   ∀ n, P536740569731282313.a n = (A198771 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P536740569731282313.correct : P536740569731282313.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A198771] [A198771.P536740569731282313.a, A198771.P7909184750834446064.a] []
 
 end A198771
 

@@ -27,7 +27,6 @@ import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
 import Seq.B000.C040
-import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C045
 import Seq.B000.C046
@@ -101,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1800,6 +1800,10 @@ namespace A070010
 /-- `gcd(∑{d}[n+1, #]-(n+1), Δ[∑{d}[n+1, #]-(n+1)])` -/
 def P6138615000708257467.Spec : Prop :=
   ∀ n, (P6138615000708257467.a n : ℤ) = A070010 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6138615000708257467.correct : P6138615000708257467.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A070010] [A070010.P6138615000708257467.f1, A070010.P6138615000708257467.f3, A070010.P6138615000708257467.f2, A070010.P6138615000708257467.a, A070010.P5053100523494625955.a] [A001065, A001065.P4097147489331274860.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
 
 end A070010
 

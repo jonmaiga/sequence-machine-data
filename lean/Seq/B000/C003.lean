@@ -7,34 +7,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A014626.P3477622905836536451
-
-`ogf((x-3x^2+3x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))`
--/
-
-namespace A014626.P3477622905836536451
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, -3, 3] [1, -5, 10, -10, 5, -1] n
-
-end
-
-end A014626.P3477622905836536451
-
-noncomputable section
-
-/-- A014626: Number of intersection points of diagonals of an n-gon in general position, plus number of vertices.
-
-Offset 0, canonical program `A014626.P3477622905836536451`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A014626 (n : ℕ) : ℤ :=
-  A014626.P3477622905836536451.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A014626.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A014628.P14262074362138778281
 
 `C(n+3, 2)+2*C(n+3, 4)`
@@ -24472,6 +24444,36 @@ end
 
 /-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(10*n+2)^9` (program `A017301.P10489631051312385110`, by `A017301.P10489631051312385110.correct`). Lean does not check the parsing of the name. -/
 def A017301.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A017305.P18400868229800390008
+
+`10*n+3`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A017305.P18400868229800390008
+noncomputable section
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  10 * n + 3
+
+end
+
+end A017305.P18400868229800390008
+
+noncomputable section
+
+/-- A017305: a(n) = 10*n + 3.
+
+Offset 0, canonical program `A017305.P18400868229800390008`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `10*n+3` (program `A017305.P18400868229800390008`, by `A017305.P18400868229800390008.correct`). Lean does not check the parsing of the name. -/
+def A017305 (n : ℕ) : ℤ :=
+  (A017305.P18400868229800390008.a n : ℤ)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `10*n+3` (program `A017305.P18400868229800390008`, by `A017305.P18400868229800390008.correct`). Lean does not check the parsing of the name. -/
+def A017305.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A014633.P11082921280104602440
 

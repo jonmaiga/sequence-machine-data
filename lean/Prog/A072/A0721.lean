@@ -111,6 +111,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1726,6 +1727,10 @@ namespace A072110
 /-- `∑[a(n-1)/(1/2)²-a(n-2)]` -/
 def P242464048378649295.Spec : Prop :=
   ∀ n, P242464048378649295.a n = (A072110 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P242464048378649295.correct : P242464048378649295.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A072110] [A072110.P242464048378649295.f1, A072110.P242464048378649295.a, A072110.P11874822658663533086.a] []
 
 end A072110
 
@@ -7476,6 +7481,10 @@ namespace A072172
 def P13956063682826970894.Spec : Prop :=
   ∀ n, P13956063682826970894.a n = A072172 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13956063682826970894.correct : P13956063682826970894.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A072172] [A072172.P13956063682826970894.f1, A072172.P13956063682826970894.a, A072172.P14508796257515314613.a] []
+
 end A072172
 
 /-! ## A072172.P16109238100261858127
@@ -10731,6 +10740,10 @@ namespace A072197
 def P5109139063802609178.Spec : Prop :=
   ∀ n, P5109139063802609178.a n = (A072197 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5109139063802609178.correct : P5109139063802609178.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A072197] [A072197.P5109139063802609178.a, A072197.P15341297638914803562.a] []
+
 end A072197
 
 /-! ## A072197.P708800664088649991
@@ -10753,6 +10766,10 @@ namespace A072197
 /-- `1-a(n-1)/(3/4-1)` -/
 def P708800664088649991.Spec : Prop :=
   ∀ n, P708800664088649991.a n = (A072197 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P708800664088649991.correct : P708800664088649991.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A072197] [A072197.P708800664088649991.a, A072197.P15341297638914803562.a] []
 
 end A072197
 

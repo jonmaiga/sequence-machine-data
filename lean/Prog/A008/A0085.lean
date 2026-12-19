@@ -107,6 +107,9 @@ import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -208,6 +211,10 @@ namespace A008500
 /-- `A000580(n+7)-C(n, 7)` -/
 def P17783133388678695938.Spec : Prop :=
   ∀ n, P17783133388678695938.a n = A008500 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17783133388678695938.correct : P17783133388678695938.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A008500] [A008500.P17783133388678695938.a, A008500.P15206088215966467390.a] []
 
 end A008500
 
@@ -4086,6 +4093,10 @@ namespace A008514
 def P6351983670743919462.Spec : Prop :=
   ∀ n, P6351983670743919462.a n = A008514 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6351983670743919462.correct : P6351983670743919462.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A008514] [A008514.P6351983670743919462.f1, A008514.P6351983670743919462.a, A008514.P8515702522567387291.a] [A002522, A002522.P3778392011853271743.a, A022144, A022144.P3637304218834470582.a]
+
 end A008514
 
 /-! ## A008514.P5740448108817033411
@@ -4487,6 +4498,10 @@ namespace A008515
 /-- `∑[A008532(n)]*Δ[n²]` -/
 def P12003896596116384250.Spec : Prop :=
   ∀ n, P12003896596116384250.a n = A008515 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12003896596116384250.correct : P12003896596116384250.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A008515] [A008515.P12003896596116384250.f1, A008515.P12003896596116384250.f2, A008515.P12003896596116384250.a, A008515.P11691504425021295822.a] [A008532, A008532.P7941238656224235068.a]
 
 end A008515
 
@@ -4892,6 +4907,10 @@ namespace A008516
 /-- `∑{#}[1, (#+n)^6]` -/
 def P3497310096738626785.Spec : Prop :=
   ∀ n, (P3497310096738626785.a n : ℤ) = A008516 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3497310096738626785.correct : P3497310096738626785.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A008516] [A008516.P3497310096738626785.f1, A008516.P3497310096738626785.a, A008516.P6330670612051404828.a] []
 
 end A008516
 
@@ -6832,6 +6851,10 @@ namespace A008529
 def P7955350639817509931.Spec : Prop :=
   ∀ n, P7955350639817509931.a n = A008529 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P7955350639817509931.correct : P7955350639817509931.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A008529] [A008529.P7955350639817509931.a, A008529.P1862183649986564800.a] [A004068, A004068.P10357954129654491446.a, A008574, A008574.P1300280032690682112.a]
+
 end A008529
 
 /-! ## A008529.P18350608831371635754
@@ -6854,6 +6877,10 @@ namespace A008529
 /-- `A006003(2*n)+A140226(2*n)-n` -/
 def P18350608831371635754.Spec : Prop :=
   ∀ n, P18350608831371635754.a n = A008529 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P18350608831371635754.correct : P18350608831371635754.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A008529] [A008529.P18350608831371635754.a, A008529.P1862183649986564800.a] [A006003, A006003.P11212673743670392388.a, A140226, A140226.P8717887222726574203.a]
 
 end A008529
 
@@ -8640,7 +8667,7 @@ end A008532
 /-!
 # A008533: Coordination sequence for {A_5}* lattice.
 
-The programs for A008533, the canonical program `A008533.P3052324603905272466` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008533 has offset 0).
+The programs for A008533, the canonical program `A008533.P3052324603905272466` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A008533 has offset 0).
 
 The definition of A008533 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -8649,7 +8676,7 @@ The definition of A008533 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+7x+22x^2+22x^3+7x^4+x^5)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C002`.
+The canonical program, it is in `Seq.B000.C001`.
 -/
 
 namespace A008533
@@ -8833,6 +8860,10 @@ namespace A008533
 def P6383186092747809399.Spec : Prop :=
   ∀ n, P6383186092747809399.a n = A008533 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6383186092747809399.correct : P6383186092747809399.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A008533] [A008533.P6383186092747809399.a, A008533.P3052324603905272466.a] [A006003, A006003.P11212673743670392388.a, A008706, A008706.P1571514609299617601.a, A010001, A010001.P11700790750139267510.a]
+
 end A008533
 
 /-! ## A008533.P3222302657784031591
@@ -8858,6 +8889,10 @@ namespace A008533
 /-- `A273366(∑[n])-A008531(n)` -/
 def P3222302657784031591.Spec : Prop :=
   ∀ n, P3222302657784031591.a n = A008533 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3222302657784031591.correct : P3222302657784031591.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A008533] [A008533.P3222302657784031591.f1, A008533.P3222302657784031591.a, A008533.P3052324603905272466.a] [A008531, A008531.P6720789752039949472.a, A273366, A273366.P15027353470211613559.a]
 
 end A008533
 
@@ -12579,6 +12614,10 @@ namespace A008576
 /-- `∑[a((n+1)%3)+1]` -/
 def P4325657258533050334.Spec : Prop :=
   ∀ n, (P4325657258533050334.a n : ℤ) = A008576 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4325657258533050334.correct : P4325657258533050334.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A008576] [A008576.P4325657258533050334.f1, A008576.P4325657258533050334.a, A008576.P14557774928279059610.a] []
 
 end A008576
 

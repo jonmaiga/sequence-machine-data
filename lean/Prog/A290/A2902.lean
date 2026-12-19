@@ -105,6 +105,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2796,6 +2798,10 @@ namespace A290234
 def P16669664784323636029.Spec : Prop :=
   ∀ n, P16669664784323636029.a n = A290234 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16669664784323636029.correct : P16669664784323636029.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A290234] [A290234.P16669664784323636029.a, A290234.P10245150171700326506.a] [A052531, A052531.P18426066918128371194.a, A052552, A052552.P5617847279663752581.a, A072345, A072345.P14018415858760845876.a]
+
 end A290234
 
 /-! ## A290234.P11815047625935276905
@@ -2821,6 +2827,10 @@ namespace A290234
 /-- `∑[A000079(n)]-(A131575(n+2)-n%2)` -/
 def P11815047625935276905.Spec : Prop :=
   ∀ n, P11815047625935276905.a n = A290234 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P11815047625935276905.correct : P11815047625935276905.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A290234] [A290234.P11815047625935276905.f1, A290234.P11815047625935276905.a, A290234.P10245150171700326506.a] [A000079, A000079.P10855139691139572931.a, A072345, A072345.P14018415858760845876.a, A131575, A131575.P55044588801403838.a, A131572, A131572.P9577111679709135137.a]
 
 end A290234
 
@@ -7318,6 +7328,10 @@ namespace A290265
 /-- `Δ[A097332(n)]-A005773(A008619(n))` -/
 def P885327777295745545.Spec : Prop :=
   ∀ n, P885327777295745545.a n = A290265 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P885327777295745545.correct : P885327777295745545.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A290265] [A290265.P885327777295745545.f1, A290265.P885327777295745545.a, A290265.P16009983709249235141.a] [A001006, A001006.P11199602840237397285.a, A005773, A005773.P2300326801340372225.a, A008619, A008619.P16053834178911111118.a, A097332, A097332.P7595539259687864480.f1, A097332.P7595539259687864480.a]
 
 end A290265
 

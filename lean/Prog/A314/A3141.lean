@@ -101,6 +101,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -10403,6 +10405,10 @@ namespace A314145
 def P16167979046282555891.Spec : Prop :=
   ∀ n, P16167979046282555891.a n = A314145 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16167979046282555891.correct : P16167979046282555891.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A314145] [A314145.P16167979046282555891.a, A314145.P14892891408194481811.f1, A314145.P14892891408194481811.a] [A315707, A315707.P2619736626862327509.a]
+
 end A314145
 
 /-! ## A314145.P8132597406752477926
@@ -14547,6 +14553,10 @@ namespace A314161
 def P5617586670836220892.Spec : Prop :=
   ∀ n, P5617586670836220892.a n = (A314161 n : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5617586670836220892.correct : P5617586670836220892.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A314161] [A314161.P5617586670836220892.a, A314161.P400528877634276167.a] [A008458, A008458.P7339383310184415644.a, A310419, A310419.P9463274316213645996.a, A008574, A008574.P1300280032690682112.a, A312943, A312943.P15149972139158582154.a]
+
 end A314161
 
 /-! ## A314161.P8186391316293935508
@@ -14619,6 +14629,10 @@ namespace A314161
 /-- `A314829(n)+n-A188510(n)` -/
 def P4661491717764011309.Spec : Prop :=
   ∀ n, P4661491717764011309.a n = A314161 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P4661491717764011309.correct : P4661491717764011309.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A314161] [A314161.P4661491717764011309.a, A314161.P400528877634276167.a] [A188510, A188510.P15031766466053517854.a, A314829, A314829.P8333159363270422796.a]
 
 end A314161
 
@@ -16357,7 +16371,7 @@ end A314166.P6038186374383656125
 /-!
 # A314167: Coordination sequence Gal.6.638.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314167, the canonical program `A314167.P1164199590412286505` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314167 has offset 0).
+The programs for A314167, the canonical program `A314167.P1164199590412286505` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314167 has offset 0).
 
 The definition of A314167 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2209 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -16419,7 +16433,7 @@ end A314167
 
 `a(n-1)+a(n-2)-2*a(n-4)+a(n-6)+a(n-7)-a(n-8)` with `a(0)=1, a(1)=5, a(2)=11, a(3)=16, a(4)=22, a(5)=28, a(6)=34, a(7)=40, a(8)=46`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A314167
@@ -18118,6 +18132,10 @@ namespace A314185
 /-- `A313688(n)+Δ[A011848(n)]` -/
 def P574150030484677101.Spec : Prop :=
   ∀ n, P574150030484677101.a n = A314185 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P574150030484677101.correct : P574150030484677101.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A314185] [A314185.P574150030484677101.f1, A314185.P574150030484677101.a, A314185.P11421094011403531864.f1, A314185.P11421094011403531864.a] []
 
 end A314185
 
@@ -20046,7 +20064,7 @@ end A314192
 /-!
 # A314193: Coordination sequence Gal.4.141.2 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in the Galebach list of u-uniform tilings.
 
-The programs for A314193, the canonical program `A314193.P7624956979305627608` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314193 has offset 0).
+The programs for A314193, the canonical program `A314193.P7624956979305627608` is in `Seq.B000.C045`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A314193 has offset 0).
 
 The definition of A314193 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2259 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -20108,7 +20126,7 @@ end A314193
 
 `a(n-1)+a(n-7)-a(n-8)` with `a(0)=1, a(1)=5, a(2)=11, a(3)=17, a(4)=21, a(5)=27, a(6)=33, a(7)=38, a(8)=43`
 
-The canonical program, it is in `Seq.B000.C046`.
+The canonical program, it is in `Seq.B000.C045`.
 -/
 
 namespace A314193
