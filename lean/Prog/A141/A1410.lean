@@ -107,6 +107,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1568,6 +1570,10 @@ namespace A141015
 def P3695760445031229158.Spec : Prop :=
   ∀ n, P3695760445031229158.a n = A141015 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3695760445031229158.correct : P3695760445031229158.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A141015] [A141015.P3695760445031229158.a, A141015.P2955004518225902035.a] [A079978, A079978.P10382542118278163374.a, A099560, A099560.P3017801917379421415.a, A000930, A000930.P1809025983395262284.a]
+
 end A141015
 
 /-!
@@ -2393,6 +2399,10 @@ namespace A141023
 /-- `2^n-2+(n+1)%2` -/
 def P4918513149507072084.Spec : Prop :=
   ∀ n, P4918513149507072084.a n = A141023 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4918513149507072084.correct : P4918513149507072084.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A141023] [A141023.P4918513149507072084.a, A141023.P4853544821012620929.a] []
 
 end A141023
 
@@ -4103,6 +4113,10 @@ namespace A141032
 /-- `a(n-1)/(1/4)²+4` -/
 def P8790692018716568299.Spec : Prop :=
   ∀ n, P8790692018716568299.a n = (A141032 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8790692018716568299.correct : P8790692018716568299.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A141032] [A141032.P8790692018716568299.a, A141032.P8794503586977925027.a] []
 
 end A141032
 
@@ -8304,6 +8318,10 @@ namespace A141060
 /-- `a(n-1)/(1/4)²-5` -/
 def P2532672818959422450.Spec : Prop :=
   ∀ n, P2532672818959422450.a n = (A141060 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2532672818959422450.correct : P2532672818959422450.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A141060] [A141060.P2532672818959422450.a, A141060.P19134060271740419.a] []
 
 end A141060
 

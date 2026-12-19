@@ -103,6 +103,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2073,6 +2075,10 @@ namespace A034714
 def P1195300222035509048.Spec : Prop :=
   ∀ n, P1195300222035509048.a n = (A034714 (n + 1) : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1195300222035509048.correct : P1195300222035509048.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A034714] [A034714.P1195300222035509048.a, A034714.P15425672651250517908.a] [A000005, A000005.P16091521709108585461.a, A038040, A038040.P16512896840577774730.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
+
 end A034714
 
 /-! ## A034714.P5827398137515322003
@@ -3075,6 +3081,10 @@ namespace A034719
 def P3002697210102514489.Spec : Prop :=
   ∀ n, P3002697210102514489.a n = A034719 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3002697210102514489.correct : P3002697210102514489.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A034719] [A034719.P3002697210102514489.a, A034719.P18413001168880020072.f1, A034719.P18413001168880020072.a] []
+
 end A034719
 
 /-! ## A034719.P17030866796323677511
@@ -3151,7 +3161,7 @@ end A034719
 /-!
 # A034720: Number of different words that can be formed from an n X n grid of letters, reading horizontally, vertically or diagonally.
 
-The programs for A034720, the canonical program `A034720.P983704987878517972` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034720 has offset 1).
+The programs for A034720, the canonical program `A034720.P13284124905188012507` is in `Seq.B000.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A034720 has offset 1).
 
 The definition of A034720 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3159,9 +3169,17 @@ The definition of A034720 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A034720.P983704987878517972
 
 `(n+1)*(2*(n+1)-1)*(5*(n+1)-2)/3`
-
-The canonical program, it is in `Seq.B000.C007`.
 -/
+
+namespace A034720.P983704987878517972
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((n + 1 : ℤ) * ((2 * (n + 1) : ℤ) - 1) * ((5 * (n + 1) : ℤ) - 2) : ℚ) / 3
+
+end
+
+end A034720.P983704987878517972
 
 namespace A034720
 
@@ -3169,34 +3187,28 @@ namespace A034720
 def P983704987878517972.Spec : Prop :=
   ∀ n, P983704987878517972.a n = (A034720 (n + 1) : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P983704987878517972.correct : P983704987878517972.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A034720] [A034720.P983704987878517972.a, A034720.P13284124905188012507.f2, A034720.P13284124905188012507.f1, A034720.P13284124905188012507.a] []
+
 end A034720
 
 /-! ## A034720.P13284124905188012507
 
 `∑[∑[a(n-1)+20]]` with `a(0)=1, a(1)=14`
+
+The canonical program, it is in `Seq.B000.C007`.
 -/
-
-namespace A034720.P13284124905188012507
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.rec [1, 14] fun n f2 =>
-  f2 (n - 1) + 20
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f2 j
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A034720.P13284124905188012507
 
 namespace A034720
 
 /-- `∑[∑[a(n-1)+20]]` -/
 def P13284124905188012507.Spec : Prop :=
   ∀ n, (P13284124905188012507.a n : ℤ) = A034720 (n + 1)
+
+theorem P13284124905188012507.correct : P13284124905188012507.Spec := by
+  intro n
+  simp only [A034720, Nat.add_sub_cancel]
 
 end A034720
 

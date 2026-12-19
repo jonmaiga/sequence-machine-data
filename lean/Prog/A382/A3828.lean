@@ -102,6 +102,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2209,6 +2211,10 @@ namespace A382845
 def P12683852924989043468.Spec : Prop :=
   ∀ n, P12683852924989043468.a n = A382845 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12683852924989043468.correct : P12683852924989043468.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A382845] [A382845.P12683852924989043468.a, A382845.P16632734929146409984.a] []
+
 end A382845
 
 /-! ## A382845.P17271535203455022092
@@ -2254,6 +2260,10 @@ namespace A382845
 /-- `2*A007598(n)-1` -/
 def P452459417639288427.Spec : Prop :=
   ∀ n, P452459417639288427.a n = A382845 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P452459417639288427.correct : P452459417639288427.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A382845] [A382845.P452459417639288427.a, A382845.P16632734929146409984.a] []
 
 end A382845
 
@@ -2564,6 +2574,10 @@ namespace A382845
 def P1768692770710914159.Spec : Prop :=
   ∀ n, P1768692770710914159.a n = A382845 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1768692770710914159.correct : P1768692770710914159.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A382845] [A382845.P1768692770710914159.a, A382845.P16632734929146409984.a] [A000045, A000045.P11838749114346432762.a, A027941, A027941.P8226647174057246379.a, A121646, A121646.P11148844596988784088.a]
+
 end A382845
 
 /-! ## A382845.P5983677788891562826
@@ -2586,6 +2600,10 @@ namespace A382845
 /-- `A027941(n)-A226205(n+1)` -/
 def P5983677788891562826.Spec : Prop :=
   ∀ n, P5983677788891562826.a n = A382845 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5983677788891562826.correct : P5983677788891562826.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A382845] [A382845.P5983677788891562826.a, A382845.P16632734929146409984.a] [A000045, A000045.P11838749114346432762.a, A027941, A027941.P8226647174057246379.a, A226205, A226205.P5545349201664832376.a]
 
 end A382845
 

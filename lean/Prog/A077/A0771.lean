@@ -55,7 +55,6 @@ import Seq.B002.C001
 import Seq.B002.C002
 import Seq.B002.C003
 import Seq.B002.C004
-import Seq.B002.C005
 import Seq.B002.C006
 import Seq.B002.C008
 import Seq.B003.C000
@@ -98,6 +97,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2856,6 +2856,10 @@ namespace A077116
 def P7328243888439071169.Spec : Prop :=
   ∀ n, P7328243888439071169.a n = A077116 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7328243888439071169.correct : P7328243888439071169.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A077116] [A077116.P7328243888439071169.a, A077116.P10717273427979693664.a] []
+
 end A077116
 
 /-! ## A077116.P17761526128131998933
@@ -2878,6 +2882,10 @@ namespace A077116
 /-- `n^3-floor(sqrt(n^3))²` -/
 def P17761526128131998933.Spec : Prop :=
   ∀ n, P17761526128131998933.a n = A077116 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17761526128131998933.correct : P17761526128131998933.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A077116] [A077116.P17761526128131998933.a, A077116.P10717273427979693664.a] []
 
 end A077116
 
@@ -3349,6 +3357,10 @@ namespace A077119
 /-- `round(sqrt(n^3))²-n^3` -/
 def P16945516942473445947.Spec : Prop :=
   ∀ n, P16945516942473445947.a n = A077119 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16945516942473445947.correct : P16945516942473445947.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A077119] [A077119.P16945516942473445947.a, A077119.P17256151960313143409.a] []
 
 end A077119
 

@@ -114,6 +114,9 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -493,6 +496,10 @@ namespace A124302
 /-- `a(n-1)/sqrt(1/9)-1` -/
 def P17444675644820287247.Spec : Prop :=
   ∀ n, P17444675644820287247.a n = (A124302 n : ℝ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17444675644820287247.correct : P17444675644820287247.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A124302] [A124302.P17444675644820287247.a, A124302.P7197067930557024172.a] []
 
 end A124302
 
@@ -1159,6 +1166,10 @@ namespace A124303
 /-- `A274232(n)/A040000(n)` -/
 def P10235213389851133167.Spec : Prop :=
   ∀ n, P10235213389851133167.a n = (A124303 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P10235213389851133167.correct : P10235213389851133167.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A124303] [A124303.P10235213389851133167.a, A124303.P8489952751879569892.a] [A040000, A040000.P13981935369101830614.a, A274232, A274232.P18323128439496248053.a]
 
 end A124303
 
@@ -2100,6 +2111,10 @@ namespace A124312
 def P16993531286241586029.Spec : Prop :=
   ∀ n, P16993531286241586029.a n = A124312 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16993531286241586029.correct : P16993531286241586029.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A124312] [A124312.P16993531286241586029.f1, A124312.P16993531286241586029.a, A124312.P3761167919802581050.a] [A001949, A001949.P1010122531761527976.a, A251653, A251653.P2365230205881247787.a]
+
 end A124312
 
 /-! ## A124312.P14142147208538522208
@@ -2314,6 +2329,10 @@ namespace A124313
 def P15304906850632980200.Spec : Prop :=
   ∀ n, P15304906850632980200.a n = A124313 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15304906850632980200.correct : P15304906850632980200.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A124313] [A124313.P15304906850632980200.a, A124313.P5131011261270101779.a] [A001591, A001591.P1325393177825358437.a, A251653, A251653.P2365230205881247787.a]
+
 end A124313
 
 /-! ## A124313.P17910940095505386945
@@ -2362,6 +2381,10 @@ namespace A124313
 /-- `A124312(n+2)-(A251653(n)+A122997(n+1))` -/
 def P3902692277465307238.Spec : Prop :=
   ∀ n, P3902692277465307238.a n = A124313 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3902692277465307238.correct : P3902692277465307238.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A124313] [A124313.P3902692277465307238.a, A124313.P5131011261270101779.a] [A122997, A122997.P844497358402078246.a, A124312, A124312.P3761167919802581050.a, A251653, A251653.P2365230205881247787.a]
 
 end A124313
 
@@ -4004,6 +4027,10 @@ namespace A124320
 /-- `A002262(n)!*A059481(n)` -/
 def P8517238016235979612.Spec : Prop :=
   ∀ n, P8517238016235979612.a n = A124320 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8517238016235979612.correct : P8517238016235979612.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A124320] [A124320.P8517238016235979612.a, A124320.P4874340076457130803.a] [A002262, A002262.P17823619022233514403.a, A059481, A059481.P9969934564956536567.a, A233543, A233543.P8120853931293690238.a, A027555, A027555.P8297131878136320084.a, A033999, A033999.P17703899380244199787.a, A061579, A061579.P7462537595056690109.a, A100100, A100100.P334722086453035183.a, A092392, A092392.P3436311630032478244.a]
 
 end A124320
 
@@ -9727,6 +9754,10 @@ namespace A124363
 /-- `∑[∑[a(n-1)+6]]` -/
 def P9085185817017998117.Spec : Prop :=
   ∀ n, (P9085185817017998117.a n : ℤ) = A124363 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P9085185817017998117.correct : P9085185817017998117.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A124363] [A124363.P9085185817017998117.f2, A124363.P9085185817017998117.f1, A124363.P9085185817017998117.a, A124363.P8767470611267371827.a] []
 
 end A124363
 

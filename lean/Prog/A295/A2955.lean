@@ -92,6 +92,7 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5391,6 +5392,10 @@ namespace A295560
 /-- `∑[A296515(A114212(n))]` -/
 def P17473436370426409834.Spec : Prop :=
   ∀ n, P17473436370426409834.a n = A295560 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17473436370426409834.correct : P17473436370426409834.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A295560] [A295560.P17473436370426409834.f1, A295560.P17473436370426409834.a, A295560.P4623748994939400805.f1, A295560.P4623748994939400805.a] []
 
 end A295560
 

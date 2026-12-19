@@ -108,6 +108,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1891,7 +1892,7 @@ end A235329.P10183355003602992229
 
 The programs for A235331, the canonical program `A235331.P13697845872149498502` is in `Seq.B004.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235331 has offset 1).
 
-The definition of A235331 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A235331 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A235001, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
 
 /-! ## A235331.P5537662126552978437
@@ -1914,6 +1915,10 @@ namespace A235331
 /-- `sqrt(A235001(n+1))` -/
 def P5537662126552978437.Spec : Prop :=
   ∀ n, P5537662126552978437.a n = (A235331 (n + 1) : ℝ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5537662126552978437.correct : P5537662126552978437.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A235331] [A235331.P5537662126552978437.a, A235331.P13697845872149498502.f1, A235331.P13697845872149498502.f2, A235331.P13697845872149498502.a] [A228039, A228039.P4227557278893953699.a, A235001, A235001.P5386256768261346497.a, A010060, A010060.P3080921269106500717.a, A000035, A000035.P2023072528413494694.a, A000120, A000120.P2816527436160941581.a, A005187, A005187.P3874015513960485494.a]
 
 end A235331
 
@@ -6956,6 +6961,10 @@ namespace A235378
 /-- `((n+1)!-(-1)^(n+1))/(-1)^(n+1)` -/
 def P11779701007666321302.Spec : Prop :=
   ∀ n, P11779701007666321302.a n = (A235378 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11779701007666321302.correct : P11779701007666321302.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A235378] [A235378.P11779701007666321302.a, A235378.P3697726674479209817.a] []
 
 end A235378
 

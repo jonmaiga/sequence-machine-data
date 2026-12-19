@@ -24,7 +24,6 @@ import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
 import Seq.B000.C026
-import Seq.B000.C027
 import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C030
@@ -97,6 +96,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -9236,6 +9236,10 @@ namespace A145199
 /-- `p?[A013929(n+1)+1]-1` -/
 def P10197671692343439075.Spec : Prop :=
   ∀ n, P10197671692343439075.a n = A145199 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10197671692343439075.correct : P10197671692343439075.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A145199] [A145199.P10197671692343439075.f1, A145199.P10197671692343439075.a, A145199.P16128091297052967479.a] []
 
 end A145199
 

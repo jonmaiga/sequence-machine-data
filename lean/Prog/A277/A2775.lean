@@ -2833,6 +2833,13 @@ namespace A277545
 def P2354250311546771555.Spec : Prop :=
   ∀ n, P2354250311546771555.a n = A277545 (n + 1)
 
+/-- Found by the tactic `unfold_references`. -/
+theorem P2354250311546771555.correct : P2354250311546771555.Spec := by
+  intro n
+  simp only [A277545, Nat.add_sub_cancel, A277545.P2354250311546771555.a, A277545.P12409738716283908751.a, A242603, A242603.P13537598340442924408.a, A268354, A268354.P10115715284015612897.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A277545
 
 /-! ## A277545.P5425329351836101788

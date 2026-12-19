@@ -104,6 +104,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1270,6 +1271,10 @@ namespace A181306
 def P11945915784505000200.Spec : Prop :=
   ∀ n, P11945915784505000200.a n = (A181306 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P11945915784505000200.correct : P11945915784505000200.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A181306] [A181306.P11945915784505000200.a, A181306.P4395506633955808408.a] [A040000, A040000.P13981935369101830614.a, A077937, A077937.P12820542227121590552.a]
+
 end A181306
 
 /-! ## A181306.P4527926073628562215
@@ -1292,6 +1297,10 @@ namespace A181306
 /-- `A077981(n)/A280560(n)` -/
 def P4527926073628562215.Spec : Prop :=
   ∀ n, P4527926073628562215.a n = (A181306 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P4527926073628562215.correct : P4527926073628562215.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A181306] [A181306.P4527926073628562215.a, A181306.P4395506633955808408.a] [A077981, A077981.P14523177886807704620.a, A280560, A280560.P9369232891189533004.a]
 
 end A181306
 
@@ -1341,6 +1350,10 @@ namespace A181306
 /-- `∑[A052528(n)]/A280560(2*n)` -/
 def P15011251089036898928.Spec : Prop :=
   ∀ n, P15011251089036898928.a n = (A181306 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P15011251089036898928.correct : P15011251089036898928.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A181306] [A181306.P15011251089036898928.f1, A181306.P15011251089036898928.a, A181306.P4395506633955808408.a] [A052528, A052528.P2802211436380254542.a, A280560, A280560.P9369232891189533004.a]
 
 end A181306
 
@@ -3819,7 +3832,7 @@ end A181329.P42032041709498645
 /-!
 # A181330: Triangle read by rows: T(n,k) is the number of 2-compositions of n having k 0's in the top row A 2-composition of n is a nonnegative matrix with two rows, such that each column has at least one nonzero entry and whose entries sum up to n.
 
-The programs for A181330, the canonical program `A181330.P11867012369187414852` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181330 has offset 0).
+The programs for A181330, the canonical program `A181330.P11867012369187414852` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181330 has offset 0).
 
 The definition of A181330 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3828,7 +3841,7 @@ The definition of A181330 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k)+T(n-1,k-1)-T(n-2,k)-T(n-2,k-1)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=3`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A181330
@@ -3846,7 +3859,7 @@ end A181330
 /-!
 # A181331: Number of 0's in the top rows of all 2-compositions of n.
 
-The programs for A181331, the canonical program `A181331.P13784209696207003076` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181331 has offset 0).
+The programs for A181331, the canonical program `A181331.P13784209696207003076` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181331 has offset 0).
 
 The definition of A181331 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3855,7 +3868,7 @@ The definition of A181331 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x-3x^2+3x^3-x^4)/(1-8x+20x^2-16x^3+4x^4))`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A181331
@@ -4210,7 +4223,7 @@ end A181331
 /-!
 # A181332: Triangle read by rows: T(n,k) is the number of 2-compositions of n having k nonzero entries in the top row. A 2-composition of n is a nonnegative matrix with two rows, such that each column has at least one nonzero entry and whose entries sum up to n.
 
-The programs for A181332, the canonical program `A181332.P15067102686536449876` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181332 has offset 0).
+The programs for A181332, the canonical program `A181332.P15067102686536449876` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181332 has offset 0).
 
 The definition of A181332 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4219,7 +4232,7 @@ The definition of A181332 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `3*T(n-1,k)+T(n-1,k-1)-2*T(n-2,k)` with `a(0)=1, a(1)=1, a(2)=1, a(3)=2`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A181332
@@ -4829,7 +4842,7 @@ end A181340.P9717520739590988925
 /-!
 # A181342: a(n) = (35*n^4 - 105*n^3 + 160*n^2 - 120*n + 36)/6.
 
-The programs for A181342, the canonical program `A181342.P2715891462349596208` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181342 has offset 1).
+The programs for A181342, the canonical program `A181342.P2715891462349596208` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181342 has offset 1).
 
 The definition of A181342 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(35*(n+1)^4-105*(n+1)^3+160*(n+1)²-120*(n+1)+36)/6` (program `A181342.P13035632045745877374`, by `A181342.P13035632045745877374.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -4891,7 +4904,7 @@ end A181342
 
 `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)+140` with `a(0)=1, a(1)=26, a(2)=186, a(3)=726`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A181342
@@ -5059,7 +5072,7 @@ end A181342
 /-!
 # A181343: a(n) = (35*n^4 - 35*n^3 + 55*n^2 - 25*n + 6)/6.
 
-The programs for A181343, the canonical program `A181343.P16401128473370767170` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181343 has offset 1).
+The programs for A181343, the canonical program `A181343.P16401128473370767170` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181343 has offset 1).
 
 The definition of A181343 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A181343.anchor (n : ℕ) : (A181343 (n + 1) : ℚ) = ((35 * (n + 1) ^ 4 : ℤ) - (35 * (n + 1) ^ 3 : ℤ) + (55 * (n + 1) ^ 2 : ℤ) - (25 * (n + 1) : ℤ) + 6 : ℚ) / 6` in `Proof.A181.A181343`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -5091,7 +5104,7 @@ end A181343
 
 `(35*(n+1)^4-35*(n+1)^3+55*(n+1)²-25*(n+1)+6)/6`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A181343
@@ -5694,7 +5707,7 @@ end A181350.P13138222265866361869
 /-!
 # A181351: Exchange 2 and 5 in the prime factorization of n.
 
-The programs for A181351, the canonical program `A181351.P12920238012766767383` is in `Seq.B000.C031`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181351 has offset 1).
+The programs for A181351, the canonical program `A181351.P12920238012766767383` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A181351 has offset 1).
 
 The definition of A181351 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -5703,7 +5716,7 @@ The definition of A181351 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*(5/2)^val(n+1, 2)*(2/5)^val(n+1, 5)`
 
-The canonical program, it is in `Seq.B000.C031`.
+The canonical program, it is in `Seq.B000.C030`.
 -/
 
 namespace A181351
@@ -7111,6 +7124,10 @@ namespace A181358
 /-- `Δ[A166754(2*n)]` -/
 def P15571858948557875936.Spec : Prop :=
   ∀ n, P15571858948557875936.a n = A181358 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P15571858948557875936.correct : P15571858948557875936.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A181358] [A181358.P15571858948557875936.f1, A181358.P15571858948557875936.a, A181358.P12611122177985028869.a] [A166754, A166754.P9218110132002024369.a, A061547, A061547.P17363509105597455886.a, A166753, A166753.P17005753817930459031.a]
 
 end A181358
 

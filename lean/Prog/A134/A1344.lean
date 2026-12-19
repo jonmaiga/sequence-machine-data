@@ -111,6 +111,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4299,6 +4301,10 @@ namespace A134410
 def P2095821179816775218.Spec : Prop :=
   ∀ n, P2095821179816775218.a n = A134410 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2095821179816775218.correct : P2095821179816775218.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A134410] [A134410.P2095821179816775218.a, A134410.P3534538680033921983.a] [A000045, A000045.P11838749114346432762.a, A006490, A006490.P10224100167950449829.a, A339610, A339610.P1677190765183361293.a]
+
 end A134410
 
 /-! ## A134410.P16621139043671013706
@@ -4321,6 +4327,10 @@ namespace A134410
 /-- `A000032(n+1)+5*A006490(n+1)` -/
 def P16621139043671013706.Spec : Prop :=
   ∀ n, P16621139043671013706.a n = A134410 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16621139043671013706.correct : P16621139043671013706.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A134410] [A134410.P16621139043671013706.a, A134410.P3534538680033921983.a] [A000032, A000032.P8352177345629330861.a, A000045, A000045.P11838749114346432762.a, A006490, A006490.P10224100167950449829.a]
 
 end A134410
 
@@ -6421,6 +6431,10 @@ namespace A134422
 /-- `A009003(A000027(n+1))*A009003(n+1)` -/
 def P7646535087157023228.Spec : Prop :=
   ∀ n, P7646535087157023228.a n = A134422 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7646535087157023228.correct : P7646535087157023228.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A134422] [A134422.P7646535087157023228.a, A134422.P8034551626620170611.a] [A000027, A000027.P10331202704469894836.a, A009003, A009003.P4153996351455582682.f1, A009003.P4153996351455582682.a, A004144, A004144.P913922460274700359.a, A050804, A050804.P602634809057237247.a, A081324, A081324.P12063373289040437378.f1, A081324.P12063373289040437378.f2, A081324.P12063373289040437378.a]
 
 end A134422
 
@@ -9249,6 +9263,10 @@ namespace A134444
 /-- `or(1, row(n)-col(n))` -/
 def P16541606281178556802.Spec : Prop :=
   ∀ n, P16541606281178556802.a n = A134444 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16541606281178556802.correct : P16541606281178556802.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A134444] [A134444.P16541606281178556802.a, A134444.P9215337130777568354.a] []
 
 end A134444
 
@@ -13226,6 +13244,10 @@ namespace A134465
 def P10542657485201169440.Spec : Prop :=
   ∀ n, (P10542657485201169440.a n : ℤ) = A134465 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10542657485201169440.correct : P10542657485201169440.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A134465] [A134465.P10542657485201169440.f1, A134465.P10542657485201169440.a, A134465.P16491643903936341346.a] []
+
 end A134465
 
 /-! ## A134465.P4910524108646977992
@@ -13271,6 +13293,10 @@ namespace A134465
 /-- `C(n+3, 3)+(n+1)*n` -/
 def P14649191020842092898.Spec : Prop :=
   ∀ n, (P14649191020842092898.a n : ℤ) = A134465 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14649191020842092898.correct : P14649191020842092898.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A134465] [A134465.P14649191020842092898.a, A134465.P16491643903936341346.a] []
 
 end A134465
 
@@ -13329,6 +13355,10 @@ namespace A134465
 /-- `∑[C(n+2, 2)+n]+∑[n]` -/
 def P4151292417936800467.Spec : Prop :=
   ∀ n, (P4151292417936800467.a n : ℤ) = A134465 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4151292417936800467.correct : P4151292417936800467.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A134465] [A134465.P4151292417936800467.f1, A134465.P4151292417936800467.f2, A134465.P4151292417936800467.a, A134465.P16491643903936341346.a] []
 
 end A134465
 

@@ -7,36 +7,6 @@ import SequenceMachineLib.Triangle
 Each definition is given by its canonical program and only uses definitions written before it.
 -/
 
-/-! ## A020977.P8877902374104096923
-
-`ogf(1/(1-28x+259x^2-792x^3))`
-
-The name formula of the sequence (the formula in its OEIS name, parsed automatically).
--/
-
-namespace A020977.P8877902374104096923
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1] [1, -28, 259, -792] n
-
-end
-
-end A020977.P8877902374104096923
-
-noncomputable section
-
-/-- A020977: Expansion of 1/((1-8*x)*(1-9*x)*(1-11*x)).
-
-Offset 0, canonical program `A020977.P8877902374104096923`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-28x+259x^2-792x^3))` (program `A020977.P8877902374104096923`, by `A020977.P8877902374104096923.correct`). Lean does not check the parsing of the name. -/
-def A020977 (n : ℕ) : ℤ :=
-  A020977.P8877902374104096923.a n
-
-end
-
-/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-28x+259x^2-792x^3))` (program `A020977.P8877902374104096923`, by `A020977.P8877902374104096923.correct`). Lean does not check the parsing of the name. -/
-def A020977.provenance : SequenceMachineLib.Provenance := .verified
-
 /-! ## A020978.P7583788856405194188
 
 `ogf(1/(1-29x+276x^2-864x^3))`
@@ -21748,6 +21718,39 @@ end
 
 /-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A024910.anchor (n : ℕ) (hn : 1 ≤ n) : A024910 n = (Nat.nth (fun k => (9 * k - 2).Prime) (n - 1) : ℤ)` in `Proof.A024.A024910`. -/
 def A024910.provenance : SequenceMachineLib.Provenance := .verified
+
+/-! ## A024916.P288223747059110690
+
+`∑{#}[n, (#+1)*floor((n+1)/(#+1))]`
+
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
+-/
+
+namespace A024916.P288223747059110690
+noncomputable section
+
+def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  n
+
+def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  ∑ k ∈ Finset.range (f1 n + 1), (k + 1 : ℤ) * ⌊(n + 1 : ℚ) / (k + 1 : ℚ)⌋
+
+end
+
+end A024916.P288223747059110690
+
+noncomputable section
+
+/-- A024916: a(n) = Sum_{k=1..n} k*floor(n/k); also Sum_{k=1..n} sigma(k) where sigma(n) = sum of divisors of n (A000203).
+
+Offset 1, canonical program `A024916.P288223747059110690`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (#+1)*floor((n+1)/(#+1))]` (program `A024916.P288223747059110690`, by `A024916.P288223747059110690.correct`). Lean does not check the parsing of the name. -/
+def A024916 (n : ℕ) : ℤ :=
+  A024916.P288223747059110690.a (n - 1)
+
+end
+
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (#+1)*floor((n+1)/(#+1))]` (program `A024916.P288223747059110690`, by `A024916.P288223747059110690.correct`). Lean does not check the parsing of the name. -/
+def A024916.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A020983.P1877655808977654242
 

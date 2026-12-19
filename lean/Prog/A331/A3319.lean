@@ -36,7 +36,6 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C047
-import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
@@ -102,6 +101,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3027,7 +3027,7 @@ end A331942.P7495852633838452960
 /-!
 # A331943: a(n) = n^2 + 1 - ceiling((n + 2)/3).
 
-The programs for A331943, the canonical program `A331943.P14669692039662083232` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A331943 has offset 1).
+The programs for A331943, the canonical program `A331943.P14669692039662083232` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A331943 has offset 1).
 
 The definition of A331943 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n+1)²+1-ceil((n+3)/3)` (program `A331943.P14669692039662083232`, by `A331943.P14669692039662083232.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3059,7 +3059,7 @@ end A331943
 
 `(n+1)²+1-ceil((n+3)/3)`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A331943
@@ -3903,7 +3903,7 @@ end A331951
 /-!
 # A331952: a(n) = (-7 + (-1)^(1+n) + 6*n^2) / 8.
 
-The programs for A331952, the canonical program `A331952.P18342230885712170531` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A331952 has offset 0).
+The programs for A331952, the canonical program `A331952.P18342230885712170531` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A331952 has offset 0).
 
 The definition of A331952 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A331952.anchor (n : ℕ) : (A331952 n : ℚ) = (-7 + (-1) ^ (1 + n) + (6 * n ^ 2 : ℤ) : ℚ) / 8` in `Proof.A331.A331952`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3958,7 +3958,7 @@ end A331952
 
 `(-7+(-1)^(1+n)+6*n²)/8`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A331952
@@ -6605,7 +6605,7 @@ end A331986.P4926967274414855954
 /-!
 # A331987: a(n) = ((n + 1) - 9*(n + 1)^2 + 8*(n + 1)^3)/6.
 
-The programs for A331987, the canonical program `A331987.P16427103461757914771` is in `Seq.B000.C047`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A331987 has offset 0).
+The programs for A331987, the canonical program `A331987.P16427103461757914771` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A331987 has offset 0).
 
 The definition of A331987 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(n+1-9*(n+1)²+8*(n+1)^3)/6` (program `A331987.P8188556552920887410`, by `A331987.P8188556552920887410.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6744,13 +6744,17 @@ namespace A331987
 def P13299145506826612329.Spec : Prop :=
   ∀ n, (P13299145506826612329.a n : ℤ) = A331987 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13299145506826612329.correct : P13299145506826612329.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A331987] [A331987.P13299145506826612329.a, A331987.P16427103461757914771.a] []
+
 end A331987
 
 /-! ## A331987.P16427103461757914771
 
 `4*a(n-1)-6*a(n-2)+4*a(n-3)-a(n-4)` with `a(0)=0, a(1)=5, a(2)=23, a(3)=62`
 
-The canonical program, it is in `Seq.B000.C047`.
+The canonical program, it is in `Seq.B000.C046`.
 -/
 
 namespace A331987
@@ -6791,6 +6795,10 @@ namespace A331987
 /-- `∑[n*Δ[C(2*n, 2)]]` -/
 def P12627737658535377619.Spec : Prop :=
   ∀ n, P12627737658535377619.a n = A331987 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12627737658535377619.correct : P12627737658535377619.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A331987] [A331987.P12627737658535377619.f2, A331987.P12627737658535377619.f1, A331987.P12627737658535377619.a, A331987.P16427103461757914771.a] []
 
 end A331987
 
@@ -7054,6 +7062,10 @@ namespace A331987
 /-- `Δ[(2*n+1)*C(n+1, 3)]` -/
 def P8824129534797928568.Spec : Prop :=
   ∀ n, P8824129534797928568.a n = A331987 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8824129534797928568.correct : P8824129534797928568.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A331987] [A331987.P8824129534797928568.f1, A331987.P8824129534797928568.a, A331987.P16427103461757914771.a] []
 
 end A331987
 

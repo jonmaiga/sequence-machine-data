@@ -104,6 +104,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1275,6 +1276,10 @@ namespace A066911
 /-- `∑[A061397(n+1)-Δ[∑{p}[n, #]]]` -/
 def P6406434262905415057.Spec : Prop :=
   ∀ n, P6406434262905415057.a n = A066911 (n + 1)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P6406434262905415057.correct : P6406434262905415057.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A066911] [A066911.P6406434262905415057.f3, A066911.P6406434262905415057.f2, A066911.P6406434262905415057.f1, A066911.P6406434262905415057.a, A066911.P6571933624612694988.f2, A066911.P6571933624612694988.f1, A066911.P6571933624612694988.a] [A061397, A061397.P17730824645895443051.a, A105221, A105221.P17719623874901943766.a, A000027, A000027.P10331202704469894836.a, A008472, A008472.P6567490011312877583.f1, A008472.P6567490011312877583.a, A010051, A010051.P2964579406648181973.f1, A010051.P2964579406648181973.a]
 
 end A066911
 

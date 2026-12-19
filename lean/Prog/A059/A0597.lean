@@ -111,6 +111,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4952,6 +4953,10 @@ namespace A059727
 def P17995557680608021162.Spec : Prop :=
   ∀ n, P17995557680608021162.a n = A059727 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17995557680608021162.correct : P17995557680608021162.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A059727] [A059727.P17995557680608021162.a, A059727.P5054195637159455344.a] []
+
 end A059727
 
 /-! ## A059727.P15618885269885930342
@@ -6182,6 +6187,10 @@ namespace A059743
 /-- `A304651(n²)+1` -/
 def P15460790274782552834.Spec : Prop :=
   ∀ n, P15460790274782552834.a n = A059743 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15460790274782552834.correct : P15460790274782552834.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A059743] [A059743.P15460790274782552834.a, A059743.P10200141128620482655.a] []
 
 end A059743
 
@@ -9099,6 +9108,10 @@ namespace A059781
 def P17228973892551705031.Spec : Prop :=
   ∀ n, (P17228973892551705031.a n : ℤ) = A059781 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17228973892551705031.correct : P17228973892551705031.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A059781] [A059781.P17228973892551705031.a, A059781.P16241250364091621738.a] []
+
 end A059781
 
 /-! ## A059781.P6430469067287246578
@@ -9378,6 +9391,10 @@ namespace A059782
 /-- `val(A169623(A161983(n)), 3)` -/
 def P8743660741456020861.Spec : Prop :=
   ∀ n, (P8743660741456020861.a n : ℤ) = A059782 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8743660741456020861.correct : P8743660741456020861.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A059782] [A059782.P8743660741456020861.a, A059782.P5280093142888860747.a] []
 
 end A059782
 
@@ -11685,6 +11702,10 @@ namespace A059794
 /-- `∏[ceil((n+1)*∏{p}[n+1, #/(n+1)])]-2^n` -/
 def P889362950988601582.Spec : Prop :=
   ∀ n, P889362950988601582.a n = A059794 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P889362950988601582.correct : P889362950988601582.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A059794] [A059794.P889362950988601582.f2, A059794.P889362950988601582.f1, A059794.P889362950988601582.a, A059794.P9663854077218559482.f2, A059794.P9663854077218559482.f1, A059794.P9663854077218559482.a] []
 
 end A059794
 

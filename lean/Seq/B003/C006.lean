@@ -5543,34 +5543,6 @@ end
 /-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
 def A401714.provenance : SequenceMachineLib.Provenance := .conjectured
 
-/-! ## A375359.P18365082364199674777
-
-`ceil(A051903(n+1)/2)`
--/
-
-namespace A375359.P18365082364199674777
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ⌈(A051903 (n + 1) : ℚ) / 2⌉
-
-end
-
-end A375359.P18365082364199674777
-
-noncomputable section
-
-/-- A375359: The maximum exponent in the prime factorization of the smallest number whose square is divisible by n.
-
-Offset 1, canonical program `A375359.P18365082364199674777`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051903, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A375359 (n : ℕ) : ℤ :=
-  A375359.P18365082364199674777.a (n - 1)
-
-end
-
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051903, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A375359.provenance : SequenceMachineLib.Provenance := .conditional
-
 /-! ## A375360.P7444135275151362843
 
 `A051903(A356191(n+1))`

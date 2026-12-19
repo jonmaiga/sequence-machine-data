@@ -100,6 +100,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2651,6 +2653,10 @@ namespace A282022
 def P2602875321237822949.Spec : Prop :=
   ∀ n, P2602875321237822949.a n = (A282022 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2602875321237822949.correct : P2602875321237822949.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A282022] [A282022.P2602875321237822949.a, A282022.P9419247075625249770.a] []
+
 end A282022
 
 /-! ## A282022.P15959808487653819771
@@ -3140,6 +3146,10 @@ namespace A282023
 /-- `a(n-2)/(1/3-1/4)` -/
 def P6326249125140390815.Spec : Prop :=
   ∀ n, P6326249125140390815.a n = (A282023 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6326249125140390815.correct : P6326249125140390815.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A282023] [A282023.P6326249125140390815.a, A282023.P14467956217262675460.a] []
 
 end A282023
 
@@ -9309,6 +9319,10 @@ namespace A282087
 def P9781413625228408786.Spec : Prop :=
   ∀ n, P9781413625228408786.a n = A282087 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9781413625228408786.correct : P9781413625228408786.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A282087] [A282087.P9781413625228408786.f1, A282087.P9781413625228408786.a, A282087.P16533665158671584640.a] [A002605, A002605.P4908228614026404610.a, A052542, A052542.P15719751164566101536.a]
+
 end A282087
 
 /-! ## A282087.P14681360068706034956
@@ -10525,7 +10539,7 @@ end A282098
 /-!
 # A282099: Coefficients in q-expansion of (E_2^2*E_4 - 2*E_2*E_6 + E_4^2)/1728, where E_2, E_4, E_6 are the Eisenstein series shown in A006352, A004009, A013973, respectively.
 
-The programs for A282099, the canonical program `A282099.P15182332998967256290` is in `Seq.B000.C043`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282099 has offset 0).
+The programs for A282099, the canonical program `A282099.P15182332998967256290` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A282099 has offset 0).
 
 The definition of A282099 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10534,7 +10548,7 @@ The definition of A282099 is `conjectured`: the Lean definition is a formula tha
 
 `∑{d}[n, n²*#^3]`
 
-The canonical program, it is in `Seq.B000.C043`.
+The canonical program, it is in `Seq.B000.C042`.
 -/
 
 namespace A282099

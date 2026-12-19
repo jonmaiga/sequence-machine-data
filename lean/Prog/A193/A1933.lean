@@ -104,6 +104,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3474,6 +3476,10 @@ namespace A193334
 def P11138326434939669107.Spec : Prop :=
   ∀ n, P11138326434939669107.a n = A193334 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11138326434939669107.correct : P11138326434939669107.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A193334] [A193334.P11138326434939669107.f1, A193334.P11138326434939669107.a, A193334.P16944727795109553516.a] []
+
 end A193334
 
 /-! ## A193334.P9555439177010361
@@ -4019,6 +4025,10 @@ namespace A193335
 /-- `A001227(∑{d}[n+1, #])` -/
 def P14936879226766151176.Spec : Prop :=
   ∀ n, P14936879226766151176.a n = A193335 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14936879226766151176.correct : P14936879226766151176.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A193335] [A193335.P14936879226766151176.f1, A193335.P14936879226766151176.a, A193335.P5237104312081853158.a] []
 
 end A193335
 
@@ -4770,6 +4780,10 @@ namespace A193337
 /-- `A000593(∑{d}[n+1, #])` -/
 def P13070906251638852278.Spec : Prop :=
   ∀ n, P13070906251638852278.a n = A193337 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13070906251638852278.correct : P13070906251638852278.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A193337] [A193337.P13070906251638852278.f1, A193337.P13070906251638852278.a, A193337.P10860167010947937724.a] []
 
 end A193337
 
@@ -6984,6 +6998,10 @@ namespace A193350
 /-- `A146076(A000005(n+1))` -/
 def P15790131698632203045.Spec : Prop :=
   ∀ n, P15790131698632203045.a n = A193350 (n + 1)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P15790131698632203045.correct : P15790131698632203045.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A193350] [A193350.P15790131698632203045.a, A193350.P7605107557020847514.a] [A000005, A000005.P16091521709108585461.a, A062069, A062069.P14373188164258229122.a, A146076, A146076.P5513778411624192836.a, A193349, A193349.P2136370767901044889.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A000593, A000593.P10331878810394225172.f1, A000593.P10331878810394225172.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a]
 
 end A193350
 

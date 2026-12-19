@@ -111,6 +111,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3216,6 +3218,10 @@ namespace A094527
 /-- `C(2*row(n), A025581(n))` -/
 def P1345912474782475587.Spec : Prop :=
   ∀ n, (P1345912474782475587.a n : ℤ) = A094527 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1345912474782475587.correct : P1345912474782475587.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A094527] [A094527.P1345912474782475587.a, A094527.P8702024133235027674.a] []
 
 end A094527
 
@@ -11925,6 +11931,10 @@ namespace A094584
 def P11484373782954409398.Spec : Prop :=
   ∀ n, P11484373782954409398.a n = A094584 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11484373782954409398.correct : P11484373782954409398.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094584] [A094584.P11484373782954409398.f1, A094584.P11484373782954409398.a, A094584.P6183140467260434020.a] [A324969, A324969.P8796886275033153302.a]
+
 end A094584
 
 /-! ## A094584.P11169054333922859585
@@ -13667,6 +13677,10 @@ namespace A094588
 def P16087769177494363943.Spec : Prop :=
   ∀ n, P16087769177494363943.a n = A094588 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16087769177494363943.correct : P16087769177494363943.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094588] [A094588.P16087769177494363943.a, A094588.P7499974636102139960.a] [A136391, A136391.P6289951131853305301.a, A212804, A212804.P11720252403142705008.a, A000045, A000045.P11838749114346432762.a]
+
 end A094588
 
 /-! ## A094588.P4772834286535222285
@@ -13744,6 +13758,10 @@ namespace A094588
 def P9869438886688358483.Spec : Prop :=
   ∀ n, P9869438886688358483.a n = A094588 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9869438886688358483.correct : P9869438886688358483.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094588] [A094588.P9869438886688358483.a, A094588.P7499974636102139960.a] [A000045, A000045.P11838749114346432762.a, A212804, A212804.P11720252403142705008.a]
+
 end A094588
 
 /-! ## A094588.P5064576241027719896
@@ -13820,6 +13838,10 @@ namespace A094588
 def P5451529906786277486.Spec : Prop :=
   ∀ n, P5451529906786277486.a n = A094588 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5451529906786277486.correct : P5451529906786277486.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094588] [A094588.P5451529906786277486.f1, A094588.P5451529906786277486.a, A094588.P7499974636102139960.a] [A024000, A024000.P8748414335487061084.a, A212804, A212804.P11720252403142705008.a]
+
 end A094588
 
 /-! ## A094588.P2393502506324049064
@@ -13842,6 +13864,10 @@ namespace A094588
 /-- `A001595(n+1)+A264147(n)-A001595(n)` -/
 def P2393502506324049064.Spec : Prop :=
   ∀ n, P2393502506324049064.a n = A094588 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2393502506324049064.correct : P2393502506324049064.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094588] [A094588.P2393502506324049064.a, A094588.P7499974636102139960.a] [A001595, A001595.P7415644279485961533.a, A264147, A264147.P9936490276008260745.a, A000045, A000045.P11838749114346432762.a]
 
 end A094588
 
@@ -13963,6 +13989,10 @@ namespace A094588
 /-- `A000045(n+1)+A136391(n+1)-A000032(n)` -/
 def P1290604084050159014.Spec : Prop :=
   ∀ n, P1290604084050159014.a n = A094588 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1290604084050159014.correct : P1290604084050159014.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094588] [A094588.P1290604084050159014.a, A094588.P7499974636102139960.a] [A000032, A000032.P8352177345629330861.a, A000045, A000045.P11838749114346432762.a, A136391, A136391.P6289951131853305301.a]
 
 end A094588
 

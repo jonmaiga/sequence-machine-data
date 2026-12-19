@@ -97,6 +97,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4100,6 +4101,10 @@ namespace A184015
 /-- `ceil(n+A000290(n+1)/e)` -/
 def P9134180391609627328.Spec : Prop :=
   ∀ n, P9134180391609627328.a n = A184015 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9134180391609627328.correct : P9134180391609627328.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A184015] [A184015.P9134180391609627328.a, A184015.P6833052958052138604.a] [A000290, A000290.P12206242496348924484.a]
 
 end A184015
 
@@ -11632,6 +11637,10 @@ namespace A184096
 /-- `ogf((1+2x+4x^3-4x^4)/(1-7x^2+14x^4-8x^6))` -/
 def P1013549580407354752.Spec : Prop :=
   ∀ n, P1013549580407354752.a n = A184096 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1013549580407354752.correct : P1013549580407354752.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A184096] [A184096.P1013549580407354752.a, A184096.P1202341694869382035.a] [A085903, A085903.P6774886289647146792.a]
 
 end A184096
 

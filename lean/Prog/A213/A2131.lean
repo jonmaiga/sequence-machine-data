@@ -87,6 +87,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1728,6 +1730,10 @@ namespace A213163
 def P9280943798327748530.Spec : Prop :=
   ∀ n, P9280943798327748530.a n = A213163 (n + 4)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9280943798327748530.correct : P9280943798327748530.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213163] [A213163.P9280943798327748530.f2, A213163.P9280943798327748530.f1, A213163.P9280943798327748530.a, A213163.P13692512211002323822.a] [A001870, A001870.P8517268419378659254.a]
+
 end A213163
 
 /-! ## A213163.P6036404493814513813
@@ -2136,7 +2142,7 @@ end A213163
 /-!
 # A213164: Sequence of coefficients of x in marked mesh pattern generating function Q_{n,132}^(4,0,-,0)(x).
 
-The programs for A213164, the canonical program `A213164.P2048091254153720547` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213164 has offset 5).
+The programs for A213164, the canonical program `A213164.P3525149585995173840` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213164 has offset 5).
 
 The definition of A213164 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -2144,15 +2150,27 @@ The definition of A213164 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A213164.P2048091254153720547
 
 `((2*(n+5)-11)*3^(n+3)+2*(n+5)²-2*(n+5)+3)/16`
-
-The canonical program, it is in `Seq.B000.C035`.
 -/
+
+namespace A213164.P2048091254153720547
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (((2 * (n + 5) : ℤ) - 11) * (3 ^ (n + 3) : ℤ) + (2 * (n + 5) ^ 2 : ℤ) - (2 * (n + 5) : ℤ) + 3 : ℚ) / 16
+
+end
+
+end A213164.P2048091254153720547
 
 namespace A213164
 
 /-- `((2*(n+5)-11)*3^(n+3)+2*(n+5)²-2*(n+5)+3)/16` -/
 def P2048091254153720547.Spec : Prop :=
   ∀ n, P2048091254153720547.a n = (A213164 (n + 5) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2048091254153720547.correct : P2048091254153720547.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213164] [A213164.P2048091254153720547.a, A213164.P3525149585995173840.f1, A213164.P3525149585995173840.a] [A212337, A212337.P1622785282317948217.a]
 
 end A213164
 
@@ -2191,26 +2209,19 @@ end A213164
 /-! ## A213164.P3525149585995173840
 
 `∑[A212337(n)]`
+
+The canonical program, it is in `Seq.B001.C009`.
 -/
-
-namespace A213164.P3525149585995173840
-noncomputable section
-
-def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A212337 n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ∑ j ∈ Finset.range (n + 1), f1 j
-
-end
-
-end A213164.P3525149585995173840
 
 namespace A213164
 
 /-- `∑[A212337(n)]` -/
 def P3525149585995173840.Spec : Prop :=
   ∀ n, P3525149585995173840.a n = A213164 (n + 5)
+
+theorem P3525149585995173840.correct : P3525149585995173840.Spec := by
+  intro n
+  simp only [A213164, Nat.add_sub_cancel]
 
 end A213164
 
@@ -4158,6 +4169,10 @@ namespace A213173
 /-- `a(n-2)/(1/2)²` -/
 def P10247046755560641481.Spec : Prop :=
   ∀ n, P10247046755560641481.a n = (A213173 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10247046755560641481.correct : P10247046755560641481.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A213173] [A213173.P10247046755560641481.a, A213173.P16493910666287653192.a] []
 
 end A213173
 

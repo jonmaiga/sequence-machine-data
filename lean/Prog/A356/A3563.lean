@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -99,6 +100,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.window7_closers_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A356300: Square array read by antidiagonals. A(n,k) is the nearest common ancestor of n and k in the binary tree depicted in A253563.
@@ -5867,6 +5873,10 @@ namespace A356373
 def P468021438360397605.Spec : Prop :=
   ∀ n, P468021438360397605.a n = A356373 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P468021438360397605.correct : P468021438360397605.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A356373] [A356373.P468021438360397605.f2, A356373.P468021438360397605.f1, A356373.P468021438360397605.a, A356373.P17307196192720375419.f2, A356373.P17307196192720375419.f1, A356373.P17307196192720375419.a] [A000984, A000984.P7946844122574426130.a, A001405, A001405.P5205018418992951678.a]
+
 end A356373
 
 /-! ## A356373.P3498239288690712321
@@ -5924,6 +5934,10 @@ namespace A356373
 /-- `∑[∏{e}[n+1, #+1]*A128014(2*(n+1))]` -/
 def P12992854571926426163.Spec : Prop :=
   ∀ n, P12992854571926426163.a n = A356373 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12992854571926426163.correct : P12992854571926426163.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A356373] [A356373.P12992854571926426163.f2, A356373.P12992854571926426163.f1, A356373.P12992854571926426163.a, A356373.P17307196192720375419.f2, A356373.P17307196192720375419.f1, A356373.P17307196192720375419.a] [A000984, A000984.P7946844122574426130.a, A128014, A128014.P14973855882904292349.a]
 
 end A356373
 

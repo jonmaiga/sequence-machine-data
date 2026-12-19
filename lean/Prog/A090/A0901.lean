@@ -40,7 +40,7 @@ import Seq.B000.C039
 import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
-import Seq.B000.C047
+import Seq.B000.C046
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
@@ -109,6 +109,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2450,6 +2451,10 @@ namespace A090129
 /-- `a(n-1)/(1-1/2)` -/
 def P10494902427749042685.Spec : Prop :=
   ∀ n, P10494902427749042685.a n = (A090129 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10494902427749042685.correct : P10494902427749042685.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A090129] [A090129.P10494902427749042685.a, A090129.P2495849977123060500.a] []
 
 end A090129
 

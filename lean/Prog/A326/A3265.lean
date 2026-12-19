@@ -100,6 +100,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -315,6 +316,10 @@ namespace A326501
 /-- `(n-2*n)^n+a(n-1)` -/
 def P2983707269744513224.Spec : Prop :=
   ∀ n, P2983707269744513224.a n = A326501 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2983707269744513224.correct : P2983707269744513224.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A326501] [A326501.P2983707269744513224.a, A326501.P9573000067223464910.a] []
 
 end A326501
 

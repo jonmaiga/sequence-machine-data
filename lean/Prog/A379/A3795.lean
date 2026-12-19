@@ -24,6 +24,7 @@ import Seq.B000.C033
 import Seq.B000.C040
 import Seq.B000.C045
 import Seq.B000.C047
+import Seq.B000.C050
 import Seq.B000.C051
 import Seq.B001.C000
 import Seq.B001.C001
@@ -90,6 +91,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2448,7 +2450,7 @@ end A379525.P1685666045583793015
 
 The programs for A379530, the canonical program `A379530.P17922024253956413813` is in `Seq.B000.C051`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A379530 has offset 0).
 
-The definition of A379530 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A379530 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `(A135318(3*n)+A135318(3*n+1)+A135318(3*n+2))/3` (program `A379530.P3758275360689881889`, by `A379530.P3758275360689881889.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A379530.P17922024253956413813
@@ -2492,6 +2494,10 @@ namespace A379530
 /-- `(A135318(3*n)+A135318(3*n+1)+A135318(3*n+2))/3` -/
 def P3758275360689881889.Spec : Prop :=
   ∀ n, P3758275360689881889.a n = (A379530 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P3758275360689881889.correct : P3758275360689881889.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A379530] [A379530.P3758275360689881889.a, A379530.P17922024253956413813.a] [A135318, A135318.P10650517794508722738.a]
 
 end A379530
 

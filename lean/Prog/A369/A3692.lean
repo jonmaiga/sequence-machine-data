@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -24,7 +25,6 @@ import Seq.B000.C027
 import Seq.B000.C029
 import Seq.B000.C030
 import Seq.B000.C031
-import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
 import Seq.B000.C037
@@ -102,6 +102,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A369200: Number of unlabeled loop-graphs covering n vertices such that it is possible to choose a different vertex from each edge (choosable).
@@ -475,6 +480,10 @@ namespace A369209
 /-- `eq[3, A071188(n+1)]+1` -/
 def P17300555589148136593.Spec : Prop :=
   ∀ n, (P17300555589148136593.a n : ℤ) = A369209 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17300555589148136593.correct : P17300555589148136593.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A369209] [A369209.P17300555589148136593.f1, A369209.P17300555589148136593.f2, A369209.P17300555589148136593.a, A369209.P4800567984806134755.f1, A369209.P4800567984806134755.f2, A369209.P4800567984806134755.a] []
 
 end A369209
 

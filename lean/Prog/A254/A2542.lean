@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -65,6 +66,11 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A254200: Number of length n 1..(4+2) arrays with no leading or trailing partial sum equal to a prime.
@@ -3243,6 +3249,10 @@ namespace A254282
 /-- `3^n*A097188(n)` -/
 def P7753563603529702361.Spec : Prop :=
   ∀ n, P7753563603529702361.a n = A254282 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7753563603529702361.correct : P7753563603529702361.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A254282] [A254282.P7753563603529702361.a, A254282.P10242504731374827750.a] []
 
 end A254282
 

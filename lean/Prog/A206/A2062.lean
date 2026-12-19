@@ -96,6 +96,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4941,6 +4942,10 @@ namespace A206268
 def P18203871253220733438.Spec : Prop :=
   ∀ n, P18203871253220733438.a n = A206268 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P18203871253220733438.correct : P18203871253220733438.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A206268] [A206268.P18203871253220733438.a, A206268.P13186779691378850607.a] [A000045, A000045.P11838749114346432762.a, A001629, A001629.P5625967319348901745.a, A094588, A094588.P7499974636102139960.a]
+
 end A206268
 
 /-! ## A206268.P12466747870194173045
@@ -5099,6 +5104,10 @@ namespace A206268
 def P5173963620412218019.Spec : Prop :=
   ∀ n, P5173963620412218019.a n = A206268 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5173963620412218019.correct : P5173963620412218019.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A206268] [A206268.P5173963620412218019.a, A206268.P13186779691378850607.a] [A007502, A007502.P10849111920373228728.a, A023610, A023610.P5614618559082529944.a, A000045, A000045.P11838749114346432762.a, A001629, A001629.P5625967319348901745.a]
+
 end A206268
 
 /-! ## A206268.P13461485417216069143
@@ -5121,6 +5130,10 @@ namespace A206268
 /-- `2*A007502(n+1)-A023610(n)` -/
 def P13461485417216069143.Spec : Prop :=
   ∀ n, P13461485417216069143.a n = A206268 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13461485417216069143.correct : P13461485417216069143.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A206268] [A206268.P13461485417216069143.a, A206268.P13186779691378850607.a] [A007502, A007502.P10849111920373228728.a, A023610, A023610.P5614618559082529944.a, A000045, A000045.P11838749114346432762.a, A001629, A001629.P5625967319348901745.a]
 
 end A206268
 

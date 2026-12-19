@@ -26,6 +26,7 @@ import Seq.B000.C029
 import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -94,6 +95,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -406,6 +408,10 @@ namespace A391105
 def P5163172567567648868.Spec : Prop :=
   ∀ n, P5163172567567648868.a n = A391105 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5163172567567648868.correct : P5163172567567648868.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A391105] [A391105.P5163172567567648868.a, A391105.P9636538939398143610.a] []
+
 end A391105
 
 /-! ## A391105.P4035589622233310174
@@ -428,6 +434,10 @@ namespace A391105
 /-- `A005810(n)-A005809(n)` -/
 def P4035589622233310174.Spec : Prop :=
   ∀ n, P4035589622233310174.a n = A391105 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4035589622233310174.correct : P4035589622233310174.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A391105] [A391105.P4035589622233310174.a, A391105.P9636538939398143610.a] []
 
 end A391105
 
@@ -2990,6 +3000,10 @@ namespace A391163
 def P15989667924820170188.Spec : Prop :=
   ∀ n, P15989667924820170188.a n = A391163 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15989667924820170188.correct : P15989667924820170188.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A391163] [A391163.P15989667924820170188.a, A391163.P12705108012069157976.a] []
+
 end A391163
 
 /-! ## A391163.P8386738842172087823
@@ -3512,6 +3526,10 @@ namespace A391164
 /-- `10*floor(n/6)+n%6` -/
 def P8813967031200208778.Spec : Prop :=
   ∀ n, P8813967031200208778.a n = A391164 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8813967031200208778.correct : P8813967031200208778.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A391164] [A391164.P8813967031200208778.a, A391164.P14227226670676293853.a] []
 
 end A391164
 

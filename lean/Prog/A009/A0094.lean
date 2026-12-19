@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -65,6 +66,11 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.offset_window_closers
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A009402: Expansion of log(1+tanh(x)/exp(x)).
@@ -1758,6 +1764,10 @@ namespace A009445
 /-- `A000142(2*n+1)` -/
 def P16638199876387338566.Spec : Prop :=
   ∀ n, P16638199876387338566.a n = A009445 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16638199876387338566.correct : P16638199876387338566.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A009445] [A009445.P16638199876387338566.a, A009445.P11994269820952531267.a] []
 
 end A009445
 

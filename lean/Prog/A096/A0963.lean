@@ -106,6 +106,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7030,6 +7031,10 @@ namespace A096367
 def P4963517847617743005.Spec : Prop :=
   ∀ n, (P4963517847617743005.a n : ℤ) = A096367 (n + 3)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4963517847617743005.correct : P4963517847617743005.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A096367] [A096367.P4963517847617743005.f2, A096367.P4963517847617743005.f1, A096367.P4963517847617743005.a, A096367.P9143124297708682896.a] []
+
 end A096367
 
 /-! ## A096367.P844396136722273892
@@ -8295,6 +8300,10 @@ namespace A096376
 def P18399476830081695708.Spec : Prop :=
   ∀ n, P18399476830081695708.a n = A096376 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P18399476830081695708.correct : P18399476830081695708.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A096376] [A096376.P18399476830081695708.f1, A096376.P18399476830081695708.a, A096376.P11198902843790965061.a] []
+
 end A096376
 
 /-! ## A096376.P14904839711827108065
@@ -8320,6 +8329,10 @@ namespace A096376
 /-- `3-∑[a(n-1)-4]` -/
 def P14904839711827108065.Spec : Prop :=
   ∀ n, P14904839711827108065.a n = A096376 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14904839711827108065.correct : P14904839711827108065.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A096376] [A096376.P14904839711827108065.f1, A096376.P14904839711827108065.a, A096376.P11198902843790965061.a] []
 
 end A096376
 
@@ -9145,6 +9158,10 @@ namespace A096379
 /-- `A001043(n+1)-A215848(n+1)` -/
 def P13468247326116811229.Spec : Prop :=
   ∀ n, P13468247326116811229.a n = A096379 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13468247326116811229.correct : P13468247326116811229.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A096379] [A096379.P13468247326116811229.a, A096379.P509834506880397996.a] []
 
 end A096379
 

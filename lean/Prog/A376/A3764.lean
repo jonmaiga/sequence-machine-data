@@ -94,6 +94,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4412,6 +4413,10 @@ namespace A376478
 /-- `a(n-1)/sqrt(1/9)` -/
 def P252910289337048044.Spec : Prop :=
   ∀ n, P252910289337048044.a n = (A376478 (n + 1) : ℝ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P252910289337048044.correct : P252910289337048044.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A376478] [A376478.P252910289337048044.a, A376478.P15291021963690367141.a] []
 
 end A376478
 

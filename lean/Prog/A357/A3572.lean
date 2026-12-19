@@ -108,6 +108,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1304,7 +1306,7 @@ end A357214
 /-!
 # A357215: a(n) = number of nonempty subsets S of {1, 2, ..., n} that contain only primes.
 
-The programs for A357215, the canonical program `A357215.P13758064934684103236` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357215 has offset 1).
+The programs for A357215, the canonical program `A357215.P14554937266149918164` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A357215 has offset 1).
 
 The definition of A357215 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1312,15 +1314,27 @@ The definition of A357215 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A357215.P13758064934684103236
 
 `2^A000720(n+1)-1`
-
-The canonical program, it is in `Seq.B001.C014`.
 -/
+
+namespace A357215.P13758064934684103236
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (2 : ℚ) ^ (A000720 (n + 1) : ℤ) - 1
+
+end
+
+end A357215.P13758064934684103236
 
 namespace A357215
 
 /-- `2^A000720(n+1)-1` -/
 def P13758064934684103236.Spec : Prop :=
   ∀ n, P13758064934684103236.a n = (A357215 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13758064934684103236.correct : P13758064934684103236.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A357215] [A357215.P13758064934684103236.a, A357215.P14554937266149918164.f2, A357215.P14554937266149918164.f1, A357215.P14554937266149918164.a] []
 
 end A357215
 
@@ -1405,29 +1419,19 @@ end A357215
 /-! ## A357215.P14554937266149918164
 
 `2^∑[C(C(2, ∑{e}[n+1, #]), 2)]-1`
+
+The canonical program, it is in `Seq.B000.C048`.
 -/
-
-namespace A357215.P14554937266149918164
-noncomputable section
-
-def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n + 1
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  Nat.choose (Nat.choose 2 (∑ p ∈ Nat.primeFactors (f2 n), Nat.factorization (f2 n) p)) 2
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (2 ^ (∑ j ∈ Finset.range (n + 1), f1 j) : ℤ) - 1
-
-end
-
-end A357215.P14554937266149918164
 
 namespace A357215
 
 /-- `2^∑[C(C(2, ∑{e}[n+1, #]), 2)]-1` -/
 def P14554937266149918164.Spec : Prop :=
   ∀ n, P14554937266149918164.a n = A357215 (n + 1)
+
+theorem P14554937266149918164.correct : P14554937266149918164.Spec := by
+  intro n
+  simp only [A357215, Nat.add_sub_cancel]
 
 end A357215
 
@@ -6947,6 +6951,10 @@ namespace A357284
 def P15564744766095846731.Spec : Prop :=
   ∀ n, P15564744766095846731.a n = (A357284 n : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15564744766095846731.correct : P15564744766095846731.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A357284] [A357284.P15564744766095846731.a, A357284.P9369837845717331313.a] [A063757, A063757.P10025757676693359246.a, A100314, A100314.P9525572227045906692.a]
+
 end A357284
 
 /-! ## A357284.P11386579033401062967
@@ -6998,6 +7006,10 @@ namespace A357284
 /-- `(∑[A027556(n)]-A027556(n))/2` -/
 def P8098079926515170852.Spec : Prop :=
   ∀ n, P8098079926515170852.a n = (A357284 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8098079926515170852.correct : P8098079926515170852.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A357284] [A357284.P8098079926515170852.f1, A357284.P8098079926515170852.a, A357284.P9369837845717331313.a] [A027556, A027556.P13941062591336109548.a, A027383, A027383.P10469167402787846246.a]
 
 end A357284
 

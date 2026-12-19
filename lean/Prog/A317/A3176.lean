@@ -109,6 +109,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1097,6 +1098,10 @@ namespace A317614
 def P5245933002801415823.Spec : Prop :=
   ∀ n, P5245933002801415823.a n = (A317614 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P5245933002801415823.correct : P5245933002801415823.Spec := by
+  sequence_tactic Tactics.keepers_merged [A317614] [A317614.P5245933002801415823.a, A317614.P13895256107807707819.a] []
+
 end A317614
 
 /-! ## A317614.P9506423217379740648
@@ -1172,6 +1177,10 @@ namespace A317614
 def P6239685900387373045.Spec : Prop :=
   ∀ n, P6239685900387373045.a n = (A317614 (n + 1) : ℚ)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6239685900387373045.correct : P6239685900387373045.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A317614] [A317614.P6239685900387373045.a, A317614.P13895256107807707819.a] [A000578, A000578.P12162961755414704816.a, A193356, A193356.P18165301230396846274.a]
+
 end A317614
 
 /-! ## A317614.P1876518569744322202
@@ -1195,6 +1204,10 @@ namespace A317614
 def P1876518569744322202.Spec : Prop :=
   ∀ n, P1876518569744322202.a n = (A317614 (n + 1) : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1876518569744322202.correct : P1876518569744322202.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A317614] [A317614.P1876518569744322202.a, A317614.P13895256107807707819.a] [A006003, A006003.P11212673743670392388.a]
+
 end A317614
 
 /-! ## A317614.P6278138281678886450
@@ -1217,6 +1230,10 @@ namespace A317614
 /-- `1/2*(A000578(n+1)+(n+1)*A000035(n+1))` -/
 def P6278138281678886450.Spec : Prop :=
   ∀ n, P6278138281678886450.a n = (A317614 (n + 1) : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6278138281678886450.correct : P6278138281678886450.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A317614] [A317614.P6278138281678886450.a, A317614.P13895256107807707819.a] [A000035, A000035.P2023072528413494694.a, A000578, A000578.P12162961755414704816.a]
 
 end A317614
 
@@ -1331,6 +1348,10 @@ namespace A317614
 def P2000515041773013167.Spec : Prop :=
   ∀ n, (P2000515041773013167.a n : ℤ) = A317614 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P2000515041773013167.correct : P2000515041773013167.Spec := by
+  sequence_tactic Tactics.keepers_merged [A317614] [A317614.P2000515041773013167.f1, A317614.P2000515041773013167.a, A317614.P13895256107807707819.a] []
+
 end A317614
 
 /-! ## A317614.P334838552348836589
@@ -1412,6 +1433,10 @@ namespace A317614
 def P9025384082131477990.Spec : Prop :=
   ∀ n, (P9025384082131477990.a n : ℤ) = A317614 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P9025384082131477990.correct : P9025384082131477990.Spec := by
+  sequence_tactic Tactics.keepers_merged [A317614] [A317614.P9025384082131477990.f1, A317614.P9025384082131477990.a, A317614.P13895256107807707819.a] []
+
 end A317614
 
 /-! ## A317614.P694891806646320591
@@ -1490,6 +1515,10 @@ namespace A317614
 def P6042489222119469642.Spec : Prop :=
   ∀ n, P6042489222119469642.a n = A317614 (n + 1)
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P6042489222119469642.correct : P6042489222119469642.Spec := by
+  sequence_tactic Tactics.keepers_merged [A317614] [A317614.P6042489222119469642.f1, A317614.P6042489222119469642.a, A317614.P13895256107807707819.a] []
+
 end A317614
 
 /-! ## A317614.P11415300361835820012
@@ -1515,6 +1544,10 @@ namespace A317614
 /-- `2*∑[A186424(n)/2]` -/
 def P11415300361835820012.Spec : Prop :=
   ∀ n, P11415300361835820012.a n = (A317614 (n + 1) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11415300361835820012.correct : P11415300361835820012.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A317614] [A317614.P11415300361835820012.f1, A317614.P11415300361835820012.a, A317614.P13895256107807707819.a] [A186424, A186424.P2436616549515763155.a]
 
 end A317614
 

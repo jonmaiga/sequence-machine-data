@@ -114,6 +114,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3120,6 +3122,10 @@ namespace A256645
 def P5160843261639718713.Spec : Prop :=
   ∀ n, P5160843261639718713.a n = A256645 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P5160843261639718713.correct : P5160843261639718713.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A256645] [A256645.P5160843261639718713.a, A256645.P2769046030559513140.a] [A083127, A083127.P13350646007919024394.a, A203552, A203552.P4562677630354076209.a, A000125, A000125.P10762125132202112265.a]
+
 end A256645
 
 /-! ## A256645.P15036998589415714032
@@ -4213,6 +4219,10 @@ namespace A256647
 /-- `16*C(n+1, 3)+9*C(n+1, 3)+C(n+1, 2)` -/
 def P13728997684764636421.Spec : Prop :=
   ∀ n, (P13728997684764636421.a n : ℤ) = A256647 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13728997684764636421.correct : P13728997684764636421.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A256647] [A256647.P13728997684764636421.a, A256647.P12070274261931262003.a] []
 
 end A256647
 
@@ -10742,7 +10752,7 @@ end A256697.P3282592110666839836
 /-!
 # A256698: Numbers with positive triangular trace.
 
-The programs for A256698, the canonical program `A256698.P12976626229587669430` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256698 has offset 1).
+The programs for A256698, the canonical program `A256698.P12976626229587669430` is in `Seq.B002.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A256698 has offset 1).
 
 The definition of A256698 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 1000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10751,7 +10761,7 @@ The definition of A256698 is `conjectured`: the Lean definition is a formula tha
 
 `lt[-a(A057554(2*n)), 2]` with `a(0)=2`
 
-The canonical program, it is in `Seq.B002.C005`.
+The canonical program, it is in `Seq.B002.C006`.
 -/
 
 namespace A256698

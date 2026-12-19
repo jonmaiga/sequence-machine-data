@@ -111,6 +111,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -362,6 +364,10 @@ namespace A002001
 def P7157581964683550832.Spec : Prop :=
   ∀ n, P7157581964683550832.a n = (A002001 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7157581964683550832.correct : P7157581964683550832.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A002001] [A002001.P7157581964683550832.a, A002001.P8458891770848107712.a] []
+
 end A002001
 
 /-! ## A002001.P2949297040434690323
@@ -430,6 +436,10 @@ namespace A002001
 /-- `a(n-1)+a(n-1)/(1-2/3)` -/
 def P7891340872434571038.Spec : Prop :=
   ∀ n, P7891340872434571038.a n = (A002001 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7891340872434571038.correct : P7891340872434571038.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A002001] [A002001.P7891340872434571038.a, A002001.P8458891770848107712.a] []
 
 end A002001
 
@@ -10903,6 +10913,10 @@ namespace A002062
 /-- `ogf((2x-3x^2)/(1-3x+2x^2+x^3-x^4))` -/
 def P3205205086896712725.Spec : Prop :=
   ∀ n, P3205205086896712725.a n = A002062 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3205205086896712725.correct : P3205205086896712725.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A002062] [A002062.P3205205086896712725.a, A002062.P4072436808255348786.a] [A000045, A000045.P11838749114346432762.a]
 
 end A002062
 

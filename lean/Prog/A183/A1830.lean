@@ -97,6 +97,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8498,6 +8499,10 @@ namespace A183066
 def P171451669963354540.Spec : Prop :=
   ∀ n, (P171451669963354540.a n : ℤ) = A183066 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P171451669963354540.correct : P171451669963354540.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A183066] [A183066.P171451669963354540.f1, A183066.P171451669963354540.a, A183066.P11164690286361550918.a] []
+
 end A183066
 
 /-! ## A183066.P6774580810048312408
@@ -8576,6 +8581,10 @@ namespace A183066
 def P10779482916538929714.Spec : Prop :=
   ∀ n, (P10779482916538929714.a n : ℤ) = A183066 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10779482916538929714.correct : P10779482916538929714.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A183066] [A183066.P10779482916538929714.f2, A183066.P10779482916538929714.f1, A183066.P10779482916538929714.a, A183066.P11164690286361550918.a] []
+
 end A183066
 
 /-! ## A183066.P2142014007480368691
@@ -8631,6 +8640,10 @@ namespace A183066
 /-- `∑[2+a(n-1)]²+n` -/
 def P10278752980327180959.Spec : Prop :=
   ∀ n, (P10278752980327180959.a n : ℤ) = A183066 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10278752980327180959.correct : P10278752980327180959.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A183066] [A183066.P10278752980327180959.f1, A183066.P10278752980327180959.a, A183066.P11164690286361550918.a] []
 
 end A183066
 
@@ -14272,6 +14285,10 @@ namespace A183099
 /-- `∑{d}[1+n, #*A112526(#)]-1` -/
 def P7531124471441253029.Spec : Prop :=
   ∀ n, P7531124471441253029.a n = A183099 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7531124471441253029.correct : P7531124471441253029.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A183099] [A183099.P7531124471441253029.f1, A183099.P7531124471441253029.a, A183099.P16071666692602553090.a] []
 
 end A183099
 

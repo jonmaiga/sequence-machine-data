@@ -111,6 +111,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4055,6 +4057,10 @@ namespace A097321
 def P5257891230570469280.Spec : Prop :=
   ∀ n, P5257891230570469280.a n = (A097321 (n + 1) : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5257891230570469280.correct : P5257891230570469280.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A097321] [A097321.P5257891230570469280.a, A097321.P10266349774017394715.a] [A000079, A000079.P10855139691139572931.a, A157024, A157024.P12843961399667435019.a]
+
 end A097321
 
 /-!
@@ -4353,6 +4359,10 @@ namespace A097326
 /-- `A377565(1+n)/(n+1)-1` -/
 def P7532466318053759673.Spec : Prop :=
   ∀ n, P7532466318053759673.a n = (A097326 (n + 1) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7532466318053759673.correct : P7532466318053759673.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A097326] [A097326.P7532466318053759673.a, A097326.P10021405022841991495.a] [A055642, A055642.P2478179801723442865.a, A377565, A377565.P6887549586258778470.a, A097327, A097327.P3677544989114888276.a, A196563, A196563.P12192156625480906411.a, A196564, A196564.P8945567313368503187.a]
 
 end A097326
 
@@ -12289,6 +12299,10 @@ namespace A097380
 /-- `eq[1, A001222(A007948(n+1)+1)]+1` -/
 def P1966722321784035912.Spec : Prop :=
   ∀ n, (P1966722321784035912.a n : ℤ) = A097380 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1966722321784035912.correct : P1966722321784035912.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A097380] [A097380.P1966722321784035912.f1, A097380.P1966722321784035912.f2, A097380.P1966722321784035912.a, A097380.P15856719573966793796.f1, A097380.P15856719573966793796.f2, A097380.P15856719573966793796.a] []
 
 end A097380
 

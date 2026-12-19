@@ -93,6 +93,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6789,6 +6791,10 @@ namespace A294790
 def P10608534946034635733.Spec : Prop :=
   ∀ n, P10608534946034635733.a n = A294790 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10608534946034635733.correct : P10608534946034635733.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A294790] [A294790.P10608534946034635733.f1, A294790.P10608534946034635733.a, A294790.P1762533073326159722.a] [A014138, A014138.P8012092781455815566.a, A014140, A014140.P3701611324340069420.f1, A014140.P3701611324340069420.a, A014137, A014137.P1978746088953100721.a]
+
 end A294790
 
 /-! ## A294790.P3771744412579122605
@@ -6814,6 +6820,10 @@ namespace A294790
 /-- `∑[A014137(n)]-n` -/
 def P3771744412579122605.Spec : Prop :=
   ∀ n, P3771744412579122605.a n = A294790 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3771744412579122605.correct : P3771744412579122605.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A294790] [A294790.P3771744412579122605.f1, A294790.P3771744412579122605.a, A294790.P1762533073326159722.a] []
 
 end A294790
 
@@ -6869,6 +6879,10 @@ namespace A294790
 /-- `∑[1-A106271(n)]+1` -/
 def P4664417253221326787.Spec : Prop :=
   ∀ n, P4664417253221326787.a n = A294790 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P4664417253221326787.correct : P4664417253221326787.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A294790] [A294790.P4664417253221326787.f1, A294790.P4664417253221326787.a, A294790.P1762533073326159722.a] [A014140, A014140.P3701611324340069420.f1, A014140.P3701611324340069420.a, A106271, A106271.P8734074727395476678.a, A014137, A014137.P1978746088953100721.a, A014138, A014138.P8012092781455815566.a]
 
 end A294790
 

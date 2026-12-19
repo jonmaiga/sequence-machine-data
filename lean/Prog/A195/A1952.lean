@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -68,6 +69,11 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A195203: E.g.f.: Sum_{n>=0} x*(n + x)^(n-1) * x^n/n!.
@@ -572,6 +578,10 @@ namespace A195212
 /-- `lt[A300518(n+1), A006530(n+1)]+1` -/
 def P10939590374247192536.Spec : Prop :=
   ∀ n, (P10939590374247192536.a n : ℤ) = A195212 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10939590374247192536.correct : P10939590374247192536.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A195212] [A195212.P10939590374247192536.f1, A195212.P10939590374247192536.f2, A195212.P10939590374247192536.a, A195212.P2346357563342899304.f1, A195212.P2346357563342899304.f2, A195212.P2346357563342899304.a] []
 
 end A195212
 

@@ -102,6 +102,7 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1424,6 +1425,10 @@ namespace A302612
 /-- `ogf((1-4x+9x^2-6x^3+10x^4)/(1-6x+15x^2-20x^3+15x^4-6x^5+x^6))` -/
 def P15079608878118573367.Spec : Prop :=
   ∀ n, P15079608878118573367.a n = A302612 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15079608878118573367.correct : P15079608878118573367.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A302612] [A302612.P15079608878118573367.a, A302612.P84146940592871108.a] [A000125, A000125.P10762125132202112265.a, A008911, A008911.P13273812959186450040.a, A152947, A152947.P16367813442806996368.a]
 
 end A302612
 

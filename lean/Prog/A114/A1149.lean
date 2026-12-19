@@ -85,7 +85,9 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3789,6 +3791,10 @@ namespace A114958
 def P4000115530358620953.Spec : Prop :=
   ∀ n, P4000115530358620953.a n = A114958 n
 
+/-- Found by the tactic `keepers_merged`. -/
+theorem P4000115530358620953.correct : P4000115530358620953.Spec := by
+  sequence_tactic Tactics.keepers_merged [A114958] [A114958.P4000115530358620953.f1, A114958.P4000115530358620953.a, A114958.P4345820901304095841.a] []
+
 end A114958
 
 /-! ## A114958.P502089656050178542
@@ -3814,6 +3820,10 @@ namespace A114958
 /-- `∑[2*a(n-1)+5]` -/
 def P502089656050178542.Spec : Prop :=
   ∀ n, (P502089656050178542.a n : ℤ) = A114958 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P502089656050178542.correct : P502089656050178542.Spec := by
+  sequence_tactic Tactics.keepers_merged [A114958] [A114958.P502089656050178542.f1, A114958.P502089656050178542.a, A114958.P4345820901304095841.a] []
 
 end A114958
 
@@ -3843,6 +3853,10 @@ namespace A114958
 /-- `∑[∑[2*a(n-1)]]` -/
 def P15588523567889198306.Spec : Prop :=
   ∀ n, (P15588523567889198306.a n : ℤ) = A114958 n
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P15588523567889198306.correct : P15588523567889198306.Spec := by
+  sequence_tactic Tactics.keepers_merged [A114958] [A114958.P15588523567889198306.f2, A114958.P15588523567889198306.f1, A114958.P15588523567889198306.a, A114958.P4345820901304095841.a] []
 
 end A114958
 
@@ -3911,6 +3925,10 @@ namespace A114958
 def P15910437755756010059.Spec : Prop :=
   ∀ n, (P15910437755756010059.a n : ℤ) = A114958 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15910437755756010059.correct : P15910437755756010059.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A114958] [A114958.P15910437755756010059.f1, A114958.P15910437755756010059.a, A114958.P4345820901304095841.a] []
+
 end A114958
 
 /-! ## A114958.P5939335164724209364
@@ -3940,6 +3958,10 @@ namespace A114958
 def P5939335164724209364.Spec : Prop :=
   ∀ n, P5939335164724209364.a n = A114958 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5939335164724209364.correct : P5939335164724209364.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A114958] [A114958.P5939335164724209364.f2, A114958.P5939335164724209364.f1, A114958.P5939335164724209364.a, A114958.P4345820901304095841.a] [A132477, A132477.P11905172552266908438.a]
+
 end A114958
 
 /-! ## A114958.P5027163805845305220
@@ -3965,6 +3987,10 @@ namespace A114958
 /-- `∑[2*A068156(n)+1]` -/
 def P5027163805845305220.Spec : Prop :=
   ∀ n, P5027163805845305220.a n = A114958 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5027163805845305220.correct : P5027163805845305220.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A114958] [A114958.P5027163805845305220.f1, A114958.P5027163805845305220.a, A114958.P4345820901304095841.a] [A068156, A068156.P1770333181684600762.a]
 
 end A114958
 
@@ -3992,6 +4018,10 @@ namespace A114958
 def P6536668342757414241.Spec : Prop :=
   ∀ n, P6536668342757414241.a n = A114958 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P6536668342757414241.correct : P6536668342757414241.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A114958] [A114958.P6536668342757414241.f1, A114958.P6536668342757414241.a, A114958.P4345820901304095841.a] [A147758, A147758.P9405173105501044808.a]
+
 end A114958
 
 /-! ## A114958.P13293917440303561778
@@ -4014,6 +4044,10 @@ namespace A114958
 /-- `(A321257(n+2)-n)/2` -/
 def P13293917440303561778.Spec : Prop :=
   ∀ n, P13293917440303561778.a n = (A114958 n : ℚ)
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P13293917440303561778.correct : P13293917440303561778.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A114958] [A114958.P13293917440303561778.a, A114958.P4345820901304095841.a] [A321257, A321257.P9359642871969296086.a]
 
 end A114958
 

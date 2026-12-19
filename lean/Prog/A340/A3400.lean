@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -103,6 +104,12 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A340002: Random walk in R^3: Numerators of the expected distance after n steps.
@@ -5083,6 +5090,10 @@ namespace A340070
 def P9233083420741731212.Spec : Prop :=
   ∀ n, (P9233083420741731212.a n : ℤ) = A340070 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9233083420741731212.correct : P9233083420741731212.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A340070] [A340070.P9233083420741731212.a, A340070.P6497847320767913254.a] [A003415, A003415.P13310047267010681054.f1, A003415.P13310047267010681054.a, A069359, A069359.P17776763206282082862.f1, A069359.P17776763206282082862.a, A329039, A329039.P4210899274647080376.a, A349394, A349394.P210516795435731064.a, A003557, A003557.P6364735403900941810.a, A069513, A069513.P8111133275882580857.f1, A069513.P8111133275882580857.a, A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a]
+
 end A340070
 
 /-! ## A340070.P9886036474916302496
@@ -5292,6 +5303,10 @@ namespace A340071
 /-- `gcd(A253885(n), A003972(n+1))` -/
 def P14391809678338825772.Spec : Prop :=
   ∀ n, (P14391809678338825772.a n : ℤ) = A340071 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14391809678338825772.correct : P14391809678338825772.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A340071] [A340071.P14391809678338825772.a, A340071.P3662903536855616101.a] []
 
 end A340071
 
@@ -6812,6 +6827,10 @@ namespace A340076
 /-- `eq[1, A000265(A340072(n+1))]+1` -/
 def P11550330060285890567.Spec : Prop :=
   ∀ n, (P11550330060285890567.a n : ℤ) = A340076 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11550330060285890567.correct : P11550330060285890567.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A340076] [A340076.P11550330060285890567.f1, A340076.P11550330060285890567.f2, A340076.P11550330060285890567.a, A340076.P9543000628144570733.f1, A340076.P9543000628144570733.f2, A340076.P9543000628144570733.a] []
 
 end A340076
 

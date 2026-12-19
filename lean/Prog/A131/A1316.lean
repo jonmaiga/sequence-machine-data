@@ -7,6 +7,7 @@ import Seq.B000.C003
 import Seq.B000.C004
 import Seq.B000.C005
 import Seq.B000.C006
+import Seq.B000.C007
 import Seq.B000.C008
 import Seq.B000.C009
 import Seq.B000.C010
@@ -99,6 +100,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6140,6 +6142,10 @@ namespace A131667
 def P6868494407137567475.Spec : Prop :=
   ∀ n, P6868494407137567475.a n = A131667 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6868494407137567475.correct : P6868494407137567475.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A131667] [A131667.P6868494407137567475.a, A131667.P5259089846966307489.a] [A049347, A049347.P9996747395155426839.a, A133310, A133310.P8393006786652813398.a]
+
 end A131667
 
 /-! ## A131667.P4850194060997638992
@@ -6243,6 +6249,10 @@ namespace A131667
 def P12508723494769874051.Spec : Prop :=
   ∀ n, P12508723494769874051.a n = A131667 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12508723494769874051.correct : P12508723494769874051.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A131667] [A131667.P12508723494769874051.a, A131667.P5259089846966307489.a] [A049347, A049347.P9996747395155426839.a, A133310, A133310.P8393006786652813398.a]
+
 end A131667
 
 /-! ## A131667.P8079839257619364511
@@ -6340,6 +6350,10 @@ namespace A131667
 /-- `(A168052(n)+A010892(n+1))*A010892(n)` -/
 def P8161264720222042500.Spec : Prop :=
   ∀ n, P8161264720222042500.a n = A131667 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8161264720222042500.correct : P8161264720222042500.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A131667] [A131667.P8161264720222042500.a, A131667.P5259089846966307489.a] [A010892, A010892.P4802983290749115514.a, A168052, A168052.P9000130433015783071.a]
 
 end A131667
 

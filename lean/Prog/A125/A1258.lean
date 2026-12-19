@@ -18,7 +18,6 @@ import Seq.B000.C014
 import Seq.B000.C015
 import Seq.B000.C016
 import Seq.B000.C017
-import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -109,6 +108,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4500,6 +4500,10 @@ namespace A125833
 def P15348301484884440306.Spec : Prop :=
   ∀ n, P15348301484884440306.a n = (A125833 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15348301484884440306.correct : P15348301484884440306.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A125833] [A125833.P15348301484884440306.a, A125833.P5165128951543181077.a] []
+
 end A125833
 
 /-! ## A125833.P12266497887100492260
@@ -4522,6 +4526,10 @@ namespace A125833
 /-- `3-a(n-1)/(4/5-1)` -/
 def P12266497887100492260.Spec : Prop :=
   ∀ n, P12266497887100492260.a n = (A125833 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12266497887100492260.correct : P12266497887100492260.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A125833] [A125833.P12266497887100492260.a, A125833.P5165128951543181077.a] []
 
 end A125833
 
@@ -5075,6 +5083,10 @@ namespace A125835
 def P3416401725951208448.Spec : Prop :=
   ∀ n, P3416401725951208448.a n = (A125835 (n + 1) : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3416401725951208448.correct : P3416401725951208448.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A125835] [A125835.P3416401725951208448.a, A125835.P13197180327948184207.a] []
+
 end A125835
 
 /-! ## A125835.P12463708104193939609
@@ -5100,6 +5112,10 @@ namespace A125835
 /-- `∑[a(n-1)/(1/2)^3]` -/
 def P12463708104193939609.Spec : Prop :=
   ∀ n, P12463708104193939609.a n = (A125835 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12463708104193939609.correct : P12463708104193939609.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A125835] [A125835.P12463708104193939609.f1, A125835.P12463708104193939609.a, A125835.P13197180327948184207.a] []
 
 end A125835
 
@@ -5630,6 +5646,10 @@ namespace A125836
 def P494088694476149871.Spec : Prop :=
   ∀ n, P494088694476149871.a n = (A125836 (n + 1) : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P494088694476149871.correct : P494088694476149871.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A125836] [A125836.P494088694476149871.a, A125836.P7188134516282615299.a] []
+
 end A125836
 
 /-! ## A125836.P10644855872610371629
@@ -5655,6 +5675,10 @@ namespace A125836
 /-- `∑[a(n-1)/(1/2)^3]` -/
 def P10644855872610371629.Spec : Prop :=
   ∀ n, P10644855872610371629.a n = (A125836 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10644855872610371629.correct : P10644855872610371629.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A125836] [A125836.P10644855872610371629.f1, A125836.P10644855872610371629.a, A125836.P7188134516282615299.a] []
 
 end A125836
 
@@ -7984,6 +8008,10 @@ namespace A125857
 def P5846028464280137901.Spec : Prop :=
   ∀ n, P5846028464280137901.a n = (A125857 (n + 1) : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5846028464280137901.correct : P5846028464280137901.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A125857] [A125857.P5846028464280137901.a, A125857.P5662200129780675894.a] []
+
 end A125857
 
 /-! ## A125857.P15333877857214776352
@@ -8009,6 +8037,10 @@ namespace A125857
 /-- `∑[a(n-1)/(1/3)²]` -/
 def P15333877857214776352.Spec : Prop :=
   ∀ n, P15333877857214776352.a n = (A125857 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15333877857214776352.correct : P15333877857214776352.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A125857] [A125857.P15333877857214776352.f1, A125857.P15333877857214776352.a, A125857.P5662200129780675894.a] []
 
 end A125857
 

@@ -20,7 +20,7 @@ import Seq.B000.C016
 import Seq.B000.C018
 import Seq.B000.C019
 import Seq.B000.C021
-import Seq.B000.C023
+import Seq.B000.C022
 import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
@@ -108,6 +108,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8398,6 +8399,10 @@ namespace A066066
 def P11585399840041140735.Spec : Prop :=
   ∀ n, P11585399840041140735.a n = A066066 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11585399840041140735.correct : P11585399840041140735.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A066066] [A066066.P11585399840041140735.a, A066066.P16664765326660587690.a] []
+
 end A066066
 
 /-! ## A066066.P9562633167898005803
@@ -11830,6 +11835,10 @@ namespace A066075
 def P11780240962003255363.Spec : Prop :=
   ∀ n, P11780240962003255363.a n = A066075 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11780240962003255363.correct : P11780240962003255363.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A066075] [A066075.P11780240962003255363.a, A066075.P4707012747119274055.a] []
+
 end A066075
 
 /-!
@@ -12459,6 +12468,10 @@ namespace A066077
 def P18317516354374727607.Spec : Prop :=
   ∀ n, P18317516354374727607.a n = A066077 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P18317516354374727607.correct : P18317516354374727607.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A066077] [A066077.P18317516354374727607.a, A066077.P17456819099526645903.a] []
+
 end A066077
 
 /-! ## A066077.P5413694165425590608
@@ -12898,7 +12911,7 @@ end A066083.P9169482494080609123
 /-!
 # A066084: a(n) = (n!)^2 + n! + n.
 
-The programs for A066084, the canonical program `A066084.P5628382183890451674` is in `Seq.B000.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A066084 has offset 0).
+The programs for A066084, the canonical program `A066084.P5628382183890451674` is in `Seq.B000.C012`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A066084 has offset 0).
 
 The definition of A066084 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `n!²+n!+n` (program `A066084.P5628382183890451674`, by `A066084.P5628382183890451674.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -12907,7 +12920,7 @@ The definition of A066084 is `verified`: the Lean definition is proven equivalen
 
 `n!²+n!+n`
 
-The canonical program, it is in `Seq.B000.C013`.
+The canonical program, it is in `Seq.B000.C012`.
 -/
 
 namespace A066084
@@ -13704,6 +13717,10 @@ namespace A066087
 /-- `A009223(n+1)-A009223(∏{p}[n+1, #])` -/
 def P12847137148842900361.Spec : Prop :=
   ∀ n, P12847137148842900361.a n = A066087 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12847137148842900361.correct : P12847137148842900361.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A066087] [A066087.P12847137148842900361.f1, A066087.P12847137148842900361.a, A066087.P10137650563605415100.a] []
 
 end A066087
 

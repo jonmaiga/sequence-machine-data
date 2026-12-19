@@ -104,6 +104,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4788,6 +4789,10 @@ namespace A310518
 def P2607599351839401854.Spec : Prop :=
   ∀ n, P2607599351839401854.a n = A310518 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2607599351839401854.correct : P2607599351839401854.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A310518] [A310518.P2607599351839401854.a, A310518.P403618271380181412.a] [A008458, A008458.P7339383310184415644.a, A310532, A310532.P6123267401589675845.a]
+
 end A310518
 
 /-! ## A310518.P8753323941169023566
@@ -5039,6 +5044,10 @@ namespace A310518
 /-- `A315610(n)-2*A244895(n)` -/
 def P7123125747105190347.Spec : Prop :=
   ∀ n, P7123125747105190347.a n = A310518 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7123125747105190347.correct : P7123125747105190347.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A310518] [A310518.P7123125747105190347.a, A310518.P403618271380181412.a] [A244895, A244895.P3287071687313047282.a, A315610, A315610.P15546644345769821061.a, A277618, A277618.P14141087191266251503.a, A311807, A311807.P4282728810707661845.f1, A311807.P4282728810707661845.a]
 
 end A310518
 
@@ -6902,6 +6911,10 @@ namespace A310525
 /-- `A008574(n)+∑[2*A131735(n)]` -/
 def P10730592510841756602.Spec : Prop :=
   ∀ n, P10730592510841756602.a n = A310525 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10730592510841756602.correct : P10730592510841756602.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A310525] [A310525.P10730592510841756602.f1, A310525.P10730592510841756602.a, A310525.P5831325578290002764.a] [A008574, A008574.P1300280032690682112.a, A128834, A128834.P4430347604004376390.a, A131735, A131735.P13276000273231792299.a, A219529, A219529.P17213401734047467764.a]
 
 end A310525
 

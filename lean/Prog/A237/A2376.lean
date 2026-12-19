@@ -102,6 +102,7 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1609,6 +1610,10 @@ namespace A237617
 def P14368538807925967744.Spec : Prop :=
   ∀ n, (P14368538807925967744.a n : ℤ) = A237617 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14368538807925967744.correct : P14368538807925967744.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A237617] [A237617.P14368538807925967744.a, A237617.P289807805480380528.a] []
+
 end A237617
 
 /-! ## A237617.P18255773055563593604
@@ -2096,6 +2101,10 @@ namespace A237618
 def P10595410983402744992.Spec : Prop :=
   ∀ n, (P10595410983402744992.a n : ℤ) = A237618 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10595410983402744992.correct : P10595410983402744992.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A237618] [A237618.P10595410983402744992.f1, A237618.P10595410983402744992.a, A237618.P15585457411350196774.a] []
+
 end A237618
 
 /-! ## A237618.P5549981348756315505
@@ -2125,6 +2134,10 @@ namespace A237618
 def P5549981348756315505.Spec : Prop :=
   ∀ n, (P5549981348756315505.a n : ℤ) = A237618 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5549981348756315505.correct : P5549981348756315505.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A237618] [A237618.P5549981348756315505.f2, A237618.P5549981348756315505.f1, A237618.P5549981348756315505.a, A237618.P15585457411350196774.a] []
+
 end A237618
 
 /-! ## A237618.P6956355164567235607
@@ -2153,6 +2166,10 @@ namespace A237618
 /-- `∑[n*(11*n-10)]-∑[3*C(n, 2)]` -/
 def P6956355164567235607.Spec : Prop :=
   ∀ n, P6956355164567235607.a n = A237618 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6956355164567235607.correct : P6956355164567235607.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A237618] [A237618.P6956355164567235607.f1, A237618.P6956355164567235607.f2, A237618.P6956355164567235607.a, A237618.P15585457411350196774.a] []
 
 end A237618
 

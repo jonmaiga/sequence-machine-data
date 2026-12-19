@@ -107,6 +107,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8463,6 +8465,10 @@ namespace A213749
 def P15036579846370407289.Spec : Prop :=
   ∀ n, P15036579846370407289.a n = A213749 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15036579846370407289.correct : P15036579846370407289.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213749] [A213749.P15036579846370407289.f2, A213749.P15036579846370407289.f1, A213749.P15036579846370407289.a, A213749.P6238143543725308238.a] [A000337, A000337.P10298485350018343423.a, A055580, A055580.P7902495367089633892.a]
+
 end A213749
 
 /-! ## A213749.P9317268772018359414
@@ -9042,7 +9048,7 @@ end A213750
 /-!
 # A213751: Rectangular array: (row n) = b**c, where b(h) = 2*h-1, c(h) = n-1+h, n>=1, h>=1, and ** = convolution.
 
-The programs for A213751, the canonical program `A213751.P16813503874429268793` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213751 has offset 1).
+The programs for A213751, the canonical program `A213751.P16813503874429268793` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213751 has offset 1).
 
 The definition of A213751 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9051,7 +9057,7 @@ The definition of A213751 is `conjectured`: the Lean definition is a formula tha
 
 `A104634(1+n)+A062707(n)`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A213751
@@ -9961,7 +9967,7 @@ end A213752
 /-!
 # A213754: Principal diagonal of the convolution array A213753.
 
-The programs for A213754, the canonical program `A213754.P8480363023296275666` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213754 has offset 1).
+The programs for A213754, the canonical program `A213754.P8480363023296275666` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213754 has offset 1).
 
 The definition of A213754 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 165 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9970,7 +9976,7 @@ The definition of A213754 is `conjectured`: the Lean definition is a formula tha
 
 `Δ[A286778(n)-∑[n²]]`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A213754
@@ -10149,7 +10155,7 @@ end A213754
 /-!
 # A213755: Antidiagonal sums of the convolution array A213753.
 
-The programs for A213755, the canonical program `A213755.P14938991153294945988` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213755 has offset 1).
+The programs for A213755, the canonical program `A213755.P14938991153294945988` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213755 has offset 1).
 
 The definition of A213755 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 321 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10158,7 +10164,7 @@ The definition of A213755 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑[A288038(n+1)-2*(n+1)]]`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A213755
@@ -10374,7 +10380,7 @@ end A213756
 /-!
 # A213757: Principal diagonal of the convolution array A213756.
 
-The programs for A213757, the canonical program `A213757.P16311074821919734922` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213757 has offset 1).
+The programs for A213757, the canonical program `A213757.P16311074821919734922` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A213757 has offset 1).
 
 The definition of A213757 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 321 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -10383,7 +10389,7 @@ The definition of A213757 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∑[Δ[A128135(n+2)]-6]]`
 
-The canonical program, it is in `Seq.B001.C009`.
+The canonical program, it is in `Seq.B001.C010`.
 -/
 
 namespace A213757
@@ -10702,6 +10708,10 @@ namespace A213758
 /-- `A213764(n+1)+a(n-1)` -/
 def P12355529155431979570.Spec : Prop :=
   ∀ n, P12355529155431979570.a n = A213758 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12355529155431979570.correct : P12355529155431979570.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213758] [A213758.P12355529155431979570.a, A213758.P4241879048330554058.f3, A213758.P4241879048330554058.f2, A213758.P4241879048330554058.f1, A213758.P4241879048330554058.a] [A213764, A213764.P5320050557074539896.a]
 
 end A213758
 
@@ -13068,6 +13078,10 @@ namespace A213764
 def P5411966674455699928.Spec : Prop :=
   ∀ n, (P5411966674455699928.a n : ℤ) = A213764 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5411966674455699928.correct : P5411966674455699928.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A213764] [A213764.P5411966674455699928.f2, A213764.P5411966674455699928.f1, A213764.P5411966674455699928.a, A213764.P5320050557074539896.a] []
+
 end A213764
 
 /-! ## A213764.P1240191729785986176
@@ -13980,6 +13994,10 @@ namespace A213767
 def P6926856817851113877.Spec : Prop :=
   ∀ n, P6926856817851113877.a n = A213767 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6926856817851113877.correct : P6926856817851113877.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213767] [A213767.P6926856817851113877.f1, A213767.P6926856817851113877.a, A213767.P7252667460162350283.a] [A014286, A014286.P3857901398610574397.a]
+
 end A213767
 
 /-! ## A213767.P1827957098027292157
@@ -14187,6 +14205,10 @@ namespace A213769
 def P7400630825354303181.Spec : Prop :=
   ∀ n, P7400630825354303181.a n = A213769 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7400630825354303181.correct : P7400630825354303181.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213769] [A213769.P7400630825354303181.f1, A213769.P7400630825354303181.a, A213769.P7680823754271710707.a] [A024463, A024463.P15754896591968856994.a]
+
 end A213769
 
 /-! ## A213769.P6297280143223801973
@@ -14236,6 +14258,10 @@ namespace A213769
 def P9306702290255459317.Spec : Prop :=
   ∀ n, P9306702290255459317.a n = A213769 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9306702290255459317.correct : P9306702290255459317.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213769] [A213769.P9306702290255459317.f1, A213769.P9306702290255459317.a, A213769.P7680823754271710707.a] [A000032, A000032.P8352177345629330861.a, A168193, A168193.P10033512296613066054.a]
+
 end A213769
 
 /-! ## A213769.P11788632227758220126
@@ -14261,6 +14287,10 @@ namespace A213769
 /-- `∑[A000204(n+1)]+(n+1)*A168193(n)` -/
 def P11788632227758220126.Spec : Prop :=
   ∀ n, P11788632227758220126.a n = A213769 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11788632227758220126.correct : P11788632227758220126.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213769] [A213769.P11788632227758220126.f1, A213769.P11788632227758220126.a, A213769.P7680823754271710707.a] [A000204, A000204.P16665566879852712575.a, A168193, A168193.P10033512296613066054.a]
 
 end A213769
 
@@ -15851,6 +15881,10 @@ namespace A213772
 def P11182470843107501433.Spec : Prop :=
   ∀ n, (P11182470843107501433.a n : ℤ) = A213772 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11182470843107501433.correct : P11182470843107501433.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A213772] [A213772.P11182470843107501433.f1, A213772.P11182470843107501433.a, A213772.P5510246262199692766.a] []
+
 end A213772
 
 /-! ## A213772.P13442812302857857509
@@ -16541,6 +16575,10 @@ namespace A213775
 def P7459363796158394207.Spec : Prop :=
   ∀ n, P7459363796158394207.a n = A213775 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7459363796158394207.correct : P7459363796158394207.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213775] [A213775.P7459363796158394207.f1, A213775.P7459363796158394207.a, A213775.P4854575633129812363.a] [A024592, A024592.P6313459646404435553.a]
+
 end A213775
 
 /-! ## A213775.P17514521084165787899
@@ -16675,6 +16713,10 @@ namespace A213775
 /-- `Δ[(A008486(n)-(n+1))*A001891(n)]` -/
 def P12171517792837232086.Spec : Prop :=
   ∀ n, P12171517792837232086.a n = A213775 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12171517792837232086.correct : P12171517792837232086.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213775] [A213775.P12171517792837232086.f1, A213775.P12171517792837232086.a, A213775.P4854575633129812363.a] [A001891, A001891.P1203612219658713837.a, A008486, A008486.P11623131867527198563.a]
 
 end A213775
 
@@ -16971,6 +17013,10 @@ namespace A213776
 /-- `∑[A001891(n+1)+3*A001891(n)]` -/
 def P7205212238461677855.Spec : Prop :=
   ∀ n, P7205212238461677855.a n = A213776 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7205212238461677855.correct : P7205212238461677855.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213776] [A213776.P7205212238461677855.f1, A213776.P7205212238461677855.a, A213776.P14892860163344575269.a] [A001891, A001891.P1203612219658713837.a]
 
 end A213776
 
@@ -17386,6 +17432,10 @@ namespace A213779
 def P17877571570959434445.Spec : Prop :=
   ∀ n, P17877571570959434445.a n = A213779 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17877571570959434445.correct : P17877571570959434445.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213779] [A213779.P17877571570959434445.a, A213779.P11345008461808628448.a] [A000217, A000217.P10269402890581615239.a, A000330, A000330.P6574240937923917945.a, A211539, A211539.P10983255820154818639.a]
+
 end A213779
 
 /-! ## A213779.P14100782533670110764
@@ -17440,6 +17490,10 @@ namespace A213779
 /-- `A000330(n+1)+∑[A142150(n+1)]` -/
 def P14795175380455970681.Spec : Prop :=
   ∀ n, P14795175380455970681.a n = A213779 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14795175380455970681.correct : P14795175380455970681.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213779] [A213779.P14795175380455970681.f1, A213779.P14795175380455970681.a, A213779.P11345008461808628448.a] [A000330, A000330.P6574240937923917945.a, A142150, A142150.P17187063318547882225.a]
 
 end A213779
 
@@ -17560,6 +17614,10 @@ namespace A213779
 def P13157998585431213744.Spec : Prop :=
   ∀ n, P13157998585431213744.a n = A213779 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13157998585431213744.correct : P13157998585431213744.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213779] [A213779.P13157998585431213744.a, A213779.P11345008461808628448.a] [A000330, A000330.P6574240937923917945.a, A006918, A006918.P15968856841439663541.a, A053307, A053307.P14944530814893750879.a]
+
 end A213779
 
 /-! ## A213779.P6113789967977625441
@@ -17582,6 +17640,10 @@ namespace A213779
 /-- `A000217(n+1)+A051925(n+1)-A211539(n)` -/
 def P6113789967977625441.Spec : Prop :=
   ∀ n, P6113789967977625441.a n = A213779 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6113789967977625441.correct : P6113789967977625441.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213779] [A213779.P6113789967977625441.a, A213779.P11345008461808628448.a] [A000217, A000217.P10269402890581615239.a, A051925, A051925.P17489283095479781563.a, A211539, A211539.P10983255820154818639.a]
 
 end A213779
 
@@ -17606,6 +17668,10 @@ namespace A213779
 def P14853602631778238190.Spec : Prop :=
   ∀ n, P14853602631778238190.a n = A213779 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14853602631778238190.correct : P14853602631778238190.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213779] [A213779.P14853602631778238190.a, A213779.P11345008461808628448.a] [A002623, A002623.P17999444602388370272.a, A212959, A212959.P16860923990420999479.a, A212970, A212970.P11906647454538036735.a, A212578, A212578.P5774798573768265332.a]
+
 end A213779
 
 /-! ## A213779.P13087665565884381192
@@ -17628,6 +17694,10 @@ namespace A213779
 /-- `A000217(n+1)+A000330(n+1)-A001318(n+1)` -/
 def P13087665565884381192.Spec : Prop :=
   ∀ n, P13087665565884381192.a n = A213779 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13087665565884381192.correct : P13087665565884381192.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213779] [A213779.P13087665565884381192.a, A213779.P11345008461808628448.a] [A000217, A000217.P10269402890581615239.a, A000330, A000330.P6574240937923917945.a, A001318, A001318.P1703379608458692801.a]
 
 end A213779
 
@@ -18299,6 +18369,10 @@ namespace A213782
 def P14987192352474147612.Spec : Prop :=
   ∀ n, P14987192352474147612.a n = A213782 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14987192352474147612.correct : P14987192352474147612.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213782] [A213782.P14987192352474147612.f2, A213782.P14987192352474147612.f1, A213782.P14987192352474147612.a, A213782.P15259636012941365888.a] [A001318, A001318.P1703379608458692801.a, A103517, A103517.P5904106709824261984.a]
+
 end A213782
 
 /-! ## A213782.P12469054929345840110
@@ -18321,6 +18395,10 @@ namespace A213782
 /-- `A000330(n+1)+A001318(n)+A000217(n)` -/
 def P12469054929345840110.Spec : Prop :=
   ∀ n, P12469054929345840110.a n = A213782 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12469054929345840110.correct : P12469054929345840110.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213782] [A213782.P12469054929345840110.a, A213782.P15259636012941365888.a] [A000217, A000217.P10269402890581615239.a, A000330, A000330.P6574240937923917945.a, A001318, A001318.P1703379608458692801.a]
 
 end A213782
 
@@ -18371,6 +18449,10 @@ namespace A213782
 /-- `A005744(n+1)+n*A024206(n+2)` -/
 def P6315703025618392519.Spec : Prop :=
   ∀ n, P6315703025618392519.a n = A213782 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6315703025618392519.correct : P6315703025618392519.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A213782] [A213782.P6315703025618392519.a, A213782.P15259636012941365888.a] [A005744, A005744.P1809808301674466484.a, A024206, A024206.P13826433172157804129.a]
 
 end A213782
 
@@ -18864,6 +18946,10 @@ namespace A213786
 /-- `A099392(∑[A020985(n)])-A008619(n)` -/
 def P35682876864144937.Spec : Prop :=
   ∀ n, P35682876864144937.a n = A213786 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P35682876864144937.correct : P35682876864144937.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A213786] [A213786.P35682876864144937.f1, A213786.P35682876864144937.a, A213786.P3878037431570602295.a] []
 
 end A213786
 

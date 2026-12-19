@@ -53,6 +53,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1662,6 +1664,10 @@ namespace A251421
 def P16966038995257043871.Spec : Prop :=
   ∀ n, P16966038995257043871.a n = A251421 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P16966038995257043871.correct : P16966038995257043871.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A251421] [A251421.P16966038995257043871.a, A251421.P13053030303204829899.a] [A052957, A052957.P12415846010166955522.a, A113980, A113980.P13529792398552718209.f1, A113980.P13529792398552718209.a, A005418, A005418.P8346751238457652040.a, A052551, A052551.P12451787209951696191.a]
+
 end A251421
 
 /-! ## A251421.P10035404412823506666
@@ -1731,6 +1737,10 @@ namespace A251421
 def P11645380829228233945.Spec : Prop :=
   ∀ n, P11645380829228233945.a n = A251421 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11645380829228233945.correct : P11645380829228233945.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A251421] [A251421.P11645380829228233945.a, A251421.P13053030303204829899.a] [A000034, A000034.P10773112074177680709.a, A097110, A097110.P16654272147198244145.a]
+
 end A251421
 
 /-! ## A251421.P16837374987928874629
@@ -1776,6 +1786,10 @@ namespace A251421
 /-- `A090989(2*n+1)+A090989(2*n+1)/A152166(n+1)` -/
 def P6313419042077007530.Spec : Prop :=
   ∀ n, P6313419042077007530.a n = (A251421 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P6313419042077007530.correct : P6313419042077007530.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A251421] [A251421.P6313419042077007530.a, A251421.P13053030303204829899.a] [A090989, A090989.P6882462002057921049.a, A152166, A152166.P11103362206813854241.a]
 
 end A251421
 

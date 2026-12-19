@@ -108,6 +108,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -360,6 +362,10 @@ namespace A344503
 /-- `(1-A010872(n))*A051033(n)` -/
 def P8909372319718862480.Spec : Prop :=
   ∀ n, P8909372319718862480.a n = A344503 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8909372319718862480.correct : P8909372319718862480.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A344503] [A344503.P8909372319718862480.a, A344503.P18144269787827029836.a] []
 
 end A344503
 
@@ -6953,6 +6959,10 @@ namespace A344584
 def P17266336794574952074.Spec : Prop :=
   ∀ n, P17266336794574952074.a n = A344584 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17266336794574952074.correct : P17266336794574952074.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A344584] [A344584.P17266336794574952074.f1, A344584.P17266336794574952074.a, A344584.P9009511371490729863.a] [A001065, A001065.P4097147489331274860.a, A168036, A168036.P2098310487666722677.a, A319684, A319684.P16322355833614698581.f1, A319684.P16322355833614698581.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A003415, A003415.P13310047267010681054.f1, A003415.P13310047267010681054.a, A349394, A349394.P210516795435731064.a, A003557, A003557.P6364735403900941810.a, A069513, A069513.P8111133275882580857.f1, A069513.P8111133275882580857.a]
+
 end A344584
 
 /-! ## A344584.P8032005316672114488
@@ -7748,6 +7758,10 @@ namespace A344587
 /-- `2*A003961(n+1)-A003973(n+1)` -/
 def P10569218141113808008.Spec : Prop :=
   ∀ n, P10569218141113808008.a n = A344587 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10569218141113808008.correct : P10569218141113808008.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A344587] [A344587.P10569218141113808008.a, A344587.P4180067790187357523.a] []
 
 end A344587
 

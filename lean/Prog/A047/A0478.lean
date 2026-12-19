@@ -107,6 +107,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6765,6 +6766,10 @@ namespace A047849
 def P1011761564123576539.Spec : Prop :=
   ∀ n, P1011761564123576539.a n = (A047849 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1011761564123576539.correct : P1011761564123576539.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A047849] [A047849.P1011761564123576539.a, A047849.P12708568966129117375.a] []
+
 end A047849
 
 /-! ## A047849.P16665151986985117847
@@ -8787,6 +8792,10 @@ namespace A047853
 def P8286822282243368458.Spec : Prop :=
   ∀ n, P8286822282243368458.a n = (A047853 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8286822282243368458.correct : P8286822282243368458.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A047853] [A047853.P8286822282243368458.f1, A047853.P8286822282243368458.a, A047853.P5919088276323591993.a] []
+
 end A047853
 
 /-! ## A047853.P18006662297589775837
@@ -9290,6 +9299,10 @@ namespace A047854
 /-- `a(n-1)/(1/3)²-7` -/
 def P9847365542331988993.Spec : Prop :=
   ∀ n, P9847365542331988993.a n = (A047854 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P9847365542331988993.correct : P9847365542331988993.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A047854] [A047854.P9847365542331988993.a, A047854.P17418981397149933771.a] []
 
 end A047854
 
@@ -10776,7 +10789,7 @@ end A047858
 /-!
 # A047859: a(n) = T(2, n), where T is the array given by A047858.
 
-The programs for A047859, the canonical program `A047859.P14716106944164873878` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047859 has offset 0).
+The programs for A047859, the canonical program `A047859.P14716106944164873878` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047859 has offset 0).
 
 The definition of A047859 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10881,7 +10894,7 @@ end A047859
 
 `5*a(n-1)-8*a(n-2)+4*a(n-3)` with `a(0)=1, a(1)=4, a(2)=11`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A047859
@@ -11359,7 +11372,7 @@ end A047859
 /-!
 # A047860: a(n) = T(3,n), array T given by A047858.
 
-The programs for A047860, the canonical program `A047860.P18247353731459343160` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047860 has offset 0).
+The programs for A047860, the canonical program `A047860.P18247353731459343160` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047860 has offset 0).
 
 The definition of A047860 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11464,7 +11477,7 @@ end A047860
 
 `5*a(n-1)-8*a(n-2)+4*a(n-3)` with `a(0)=1, a(1)=5, a(2)=14`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A047860
@@ -11938,7 +11951,7 @@ end A047860
 /-!
 # A047861: a(n) = T(4,n), array T given by A047858.
 
-The programs for A047861, the canonical program `A047861.P11076207078560853232` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047861 has offset 0).
+The programs for A047861, the canonical program `A047861.P11076207078560853232` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047861 has offset 0).
 
 The definition of A047861 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12043,7 +12056,7 @@ end A047861
 
 `5*a(n-1)-8*a(n-2)+4*a(n-3)` with `a(0)=1, a(1)=6, a(2)=17`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A047861
@@ -12314,7 +12327,7 @@ end A047861
 /-!
 # A047862: a(n) = T(5,n), array T given by A047858.
 
-The programs for A047862, the canonical program `A047862.P15315658899118465992` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047862 has offset 0).
+The programs for A047862, the canonical program `A047862.P15315658899118465992` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047862 has offset 0).
 
 The definition of A047862 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12419,7 +12432,7 @@ end A047862
 
 `5*a(n-1)-8*a(n-2)+4*a(n-3)` with `a(0)=1, a(1)=7, a(2)=20`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A047862
@@ -12682,7 +12695,7 @@ end A047862
 /-!
 # A047863: Number of labeled graphs with 2-colored nodes where black nodes are only connected to white nodes and vice versa.
 
-The programs for A047863, the canonical program `A047863.P4732986022325528891` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047863 has offset 0).
+The programs for A047863, the canonical program `A047863.P4732986022325528891` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047863 has offset 0).
 
 The definition of A047863 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12691,7 +12704,7 @@ The definition of A047863 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[n, C(n, #)*2^(#*(n-#))]`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A047863
@@ -12839,7 +12852,7 @@ end A047864.P6855621297829827770
 /-!
 # A047865: Number of derangements of n where minimal cycle size is at least 4.
 
-The programs for A047865, the canonical program `A047865.P13991554044335905026` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047865 has offset 0).
+The programs for A047865, the canonical program `A047865.P13991554044335905026` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047865 has offset 0).
 
 The definition of A047865 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -12848,7 +12861,7 @@ The definition of A047865 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n-1)*a(n-1)+(n-1)*(n-2)*(n-3)*a(n-4)` with `a(0)=1, a(1)=0, a(2)=0, a(3)=0`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A047865
@@ -12935,7 +12948,7 @@ end A047865
 /-!
 # A047866: a(n) = ceiling(n*(n+1)*(n+2)/8).
 
-The programs for A047866, the canonical program `A047866.P17143377541670531566` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047866 has offset 0).
+The programs for A047866, the canonical program `A047866.P17143377541670531566` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047866 has offset 0).
 
 The definition of A047866 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ceil(n*(n+1)*(n+2)/8)` (program `A047866.P17143377541670531566`, by `A047866.P17143377541670531566.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -12944,7 +12957,7 @@ The definition of A047866 is `verified`: the Lean definition is proven equivalen
 
 `ceil(n*(n+1)*(n+2)/8)`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A047866
@@ -13439,7 +13452,7 @@ end A047871.P349544700248103988
 /-!
 # A047872: a(n) = floor(abs(B(2*n + 2)/B(2*n))) where B(n) is the n-th Bernoulli number.
 
-The programs for A047872, the canonical program `A047872.P15602234687956760883` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047872 has offset 0).
+The programs for A047872, the canonical program `A047872.P15602234687956760883` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047872 has offset 0).
 
 The definition of A047872 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13448,7 +13461,7 @@ The definition of A047872 is `conjectured`: the Lean definition is a formula tha
 
 `floor((n+1)*(2*n+1)/(2*π²))`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A047872
@@ -13608,7 +13621,7 @@ end A047874.P8787811827820596377
 /-!
 # A047876: a(n) = Sum{T(i,n-i): i=0,1,...,n}, array T as in A049604.
 
-The programs for A047876, the canonical program `A047876.P1317954728616883866` is in `Seq.B000.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047876 has offset 0).
+The programs for A047876, the canonical program `A047876.P1317954728616883866` is in `Seq.B000.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A047876 has offset 0).
 
 The definition of A047876 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 7093 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -13617,7 +13630,7 @@ The definition of A047876 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((6x+8x^2+8x^3-4x^5-2x^6+2x^7+8x^8+4x^9+2x^10-2x^12-2x^14)/(1-2x^3-x^4+x^6+2x^7-x^10))`
 
-The canonical program, it is in `Seq.B000.C010`.
+The canonical program, it is in `Seq.B000.C009`.
 -/
 
 namespace A047876
@@ -15716,6 +15729,10 @@ namespace A047885
 /-- `A132896(n)-A001222(A172985(n))` -/
 def P9201338739204088950.Spec : Prop :=
   ∀ n, P9201338739204088950.a n = A047885 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P9201338739204088950.correct : P9201338739204088950.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A047885] [A047885.P9201338739204088950.a, A047885.P10276378217643726378.a] []
 
 end A047885
 

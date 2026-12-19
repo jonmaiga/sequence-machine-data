@@ -102,6 +102,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3200,6 +3202,10 @@ namespace A122431
 /-- `C(3, A025581(n))` -/
 def P16038384963788621526.Spec : Prop :=
   ∀ n, (P16038384963788621526.a n : ℤ) = A122431 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16038384963788621526.correct : P16038384963788621526.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A122431] [A122431.P16038384963788621526.a, A122431.P8686144339882083056.a] []
 
 end A122431
 
@@ -9432,6 +9438,10 @@ namespace A122491
 def P5720641625147002687.Spec : Prop :=
   ∀ n, P5720641625147002687.a n = A122491 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P5720641625147002687.correct : P5720641625147002687.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122491] [A122491.P5720641625147002687.a, A122491.P1829163714605882116.a] [A000045, A000045.P11838749114346432762.a, A052952, A052952.P14817173793348127008.a, A324129, A324129.P6253269447407329022.a, A136376, A136376.P9344148242282904408.a]
+
 end A122491
 
 /-! ## A122491.P229453963184738447
@@ -9484,6 +9494,10 @@ namespace A122491
 /-- `A324129(n)-A074331(n+1)` -/
 def P17442945487255694953.Spec : Prop :=
   ∀ n, P17442945487255694953.a n = A122491 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P17442945487255694953.correct : P17442945487255694953.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A122491] [A122491.P17442945487255694953.a, A122491.P1829163714605882116.a] [A000045, A000045.P11838749114346432762.a, A074331, A074331.P15331780069514350859.a, A324129, A324129.P6253269447407329022.a, A136376, A136376.P9344148242282904408.a]
 
 end A122491
 
@@ -9687,6 +9701,10 @@ namespace A122491
 /-- `A094588(n+1)-A001595(n+1)` -/
 def P3472669595746870801.Spec : Prop :=
   ∀ n, P3472669595746870801.a n = A122491 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3472669595746870801.correct : P3472669595746870801.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A122491] [A122491.P3472669595746870801.a, A122491.P1829163714605882116.a] [A000045, A000045.P11838749114346432762.a, A001595, A001595.P7415644279485961533.a, A094588, A094588.P7499974636102139960.a]
 
 end A122491
 

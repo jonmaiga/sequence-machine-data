@@ -90,6 +90,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -590,7 +591,7 @@ end A377013
 /-!
 # A377016: Semiperimeter of the unique primitive Pythagorean triple whose short leg is A002315(n) and such that its long leg and its hypotenuse are consecutive natural numbers.
 
-The programs for A377016, the canonical program `A377016.P1722148904578130006` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377016 has offset 0).
+The programs for A377016, the canonical program `A377016.P10841583203617189127` is in `Seq.B000.C050`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A377016 has offset 0).
 
 The definition of A377016 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -598,17 +599,9 @@ The definition of A377016 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A377016.P10841583203617189127
 
 `ogf((1-13x-41x^2+21x^3)/(1-41x+246x^2-246x^3+41x^4-x^5))`
+
+The canonical program, it is in `Seq.B000.C050`.
 -/
-
-namespace A377016.P10841583203617189127
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [1, -13, -41, 21] [1, -41, 246, -246, 41, -1] n
-
-end
-
-end A377016.P10841583203617189127
 
 namespace A377016
 
@@ -616,20 +609,36 @@ namespace A377016
 def P10841583203617189127.Spec : Prop :=
   ∀ n, P10841583203617189127.a n = A377016 n
 
+theorem P10841583203617189127.correct : P10841583203617189127.Spec := by
+  intro n
+  simp only [A377016]
+
 end A377016
 
 /-! ## A377016.P1722148904578130006
 
 `(A002315(n)+2*A008844(n)-1)/2`
-
-The canonical program, it is in `Seq.B001.C014`.
 -/
+
+namespace A377016.P1722148904578130006
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A002315 n + 2 * A008844 n - 1 : ℚ) / 2
+
+end
+
+end A377016.P1722148904578130006
 
 namespace A377016
 
 /-- `(A002315(n)+2*A008844(n)-1)/2` -/
 def P1722148904578130006.Spec : Prop :=
   ∀ n, P1722148904578130006.a n = (A377016 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1722148904578130006.correct : P1722148904578130006.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A377016] [A377016.P1722148904578130006.a, A377016.P10841583203617189127.a] [A002315, A002315.P5084403563182278193.a, A008844, A008844.P17120387419384741438.a]
 
 end A377016
 

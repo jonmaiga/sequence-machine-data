@@ -115,6 +115,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -278,6 +279,10 @@ namespace A349901
 /-- `A352982(3*n)` -/
 def P4531581109432246729.Spec : Prop :=
   ∀ n, P4531581109432246729.a n = A349901 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P4531581109432246729.correct : P4531581109432246729.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A349901] [A349901.P4531581109432246729.a, A349901.P7514571702408118469.f1, A349901.P7514571702408118469.a] [A352982, A352982.P13774927602546852386.f1, A352982.P13774927602546852386.a]
 
 end A349901
 

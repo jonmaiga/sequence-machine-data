@@ -102,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -374,6 +375,10 @@ namespace A326618
 /-- `∑{#}[2, (n*n²)^(3*#)]` -/
 def P13835638539212461492.Spec : Prop :=
   ∀ n, (P13835638539212461492.a n : ℤ) = A326618 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13835638539212461492.correct : P13835638539212461492.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A326618] [A326618.P13835638539212461492.f1, A326618.P13835638539212461492.a, A326618.P11820745124358580354.a] []
 
 end A326618
 

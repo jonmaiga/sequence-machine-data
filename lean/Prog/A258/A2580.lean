@@ -30,6 +30,7 @@ import Seq.B000.C028
 import Seq.B000.C029
 import Seq.B000.C033
 import Seq.B000.C035
+import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -112,6 +113,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4096,6 +4098,10 @@ namespace A258026
 /-- `lt[A036263(1+n), 0]+1` -/
 def P3759955898439412178.Spec : Prop :=
   ∀ n, (P3759955898439412178.a n : ℤ) = A258026 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3759955898439412178.correct : P3759955898439412178.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A258026] [A258026.P3759955898439412178.f1, A258026.P3759955898439412178.f2, A258026.P3759955898439412178.a, A258026.P15713230575811532906.f1, A258026.P15713230575811532906.f2, A258026.P15713230575811532906.a] [A036263, A036263.P14888342997651084870.a, A079054, A079054.P3239053489452715767.a, A001223, A001223.P5034056745985311719.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a]
 
 end A258026
 

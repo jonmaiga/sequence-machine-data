@@ -101,6 +101,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1579,6 +1581,10 @@ namespace A378023
 def P17283914553862688195.Spec : Prop :=
   ∀ n, P17283914553862688195.a n = A378023 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17283914553862688195.correct : P17283914553862688195.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A378023] [A378023.P17283914553862688195.a, A378023.P11320501311477959866.a] [A081492, A081492.P11429323502743949976.a]
+
 end A378023
 
 /-! ## A378023.P15536028939124189092
@@ -1845,6 +1851,10 @@ namespace A378027
 def P3346758186908230283.Spec : Prop :=
   ∀ n, P3346758186908230283.a n = A378027 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3346758186908230283.correct : P3346758186908230283.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A378027] [A378027.P3346758186908230283.a, A378027.P2516659449213067990.a] []
+
 end A378027
 
 /-! ## A378027.P6212912361136732895
@@ -1867,6 +1877,10 @@ namespace A378027
 /-- `A168152(A000040(n+1))` -/
 def P6212912361136732895.Spec : Prop :=
   ∀ n, P6212912361136732895.a n = A378027 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6212912361136732895.correct : P6212912361136732895.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A378027] [A378027.P6212912361136732895.a, A378027.P2516659449213067990.a] []
 
 end A378027
 
@@ -1958,6 +1972,10 @@ namespace A378027
 /-- `A006450(A000040(n+1))-A006450(n+1)` -/
 def P8643028553178582295.Spec : Prop :=
   ∀ n, P8643028553178582295.a n = A378027 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8643028553178582295.correct : P8643028553178582295.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A378027] [A378027.P8643028553178582295.a, A378027.P2516659449213067990.a] []
 
 end A378027
 

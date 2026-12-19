@@ -100,6 +100,8 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1574,6 +1576,10 @@ namespace A273309
 /-- `∑[A005943(2*n)-a(n-1)]` -/
 def P9671321249587929683.Spec : Prop :=
   ∀ n, P9671321249587929683.a n = A273309 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9671321249587929683.correct : P9671321249587929683.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A273309] [A273309.P9671321249587929683.f1, A273309.P9671321249587929683.a, A273309.P8169876199379165272.a] [A005943, A005943.P11284135039896815669.a]
 
 end A273309
 
@@ -4771,6 +4777,10 @@ namespace A273316
 def P6299433032103623410.Spec : Prop :=
   ∀ n, (P6299433032103623410.a n : ℤ) = A273316 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6299433032103623410.correct : P6299433032103623410.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A273316] [A273316.P6299433032103623410.f2, A273316.P6299433032103623410.f1, A273316.P6299433032103623410.a, A273316.P233706607829265150.a] []
+
 end A273316
 
 /-! ## A273316.P11360013361047534688
@@ -7678,6 +7688,10 @@ namespace A273335
 def P9816648028567580941.Spec : Prop :=
   ∀ n, P9816648028567580941.a n = (A273335 n : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9816648028567580941.correct : P9816648028567580941.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A273335] [A273335.P9816648028567580941.a, A273335.P15709176737785964179.a] [A271061, A271061.P16707271264990171137.a, A373565, A373565.P16782235386161217431.a]
+
 end A273335
 
 /-! ## A273335.P17770489799436676289
@@ -8405,7 +8419,7 @@ end A273336
 /-!
 # A273337: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by "Rule 657", based on the 5-celled von Neumann neighborhood.
 
-The programs for A273337, the canonical program `A273337.P17419789877131986677` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273337 has offset 0).
+The programs for A273337, the canonical program `A273337.P17419789877131986677` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273337 has offset 0).
 
 The definition of A273337 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 2881 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -8414,7 +8428,7 @@ The definition of A273337 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((3+7x+8x^2-17x^3+7x^4)/(1-2x+x^2))`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A273337
@@ -9095,7 +9109,7 @@ end A273347.P12149891347234043064
 /-!
 # A273348: The sum of the semiperimeters of the bargraphs of area n (n>=1).
 
-The programs for A273348, the canonical program `A273348.P15443295230557364203` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273348 has offset 1).
+The programs for A273348, the canonical program `A273348.P15443295230557364203` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273348 has offset 1).
 
 The definition of A273348 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 321 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -9202,7 +9216,7 @@ end A273348
 
 `5*(n+1)*2^(n+1)/12+29*2^(n+1)/36-(-1)^(n+1)/18-1/2`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A273348
@@ -9760,7 +9774,7 @@ end A273363.P5487522551627049262
 /-!
 # A273365: Numbers k such that 10*k+4 is a perfect square.
 
-The programs for A273365, the canonical program `A273365.P1572173019296041654` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273365 has offset 0).
+The programs for A273365, the canonical program `A273365.P1572173019296041654` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273365 has offset 0).
 
 The definition of A273365 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -9822,7 +9836,7 @@ end A273365
 
 `a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=0, a(1)=6, a(2)=14, a(3)=32, a(4)=48`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A273365
@@ -10316,7 +10330,7 @@ end A273365
 /-!
 # A273366: a(n) = 10*n^2 + 10*n + 2.
 
-The programs for A273366, the canonical program `A273366.P15027353470211613559` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273366 has offset 0).
+The programs for A273366, the canonical program `A273366.P15027353470211613559` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273366 has offset 0).
 
 The definition of A273366 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `10*n²+10*n+2` (program `A273366.P15027353470211613559`, by `A273366.P15027353470211613559.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -10368,7 +10382,7 @@ end A273366
 
 `10*n²+10*n+2`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A273366
@@ -10911,7 +10925,7 @@ end A273366
 /-!
 # A273367: Numbers k such that 10*k+6 is a perfect square.
 
-The programs for A273367, the canonical program `A273367.P5019708952506962620` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273367 has offset 0).
+The programs for A273367, the canonical program `A273367.P5019708952506962620` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273367 has offset 0).
 
 The definition of A273367 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -10973,7 +10987,7 @@ end A273367
 
 `a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=1, a(1)=3, a(2)=19, a(3)=25, a(4)=57`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A273367
@@ -11329,7 +11343,7 @@ end A273367
 /-!
 # A273368: Numbers k such that 10*k+9 is a perfect square.
 
-The programs for A273368, the canonical program `A273368.P9948727436950837733` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273368 has offset 0).
+The programs for A273368, the canonical program `A273368.P9948727436950837733` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A273368 has offset 0).
 
 The definition of A273368 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11391,7 +11405,7 @@ end A273368
 
 `a(n-1)+2*a(n-2)-2*a(n-3)-a(n-4)+a(n-5)` with `a(0)=0, a(1)=4, a(2)=16, a(3)=28, a(4)=52`
 
-The canonical program, it is in `Seq.B000.C042`.
+The canonical program, it is in `Seq.B000.C041`.
 -/
 
 namespace A273368
@@ -12889,6 +12903,10 @@ namespace A273373
 /-- `∑[∑[ogf((4+2x+4x^2)/(1+x))]]²` -/
 def P11343157457762779580.Spec : Prop :=
   ∀ n, P11343157457762779580.a n = A273373 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11343157457762779580.correct : P11343157457762779580.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A273373] [A273373.P11343157457762779580.f2, A273373.P11343157457762779580.f1, A273373.P11343157457762779580.a, A273373.P16330932660018588641.a] [A090773, A090773.P7859955218790376141.a]
 
 end A273373
 

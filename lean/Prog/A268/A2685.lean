@@ -98,6 +98,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4369,6 +4370,10 @@ namespace A268545
 def P5641197724446723142.Spec : Prop :=
   ∀ n, P5641197724446723142.a n = A268545 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5641197724446723142.correct : P5641197724446723142.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A268545] [A268545.P5641197724446723142.a, A268545.P5408913063751888289.a] []
+
 end A268545
 
 /-! ## A268545.P17570674081371853343
@@ -5033,6 +5038,10 @@ namespace A268555
 /-- `C(2*n, n)*A001850(n)` -/
 def P12814536900221229235.Spec : Prop :=
   ∀ n, P12814536900221229235.a n = A268555 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12814536900221229235.correct : P12814536900221229235.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A268555] [A268555.P12814536900221229235.a, A268555.P8235004269466494055.a] []
 
 end A268555
 
@@ -6762,6 +6771,10 @@ namespace A268581
 def P13019284945331349274.Spec : Prop :=
   ∀ n, P13019284945331349274.a n = A268581 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13019284945331349274.correct : P13019284945331349274.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A268581] [A268581.P13019284945331349274.f2, A268581.P13019284945331349274.f1, A268581.P13019284945331349274.a, A268581.P13764220029622230360.a] []
+
 end A268581
 
 /-! ## A268581.P2548610434928326761
@@ -6813,6 +6826,10 @@ namespace A268581
 /-- `Δ[∑[n*2*n]+C(2*n+1, 2)]` -/
 def P17477432617400371377.Spec : Prop :=
   ∀ n, P17477432617400371377.a n = A268581 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17477432617400371377.correct : P17477432617400371377.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A268581] [A268581.P17477432617400371377.f2, A268581.P17477432617400371377.f1, A268581.P17477432617400371377.a, A268581.P13764220029622230360.a] []
 
 end A268581
 

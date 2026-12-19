@@ -120,6 +120,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1477,6 +1479,10 @@ namespace A014610
 /-- `A093175(n+1)+A251703(n+1)+A000288(n)` -/
 def P299948233502598551.Spec : Prop :=
   ∀ n, P299948233502598551.a n = A014610 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P299948233502598551.correct : P299948233502598551.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A014610] [A014610.P299948233502598551.a, A014610.P14468616751136250844.a] [A000288, A000288.P7474522399124431346.a, A093175, A093175.P2719934479082856003.a, A251703, A251703.P11193644302280101743.a, A000078, A000078.P12373634374590648917.a]
 
 end A014610
 
@@ -4241,7 +4247,7 @@ end A014625.P12173388953011452173
 /-!
 # A014626: Number of intersection points of diagonals of an n-gon in general position, plus number of vertices.
 
-The programs for A014626, the canonical program `A014626.P3477622905836536451` is in `Seq.B000.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014626 has offset 0).
+The programs for A014626, the canonical program `A014626.P3477622905836536451` is in `Seq.B000.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A014626 has offset 0).
 
 The definition of A014626 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4250,7 +4256,7 @@ The definition of A014626 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x-3x^2+3x^3)/(1-5x+10x^2-10x^3+5x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C003`.
+The canonical program, it is in `Seq.B000.C002`.
 -/
 
 namespace A014626
@@ -4706,6 +4712,10 @@ namespace A014626
 /-- `n+A000332(n)` -/
 def P7913462792229975672.Spec : Prop :=
   ∀ n, P7913462792229975672.a n = A014626 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7913462792229975672.correct : P7913462792229975672.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A014626] [A014626.P7913462792229975672.a, A014626.P3477622905836536451.a] [A000332, A000332.P5946310388023661265.a]
 
 end A014626
 
@@ -5990,6 +6000,10 @@ namespace A014629
 /-- `(∑[n+1]+3)*A028552(n)/6` -/
 def P5414019135901683824.Spec : Prop :=
   ∀ n, P5414019135901683824.a n = (A014629 (n + 1) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5414019135901683824.correct : P5414019135901683824.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A014629] [A014629.P5414019135901683824.f1, A014629.P5414019135901683824.a, A014629.P2388898613861447479.a] [A028552, A028552.P13982725828206412774.a]
 
 end A014629
 
@@ -15594,6 +15608,10 @@ namespace A014677
 /-- `Δ[A001468(A004526(2*n))]` -/
 def P3730879631445580396.Spec : Prop :=
   ∀ n, P3730879631445580396.a n = A014677 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3730879631445580396.correct : P3730879631445580396.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A014677] [A014677.P3730879631445580396.f1, A014677.P3730879631445580396.a, A014677.P9753683054404277987.f1, A014677.P9753683054404277987.f2, A014677.P9753683054404277987.a] [A001468, A001468.P12360075344960480253.a, A004526, A004526.P10084182425416171735.a]
 
 end A014677
 

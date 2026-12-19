@@ -104,6 +104,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6039,6 +6040,10 @@ namespace A176348
 def P12588979401668706910.Spec : Prop :=
   ∀ n, P12588979401668706910.a n = A176348 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12588979401668706910.correct : P12588979401668706910.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A176348] [A176348.P12588979401668706910.a, A176348.P5045138411392960695.a] []
+
 end A176348
 
 /-! ## A176348.P5045138411392960695
@@ -9261,7 +9266,7 @@ end A176392
 
 The programs for A176393, the canonical program `A176393.P4613748579070152281` is in `Seq.B002.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A176393 has offset 1).
 
-The definition of A176393 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `2*A141468(n+1)+1` (program `A176393.P4613748579070152281`, by `A176393.P4613748579070152281.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
+The definition of A176393 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
 
 /-! ## A176393.P4149342472696973630
@@ -9316,6 +9321,10 @@ namespace A176393
 /-- `A176100(n+1)+1` -/
 def P1305357822802945670.Spec : Prop :=
   ∀ n, P1305357822802945670.a n = A176393 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1305357822802945670.correct : P1305357822802945670.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A176393] [A176393.P1305357822802945670.a, A176393.P4613748579070152281.a] []
 
 end A176393
 

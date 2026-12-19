@@ -95,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3250,7 +3251,7 @@ end A317840
 /-!
 # A317841: Möbius transform of A284013 (= n - A002487(n)), where A002487 is Stern's Diatomic sequence.
 
-The programs for A317841, the canonical program `A317841.P1605425394467167167` is in `Seq.B003.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317841 has offset 1).
+The programs for A317841, the canonical program `A317841.P1605425394467167167` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A317841 has offset 1).
 
 The definition of A317841 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3259,7 +3260,7 @@ The definition of A317841 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A000010(n+1)-A317839(n+1)`
 
-The canonical program, it is in `Seq.B003.C005`.
+The canonical program, it is in `Seq.B003.C004`.
 -/
 
 namespace A317841
@@ -4943,6 +4944,10 @@ namespace A317849
 def P12921322272256576082.Spec : Prop :=
   ∀ n, P12921322272256576082.a n = A317849 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12921322272256576082.correct : P12921322272256576082.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A317849] [A317849.P12921322272256576082.f1, A317849.P12921322272256576082.a, A317849.P6957443756652081945.f1, A317849.P6957443756652081945.a] [A141752, A141752.P6112027645984727575.a]
+
 end A317849
 
 /-! ## A317849.P7249382511053700018
@@ -5103,6 +5108,10 @@ namespace A317849
 /-- `A126358(n+1)-A089071(n+3)` -/
 def P11999587807087422603.Spec : Prop :=
   ∀ n, P11999587807087422603.a n = A317849 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11999587807087422603.correct : P11999587807087422603.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A317849] [A317849.P11999587807087422603.a, A317849.P6957443756652081945.f1, A317849.P6957443756652081945.a] [A089071, A089071.P5040348556766612571.a, A126358, A126358.P11435136658511100534.a, A022856, A022856.P16262898334384934073.a]
 
 end A317849
 

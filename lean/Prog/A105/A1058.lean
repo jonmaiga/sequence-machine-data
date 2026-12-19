@@ -104,6 +104,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2306,6 +2307,10 @@ namespace A105824
 /-- `A010873(A000203(n+1))` -/
 def P473493758431257763.Spec : Prop :=
   ∀ n, P473493758431257763.a n = A105824 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P473493758431257763.correct : P473493758431257763.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A105824] [A105824.P473493758431257763.a, A105824.P11327966413287728474.a] []
 
 end A105824
 
@@ -5161,6 +5166,10 @@ namespace A105852
 def P2447880312981508747.Spec : Prop :=
   ∀ n, P2447880312981508747.a n = A105852 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2447880312981508747.correct : P2447880312981508747.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A105852] [A105852.P2447880312981508747.a, A105852.P4108602578615605499.a] []
+
 end A105852
 
 /-! ## A105852.P12254688597007637845
@@ -5643,6 +5652,10 @@ namespace A105853
 def P17400593822012512290.Spec : Prop :=
   ∀ n, P17400593822012512290.a n = A105853 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17400593822012512290.correct : P17400593822012512290.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A105853] [A105853.P17400593822012512290.a, A105853.P14164389647555721919.a] []
+
 end A105853
 
 /-! ## A105853.P14164389647555721919
@@ -5992,6 +6005,10 @@ namespace A105853
 /-- `A010879(∑{d}[n+1, #])` -/
 def P16123137840672878975.Spec : Prop :=
   ∀ n, P16123137840672878975.a n = A105853 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16123137840672878975.correct : P16123137840672878975.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A105853] [A105853.P16123137840672878975.f1, A105853.P16123137840672878975.a, A105853.P14164389647555721919.a] []
 
 end A105853
 

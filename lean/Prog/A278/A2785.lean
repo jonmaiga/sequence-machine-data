@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -95,6 +96,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A278500: a(n) = largest k such that n+1 = a prime, n+2 = 2 * a prime, ..., n+k is k times a prime, a(n) = 0 if n+1 is not a prime.
@@ -4754,6 +4760,10 @@ namespace A278535
 /-- `A278221(A163511(n))` -/
 def P8401484222154176874.Spec : Prop :=
   ∀ n, P8401484222154176874.a n = A278535 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8401484222154176874.correct : P8401484222154176874.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A278535] [A278535.P8401484222154176874.a, A278535.P5731312989351838873.a] []
 
 end A278535
 

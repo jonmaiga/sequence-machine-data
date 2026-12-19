@@ -21,7 +21,6 @@ import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
 import Seq.B000.C023
-import Seq.B000.C024
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -101,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7277,6 +7277,10 @@ namespace A269777
 /-- `∑[∑[A101098(n+2)-6]]` -/
 def P8954707381311380169.Spec : Prop :=
   ∀ n, P8954707381311380169.a n = A269777 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8954707381311380169.correct : P8954707381311380169.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A269777] [A269777.P8954707381311380169.f2, A269777.P8954707381311380169.f1, A269777.P8954707381311380169.a, A269777.P4689614905377777311.a] [A101098, A101098.P11972583627002305406.a]
 
 end A269777
 

@@ -95,6 +95,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -218,6 +220,10 @@ namespace A182200
 /-- `A001248(n+1)-3` -/
 def P8112923395928976176.Spec : Prop :=
   ∀ n, P8112923395928976176.a n = A182200 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8112923395928976176.correct : P8112923395928976176.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A182200] [A182200.P8112923395928976176.a, A182200.P11759421930425352337.a] []
 
 end A182200
 
@@ -2589,6 +2595,10 @@ namespace A182228
 /-- `a(n-2)/(1-2/3)-a(n-1)` -/
 def P15094529411090623619.Spec : Prop :=
   ∀ n, P15094529411090623619.a n = (A182228 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15094529411090623619.correct : P15094529411090623619.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A182228] [A182228.P15094529411090623619.a, A182228.P11946368153864818958.a] []
 
 end A182228
 
@@ -6027,6 +6037,10 @@ namespace A182254
 def P11186364717089628274.Spec : Prop :=
   ∀ n, P11186364717089628274.a n = A182254 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11186364717089628274.correct : P11186364717089628274.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A182254] [A182254.P11186364717089628274.a, A182254.P4190674450334587219.a] []
+
 end A182254
 
 /-! ## A182254.P4070874125588072650
@@ -7089,6 +7103,10 @@ namespace A182260
 /-- `∑[n]+A212960(n)/2` -/
 def P18335044750499097687.Spec : Prop :=
   ∀ n, P18335044750499097687.a n = (A182260 (n + 1) : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P18335044750499097687.correct : P18335044750499097687.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A182260] [A182260.P18335044750499097687.f1, A182260.P18335044750499097687.a, A182260.P9548971289536187844.a] [A212960, A212960.P4156547848861829353.a]
 
 end A182260
 

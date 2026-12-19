@@ -417,14 +417,14 @@ noncomputable section
 
 /-- A235331: Numbers with odious squares.
 
-Offset 1, canonical program `A235331.P13697845872149498502`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 1, canonical program `A235331.P13697845872149498502`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A235001, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
 def A235331 (n : ℕ) : ℤ :=
   (A235331.P13697845872149498502.a (n - 1) : ℤ)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A235331.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A235001, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+def A235331.provenance : SequenceMachineLib.Provenance := .conditional
 
 /-! ## A167134.P1934329230293337295
 

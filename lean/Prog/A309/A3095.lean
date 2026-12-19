@@ -102,6 +102,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4007,6 +4008,10 @@ namespace A309555
 /-- `3+A004247(n)` -/
 def P12096529073234659543.Spec : Prop :=
   ∀ n, P12096529073234659543.a n = A309555 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12096529073234659543.correct : P12096529073234659543.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A309555] [A309555.P12096529073234659543.a, A309555.P13111641592475178072.a] []
 
 end A309555
 

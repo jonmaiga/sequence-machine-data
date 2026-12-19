@@ -33,6 +33,7 @@ import Seq.B000.C031
 import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C035
+import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C040
 import Seq.B000.C041
@@ -108,6 +109,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1991,6 +1993,10 @@ namespace A135916
 def P12183763111100005017.Spec : Prop :=
   ∀ n, P12183763111100005017.a n = A135916 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12183763111100005017.correct : P12183763111100005017.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A135916] [A135916.P12183763111100005017.a, A135916.P10363915097451602324.a] [A006597, A006597.P2209000041902773856.a, A171129, A171129.P14070305642013295723.a]
+
 end A135916
 
 /-! ## A135916.P14110606568053695395
@@ -2228,6 +2234,10 @@ namespace A135916
 /-- `A188667(n+1)+A188667(n)-A045943(n)` -/
 def P11882089713157390558.Spec : Prop :=
   ∀ n, P11882089713157390558.a n = A135916 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P11882089713157390558.correct : P11882089713157390558.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A135916] [A135916.P11882089713157390558.a, A135916.P10363915097451602324.a] [A045943, A045943.P17051650107671239344.a, A188667, A188667.P3598408033838678507.a]
 
 end A135916
 
@@ -11079,6 +11089,10 @@ namespace A135994
 /-- `(A000032(n)-(-1)^n*A000045(n+3))/2` -/
 def P17562473684291364975.Spec : Prop :=
   ∀ n, P17562473684291364975.a n = (A135994 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P17562473684291364975.correct : P17562473684291364975.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A135994] [A135994.P17562473684291364975.a, A135994.P14363201686144935693.a] [A000032, A000032.P8352177345629330861.a, A000045, A000045.P11838749114346432762.a]
 
 end A135994
 

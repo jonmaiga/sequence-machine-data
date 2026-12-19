@@ -111,6 +111,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1021,7 +1023,7 @@ end A103311
 /-!
 # A103312: A transform of the Jacobsthal numbers.
 
-The programs for A103312, the canonical program `A103312.P2691837703801792314` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103312 has offset 0).
+The programs for A103312, the canonical program `A103312.P2691837703801792314` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103312 has offset 0).
 
 The definition of A103312 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1030,7 +1032,7 @@ The definition of A103312 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x-2x^2+x^3)/(1-3x+3x^2))`
 
-The canonical program, it is in `Seq.B000.C019`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A103312
@@ -1448,7 +1450,7 @@ end A103315.P17529613679651984477
 /-!
 # A103316: Riordan array (1/(1+2x), x/(1+x)).
 
-The programs for A103316, the canonical program `A103316.P981190649024648973` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103316 has offset 0).
+The programs for A103316, the canonical program `A103316.P981190649024648973` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103316 has offset 0).
 
 The definition of A103316 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1457,7 +1459,7 @@ The definition of A103316 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `T(n-1,k-1)-3*T(n-1,k)+2*T(n-2,k-1)-2*T(n-2,k)` with `a(0)=1, a(1)=-2`
 
-The canonical program, it is in `Seq.B000.C019`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A103316
@@ -2186,7 +2188,7 @@ end A103320.P18335511493035954938
 /-!
 # A103321: Expansion of 1 / ((1-x-x^2-x^3)*(1-x-x^3)).
 
-The programs for A103321, the canonical program `A103321.P2359421189284921406` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103321 has offset 0).
+The programs for A103321, the canonical program `A103321.P2359421189284921406` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103321 has offset 0).
 
 The definition of A103321 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-2x-x^3+2x^4+x^5+x^6))` (program `A103321.P2359421189284921406`, by `A103321.P2359421189284921406.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2195,7 +2197,7 @@ The definition of A103321 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-2x-x^3+2x^4+x^5+x^6))`
 
-The canonical program, it is in `Seq.B000.C019`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A103321
@@ -2460,7 +2462,7 @@ end A103321
 /-!
 # A103322: Expansion of 1 / ((1-x-x^2-x^3)*(1-x^2-x^3)).
 
-The programs for A103322, the canonical program `A103322.P5802757763585347920` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103322 has offset 0).
+The programs for A103322, the canonical program `A103322.P5802757763585347920` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103322 has offset 0).
 
 The definition of A103322 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `ogf(1/(1-x-2x^2-x^3+2x^4+2x^5+x^6))` (program `A103322.P5802757763585347920`, by `A103322.P5802757763585347920.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -2469,7 +2471,7 @@ The definition of A103322 is `verified`: the Lean definition is proven equivalen
 
 `ogf(1/(1-x-2x^2-x^3+2x^4+2x^5+x^6))`
 
-The canonical program, it is in `Seq.B000.C019`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A103322
@@ -3405,6 +3407,10 @@ namespace A103325
 def P10170568634225292084.Spec : Prop :=
   ∀ n, P10170568634225292084.a n = A103325 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10170568634225292084.correct : P10170568634225292084.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A103325] [A103325.P10170568634225292084.f1, A103325.P10170568634225292084.a, A103325.P17883416061855842686.a] [A000032, A000032.P8352177345629330861.a]
+
 end A103325
 
 /-! ## A103325.P2562178323054083034
@@ -3812,7 +3818,7 @@ end A103326
 /-!
 # A103327: Triangle read by rows: T(n,k) = binomial(2n+1, 2k+1).
 
-The programs for A103327, the canonical program `A103327.P11046521745782828999` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103327 has offset 0).
+The programs for A103327, the canonical program `A103327.P11046521745782828999` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103327 has offset 0).
 
 The definition of A103327 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `C(2*row(n)+1, 2*col(n)+1)` (program `A103327.P11046521745782828999`, by `A103327.P11046521745782828999.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -3821,7 +3827,7 @@ The definition of A103327 is `verified`: the Lean definition is proven equivalen
 
 `C(2*row(n)+1, 2*col(n)+1)`
 
-The canonical program, it is in `Seq.B000.C019`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A103327
@@ -4292,7 +4298,7 @@ end A103327
 /-!
 # A103328: Triangle T(n, k) read by rows: binomial(2n, 2k+1).
 
-The programs for A103328, the canonical program `A103328.P12331363646446990738` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103328 has offset 0).
+The programs for A103328, the canonical program `A103328.P12331363646446990738` is in `Seq.B000.C018`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103328 has offset 0).
 
 The definition of A103328 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4301,7 +4307,7 @@ The definition of A103328 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `2*T(n-1,k)+2*T(n-1,k-1)-T(n-2,k)+2*T(n-2,k-1)-T(row(n)-2, col(n)-2)` with `a(0)=0, a(1)=2`
 
-The canonical program, it is in `Seq.B000.C019`.
+The canonical program, it is in `Seq.B000.C018`.
 -/
 
 namespace A103328
@@ -4937,6 +4943,10 @@ namespace A103333
 def P8469268443310487726.Spec : Prop :=
   ∀ n, P8469268443310487726.a n = (A103333 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8469268443310487726.correct : P8469268443310487726.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A103333] [A103333.P8469268443310487726.a, A103333.P5216711948745180549.a] []
+
 end A103333
 
 /-! ## A103333.P15354582074891031286
@@ -4982,6 +4992,10 @@ namespace A103333
 /-- `a(n-1)/(1/3)²-a(n-1)` -/
 def P17057410854858858354.Spec : Prop :=
   ∀ n, P17057410854858858354.a n = (A103333 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17057410854858858354.correct : P17057410854858858354.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A103333] [A103333.P17057410854858858354.a, A103333.P5216711948745180549.a] []
 
 end A103333
 

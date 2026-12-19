@@ -15,7 +15,7 @@ import Seq.B000.C011
 import Seq.B000.C012
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C018
+import Seq.B000.C017
 import Seq.B000.C019
 import Seq.B000.C020
 import Seq.B000.C021
@@ -94,6 +94,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4483,6 +4485,10 @@ namespace A026124
 /-- `Δ[Δ[A026134(n+1)]-A026107(n+2)]` -/
 def P17746935320173176301.Spec : Prop :=
   ∀ n, P17746935320173176301.a n = A026124 (n + 2)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17746935320173176301.correct : P17746935320173176301.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A026124] [A026124.P17746935320173176301.f2, A026124.P17746935320173176301.f1, A026124.P17746935320173176301.a, A026124.P5705506064951519193.f1, A026124.P5705506064951519193.a] []
 
 end A026124
 
@@ -10690,6 +10696,10 @@ namespace A026150
 def P6426112915542559782.Spec : Prop :=
   ∀ n, P6426112915542559782.a n = (A026150 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6426112915542559782.correct : P6426112915542559782.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A026150] [A026150.P6426112915542559782.a, A026150.P9924932656140297593.a] []
+
 end A026150
 
 /-! ## A026150.P199784926831831705
@@ -10835,6 +10845,10 @@ namespace A026150
 /-- `Δ[A160444(Δ[n²])]` -/
 def P4973080420861894911.Spec : Prop :=
   ∀ n, P4973080420861894911.a n = A026150 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P4973080420861894911.correct : P4973080420861894911.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A026150] [A026150.P4973080420861894911.f2, A026150.P4973080420861894911.f1, A026150.P4973080420861894911.a, A026150.P9924932656140297593.a] [A160444, A160444.P2044926504439289589.a]
 
 end A026150
 

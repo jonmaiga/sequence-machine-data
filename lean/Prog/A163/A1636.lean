@@ -107,6 +107,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -12486,6 +12487,10 @@ namespace A163654
 def P10274743171535234711.Spec : Prop :=
   ∀ n, P10274743171535234711.a n = A163654 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10274743171535234711.correct : P10274743171535234711.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A163654] [A163654.P10274743171535234711.f1, A163654.P10274743171535234711.a, A163654.P17404434252909917711.a] [A007510, A007510.P12699692636498883418.a, A068015, A068015.P16167893793263978770.a, A153478, A153478.P5844221331024671707.f1, A153478.P5844221331024671707.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A176656, A176656.P13726643682834785047.f1, A176656.P13726643682834785047.a, A334142, A334142.P15450815124474884519.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001097, A001097.P4407188800978097637.a]
+
 end A163654
 
 /-! ## A163654.P13434046413252713543
@@ -12749,6 +12754,10 @@ namespace A163654
 /-- `A005843(Δ[A153478(n+1)])-A068015(n+1)` -/
 def P5277362528189010661.Spec : Prop :=
   ∀ n, P5277362528189010661.a n = A163654 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5277362528189010661.correct : P5277362528189010661.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A163654] [A163654.P5277362528189010661.f1, A163654.P5277362528189010661.a, A163654.P17404434252909917711.a] [A005843, A005843.P3167286115683555970.a, A007510, A007510.P12699692636498883418.a, A068015, A068015.P16167893793263978770.a, A153478, A153478.P5844221331024671707.f1, A153478.P5844221331024671707.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A176656, A176656.P13726643682834785047.f1, A176656.P13726643682834785047.a, A334142, A334142.P15450815124474884519.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A001097, A001097.P4407188800978097637.a]
 
 end A163654
 
@@ -18468,7 +18477,7 @@ end A163675
 /-!
 # A163676: Triangle T(n,m) = 4mn + 2m + 2n - 1 read by rows.
 
-The programs for A163676, the canonical program `A163676.P16943748916378509839` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163676 has offset 1).
+The programs for A163676, the canonical program `A163676.P16943748916378509839` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A163676 has offset 1).
 
 The definition of A163676 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -18477,7 +18486,7 @@ The definition of A163676 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `A155156(C(row(n)+1, 2)+col(n)+1)-1`
 
-The canonical program, it is in `Seq.B001.C007`.
+The canonical program, it is in `Seq.B001.C008`.
 -/
 
 namespace A163676

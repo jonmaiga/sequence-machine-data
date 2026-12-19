@@ -106,6 +106,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1851,7 +1852,7 @@ end A174514.P10377939457342399459
 /-!
 # A174515: Expansion of g.f. exp( Sum_{n>=1} (2^n+3^n)^2*x^n/n ).
 
-The programs for A174515, the canonical program `A174515.P15773436653977484163` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A174515 has offset 0).
+The programs for A174515, the canonical program `A174515.P5868489995045131620` is in `Seq.B001.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A174515 has offset 0).
 
 The definition of A174515 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1859,9 +1860,17 @@ The definition of A174515 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A174515.P15773436653977484163
 
 `(9^(2+n)-4^(2+n)-5*6^(1+n)*(2+n))/5`
-
-The canonical program, it is in `Seq.B000.C030`.
 -/
+
+namespace A174515.P15773436653977484163
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((9 ^ (2 + n) : ℤ) - (4 ^ (2 + n) : ℤ) - (5 * 6 ^ (1 + n) * (2 + n) : ℤ) : ℚ) / 5
+
+end
+
+end A174515.P15773436653977484163
 
 namespace A174515
 
@@ -1869,28 +1878,28 @@ namespace A174515
 def P15773436653977484163.Spec : Prop :=
   ∀ n, P15773436653977484163.a n = (A174515 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P15773436653977484163.correct : P15773436653977484163.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A174515] [A174515.P15773436653977484163.a, A174515.P5868489995045131620.a] [A019443, A019443.P1733080711529265469.a]
+
 end A174515
 
 /-! ## A174515.P5868489995045131620
 
 `A019443(n)+6*a(n-1)` with `a(0)=1`
+
+The canonical program, it is in `Seq.B001.C008`.
 -/
-
-namespace A174515.P5868489995045131620
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1] fun n a =>
-  A019443 n + 6 * a (n - 1)
-
-end
-
-end A174515.P5868489995045131620
 
 namespace A174515
 
 /-- `A019443(n)+6*a(n-1)` -/
 def P5868489995045131620.Spec : Prop :=
   ∀ n, P5868489995045131620.a n = A174515 n
+
+theorem P5868489995045131620.correct : P5868489995045131620.Spec := by
+  intro n
+  simp only [A174515]
 
 end A174515
 

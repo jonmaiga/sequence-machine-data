@@ -85,7 +85,7 @@ set_option linter.unreachableTactic false
 /-!
 # A235501: Riordan array (1/(1-2*x^2), x/(1-x)).
 
-The programs for A235501, the canonical program `A235501.P17416066852852730606` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235501 has offset 0).
+The programs for A235501, the canonical program `A235501.P17416066852852730606` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235501 has offset 0).
 
 The definition of A235501 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -94,7 +94,7 @@ The definition of A235501 is `conjectured`: the Lean definition is a formula tha
 
 `T(n-1,k+1)+C(row(n), col(n))-T(n-1,k)` with `a(0)=1`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235501
@@ -609,7 +609,7 @@ end A235507.P10024803260291525771
 /-!
 # A235510: Number of (n+1) X (1+1) 0..1 arrays with the sum of each 2 X 2 subblock maximum and minimum lexicographically nondecreasing rowwise and columnwise.
 
-The programs for A235510, the canonical program `A235510.P9250496520794656511` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235510 has offset 1).
+The programs for A235510, the canonical program `A235510.P9250496520794656511` is in `Seq.B000.C037`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A235510 has offset 1).
 
 The definition of A235510 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 180 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -618,7 +618,7 @@ The definition of A235510 is `conjectured`: the Lean definition is a formula tha
 
 `ogf((16-6x-23x^2+6x^3+8x^4)/(1-4x+6x^3-x^4-2x^5))`
 
-The canonical program, it is in `Seq.B000.C038`.
+The canonical program, it is in `Seq.B000.C037`.
 -/
 
 namespace A235510

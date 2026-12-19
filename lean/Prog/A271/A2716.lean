@@ -35,7 +35,6 @@ import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
 import Seq.B000.C038
-import Seq.B000.C039
 import Seq.B000.C041
 import Seq.B000.C046
 import Seq.B000.C047
@@ -99,6 +98,9 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2420,6 +2422,10 @@ namespace A271625
 def P17831547170765094060.Spec : Prop :=
   ∀ n, P17831547170765094060.a n = A271625 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17831547170765094060.correct : P17831547170765094060.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A271625] [A271625.P17831547170765094060.f2, A271625.P17831547170765094060.f1, A271625.P17831547170765094060.a, A271625.P5598533269613636058.a] []
+
 end A271625
 
 /-! ## A271625.P4010957925835294675
@@ -4085,6 +4091,10 @@ namespace A271636
 /-- `Δ[Δ[A030441(n)/2]²]` -/
 def P8169327801417872909.Spec : Prop :=
   ∀ n, P8169327801417872909.a n = (A271636 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P8169327801417872909.correct : P8169327801417872909.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A271636] [A271636.P8169327801417872909.f2, A271636.P8169327801417872909.f1, A271636.P8169327801417872909.a, A271636.P3875615987854989896.a] [A030441, A030441.P17828383332589417735.a]
 
 end A271636
 
@@ -6474,6 +6484,10 @@ namespace A271662
 /-- `∑[∑[A100175(n+1)]]` -/
 def P6099617907396610404.Spec : Prop :=
   ∀ n, P6099617907396610404.a n = A271662 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6099617907396610404.correct : P6099617907396610404.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A271662] [A271662.P6099617907396610404.f2, A271662.P6099617907396610404.f1, A271662.P6099617907396610404.a, A271662.P4475472381749549142.a] [A100175, A100175.P7516576353575271630.a]
 
 end A271662
 

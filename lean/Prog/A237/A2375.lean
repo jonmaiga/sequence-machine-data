@@ -84,6 +84,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1201,6 +1202,10 @@ namespace A237516
 /-- `(∑[4*n]+1)*∑[A004277(n)]` -/
 def P155265557313350327.Spec : Prop :=
   ∀ n, P155265557313350327.a n = A237516 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P155265557313350327.correct : P155265557313350327.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A237516] [A237516.P155265557313350327.f1, A237516.P155265557313350327.f2, A237516.P155265557313350327.a, A237516.P16074374390928351392.a] [A004277, A004277.P16884561295845951342.a]
 
 end A237516
 
@@ -5451,6 +5456,10 @@ namespace A237588
 def P13424655340743750486.Spec : Prop :=
   ∀ n, P13424655340743750486.a n = A237588 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13424655340743750486.correct : P13424655340743750486.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A237588] [A237588.P13424655340743750486.f3, A237588.P13424655340743750486.f2, A237588.P13424655340743750486.f1, A237588.P13424655340743750486.a, A237588.P10590847318200798620.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a]
+
 end A237588
 
 /-! ## A237588.P13149048754512711755
@@ -5634,6 +5643,10 @@ namespace A237588
 /-- `1-Δ[A111490(n)]` -/
 def P7798280674771025541.Spec : Prop :=
   ∀ n, P7798280674771025541.a n = A237588 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7798280674771025541.correct : P7798280674771025541.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A237588] [A237588.P7798280674771025541.f1, A237588.P7798280674771025541.a, A237588.P10590847318200798620.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A111490, A111490.P12273219940558635463.f2, A111490.P12273219940558635463.f1, A111490.P12273219940558635463.a]
 
 end A237588
 

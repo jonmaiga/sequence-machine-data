@@ -90,6 +90,9 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -873,6 +876,10 @@ namespace A376214
 /-- `A378684(A380245(n+1))` -/
 def P6209895000144448497.Spec : Prop :=
   ∀ n, P6209895000144448497.a n = A376214 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6209895000144448497.correct : P6209895000144448497.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A376214] [A376214.P6209895000144448497.a, A376214.P18421962197360639000.a] []
 
 end A376214
 
@@ -3629,6 +3636,10 @@ namespace A376267
 def P15855083157081570939.Spec : Prop :=
   ∀ n, (P15855083157081570939.a n : ℤ) = A376267 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15855083157081570939.correct : P15855083157081570939.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A376267] [A376267.P15855083157081570939.f1, A376267.P15855083157081570939.a, A376267.P9390394080289901866.f1, A376267.P9390394080289901866.a] [A078147, A078147.P6737435720449306481.a, A375707, A375707.P9259180855303311650.a, A013929, A013929.P16481699796765016237.f1, A013929.P16481699796765016237.f2, A013929.P16481699796765016237.a, A005361, A005361.P7238185687981551187.a, A000005, A000005.P16091521709108585461.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a]
+
 end A376267
 
 /-! ## A376267.P12213439465356903326
@@ -5618,6 +5629,10 @@ namespace A376285
 /-- `Δ[A078008(2*n)]*A139030(n)` -/
 def P16782883509001600791.Spec : Prop :=
   ∀ n, P16782883509001600791.a n = A376285 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P16782883509001600791.correct : P16782883509001600791.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A376285] [A376285.P16782883509001600791.f1, A376285.P16782883509001600791.a, A376285.P8434348471878484386.a] [A078008, A078008.P1209086084566211837.a, A139030, A139030.P14041001029981953958.a]
 
 end A376285
 

@@ -116,6 +116,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5274,6 +5276,10 @@ namespace A328839
 def P16143014363656511902.Spec : Prop :=
   ∀ n, P16143014363656511902.a n = A328839 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P16143014363656511902.correct : P16143014363656511902.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A328839] [A328839.P16143014363656511902.a, A328839.P1277526487089087654.a] []
+
 end A328839
 
 /-!
@@ -5755,6 +5761,10 @@ namespace A328841
 def P14250407583825153780.Spec : Prop :=
   ∀ n, P14250407583825153780.a n = A328841 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14250407583825153780.correct : P14250407583825153780.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A328841] [A328841.P14250407583825153780.a, A328841.P9871327463584238174.a] []
+
 end A328841
 
 /-! ## A328841.P194101419160717584
@@ -5997,6 +6007,10 @@ namespace A328842
 /-- `n-A276085(A328571(n))` -/
 def P7552652743920273035.Spec : Prop :=
   ∀ n, P7552652743920273035.a n = A328842 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7552652743920273035.correct : P7552652743920273035.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A328842] [A328842.P7552652743920273035.a, A328842.P10384136373523695531.a] []
 
 end A328842
 
@@ -10718,6 +10732,10 @@ namespace A328881
 def P10786910150444059187.Spec : Prop :=
   ∀ n, P10786910150444059187.a n = A328881 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P10786910150444059187.correct : P10786910150444059187.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A328881] [A328881.P10786910150444059187.a, A328881.P6112253542217408788.a] [A131090, A131090.P7320947114519578557.a, A131556, A131556.P17956701227554745357.a, A131666, A131666.P17333934829367052369.a]
+
 end A328881
 
 /-! ## A328881.P11374530423416146594
@@ -11035,7 +11053,7 @@ end A328881
 /-!
 # A328882: a(n) = n - 2^(sum of digits of n).
 
-The programs for A328882, the canonical program `A328882.P7713520551146746960` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328882 has offset 0).
+The programs for A328882, the canonical program `A328882.P5125985178533554090` is in `Seq.B000.C046`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A328882 has offset 0).
 
 The definition of A328882 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -11043,9 +11061,17 @@ The definition of A328882 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A328882.P7713520551146746960
 
 `n-2^A007953(n)`
-
-The canonical program, it is in `Seq.B001.C013`.
 -/
+
+namespace A328882.P7713520551146746960
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (n : ℚ) - (2 : ℚ) ^ (A007953 n : ℤ)
+
+end
+
+end A328882.P7713520551146746960
 
 namespace A328882
 
@@ -11053,31 +11079,28 @@ namespace A328882
 def P7713520551146746960.Spec : Prop :=
   ∀ n, P7713520551146746960.a n = (A328882 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7713520551146746960.correct : P7713520551146746960.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A328882] [A328882.P7713520551146746960.a, A328882.P5125985178533554090.f1, A328882.P5125985178533554090.a] []
+
 end A328882
 
 /-! ## A328882.P5125985178533554090
 
 `n-2^∑{digits}[n, #]`
+
+The canonical program, it is in `Seq.B000.C046`.
 -/
-
-namespace A328882.P5125985178533554090
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  n
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  (n : ℤ) - (2 ^ ((SequenceMachineLib.digits10 (f1 n)).map fun (x : ℕ) => x).sum : ℤ)
-
-end
-
-end A328882.P5125985178533554090
 
 namespace A328882
 
 /-- `n-2^∑{digits}[n, #]` -/
 def P5125985178533554090.Spec : Prop :=
   ∀ n, P5125985178533554090.a n = A328882 n
+
+theorem P5125985178533554090.correct : P5125985178533554090.Spec := by
+  intro n
+  simp only [A328882]
 
 end A328882
 

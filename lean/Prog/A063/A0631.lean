@@ -33,7 +33,6 @@ import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
-import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C044
@@ -97,6 +96,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3483,7 +3483,7 @@ end A063113
 /-!
 # A063114: a(n) = n + product of the nonzero digits of n.
 
-The programs for A063114, the canonical program `A063114.P7069837411164582979` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063114 has offset 1).
+The programs for A063114, the canonical program `A063114.P7069837411164582979` is in `Seq.B001.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A063114 has offset 1).
 
 The definition of A063114 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A051801, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -3492,7 +3492,7 @@ The definition of A063114 is `conditional`: the Lean definition is an OEIS formu
 
 `n+1+A051801(n+1)`
 
-The canonical program, it is in `Seq.B001.C002`.
+The canonical program, it is in `Seq.B001.C003`.
 -/
 
 namespace A063114
@@ -4979,6 +4979,10 @@ namespace A063119
 /-- `A065387(a(n-1))` -/
 def P10692926520963838848.Spec : Prop :=
   ∀ n, P10692926520963838848.a n = A063119 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10692926520963838848.correct : P10692926520963838848.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A063119] [A063119.P10692926520963838848.a, A063119.P9962988430281472205.a] []
 
 end A063119
 

@@ -112,6 +112,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7416,6 +7417,10 @@ namespace A001932
 def P4825169157029718885.Spec : Prop :=
   ∀ n, P4825169157029718885.a n = A001932 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P4825169157029718885.correct : P4825169157029718885.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A001932] [A001932.P4825169157029718885.a, A001932.P5972703990113433722.a] [A000045, A000045.P11838749114346432762.a, A000129, A000129.P3563729298025900801.a, A006684, A006684.P7042112945782024441.a, A118658, A118658.P8652943087803871292.a]
+
 end A001932
 
 /-! ## A001932.P14173758771678762299
@@ -10835,6 +10840,10 @@ namespace A001949
 def P12528151133233879083.Spec : Prop :=
   ∀ n, P12528151133233879083.a n = A001949 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12528151133233879083.correct : P12528151133233879083.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A001949] [A001949.P12528151133233879083.f1, A001949.P12528151133233879083.a, A001949.P1010122531761527976.a] [A000322, A000322.P11799606258614685425.a, A135056, A135056.P186587444853908980.a]
+
 end A001949
 
 /-! ## A001949.P3600306630864249634
@@ -10857,6 +10866,10 @@ namespace A001949
 /-- `(A135493(n+1)-A023424(n)-1)/4` -/
 def P3600306630864249634.Spec : Prop :=
   ∀ n, P3600306630864249634.a n = (A001949 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P3600306630864249634.correct : P3600306630864249634.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A001949] [A001949.P3600306630864249634.a, A001949.P1010122531761527976.a] [A023424, A023424.P3701380126245831961.a, A135493, A135493.P54940314983461200.a]
 
 end A001949
 
@@ -24124,6 +24137,13 @@ namespace A001998
 def P11207049649848059706.Spec : Prop :=
   ∀ n, P11207049649848059706.a n = A001998 n
 
+/-- Found by the tactic `unfold_references`. -/
+theorem P11207049649848059706.correct : P11207049649848059706.Spec := by
+  intro n
+  simp only [A001998, Nat.add_sub_cancel, A001998.P11207049649848059706.a, A001998.P10252871859265119530.a, A005418, A005418.P8346751238457652040.a, A056327, A056327.P11311420995062191100.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
+
 end A001998
 
 /-! ## A001998.P10956317261642204118
@@ -24146,6 +24166,13 @@ namespace A001998
 /-- `1+A056326(n+1)+A056327(n+1)` -/
 def P10956317261642204118.Spec : Prop :=
   ∀ n, P10956317261642204118.a n = A001998 n
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P10956317261642204118.correct : P10956317261642204118.Spec := by
+  intro n
+  simp only [A001998, Nat.add_sub_cancel, A001998.P10956317261642204118.a, A001998.P10252871859265119530.a, A056326, A056326.P13285734018320765165.a, A056327, A056327.P11311420995062191100.a, A005418, A005418.P8346751238457652040.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | ((try field_simp); ring_nf)
 
 end A001998
 

@@ -109,6 +109,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2950,7 +2951,7 @@ end A244736
 /-!
 # A244737: Numbers k such that (prime(k) mod 5) is odd.
 
-The programs for A244737, the canonical program `A244737.P1957845354810666174` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244737 has offset 1).
+The programs for A244737, the canonical program `A244737.P1957845354810666174` is in `Seq.B003.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A244737 has offset 1).
 
 The definition of A244737 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3016,7 +3017,7 @@ end A244737
 
 `lt[A005097(n+1)%5, 2]+2`
 
-The canonical program, it is in `Seq.B003.C004`.
+The canonical program, it is in `Seq.B003.C003`.
 -/
 
 namespace A244737
@@ -5469,6 +5470,10 @@ namespace A244750
 /-- `a(n-1)/(1-1/2)` -/
 def P13464502101871954097.Spec : Prop :=
   ∀ n, P13464502101871954097.a n = (A244750 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13464502101871954097.correct : P13464502101871954097.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A244750] [A244750.P13464502101871954097.a, A244750.P5001046502233057077.a] []
 
 end A244750
 
@@ -17191,6 +17196,10 @@ namespace A244796
 /-- `A000005(A006093(n+1))-1` -/
 def P7539663189522148448.Spec : Prop :=
   ∀ n, P7539663189522148448.a n = A244796 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7539663189522148448.correct : P7539663189522148448.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A244796] [A244796.P7539663189522148448.a, A244796.P11267553040901324862.a] []
 
 end A244796
 

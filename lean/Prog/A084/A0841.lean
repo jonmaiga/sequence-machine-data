@@ -119,6 +119,9 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5072,6 +5075,10 @@ namespace A084128
 def P7891617311457941142.Spec : Prop :=
   ∀ n, P7891617311457941142.a n = (A084128 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7891617311457941142.correct : P7891617311457941142.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A084128] [A084128.P7891617311457941142.a, A084128.P10414437184963256128.a] []
+
 end A084128
 
 /-! ## A084128.P7899641299391261925
@@ -6706,6 +6713,26 @@ namespace A084136
 def P13555712873745552294.Spec : Prop :=
   ∀ n, P13555712873745552294.a n = A084136 n
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P13555712873745552294.correct : P13555712873745552294.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A084136, Nat.add_sub_cancel, A084136.P13555712873745552294.f1, A084136.P13555712873745552294.a, A084136.P16530498530855374463.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try norm_num
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 3) [1, -2, -3] [1, -3, -5, 7] [1] [1, -3, -5, 7] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd, Finset.sum_range_succ]
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 3) [1, -2, -3] [1, -2, -7] [1] [1, -2, -7] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega]
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
+
 end A084136
 
 /-! ## A084136.P653783653346335868
@@ -6729,6 +6756,36 @@ namespace A084136
 def P653783653346335868.Spec : Prop :=
   ∀ n, P653783653346335868.a n = A084136 n
 
+/-- Found by the tactic `generating_function`. -/
+theorem P653783653346335868.correct : P653783653346335868.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A084136, Nat.add_sub_cancel, A084136.P653783653346335868.a, A084136.P16530498530855374463.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 2 - 1 = m + 1 by omega, show m + 1 < m + 2 by omega, show m + 2 - 2 = m by omega, show m < m + 2 by omega, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 3) _ _ (by simp)]
+        simp only [show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+
 end A084136
 
 /-! ## A084136.P334417333225083974
@@ -6751,6 +6808,36 @@ namespace A084136
 /-- `a(n-2)-2*(2-3*a(n-2)-a(n-1))` -/
 def P334417333225083974.Spec : Prop :=
   ∀ n, P334417333225083974.a n = A084136 n
+
+/-- Found by the tactic `generating_function`. -/
+theorem P334417333225083974.correct : P334417333225083974.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A084136, Nat.add_sub_cancel, A084136.P334417333225083974.a, A084136.P16530498530855374463.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ← ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 3 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 2 - 1 = m + 1 by omega, show m + 1 < m + 2 by omega, show m + 2 - 2 = m by omega, show m < m + 2 by omega, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 3) _ _ (by simp)]
+        simp only [show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A084136
 
@@ -6797,6 +6884,10 @@ namespace A084136
 /-- `4*A084150(n)+1` -/
 def P2334789646197823032.Spec : Prop :=
   ∀ n, P2334789646197823032.a n = A084136 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P2334789646197823032.correct : P2334789646197823032.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A084136] [A084136.P2334789646197823032.a, A084136.P16530498530855374463.a] [A084150, A084150.P17759892118994458570.a]
 
 end A084136
 
@@ -9117,6 +9208,10 @@ namespace A084151
 /-- `∑[A136201(2*n+1)]-A136201(2*n+1)` -/
 def P16801872140227625415.Spec : Prop :=
   ∀ n, P16801872140227625415.a n = A084151 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P16801872140227625415.correct : P16801872140227625415.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A084151] [A084151.P16801872140227625415.f1, A084151.P16801872140227625415.a, A084151.P15894548203956354919.a] [A136201, A136201.P4625389251603505558.a]
 
 end A084151
 
@@ -11967,6 +12062,10 @@ namespace A084159
 /-- `Δ[(1-A174191(n))²]` -/
 def P5416793191882971071.Spec : Prop :=
   ∀ n, P5416793191882971071.a n = A084159 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5416793191882971071.correct : P5416793191882971071.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A084159] [A084159.P5416793191882971071.f1, A084159.P5416793191882971071.a, A084159.P5402543856181824921.a] [A174191, A174191.P2126176400558335772.a]
 
 end A084159
 
@@ -18490,7 +18589,7 @@ end A084182
 /-!
 # A084183: Jacobsthal reverse-pair sequence.
 
-The programs for A084183, the canonical program `A084183.P10855157269450556446` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084183 has offset 0).
+The programs for A084183, the canonical program `A084183.P10855157269450556446` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084183 has offset 0).
 
 The definition of A084183 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -18499,7 +18598,7 @@ The definition of A084183 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x+2x^2+2x^3)/(1+x-4x^2-4x^3))`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A084183
@@ -19007,7 +19106,7 @@ end A084183
 /-!
 # A084184: Partial sums of a Jacobsthal related sequence.
 
-The programs for A084184, the canonical program `A084184.P1262505878033911118` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084184 has offset 0).
+The programs for A084184, the canonical program `A084184.P1262505878033911118` is in `Seq.B000.C015`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A084184 has offset 0).
 
 The definition of A084184 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -19069,7 +19168,7 @@ end A084184
 
 `5*a(n-2)-4*a(n-4)` with `a(0)=0, a(1)=1, a(2)=2, a(3)=7`
 
-The canonical program, it is in `Seq.B000.C016`.
+The canonical program, it is in `Seq.B000.C015`.
 -/
 
 namespace A084184

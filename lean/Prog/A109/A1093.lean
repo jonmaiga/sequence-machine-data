@@ -105,6 +105,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3674,7 +3675,7 @@ end A109342.P3593375889393220052
 /-!
 # A109344: a(n) consists of n 4's, n-1 8's and a single 9 (in that order).
 
-The programs for A109344, the canonical program `A109344.P5452736082127484610` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A109344 has offset 1).
+The programs for A109344, the canonical program `A109344.P6224184998693628146` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A109344 has offset 1).
 
 The definition of A109344 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -3682,9 +3683,17 @@ The definition of A109344 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A109344.P5452736082127484610
 
 `(2*10^(n+1)/3+1/3)²`
-
-The canonical program, it is in `Seq.B000.C019`.
 -/
+
+namespace A109344.P5452736082127484610
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((2 * 10 ^ (n + 1) : ℚ) / 3 + (1 : ℚ) / 3) ^ 2
+
+end
+
+end A109344.P5452736082127484610
 
 namespace A109344
 
@@ -3692,31 +3701,28 @@ namespace A109344
 def P5452736082127484610.Spec : Prop :=
   ∀ n, P5452736082127484610.a n = (A109344 (n + 1) : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5452736082127484610.correct : P5452736082127484610.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A109344] [A109344.P5452736082127484610.a, A109344.P6224184998693628146.f1, A109344.P6224184998693628146.a] []
+
 end A109344
 
 /-! ## A109344.P6224184998693628146
 
 `(∑[10*a(n-1)]+1)²` with `a(0)=6`
+
+The canonical program, it is in `Seq.B000.C019`.
 -/
-
-namespace A109344.P6224184998693628146
-noncomputable section
-
-def f1 : ℕ → ℕ := SequenceMachineLib.rec [6] fun n f1 =>
-  10 * f1 (n - 1)
-
-def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
-  (∑ j ∈ Finset.range (n + 1), f1 j + 1) ^ 2
-
-end
-
-end A109344.P6224184998693628146
 
 namespace A109344
 
 /-- `(∑[10*a(n-1)]+1)²` -/
 def P6224184998693628146.Spec : Prop :=
   ∀ n, (P6224184998693628146.a n : ℤ) = A109344 (n + 1)
+
+theorem P6224184998693628146.correct : P6224184998693628146.Spec := by
+  intro n
+  simp only [A109344, Nat.add_sub_cancel]
 
 end A109344
 

@@ -105,6 +105,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3992,7 +3993,7 @@ end A281858
 /-!
 # A281859: Curious identities based on the Armstrong number 407 = A005188(13).
 
-The programs for A281859, the canonical program `A281859.P15233000182421024723` is in `Seq.B000.C042`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A281859 has offset 1).
+The programs for A281859, the canonical program `A281859.P6905813144169094004` is in `Seq.B001.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A281859 has offset 1).
 
 The definition of A281859 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -4000,15 +4001,27 @@ The definition of A281859 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A281859.P15233000182421024723
 
 `(1+2^(1+n+1)*5^(n+1)+2^(1+2*(n+1))*25^(n+1)+1000^(n+1))/3`
-
-The canonical program, it is in `Seq.B000.C042`.
 -/
+
+namespace A281859.P15233000182421024723
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (1 + 2 ^ (1 + (n + 1)) * 5 ^ (n + 1) + 2 ^ (1 + 2 * (n + 1)) * 25 ^ (n + 1) + 1000 ^ (n + 1) : ℚ) / 3
+
+end
+
+end A281859.P15233000182421024723
 
 namespace A281859
 
 /-- `(1+2^(1+n+1)*5^(n+1)+2^(1+2*(n+1))*25^(n+1)+1000^(n+1))/3` -/
 def P15233000182421024723.Spec : Prop :=
   ∀ n, P15233000182421024723.a n = (A281859 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P15233000182421024723.correct : P15233000182421024723.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A281859] [A281859.P15233000182421024723.a, A281859.P6905813144169094004.a] [A093137, A093137.P11781080347520605932.a, A133384, A133384.P8020588473771031997.a]
 
 end A281859
 
@@ -4061,23 +4074,19 @@ end A281859
 /-! ## A281859.P6905813144169094004
 
 `A093137(n+1)*A133384(2*n+1)-1`
+
+The canonical program, it is in `Seq.B001.C011`.
 -/
-
-namespace A281859.P6905813144169094004
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A093137 (n + 1) * A133384 (2 * n + 1) - 1
-
-end
-
-end A281859.P6905813144169094004
 
 namespace A281859
 
 /-- `A093137(n+1)*A133384(2*n+1)-1` -/
 def P6905813144169094004.Spec : Prop :=
   ∀ n, P6905813144169094004.a n = A281859 (n + 1)
+
+theorem P6905813144169094004.correct : P6905813144169094004.Spec := by
+  intro n
+  simp only [A281859, Nat.add_sub_cancel]
 
 end A281859
 

@@ -88,6 +88,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3754,6 +3755,10 @@ namespace A219390
 def P9009530350737471632.Spec : Prop :=
   ∀ n, P9009530350737471632.a n = A219390 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9009530350737471632.correct : P9009530350737471632.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A219390] [A219390.P9009530350737471632.f1, A219390.P9009530350737471632.a, A219390.P17150077939141016358.a] [A040035, A040035.P4080685040601356505.a, A219191, A219191.P9095047944895296053.a, A057570, A057570.P12081305175984280186.a]
+
 end A219390
 
 /-! ## A219390.P757973894414532146
@@ -3895,6 +3900,10 @@ namespace A219390
 /-- `∑[2*n*A040011(n+1)]` -/
 def P12768477785239160798.Spec : Prop :=
   ∀ n, P12768477785239160798.a n = A219390 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12768477785239160798.correct : P12768477785239160798.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A219390] [A219390.P12768477785239160798.f1, A219390.P12768477785239160798.a, A219390.P17150077939141016358.a] [A040011, A040011.P12223689499293120436.a, A219191, A219191.P9095047944895296053.a, A057570, A057570.P12081305175984280186.a]
 
 end A219390
 
@@ -4425,6 +4434,10 @@ namespace A219392
 /-- `∑[2*n*A040029(n+1)]` -/
 def P1347133697640019344.Spec : Prop :=
   ∀ n, P1347133697640019344.a n = A219392 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P1347133697640019344.correct : P1347133697640019344.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A219392] [A219392.P1347133697640019344.f1, A219392.P1347133697640019344.a, A219392.P10020349146204699886.a] [A040029, A040029.P13014443910113384287.a]
 
 end A219392
 
@@ -6086,6 +6099,10 @@ namespace A219396
 /-- `∑[(A131743(2*n+1)^4+1)*n]` -/
 def P8464719226687178807.Spec : Prop :=
   ∀ n, P8464719226687178807.a n = A219396 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8464719226687178807.correct : P8464719226687178807.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A219396] [A219396.P8464719226687178807.f1, A219396.P8464719226687178807.a, A219396.P692689812736971188.a] [A131743, A131743.P15251528054321007648.a]
 
 end A219396
 

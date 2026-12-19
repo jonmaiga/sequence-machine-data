@@ -101,6 +101,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -676,6 +678,10 @@ namespace A004302
 def P11032784772539872211.Spec : Prop :=
   ∀ n, P11032784772539872211.a n = A004302 n
 
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P11032784772539872211.correct : P11032784772539872211.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A004302] [A004302.P11032784772539872211.f2, A004302.P11032784772539872211.f1, A004302.P11032784772539872211.a, A004302.P8108728009530160138.a] [A000217, A000217.P10269402890581615239.a, A000292, A000292.P18322089543142633594.a, A008911, A008911.P13273812959186450040.a]
+
 end A004302
 
 /-! ## A004302.P1608610278753161423
@@ -728,6 +734,10 @@ namespace A004302
 /-- `A000292(n)*A179865(n+1)` -/
 def P14152469808558380227.Spec : Prop :=
   ∀ n, P14152469808558380227.a n = A004302 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14152469808558380227.correct : P14152469808558380227.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A004302] [A004302.P14152469808558380227.a, A004302.P8108728009530160138.a] [A000217, A000217.P10269402890581615239.a, A000292, A000292.P18322089543142633594.a, A179865, A179865.P16204913461718269987.a]
 
 end A004302
 
@@ -4228,6 +4238,10 @@ namespace A004320
 /-- `∑[∑[A014105(n)]]` -/
 def P9875000681614793961.Spec : Prop :=
   ∀ n, P9875000681614793961.a n = A004320 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P9875000681614793961.correct : P9875000681614793961.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A004320] [A004320.P9875000681614793961.f2, A004320.P9875000681614793961.f1, A004320.P9875000681614793961.a, A004320.P14002366152847676600.a] [A014105, A014105.P182524374866796289.a]
 
 end A004320
 

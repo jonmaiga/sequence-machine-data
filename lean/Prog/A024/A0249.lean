@@ -6665,7 +6665,7 @@ end A024914
 /-!
 # A024916: a(n) = Sum_{k=1..n} k*floor(n/k); also Sum_{k=1..n} sigma(k) where sigma(n) = sum of divisors of n (A000203).
 
-The programs for A024916, the canonical program `A024916.P288223747059110690` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024916 has offset 1).
+The programs for A024916, the canonical program `A024916.P288223747059110690` is in `Seq.B000.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A024916 has offset 1).
 
 The definition of A024916 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `∑{#}[n, (#+1)*floor((n+1)/(#+1))]` (program `A024916.P288223747059110690`, by `A024916.P288223747059110690.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6852,7 +6852,7 @@ end A024916
 
 `∑{#}[n, (#+1)*floor((n+1)/(#+1))]`
 
-The canonical program, it is in `Seq.B000.C006`.
+The canonical program, it is in `Seq.B000.C005`.
 -/
 
 namespace A024916
@@ -17190,6 +17190,10 @@ namespace A024999
 def P4560134096821388279.Spec : Prop :=
   ∀ n, P4560134096821388279.a n = A024999 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P4560134096821388279.correct : P4560134096821388279.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A024999] [A024999.P4560134096821388279.f1, A024999.P4560134096821388279.a, A024999.P12476340926576179036.a] [A016259, A016259.P4145220330907529218.a, A020979, A020979.P9921577355019025596.a]
+
 end A024999
 
 /-! ## A024999.P12476340926576179036
@@ -17306,6 +17310,10 @@ namespace A024999
 /-- `A016259(n+1)-A016257(n+1)` -/
 def P1694716488285907620.Spec : Prop :=
   ∀ n, P1694716488285907620.a n = A024999 n
+
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P1694716488285907620.correct : P1694716488285907620.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A024999] [A024999.P1694716488285907620.a, A024999.P12476340926576179036.a] [A016257, A016257.P13827617299319028666.a, A016259, A016259.P4145220330907529218.a]
 
 end A024999
 

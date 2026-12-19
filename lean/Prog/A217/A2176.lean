@@ -110,6 +110,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -190,7 +192,7 @@ end A217601.P11532194020232241983
 /-!
 # A217602: Let a(1) = 1. If n and a(n-1) have the same parity, a(n) = n + a(n-1), otherwise a(n) = abs(n - a(n-1)).
 
-The programs for A217602, the canonical program `A217602.P7121393971230136230` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217602 has offset 1).
+The programs for A217602, the canonical program `A217602.P7121393971230136230` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217602 has offset 1).
 
 The definition of A217602 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -199,7 +201,7 @@ The definition of A217602 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+4x^2+4x^3-2x^4+4x^5+2x^6+8x^7-3x^8-2x^10)/(1-x+x^2-x^3-x^8+x^9-x^10+x^11))`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A217602
@@ -500,6 +502,10 @@ namespace A217612
 /-- `A001358(A111457(n+1)+1)-A000040(n+1)` -/
 def P1151416364865223151.Spec : Prop :=
   ∀ n, P1151416364865223151.a n = A217612 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1151416364865223151.correct : P1151416364865223151.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A217612] [A217612.P1151416364865223151.a, A217612.P9931106487089638916.a] []
 
 end A217612
 
@@ -1120,7 +1126,7 @@ end A217614.P8626637524259597254
 /-!
 # A217615: G.f.: Sum_{n>=0} x^n * Sum_{k=0..n} binomial(n,k)^2 * x^k*(1-x)^(n-k).
 
-The programs for A217615, the canonical program `A217615.P17395009876465752197` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217615 has offset 0).
+The programs for A217615, the canonical program `A217615.P17395009876465752197` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217615 has offset 0).
 
 The definition of A217615 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -1129,7 +1135,7 @@ The definition of A217615 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `∑{#}[floor(n/2), C(2*#, #)*C(n-2*#, #)]`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A217615
@@ -1194,6 +1200,10 @@ namespace A217615
 def P18138026555093680226.Spec : Prop :=
   ∀ n, P18138026555093680226.a n = A217615 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P18138026555093680226.correct : P18138026555093680226.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A217615] [A217615.P18138026555093680226.f1, A217615.P18138026555093680226.a, A217615.P17395009876465752197.f1, A217615.P17395009876465752197.a] [A385572, A385572.P16973711511248026853.f1, A385572.P16973711511248026853.a]
+
 end A217615
 
 /-! ## A217615.P14370124624282461723
@@ -1216,6 +1226,10 @@ namespace A217615
 /-- `A385572(n+1)-A385572(n)` -/
 def P14370124624282461723.Spec : Prop :=
   ∀ n, P14370124624282461723.a n = A217615 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14370124624282461723.correct : P14370124624282461723.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A217615] [A217615.P14370124624282461723.a, A217615.P17395009876465752197.f1, A217615.P17395009876465752197.a] [A385572, A385572.P16973711511248026853.f1, A385572.P16973711511248026853.a]
 
 end A217615
 
@@ -2002,6 +2016,10 @@ namespace A217622
 /-- `A000040(A031215(n+1))` -/
 def P17767836669179899199.Spec : Prop :=
   ∀ n, P17767836669179899199.a n = A217622 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P17767836669179899199.correct : P17767836669179899199.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A217622] [A217622.P17767836669179899199.a, A217622.P13107653143399971552.a] []
 
 end A217622
 
@@ -3063,6 +3081,10 @@ namespace A217624
 def P5599980525078924398.Spec : Prop :=
   ∀ n, P5599980525078924398.a n = A217624 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5599980525078924398.correct : P5599980525078924398.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A217624] [A217624.P5599980525078924398.a, A217624.P10742200769758054198.a] []
+
 end A217624
 
 /-! ## A217624.P10390371103586776899
@@ -3706,7 +3728,7 @@ end A217626.P8979372277816343933
 /-!
 # A217627: a(n) is the sum of the products of the nonzero digits of the numbers from 1 to n.
 
-The programs for A217627, the canonical program `A217627.P14441285067768009664` is in `Seq.B000.C036`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217627 has offset 1).
+The programs for A217627, the canonical program `A217627.P14441285067768009664` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A217627 has offset 1).
 
 The definition of A217627 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -3715,7 +3737,7 @@ The definition of A217627 is `conjectured`: the Lean definition is a formula tha
 
 `∑[∏{digits}[1+n, gcd(#, #!²)]]`
 
-The canonical program, it is in `Seq.B000.C036`.
+The canonical program, it is in `Seq.B000.C035`.
 -/
 
 namespace A217627

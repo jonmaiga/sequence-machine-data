@@ -108,6 +108,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5944,6 +5946,10 @@ namespace A094958
 def P7965560121350372185.Spec : Prop :=
   ∀ n, P7965560121350372185.a n = (A094958 (n + 1) : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7965560121350372185.correct : P7965560121350372185.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A094958] [A094958.P7965560121350372185.a, A094958.P10548225227132967451.a] []
+
 end A094958
 
 /-! ## A094958.P542139778554792852
@@ -6316,6 +6322,10 @@ namespace A094958
 def P7860141826748397177.Spec : Prop :=
   ∀ n, P7860141826748397177.a n = (A094958 (n + 1) : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7860141826748397177.correct : P7860141826748397177.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094958] [A094958.P7860141826748397177.a, A094958.P10548225227132967451.a] [A029745, A029745.P550331357082442530.a, A040001, A040001.P3736219326973752799.a]
+
 end A094958
 
 /-! ## A094958.P17836154364217645474
@@ -6501,7 +6511,7 @@ end A094963.P3361765405392092554
 /-!
 # A094966: Left-hand neighbors of Fibonacci numbers in Stern's diatomic series.
 
-The programs for A094966, the canonical program `A094966.P4987069115507865468` is in `Seq.B001.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A094966 has offset 0).
+The programs for A094966, the canonical program `A094966.P8123539310128885988` is in `Seq.B000.C017`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A094966 has offset 0).
 
 The definition of A094966 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -6509,17 +6519,9 @@ The definition of A094966 is `assumedProven` (OEIS-proven): the Lean definition 
 /-! ## A094966.P8123539310128885988
 
 `ogf((x+x^2)/(1-3x^2+x^4))`
+
+The canonical program, it is in `Seq.B000.C017`.
 -/
-
-namespace A094966.P8123539310128885988
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  SequenceMachineLib.ogf [0, 1, 1] [1, 0, -3, 0, 1] n
-
-end
-
-end A094966.P8123539310128885988
 
 namespace A094966
 
@@ -6527,20 +6529,36 @@ namespace A094966
 def P8123539310128885988.Spec : Prop :=
   ∀ n, P8123539310128885988.a n = A094966 n
 
+theorem P8123539310128885988.correct : P8123539310128885988.Spec := by
+  intro n
+  simp only [A094966]
+
 end A094966
 
 /-! ## A094966.P4987069115507865468
 
 `A000045(n)*(1+(-1)^n)/2+A000045(n+1)*(1-(-1)^n)/2`
-
-The canonical program, it is in `Seq.B001.C004`.
 -/
+
+namespace A094966.P4987069115507865468
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000045 n * (1 + (-1) ^ n) : ℚ) / 2 + (A000045 (n + 1) * (1 - (-1) ^ n) : ℚ) / 2
+
+end
+
+end A094966.P4987069115507865468
 
 namespace A094966
 
 /-- `A000045(n)*(1+(-1)^n)/2+A000045(n+1)*(1-(-1)^n)/2` -/
 def P4987069115507865468.Spec : Prop :=
   ∀ n, P4987069115507865468.a n = (A094966 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P4987069115507865468.correct : P4987069115507865468.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A094966] [A094966.P4987069115507865468.a, A094966.P8123539310128885988.a] [A000045, A000045.P11838749114346432762.a]
 
 end A094966
 
@@ -7014,6 +7032,36 @@ namespace A094967
 /-- `ogf((1+x-x^2-x^3)/(1-3x^2+x^4))` -/
 def P2319598533744467991.Spec : Prop :=
   ∀ n, P2319598533744467991.a n = A094967 n
+
+/-- Found by the tactic `generating_function`. -/
+theorem P2319598533744467991.correct : P2319598533744467991.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A094967, Nat.add_sub_cancel, A094967.P2319598533744467991.a, A094967.P3814088623983688805.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 | 3 =>
+      rw [SequenceMachineLib.ogf_apply]
+      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
+      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
+      try norm_num [SequenceMachineLib.roundAway]
+      try decide
+    | m + 4 =>
+      first
+      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 4) _ _ (by simp) (by simp)]
+        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+        try push_cast
+        simp (disch := omega) only [ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 4 = m by omega, show m < m + 4 by omega, ↓reduceIte]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+      | rw [SequenceMachineLib.rec_of_le (n := m + 4) _ _ (by simp)]
+        simp only [show m + 4 - 2 = m + 2 by omega, show m + 2 < m + 4 by omega, show m + 4 - 4 = m by omega, show m < m + 4 by omega, ↓reduceIte]
+        try push_cast
+        simp (disch := omega) only [← ih]
+        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 4 - 1 = m + 3 by omega, show m + 4 - 2 = m + 2 by omega, show m + 4 - 3 = m + 1 by omega, show m + 4 - 4 = m by omega]
+        try push_cast
+        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
 
 end A094967
 

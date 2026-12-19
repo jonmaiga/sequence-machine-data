@@ -106,6 +106,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -368,6 +369,10 @@ namespace A368900
 /-- `A369031(A253563(n))` -/
 def P6963895641084918600.Spec : Prop :=
   ∀ n, P6963895641084918600.a n = A368900 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6963895641084918600.correct : P6963895641084918600.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A368900] [A368900.P6963895641084918600.a, A368900.P17836949216139892401.a] []
 
 end A368900
 
@@ -1571,6 +1576,10 @@ namespace A368905
 def P7170294863447681690.Spec : Prop :=
   ∀ n, P7170294863447681690.a n = A368905 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7170294863447681690.correct : P7170294863447681690.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A368905] [A368905.P7170294863447681690.a, A368905.P389147492042949560.a] []
+
 end A368905
 
 /-! ## A368905.P10841920181470735347
@@ -1994,6 +2003,10 @@ namespace A368909
 def P15574451926928595960.Spec : Prop :=
   ∀ n, P15574451926928595960.a n = A368909 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15574451926928595960.correct : P15574451926928595960.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A368909] [A368909.P15574451926928595960.a, A368909.P787331260078273117.a] []
+
 end A368909
 
 /-! ## A368909.P13853718524711062460
@@ -2039,6 +2052,10 @@ namespace A368909
 /-- `A003415(A324054(n))%2` -/
 def P15431150724558900572.Spec : Prop :=
   ∀ n, P15431150724558900572.a n = A368909 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15431150724558900572.correct : P15431150724558900572.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A368909] [A368909.P15431150724558900572.a, A368909.P787331260078273117.a] []
 
 end A368909
 
@@ -2551,6 +2568,10 @@ namespace A368913
 def P9951323844155584613.Spec : Prop :=
   ∀ n, P9951323844155584613.a n = A368913 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P9951323844155584613.correct : P9951323844155584613.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A368913] [A368913.P9951323844155584613.a, A368913.P7874936486369943063.a] []
+
 end A368913
 
 /-! ## A368913.P3162901086773676214
@@ -2573,6 +2594,10 @@ namespace A368913
 /-- `A359550(A342001(n+1))-A368915(n+1)` -/
 def P3162901086773676214.Spec : Prop :=
   ∀ n, P3162901086773676214.a n = A368913 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P3162901086773676214.correct : P3162901086773676214.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A368913] [A368913.P3162901086773676214.a, A368913.P7874936486369943063.a] []
 
 end A368913
 
@@ -3231,6 +3256,10 @@ namespace A368916
 /-- `A368914(A276086(n))` -/
 def P587276839452586794.Spec : Prop :=
   ∀ n, P587276839452586794.a n = A368916 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P587276839452586794.correct : P587276839452586794.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A368916] [A368916.P587276839452586794.a, A368916.P8424789293503655339.a] []
 
 end A368916
 
@@ -4651,6 +4680,10 @@ namespace A368922
 /-- `A368921(n)-A003415(A003415(n))` -/
 def P2037133819672164332.Spec : Prop :=
   ∀ n, P2037133819672164332.a n = A368922 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P2037133819672164332.correct : P2037133819672164332.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A368922] [A368922.P2037133819672164332.a, A368922.P14212543227731437935.a] []
 
 end A368922
 
@@ -8900,6 +8933,10 @@ namespace A368990
 /-- `1-A336834(n)` -/
 def P4480518788388141346.Spec : Prop :=
   ∀ n, P4480518788388141346.a n = A368990 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4480518788388141346.correct : P4480518788388141346.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A368990] [A368990.P4480518788388141346.a, A368990.P4935486375508684149.a] []
 
 end A368990
 

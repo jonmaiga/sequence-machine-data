@@ -106,6 +106,9 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.offset_window_closers_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3858,6 +3861,10 @@ namespace A212134
 def P5125746071743104142.Spec : Prop :=
   ∀ n, P5125746071743104142.a n = A212134 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5125746071743104142.correct : P5125746071743104142.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A212134] [A212134.P5125746071743104142.f1, A212134.P5125746071743104142.a, A212134.P2043333068734268830.a] [A188667, A188667.P3598408033838678507.a]
+
 end A212134
 
 /-! ## A212134.P13969515770262267625
@@ -6769,23 +6776,37 @@ end A212155.P14848294291464952905
 /-!
 # A212156: a(n) = ((6*A023000(n))^3 + 1)/7^n, n >= 0.
 
-The programs for A212156, the canonical program `A212156.P13956114168249349899` is in `Seq.B001.C009`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212156 has offset 0).
+The programs for A212156, the canonical program `A212156.P6561924947263816953` is in `Seq.B000.C035`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A212156 has offset 0).
 
-The definition of A212156 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A212156 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `((6*A023000(n))^3+1)/7^n` (program `A212156.P13956114168249349899`, by `A212156.P13956114168249349899.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A212156.P13956114168249349899
 
 `((6*A023000(n))^3+1)/7^n`
 
-The canonical program, it is in `Seq.B001.C009`.
+The name formula of the sequence (the formula in its OEIS name, parsed automatically).
 -/
+
+namespace A212156.P13956114168249349899
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  ((6 * A023000 n) ^ 3 + 1 : ℚ) / (7 ^ n : ℚ)
+
+end
+
+end A212156.P13956114168249349899
 
 namespace A212156
 
 /-- `((6*A023000(n))^3+1)/7^n` -/
 def P13956114168249349899.Spec : Prop :=
   ∀ n, P13956114168249349899.a n = (A212156 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13956114168249349899.correct : P13956114168249349899.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A212156] [A212156.P13956114168249349899.a, A212156.P6561924947263816953.a] [A023000, A023000.P211291010459174643.a]
 
 end A212156
 
@@ -6815,23 +6836,19 @@ end A212156
 /-! ## A212156.P6561924947263816953
 
 `(7^n-3)*7^n+3`
+
+The canonical program, it is in `Seq.B000.C035`.
 -/
-
-namespace A212156.P6561924947263816953
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  ((7 ^ n : ℤ) - 3) * (7 ^ n : ℤ) + 3
-
-end
-
-end A212156.P6561924947263816953
 
 namespace A212156
 
 /-- `(7^n-3)*7^n+3` -/
 def P6561924947263816953.Spec : Prop :=
   ∀ n, P6561924947263816953.a n = A212156 n
+
+theorem P6561924947263816953.correct : P6561924947263816953.Spec := by
+  intro n
+  simp only [A212156]
 
 end A212156
 
@@ -8613,6 +8630,26 @@ namespace A212161
 def P7143530341414394442.Spec : Prop :=
   ∀ n, P7143530341414394442.a n = A212161 n
 
+/-- Found by the tactic `common_recurrence`. -/
+theorem P7143530341414394442.correct : P7143530341414394442.Spec := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    simp only [A212161, Nat.add_sub_cancel, A212161.P7143530341414394442.a, A212161.P14907903541338454195.a, A146510, A146510.P2708140337693176363.a, SequenceMachineLib.memo_apply] at ih ⊢
+    match n with
+    | 0 | 1 | 2 =>
+      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
+      try norm_num
+    | m + 3 =>
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 3) [6, 4, 7] [1, -1, -1, 1] [1] [1, -1, -1, 1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      try push_cast
+      simp (disch := omega) only [← ih]
+      try simp only [add_assoc, Nat.reduceAdd, show m + 1 - 1 = m by omega, show m + 2 - 1 = m + 1 by omega, show m + 3 - 1 = m + 2 by omega, show m + 4 - 1 = m + 3 by omega]
+      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 3) [1, 3, 11] [1, -1, -1, 1] [1] [1, -1, -1, 1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
+      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
+      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
+
 end A212161
 
 /-! ## A212161.P5503360159693142325
@@ -8684,6 +8721,10 @@ namespace A212161
 /-- `∑[lcm(9, A280193(n))-5]+2` -/
 def P8258421627604098190.Spec : Prop :=
   ∀ n, P8258421627604098190.a n = A212161 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P8258421627604098190.correct : P8258421627604098190.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A212161] [A212161.P8258421627604098190.f1, A212161.P8258421627604098190.a, A212161.P14907903541338454195.a] [A280193, A280193.P18260406305001419357.a]
 
 end A212161
 
@@ -9103,6 +9144,10 @@ namespace A212164
 def P13991464936699392496.Spec : Prop :=
   ∀ n, (P13991464936699392496.a n : ℤ) = A212164 (n + 1)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13991464936699392496.correct : P13991464936699392496.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A212164] [A212164.P13991464936699392496.f1, A212164.P13991464936699392496.f2, A212164.P13991464936699392496.a, A212164.P17151163733821615941.f1, A212164.P17151163733821615941.f2, A212164.P17151163733821615941.a] [A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A051903, A051903.P2322391309586276104.a, A225230, A225230.P5717106397182085981.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A067029, A067029.P8935409760018782162.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
+
 end A212164
 
 /-! ## A212164.P18335103187597118506
@@ -9302,6 +9347,10 @@ namespace A212165
 /-- `lt[A225230(n+1), 1]+1` -/
 def P6942863680249490139.Spec : Prop :=
   ∀ n, (P6942863680249490139.a n : ℤ) = A212165 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6942863680249490139.correct : P6942863680249490139.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A212165] [A212165.P6942863680249490139.f1, A212165.P6942863680249490139.f2, A212165.P6942863680249490139.a, A212165.P325953888853094015.f1, A212165.P325953888853094015.f2, A212165.P325953888853094015.a] []
 
 end A212165
 
@@ -10095,6 +10144,10 @@ namespace A212168
 /-- `lt[0, A225230(1+n)]+1` -/
 def P10979757759641967109.Spec : Prop :=
   ∀ n, (P10979757759641967109.a n : ℤ) = A212168 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P10979757759641967109.correct : P10979757759641967109.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A212168] [A212168.P10979757759641967109.f1, A212168.P10979757759641967109.f2, A212168.P10979757759641967109.a, A212168.P13428896127998377424.f1, A212168.P13428896127998377424.f2, A212168.P13428896127998377424.a] [A001221, A001221.P14816172234621668833.f1, A001221.P14816172234621668833.a, A051903, A051903.P2322391309586276104.a, A225230, A225230.P5717106397182085981.a, A028234, A028234.P14857795114050463851.f1, A028234.P14857795114050463851.a, A067029, A067029.P8935409760018782162.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A020639, A020639.P2652150749951723339.f1, A020639.P2652150749951723339.a]
 
 end A212168
 

@@ -15,7 +15,6 @@ import Seq.B000.C012
 import Seq.B000.C013
 import Seq.B000.C014
 import Seq.B000.C015
-import Seq.B000.C016
 import Seq.B000.C017
 import Seq.B000.C018
 import Seq.B000.C019
@@ -34,7 +33,6 @@ import Seq.B000.C032
 import Seq.B000.C033
 import Seq.B000.C034
 import Seq.B000.C035
-import Seq.B000.C036
 import Seq.B000.C037
 import Seq.B000.C038
 import Seq.B000.C039
@@ -117,6 +115,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5274,6 +5273,10 @@ namespace A358752
 /-- `A065043(n+1)-A353494(A003961(n+1))` -/
 def P10235318577792252315.Spec : Prop :=
   ∀ n, P10235318577792252315.a n = A358752 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10235318577792252315.correct : P10235318577792252315.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A358752] [A358752.P10235318577792252315.a, A358752.P5898709040952930086.a] []
 
 end A358752
 
@@ -10481,6 +10484,10 @@ namespace A358765
 def P250912218649108191.Spec : Prop :=
   ∀ n, P250912218649108191.a n = A358765 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P250912218649108191.correct : P250912218649108191.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A358765] [A358765.P250912218649108191.a, A358765.P482776091523711210.a] []
+
 end A358765
 
 /-!
@@ -13175,6 +13182,10 @@ namespace A358772
 /-- `eq[1, A003415(n)%4]` -/
 def P8699741837189518123.Spec : Prop :=
   ∀ n, (P8699741837189518123.a n : ℤ) = A358772 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8699741837189518123.correct : P8699741837189518123.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A358772] [A358772.P8699741837189518123.f1, A358772.P8699741837189518123.f2, A358772.P8699741837189518123.a, A358772.P7530290515183113547.f1, A358772.P7530290515183113547.f2, A358772.P7530290515183113547.a] []
 
 end A358772
 

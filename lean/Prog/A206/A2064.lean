@@ -23,6 +23,7 @@ import Seq.B000.C021
 import Seq.B000.C022
 import Seq.B000.C023
 import Seq.B000.C024
+import Seq.B000.C025
 import Seq.B000.C026
 import Seq.B000.C027
 import Seq.B000.C028
@@ -98,6 +99,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5979,6 +5981,10 @@ namespace A206439
 /-- `∑[∑{digits}[n, A029352(#)]]` -/
 def P4775862124217023818.Spec : Prop :=
   ∀ n, P4775862124217023818.a n = A206439 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4775862124217023818.correct : P4775862124217023818.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A206439] [A206439.P4775862124217023818.f2, A206439.P4775862124217023818.f1, A206439.P4775862124217023818.a, A206439.P11690255037767737143.f1, A206439.P11690255037767737143.a] []
 
 end A206439
 

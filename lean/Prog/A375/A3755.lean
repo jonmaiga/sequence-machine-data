@@ -1,4 +1,5 @@
 import SequenceMachineLib
+import Mathlib.Tactic
 import Seq.B000.C000
 import Seq.B000.C001
 import Seq.B000.C002
@@ -104,6 +105,11 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.offset_window_closers
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 /-!
 # A375500: a(n) = Sum_{k=0..n} A001595(k)^2.
@@ -3011,6 +3017,10 @@ namespace A375551
 /-- `2*∑[∑[n*∑{e}[xor(n, -n), 2-#]]]` -/
 def P5272571714857393075.Spec : Prop :=
   ∀ n, P5272571714857393075.a n = A375551 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5272571714857393075.correct : P5272571714857393075.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A375551] [A375551.P5272571714857393075.f3, A375551.P5272571714857393075.f2, A375551.P5272571714857393075.f1, A375551.P5272571714857393075.a, A375551.P17811213240839334410.a] []
 
 end A375551
 

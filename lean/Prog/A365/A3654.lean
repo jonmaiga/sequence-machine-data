@@ -112,6 +112,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1122,6 +1123,10 @@ namespace A365403
 def P4163472325592520914.Spec : Prop :=
   ∀ n, P4163472325592520914.a n = A365403 (n + 1)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4163472325592520914.correct : P4163472325592520914.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A365403] [A365403.P4163472325592520914.f1, A365403.P4163472325592520914.a, A365403.P12086530719845818001.a] []
+
 end A365403
 
 /-! ## A365403.P2417873163503012406
@@ -1416,6 +1421,10 @@ namespace A365404
 /-- `A034448(∏{p}[n+1, #^val(n+1, #²)])` -/
 def P6313752072432724951.Spec : Prop :=
   ∀ n, P6313752072432724951.a n = A365404 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6313752072432724951.correct : P6313752072432724951.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A365404] [A365404.P6313752072432724951.f1, A365404.P6313752072432724951.a, A365404.P8504261663982695233.a] []
 
 end A365404
 
@@ -4744,6 +4753,10 @@ namespace A365425
 /-- `A336158(A163511(n))` -/
 def P14764036953492507418.Spec : Prop :=
   ∀ n, P14764036953492507418.a n = A365425 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14764036953492507418.correct : P14764036953492507418.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A365425] [A365425.P14764036953492507418.a, A365425.P9924222759687376323.a] []
 
 end A365425
 
@@ -8683,6 +8696,10 @@ namespace A365461
 /-- `A276150(A181821(n+1))` -/
 def P12269572025128780245.Spec : Prop :=
   ∀ n, P12269572025128780245.a n = A365461 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12269572025128780245.correct : P12269572025128780245.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A365461] [A365461.P12269572025128780245.a, A365461.P18377989577747298524.a] []
 
 end A365461
 

@@ -6786,6 +6786,10 @@ namespace A268354
 def P932572959562750309.Spec : Prop :=
   ∀ n, P932572959562750309.a n = A268354 (n + 1)
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P932572959562750309.correct : P932572959562750309.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A268354] [A268354.P932572959562750309.a, A268354.P10115715284015612897.a] [A000420, A000420.P3695589171832359676.a]
+
 end A268354
 
 /-! ## A268354.P17713635911727907261

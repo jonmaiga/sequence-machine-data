@@ -43,12 +43,14 @@ import Seq.B000.C043
 import Seq.B000.C044
 import Seq.B000.C045
 import Seq.B000.C046
+import Seq.B000.C047
 import Seq.B000.C048
 import Seq.B000.C050
 import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
+import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C007
 import Seq.B001.C008
@@ -104,6 +106,8 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4401,6 +4405,10 @@ namespace A280345
 def P5268677074776070587.Spec : Prop :=
   ∀ n, (P5268677074776070587.a n : ℤ) = A280345 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5268677074776070587.correct : P5268677074776070587.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A280345] [A280345.P5268677074776070587.a, A280345.P11159356857183546691.a] []
+
 end A280345
 
 /-! ## A280345.P6787451338089574133
@@ -5970,6 +5978,10 @@ namespace A280364
 def P14553492812882460604.Spec : Prop :=
   ∀ n, P14553492812882460604.a n = A280364 n
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P14553492812882460604.correct : P14553492812882460604.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A280364] [A280364.P14553492812882460604.a, A280364.P13229320932049152870.a] [A053438, A053438.P3645887928922430356.a, A063196, A063196.P6542515056253574600.a]
+
 end A280364
 
 /-! ## A280364.P7335816508656617987
@@ -6157,6 +6169,10 @@ namespace A280364
 /-- `(A063196(2*n+1)+A000034(n+1))*A063196(2*n+1)` -/
 def P18047072717144123252.Spec : Prop :=
   ∀ n, P18047072717144123252.a n = A280364 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P18047072717144123252.correct : P18047072717144123252.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A280364] [A280364.P18047072717144123252.a, A280364.P13229320932049152870.a] [A000034, A000034.P10773112074177680709.a, A063196, A063196.P6542515056253574600.a]
 
 end A280364
 

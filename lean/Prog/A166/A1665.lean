@@ -113,6 +113,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8391,6 +8393,10 @@ namespace A166536
 def P2182874784238984167.Spec : Prop :=
   ∀ n, P2182874784238984167.a n = (A166536 n : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P2182874784238984167.correct : P2182874784238984167.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A166536] [A166536.P2182874784238984167.a, A166536.P15831637129453228964.a] [A000045, A000045.P11838749114346432762.a]
+
 end A166536
 
 /-! ## A166536.P14381070954696046936
@@ -8751,6 +8757,10 @@ namespace A166536
 /-- `A000045(Δ[n²])+a(n-2)` -/
 def P15804691042108755762.Spec : Prop :=
   ∀ n, P15804691042108755762.a n = A166536 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P15804691042108755762.correct : P15804691042108755762.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A166536] [A166536.P15804691042108755762.f1, A166536.P15804691042108755762.a, A166536.P15831637129453228964.a] [A000045, A000045.P11838749114346432762.a]
 
 end A166536
 
@@ -13017,6 +13027,10 @@ namespace A166552
 /-- `a(n-2)/(1-2/3)` -/
 def P5318592878422604031.Spec : Prop :=
   ∀ n, P5318592878422604031.a n = (A166552 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P5318592878422604031.correct : P5318592878422604031.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A166552] [A166552.P5318592878422604031.a, A166552.P11253070480868410150.a] []
 
 end A166552
 
@@ -24671,7 +24685,7 @@ end A166592
 /-!
 # A166593: Partial sums of A166592.
 
-The programs for A166593, the canonical program `A166593.P1135179986416246186` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166593 has offset 0).
+The programs for A166593, the canonical program `A166593.P1135179986416246186` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166593 has offset 0).
 
 The definition of A166593 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -24680,7 +24694,7 @@ The definition of A166593 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((x+3x^2+x^3)/(1-x-x^2+x^3+x^4-x^5))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166593
@@ -25291,7 +25305,7 @@ end A166597
 /-!
 # A166598: a(n) = 5*n - a(n-1), with n>1, a(1)=5.
 
-The programs for A166598, the canonical program `A166598.P5284421053218589575` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166598 has offset 1).
+The programs for A166598, the canonical program `A166598.P5284421053218589575` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166598 has offset 1).
 
 The definition of A166598 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `5*(n+1)-a(n-1)` (program `A166598.P5284421053218589575`, by `A166598.P5284421053218589575.correct`). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -25353,7 +25367,7 @@ end A166598
 
 `5*(n+1)-a(n-1)` with `a(0)=5`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166598
@@ -25832,7 +25846,7 @@ end A166598
 /-!
 # A166599: Number of reduced words of length n in Coxeter group on 18 generators S_i with relations (S_i)^2 = (S_i S_j)^12 = I.
 
-The programs for A166599, the canonical program `A166599.P3447392329449309947` is in `Seq.B000.C029`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166599 has offset 0).
+The programs for A166599, the canonical program `A166599.P3447392329449309947` is in `Seq.B000.C028`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A166599 has offset 0).
 
 The definition of A166599 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -25841,7 +25855,7 @@ The definition of A166599 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `ogf((1+x-x^12-x^13)/(1-17x+152x^12-136x^13))`
 
-The canonical program, it is in `Seq.B000.C029`.
+The canonical program, it is in `Seq.B000.C028`.
 -/
 
 namespace A166599

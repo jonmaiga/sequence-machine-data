@@ -117,6 +117,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4342,6 +4343,13 @@ namespace A000919
 /-- `A305624(n+1)+A056311(n+1)` -/
 def P14217523680102738798.Spec : Prop :=
   ∀ n, P14217523680102738798.a n = A000919 (n + 1)
+
+/-- Found by the tactic `unfold_references`. -/
+theorem P14217523680102738798.correct : P14217523680102738798.Spec := by
+  intro n
+  simp only [A000919, Nat.add_sub_cancel, A000919.P14217523680102738798.a, A000919.P6686219621022736211.a, A056311, A056311.P5975603782250234262.a, A305624, A305624.P13235165757477837643.a, A005418, A005418.P8346751238457652040.a, A032120, A032120.P14967370757640857961.a, A032121, A032121.P390107000383717118.a, SequenceMachineLib.memo_apply]
+  try push_cast
+  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
 
 end A000919
 
@@ -10715,6 +10723,10 @@ namespace A000961
 /-- `sqrt(A056798(1+n))` -/
 def P12879519818165306064.Spec : Prop :=
   ∀ n, P12879519818165306064.a n = (A000961 (n + 1) : ℝ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P12879519818165306064.correct : P12879519818165306064.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A000961] [A000961.P12879519818165306064.a, A000961.P15008477845107890738.f1, A000961.P15008477845107890738.f2, A000961.P15008477845107890738.a] [A000079, A000079.P10855139691139572931.a, A056798, A056798.P6426982090887198732.a, A061345, A061345.P12671314331313567408.f1, A061345.P12671314331313567408.a, A081061, A081061.P11142281922485975947.f1, A081061.P11142281922485975947.a, A374134, A374134.P15663071369572716484.f1, A374134.P15663071369572716484.a, A073491, A073491.P11977570695969770324.f1, A073491.P11977570695969770324.f2, A073491.P11977570695969770324.a, A340363, A340363.P15438000431600784952.a, A000265, A000265.P16482698636471710744.a, A010055, A010055.P13257247064813316035.f1, A010055.P13257247064813316035.a, A066311, A066311.P7988078396173612996.f1, A066311.P7988078396173612996.f2, A066311.P7988078396173612996.a]
 
 end A000961
 

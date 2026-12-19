@@ -41,7 +41,7 @@ import Seq.B000.C040
 import Seq.B000.C041
 import Seq.B000.C042
 import Seq.B000.C043
-import Seq.B000.C045
+import Seq.B000.C044
 import Seq.B000.C046
 import Seq.B000.C048
 import Seq.B000.C049
@@ -117,6 +117,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -9074,6 +9075,10 @@ namespace A327177
 /-- `A001951(2*n+1)-A191405(n)` -/
 def P6050882187225442677.Spec : Prop :=
   ∀ n, P6050882187225442677.a n = A327177 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P6050882187225442677.correct : P6050882187225442677.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A327177] [A327177.P6050882187225442677.a, A327177.P10177580896383627063.a] []
 
 end A327177
 

@@ -5610,6 +5610,10 @@ namespace A200994
 def P11625806965363787812.Spec : Prop :=
   ∀ n, P11625806965363787812.a n = A200994 n
 
+/-- Found by the tactic `keepers_merged_references`. -/
+theorem P11625806965363787812.correct : P11625806965363787812.Spec := by
+  sequence_tactic Tactics.keepers_merged_references [A200994] [A200994.P11625806965363787812.a, A200994.P5057025407017602185.a] [A006244, A006244.P11083016073461922843.a]
+
 end A200994
 
 /-!

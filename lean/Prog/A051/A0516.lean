@@ -117,6 +117,8 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7283,6 +7285,10 @@ namespace A051632
 def P11619385619134105976.Spec : Prop :=
   ∀ n, P11619385619134105976.a n = A051632 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11619385619134105976.correct : P11619385619134105976.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A051632] [A051632.P11619385619134105976.a, A051632.P5030505018056849433.a] []
+
 end A051632
 
 /-! ## A051632.P14226363428413196634
@@ -12592,6 +12598,10 @@ namespace A051662
 def P12106446299049952524.Spec : Prop :=
   ∀ n, (P12106446299049952524.a n : ℤ) = A051662 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P12106446299049952524.correct : P12106446299049952524.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A051662] [A051662.P12106446299049952524.f2, A051662.P12106446299049952524.f1, A051662.P12106446299049952524.a, A051662.P16896404761024474517.a] []
+
 end A051662
 
 /-! ## A051662.P16024467118820666347
@@ -13264,6 +13274,10 @@ namespace A051666
 def P14965980738395131088.Spec : Prop :=
   ∀ n, P14965980738395131088.a n = A051666 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P14965980738395131088.correct : P14965980738395131088.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A051666] [A051666.P14965980738395131088.a, A051666.P8179550014341494216.a] []
+
 end A051666
 
 /-! ## A051666.P3120742183456134468
@@ -13695,6 +13709,10 @@ namespace A051667
 /-- `∑[a(n-1)+a(n-1)+4]` -/
 def P11287865051917822480.Spec : Prop :=
   ∀ n, (P11287865051917822480.a n : ℤ) = A051667 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11287865051917822480.correct : P11287865051917822480.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A051667] [A051667.P11287865051917822480.f1, A051667.P11287865051917822480.a, A051667.P4584506369535307113.a] []
 
 end A051667
 
@@ -14457,6 +14475,10 @@ namespace A051669
 /-- `∑[a(n-1)+a(n-1)+4]` -/
 def P11190876282705452999.Spec : Prop :=
   ∀ n, (P11190876282705452999.a n : ℤ) = A051669 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P11190876282705452999.correct : P11190876282705452999.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A051669] [A051669.P11190876282705452999.f1, A051669.P11190876282705452999.a, A051669.P500712326000610760.a] []
 
 end A051669
 
@@ -16339,6 +16361,10 @@ namespace A051678
 def P13439295400987620281.Spec : Prop :=
   ∀ n, P13439295400987620281.a n = (A051678 (n + 1) : ℝ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P13439295400987620281.correct : P13439295400987620281.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A051678] [A051678.P13439295400987620281.f1, A051678.P13439295400987620281.a, A051678.P7321315457957259544.f1, A051678.P7321315457957259544.a] [A002260, A002260.P9170571874073898642.a]
+
 end A051678
 
 /-! ## A051678.P15337096153938333767
@@ -17487,6 +17513,10 @@ namespace A051682
 def P15354169869871272584.Spec : Prop :=
   ∀ n, (P15354169869871272584.a n : ℤ) = A051682 n
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15354169869871272584.correct : P15354169869871272584.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A051682] [A051682.P15354169869871272584.a, A051682.P17765818912879362649.a] []
+
 end A051682
 
 /-! ## A051682.P9190126450086715459
@@ -17597,6 +17627,10 @@ namespace A051682
 /-- `C(3*n, 2)-2*n` -/
 def P13520552953671955231.Spec : Prop :=
   ∀ n, P13520552953671955231.a n = A051682 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P13520552953671955231.correct : P13520552953671955231.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A051682] [A051682.P13520552953671955231.a, A051682.P17765818912879362649.a] []
 
 end A051682
 

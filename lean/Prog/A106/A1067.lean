@@ -59,6 +59,7 @@ import Seq.B002.C003
 import Seq.B002.C004
 import Seq.B002.C005
 import Seq.B002.C007
+import Seq.B002.C008
 import Seq.B003.C000
 import Seq.B003.C001
 import Seq.B003.C002
@@ -106,6 +107,7 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -970,6 +972,10 @@ namespace A106707
 /-- `a(n-1)/(1/2)²-a(n-2)` -/
 def P7491848288616524211.Spec : Prop :=
   ∀ n, P7491848288616524211.a n = (A106707 n : ℚ)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P7491848288616524211.correct : P7491848288616524211.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A106707] [A106707.P7491848288616524211.a, A106707.P467990136795639028.a] [A001353, A001353.P13512861713370832559.a]
 
 end A106707
 

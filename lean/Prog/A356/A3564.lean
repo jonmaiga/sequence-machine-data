@@ -48,6 +48,7 @@ import Seq.B001.C010
 import Seq.B001.C011
 import Seq.B001.C012
 import Seq.B001.C013
+import Seq.B001.C014
 import Seq.B002.C000
 import Seq.B002.C001
 import Seq.B002.C002
@@ -101,6 +102,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -641,6 +643,10 @@ namespace A356411
 /-- `Δ[A099213(n+2)-(A123102(n+1)+A099213(n))]` -/
 def P3551156462229210334.Spec : Prop :=
   ∀ n, P3551156462229210334.a n = A356411 n
+
+/-- Found by the tactic `offset_window_closers_references`. -/
+theorem P3551156462229210334.correct : P3551156462229210334.Spec := by
+  sequence_tactic Tactics.offset_window_closers_references [A356411] [A356411.P3551156462229210334.f1, A356411.P3551156462229210334.a, A356411.P5204206016190102488.a] [A099213, A099213.P15234927761229543964.a, A123102, A123102.P10067391671846944606.a]
 
 end A356411
 
@@ -5657,7 +5663,7 @@ end A356472
 /-!
 # A356473: Denominator of the average of gcd(i,n) for i = 1..n.
 
-The programs for A356473, the canonical program `A356473.P7103583137587699036` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356473 has offset 1).
+The programs for A356473, the canonical program `A356473.P7103583137587699036` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356473 has offset 1).
 
 The definition of A356473 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -5666,7 +5672,7 @@ The definition of A356473 is `conjectured`: the Lean definition is a formula tha
 
 `(n+1)/gcd(n+1, A018804(n+1))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356473
@@ -6394,7 +6400,7 @@ end A356487.P13891923897000337492
 /-!
 # A356489: a(n) = A000265(rad(prime(n)-1)), rad = A007947.
 
-The programs for A356489, the canonical program `A356489.P7915798211345015135` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356489 has offset 1).
+The programs for A356489, the canonical program `A356489.P7915798211345015135` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356489 has offset 1).
 
 The definition of A356489 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A000265(A007947(A000040(n+1)-1))` (program `A356489.P7915798211345015135`, by `A356489.P7915798211345015135.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -6476,7 +6482,7 @@ end A356489
 
 `A000265(A007947(A000040(n+1)-1))`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356489

@@ -99,6 +99,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -684,7 +685,7 @@ end A110801
 /-!
 # A110803: n times the number of digits in the decimal expansion of n.
 
-The programs for A110803, the canonical program `A110803.P6341764083761505143` is in `Seq.B002.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110803 has offset 1).
+The programs for A110803, the canonical program `A110803.P6341764083761505143` is in `Seq.B002.C003`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A110803 has offset 1).
 
 The definition of A110803 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
 -/
@@ -693,7 +694,7 @@ The definition of A110803 is `assumedProven` (OEIS-proven): the Lean definition 
 
 `(n+1)*A055642(n+1)`
 
-The canonical program, it is in `Seq.B002.C002`.
+The canonical program, it is in `Seq.B002.C003`.
 -/
 
 namespace A110803
@@ -3751,6 +3752,10 @@ namespace A110833
 /-- `A008864(n+1)²` -/
 def P8809668050970673234.Spec : Prop :=
   ∀ n, P8809668050970673234.a n = A110833 (n + 1)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P8809668050970673234.correct : P8809668050970673234.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A110833] [A110833.P8809668050970673234.a, A110833.P2318291333998140493.a] []
 
 end A110833
 

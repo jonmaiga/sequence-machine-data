@@ -4223,34 +4223,6 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A227872.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A227991.P607222595589635829
-
-`3^A227990(n+1)`
--/
-
-namespace A227991.P607222595589635829
-noncomputable section
-
-def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
-  (3 : ℚ) ^ (A227990 (n + 1) : ℤ)
-
-end
-
-end A227991.P607222595589635829
-
-noncomputable section
-
-/-- A227991: Highest power of 3 dividing prime(n)+1.
-
-Offset 1, canonical program `A227991.P607222595589635829`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A227991 (n : ℕ) : ℤ :=
-  SequenceMachineLib.roundAway (A227991.P607222595589635829.a (n - 1))
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A227991.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A228495.P3981489379467428454
 
 `A000035(n)*A010060(n)`
@@ -20724,6 +20696,40 @@ end
 
 /-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A081290, A244160, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
 def A244215.provenance : SequenceMachineLib.Provenance := .conditional
+
+/-! ## A244737.P1957845354810666174
+
+`lt[A005097(n+1)%5, 2]+2`
+-/
+
+namespace A244737.P1957845354810666174
+noncomputable section
+
+def f1 : ℕ → ℤ := SequenceMachineLib.memo fun n =>
+  Int.tmod (A005097 (n + 1)) 5
+
+def f2 : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  2
+
+def a : ℕ → ℕ := SequenceMachineLib.memo fun n =>
+  SequenceMachineLib.nth (fun j => f1 j < (f2 j : ℤ)) n + 2
+
+end
+
+end A244737.P1957845354810666174
+
+noncomputable section
+
+/-- A244737: Numbers k such that (prime(k) mod 5) is odd.
+
+Offset 1, canonical program `A244737.P1957845354810666174`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. -/
+def A244737 (n : ℕ) : ℤ :=
+  (A244737.P1957845354810666174.a (n - 1) : ℤ)
+
+end
+
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 5000 terms. -/
+def A244737.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A163327.P8461444291336420103
 

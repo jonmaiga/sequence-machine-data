@@ -112,6 +112,8 @@ import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -257,6 +259,10 @@ namespace A249304
 /-- `2*n-A105321(n%(n+1))+1` -/
 def P6876680403645600779.Spec : Prop :=
   ∀ n, P6876680403645600779.a n = A249304 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6876680403645600779.correct : P6876680403645600779.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A249304] [A249304.P6876680403645600779.a, A249304.P12237902609778404011.a] [A001316, A001316.P6434973587264609955.f1, A001316.P6434973587264609955.a, A105321, A105321.P8001804258587492463.f1, A105321.P8001804258587492463.a, A267582, A267582.P17996107973821825514.a, A048967, A048967.P3595347913858362397.a, A000120, A000120.P2816527436160941581.a, A219843, A219843.P18379057056590791838.a, A000225, A000225.P6535533121115206393.a, A001317, A001317.P8261653114070389448.a, A005187, A005187.P3874015513960485494.a]
 
 end A249304
 
@@ -1104,6 +1110,10 @@ namespace A249308
 /-- `2^n*A000984(floor(n/2))` -/
 def P1210040576260617151.Spec : Prop :=
   ∀ n, P1210040576260617151.a n = A249308 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P1210040576260617151.correct : P1210040576260617151.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A249308] [A249308.P1210040576260617151.a, A249308.P11744014540350760347.a] []
 
 end A249308
 
@@ -2642,6 +2652,10 @@ namespace A249333
 /-- `Δ[A055831(n+4)-A213479(n)]` -/
 def P8642745671962764713.Spec : Prop :=
   ∀ n, P8642745671962764713.a n = A249333 (n + 3)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P8642745671962764713.correct : P8642745671962764713.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A249333] [A249333.P8642745671962764713.f1, A249333.P8642745671962764713.a, A249333.P5432692050548668862.a] [A055831, A055831.P14520623811707840446.a, A213479, A213479.P8206838389682766104.a]
 
 end A249333
 

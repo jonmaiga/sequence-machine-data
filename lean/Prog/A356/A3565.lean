@@ -100,6 +100,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1162,7 +1163,7 @@ end A356520
 /-!
 # A356521: The constant coefficient of (x + x*y + y + 1/(x*y))^n.
 
-The programs for A356521, the canonical program `A356521.P17539381347382289935` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356521 has offset 0).
+The programs for A356521, the canonical program `A356521.P17539381347382289935` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356521 has offset 0).
 
 The definition of A356521 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 136 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
 -/
@@ -1171,7 +1172,7 @@ The definition of A356521 is `conjectured`: the Lean definition is a formula tha
 
 `∑{#}[n, (-1)^(n-#)*C(n, #)*A383524(#)]`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356521
@@ -1604,7 +1605,7 @@ end A356531.P17198669743177838448
 /-!
 # A356533: a(n) = sigma_2(n)^2.
 
-The programs for A356533, the canonical program `A356533.P11774335523977616474` is in `Seq.B001.C013`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356533 has offset 1).
+The programs for A356533, the canonical program `A356533.P11774335523977616474` is in `Seq.B001.C014`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A356533 has offset 1).
 
 The definition of A356533 is `verified`: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A001157(n+1)²` (program `A356533.P11774335523977616474`, by `A356533.P11774335523977616474.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
@@ -1613,7 +1614,7 @@ The definition of A356533 is `verified`: the Lean definition is proven equivalen
 
 `A001157(n+1)²`
 
-The canonical program, it is in `Seq.B001.C013`.
+The canonical program, it is in `Seq.B001.C014`.
 -/
 
 namespace A356533
@@ -2279,6 +2280,10 @@ namespace A356534
 def P6993766521426980885.Spec : Prop :=
   ∀ n, P6993766521426980885.a n = (A356534 (n + 1) : ℚ)
 
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P6993766521426980885.correct : P6993766521426980885.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A356534] [A356534.P6993766521426980885.f3, A356534.P6993766521426980885.f2, A356534.P6993766521426980885.f1, A356534.P6993766521426980885.a, A356534.P1545791009415980059.a] [A001158, A001158.P5142498491642488153.f1, A001158.P5142498491642488153.a]
+
 end A356534
 
 /-! ## A356534.P13938378425073476699
@@ -2564,6 +2569,10 @@ namespace A356534
 /-- `A001158(A000027(n+1))*A001158(n+1)` -/
 def P5656062968038329726.Spec : Prop :=
   ∀ n, P5656062968038329726.a n = A356534 (n + 1)
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P5656062968038329726.correct : P5656062968038329726.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A356534] [A356534.P5656062968038329726.a, A356534.P1545791009415980059.a] [A000027, A000027.P10331202704469894836.a, A001158, A001158.P5142498491642488153.f1, A001158.P5142498491642488153.a]
 
 end A356534
 

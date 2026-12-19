@@ -14442,14 +14442,14 @@ noncomputable section
 
 /-- A365857: Number of cyclic compositions of 2*n into odd parts.
 
-Offset 1, canonical program `A365857.P2641707062679739397`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A032198, A365859, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
+Offset 1, canonical program `A365857.P2641707062679739397`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 245 terms. -/
 def A365857 (n : ℕ) : ℤ :=
   A365857.P2641707062679739397.a (n - 1)
 
 end
 
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A032198, A365859, whose definitions are only conditional or conjectured, so it is only correct if theirs are. -/
-def A365857.provenance : SequenceMachineLib.Provenance := .conditional
+/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 245 terms. -/
+def A365857.provenance : SequenceMachineLib.Provenance := .conjectured
 
 /-! ## A365871.P3627370264345146378
 

@@ -110,6 +110,8 @@ import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
+import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2759,6 +2761,10 @@ namespace A117617
 def P4856554831851082774.Spec : Prop :=
   ∀ n, P4856554831851082774.a n = (A117617 n : ℚ)
 
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P4856554831851082774.correct : P4856554831851082774.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A117617] [A117617.P4856554831851082774.a, A117617.P1329004677090282316.a] []
+
 end A117617
 
 /-! ## A117617.P15269581257076123927
@@ -2781,6 +2787,10 @@ namespace A117617
 /-- `3-a(n-1)/(4/5-1)` -/
 def P15269581257076123927.Spec : Prop :=
   ∀ n, P15269581257076123927.a n = (A117617 n : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P15269581257076123927.correct : P15269581257076123927.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A117617] [A117617.P15269581257076123927.a, A117617.P1329004677090282316.a] []
 
 end A117617
 
@@ -3407,6 +3417,10 @@ namespace A117625
 /-- `1+9*C(n, 2)+n` -/
 def P7475803492954992507.Spec : Prop :=
   ∀ n, (P7475803492954992507.a n : ℤ) = A117625 n
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P7475803492954992507.correct : P7475803492954992507.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A117625] [A117625.P7475803492954992507.a, A117625.P16162906607060122270.a] []
 
 end A117625
 
@@ -8499,6 +8513,10 @@ namespace A117666
 /-- `A008611(2*n)+A109265(n+1)-A008611(n+1)` -/
 def P16576422347699965342.Spec : Prop :=
   ∀ n, P16576422347699965342.a n = A117666 n
+
+/-- Found by the tactic `window7_closers_references`. -/
+theorem P16576422347699965342.correct : P16576422347699965342.Spec := by
+  sequence_tactic Tactics.window7_closers_references [A117666] [A117666.P16576422347699965342.a, A117666.P7209015567131199641.a] [A008611, A008611.P13529448793166959438.a, A109265, A109265.P10394710317900431522.a]
 
 end A117666
 

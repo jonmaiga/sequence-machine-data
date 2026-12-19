@@ -49,7 +49,6 @@ import Seq.B001.C000
 import Seq.B001.C001
 import Seq.B001.C002
 import Seq.B001.C003
-import Seq.B001.C004
 import Seq.B001.C005
 import Seq.B001.C006
 import Seq.B001.C007
@@ -107,6 +106,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -8993,7 +8993,7 @@ end A032188.P523751838364310004
 /-!
 # A032189: Number of ways to partition n elements into pie slices each with an odd number of elements.
 
-The programs for A032189, the canonical program `A032189.P10074528383651059138` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A032189 has offset 1).
+The programs for A032189, the canonical program `A032189.P9660535523191535024` is in `Seq.B003.C000`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A032189 has offset 1).
 
 The definition of A032189 is `conditional`: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A000358, whose definition is only conditional or conjectured, so it is only correct if that one is. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: conditional.
 -/
@@ -9001,15 +9001,27 @@ The definition of A032189 is `conditional`: the Lean definition is an OEIS formu
 /-! ## A032189.P10074528383651059138
 
 `A000358(n+1)-(1+(-1)^(n+1))/2`
-
-The canonical program, it is in `Seq.B003.C000`.
 -/
+
+namespace A032189.P10074528383651059138
+noncomputable section
+
+def a : ℕ → ℚ := SequenceMachineLib.memo fun n =>
+  (A000358 (n + 1) : ℚ) - (1 + (-1) ^ (n + 1) : ℚ) / 2
+
+end
+
+end A032189.P10074528383651059138
 
 namespace A032189
 
 /-- `A000358(n+1)-(1+(-1)^(n+1))/2` -/
 def P10074528383651059138.Spec : Prop :=
   ∀ n, P10074528383651059138.a n = (A032189 (n + 1) : ℚ)
+
+/-- Found by the tactic `offset_window_closers`. -/
+theorem P10074528383651059138.correct : P10074528383651059138.Spec := by
+  sequence_tactic Tactics.offset_window_closers [A032189] [A032189.P10074528383651059138.a, A032189.P9660535523191535024.a] []
 
 end A032189
 
@@ -9042,23 +9054,19 @@ end A032189
 /-! ## A032189.P9660535523191535024
 
 `A000358(1+n)-n%2`
+
+The canonical program, it is in `Seq.B003.C000`.
 -/
-
-namespace A032189.P9660535523191535024
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.memo fun n =>
-  A000358 (1 + n) - ((n % 2 : ℕ) : ℤ)
-
-end
-
-end A032189.P9660535523191535024
 
 namespace A032189
 
 /-- `A000358(1+n)-n%2` -/
 def P9660535523191535024.Spec : Prop :=
   ∀ n, P9660535523191535024.a n = A032189 (n + 1)
+
+theorem P9660535523191535024.correct : P9660535523191535024.Spec := by
+  intro n
+  simp only [A032189, Nat.add_sub_cancel]
 
 end A032189
 
@@ -10295,13 +10303,6 @@ namespace A032198
 /-- `A365857(n+1)+A365857(n+1)-A365859(n+1)` -/
 def P2517312571610842773.Spec : Prop :=
   ∀ n, P2517312571610842773.a n = A032198 (n + 1)
-
-/-- Found by the tactic `unfold_references`. -/
-theorem P2517312571610842773.correct : P2517312571610842773.Spec := by
-  intro n
-  simp only [A032198, Nat.add_sub_cancel, A032198.P2517312571610842773.a, A032198.P9785697460154991402.f1, A032198.P9785697460154991402.a, A032170, A032170.P14058468955918342833.f1, A032170.P14058468955918342833.a, A365857, A365857.P2641707062679739397.a, A365859, A365859.P7072414971746195033.a, A004146, A004146.P7346826017881566823.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, A032189, A032189.P10074528383651059138.a, A000032, A000032.P8352177345629330861.a, A000358, A000358.P4499196172782148842.f1, A000358.P4499196172782148842.a, A006206, A006206.P8021294066967588183.f1, A006206.P8021294066967588183.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
 
 end A032198
 
