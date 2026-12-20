@@ -95,6 +95,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import Tactics.keepers_merged_references
+import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1507,10 +1508,7 @@ def P6795783302838828119.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P6795783302838828119.correct : P6795783302838828119.Spec := by
-  intro n
-  simp only [A387922, Nat.add_sub_cancel, A387922.P6795783302838828119.a, A387922.P17855346880793473304.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A387922] [A387922.P6795783302838828119.a, A387922.P17855346880793473304.a] []
 
 end A387922
 

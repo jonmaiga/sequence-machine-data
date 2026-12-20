@@ -4114,18 +4114,18 @@ Proof/A021/A021834/P16102567058353521750.lean	McCune1	35783409	15	2026-12-12	A02
 Proof/A021/A021864/P2806558897408662142.lean	McCune1	35783409	15	2026-12-12	A021864.P2806558897408662142.correct
 Proof/A028/A028018/P3000566333833015566.lean	McCune1	35783409	15	2026-12-12	A028018.P3000566333833015566.correct
 Proof/A028/A028034/P16534116035022150400.lean	McCune1	35783409	15	2026-12-12	A028034.P16534116035022150400.correct
-Tactics/common_recurrence.tactic	jonmaiga	54817785		2026-12-14	
-Tactics/generating_function.tactic	jonmaiga	54817785		2026-12-14	
-Tactics/generating_function_floor.tactic	jonmaiga	54817785		2026-12-14	
+Tactics/common_recurrence.lean	jonmaiga	54817785		2026-12-14	
+Tactics/generating_function.lean	jonmaiga	54817785		2026-12-14	
+Tactics/generating_function_floor.lean	jonmaiga	54817785		2026-12-14	
 Tactics/induction_first_order.tactic	jonmaiga	54817785		2026-12-14	
-Tactics/recursion_induction.tactic	jonmaiga	54817785		2026-12-14	
-Tactics/recursion_induction_closers.tactic	jonmaiga	54817785		2026-12-14	
-Tactics/recursion_induction_references.tactic	jonmaiga	54817785		2026-12-14	
+Tactics/recursion_induction.lean	jonmaiga	54817785		2026-12-14	
+Tactics/recursion_induction_closers.lean	jonmaiga	54817785		2026-12-14	
+Tactics/recursion_induction_references.lean	jonmaiga	54817785		2026-12-14	
 Tactics/unfold.tactic	jonmaiga	54817785		2026-12-14	
 Tactics/unfold_field_simp.tactic	jonmaiga	54817785		2026-12-14	
 Tactics/unfold_norm_num.tactic	jonmaiga	54817785		2026-12-14	
 Tactics/unfold_omega.tactic	jonmaiga	54817785		2026-12-14	
-Tactics/unfold_references.tactic	jonmaiga	54817785		2026-12-14	
+Tactics/unfold_references.lean	jonmaiga	54817785		2026-12-14	
 Tactics/unfold_ring.tactic	jonmaiga	54817785		2026-12-14	
 Tactics/unfold_simp.tactic	jonmaiga	54817785		2026-12-14	
 Tactics/keepers_merged.tactic	McCune1	35783409	25	2026-12-17	

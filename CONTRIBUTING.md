@@ -182,6 +182,10 @@ A proof that the release finds with your tactic is written as a call, e.g.
 three lists are the slots, and the script is run from your file. The release writes `lean/Tactics/<name>.lean` for that,
 do not add it.
 
+Some of the project's own tactics have no script: they are functions of Lean, `lean/Tactics/<name>.lean` without a
+`<name>.tactic`, that write the script for a claim from facts that the release finds in it, e.g. the seeds and the
+shifts of a recursion. They share code in `lean/Tactics/Shared/`. Read them for ideas, a pull request adds scripts.
+
 Try it on sequences that it is made for, with the setup [below](#before-you-open-a-pull-request), after building their
 `Prog` modules:
 

@@ -87,6 +87,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.offset_window_closers
+import Tactics.unfold_references
+import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2674,10 +2676,7 @@ def P1062967851806316679.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P1062967851806316679.correct : P1062967851806316679.Spec := by
-  intro n
-  simp only [A248744, Nat.add_sub_cancel, A248744.P1062967851806316679.a, A248744.P11223030166305813966.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A248744] [A248744.P1062967851806316679.a, A248744.P11223030166305813966.a] []
 
 end A248744
 
@@ -2704,10 +2703,7 @@ def P9288867788928843825.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P9288867788928843825.correct : P9288867788928843825.Spec := by
-  intro n
-  simp only [A248744, Nat.add_sub_cancel, A248744.P9288867788928843825.a, A248744.P11223030166305813966.a, A036679, A036679.P12226400419972912467.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A248744] [A248744.P9288867788928843825.a, A248744.P11223030166305813966.a] [A036679, A036679.P12226400419972912467.a] {features := []}
 
 end A248744
 
@@ -2784,10 +2780,7 @@ def P8937618563469358249.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P8937618563469358249.correct : P8937618563469358249.Spec := by
-  intro n
-  simp only [A248744, Nat.add_sub_cancel, A248744.P8937618563469358249.a, A248744.P11223030166305813966.a, A000142, A000142.P3272619076580183195.a, A036679, A036679.P12226400419972912467.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A248744] [A248744.P8937618563469358249.a, A248744.P11223030166305813966.a] [A000142, A000142.P3272619076580183195.a, A036679, A036679.P12226400419972912467.a] {features := []}
 
 end A248744
 

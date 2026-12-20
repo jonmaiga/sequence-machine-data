@@ -82,6 +82,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.unfold_norm_num
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2425,10 +2426,7 @@ def P8161564139557736520.Spec : Prop :=
 
 /-- Found by the tactic `unfold_norm_num`. -/
 theorem P8161564139557736520.correct : P8161564139557736520.Spec := by
-  intro n
-  simp only [A380759, Nat.add_sub_cancel, A380759.P8161564139557736520.f1, A380759.P8161564139557736520.a, A380759.P12464176623793877343.f1, A380759.P12464176623793877343.a, SequenceMachineLib.memo_apply]
-  try norm_num [Nat.choose_two_right, Nat.factorial]
-  try ring_nf
+  sequence_tactic Tactics.unfold_norm_num [A380759] [A380759.P8161564139557736520.f1, A380759.P8161564139557736520.a, A380759.P12464176623793877343.f1, A380759.P12464176623793877343.a] []
 
 end A380759
 

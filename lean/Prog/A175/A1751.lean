@@ -111,9 +111,13 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.generating_function
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
 import Tactics.offset_window_closers
+import Tactics.recursion_induction
+import Tactics.recursion_induction_references
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -668,33 +672,7 @@ def P14029704858062180608.Spec : Prop :=
 
 /-- Found by the tactic `generating_function`. -/
 theorem P14029704858062180608.correct : P14029704858062180608.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A175109, Nat.add_sub_cancel, A175109.P14029704858062180608.a, A175109.P8526944772484404784.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 | 2 | 3 | 4 =>
-      rw [SequenceMachineLib.ogf_apply]
-      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num [SequenceMachineLib.roundAway]
-      try decide
-    | m + 5 =>
-      first
-      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 5) _ _ (by simp) (by simp)]
-        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega, show m + 5 - 5 = m by omega]
-        try push_cast
-        simp (disch := omega) only [ih]
-        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 5 - 1 = m + 4 by omega, show m + 4 < m + 5 by omega, show m + 5 - 2 = m + 3 by omega, show m + 3 < m + 5 by omega, show m + 5 - 3 = m + 2 by omega, show m + 2 < m + 5 by omega, show m + 5 - 4 = m + 1 by omega, show m + 1 < m + 5 by omega, show m + 5 - 5 = m by omega, show m < m + 5 by omega, ↓reduceIte]
-        try push_cast
-        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
-      | rw [SequenceMachineLib.rec_of_le (n := m + 5) _ _ (by simp)]
-        simp only [show m + 5 - 1 = m + 4 by omega, show m + 4 < m + 5 by omega, show m + 5 - 2 = m + 3 by omega, show m + 3 < m + 5 by omega, show m + 5 - 3 = m + 2 by omega, show m + 2 < m + 5 by omega, show m + 5 - 4 = m + 1 by omega, show m + 1 < m + 5 by omega, show m + 5 - 5 = m by omega, show m < m + 5 by omega, ↓reduceIte]
-        try push_cast
-        simp (disch := omega) only [← ih]
-        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega, show m + 5 - 5 = m by omega]
-        try push_cast
-        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+  sequence_tactic Tactics.generating_function [A175109] [A175109.P14029704858062180608.a, A175109.P8526944772484404784.a] [] {numerator := [1, 10, 26, 10, 1], denominator := [1, -3, 2, 2, -3, 1], expansion := "program", seeds := 5, shifts := [1, 2, 3, 4, 5], features := []}
 
 end A175109
 
@@ -723,25 +701,7 @@ def P7355312840391020812.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P7355312840391020812.correct : P7355312840391020812.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 | 2 | 3 | 4 =>
-      simp [A175109, Nat.add_sub_cancel, A175109.P7355312840391020812.a, A175109.P8526944772484404784.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 5 =>
-      have h1 := ih (m + 4) (by omega)
-      have h2 := ih (m + 3) (by omega)
-      have h3 := ih (m + 2) (by omega)
-      have h4 := ih (m + 1) (by omega)
-      have h5 := ih m (by omega)
-      simp only [A175109, Nat.add_sub_cancel, A175109.P7355312840391020812.a, A175109.P8526944772484404784.a, SequenceMachineLib.memo_apply] at h1 h2 h3 h4 h5 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega, show m + 5 - 5 = m by omega, show m + 4 < m + 5 by omega, show m + 3 < m + 5 by omega, show m + 2 < m + 5 by omega, show m + 1 < m + 5 by omega, show m < m + 5 by omega, ↓reduceIte]
-      push_cast at h1 h2 h3 h4 h5 ⊢
-      rw [← h1, ← h2, ← h3, ← h4, ← h5]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175109] [A175109.P7355312840391020812.a, A175109.P8526944772484404784.a] [] {seeds := 5, shifts := [1, 2, 3, 4, 5], recursive := "canonical"}
 
 end A175109
 
@@ -4622,10 +4582,7 @@ def P16630192449093117773.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P16630192449093117773.correct : P16630192449093117773.Spec := by
-  intro n
-  simp only [A175131, Nat.add_sub_cancel, A175131.P16630192449093117773.f1, A175131.P16630192449093117773.f2, A175131.P16630192449093117773.f3, A175131.P16630192449093117773.a, A175131.P6524666404151477770.f1, A175131.P6524666404151477770.f2, A175131.P6524666404151477770.a, A000079, A000079.P10855139691139572931.a, A000225, A000225.P6535533121115206393.a, A105700, A105700.P11445853484209819291.f2, A105700.P11445853484209819291.f1, A105700.P11445853484209819291.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175131] [A175131.P16630192449093117773.f1, A175131.P16630192449093117773.f2, A175131.P16630192449093117773.f3, A175131.P16630192449093117773.a, A175131.P6524666404151477770.f1, A175131.P6524666404151477770.f2, A175131.P6524666404151477770.a] [A000079, A000079.P10855139691139572931.a, A000225, A000225.P6535533121115206393.a, A105700, A105700.P11445853484209819291.f2, A105700.P11445853484209819291.f1, A105700.P11445853484209819291.a] {features := ["choose"]}
 
 end A175131
 
@@ -5764,10 +5721,7 @@ def P2109163854644428221.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P2109163854644428221.correct : P2109163854644428221.Spec := by
-  intro n
-  simp only [A175144, Nat.add_sub_cancel, A175144.P2109163854644428221.a, A175144.P696110972913207213.a, A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008328, A008328.P3425095105082656605.a, A008329, A008329.P18061230809908035593.a, A008864, A008864.P9177617808325052279.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175144] [A175144.P2109163854644428221.a, A175144.P696110972913207213.a] [A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008328, A008328.P3425095105082656605.a, A008329, A008329.P18061230809908035593.a, A008864, A008864.P9177617808325052279.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
 
 end A175144
 
@@ -5794,10 +5748,7 @@ def P1536139966870726093.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P1536139966870726093.correct : P1536139966870726093.Spec := by
-  intro n
-  simp only [A175144, Nat.add_sub_cancel, A175144.P1536139966870726093.a, A175144.P696110972913207213.a, A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008328, A008328.P3425095105082656605.a, A008864, A008864.P9177617808325052279.a, A145337, A145337.P14852323097851792559.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008329, A008329.P18061230809908035593.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175144] [A175144.P1536139966870726093.a, A175144.P696110972913207213.a] [A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008328, A008328.P3425095105082656605.a, A008864, A008864.P9177617808325052279.a, A145337, A145337.P14852323097851792559.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008329, A008329.P18061230809908035593.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
 
 end A175144
 
@@ -5824,10 +5775,7 @@ def P16853662362934677713.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P16853662362934677713.correct : P16853662362934677713.Spec := by
-  intro n
-  simp only [A175144, Nat.add_sub_cancel, A175144.P16853662362934677713.a, A175144.P696110972913207213.a, A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008329, A008329.P18061230809908035593.a, A008864, A008864.P9177617808325052279.a, A145337, A145337.P14852323097851792559.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008328, A008328.P3425095105082656605.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175144] [A175144.P16853662362934677713.a, A175144.P696110972913207213.a] [A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008329, A008329.P18061230809908035593.a, A008864, A008864.P9177617808325052279.a, A145337, A145337.P14852323097851792559.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A008328, A008328.P3425095105082656605.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
 
 end A175144
 
@@ -5854,10 +5802,7 @@ def P8988151713958157032.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P8988151713958157032.correct : P8988151713958157032.Spec := by
-  intro n
-  simp only [A175144, Nat.add_sub_cancel, A175144.P8988151713958157032.a, A175144.P696110972913207213.a, A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008329, A008329.P18061230809908035593.a, A008864, A008864.P9177617808325052279.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175144] [A175144.P8988151713958157032.a, A175144.P696110972913207213.a] [A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008329, A008329.P18061230809908035593.a, A008864, A008864.P9177617808325052279.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
 
 end A175144
 
@@ -5911,10 +5856,7 @@ def P10720117946452403319.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P10720117946452403319.correct : P10720117946452403319.Spec := by
-  intro n
-  simp only [A175144, Nat.add_sub_cancel, A175144.P10720117946452403319.a, A175144.P696110972913207213.a, A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008329, A008329.P18061230809908035593.a, A008864, A008864.P9177617808325052279.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175144] [A175144.P10720117946452403319.a, A175144.P696110972913207213.a] [A000005, A000005.P16091521709108585461.a, A006093, A006093.P2906174024863549003.a, A008329, A008329.P18061230809908035593.a, A008864, A008864.P9177617808325052279.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
 
 end A175144
 
@@ -7454,23 +7396,7 @@ def P2932573596765953205.Spec : Prop :=
 
 /-- Found by the tactic `generating_function`. -/
 theorem P2932573596765953205.correct : P2932573596765953205.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A175161, Nat.add_sub_cancel, A175161.P2932573596765953205.a, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 =>
-      rw [SequenceMachineLib.ogf_apply]
-      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num [SequenceMachineLib.roundAway]
-      try decide
-    | m + 2 =>
-      rw [SequenceMachineLib.ogf_eq_lags (n := m + 2) _ _ (by simp) (by simp)]
-      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
-      try push_cast
-      simp (disch := omega) only [ih]
-      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+  sequence_tactic Tactics.generating_function [A175161] [A175161.P2932573596765953205.a, A175161.P2150735603067975038.a] [] {numerator := [16, -24], denominator := [1, -3, 2], expansion := "program", features := []}
 
 end A175161
 
@@ -7497,22 +7423,7 @@ def P7453190176780277200.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P7453190176780277200.correct : P7453190176780277200.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 =>
-      simp [A175161, Nat.add_sub_cancel, A175161.P7453190176780277200.a, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 2 =>
-      have h1 := ih (m + 1) (by omega)
-      have h2 := ih m (by omega)
-      simp only [A175161, Nat.add_sub_cancel, A175161.P7453190176780277200.a, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
-      push_cast at h1 h2 ⊢
-      rw [h1, h2]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175161] [A175161.P7453190176780277200.a, A175161.P2150735603067975038.a] [] {seeds := 2, shifts := [1, 2], recursive := "program"}
 
 end A175161
 
@@ -7608,21 +7519,7 @@ def P10126537563376618843.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P10126537563376618843.correct : P10126537563376618843.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175161, Nat.add_sub_cancel, A175161.P10126537563376618843.a, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175161, Nat.add_sub_cancel, A175161.P10126537563376618843.a, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175161] [A175161.P10126537563376618843.a, A175161.P2150735603067975038.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175161
 
@@ -7649,21 +7546,7 @@ def P7602276796718208603.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P7602276796718208603.correct : P7602276796718208603.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175161, Nat.add_sub_cancel, A175161.P7602276796718208603.a, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175161, Nat.add_sub_cancel, A175161.P7602276796718208603.a, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175161] [A175161.P7602276796718208603.a, A175161.P2150735603067975038.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175161
 
@@ -7690,21 +7573,7 @@ def P2276155195609944446.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P2276155195609944446.correct : P2276155195609944446.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175161, Nat.add_sub_cancel, A175161.P2276155195609944446.a, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175161, Nat.add_sub_cancel, A175161.P2276155195609944446.a, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175161] [A175161.P2276155195609944446.a, A175161.P2150735603067975038.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175161
 
@@ -7731,10 +7600,7 @@ def P12771163511430349236.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P12771163511430349236.correct : P12771163511430349236.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P12771163511430349236.a, A175161.P2150735603067975038.a, A242475, A242475.P2006482224610185527.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P12771163511430349236.a, A175161.P2150735603067975038.a] [A242475, A242475.P2006482224610185527.a] {features := []}
 
 end A175161
 
@@ -7761,10 +7627,7 @@ def P4294896240031479956.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4294896240031479956.correct : P4294896240031479956.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P4294896240031479956.a, A175161.P2150735603067975038.a, A168415, A168415.P15469723963420890649.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P4294896240031479956.a, A175161.P2150735603067975038.a] [A168415, A168415.P15469723963420890649.a] {features := []}
 
 end A175161
 
@@ -7791,10 +7654,7 @@ def P5387934893835584681.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P5387934893835584681.correct : P5387934893835584681.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P5387934893835584681.a, A175161.P2150735603067975038.a, A153972, A153972.P197572763491864962.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P5387934893835584681.a, A175161.P2150735603067975038.a] [A153972, A153972.P197572763491864962.a] {features := []}
 
 end A175161
 
@@ -7821,10 +7681,7 @@ def P3790215703525388472.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P3790215703525388472.correct : P3790215703525388472.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P3790215703525388472.a, A175161.P2150735603067975038.a, A188165, A188165.P8185940414168996735.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P3790215703525388472.a, A175161.P2150735603067975038.a] [A188165, A188165.P8185940414168996735.a] {features := []}
 
 end A175161
 
@@ -7851,10 +7708,7 @@ def P14417125424286699640.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P14417125424286699640.correct : P14417125424286699640.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P14417125424286699640.a, A175161.P2150735603067975038.a, A168614, A168614.P8565637346810562881.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P14417125424286699640.a, A175161.P2150735603067975038.a] [A168614, A168614.P8565637346810562881.a] {features := []}
 
 end A175161
 
@@ -7881,10 +7735,7 @@ def P13098034471973409731.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P13098034471973409731.correct : P13098034471973409731.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P13098034471973409731.a, A175161.P2150735603067975038.a, A246139, A246139.P9892592564014298492.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P13098034471973409731.a, A175161.P2150735603067975038.a] [A246139, A246139.P9892592564014298492.a] {features := []}
 
 end A175161
 
@@ -7911,10 +7762,7 @@ def P6551122789037755468.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P6551122789037755468.correct : P6551122789037755468.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P6551122789037755468.a, A175161.P2150735603067975038.a, A140504, A140504.P8641820625195625758.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P6551122789037755468.a, A175161.P2150735603067975038.a] [A140504, A140504.P8641820625195625758.a] {features := []}
 
 end A175161
 
@@ -7964,10 +7812,7 @@ def P11877203159931005326.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P11877203159931005326.correct : P11877203159931005326.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P11877203159931005326.a, A175161.P2150735603067975038.a, A267615, A267615.P2967466212908059866.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P11877203159931005326.a, A175161.P2150735603067975038.a] [A267615, A267615.P2967466212908059866.a] {features := []}
 
 end A175161
 
@@ -7994,10 +7839,7 @@ def P15740342566488771320.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P15740342566488771320.correct : P15740342566488771320.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P15740342566488771320.a, A175161.P2150735603067975038.a, A020737, A020737.P8756672290686718691.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P15740342566488771320.a, A175161.P2150735603067975038.a] [A020737, A020737.P8756672290686718691.a] {features := []}
 
 end A175161
 
@@ -8024,10 +7866,7 @@ def P2244998724585219913.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P2244998724585219913.correct : P2244998724585219913.Spec := by
-  intro n
-  simp only [A175161, Nat.add_sub_cancel, A175161.P2244998724585219913.a, A175161.P2150735603067975038.a, A062709, A062709.P9130590619411367143.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175161] [A175161.P2244998724585219913.a, A175161.P2150735603067975038.a] [A062709, A062709.P9130590619411367143.a] {features := []}
 
 end A175161
 
@@ -8081,23 +7920,7 @@ def P7317178155486029901.Spec : Prop :=
 
 /-- Found by the tactic `generating_function`. -/
 theorem P7317178155486029901.correct : P7317178155486029901.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A175162, Nat.add_sub_cancel, A175162.P7317178155486029901.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 =>
-      rw [SequenceMachineLib.ogf_apply]
-      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num [SequenceMachineLib.roundAway]
-      try decide
-    | m + 2 =>
-      rw [SequenceMachineLib.ogf_eq_lags (n := m + 2) _ _ (by simp) (by simp)]
-      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
-      try push_cast
-      simp (disch := omega) only [ih]
-      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+  sequence_tactic Tactics.generating_function [A175162] [A175162.P7317178155486029901.a, A175162.P18254170328065775909.a] [] {numerator := [32, -48], denominator := [1, -3, 2], expansion := "program", features := []}
 
 end A175162
 
@@ -8124,22 +7947,7 @@ def P13494842255342388265.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P13494842255342388265.correct : P13494842255342388265.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 =>
-      simp [A175162, Nat.add_sub_cancel, A175162.P13494842255342388265.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 2 =>
-      have h1 := ih (m + 1) (by omega)
-      have h2 := ih m (by omega)
-      simp only [A175162, Nat.add_sub_cancel, A175162.P13494842255342388265.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
-      push_cast at h1 h2 ⊢
-      rw [h1, h2]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175162] [A175162.P13494842255342388265.a, A175162.P18254170328065775909.a] [] {seeds := 2, shifts := [1, 2], recursive := "program"}
 
 end A175162
 
@@ -8166,21 +7974,7 @@ def P2975715721419426270.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P2975715721419426270.correct : P2975715721419426270.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175162, Nat.add_sub_cancel, A175162.P2975715721419426270.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175162, Nat.add_sub_cancel, A175162.P2975715721419426270.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175162] [A175162.P2975715721419426270.a, A175162.P18254170328065775909.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175162
 
@@ -8237,21 +8031,7 @@ def P4083924637495089222.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P4083924637495089222.correct : P4083924637495089222.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175162, Nat.add_sub_cancel, A175162.P4083924637495089222.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175162, Nat.add_sub_cancel, A175162.P4083924637495089222.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175162] [A175162.P4083924637495089222.a, A175162.P18254170328065775909.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175162
 
@@ -8304,21 +8084,7 @@ def P1945793716623337810.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P1945793716623337810.correct : P1945793716623337810.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175162, Nat.add_sub_cancel, A175162.P1945793716623337810.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175162, Nat.add_sub_cancel, A175162.P1945793716623337810.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175162] [A175162.P1945793716623337810.a, A175162.P18254170328065775909.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175162
 
@@ -8345,21 +8111,7 @@ def P18385995197527253649.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P18385995197527253649.correct : P18385995197527253649.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175162, Nat.add_sub_cancel, A175162.P18385995197527253649.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175162, Nat.add_sub_cancel, A175162.P18385995197527253649.a, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175162] [A175162.P18385995197527253649.a, A175162.P18254170328065775909.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175162
 
@@ -8386,10 +8138,7 @@ def P4601965391475396038.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4601965391475396038.correct : P4601965391475396038.Spec := by
-  intro n
-  simp only [A175162, Nat.add_sub_cancel, A175162.P4601965391475396038.a, A175162.P18254170328065775909.a, A250737, A250737.P1285217340800884059.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175162] [A175162.P4601965391475396038.a, A175162.P18254170328065775909.a] [A250737, A250737.P1285217340800884059.a] {features := []}
 
 end A175162
 
@@ -8416,10 +8165,7 @@ def P5795802303112633028.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P5795802303112633028.correct : P5795802303112633028.Spec := by
-  intro n
-  simp only [A175162, Nat.add_sub_cancel, A175162.P5795802303112633028.a, A175162.P18254170328065775909.a, A175161, A175161.P2150735603067975038.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175162] [A175162.P5795802303112633028.a, A175162.P18254170328065775909.a] [A175161, A175161.P2150735603067975038.a] {features := []}
 
 end A175162
 
@@ -8500,10 +8246,7 @@ def P11751116381860967731.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P11751116381860967731.correct : P11751116381860967731.Spec := by
-  intro n
-  simp only [A175162, Nat.add_sub_cancel, A175162.P11751116381860967731.a, A175162.P18254170328065775909.a, A000079, A000079.P10855139691139572931.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175162] [A175162.P11751116381860967731.a, A175162.P18254170328065775909.a] [A000079, A000079.P10855139691139572931.a] {features := []}
 
 end A175162
 
@@ -8711,23 +8454,7 @@ def P14878849517363956005.Spec : Prop :=
 
 /-- Found by the tactic `generating_function`. -/
 theorem P14878849517363956005.correct : P14878849517363956005.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A175163, Nat.add_sub_cancel, A175163.P14878849517363956005.a, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 =>
-      rw [SequenceMachineLib.ogf_apply]
-      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num [SequenceMachineLib.roundAway]
-      try decide
-    | m + 2 =>
-      rw [SequenceMachineLib.ogf_eq_lags (n := m + 2) _ _ (by simp) (by simp)]
-      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
-      try push_cast
-      simp (disch := omega) only [ih]
-      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+  sequence_tactic Tactics.generating_function [A175163] [A175163.P14878849517363956005.a, A175163.P12186374432870604410.a] [] {numerator := [64, -96], denominator := [1, -3, 2], expansion := "program", features := []}
 
 end A175163
 
@@ -8754,22 +8481,7 @@ def P15828385874433953224.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P15828385874433953224.correct : P15828385874433953224.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 =>
-      simp [A175163, Nat.add_sub_cancel, A175163.P15828385874433953224.a, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 2 =>
-      have h1 := ih (m + 1) (by omega)
-      have h2 := ih m (by omega)
-      simp only [A175163, Nat.add_sub_cancel, A175163.P15828385874433953224.a, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
-      push_cast at h1 h2 ⊢
-      rw [h1, h2]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175163] [A175163.P15828385874433953224.a, A175163.P12186374432870604410.a] [] {seeds := 2, shifts := [1, 2], recursive := "program"}
 
 end A175163
 
@@ -8855,21 +8567,7 @@ def P1340926691886347510.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P1340926691886347510.correct : P1340926691886347510.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175163, Nat.add_sub_cancel, A175163.P1340926691886347510.a, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175163, Nat.add_sub_cancel, A175163.P1340926691886347510.a, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175163] [A175163.P1340926691886347510.a, A175163.P12186374432870604410.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175163
 
@@ -8896,21 +8594,7 @@ def P5569857029922551649.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P5569857029922551649.correct : P5569857029922551649.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175163, Nat.add_sub_cancel, A175163.P5569857029922551649.a, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175163, Nat.add_sub_cancel, A175163.P5569857029922551649.a, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175163] [A175163.P5569857029922551649.a, A175163.P12186374432870604410.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175163
 
@@ -8937,21 +8621,7 @@ def P15468988339586243666.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P15468988339586243666.correct : P15468988339586243666.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175163, Nat.add_sub_cancel, A175163.P15468988339586243666.a, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175163, Nat.add_sub_cancel, A175163.P15468988339586243666.a, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175163] [A175163.P15468988339586243666.a, A175163.P12186374432870604410.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175163
 
@@ -9086,10 +8756,7 @@ def P12693576391970195823.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P12693576391970195823.correct : P12693576391970195823.Spec := by
-  intro n
-  simp only [A175163, Nat.add_sub_cancel, A175163.P12693576391970195823.a, A175163.P12186374432870604410.a, A000079, A000079.P10855139691139572931.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175163] [A175163.P12693576391970195823.a, A175163.P12186374432870604410.a] [A000079, A000079.P10855139691139572931.a] {features := []}
 
 end A175163
 
@@ -9168,22 +8835,7 @@ def P10766303325009210687.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction_references`. -/
 theorem P10766303325009210687.correct : P10766303325009210687.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175163, Nat.add_sub_cancel, A175163.P10766303325009210687.a, A175163.P12186374432870604410.a, A000079, A000079.P10855139691139572931.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-      try ((try field_simp); ring_nf)
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175163, Nat.add_sub_cancel, A175163.P10766303325009210687.a, A175163.P12186374432870604410.a, A000079, A000079.P10855139691139572931.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.recursion_induction_references [A175163] [A175163.P10766303325009210687.a, A175163.P12186374432870604410.a] [A000079, A000079.P10855139691139572931.a] {seeds := 1, shifts := [1], recursive := "program", features := []}
 
 end A175163
 
@@ -9210,10 +8862,7 @@ def P6753357137994234002.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P6753357137994234002.correct : P6753357137994234002.Spec := by
-  intro n
-  simp only [A175163, Nat.add_sub_cancel, A175163.P6753357137994234002.a, A175163.P12186374432870604410.a, A175162, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175163] [A175163.P6753357137994234002.a, A175163.P12186374432870604410.a] [A175162, A175162.P18254170328065775909.a] {features := []}
 
 end A175163
 
@@ -9240,10 +8889,7 @@ def P17503633189084267073.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P17503633189084267073.correct : P17503633189084267073.Spec := by
-  intro n
-  simp only [A175163, Nat.add_sub_cancel, A175163.P17503633189084267073.a, A175163.P12186374432870604410.a, A175162, A175162.P18254170328065775909.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175163] [A175163.P17503633189084267073.a, A175163.P12186374432870604410.a] [A175162, A175162.P18254170328065775909.a] {features := []}
 
 end A175163
 
@@ -9273,10 +8919,7 @@ def P6972688065773861563.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P6972688065773861563.correct : P6972688065773861563.Spec := by
-  intro n
-  simp only [A175163, Nat.add_sub_cancel, A175163.P6972688065773861563.f1, A175163.P6972688065773861563.a, A175163.P12186374432870604410.a, A000225, A000225.P6535533121115206393.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175163] [A175163.P6972688065773861563.f1, A175163.P6972688065773861563.a, A175163.P12186374432870604410.a] [A000225, A000225.P6535533121115206393.a] {features := []}
 
 end A175163
 
@@ -9306,10 +8949,7 @@ def P1366842725630882420.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P1366842725630882420.correct : P1366842725630882420.Spec := by
-  intro n
-  simp only [A175163, Nat.add_sub_cancel, A175163.P1366842725630882420.f1, A175163.P1366842725630882420.a, A175163.P12186374432870604410.a, A175165, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175163] [A175163.P1366842725630882420.f1, A175163.P1366842725630882420.a, A175163.P12186374432870604410.a] [A175165, A175165.P13391023397149546966.a] {features := []}
 
 end A175163
 
@@ -9363,23 +9003,7 @@ def P4450729153433724124.Spec : Prop :=
 
 /-- Found by the tactic `generating_function`. -/
 theorem P4450729153433724124.correct : P4450729153433724124.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A175164, Nat.add_sub_cancel, A175164.P4450729153433724124.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 =>
-      rw [SequenceMachineLib.ogf_apply]
-      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num [SequenceMachineLib.roundAway]
-      try decide
-    | m + 2 =>
-      rw [SequenceMachineLib.ogf_eq_lags (n := m + 2) _ _ (by simp) (by simp)]
-      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
-      try push_cast
-      simp (disch := omega) only [ih]
-      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+  sequence_tactic Tactics.generating_function [A175164] [A175164.P4450729153433724124.a, A175164.P8473928831672684715.a] [] {numerator := [0, 16], denominator := [1, -3, 2], expansion := "program", features := []}
 
 end A175164
 
@@ -9406,22 +9030,7 @@ def P844110981659391195.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P844110981659391195.correct : P844110981659391195.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 =>
-      simp [A175164, Nat.add_sub_cancel, A175164.P844110981659391195.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 2 =>
-      have h1 := ih (m + 1) (by omega)
-      have h2 := ih m (by omega)
-      simp only [A175164, Nat.add_sub_cancel, A175164.P844110981659391195.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
-      push_cast at h1 h2 ⊢
-      rw [h1, h2]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175164] [A175164.P844110981659391195.a, A175164.P8473928831672684715.a] [] {seeds := 2, shifts := [1, 2], recursive := "program"}
 
 end A175164
 
@@ -9497,21 +9106,7 @@ def P2013691129507794047.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P2013691129507794047.correct : P2013691129507794047.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175164, Nat.add_sub_cancel, A175164.P2013691129507794047.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175164, Nat.add_sub_cancel, A175164.P2013691129507794047.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175164] [A175164.P2013691129507794047.a, A175164.P8473928831672684715.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175164
 
@@ -9692,21 +9287,7 @@ def P8102481941744627915.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P8102481941744627915.correct : P8102481941744627915.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175164, Nat.add_sub_cancel, A175164.P8102481941744627915.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175164, Nat.add_sub_cancel, A175164.P8102481941744627915.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175164] [A175164.P8102481941744627915.a, A175164.P8473928831672684715.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175164
 
@@ -9733,21 +9314,7 @@ def P3221565244918053211.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P3221565244918053211.correct : P3221565244918053211.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175164, Nat.add_sub_cancel, A175164.P3221565244918053211.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175164, Nat.add_sub_cancel, A175164.P3221565244918053211.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175164] [A175164.P3221565244918053211.a, A175164.P8473928831672684715.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175164
 
@@ -9774,21 +9341,7 @@ def P3484711282337009624.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P3484711282337009624.correct : P3484711282337009624.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175164, Nat.add_sub_cancel, A175164.P3484711282337009624.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175164, Nat.add_sub_cancel, A175164.P3484711282337009624.a, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175164] [A175164.P3484711282337009624.a, A175164.P8473928831672684715.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175164
 
@@ -9841,10 +9394,7 @@ def P15844714962891917992.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P15844714962891917992.correct : P15844714962891917992.Spec := by
-  intro n
-  simp only [A175164, Nat.add_sub_cancel, A175164.P15844714962891917992.a, A175164.P8473928831672684715.a, A159741, A159741.P12178551765370653186.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175164] [A175164.P15844714962891917992.a, A175164.P8473928831672684715.a] [A159741, A159741.P12178551765370653186.a] {features := ["zpow"]}
 
 end A175164
 
@@ -9871,10 +9421,7 @@ def P2288561637751061025.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P2288561637751061025.correct : P2288561637751061025.Spec := by
-  intro n
-  simp only [A175164, Nat.add_sub_cancel, A175164.P2288561637751061025.a, A175164.P8473928831672684715.a, A172252, A172252.P507886656103785375.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175164] [A175164.P2288561637751061025.a, A175164.P8473928831672684715.a] [A172252, A172252.P507886656103785375.a] {features := ["zpow"]}
 
 end A175164
 
@@ -9901,10 +9448,7 @@ def P13029923578802364068.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P13029923578802364068.correct : P13029923578802364068.Spec := by
-  intro n
-  simp only [A175164, Nat.add_sub_cancel, A175164.P13029923578802364068.a, A175164.P8473928831672684715.a, A048490, A048490.P10521047800746211574.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175164] [A175164.P13029923578802364068.a, A175164.P8473928831672684715.a] [A048490, A048490.P10521047800746211574.a] {features := []}
 
 end A175164
 
@@ -9985,23 +9529,7 @@ def P2404316171838978518.Spec : Prop :=
 
 /-- Found by the tactic `generating_function`. -/
 theorem P2404316171838978518.correct : P2404316171838978518.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A175165, Nat.add_sub_cancel, A175165.P2404316171838978518.a, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 =>
-      rw [SequenceMachineLib.ogf_apply]
-      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num [SequenceMachineLib.roundAway]
-      try decide
-    | m + 2 =>
-      rw [SequenceMachineLib.ogf_eq_lags (n := m + 2) _ _ (by simp) (by simp)]
-      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
-      try push_cast
-      simp (disch := omega) only [ih]
-      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+  sequence_tactic Tactics.generating_function [A175165] [A175165.P2404316171838978518.a, A175165.P13391023397149546966.a] [] {numerator := [0, 32], denominator := [1, -3, 2], expansion := "program", features := []}
 
 end A175165
 
@@ -10028,22 +9556,7 @@ def P169347799037060284.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P169347799037060284.correct : P169347799037060284.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 =>
-      simp [A175165, Nat.add_sub_cancel, A175165.P169347799037060284.a, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 2 =>
-      have h1 := ih (m + 1) (by omega)
-      have h2 := ih m (by omega)
-      simp only [A175165, Nat.add_sub_cancel, A175165.P169347799037060284.a, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
-      push_cast at h1 h2 ⊢
-      rw [h1, h2]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175165] [A175165.P169347799037060284.a, A175165.P13391023397149546966.a] [] {seeds := 2, shifts := [1, 2], recursive := "program"}
 
 end A175165
 
@@ -10093,21 +9606,7 @@ def P4507672600478454492.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P4507672600478454492.correct : P4507672600478454492.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175165, Nat.add_sub_cancel, A175165.P4507672600478454492.a, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175165, Nat.add_sub_cancel, A175165.P4507672600478454492.a, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175165] [A175165.P4507672600478454492.a, A175165.P13391023397149546966.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175165
 
@@ -10187,21 +9686,7 @@ def P715279636915782335.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P715279636915782335.correct : P715279636915782335.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175165, Nat.add_sub_cancel, A175165.P715279636915782335.a, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175165, Nat.add_sub_cancel, A175165.P715279636915782335.a, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175165] [A175165.P715279636915782335.a, A175165.P13391023397149546966.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175165
 
@@ -10228,21 +9713,7 @@ def P2800829066690418111.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P2800829066690418111.correct : P2800829066690418111.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175165, Nat.add_sub_cancel, A175165.P2800829066690418111.a, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175165, Nat.add_sub_cancel, A175165.P2800829066690418111.a, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175165] [A175165.P2800829066690418111.a, A175165.P13391023397149546966.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175165
 
@@ -10295,10 +9766,7 @@ def P5502966620107190523.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P5502966620107190523.correct : P5502966620107190523.Spec := by
-  intro n
-  simp only [A175165, Nat.add_sub_cancel, A175165.P5502966620107190523.a, A175165.P13391023397149546966.a, A175163, A175163.P12186374432870604410.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175165] [A175165.P5502966620107190523.a, A175165.P13391023397149546966.a] [A175163, A175163.P12186374432870604410.a] {features := []}
 
 end A175165
 
@@ -10325,10 +9793,7 @@ def P13874403385173896388.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P13874403385173896388.correct : P13874403385173896388.Spec := by
-  intro n
-  simp only [A175165, Nat.add_sub_cancel, A175165.P13874403385173896388.a, A175165.P13391023397149546966.a, A020707, A020707.P16024998955381595964.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175165] [A175165.P13874403385173896388.a, A175165.P13391023397149546966.a] [A020707, A020707.P16024998955381595964.a] {features := []}
 
 end A175165
 
@@ -10436,10 +9901,7 @@ def P10073306057520977006.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P10073306057520977006.correct : P10073306057520977006.Spec := by
-  intro n
-  simp only [A175165, Nat.add_sub_cancel, A175165.P10073306057520977006.a, A175165.P13391023397149546966.a, A020707, A020707.P16024998955381595964.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175165] [A175165.P10073306057520977006.a, A175165.P13391023397149546966.a] [A020707, A020707.P16024998955381595964.a] {features := []}
 
 end A175165
 
@@ -10535,10 +9997,7 @@ def P16109862741366443742.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P16109862741366443742.correct : P16109862741366443742.Spec := by
-  intro n
-  simp only [A175165, Nat.add_sub_cancel, A175165.P16109862741366443742.a, A175165.P13391023397149546966.a, A175164, A175164.P8473928831672684715.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175165] [A175165.P16109862741366443742.a, A175165.P13391023397149546966.a] [A175164, A175164.P8473928831672684715.a] {features := []}
 
 end A175165
 
@@ -10592,23 +10051,7 @@ def P17080801141746878759.Spec : Prop :=
 
 /-- Found by the tactic `generating_function`. -/
 theorem P17080801141746878759.correct : P17080801141746878759.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A175166, Nat.add_sub_cancel, A175166.P17080801141746878759.a, A175166.P10305004087690730400.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 =>
-      rw [SequenceMachineLib.ogf_apply]
-      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num [SequenceMachineLib.roundAway]
-      try decide
-    | m + 2 =>
-      rw [SequenceMachineLib.ogf_eq_lags (n := m + 2) _ _ (by simp) (by simp)]
-      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]
-      try push_cast
-      simp (disch := omega) only [ih]
-      first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+  sequence_tactic Tactics.generating_function [A175166] [A175166.P17080801141746878759.a, A175166.P10305004087690730400.a] [] {numerator := [0, 64], denominator := [1, -3, 2], expansion := "program", features := []}
 
 end A175166
 
@@ -10635,22 +10078,7 @@ def P11342080686533804939.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P11342080686533804939.correct : P11342080686533804939.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 | 1 =>
-      simp [A175166, Nat.add_sub_cancel, A175166.P11342080686533804939.a, A175166.P10305004087690730400.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 2 =>
-      have h1 := ih (m + 1) (by omega)
-      have h2 := ih m (by omega)
-      simp only [A175166, Nat.add_sub_cancel, A175166.P11342080686533804939.a, A175166.P10305004087690730400.a, SequenceMachineLib.memo_apply] at h1 h2 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega, show m + 1 < m + 2 by omega, show m < m + 2 by omega, ↓reduceIte]
-      push_cast at h1 h2 ⊢
-      rw [h1, h2]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175166] [A175166.P11342080686533804939.a, A175166.P10305004087690730400.a] [] {seeds := 2, shifts := [1, 2], recursive := "program"}
 
 end A175166
 
@@ -10700,21 +10128,7 @@ def P4008740606392890443.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P4008740606392890443.correct : P4008740606392890443.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175166, Nat.add_sub_cancel, A175166.P4008740606392890443.a, A175166.P10305004087690730400.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175166, Nat.add_sub_cancel, A175166.P4008740606392890443.a, A175166.P10305004087690730400.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175166] [A175166.P4008740606392890443.a, A175166.P10305004087690730400.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175166
 
@@ -10817,21 +10231,7 @@ def P10711386004700467854.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P10711386004700467854.correct : P10711386004700467854.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175166, Nat.add_sub_cancel, A175166.P10711386004700467854.a, A175166.P10305004087690730400.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175166, Nat.add_sub_cancel, A175166.P10711386004700467854.a, A175166.P10305004087690730400.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175166] [A175166.P10711386004700467854.a, A175166.P10305004087690730400.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175166
 
@@ -10858,21 +10258,7 @@ def P15614181669459047488.Spec : Prop :=
 
 /-- Found by the tactic `recursion_induction`. -/
 theorem P15614181669459047488.correct : P15614181669459047488.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    match n with
-    | 0 =>
-      simp [A175166, Nat.add_sub_cancel, A175166.P15614181669459047488.a, A175166.P10305004087690730400.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-      try norm_num
-    | m + 1 =>
-      have h1 := ih m (by omega)
-      simp only [A175166, Nat.add_sub_cancel, A175166.P15614181669459047488.a, A175166.P10305004087690730400.a, SequenceMachineLib.memo_apply] at h1 ⊢
-      rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-      simp only [show m + 1 - 1 = m by omega, show m < m + 1 by omega, ↓reduceIte]
-      push_cast at h1 ⊢
-      rw [h1]
-      first | ring1 | ring_nf | (field_simp; (first | ring1 | ring_nf)) | omega | (push_cast; ring_nf) | nlinarith
+  sequence_tactic Tactics.recursion_induction [A175166] [A175166.P15614181669459047488.a, A175166.P10305004087690730400.a] [] {seeds := 1, shifts := [1], recursive := "program"}
 
 end A175166
 
@@ -10926,10 +10312,7 @@ def P11050170722070820553.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P11050170722070820553.correct : P11050170722070820553.Spec := by
-  intro n
-  simp only [A175166, Nat.add_sub_cancel, A175166.P11050170722070820553.a, A175166.P10305004087690730400.a, A020707, A020707.P16024998955381595964.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175166] [A175166.P11050170722070820553.a, A175166.P10305004087690730400.a] [A020707, A020707.P16024998955381595964.a] {features := []}
 
 end A175166
 
@@ -10956,10 +10339,7 @@ def P9701803459578010097.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P9701803459578010097.correct : P9701803459578010097.Spec := by
-  intro n
-  simp only [A175166, Nat.add_sub_cancel, A175166.P9701803459578010097.a, A175166.P10305004087690730400.a, A020707, A020707.P16024998955381595964.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175166] [A175166.P9701803459578010097.a, A175166.P10305004087690730400.a] [A020707, A020707.P16024998955381595964.a] {features := []}
 
 end A175166
 
@@ -10986,10 +10366,7 @@ def P14518742555607791287.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P14518742555607791287.correct : P14518742555607791287.Spec := by
-  intro n
-  simp only [A175166, Nat.add_sub_cancel, A175166.P14518742555607791287.a, A175166.P10305004087690730400.a, A175165, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175166] [A175166.P14518742555607791287.a, A175166.P10305004087690730400.a] [A175165, A175165.P13391023397149546966.a] {features := []}
 
 end A175166
 
@@ -11016,10 +10393,7 @@ def P1657372300429043824.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P1657372300429043824.correct : P1657372300429043824.Spec := by
-  intro n
-  simp only [A175166, Nat.add_sub_cancel, A175166.P1657372300429043824.a, A175166.P10305004087690730400.a, A175165, A175165.P13391023397149546966.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A175166] [A175166.P1657372300429043824.a, A175166.P10305004087690730400.a] [A175165, A175165.P13391023397149546966.a] {features := []}
 
 end A175166
 

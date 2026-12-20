@@ -1,4 +1,0 @@
--- Strong induction on the recursion of one of the programs when the other one has none: the
--- seeds are computed, the step unfolds the recursion once, replaces the values it uses by
--- the other program and closes with ring, field_simp, omega or nlinarith.
--- Written by the export for each claim it applies to, so it has no script here.

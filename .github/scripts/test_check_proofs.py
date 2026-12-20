@@ -458,10 +458,12 @@ class Git(unittest.TestCase):
             self.assertEqual([f.detail for f in report.findings.values() if f.level == 'error'], details)
 
     def tactics_pr(self, files, removed=()):
-        """The findings (path, level, rule) of a pull request that writes files over a base with two tactics."""
+        """The findings (path, level, rule) of a pull request that writes files over a base with two tactics, a
+        script and a function of Lean."""
         self.write('lean/Tactics/tactics.tsv', '# list\n0\tunfold\n1\tinduction\n')
         self.write('lean/Tactics/unfold.tactic', '-- Unfolds.\nintro n\nsimp only [{sequence}, {definitions}]\n')
-        self.write('lean/Tactics/induction.tactic', '-- Of the export.\n')
+        self.write('lean/Tactics/induction.lean', 'import Tactics.Shared.Induction\n')
+        self.write('lean/Tactics/Shared/Induction.lean', 'import Tactics.Run\n')
         self.write('lean/contributors.tsv', 'Tactics/unfold.tactic\tbob\t2\t\t2026-12-14\t\n')
         base = self.commit('tactics')
         for path, text in files.items():
@@ -483,9 +485,18 @@ class Git(unittest.TestCase):
         self.assertEqual(self.new_tactics, ['ring_it'])
         # A new tactic has a script.
         self.assertEqual(self.tactics_pr({'lean/Tactics/tactics.tsv': '# list\n0\tunfold\n1\tinduction\n2\tempty\n',
-                                          'lean/Tactics/empty.tactic': '-- Of the export?\n'}),
-                         [('lean/Tactics/empty.tactic', 'error', 'A tactic has a script after its description (the export '
-                                                                 'writes the tactics without one)')])
+                                          'lean/Tactics/empty.tactic': '-- Only says what it does.\n'}),
+                         [('lean/Tactics/empty.tactic', 'error', 'A tactic has a script after its description')])
+        # The functions of Lean and what they share are the project's own.
+        other = 'Change only proof files and tactics, see CONTRIBUTING.md'
+        self.assertEqual(self.tactics_pr({'lean/Tactics/induction.lean': 'import Tactics.Run\n',
+                                          'lean/Tactics/Shared/Induction.lean': 'import Lean\n',
+                                          'lean/Tactics/tactics.tsv': '# list\n0\tunfold\n1\tinduction\n2\tmine\n',
+                                          'lean/Tactics/mine.lean': 'import Tactics.Run\n'}),
+                         [('lean/Tactics/Shared/Induction.lean', 'error', other),
+                          ('lean/Tactics/induction.lean', 'error', other),
+                          ('lean/Tactics/mine.lean', 'error', other),
+                          ('lean/Tactics/tactics.tsv', 'error', 'A tactic that the pull request appends is a file that it adds')])
         # Not listed, listed without a file, numbered wrong.
         self.assertEqual(self.tactics_pr({'lean/Tactics/ring_it.tactic': new}),
                          [('lean/Tactics/ring_it.tactic', 'error', 'Append the tactic to lean/Tactics/tactics.tsv')])
@@ -543,6 +554,15 @@ class Git(unittest.TestCase):
         # Outside the layout only its path is wrong, it is not checked as a proof file.
         self.assertEqual(named('draft/ring_it.tactic'), ([], ['Not a proof file or a tactic']))
         self.assertEqual(named('lean/Tactics/ring_it.tactic'), ([('lean/Tactics/ring_it.tactic', tactic)], []))
+        # A listed tactic has its script, or the function of Lean that writes it.
+        listed = '0\tring_it\n1\tfunction\n2\tnothing\n'
+        self.write('lean/Tactics/tactics.tsv', listed)
+        self.write('lean/Tactics/function.lean', 'import Tactics.Run\n')
+        report = check_proofs.Report()
+        check_proofs.named_files(repo, [os.path.join(self.root, 'lean/Tactics/tactics.tsv')], report)
+        self.assertEqual([(f.line, f.rule, f.detail) for f in report.findings.values()],
+                         [(3, 'A listed tactic has a file',
+                           'lean/Tactics/nothing.tactic, or lean/Tactics/nothing.lean for a function of Lean')])
 
     def test_repo_reads(self):
         self.write('lean/Proof/A000/A000003.lean', 'theorem A000003.anchor : True := trivial\n')

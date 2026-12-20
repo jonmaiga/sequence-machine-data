@@ -82,6 +82,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Tactics.offset_window_closers
+import Tactics.unfold_norm_num
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4570,10 +4571,7 @@ def P16965011138863548232.Spec : Prop :=
 
 /-- Found by the tactic `unfold_norm_num`. -/
 theorem P16965011138863548232.correct : P16965011138863548232.Spec := by
-  intro n
-  simp only [A300077, Nat.add_sub_cancel, A300077.P16965011138863548232.a, A300077.P10252642979001351399.a, SequenceMachineLib.memo_apply]
-  try norm_num [Nat.choose_two_right, Nat.factorial]
-  try ring_nf
+  sequence_tactic Tactics.unfold_norm_num [A300077] [A300077.P16965011138863548232.a, A300077.P10252642979001351399.a] []
 
 end A300077
 
@@ -4600,10 +4598,7 @@ def P3274614886546526969.Spec : Prop :=
 
 /-- Found by the tactic `unfold_norm_num`. -/
 theorem P3274614886546526969.correct : P3274614886546526969.Spec := by
-  intro n
-  simp only [A300077, Nat.add_sub_cancel, A300077.P3274614886546526969.a, A300077.P10252642979001351399.a, SequenceMachineLib.memo_apply]
-  try norm_num [Nat.choose_two_right, Nat.factorial]
-  try ring_nf
+  sequence_tactic Tactics.unfold_norm_num [A300077] [A300077.P3274614886546526969.a, A300077.P10252642979001351399.a] []
 
 end A300077
 

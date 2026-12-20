@@ -7,12 +7,57 @@ file of the tactic once, not in every proof. -/
 namespace SequenceTactics
 open Lean Elab Tactic
 
+/-- The version of how a script is run: the position and the recursion depth of its steps, how its text is parsed
+and indented, how the slots of a template are filled in. Raise it with a change of any of these, and when in doubt:
+scripts/leancheck.py then tries the attempts again that failed before. Not with a change that leaves all of them as
+they are, e.g. new syntax beside the old. -/
+def version : Nat := 1
+
+/-- The value of a fact of a claim: a number, a name, or a list of values. -/
+inductive Fact where
+  | number (value : Int)
+  | name (value : String)
+  | list (values : List Fact)
+  deriving Inhabited, BEq
+
 /-- What a tactic is told about the claim it is tried on: the sequence, the definitions of the program and of the
-canonical program, and the sequences that they reference with the definitions of those. -/
+canonical program, the sequences that they reference with the definitions of those, and the facts that the export
+found for the tactic, by name. -/
 structure Claim where
   sequence : String
   definitions : List String
   references : List String
+  facts : List (String × Fact) := []
+
+namespace Claim
+
+def fact? (c : Claim) (key : String) : Option Fact := (c.facts.find? (·.1 == key)).map (·.2)
+
+/-- A fact that is a number. -/
+def number? (c : Claim) (key : String) : Option Int :=
+  match c.fact? key with
+  | some (.number i) => some i
+  | _ => none
+
+/-- A fact that is a name. -/
+def name? (c : Claim) (key : String) : Option String :=
+  match c.fact? key with
+  | some (.name s) => some s
+  | _ => none
+
+/-- A fact that is a list of numbers. -/
+def numbers? (c : Claim) (key : String) : Option (List Int) :=
+  match c.fact? key with
+  | some (.list xs) => xs.mapM fun | .number i => some i | _ => none
+  | _ => none
+
+/-- A fact that is a list of names. -/
+def names? (c : Claim) (key : String) : Option (List String) :=
+  match c.fact? key with
+  | some (.list xs) => xs.mapM fun | .name s => some s | _ => none
+  | _ => none
+
+end Claim
 
 /-- The script of a template: its slots filled in. None when it uses the references and the claim has none. -/
 def fill (template : String) (c : Claim) : Option String :=
@@ -23,9 +68,25 @@ def fill (template : String) (c : Claim) : Option String :=
 /-- The text of a script as it stands in the proof of a theorem, after `by` and two spaces. -/
 def indent (script : String) : String := script.replace "\n" "\n  "
 
-/-- `sequence_tactic Tactics.name [sequence] [definitions] [references]` runs the script that the function
-`Tactics.name` gives for the claim. -/
-syntax (name := sequenceTactic) "sequence_tactic " ident " [" ident,* "]" " [" ident,* "]" " [" ident,* "]" : tactic
+/-- A fact in a call: `3`, `-3`, a name in quotes (a bare word may be a keyword of Lean) or a list `[1, [2, 3]]`. -/
+declare_syntax_cat sequenceFact
+syntax num : sequenceFact
+syntax "-" num : sequenceFact
+syntax str : sequenceFact
+syntax "[" sequenceFact,* "]" : sequenceFact
+syntax sequenceFactEntry := ident " := " sequenceFact
+
+/-- `sequence_tactic Tactics.name [sequence] [definitions] [references] {fact := value, ...}` runs the script that
+the function `Tactics.name` gives for the claim. The facts may be left out. -/
+syntax (name := sequenceTactic) "sequence_tactic " ident " [" ident,* "]" " [" ident,* "]" " [" ident,* "]"
+  (" {" sequenceFactEntry,* "}")? : tactic
+
+partial def toFact : Syntax → Except String Fact
+  | `(sequenceFact| $n:num) => pure (.number (Int.ofNat n.getNat))
+  | `(sequenceFact| - $n:num) => pure (.number (-(Int.ofNat n.getNat)))
+  | `(sequenceFact| $s:str) => pure (.name s.getString)
+  | `(sequenceFact| [$xs,*]) => do pure (.list (← xs.getElems.toList.mapM fun x => toFact x.raw))
+  | stx => throw s!"not a fact: {stx}"
 
 /-- Runs a script as if its text stood where the call stands.
 
@@ -51,11 +112,19 @@ def runScript (script : String) : TacticM Unit := do
 /-- The elaborator of `sequence_tactic name ...` for the script function of the tactic `name`. -/
 def elabWith (name : Name) (script : Claim → Option String) : Tactic := fun stx => do
   match stx with
-  | `(tactic| sequence_tactic $n:ident [$s,*] [$d,*] [$r,*]) =>
+  | `(tactic| sequence_tactic $n:ident [$s,*] [$d,*] [$r,*] $[{ $fs,* }]?) =>
     unless n.getId == name do throwUnsupportedSyntax
     let names (xs : Array (TSyntax `ident)) : List String := xs.toList.map (·.getId.toString)
+    let mut facts : List (String × Fact) := []
+    for f in (fs.map (·.getElems)).getD #[] do
+      match f with
+      | `(sequenceFactEntry| $k:ident := $v) =>
+        match toFact v with
+        | .ok fact => facts := facts ++ [(k.getId.toString, fact)]
+        | .error e => throwError e
+      | _ => throwError "not a fact: {f}"
     match script { sequence := ", ".intercalate (names s.getElems), definitions := names d.getElems,
-                   references := names r.getElems } with
+                   references := names r.getElems, facts } with
     | some text => runScript text
     | none => throwError "the tactic {name} does not apply to this claim"
   | _ => throwUnsupportedSyntax

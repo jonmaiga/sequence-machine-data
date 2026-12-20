@@ -103,6 +103,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.unfold_norm_num
+import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2614,10 +2616,7 @@ def P14798551763922704726.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P14798551763922704726.correct : P14798551763922704726.Spec := by
-  intro n
-  simp only [A369567, Nat.add_sub_cancel, A369567.P14798551763922704726.a, A369567.P897930433268755229.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A369567] [A369567.P14798551763922704726.a, A369567.P897930433268755229.a] []
 
 end A369567
 
@@ -2996,10 +2995,7 @@ def P4230996017978903587.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P4230996017978903587.correct : P4230996017978903587.Spec := by
-  intro n
-  simp only [A369569, Nat.add_sub_cancel, A369569.P4230996017978903587.a, A369569.P15997992594557479549.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A369569] [A369569.P4230996017978903587.a, A369569.P15997992594557479549.a] []
 
 end A369569
 
@@ -3045,10 +3041,7 @@ def P8883312525640316977.Spec : Prop :=
 
 /-- Found by the tactic `unfold_norm_num`. -/
 theorem P8883312525640316977.correct : P8883312525640316977.Spec := by
-  intro n
-  simp only [A369569, Nat.add_sub_cancel, A369569.P8883312525640316977.a, A369569.P15997992594557479549.a, SequenceMachineLib.memo_apply]
-  try norm_num [Nat.choose_two_right, Nat.factorial]
-  try ring_nf
+  sequence_tactic Tactics.unfold_norm_num [A369569] [A369569.P8883312525640316977.a, A369569.P15997992594557479549.a] []
 
 end A369569
 

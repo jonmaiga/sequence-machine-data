@@ -102,6 +102,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.generating_function_floor
+import Tactics.unfold_references
 import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
@@ -962,10 +964,7 @@ def P12059263784018598679.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P12059263784018598679.correct : P12059263784018598679.Spec := by
-  intro n
-  simp only [A357817, Nat.add_sub_cancel, A357817.P12059263784018598679.f1, A357817.P12059263784018598679.a, A357817.P15892236306854979366.f1, A357817.P15892236306854979366.a, A001615, A001615.P12078511981713404634.a, A306927, A306927.P17814691939423950955.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A357817] [A357817.P12059263784018598679.f1, A357817.P12059263784018598679.a, A357817.P15892236306854979366.f1, A357817.P15892236306854979366.a] [A001615, A001615.P12078511981713404634.a, A306927, A306927.P17814691939423950955.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a] {features := []}
 
 end A357817
 
@@ -1043,10 +1042,7 @@ def P11410321290532004268.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P11410321290532004268.correct : P11410321290532004268.Spec := by
-  intro n
-  simp only [A357817, Nat.add_sub_cancel, A357817.P11410321290532004268.f1, A357817.P11410321290532004268.a, A357817.P15892236306854979366.f1, A357817.P15892236306854979366.a, A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A244963, A244963.P8812478636684031312.a, A306927, A306927.P17814691939423950955.a, A001615, A001615.P12078511981713404634.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A357817] [A357817.P11410321290532004268.f1, A357817.P11410321290532004268.a, A357817.P15892236306854979366.f1, A357817.P15892236306854979366.a] [A000203, A000203.P15001602795509372896.f1, A000203.P15001602795509372896.a, A244963, A244963.P8812478636684031312.a, A306927, A306927.P17814691939423950955.a, A001615, A001615.P12078511981713404634.a, A007947, A007947.P6860725317735988916.f1, A007947.P6860725317735988916.a] {features := []}
 
 end A357817
 
@@ -1842,25 +1838,7 @@ def P14617597266435671878.Spec : Prop :=
 
 /-- Found by the tactic `generating_function_floor`. -/
 theorem P14617597266435671878.correct : P14617597266435671878.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A357837, Nat.add_sub_cancel, A357837.P14617597266435671878.a, A357837.P6919389101332966976.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 | 2 | 3 | 4 =>
-      rw [SequenceMachineLib.ogf_apply]
-      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num [SequenceMachineLib.roundAway]
-      try decide
-    | m + 5 =>
-      rw [SequenceMachineLib.ogf_eq_lags (n := m + 5) _ _ (by simp) (by simp)]
-      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega, show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega, show m + 5 - 5 = m by omega]
-      try push_cast
-      simp (disch := omega) only [ih]
-      try norm_cast
-      try push_cast
-      first | omega | (obtain ⟨k, rfl | rfl | rfl⟩ : ∃ k, m = 3 * k ∨ m = 3 * k + 1 ∨ m = 3 * k + 2 := ⟨m / 3, by omega⟩ <;> push_cast <;> ring_nf <;> omega)
+  sequence_tactic Tactics.generating_function_floor [A357837] [A357837.P14617597266435671878.a, A357837.P6919389101332966976.a] [] {numerator := [0, 4, 2, 4, -2], denominator := [1, -2, 1, -1, 2, -1], expansion := "program", features := [], period := 3}
 
 end A357837
 

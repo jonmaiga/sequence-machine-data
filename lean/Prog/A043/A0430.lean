@@ -83,6 +83,8 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Tactics.keepers_merged_references
+import Tactics.unfold_references
+import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -213,10 +215,7 @@ def P10072175339722062834.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P10072175339722062834.correct : P10072175339722062834.Spec := by
-  intro n
-  simp only [A043000, Nat.add_sub_cancel, A043000.P10072175339722062834.a, A043000.P5300660856599463689.a, A255165, A255165.P14114084822709087673.f1, A255165.P14114084822709087673.a, A342871, A342871.P1608004404490224182.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A043000] [A043000.P10072175339722062834.a, A043000.P5300660856599463689.a] [A255165, A255165.P14114084822709087673.f1, A255165.P14114084822709087673.a, A342871, A342871.P1608004404490224182.a] {features := []}
 
 end A043000
 
@@ -269,10 +268,7 @@ def P16365516290662589114.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P16365516290662589114.correct : P16365516290662589114.Spec := by
-  intro n
-  simp only [A043000, Nat.add_sub_cancel, A043000.P16365516290662589114.a, A043000.P5300660856599463689.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A043000] [A043000.P16365516290662589114.a, A043000.P5300660856599463689.a] []
 
 end A043000
 
@@ -326,10 +322,7 @@ def P12809761546661589767.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P12809761546661589767.correct : P12809761546661589767.Spec := by
-  intro n
-  simp only [A043000, Nat.add_sub_cancel, A043000.P12809761546661589767.a, A043000.P5300660856599463689.a, A089361, A089361.P8455572977291173497.a, A255165, A255165.P14114084822709087673.f1, A255165.P14114084822709087673.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A043000] [A043000.P12809761546661589767.a, A043000.P5300660856599463689.a] [A089361, A089361.P8455572977291173497.a, A255165, A255165.P14114084822709087673.f1, A255165.P14114084822709087673.a] {features := []}
 
 end A043000
 
