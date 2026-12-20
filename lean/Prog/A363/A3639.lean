@@ -104,6 +104,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -3170,10 +3171,7 @@ def P9430138708126425948.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P9430138708126425948.correct : P9430138708126425948.Spec := by
-  intro n
-  simp only [A363944, Nat.add_sub_cancel, A363944.P9430138708126425948.a, A363944.P3463767912965079119.f1, A363944.P3463767912965079119.a, A056239, A056239.P13287054745083951466.a, A086436, A086436.P11265761020980018024.f1, A086436.P11265761020980018024.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A108951, A108951.P1294613322156543690.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A363944] [A363944.P9430138708126425948.a, A363944.P3463767912965079119.f1, A363944.P3463767912965079119.a] [A056239, A056239.P13287054745083951466.a, A086436, A086436.P11265761020980018024.f1, A086436.P11265761020980018024.a, A001222, A001222.P667907507343207792.f1, A001222.P667907507343207792.a, A108951, A108951.P1294613322156543690.a, A064989, A064989.P2068368621474667966.f1, A064989.P2068368621474667966.a, A000720, A000720.P1755771944745605250.f2, A000720.P1755771944745605250.f1, A000720.P1755771944745605250.a, A008578, A008578.P3639467937083264764.a] {features := ["choose"]}
 
 end A363944
 

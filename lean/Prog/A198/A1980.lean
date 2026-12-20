@@ -99,6 +99,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.unfold_references
+import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2585,10 +2587,7 @@ def P14923896369112846493.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P14923896369112846493.correct : P14923896369112846493.Spec := by
-  intro n
-  simp only [A198063, Nat.add_sub_cancel, A198063.P14923896369112846493.a, A198063.P4502544607282694937.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A198063] [A198063.P14923896369112846493.a, A198063.P4502544607282694937.a] []
 
 end A198063
 
@@ -2615,10 +2614,7 @@ def P12545008263528464241.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P12545008263528464241.correct : P12545008263528464241.Spec := by
-  intro n
-  simp only [A198063, Nat.add_sub_cancel, A198063.P12545008263528464241.a, A198063.P4502544607282694937.a, A048147, A048147.P4216793298014454486.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A198063] [A198063.P12545008263528464241.a, A198063.P4502544607282694937.a] [A048147, A048147.P4216793298014454486.a] {features := []}
 
 end A198063
 
@@ -4967,10 +4963,7 @@ def P5226033579401971354.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P5226033579401971354.correct : P5226033579401971354.Spec := by
-  intro n
-  simp only [A198081, Nat.add_sub_cancel, A198081.P5226033579401971354.a, A198081.P4251584572868697765.a, A004277, A004277.P16884561295845951342.a, A188069, A188069.P9280577057709919834.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf; (try simp (disch := positivity) only [Real.sq_sqrt, SequenceMachineLib.sqrt_pow_three, SequenceMachineLib.sqrt_pow_four, SequenceMachineLib.sqrt_pow_five, SequenceMachineLib.sqrt_pow_six]); (try ring_nf))
+  sequence_tactic Tactics.unfold_references [A198081] [A198081.P5226033579401971354.a, A198081.P4251584572868697765.a] [A004277, A004277.P16884561295845951342.a, A188069, A188069.P9280577057709919834.a] {features := ["sqrt"]}
 
 end A198081
 

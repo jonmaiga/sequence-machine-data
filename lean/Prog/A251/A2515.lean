@@ -88,6 +88,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.common_recurrence
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6236,24 +6237,7 @@ def P7191683063748074178.Spec : Prop :=
 
 /-- Found by the tactic `common_recurrence`. -/
 theorem P7191683063748074178.correct : P7191683063748074178.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A251599, Nat.add_sub_cancel, A251599.P7191683063748074178.a, A251599.P4941933345872631924.a, A050271, A050271.P3710851192060460830.a, A211547, A211547.P8304566921588765029.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 | 2 | 3 | 4 | 5 | 6 =>
-      simp only [SequenceMachineLib.ogf_succ, SequenceMachineLib.ogf_zero, Finset.sum_range_succ, Finset.sum_range_zero, List.getD_cons_succ, List.getD_cons_zero, List.getD_nil, Nat.reduceSub, Nat.reduceAdd, Int.reduceAdd, Int.reduceMul, Int.reduceSub, Int.reduceNeg, mul_zero, zero_mul, add_zero, zero_add, sub_zero]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num
-    | m + 7 =>
-      rw [SequenceMachineLib.ogf_eq_lags_mul (n := m + 7) [1, 1, 1, 0, 1, -1, 1] [1, -1, 0, -2, 2, 0, 1, -1] [1] [1, -1, 0, -2, 2, 0, 1, -1] (by decide) (by decide) (by decide) (by simp only [List.length_cons, List.length_nil]; omega) (by simp only [List.length_cons, List.length_nil]; omega)]
-      simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 7 - 1 = m + 6 by omega, show m + 7 - 2 = m + 5 by omega, show m + 7 - 3 = m + 4 by omega, show m + 7 - 4 = m + 3 by omega, show m + 7 - 5 = m + 2 by omega, show m + 7 - 6 = m + 1 by omega, show m + 7 - 7 = m by omega]
-      try push_cast
-      simp (disch := omega) only [← ih]
-      try simp only [add_assoc, Nat.reduceAdd, show m + 1 - 1 = m by omega, show m + 2 - 1 = m + 1 by omega, show m + 3 - 1 = m + 2 by omega, show m + 4 - 1 = m + 3 by omega, show m + 5 - 1 = m + 4 by omega, show m + 6 - 1 = m + 5 by omega, show m + 7 - 1 = m + 6 by omega, show m + 8 - 1 = m + 7 by omega]
-      try simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 7 - 1 = m + 6 by omega, show m + 6 < m + 7 by omega, show m + 7 - 3 = m + 4 by omega, show m + 4 < m + 7 by omega, show m + 7 - 4 = m + 3 by omega, show m + 3 < m + 7 by omega, show m + 7 - 6 = m + 1 by omega, show m + 1 < m + 7 by omega, show m + 7 - 7 = m by omega, show m < m + 7 by omega, ↓reduceIte]
-      try push_cast
-      all_goals first | ring1 | (push_cast; ring1) | (push_cast; field_simp; ring1) | linarith
+  sequence_tactic Tactics.common_recurrence [A251599] [A251599.P7191683063748074178.a, A251599.P4941933345872631924.a] [A050271, A050271.P3710851192060460830.a, A211547, A211547.P8304566921588765029.a] {expansion := "canonical", numerator := [1, 1, 1, 0, 1, -1, 1], denominator := [1, -1, 0, -2, 2, 0, 1, -1], common := [1, -1, 0, -2, 2, 0, 1, -1], part := [1, -1, 0, -2, 2, 0, 1, -1], cofactor := [1], base := 7, partial_sum := 0, terms := [[[0, 0, 0, 0, 0, 0, 0], [1, -1, 0, -2, 2, 0, 1, -1], [1], 1, 1, [7, 1, 3, 4, 6, 7]], [[0, 0, 0, 0, 0, 0, 0], [1, -1, 0, -2, 2, 0, 1, -1], [1], 0, 0, [7, 1, 3, 4, 6, 7]]]}
 
 end A251599
 

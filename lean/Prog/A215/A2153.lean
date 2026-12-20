@@ -101,6 +101,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -10752,10 +10753,7 @@ def P13745337130926529549.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P13745337130926529549.correct : P13745337130926529549.Spec := by
-  intro n
-  simp only [A215339, Nat.add_sub_cancel, A215339.P13745337130926529549.a, A215339.P9790592980858161614.a, A001608, A001608.P2790496269249641655.a, A001945, A001945.P17638672492670160984.a, A078712, A078712.P12805588641227863902.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A215339] [A215339.P13745337130926529549.a, A215339.P9790592980858161614.a] [A001608, A001608.P2790496269249641655.a, A001945, A001945.P17638672492670160984.a, A078712, A078712.P12805588641227863902.a] {features := []}
 
 end A215339
 

@@ -114,6 +114,8 @@ import SequenceMachineLib.Triangle
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
 import Tactics.offset_window_closers
+import Tactics.unfold
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -312,10 +314,7 @@ def P1834460873008757009.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P1834460873008757009.correct : P1834460873008757009.Spec := by
-  intro n
-  simp only [A113502, Nat.add_sub_cancel, A113502.P1834460873008757009.a, A113502.P7450040534611455223.f1, A113502.P7450040534611455223.f2, A113502.P7450040534611455223.a, A088723, A088723.P15091544922327729321.f1, A088723.P15091544922327729321.f2, A088723.P15091544922327729321.a, A325334, A325334.P3560407124782299478.a, A007862, A007862.P16467955003588601730.a, A129308, A129308.P17478066813720494724.f1, A129308.P17478066813720494724.a, A005369, A005369.P10796159359873341658.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf; (try simp (disch := positivity) only [Real.sq_sqrt, SequenceMachineLib.sqrt_pow_three, SequenceMachineLib.sqrt_pow_four, SequenceMachineLib.sqrt_pow_five, SequenceMachineLib.sqrt_pow_six]); (try ring_nf))
+  sequence_tactic Tactics.unfold_references [A113502] [A113502.P1834460873008757009.a, A113502.P7450040534611455223.f1, A113502.P7450040534611455223.f2, A113502.P7450040534611455223.a] [A088723, A088723.P15091544922327729321.f1, A088723.P15091544922327729321.f2, A088723.P15091544922327729321.a, A325334, A325334.P3560407124782299478.a, A007862, A007862.P16467955003588601730.a, A129308, A129308.P17478066813720494724.f1, A129308.P17478066813720494724.a, A005369, A005369.P10796159359873341658.a] {features := ["sqrt"]}
 
 end A113502
 
@@ -8533,8 +8532,7 @@ def P7317742083199304273.Spec : Prop :=
 
 /-- Found by the tactic `unfold`. -/
 theorem P7317742083199304273.correct : P7317742083199304273.Spec := by
-  intro n
-  simp only [A113597, Nat.add_sub_cancel, A113597.P7317742083199304273.f1, A113597.P7317742083199304273.a, A113597.P2999506805378957679.a, SequenceMachineLib.memo_apply]
+  sequence_tactic Tactics.unfold [A113597] [A113597.P7317742083199304273.f1, A113597.P7317742083199304273.a, A113597.P2999506805378957679.a] []
 
 end A113597
 

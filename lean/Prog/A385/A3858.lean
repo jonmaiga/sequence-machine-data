@@ -103,8 +103,10 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.induction_first_order
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -6598,10 +6600,7 @@ def P11683039829660870060.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P11683039829660870060.correct : P11683039829660870060.Spec := by
-  intro n
-  simp only [A385897, Nat.add_sub_cancel, A385897.P11683039829660870060.a, A385897.P11105662046187679461.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A385897] [A385897.P11683039829660870060.a, A385897.P11105662046187679461.a] [] {features := ["choose"]}
 
 end A385897
 
@@ -6713,15 +6712,7 @@ def P5359569278317455376.Spec : Prop :=
 
 /-- Found by the tactic `induction_first_order`. -/
 theorem P5359569278317455376.correct : P5359569278317455376.Spec := by
-  intro n
-  induction n with
-  | zero => simp [A385897, A385897.P5359569278317455376.a, A385897.P11105662046187679461.a, SequenceMachineLib.memo_apply, SequenceMachineLib.rec_of_lt]
-  | succ m ih =>
-    simp only [A385897, Nat.add_sub_cancel, A385897.P5359569278317455376.a, A385897.P11105662046187679461.a, SequenceMachineLib.memo_apply] at ih ⊢
-    rw [SequenceMachineLib.rec_of_le _ _ (by simp)]
-    try simp only [Nat.add_sub_cancel, Nat.lt_add_one, ↓reduceIte]
-    try push_cast at ih ⊢
-    try linarith
+  sequence_tactic Tactics.induction_first_order [A385897] [A385897.P5359569278317455376.a, A385897.P11105662046187679461.a] []
 
 end A385897
 

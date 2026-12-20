@@ -108,6 +108,8 @@ import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.offset_window_closers
+import Tactics.unfold_norm_num
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5796,10 +5798,7 @@ def P18057413074410057577.Spec : Prop :=
 
 /-- Found by the tactic `unfold_norm_num`. -/
 theorem P18057413074410057577.correct : P18057413074410057577.Spec := by
-  intro n
-  simp only [A343474, Nat.add_sub_cancel, A343474.P18057413074410057577.a, A343474.P9019254794420137629.a, SequenceMachineLib.memo_apply]
-  try norm_num [Nat.choose_two_right, Nat.factorial]
-  try ring_nf
+  sequence_tactic Tactics.unfold_norm_num [A343474] [A343474.P18057413074410057577.a, A343474.P9019254794420137629.a] []
 
 end A343474
 
@@ -5829,10 +5828,7 @@ def P7713873738871553269.Spec : Prop :=
 
 /-- Found by the tactic `unfold_norm_num`. -/
 theorem P7713873738871553269.correct : P7713873738871553269.Spec := by
-  intro n
-  simp only [A343474, Nat.add_sub_cancel, A343474.P7713873738871553269.f1, A343474.P7713873738871553269.a, A343474.P9019254794420137629.a, SequenceMachineLib.memo_apply]
-  try norm_num [Nat.choose_two_right, Nat.factorial]
-  try ring_nf
+  sequence_tactic Tactics.unfold_norm_num [A343474] [A343474.P7713873738871553269.f1, A343474.P7713873738871553269.a, A343474.P9019254794420137629.a] []
 
 end A343474
 
@@ -5888,10 +5884,7 @@ def P183399742884113278.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P183399742884113278.correct : P183399742884113278.Spec := by
-  intro n
-  simp only [A343474, Nat.add_sub_cancel, A343474.P183399742884113278.a, A343474.P9019254794420137629.a, A342573, A342573.P11895055850012896166.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A343474] [A343474.P183399742884113278.a, A343474.P9019254794420137629.a] [A342573, A342573.P11895055850012896166.a] {features := []}
 
 end A343474
 

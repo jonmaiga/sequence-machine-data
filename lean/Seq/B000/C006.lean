@@ -25121,34 +25121,6 @@ end
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A028185.provenance : SequenceMachineLib.Provenance := .assumedProven
 
-/-! ## A028199.P7278358745337036273
-
-`23*a(n-1)-132*a(n-2)+5^n*(2^(n+1)-1)` with `a(0)=1, a(1)=38`
--/
-
-namespace A028199.P7278358745337036273
-noncomputable section
-
-def a : ℕ → ℤ := SequenceMachineLib.rec [1, 38] fun n a =>
-  23 * a (n - 1) - 132 * a (n - 2) + (5 ^ n : ℤ) * ((2 ^ (n + 1) : ℤ) - 1)
-
-end
-
-end A028199.P7278358745337036273
-
-noncomputable section
-
-/-- A028199: Expansion of 1/((1-5x)(1-10x)(1-11x)(1-12x)).
-
-Offset 0, canonical program `A028199.P7278358745337036273`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A028199 (n : ℕ) : ℤ :=
-  A028199.P7278358745337036273.a n
-
-end
-
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A028199.provenance : SequenceMachineLib.Provenance := .assumedProven
-
 /-! ## A028194.P9784221247184380727
 
 `22*a(n-1)-120*a(n-2)+(8^(n+1)-5^(n+1))/3` with `a(0)=1, a(1)=35`
@@ -25204,6 +25176,34 @@ end
 
 /-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A028198.provenance : SequenceMachineLib.Provenance := .assumedProven
+
+/-! ## A028199.P7278358745337036273
+
+`23*a(n-1)-132*a(n-2)+5^n*(2^(n+1)-1)` with `a(0)=1, a(1)=38`
+-/
+
+namespace A028199.P7278358745337036273
+noncomputable section
+
+def a : ℕ → ℤ := SequenceMachineLib.rec [1, 38] fun n a =>
+  23 * a (n - 1) - 132 * a (n - 2) + (5 ^ n : ℤ) * ((2 ^ (n + 1) : ℤ) - 1)
+
+end
+
+end A028199.P7278358745337036273
+
+noncomputable section
+
+/-- A028199: Expansion of 1/((1-5x)(1-10x)(1-11x)(1-12x)).
+
+Offset 0, canonical program `A028199.P7278358745337036273`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A028199 (n : ℕ) : ℤ :=
+  A028199.P7278358745337036273.a n
+
+end
+
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A028199.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A028202.P1853257622058926545
 

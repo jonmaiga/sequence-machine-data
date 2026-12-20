@@ -102,6 +102,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.unfold_references
+import Tactics.unfold_simp
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -530,9 +532,7 @@ def P6238797420916730180.Spec : Prop :=
 
 /-- Found by the tactic `unfold_simp`. -/
 theorem P6238797420916730180.correct : P6238797420916730180.Spec := by
-  intro n
-  simp only [A077605, Nat.add_sub_cancel, A077605.P6238797420916730180.a, A077605.P2697056733726363764.a, SequenceMachineLib.memo_apply]
-  try simp
+  sequence_tactic Tactics.unfold_simp [A077605] [A077605.P6238797420916730180.a, A077605.P2697056733726363764.a] []
 
 end A077605
 
@@ -727,9 +727,7 @@ def P13389405754995265468.Spec : Prop :=
 
 /-- Found by the tactic `unfold_simp`. -/
 theorem P13389405754995265468.correct : P13389405754995265468.Spec := by
-  intro n
-  simp only [A077606, Nat.add_sub_cancel, A077606.P13389405754995265468.f1, A077606.P13389405754995265468.a, A077606.P5269313461726877093.f1, A077606.P5269313461726877093.a, SequenceMachineLib.memo_apply]
-  try simp
+  sequence_tactic Tactics.unfold_simp [A077606] [A077606.P13389405754995265468.f1, A077606.P13389405754995265468.a, A077606.P5269313461726877093.f1, A077606.P5269313461726877093.a] []
 
 end A077606
 
@@ -4937,10 +4935,7 @@ def P16128489330288639730.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P16128489330288639730.correct : P16128489330288639730.Spec := by
-  intro n
-  simp only [A077648, Nat.add_sub_cancel, A077648.P16128489330288639730.a, A077648.P9186107893677974913.a, A000030, A000030.P4990867543733972260.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A007652, A007652.P8278837090424156821.a, A088135, A088135.P872632457780307146.a, A010879, A010879.P10561743211919002802.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A077648] [A077648.P16128489330288639730.a, A077648.P9186107893677974913.a] [A000030, A000030.P4990867543733972260.a, A000040, A000040.P3917089138138407011.f1, A000040.P3917089138138407011.a, A007652, A007652.P8278837090424156821.a, A088135, A088135.P872632457780307146.a, A010879, A010879.P10561743211919002802.a] {features := []}
 
 end A077648
 

@@ -90,6 +90,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.unfold_references
+import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -533,10 +535,7 @@ def P10280792389591061461.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P10280792389591061461.correct : P10280792389591061461.Spec := by
-  intro n
-  simp only [A110707, Nat.add_sub_cancel, A110707.P10280792389591061461.a, A110707.P3236990286082523270.a, A000172, A000172.P16883533126429972814.f1, A000172.P16883533126429972814.a, A110706, A110706.P6436888114095995053.a, A110711, A110711.P4221447329798574826.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A110707] [A110707.P10280792389591061461.a, A110707.P3236990286082523270.a] [A000172, A000172.P16883533126429972814.f1, A000172.P16883533126429972814.a, A110706, A110706.P6436888114095995053.a, A110711, A110711.P4221447329798574826.a] {features := ["choose"]}
 
 end A110707
 
@@ -632,10 +631,7 @@ def P2714735375999566640.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P2714735375999566640.correct : P2714735375999566640.Spec := by
-  intro n
-  simp only [A110707, Nat.add_sub_cancel, A110707.P2714735375999566640.a, A110707.P3236990286082523270.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A110707] [A110707.P2714735375999566640.a, A110707.P3236990286082523270.a] []
 
 end A110707
 

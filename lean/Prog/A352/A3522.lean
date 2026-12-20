@@ -105,6 +105,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.unfold
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -1630,8 +1631,7 @@ def P16842128028684866054.Spec : Prop :=
 
 /-- Found by the tactic `unfold`. -/
 theorem P16842128028684866054.correct : P16842128028684866054.Spec := by
-  intro n
-  simp only [A352227, Nat.add_sub_cancel, A352227.P16842128028684866054.f1, A352227.P16842128028684866054.a, A352227.P5423502496208681899.f1, A352227.P5423502496208681899.a, SequenceMachineLib.memo_apply]
+  sequence_tactic Tactics.unfold [A352227] [A352227.P16842128028684866054.f1, A352227.P16842128028684866054.a, A352227.P5423502496208681899.f1, A352227.P5423502496208681899.a] []
 
 end A352227
 

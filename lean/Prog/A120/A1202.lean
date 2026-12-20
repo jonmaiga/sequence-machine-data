@@ -104,6 +104,7 @@ import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
 import Tactics.offset_window_closers_references
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -394,10 +395,7 @@ def P11734583699160901975.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P11734583699160901975.correct : P11734583699160901975.Spec := by
-  intro n
-  simp only [A120202, Nat.add_sub_cancel, A120202.P11734583699160901975.a, A120202.P7254298515334679639.f1, A120202.P7254298515334679639.a, A245403, A245403.P11721745227114113463.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A120202] [A120202.P11734583699160901975.a, A120202.P7254298515334679639.f1, A120202.P7254298515334679639.a] [A245403, A245403.P11721745227114113463.a] {features := []}
 
 end A120202
 
@@ -5159,10 +5157,7 @@ def P14656418504178441158.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P14656418504178441158.correct : P14656418504178441158.Spec := by
-  intro n
-  simp only [A120246, Nat.add_sub_cancel, A120246.P14656418504178441158.a, A120246.P10095620787703275230.a, A002260, A002260.P9170571874073898642.a, A002262, A002262.P17823619022233514403.a, A003056, A003056.P5318256527314048597.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf; (try simp (disch := positivity) only [Real.sq_sqrt, SequenceMachineLib.sqrt_pow_three, SequenceMachineLib.sqrt_pow_four, SequenceMachineLib.sqrt_pow_five, SequenceMachineLib.sqrt_pow_six]); (try ring_nf))
+  sequence_tactic Tactics.unfold_references [A120246] [A120246.P14656418504178441158.a, A120246.P10095620787703275230.a] [A002260, A002260.P9170571874073898642.a, A002262, A002262.P17823619022233514403.a, A003056, A003056.P5318256527314048597.a] {features := ["sqrt"]}
 
 end A120246
 

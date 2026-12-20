@@ -81,6 +81,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import SequenceMachineLib.Triangle
+import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -7341,10 +7342,7 @@ def P3323368232140321320.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P3323368232140321320.correct : P3323368232140321320.Spec := by
-  intro n
-  simp only [A204985, Nat.add_sub_cancel, A204985.P3323368232140321320.a, A204985.P5770110306113503825.a, A130328, A130328.P18329191617125265188.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp (disch := norm_num) only [zpow_add₀, zpow_sub₀, zpow_mul, zpow_natCast, zpow_ofNat, zpow_one, zpow_neg]; (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A204985] [A204985.P3323368232140321320.a, A204985.P5770110306113503825.a] [A130328, A130328.P18329191617125265188.a] {features := ["zpow"]}
 
 end A204985
 

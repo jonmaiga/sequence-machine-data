@@ -83,6 +83,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.unfold_references
+import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -138,10 +140,7 @@ def P13186440795381815695.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P13186440795381815695.correct : P13186440795381815695.Spec := by
-  intro n
-  simp only [A050800, Nat.add_sub_cancel, A050800.P13186440795381815695.a, A050800.P14509199152736796406.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A050800] [A050800.P13186440795381815695.a, A050800.P14509199152736796406.a] []
 
 end A050800
 
@@ -4519,10 +4518,7 @@ def P12287318608727336308.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P12287318608727336308.correct : P12287318608727336308.Spec := by
-  intro n
-  simp only [A050872, Nat.add_sub_cancel, A050872.P12287318608727336308.a, A050872.P5272709891617421659.f1, A050872.P5272709891617421659.a, A000740, A000740.P14835443835842648949.a, A050871, A050871.P14178361783424697463.a, A027375, A027375.P9636017658255068744.f1, A027375.P9636017658255068744.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A050872] [A050872.P12287318608727336308.a, A050872.P5272709891617421659.f1, A050872.P5272709891617421659.a] [A000740, A000740.P14835443835842648949.a, A050871, A050871.P14178361783424697463.a, A027375, A027375.P9636017658255068744.f1, A027375.P9636017658255068744.a, A008683, A008683.P10736294816071761024.f1, A008683.P10736294816071761024.a] {features := []}
 
 end A050872
 

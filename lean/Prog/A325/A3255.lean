@@ -100,6 +100,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.unfold
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -4830,8 +4831,7 @@ def P4322605770219061964.Spec : Prop :=
 
 /-- Found by the tactic `unfold`. -/
 theorem P4322605770219061964.correct : P4322605770219061964.Spec := by
-  intro n
-  simp only [A325541, Nat.add_sub_cancel, A325541.P4322605770219061964.a, A325541.P8609790583688640712.f1, A325541.P8609790583688640712.a, SequenceMachineLib.memo_apply]
+  sequence_tactic Tactics.unfold [A325541] [A325541.P4322605770219061964.a, A325541.P8609790583688640712.f1, A325541.P8609790583688640712.a] []
 
 end A325541
 

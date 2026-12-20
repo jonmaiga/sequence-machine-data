@@ -17,7 +17,8 @@ linter.unusedVariables = false
 name = "SequenceMachineLib"
 
 # The proof tactics: Tactics/Run.lean runs the script of a tactic where a proof calls it (`sequence_tactic
-# Tactics.<name> ...`), Tactics/<name>.lean is generated from the script Tactics/<name>.tactic.
+# Tactics.<name> ...`). Tactics/<name>.lean gives the script for a claim: generated from the template
+# Tactics/<name>.tactic, or a function written by hand, with what the functions share in Tactics/Shared/.
 [[lean_lib]]
 name = "Tactics"
 globs = ["Tactics.+"]

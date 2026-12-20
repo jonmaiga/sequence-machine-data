@@ -108,8 +108,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.generating_function
 import Tactics.keepers_merged
 import Tactics.keepers_merged_references
+import Tactics.unfold_references
+import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -267,10 +270,7 @@ def P7650138974841323023.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P7650138974841323023.correct : P7650138974841323023.Spec := by
-  intro n
-  simp only [A286002, Nat.add_sub_cancel, A286002.P7650138974841323023.a, A286002.P1824755549209206382.a, A000005, A000005.P16091521709108585461.a, A049820, A049820.P9428372222244335888.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286002] [A286002.P7650138974841323023.a, A286002.P1824755549209206382.a] [A000005, A000005.P16091521709108585461.a, A049820, A049820.P9428372222244335888.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
 
 end A286002
 
@@ -511,10 +511,7 @@ def P8392811671627659321.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P8392811671627659321.correct : P8392811671627659321.Spec := by
-  intro n
-  simp only [A286002, Nat.add_sub_cancel, A286002.P8392811671627659321.a, A286002.P1824755549209206382.a, A049820, A049820.P9428372222244335888.a, A062968, A062968.P12745258028289340812.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286002] [A286002.P8392811671627659321.a, A286002.P1824755549209206382.a] [A049820, A049820.P9428372222244335888.a, A062968, A062968.P12745258028289340812.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a] {features := ["choose"]}
 
 end A286002
 
@@ -567,10 +564,7 @@ def P9654105707660433845.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P9654105707660433845.correct : P9654105707660433845.Spec := by
-  intro n
-  simp only [A286002, Nat.add_sub_cancel, A286002.P9654105707660433845.a, A286002.P1824755549209206382.a, A049820, A049820.P9428372222244335888.a, A059292, A059292.P13391037705740320393.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286002] [A286002.P9654105707660433845.a, A286002.P1824755549209206382.a] [A049820, A049820.P9428372222244335888.a, A059292, A059292.P13391037705740320393.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a] {features := ["choose"]}
 
 end A286002
 
@@ -597,10 +591,7 @@ def P6959360789649815273.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P6959360789649815273.correct : P6959360789649815273.Spec := by
-  intro n
-  simp only [A286002, Nat.add_sub_cancel, A286002.P6959360789649815273.a, A286002.P1824755549209206382.a, A049820, A049820.P9428372222244335888.a, A378216, A378216.P4619166357507459087.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286002] [A286002.P6959360789649815273.a, A286002.P1824755549209206382.a] [A049820, A049820.P9428372222244335888.a, A378216, A378216.P4619166357507459087.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a] {features := ["choose"]}
 
 end A286002
 
@@ -630,10 +621,7 @@ def P5444690655213063618.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P5444690655213063618.correct : P5444690655213063618.Spec := by
-  intro n
-  simp only [A286002, Nat.add_sub_cancel, A286002.P5444690655213063618.f1, A286002.P5444690655213063618.a, A286002.P1824755549209206382.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A049820, A049820.P9428372222244335888.a, A000005, A000005.P16091521709108585461.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286002] [A286002.P5444690655213063618.f1, A286002.P5444690655213063618.a, A286002.P1824755549209206382.a] [A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A049820, A049820.P9428372222244335888.a, A000005, A000005.P16091521709108585461.a, A051731, A051731.P11318043630102858095.a, A000007, A000007.P6599383543502402472.a, A048158, A048158.P1757030368331788429.a] {features := ["choose"]}
 
 end A286002
 
@@ -712,10 +700,7 @@ def P10555730679984736234.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P10555730679984736234.correct : P10555730679984736234.Spec := by
-  intro n
-  simp only [A286002, Nat.add_sub_cancel, A286002.P10555730679984736234.a, A286002.P1824755549209206382.a, A049820, A049820.P9428372222244335888.a, A062249, A062249.P5473932307129171226.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286002] [A286002.P10555730679984736234.a, A286002.P1824755549209206382.a] [A049820, A049820.P9428372222244335888.a, A062249, A062249.P5473932307129171226.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a] {features := ["choose"]}
 
 end A286002
 
@@ -742,10 +727,7 @@ def P435934879957371110.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P435934879957371110.correct : P435934879957371110.Spec := by
-  intro n
-  simp only [A286002, Nat.add_sub_cancel, A286002.P435934879957371110.a, A286002.P1824755549209206382.a, A049820, A049820.P9428372222244335888.a, A140482, A140482.P11303161972345714232.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286002] [A286002.P435934879957371110.a, A286002.P1824755549209206382.a] [A049820, A049820.P9428372222244335888.a, A140482, A140482.P11303161972345714232.a, A000005, A000005.P16091521709108585461.a, A032741, A032741.P7902726259890016945.f1, A032741.P7902726259890016945.a, A051731, A051731.P11318043630102858095.a] {features := ["choose"]}
 
 end A286002
 
@@ -1904,10 +1886,7 @@ def P16516042892022792445.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P16516042892022792445.correct : P16516042892022792445.Spec := by
-  intro n
-  simp only [A286015, Nat.add_sub_cancel, A286015.P16516042892022792445.a, A286015.P1884737337464504249.f1, A286015.P1884737337464504249.a, A000593, A000593.P10331878810394225172.f1, A000593.P10331878810394225172.a, A086670, A086670.P715310048333815188.a, A123684, A123684.P10917051134979273385.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286015] [A286015.P16516042892022792445.a, A286015.P1884737337464504249.f1, A286015.P1884737337464504249.a] [A000593, A000593.P10331878810394225172.f1, A000593.P10331878810394225172.a, A086670, A086670.P715310048333815188.a, A123684, A123684.P10917051134979273385.a] {features := []}
 
 end A286015
 
@@ -5575,10 +5554,7 @@ def P4817733895699406019.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4817733895699406019.correct : P4817733895699406019.Spec := by
-  intro n
-  simp only [A286047, Nat.add_sub_cancel, A286047.P4817733895699406019.a, A286047.P5733247358110953504.f1, A286047.P5733247358110953504.a, A004767, A004767.P13352534504447192883.a, A285972, A285972.P9585676441544620997.f2, A285972.P9585676441544620997.f1, A285972.P9585676441544620997.a, A286048, A286048.P9111352750848664703.a, A285974, A285974.P3656503811059212892.f1, A285974.P3656503811059212892.a, A277822, A277822.P8229571769565338857.a, A001969, A001969.P9139304774861292784.a, A006257, A006257.P11499791249913637549.a, A268726, A268726.P17814660548721949411.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286047] [A286047.P4817733895699406019.a, A286047.P5733247358110953504.f1, A286047.P5733247358110953504.a] [A004767, A004767.P13352534504447192883.a, A285972, A285972.P9585676441544620997.f2, A285972.P9585676441544620997.f1, A285972.P9585676441544620997.a, A286048, A286048.P9111352750848664703.a, A285974, A285974.P3656503811059212892.f1, A285974.P3656503811059212892.a, A277822, A277822.P8229571769565338857.a, A001969, A001969.P9139304774861292784.a, A006257, A006257.P11499791249913637549.a, A268726, A268726.P17814660548721949411.a] {features := []}
 
 end A286047
 
@@ -6097,10 +6073,7 @@ def P15847609050024339677.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P15847609050024339677.correct : P15847609050024339677.Spec := by
-  intro n
-  simp only [A286048, Nat.add_sub_cancel, A286048.P15847609050024339677.a, A286048.P9111352750848664703.a, A004767, A004767.P13352534504447192883.a, A286047, A286047.P5733247358110953504.f1, A286047.P5733247358110953504.a, A285972, A285972.P9585676441544620997.f2, A285972.P9585676441544620997.f1, A285972.P9585676441544620997.a, A285974, A285974.P3656503811059212892.f1, A285974.P3656503811059212892.a, A277822, A277822.P8229571769565338857.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286048] [A286048.P15847609050024339677.a, A286048.P9111352750848664703.a] [A004767, A004767.P13352534504447192883.a, A286047, A286047.P5733247358110953504.f1, A286047.P5733247358110953504.a, A285972, A285972.P9585676441544620997.f2, A285972.P9585676441544620997.f1, A285972.P9585676441544620997.a, A285974, A285974.P3656503811059212892.f1, A285974.P3656503811059212892.a, A277822, A277822.P8229571769565338857.a] {features := []}
 
 end A286048
 
@@ -6221,10 +6194,7 @@ def P4432536743856561219.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4432536743856561219.correct : P4432536743856561219.Spec := by
-  intro n
-  simp only [A286048, Nat.add_sub_cancel, A286048.P4432536743856561219.a, A286048.P9111352750848664703.a, A004767, A004767.P13352534504447192883.a, A285972, A285972.P9585676441544620997.f2, A285972.P9585676441544620997.f1, A285972.P9585676441544620997.a, A286047, A286047.P5733247358110953504.f1, A286047.P5733247358110953504.a, A285974, A285974.P3656503811059212892.f1, A285974.P3656503811059212892.a, A277822, A277822.P8229571769565338857.a, A001969, A001969.P9139304774861292784.a, A006257, A006257.P11499791249913637549.a, A268726, A268726.P17814660548721949411.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A286048] [A286048.P4432536743856561219.a, A286048.P9111352750848664703.a] [A004767, A004767.P13352534504447192883.a, A285972, A285972.P9585676441544620997.f2, A285972.P9585676441544620997.f1, A285972.P9585676441544620997.a, A286047, A286047.P5733247358110953504.f1, A286047.P5733247358110953504.a, A285974, A285974.P3656503811059212892.f1, A285974.P3656503811059212892.a, A277822, A277822.P8229571769565338857.a, A001969, A001969.P9139304774861292784.a, A006257, A006257.P11499791249913637549.a, A268726, A268726.P17814660548721949411.a] {features := []}
 
 end A286048
 
@@ -10999,33 +10969,7 @@ def P6542718485203975263.Spec : Prop :=
 
 /-- Found by the tactic `generating_function`. -/
 theorem P6542718485203975263.correct : P6542718485203975263.Spec := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    simp only [A286062, Nat.add_sub_cancel, A286062.P6542718485203975263.a, A286062.P15920094241405070862.a, SequenceMachineLib.memo_apply] at ih ⊢
-    match n with
-    | 0 | 1 | 2 =>
-      rw [SequenceMachineLib.ogf_apply]
-      simp (disch := omega) only [Finset.sum_range_succ, Finset.sum_range_zero, Int.cast_sub, Int.cast_add, Int.cast_mul, Int.cast_neg, Int.cast_zero, ih]
-      try simp (disch := decide) [SequenceMachineLib.rec_of_lt, SequenceMachineLib.rec_of_le]
-      try norm_num [SequenceMachineLib.roundAway]
-      try decide
-    | m + 3 =>
-      first
-      | rw [SequenceMachineLib.ogf_eq_lags (n := m + 3) _ _ (by simp) (by simp)]
-        simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
-        try push_cast
-        simp (disch := omega) only [ih]
-        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.rec_of_le, show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 3 - 3 = m by omega, show m < m + 3 by omega, ↓reduceIte]
-        try push_cast
-        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
-      | rw [SequenceMachineLib.rec_of_le (n := m + 3) _ _ (by simp)]
-        simp only [show m + 3 - 1 = m + 2 by omega, show m + 2 < m + 3 by omega, show m + 3 - 2 = m + 1 by omega, show m + 1 < m + 3 by omega, show m + 3 - 3 = m by omega, show m < m + 3 by omega, ↓reduceIte]
-        try push_cast
-        simp (disch := omega) only [← ih]
-        simp (disch := (simp only [List.length_cons, List.length_nil]; omega)) only [SequenceMachineLib.ogf_eq_lags, List.length_cons, List.length_nil, Nat.reduceAdd, Nat.reduceSub, List.getD_cons_succ, List.getD_cons_zero, zero_mul, zero_add, add_zero, Finset.sum_range_succ, Finset.sum_range_zero, show m + 3 - 1 = m + 2 by omega, show m + 3 - 2 = m + 1 by omega, show m + 3 - 3 = m by omega]
-        try push_cast
-        first | ring1 | omega | (push_cast; ring1) | (field_simp; ring1) | (push_cast; field_simp; ring1) | (ring_nf; omega) | linarith
+  sequence_tactic Tactics.generating_function [A286062] [A286062.P6542718485203975263.a, A286062.P15920094241405070862.a] [] {numerator := [2, -1, -2], denominator := [1, -2, -1, 1], expansion := "program", seeds := 3, shifts := [1, 2, 3], features := []}
 
 end A286062
 
@@ -11098,10 +11042,7 @@ def P10324372212159312311.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P10324372212159312311.correct : P10324372212159312311.Spec := by
-  intro n
-  simp only [A286062, Nat.add_sub_cancel, A286062.P10324372212159312311.a, A286062.P15920094241405070862.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A286062] [A286062.P10324372212159312311.a, A286062.P15920094241405070862.a] []
 
 end A286062
 
@@ -14869,10 +14810,7 @@ def P7882023261192912636.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P7882023261192912636.correct : P7882023261192912636.Spec := by
-  intro n
-  simp only [A286098, Nat.add_sub_cancel, A286098.P7882023261192912636.a, A286098.P12308120415836337446.a, A004198, A004198.P12357337643379645634.a, A057944, A057944.P16851463738746886639.a, A286108, A286108.P8792181165033674960.a, A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A003986, A003986.P12926496113833734776.a, A003987, A003987.P6522273903622706452.a, A221146, A221146.P4369918167823876310.a, A002262, A002262.P17823619022233514403.a, A025581, A025581.P16112744757063613497.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf; (try simp (disch := positivity) only [Real.sq_sqrt, SequenceMachineLib.sqrt_pow_three, SequenceMachineLib.sqrt_pow_four, SequenceMachineLib.sqrt_pow_five, SequenceMachineLib.sqrt_pow_six]); (try ring_nf))
+  sequence_tactic Tactics.unfold_references [A286098] [A286098.P7882023261192912636.a, A286098.P12308120415836337446.a] [A004198, A004198.P12357337643379645634.a, A057944, A057944.P16851463738746886639.a, A286108, A286108.P8792181165033674960.a, A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A003986, A003986.P12926496113833734776.a, A003987, A003987.P6522273903622706452.a, A221146, A221146.P4369918167823876310.a, A002262, A002262.P17823619022233514403.a, A025581, A025581.P16112744757063613497.a] {features := ["choose", "sqrt"]}
 
 end A286098
 
@@ -14945,10 +14883,7 @@ def P4522823268580151456.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P4522823268580151456.correct : P4522823268580151456.Spec := by
-  intro n
-  simp only [A286098, Nat.add_sub_cancel, A286098.P4522823268580151456.a, A286098.P12308120415836337446.a, A004198, A004198.P12357337643379645634.a, A057944, A057944.P16851463738746886639.a, A221146, A221146.P4369918167823876310.a, A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A003986, A003986.P12926496113833734776.a, A003987, A003987.P6522273903622706452.a, A002262, A002262.P17823619022233514403.a, A025581, A025581.P16112744757063613497.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf; (try simp (disch := positivity) only [Real.sq_sqrt, SequenceMachineLib.sqrt_pow_three, SequenceMachineLib.sqrt_pow_four, SequenceMachineLib.sqrt_pow_five, SequenceMachineLib.sqrt_pow_six]); (try ring_nf))
+  sequence_tactic Tactics.unfold_references [A286098] [A286098.P4522823268580151456.a, A286098.P12308120415836337446.a] [A004198, A004198.P12357337643379645634.a, A057944, A057944.P16851463738746886639.a, A221146, A221146.P4369918167823876310.a, A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A003986, A003986.P12926496113833734776.a, A003987, A003987.P6522273903622706452.a, A002262, A002262.P17823619022233514403.a, A025581, A025581.P16112744757063613497.a] {features := ["choose", "sqrt"]}
 
 end A286098
 
@@ -14975,10 +14910,7 @@ def P7786222620939659207.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P7786222620939659207.correct : P7786222620939659207.Spec := by
-  intro n
-  simp only [A286098, Nat.add_sub_cancel, A286098.P7786222620939659207.a, A286098.P12308120415836337446.a, A004198, A004198.P12357337643379645634.a, A057944, A057944.P16851463738746886639.a, A286108, A286108.P8792181165033674960.a, A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A003986, A003986.P12926496113833734776.a, A003987, A003987.P6522273903622706452.a, A221146, A221146.P4369918167823876310.a, A002262, A002262.P17823619022233514403.a, A025581, A025581.P16112744757063613497.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf; (try simp (disch := positivity) only [Real.sq_sqrt, SequenceMachineLib.sqrt_pow_three, SequenceMachineLib.sqrt_pow_four, SequenceMachineLib.sqrt_pow_five, SequenceMachineLib.sqrt_pow_six]); (try ring_nf))
+  sequence_tactic Tactics.unfold_references [A286098] [A286098.P7786222620939659207.a, A286098.P12308120415836337446.a] [A004198, A004198.P12357337643379645634.a, A057944, A057944.P16851463738746886639.a, A286108, A286108.P8792181165033674960.a, A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A003986, A003986.P12926496113833734776.a, A003987, A003987.P6522273903622706452.a, A221146, A221146.P4369918167823876310.a, A002262, A002262.P17823619022233514403.a, A025581, A025581.P16112744757063613497.a] {features := ["choose", "sqrt"]}
 
 end A286098
 
@@ -15212,10 +15144,7 @@ def P2318824827302787934.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P2318824827302787934.correct : P2318824827302787934.Spec := by
-  intro n
-  simp only [A286098, Nat.add_sub_cancel, A286098.P2318824827302787934.a, A286098.P12308120415836337446.a, A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A004198, A004198.P12357337643379645634.a, A057944, A057944.P16851463738746886639.a, A003986, A003986.P12926496113833734776.a, A003987, A003987.P6522273903622706452.a, A002262, A002262.P17823619022233514403.a, A025581, A025581.P16112744757063613497.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | (simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | (qify; simp only [Nat.cast_choose_eq_descPochhammer_div, descPochhammer_succ_right, descPochhammer_zero, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Nat.factorial]; (try push_cast); (try field_simp); ring1) | ((try field_simp); ring_nf; (try simp (disch := positivity) only [Real.sq_sqrt, SequenceMachineLib.sqrt_pow_three, SequenceMachineLib.sqrt_pow_four, SequenceMachineLib.sqrt_pow_five, SequenceMachineLib.sqrt_pow_six]); (try ring_nf))
+  sequence_tactic Tactics.unfold_references [A286098] [A286098.P2318824827302787934.a, A286098.P12308120415836337446.a] [A000217, A000217.P10269402890581615239.a, A003056, A003056.P5318256527314048597.a, A004198, A004198.P12357337643379645634.a, A057944, A057944.P16851463738746886639.a, A003986, A003986.P12926496113833734776.a, A003987, A003987.P6522273903622706452.a, A002262, A002262.P17823619022233514403.a, A025581, A025581.P16112744757063613497.a] {features := ["choose", "sqrt"]}
 
 end A286098
 

@@ -100,6 +100,8 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
 import Tactics.keepers_merged_references
+import Tactics.unfold_references
+import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -2258,10 +2260,7 @@ def P7826597906434074854.Spec : Prop :=
 
 /-- Found by the tactic `unfold_ring`. -/
 theorem P7826597906434074854.correct : P7826597906434074854.Spec := by
-  intro n
-  simp only [A371638, Nat.add_sub_cancel, A371638.P7826597906434074854.a, A371638.P3848879041737044132.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  try (first | ring1 | ring_nf)
+  sequence_tactic Tactics.unfold_ring [A371638] [A371638.P7826597906434074854.a, A371638.P3848879041737044132.a] []
 
 end A371638
 
@@ -2347,10 +2346,7 @@ def P6468643359579719760.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P6468643359579719760.correct : P6468643359579719760.Spec := by
-  intro n
-  simp only [A371638, Nat.add_sub_cancel, A371638.P6468643359579719760.f1, A371638.P6468643359579719760.a, A371638.P3848879041737044132.a, A051064, A051064.P9470330273706946210.a, A007949, A007949.P16509802526550351827.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A371638] [A371638.P6468643359579719760.f1, A371638.P6468643359579719760.a, A371638.P3848879041737044132.a] [A051064, A051064.P9470330273706946210.a, A007949, A007949.P16509802526550351827.a] {features := []}
 
 end A371638
 
@@ -2403,10 +2399,7 @@ def P3535334719509044884.Spec : Prop :=
 
 /-- Found by the tactic `unfold_references`. -/
 theorem P3535334719509044884.correct : P3535334719509044884.Spec := by
-  intro n
-  simp only [A371638, Nat.add_sub_cancel, A371638.P3535334719509044884.a, A371638.P3848879041737044132.a, A007949, A007949.P16509802526550351827.a, SequenceMachineLib.memo_apply]
-  try push_cast
-  first | ring1 | ((try field_simp); ring_nf)
+  sequence_tactic Tactics.unfold_references [A371638] [A371638.P3535334719509044884.a, A371638.P3848879041737044132.a] [A007949, A007949.P16509802526550351827.a] {features := []}
 
 end A371638
 
