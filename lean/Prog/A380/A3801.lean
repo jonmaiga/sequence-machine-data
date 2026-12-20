@@ -101,8 +101,8 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.offset_window_closers
 import Tactics.generating_function
-import Tactics.offset_window_closers
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

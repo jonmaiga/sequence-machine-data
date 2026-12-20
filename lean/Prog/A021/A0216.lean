@@ -13,9 +13,9 @@ import Seq.B000.C036
 import Seq.B001.C001
 import Seq.Opaque.C001
 import Seq.Opaque.C020
+import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

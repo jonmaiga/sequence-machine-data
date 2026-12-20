@@ -64,9 +64,9 @@ import Seq.Opaque.C019
 import Seq.Opaque.C020
 import Seq.Opaque.C022
 import Seq.Opaque.C024
+import Tactics.Generated.keepers_merged
+import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
-import Tactics.keepers_merged
-import Tactics.keepers_merged_references
 import Tactics.recursion_induction
 import Tactics.recursion_induction_references
 

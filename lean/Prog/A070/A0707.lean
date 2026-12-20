@@ -94,8 +94,8 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
-import Tactics.keepers_merged_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

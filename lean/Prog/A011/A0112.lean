@@ -38,8 +38,8 @@ import Seq.Opaque.C016
 import Seq.Opaque.C017
 import Seq.Opaque.C020
 import Seq.Opaque.C022
+import Tactics.Generated.offset_window_closers_references
 import Tactics.generating_function
-import Tactics.offset_window_closers_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

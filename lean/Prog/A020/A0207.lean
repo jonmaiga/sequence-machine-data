@@ -87,17 +87,17 @@ import Seq.Opaque.C017
 import Seq.Opaque.C020
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
+import Tactics.Generated.keepers_merged
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
+import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.unfold
+import Tactics.Generated.unfold_ring
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.keepers_merged
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
-import Tactics.offset_window_closers_references
 import Tactics.recursion_induction
 import Tactics.recursion_induction_references
-import Tactics.unfold
 import Tactics.unfold_references
-import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

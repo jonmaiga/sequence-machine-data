@@ -103,10 +103,10 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
-import Tactics.keepers_merged_references
-import Tactics.unfold
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold
+import Tactics.Generated.unfold_ring
 import Tactics.unfold_references
-import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

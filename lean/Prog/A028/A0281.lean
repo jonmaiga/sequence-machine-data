@@ -17,13 +17,13 @@ import Seq.B008.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C003
 import Seq.Opaque.C005
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers_references
+import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers_references
 import Tactics.recursion_induction
 import Tactics.unfold_references
-import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

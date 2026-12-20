@@ -92,7 +92,7 @@ import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
-import Tactics.unfold_norm_num
+import Tactics.Generated.unfold_norm_num
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

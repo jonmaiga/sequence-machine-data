@@ -27,10 +27,10 @@ import Seq.Opaque.C017
 import Seq.Opaque.C018
 import Seq.Opaque.C021
 import Seq.Opaque.C022
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.unfold_norm_num
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.keepers_merged_references
-import Tactics.unfold_norm_num
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

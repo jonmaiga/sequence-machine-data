@@ -66,7 +66,7 @@ import Seq.Opaque.C018
 import Seq.Opaque.C019
 import Seq.Opaque.C021
 import Seq.Opaque.C022
-import Tactics.offset_window_closers
+import Tactics.Generated.offset_window_closers
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

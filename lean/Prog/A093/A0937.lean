@@ -84,7 +84,7 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
-import Tactics.unfold_simp
+import Tactics.Generated.unfold_simp
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
