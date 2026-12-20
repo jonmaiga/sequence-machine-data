@@ -1,5 +1,5 @@
--- Written by `sequencedb-tools lean` from offset_window_closers.tactic, which says what the tactic does. The script is changed
--- there, and never once it is released.
+-- Written by `sequencedb-tools lean` from Tactics/offset_window_closers.tactic, which says what the tactic does. The script is
+-- changed there, and never once it is released.
 import Tactics.Run
 
 /-- The script of the tactic `offset_window_closers` for a claim. -/

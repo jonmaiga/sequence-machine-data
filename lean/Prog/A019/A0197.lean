@@ -11,9 +11,9 @@ import Seq.B000.C032
 import Seq.B006.C000
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.keepers_merged_references
 import Tactics.recursion_induction
 
 set_option linter.unusedSimpArgs false

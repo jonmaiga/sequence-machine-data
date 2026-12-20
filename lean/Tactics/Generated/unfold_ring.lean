@@ -1,5 +1,5 @@
--- Written by `sequencedb-tools lean` from unfold_ring.tactic, which says what the tactic does. The script is changed
--- there, and never once it is released.
+-- Written by `sequencedb-tools lean` from Tactics/unfold_ring.tactic, which says what the tactic does. The script is
+-- changed there, and never once it is released.
 import Tactics.Run
 
 /-- The script of the tactic `unfold_ring` for a claim. -/

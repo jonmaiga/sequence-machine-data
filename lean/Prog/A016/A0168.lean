@@ -26,17 +26,17 @@ import Seq.Opaque.C016
 import Seq.Opaque.C019
 import Seq.Opaque.C024
 import SequenceMachineLib.Triangle
+import Tactics.Generated.induction_first_order
+import Tactics.Generated.keepers_merged
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_norm_num
+import Tactics.Generated.unfold_simp
+import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.induction_first_order
-import Tactics.keepers_merged
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
 import Tactics.recursion_induction
-import Tactics.unfold_norm_num
 import Tactics.unfold_references
-import Tactics.unfold_simp
-import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

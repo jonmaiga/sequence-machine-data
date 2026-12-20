@@ -52,7 +52,7 @@ import Seq.Opaque.C008
 import Seq.Opaque.C019
 import Seq.Opaque.C020
 import SequenceMachineLib.Triangle
-import Tactics.keepers_merged_references
+import Tactics.Generated.keepers_merged_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

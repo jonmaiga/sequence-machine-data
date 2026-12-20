@@ -43,15 +43,15 @@ import Seq.Opaque.C006
 import Seq.Opaque.C009
 import Seq.Opaque.C020
 import SequenceMachineLib.Triangle
+import Tactics.Generated.keepers_merged
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_norm_num
+import Tactics.Generated.unfold_ring
 import Tactics.generating_function
 import Tactics.generating_function_floor
-import Tactics.keepers_merged
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
 import Tactics.recursion_induction
-import Tactics.unfold_norm_num
 import Tactics.unfold_references
-import Tactics.unfold_ring
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
@@ -5756,6 +5756,10 @@ namespace A047212
 /-- `a(n-3)+5` -/
 def P4002775198444582104.Spec : Prop :=
   ∀ n, (P4002775198444582104.a n : ℤ) = A047212 (n + 1)
+
+/-- Found by the tactic `keepers_merged`. -/
+theorem P4002775198444582104.correct : P4002775198444582104.Spec := by
+  sequence_tactic Tactics.keepers_merged [A047212] [A047212.P4002775198444582104.a, A047212.P2417433116165128359.a] []
 
 end A047212
 

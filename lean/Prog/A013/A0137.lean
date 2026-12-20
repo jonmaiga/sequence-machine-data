@@ -45,12 +45,12 @@ import Seq.Opaque.C014
 import Seq.Opaque.C015
 import Seq.Opaque.C017
 import SequenceMachineLib.Triangle
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold_norm_num
 import Tactics.generating_function
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
 import Tactics.recursion_induction
 import Tactics.recursion_induction_closers
-import Tactics.unfold_norm_num
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

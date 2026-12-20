@@ -63,9 +63,9 @@ import Seq.Opaque.C017
 import Seq.Opaque.C019
 import Seq.Opaque.C021
 import SequenceMachineLib.Triangle
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
-import Tactics.window7_closers_references
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
+import Tactics.Generated.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

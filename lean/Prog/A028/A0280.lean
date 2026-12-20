@@ -14,10 +14,10 @@ import Seq.B000.C039
 import Seq.B001.C001
 import Seq.B001.C010
 import Seq.Opaque.C001
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

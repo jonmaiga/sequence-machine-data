@@ -99,10 +99,10 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
-import Tactics.unfold
-import Tactics.unfold_simp
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
+import Tactics.Generated.unfold
+import Tactics.Generated.unfold_simp
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

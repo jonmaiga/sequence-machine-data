@@ -7,14 +7,14 @@ handWrittenProofs	18
 nameFormulas	29425
 nameFormulasProven	21700
 programs	1841235
-proofAttempts	8474902
+proofAttempts	8474893
 sequences	99578
-tacticProofs	171639
+tacticProofs	171640
 tacticProofs.common_recurrence	8414
 tacticProofs.generating_function	19877
 tacticProofs.generating_function_floor	296
 tacticProofs.induction_first_order	682
-tacticProofs.keepers_merged	14384
+tacticProofs.keepers_merged	14385
 tacticProofs.keepers_merged_references	68188
 tacticProofs.offset_window_closers	3709
 tacticProofs.offset_window_closers_references	923

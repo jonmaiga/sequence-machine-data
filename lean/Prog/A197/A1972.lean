@@ -65,9 +65,9 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import Seq.Opaque.C024
+import Tactics.Generated.unfold_ring
+import Tactics.Generated.unfold_simp
 import Tactics.generating_function
-import Tactics.unfold_ring
-import Tactics.unfold_simp
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

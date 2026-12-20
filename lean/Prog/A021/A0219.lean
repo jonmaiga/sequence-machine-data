@@ -10,10 +10,10 @@ import Seq.B000.C011
 import Seq.B006.C000
 import Seq.Opaque.C001
 import Seq.Opaque.C015
+import Tactics.Generated.keepers_merged
+import Tactics.Generated.keepers_merged_references
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.keepers_merged
-import Tactics.keepers_merged_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

@@ -20,10 +20,10 @@ import Seq.Opaque.C003
 import Seq.Opaque.C012
 import Seq.Opaque.C015
 import Seq.Opaque.C016
+import Tactics.Generated.keepers_merged
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
 import Tactics.generating_function
-import Tactics.keepers_merged
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

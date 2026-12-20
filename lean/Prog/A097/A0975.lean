@@ -100,11 +100,11 @@ import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
 import SequenceMachineLib.Triangle
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
+import Tactics.Generated.offset_window_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
-import Tactics.offset_window_closers_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

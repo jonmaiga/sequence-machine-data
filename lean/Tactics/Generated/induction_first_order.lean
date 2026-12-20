@@ -1,5 +1,5 @@
--- Written by `sequencedb-tools lean` from induction_first_order.tactic, which says what the tactic does. The script is changed
--- there, and never once it is released.
+-- Written by `sequencedb-tools lean` from Tactics/induction_first_order.tactic, which says what the tactic does. The script is
+-- changed there, and never once it is released.
 import Tactics.Run
 
 /-- The script of the tactic `induction_first_order` for a claim. -/

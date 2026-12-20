@@ -8,11 +8,11 @@ import Seq.B000.C006
 import Seq.B000.C038
 import Seq.B000.C039
 import Seq.Opaque.C001
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
+import Tactics.Generated.window7_closers_references
 import Tactics.common_recurrence
 import Tactics.generating_function
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
-import Tactics.window7_closers_references
 
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false

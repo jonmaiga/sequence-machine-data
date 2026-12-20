@@ -96,7 +96,7 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import SequenceMachineLib.Triangle
-import Tactics.keepers_merged
+import Tactics.Generated.keepers_merged
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

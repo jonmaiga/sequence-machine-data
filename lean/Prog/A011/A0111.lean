@@ -35,9 +35,9 @@ import Seq.Opaque.C005
 import Seq.Opaque.C007
 import Seq.Opaque.C011
 import SequenceMachineLib.Triangle
+import Tactics.Generated.keepers_merged
+import Tactics.Generated.keepers_merged_references
 import Tactics.generating_function
-import Tactics.keepers_merged
-import Tactics.keepers_merged_references
 import Tactics.unfold_references
 
 set_option linter.unusedSimpArgs false

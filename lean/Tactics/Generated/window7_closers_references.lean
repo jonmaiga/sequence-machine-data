@@ -1,5 +1,5 @@
--- Written by `sequencedb-tools lean` from window7_closers_references.tactic, which says what the tactic does. The script is changed
--- there, and never once it is released.
+-- Written by `sequencedb-tools lean` from Tactics/window7_closers_references.tactic, which says what the tactic does. The script is
+-- changed there, and never once it is released.
 import Tactics.Run
 
 /-- The script of the tactic `window7_closers_references` for a claim. -/

@@ -1,5 +1,5 @@
--- Written by `sequencedb-tools lean` from unfold_simp.tactic, which says what the tactic does. The script is changed
--- there, and never once it is released.
+-- Written by `sequencedb-tools lean` from Tactics/unfold_simp.tactic, which says what the tactic does. The script is
+-- changed there, and never once it is released.
 import Tactics.Run
 
 /-- The script of the tactic `unfold_simp` for a claim. -/

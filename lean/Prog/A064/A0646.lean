@@ -109,10 +109,10 @@ import Seq.Opaque.C020
 import Seq.Opaque.C021
 import Seq.Opaque.C022
 import Seq.Opaque.C023
+import Tactics.Generated.keepers_merged
+import Tactics.Generated.keepers_merged_references
+import Tactics.Generated.offset_window_closers
 import Tactics.generating_function
-import Tactics.keepers_merged
-import Tactics.keepers_merged_references
-import Tactics.offset_window_closers
 import Tactics.recursion_induction
 import Tactics.unfold_references
 
