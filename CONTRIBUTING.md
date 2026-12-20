@@ -179,12 +179,12 @@ name. Do not change the tactics that are there: the proofs that they found depen
 
 A proof that the release finds with your tactic is written as a call, e.g.
 `sequence_tactic Tactics.<name> [A017047] [A017047.P5156107300769868708.a, A017047.P16218933013314644064.a] []`: the
-three lists are the slots, and the script is run from your file. The release writes `lean/Tactics/<name>.lean` for that,
-do not add it.
+three lists are the slots, and the script is run from your file. The release writes `lean/Tactics/Generated/<name>.lean`
+for that, do not add it.
 
-Some of the project's own tactics have no script: they are functions of Lean, `lean/Tactics/<name>.lean` without a
-`<name>.tactic`, that write the script for a claim from facts that the release finds in it, e.g. the seeds and the
-shifts of a recursion. They share code in `lean/Tactics/Shared/`. Read them for ideas, a pull request adds scripts.
+Some of the project's own tactics are functions of Lean, `lean/Tactics/<name>.lean`, that write the script for a claim
+from facts that the release finds in it, e.g. the seeds and the shifts of a recursion. They share code in
+`lean/Tactics/Shared/`. Read them for ideas; a pull request adds scripts.
 
 Try it on sequences that it is made for, with the setup [below](#before-you-open-a-pull-request), after building their
 `Prog` modules:
@@ -198,7 +198,7 @@ python3 ../.github/scripts/try_tactic.py Tactics/<name>.tactic --sequences A0170
 ## Before you open a pull request
 
 Work on the current `main`, `Prog/` changes at every release. Fork the repository and clone only what you need, about
-350 MB:
+200 MB to download and 1.3 GB on disk:
 
 ```sh
 git clone --depth 1 --filter=blob:none --no-checkout https://github.com/<you>/sequence-machine-data.git

@@ -7,9 +7,9 @@ usage: try_tactic.py TACTIC [--claims N] [--seed S] [--sequences A000045,A000071
 
 It runs the script for each claim as the release does: a theorem `<program>.try` with `set_option maxHeartbeats
 50000` whose proof is a call of the script function of the tactic, `sequence_tactic ... [sequence] [definitions]
-[references]`, which fills in the slots (Tactics/Run.lean). The release writes that function to Tactics/<name>.lean,
-here each Lean file defines it. A claim counts as proven when the theorem builds and uses no
-axioms beyond propext, Classical.choice and Quot.sound. The release tries a tactic on all open claims; the trial run
+[references]`, which fills in the slots (Tactics/Run.lean). The release writes that function to
+Tactics/Generated/<name>.lean, here each Lean file defines it. A claim counts as proven when the theorem builds and uses
+no axioms beyond propext, Classical.choice and Quot.sound. The release tries a tactic on all open claims; the trial run
 of a pull request with the release's export is what counts, this is a quick check. Claims of sequences whose
 canonical program is not integral are tried here, the release tries those another way, through witnesses.
 """
@@ -107,8 +107,8 @@ def references(sequence, refs, canonical):
 
 
 def script_function(name, script):
-    """The name and the lines of the script function of a tactic, as the release writes it to Tactics/<name>.lean.
-    Under a name of its own: the tactic may be one that is released."""
+    """The name and the lines of the script function of a tactic, as the release writes it to
+    Tactics/Generated/<name>.lean. Under a name of its own: the tactic may be one that is released."""
     function = f'Tactics.Trial.{name}'
     # A raw string, a script has no quote (check_proofs.check_tactic).
     return function, [f'def {function} (c : SequenceTactics.Claim) : Option String :=',
