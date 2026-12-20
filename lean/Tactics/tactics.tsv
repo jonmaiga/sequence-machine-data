@@ -1,4 +1,5 @@
-# The proof tactics, in the order the export tries them: <number>\t<name>, the tactic is in <name>.tactic.
+# The proof tactics, in the order the export tries them: <number>\t<name>. The tactic is the script <name>.tactic,
+# or without one the function of Lean <name>.lean, which writes the script for a claim.
 # The number is part of the keys of the proofs that a tactic found: append new tactics, never change,
 # reorder or remove one. See CONTRIBUTING.md.
 0	unfold

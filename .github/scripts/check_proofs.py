@@ -16,7 +16,9 @@ on each other through anchors and facts only, the helpers of an anchor or a fact
 
 A tactic is lean/Tactics/<name>.tactic, a script with slots that the release fills in for each claim it tries the
 tactic on, and lean/Tactics/tactics.tsv lists the tactics by number. A pull request appends tactics to the list, the
-script of a tactic is never changed: it is part of the keys of the proofs that the tactic found.
+script of a tactic is never changed: it is part of the keys of the proofs that the tactic found. A listed tactic
+without such a file is a function of Lean, lean/Tactics/<name>.lean, that writes the script for a claim, with what
+these functions share in lean/Tactics/Shared/: the project's own, a pull request adds or changes none.
 
 It looks up programs and sequences in lean/Prog and lean/Seq of --repo (default: the repository of the working
 directory), from the working tree or, when a file is not checked out, from --head.
@@ -952,8 +954,8 @@ def tactic_parts(text):
 
 
 def check_tactic(path, text, report):
-    """A tactic file: a description, then a script with known slots that is only tactics. The release writes the
-    script into the proof of a claim, in its theorem: a command there would run when Lean compiles the claims."""
+    """A tactic file: a description, then a script with known slots that is only tactics. The release runs the
+    script in the proof of a claim, in its theorem, where only tactics have a place."""
     # Each slot as a name of its length, so that positions stay.
     src = Source(path, SLOT.sub(lambda m: '_' + m.group()[1:-1] + '_', text), report)
     description, script = tactic_parts(text)
@@ -976,12 +978,12 @@ def check_tactic(path, text, report):
 
 
 def new_tactic(path, text, report):
-    """Notes a tactic that the files add. It has a script: only the tactics of the export have none."""
+    """Notes a tactic that the files add. It has a script."""
     report.new_tactics.append(TACTIC_PATH.fullmatch(path).group(1))
     description, script = tactic_parts(text)
     if not script:
         report.add('error', path, description.count('\n') + 2,
-                   'A tactic has a script after its description (the export writes the tactics without one)')
+                   'A tactic has a script after its description')
 
 
 def tactic_rows(text, path, report):
@@ -1132,10 +1134,12 @@ def named_files(repo, names, report):
             continue
         files.append((path, text))
         if path == TACTIC_LIST:
-            # Every tactic it lists has its file next to it.
+            # Every tactic it lists has its file next to it: its script, or the function of Lean that writes it.
             for _, tactic, line in check_tactic_list(text, path, report):
-                if not os.path.isfile(os.path.join(os.path.dirname(name), tactic + '.tactic')):
-                    report.add('error', path, line, 'A listed tactic has a file', f'lean/Tactics/{tactic}.tactic')
+                if not any(os.path.isfile(os.path.join(os.path.dirname(name), tactic + ending))
+                           for ending in ('.tactic', '.lean')):
+                    report.add('error', path, line, 'A listed tactic has a file',
+                               f'lean/Tactics/{tactic}.tactic, or lean/Tactics/{tactic}.lean for a function of Lean')
         elif TACTIC_PATH.fullmatch(path) and path not in repo.head_paths:
             new_tactic(path, text, report)
     return files

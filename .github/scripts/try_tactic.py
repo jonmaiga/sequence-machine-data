@@ -5,8 +5,10 @@ and how long it takes. Run it in lean/ with the Prog modules of the claims built
 
 usage: try_tactic.py TACTIC [--claims N] [--seed S] [--sequences A000045,A000071] [--jobs J] [--keep DIR]
 
-It fills in the slots of the script for each claim as the release does and runs it as the release does, a theorem
-`<program>.try` with `set_option maxHeartbeats 50000`. A claim counts as proven when the theorem builds and uses no
+It runs the script for each claim as the release does: a theorem `<program>.try` with `set_option maxHeartbeats
+50000` whose proof is a call of the script function of the tactic, `sequence_tactic ... [sequence] [definitions]
+[references]`, which fills in the slots (Tactics/Run.lean). The release writes that function to Tactics/<name>.lean,
+here each Lean file defines it. A claim counts as proven when the theorem builds and uses no
 axioms beyond propext, Classical.choice and Quot.sound. The release tries a tactic on all open claims; the trial run
 of a pull request with the release's export is what counts, this is a quick check. Claims of sequences whose
 canonical program is not integral are tried here, the release tries those another way, through witnesses.
@@ -104,10 +106,18 @@ def references(sequence, refs, canonical):
     return names
 
 
-def fill(script, sequence, definitions, refs):
-    text = script.replace('\n', '\n  ')
-    return (text.replace('{sequence}', sequence).replace('{definitions}', ', '.join(definitions))
-            .replace('{references}', ', '.join(refs)))
+def script_function(name, script):
+    """The name and the lines of the script function of a tactic, as the release writes it to Tactics/<name>.lean.
+    Under a name of its own: the tactic may be one that is released."""
+    function = f'Tactics.Trial.{name}'
+    # A raw string, a script has no quote (check_proofs.check_tactic).
+    return function, [f'def {function} (c : SequenceTactics.Claim) : Option String :=',
+                      *f'  SequenceTactics.fill r#"{script}"# c'.split('\n'), '', f'register_sequence_tactic {function}', '']
+
+
+def call(function, sequence, definitions, refs):
+    """The proof of a claim by the tactic, as the release writes it."""
+    return f'sequence_tactic {function} [{sequence}] [{", ".join(definitions)}] [{", ".join(refs)}]'
 
 
 def run_file(lake, lean_dir, path, timeout):
@@ -148,6 +158,7 @@ def main():
         sys.exit(f'{args.tactic} is not a tactic, it is lean/Tactics/<name>.tactic.')
     script = report.tactics[0][2]
     uses_references = '{references}' in script
+    function, function_lines = script_function(check_proofs.TACTIC_PATH.search(report.tactics[0][0]).group(1), script)
 
     start = time.time()
     canonical, claims = read_project(repo, lean_dir, set(args.sequences.split(',')) if args.sequences else None)
@@ -168,15 +179,14 @@ def main():
     batches = []  # the Lean files, (path, [(theorem, first line, last line)])
     for i in range(0, len(attempts), CLAIMS_PER_FILE):
         batch = attempts[i:i + CLAIMS_PER_FILE]
-        lines = ['import SequenceMachineLib.Basic', 'import Mathlib.Tactic']
-        lines += [f'import {module}' for module in sorted({a[4] for a in batch})] + ['']
+        lines = ['import SequenceMachineLib.Basic', 'import Mathlib.Tactic', 'import Tactics.Run']
+        lines += [f'import {module}' for module in sorted({a[4] for a in batch})] + [''] + function_lines
         theorems = []
         for sequence, hash_, definitions, ref_names, _ in batch:
             name = f'{sequence}.P{hash_}'
             first = len(lines) + 1
             lines += [f'set_option maxHeartbeats {HEARTBEATS} in', f'theorem {name}.try : {name}.Spec := by']
-            lines += ('  ' + fill(script, sequence, definitions, ref_names)).split('\n')
-            lines += ['', f'#print axioms {name}.try', '']
+            lines += ['  ' + call(function, sequence, definitions, ref_names), '', f'#print axioms {name}.try', '']
             theorems.append((f'{name}.try', first, len(lines)))
         path = os.path.join(work, f'claims_{i // CLAIMS_PER_FILE}.lean')
         with open(path, 'w', encoding='utf-8') as f:
@@ -196,7 +206,7 @@ def main():
                 failed += [t for t, _, _ in theorems]
                 continue
             if 'object file' in output and 'does not exist' in output:
-                modules = ' '.join(sorted({a[4] for a in attempts}))
+                modules = ' '.join(['Tactics.Run'] + sorted({a[4] for a in attempts}))
                 sys.exit(f'The modules of the claims are not built, run this in {lean_dir} first:\nlake build {modules}')
             printed = {m.group(1): set(filter(None, (a.strip() for a in (m.group(3) or '').split(','))))
                        for m in AXIOMS.finditer(output)}
