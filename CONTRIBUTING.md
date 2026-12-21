@@ -1,17 +1,5 @@
 # Contributing
 
-- [What to prove](#what-to-prove)
-- [Setup](#setup)
-- [How to write a proof file](#how-to-write-a-proof-file)
-  - [The statement of an anchor](#the-statement-of-an-anchor)
-  - [Facts](#facts)
-  - [Allowed commands](#allowed-commands)
-- [How to write a tactic](#how-to-write-a-tactic)
-- [Before you open a pull request](#before-you-open-a-pull-request)
-- [Pull requests](#pull-requests)
-- [When a proof breaks](#when-a-proof-breaks)
-- [License](#license)
-
 > **Work in progress.** This guide is new, and every pull request is checked and merged by hand, which can take a while.
 
 You can contribute Lean proofs in [`lean/Proof/`](lean/Proof/) and proof tactics in [`lean/Tactics/`](lean/Tactics/).
@@ -59,13 +47,11 @@ lake exe cache get
 lake build Prog.A000.A0002
 ```
 
-The first build also compiles the definitions: about an hour and a half on 8 cores, and 13 GB of disk with Mathlib.
-Lean takes up to 4 GB of memory for a module of definitions and 6 GB for a `Prog` module, and lake compiles several
-modules at once. Each other `Prog` module takes 5 to 10 minutes more.
+The first build also compiles the definitions: about an hour and a half on 8 cores, 13 GB of disk with Mathlib, and 4
+to 6 GB of memory for each module that lake compiles at once. Another `Prog` module takes 5 to 10 minutes more.
 
-A release changes `Prog/` and usually some definitions. `git pull --rebase upstream main` updates your clone, and the
-next build then compiles the changed definitions and what uses them, often most of them: update when you start on new
-claims and [before you open a pull request](#before-you-open-a-pull-request), not at every release.
+To update to a new release, run `git pull --rebase upstream main`. The next build then compiles most of the definitions
+again, so update when you start on new claims and before you open a pull request, not at every release.
 
 ## How to write a proof file
 
@@ -113,13 +99,13 @@ theorem A000217.P834084756573057592.correct : A000217.P834084756573057592.Spec :
 
 - **The theorem** is at the top level, with its full name, not in a `namespace Axxxxxx`. Short names such as `P<hash>.a`
   still work in it.
-- **Imports**, one per line: the `Prog` module of the sequence (`Prog.A000.A0002` holds A000200 to A000299), modules of
-  Mathlib, Batteries and `Proof.Lib`, and the anchor or the facts of any sequence (`Proof.A000.A000045`,
-  `Proof.A000.A000002.Facts`). Do not import the proof of a program.
-- **A `correct` theorem** states the `Spec` of its program, which must be open on the current `main`.
-- **An anchor** states [what the sequence is](#the-statement-of-an-anchor).
+- **Imports**, one per line: the `Prog` module of the sequence, modules of Mathlib, Batteries and `Proof.Lib`, and the
+  anchor or the facts of any sequence (`Proof.A000.A000045`, `Proof.A000.A000002.Facts`). Do not import the proof of a
+  program.
 - **Helpers** are `private`, with names of their own: not `A000217.anchor'`.
-- **Programs** that the file names, also in a comment, must exist on the current `main`.
+- **Programs** that the file names, also in a comment, must exist on the current `main`, and the `Spec` that it proves
+  must be open there.
+- **The statement** of an anchor or a fact names no program (`P<hash>`), local notation or private definition.
 
 ### The statement of an anchor
 
@@ -142,8 +128,6 @@ the statement must fix every term from the first one on. Two forms do:
 The text check warns about any other statement, as it could be true for every sequence, e.g. `∃ k, A000045 n = k`. Use
 another form only when these two do not work, and say why in the pull request: we have to read it closely.
 
-The statement uses no program (`P<hash>`), local notation or private definition.
-
 ### Facts
 
 A fact is a theorem about a sequence that other proofs use instead of unfolding its definition, so they keep working
@@ -157,10 +141,9 @@ theorem A000045.add_two (n : ℕ) : A000045 (n + 2) = A000045 n + A000045 (n + 1
   simp [A000045.anchor, Nat.fib_add_two]
 ```
 
-- The name is `Axxxxxx.<name>`, for the sequence of the file. Everything else in the file is `private`.
-- The statement uses no program (`P<hash>`), local notation or private definition.
-- Prove it from the anchor if the sequence has one, as above, otherwise from the definition, as in
-  [the facts of A000002](lean/Proof/A000/A000002/Facts.lean).
+A fact is named `Axxxxxx.<name>`, for the sequence of its file, and everything else in the file is `private`. Prove it
+from the anchor if the sequence has one, as above, otherwise from the definition, as in
+[the facts of A000002](lean/Proof/A000/A000002/Facts.lean).
 
 ### Allowed commands
 
@@ -172,9 +155,8 @@ Compiling a Lean file can run code, so a proof file may contain only these comma
 - `local notation`, and a `namespace` with its `end` around the helpers of a `correct` theorem,
 - `set_option maxHeartbeats <n> in` before a theorem that needs more than 400000.
 
-Everything else is not allowed, not even as the name of a hypothesis: `sorry`, `axiom`, `native_decide` (plain `decide`
-is fine), `def` without `private`, `instance`, `@[simp]`, `macro`, `variable`, `section`, `#eval`, and anything that
-runs code or reads files.
+Nothing else is allowed, e.g. `sorry`, `axiom`, `native_decide` (plain `decide` is fine), a `def` that is not
+`private`, `instance`, `@[simp]`, `macro`, `variable`, `section` or `#eval`.
 
 Indent the other lines of a command. A doc comment or an `open ... in` goes on its own line, above its theorem. The
 [text check](#before-you-open-a-pull-request) has a few more rules, and names the line and the problem.
@@ -198,20 +180,17 @@ The release fills in the slots for each claim:
 - `{references}`: the sequences that the two programs use, with their definitions. A tactic with this slot is only tried
   on claims that use other sequences.
 
+The script holds tactics only: no commands, `set_option` or strings, and nothing that is
+[not allowed](#allowed-commands) in a proof file. It can use `SequenceMachineLib` and what `Mathlib.Tactic` imports, but
+not all of Mathlib, and nothing of `lean/Proof/`. It gets 50,000 heartbeats per claim, and the release tries it on
+hundreds of thousands of claims, so it should fail fast.
+
 Add the tactic at the end of [`lean/Tactics/tactics.tsv`](lean/Tactics/tactics.tsv): the next number, a tab and the
-name. Do not change the tactics that are there: the proofs that they found depend on them.
+name. Do not change the tactics that are there: the proofs that they found depend on them. The release writes
+`lean/Tactics/Generated/<name>.lean` from your file, do not add it. The `.lean` tactics in `lean/Tactics/` are the
+project's own, written as Lean functions: read them for ideas.
 
-- The script holds tactics only: no commands, `set_option` or strings, and nothing that is
-  [not allowed](#allowed-commands) in a proof file.
-- It can use `SequenceMachineLib` and what `Mathlib.Tactic` imports, but not all of Mathlib, and nothing of
-  `lean/Proof/`.
-- It gets 50,000 heartbeats per claim. The release tries it on hundreds of thousands of claims, so it should fail fast.
-
-The release writes `lean/Tactics/Generated/<name>.lean` from your file, do not add it. The tactics in
-`lean/Tactics/<name>.lean` are the project's own, functions of Lean that write a script for each claim: read them for
-ideas, but a pull request adds scripts only.
-
-Try it on sequences that it is made for, after building their `Prog` modules ([setup](#setup)):
+Try it on sequences that it is made for, after building their `Prog` modules:
 
 ```sh
 lake build Prog.A017.A0170
@@ -222,30 +201,25 @@ It runs the tactic on their open claims as the release does, and says how many i
 
 ## Before you open a pull request
 
-**1. Build the proofs**, in `lean/`:
+**1. Build the proofs**, in `lean/`. Once the `Prog` module is built, this takes seconds:
 
 ```sh
 lake build Proof.A000.A000217.P834084756573057592
 ```
 
-Once the `Prog` module is built, this takes seconds.
-
-**2. Update** to the current `main`, after committing your work:
+**2. Update** to the current `main`, after committing your work. You need not build the proofs again after this: we
+build every file on the current `main`.
 
 ```sh
 git pull --rebase upstream main
 ```
 
-You need not build the proofs again after this: we build every file on the current `main`.
-
-**3. Check the text** of your proof and tactic files:
+**3. Check the text** of your files. This checks all that your commits change; to check a file before you commit, name
+it in place of `--base upstream/main`.
 
 ```sh
 python3 ../.github/scripts/check_proofs.py --base upstream/main
 ```
-
-This checks all the files that your commits change. To check a file that is not committed yet, name it in place of
-`--base upstream/main`.
 
 For a tactic, step 3 and [trying it](#how-to-write-a-tactic) are enough.
 
@@ -261,8 +235,8 @@ costs. What we merge is on the Lean pages with the next release.
 A release can close a claim while you work on it: it replaces the program, or proves the claim itself. The text check
 then warns that the file is to be removed. The other files of the pull request are not affected.
 
-You are credited by name: your GitHub handle is shown with your proofs, with the proofs that your tactics find, and on
-the [statistics page](https://sequencedb.net/statistics.html). So are the authors of the commits, and co-authors that a
+You are credited by your GitHub handle: with your proofs, with the proofs that your tactics find, and on the
+[statistics page](https://sequencedb.net/statistics.html). So are the authors of the commits, and co-authors that a
 commit message names with their GitHub noreply address: `Co-authored-by: Name <login@users.noreply.github.com>`.
 
 ## When a proof breaks
