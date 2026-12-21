@@ -1,6 +1,7 @@
 # Contributing
 
 - [What to prove](#what-to-prove)
+- [Setup](#setup)
 - [How to write a proof file](#how-to-write-a-proof-file)
   - [The statement of an anchor](#the-statement-of-an-anchor)
   - [Facts](#facts)
@@ -36,6 +37,35 @@ Read [`lean/README.md`](lean/README.md) first: it explains the definitions, the 
 
 The Lean page of a sequence, e.g. [A000217 in Lean](https://sequencedb.net/lean/A000217), shows its open `Spec`s. Most
 of them only match the known terms, so some are false. A counterexample is welcome as an issue.
+
+## Setup
+
+You need Git 2.25 or later, Python 3.8 or later and [elan](https://github.com/leanprover/elan). Fork the repository on
+GitHub, then clone your fork with only what you need, about 200 MB to download and 1.5 GB on disk:
+
+```sh
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/<you>/sequence-machine-data.git
+cd sequence-machine-data
+git sparse-checkout set lean .github
+git checkout
+git remote add upstream https://github.com/jonmaiga/sequence-machine-data.git
+```
+
+Build the `Prog` module of the sequences that you work on, e.g. `Prog.A000.A0002` for A000200 to A000299:
+
+```sh
+cd lean
+lake exe cache get
+lake build Prog.A000.A0002
+```
+
+The first build also compiles the definitions: about an hour and a half on 8 cores, and 13 GB of disk with Mathlib.
+Lean takes up to 4 GB of memory for a module of definitions and 6 GB for a `Prog` module, and lake compiles several
+modules at once. Each other `Prog` module takes 5 to 10 minutes more.
+
+A release changes `Prog/` and usually some definitions. `git pull --rebase upstream main` updates your clone, and the
+next build then compiles the changed definitions and what uses them, often most of them: update when you start on new
+claims and [before you open a pull request](#before-you-open-a-pull-request), not at every release.
 
 ## How to write a proof file
 
@@ -146,13 +176,13 @@ Everything else is not allowed, not even as the name of a hypothesis: `sorry`, `
 is fine), `def` without `private`, `instance`, `@[simp]`, `macro`, `variable`, `section`, `#eval`, and anything that
 runs code or reads files.
 
-Indent the other lines of a command, and put a doc comment or an `open ... in` on the line before its theorem. The
+Indent the other lines of a command. A doc comment or an `open ... in` goes on its own line, above its theorem. The
 [text check](#before-you-open-a-pull-request) has a few more rules, and names the line and the problem.
 
 ## How to write a tactic
 
-A tactic is a file `lean/Tactics/<name>.tactic`, its name in lowercase letters, digits and `_`. It holds comment lines
-that say what it does, and then the proof of a `Spec` as it would follow `by`:
+A tactic is a file `lean/Tactics/<name>.tactic`, its name in lowercase letters, digits and `_`, starting with a letter.
+It holds comment lines that say what it does, and then the proof of a `Spec` as it would follow `by`:
 
 ```
 -- Unfolds the sequence, both programs and the sequences they reference, then simp.
@@ -177,60 +207,52 @@ name. Do not change the tactics that are there: the proofs that they found depen
   `lean/Proof/`.
 - It gets 50,000 heartbeats per claim. The release tries it on hundreds of thousands of claims, so it should fail fast.
 
-A proof that the release finds with your tactic is written as a call, e.g.
-`sequence_tactic Tactics.<name> [A017047] [A017047.P5156107300769868708.a, A017047.P16218933013314644064.a] []`: the
-three lists are the slots, and the script is run from your file. The release writes `lean/Tactics/Generated/<name>.lean`
-for that, do not add it.
+The release writes `lean/Tactics/Generated/<name>.lean` from your file, do not add it. The tactics in
+`lean/Tactics/<name>.lean` are the project's own, functions of Lean that write a script for each claim: read them for
+ideas, but a pull request adds scripts only.
 
-Some of the project's own tactics are functions of Lean, `lean/Tactics/<name>.lean`, that write the script for a claim
-from facts that the release finds in it, e.g. the seeds and the shifts of a recursion. They share code in
-`lean/Tactics/Shared/`. Read them for ideas; a pull request adds scripts.
-
-Try it on sequences that it is made for, with the setup [below](#before-you-open-a-pull-request), after building their
-`Prog` modules:
+Try it on sequences that it is made for, after building their `Prog` modules ([setup](#setup)):
 
 ```sh
-lake exe cache get
 lake build Prog.A017.A0170
 python3 ../.github/scripts/try_tactic.py Tactics/<name>.tactic --sequences A017013,A017047
 ```
 
+It runs the tactic on their open claims as the release does, and says how many it proves.
+
 ## Before you open a pull request
 
-Work on the current `main`, `Prog/` changes at every release. Fork the repository and clone only what you need, about
-200 MB to download and 1.3 GB on disk:
+**1. Build the proofs**, in `lean/`:
 
 ```sh
-git clone --depth 1 --filter=blob:none --no-checkout https://github.com/<you>/sequence-machine-data.git
-cd sequence-machine-data
-git sparse-checkout set lean .github
-git checkout
-```
-
-**1. Check the text** of your proof and tactic files, with Python 3.8 or later:
-
-```sh
-cd lean
-python3 ../.github/scripts/check_proofs.py Proof/A000/A000217/P834084756573057592.lean
-```
-
-Once you have committed, `--base origin/main` in place of the files checks all that you changed.
-
-**2. Build the proof**, with [elan](https://github.com/leanprover/elan) installed:
-
-```sh
-lake exe cache get
 lake build Proof.A000.A000217.P834084756573057592
 ```
 
-The first build also compiles the definitions, which takes about an hour and a half on 8 cores, and 13 GB of disk with
-Mathlib. After that only your file is compiled, in seconds.
+Once the `Prog` module is built, this takes seconds.
 
-For a tactic, step 1 and [trying it](#how-to-write-a-tactic) are enough.
+**2. Update** to the current `main`, after committing your work:
+
+```sh
+git pull --rebase upstream main
+```
+
+You need not build the proofs again after this: we build every file on the current `main`.
+
+**3. Check the text** of your proof and tactic files:
+
+```sh
+python3 ../.github/scripts/check_proofs.py --base upstream/main
+```
+
+This checks all the files that your commits change. To check a file that is not committed yet, name it in place of
+`--base upstream/main`.
+
+For a tactic, step 3 and [trying it](#how-to-write-a-tactic) are enough.
 
 ## Pull requests
 
-Say how the proofs or tactics were made: by hand, or with which tools or models. Machine-drafted ones are welcome.
+Push your branch to your fork and open a pull request against `main`. Say how the proofs or tactics were made: by hand,
+or with which tools or models. Machine-drafted ones are welcome.
 
 The text check runs on the pull request. We then build every proof and check its axioms, read the statement of every
 anchor, and try every new tactic on all open claims. We take a tactic when it proves enough of them for the time it
