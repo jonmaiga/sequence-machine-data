@@ -1,16 +1,5 @@
 # Contributing
 
-- [What to prove](#what-to-prove)
-- [How to write a proof file](#how-to-write-a-proof-file)
-  - [The statement of an anchor](#the-statement-of-an-anchor)
-  - [Facts](#facts)
-  - [Allowed commands](#allowed-commands)
-- [How to write a tactic](#how-to-write-a-tactic)
-- [Before you open a pull request](#before-you-open-a-pull-request)
-- [Pull requests](#pull-requests)
-- [When a proof breaks](#when-a-proof-breaks)
-- [License](#license)
-
 > **Work in progress.** This guide is new, and every pull request is checked and merged by hand, which can take a while.
 
 You can contribute Lean proofs in [`lean/Proof/`](lean/Proof/) and proof tactics in [`lean/Tactics/`](lean/Tactics/).
@@ -36,6 +25,33 @@ Read [`lean/README.md`](lean/README.md) first: it explains the definitions, the 
 
 The Lean page of a sequence, e.g. [A000217 in Lean](https://sequencedb.net/lean/A000217), shows its open `Spec`s. Most
 of them only match the known terms, so some are false. A counterexample is welcome as an issue.
+
+## Setup
+
+You need Git 2.25 or later, Python 3.8 or later and [elan](https://github.com/leanprover/elan). Fork the repository on
+GitHub, then clone your fork with only what you need, about 200 MB to download and 1.5 GB on disk:
+
+```sh
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/<you>/sequence-machine-data.git
+cd sequence-machine-data
+git sparse-checkout set lean .github
+git checkout
+git remote add upstream https://github.com/jonmaiga/sequence-machine-data.git
+```
+
+Build the `Prog` module of the sequences that you work on, e.g. `Prog.A000.A0002` for A000200 to A000299:
+
+```sh
+cd lean
+lake exe cache get
+lake build Prog.A000.A0002
+```
+
+The first build also compiles the definitions: about an hour and a half on 8 cores, 13 GB of disk with Mathlib, and 4
+to 6 GB of memory for each module that lake compiles at once. Another `Prog` module takes 5 to 10 minutes more.
+
+To update to a new release, run `git pull --rebase upstream main`. The next build then compiles most of the definitions
+again, so update when you start on new claims and before you open a pull request, not at every release.
 
 ## How to write a proof file
 
@@ -83,13 +99,13 @@ theorem A000217.P834084756573057592.correct : A000217.P834084756573057592.Spec :
 
 - **The theorem** is at the top level, with its full name, not in a `namespace Axxxxxx`. Short names such as `P<hash>.a`
   still work in it.
-- **Imports**, one per line: the `Prog` module of the sequence (`Prog.A000.A0002` holds A000200 to A000299), modules of
-  Mathlib, Batteries and `Proof.Lib`, and the anchor or the facts of any sequence (`Proof.A000.A000045`,
-  `Proof.A000.A000002.Facts`). Do not import the proof of a program.
-- **A `correct` theorem** states the `Spec` of its program, which must be open on the current `main`.
-- **An anchor** states [what the sequence is](#the-statement-of-an-anchor).
+- **Imports**, one per line: the `Prog` module of the sequence, modules of Mathlib, Batteries and `Proof.Lib`, and the
+  anchor or the facts of any sequence (`Proof.A000.A000045`, `Proof.A000.A000002.Facts`). Do not import the proof of a
+  program.
 - **Helpers** are `private`, with names of their own: not `A000217.anchor'`.
-- **Programs** that the file names, also in a comment, must exist on the current `main`.
+- **Programs** that the file names, also in a comment, must exist on the current `main`, and the `Spec` that it proves
+  must be open there.
+- **The statement** of an anchor or a fact names no program (`P<hash>`), local notation or private definition.
 
 ### The statement of an anchor
 
@@ -112,8 +128,6 @@ the statement must fix every term from the first one on. Two forms do:
 The text check warns about any other statement, as it could be true for every sequence, e.g. `∃ k, A000045 n = k`. Use
 another form only when these two do not work, and say why in the pull request: we have to read it closely.
 
-The statement uses no program (`P<hash>`), local notation or private definition.
-
 ### Facts
 
 A fact is a theorem about a sequence that other proofs use instead of unfolding its definition, so they keep working
@@ -127,10 +141,9 @@ theorem A000045.add_two (n : ℕ) : A000045 (n + 2) = A000045 n + A000045 (n + 1
   simp [A000045.anchor, Nat.fib_add_two]
 ```
 
-- The name is `Axxxxxx.<name>`, for the sequence of the file. Everything else in the file is `private`.
-- The statement uses no program (`P<hash>`), local notation or private definition.
-- Prove it from the anchor if the sequence has one, as above, otherwise from the definition, as in
-  [the facts of A000002](lean/Proof/A000/A000002/Facts.lean).
+A fact is named `Axxxxxx.<name>`, for the sequence of its file, and everything else in the file is `private`. Prove it
+from the anchor if the sequence has one, as above, otherwise from the definition, as in
+[the facts of A000002](lean/Proof/A000/A000002/Facts.lean).
 
 ### Allowed commands
 
@@ -142,17 +155,16 @@ Compiling a Lean file can run code, so a proof file may contain only these comma
 - `local notation`, and a `namespace` with its `end` around the helpers of a `correct` theorem,
 - `set_option maxHeartbeats <n> in` before a theorem that needs more than 400000.
 
-Everything else is not allowed, not even as the name of a hypothesis: `sorry`, `axiom`, `native_decide` (plain `decide`
-is fine), `def` without `private`, `instance`, `@[simp]`, `macro`, `variable`, `section`, `#eval`, and anything that
-runs code or reads files.
+Nothing else is allowed, e.g. `sorry`, `axiom`, `native_decide` (plain `decide` is fine), a `def` that is not
+`private`, `instance`, `@[simp]`, `macro`, `variable`, `section` or `#eval`.
 
-Indent the other lines of a command, and put a doc comment or an `open ... in` on the line before its theorem. The
+Indent the other lines of a command. A doc comment or an `open ... in` goes on its own line, above its theorem. The
 [text check](#before-you-open-a-pull-request) has a few more rules, and names the line and the problem.
 
 ## How to write a tactic
 
-A tactic is a file `lean/Tactics/<name>.tactic`, its name in lowercase letters, digits and `_`. It holds comment lines
-that say what it does, and then the proof of a `Spec` as it would follow `by`:
+A tactic is a file `lean/Tactics/<name>.tactic`, its name in lowercase letters, digits and `_`, starting with a letter.
+It holds comment lines that say what it does, and then the proof of a `Spec` as it would follow `by`:
 
 ```
 -- Unfolds the sequence, both programs and the sequences they reference, then simp.
@@ -168,69 +180,53 @@ The release fills in the slots for each claim:
 - `{references}`: the sequences that the two programs use, with their definitions. A tactic with this slot is only tried
   on claims that use other sequences.
 
+The script holds tactics only: no commands, `set_option` or strings, and nothing that is
+[not allowed](#allowed-commands) in a proof file. It can use `SequenceMachineLib` and what `Mathlib.Tactic` imports, but
+not all of Mathlib, and nothing of `lean/Proof/`. It gets 50,000 heartbeats per claim, and the release tries it on
+hundreds of thousands of claims, so it should fail fast.
+
 Add the tactic at the end of [`lean/Tactics/tactics.tsv`](lean/Tactics/tactics.tsv): the next number, a tab and the
-name. Do not change the tactics that are there: the proofs that they found depend on them.
+name. Do not change the tactics that are there: the proofs that they found depend on them. The release writes
+`lean/Tactics/Generated/<name>.lean` from your file, do not add it. The `.lean` tactics in `lean/Tactics/` are the
+project's own, written as Lean functions: read them for ideas.
 
-- The script holds tactics only: no commands, `set_option` or strings, and nothing that is
-  [not allowed](#allowed-commands) in a proof file.
-- It can use `SequenceMachineLib` and what `Mathlib.Tactic` imports, but not all of Mathlib, and nothing of
-  `lean/Proof/`.
-- It gets 50,000 heartbeats per claim. The release tries it on hundreds of thousands of claims, so it should fail fast.
-
-A proof that the release finds with your tactic is written as a call, e.g.
-`sequence_tactic Tactics.<name> [A017047] [A017047.P5156107300769868708.a, A017047.P16218933013314644064.a] []`: the
-three lists are the slots, and the script is run from your file. The release writes `lean/Tactics/Generated/<name>.lean`
-for that, do not add it.
-
-Some of the project's own tactics are functions of Lean, `lean/Tactics/<name>.lean`, that write the script for a claim
-from facts that the release finds in it, e.g. the seeds and the shifts of a recursion. They share code in
-`lean/Tactics/Shared/`. Read them for ideas; a pull request adds scripts.
-
-Try it on sequences that it is made for, with the setup [below](#before-you-open-a-pull-request), after building their
-`Prog` modules:
+Try it on sequences that it is made for, after building their `Prog` modules:
 
 ```sh
-lake exe cache get
 lake build Prog.A017.A0170
 python3 ../.github/scripts/try_tactic.py Tactics/<name>.tactic --sequences A017013,A017047
 ```
 
+It runs the tactic on their open claims as the release does, and says how many it proves.
+
 ## Before you open a pull request
 
-Work on the current `main`, `Prog/` changes at every release. Fork the repository and clone only what you need, about
-200 MB to download and 1.3 GB on disk:
+**1. Build the proofs**, in `lean/`. Once the `Prog` module is built, this takes seconds:
 
 ```sh
-git clone --depth 1 --filter=blob:none --no-checkout https://github.com/<you>/sequence-machine-data.git
-cd sequence-machine-data
-git sparse-checkout set lean .github
-git checkout
-```
-
-**1. Check the text** of your proof and tactic files, with Python 3.8 or later:
-
-```sh
-cd lean
-python3 ../.github/scripts/check_proofs.py Proof/A000/A000217/P834084756573057592.lean
-```
-
-Once you have committed, `--base origin/main` in place of the files checks all that you changed.
-
-**2. Build the proof**, with [elan](https://github.com/leanprover/elan) installed:
-
-```sh
-lake exe cache get
 lake build Proof.A000.A000217.P834084756573057592
 ```
 
-The first build also compiles the definitions, which takes about an hour and a half on 8 cores, and 13 GB of disk with
-Mathlib. After that only your file is compiled, in seconds.
+**2. Update** to the current `main`, after committing your work. You need not build the proofs again after this: we
+build every file on the current `main`.
 
-For a tactic, step 1 and [trying it](#how-to-write-a-tactic) are enough.
+```sh
+git pull --rebase upstream main
+```
+
+**3. Check the text** of your files. This checks all that your commits change; to check a file before you commit, name
+it in place of `--base upstream/main`.
+
+```sh
+python3 ../.github/scripts/check_proofs.py --base upstream/main
+```
+
+For a tactic, step 3 and [trying it](#how-to-write-a-tactic) are enough.
 
 ## Pull requests
 
-Say how the proofs or tactics were made: by hand, or with which tools or models. Machine-drafted ones are welcome.
+Push your branch to your fork and open a pull request against `main`. Say how the proofs or tactics were made: by hand,
+or with which tools or models. Machine-drafted ones are welcome.
 
 The text check runs on the pull request. We then build every proof and check its axioms, read the statement of every
 anchor, and try every new tactic on all open claims. We take a tactic when it proves enough of them for the time it
@@ -239,8 +235,8 @@ costs. What we merge is on the Lean pages with the next release.
 A release can close a claim while you work on it: it replaces the program, or proves the claim itself. The text check
 then warns that the file is to be removed. The other files of the pull request are not affected.
 
-You are credited by name: your GitHub handle is shown with your proofs, with the proofs that your tactics find, and on
-the [statistics page](https://sequencedb.net/statistics.html). So are the authors of the commits, and co-authors that a
+You are credited by your GitHub handle: with your proofs, with the proofs that your tactics find, and on the
+[statistics page](https://sequencedb.net/statistics.html). So are the authors of the commits, and co-authors that a
 commit message names with their GitHub noreply address: `Co-authored-by: Name <login@users.noreply.github.com>`.
 
 ## When a proof breaks
