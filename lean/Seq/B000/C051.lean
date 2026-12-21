@@ -8009,14 +8009,14 @@ noncomputable section
 
 /-- A380502: a(n) = (7*n^6 - 21*n^5 + 55*n^4 - 75*n^3 + 70*n^2 - 36*n + 8)/8.
 
-Offset 0, canonical program `A380502.P12071263036603944797`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A380502.P12071263036603944797`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A380502.anchor (n : ℕ) : (A380502 n : ℚ) = (7 * (n : ℚ) ^ 6 - 21 * (n : ℚ) ^ 5 + 55 * (n : ℚ) ^ 4 - 75 * (n : ℚ) ^ 3 + 70 * (n : ℚ) ^ 2 - 36 * (n : ℚ) + 8) / 8` in `Proof.A380.A380502`. -/
 def A380502 (n : ℕ) : ℤ :=
   A380502.P12071263036603944797.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A380502.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A380502.anchor (n : ℕ) : (A380502 n : ℚ) = (7 * (n : ℚ) ^ 6 - 21 * (n : ℚ) ^ 5 + 55 * (n : ℚ) ^ 4 - 75 * (n : ℚ) ^ 3 + 70 * (n : ℚ) ^ 2 - 36 * (n : ℚ) + 8) / 8` in `Proof.A380.A380502`. -/
+def A380502.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A380646.P14368207311066289393
 

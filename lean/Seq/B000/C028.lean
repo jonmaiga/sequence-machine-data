@@ -1639,14 +1639,14 @@ noncomputable section
 
 /-- A161706: a(n) = (-11*n^5 + 145*n^4 - 635*n^3 + 1115*n^2 - 494*n + 120)/120.
 
-Offset 0, canonical program `A161706.P2084620374606873092`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A161706.P2084620374606873092`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A161706.anchor (n : ℕ) : (A161706 n : ℚ) = ((-11) * (n : ℚ) ^ 5 + 145 * (n : ℚ) ^ 4 - 635 * (n : ℚ) ^ 3 + 1115 * (n : ℚ) ^ 2 - 494 * (n : ℚ) + 120) / 120` in `Proof.A161.A161706`. -/
 def A161706 (n : ℕ) : ℤ :=
   A161706.P2084620374606873092.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A161706.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A161706.anchor (n : ℕ) : (A161706 n : ℚ) = ((-11) * (n : ℚ) ^ 5 + 145 * (n : ℚ) ^ 4 - 635 * (n : ℚ) ^ 3 + 1115 * (n : ℚ) ^ 2 - 494 * (n : ℚ) + 120) / 120` in `Proof.A161.A161706`. -/
+def A161706.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A161707.P13761032276371807047
 
@@ -1755,14 +1755,14 @@ noncomputable section
 
 /-- A161710: a(n) = (-6*n^7 + 154*n^6 - 1533*n^5 + 7525*n^4 - 18879*n^3 + 22561*n^2 - 7302*n + 2520)/2520.
 
-Offset 0, canonical program `A161710.P16302707171710590792`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A161710.P16302707171710590792`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A161710.anchor (n : ℕ) : (A161710 n : ℚ) = ((-6) * (n : ℚ) ^ 7 + 154 * (n : ℚ) ^ 6 - 1533 * (n : ℚ) ^ 5 + 7525 * (n : ℚ) ^ 4 - 18879 * (n : ℚ) ^ 3 + 22561 * (n : ℚ) ^ 2 - 7302 * (n : ℚ) + 2520) / 2520` in `Proof.A161.A161710`. -/
 def A161710 (n : ℕ) : ℤ :=
   A161710.P16302707171710590792.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A161710.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A161710.anchor (n : ℕ) : (A161710 n : ℚ) = ((-6) * (n : ℚ) ^ 7 + 154 * (n : ℚ) ^ 6 - 1533 * (n : ℚ) ^ 5 + 7525 * (n : ℚ) ^ 4 - 18879 * (n : ℚ) ^ 3 + 22561 * (n : ℚ) ^ 2 - 7302 * (n : ℚ) + 2520) / 2520` in `Proof.A161.A161710`. -/
+def A161710.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A161711.P4820622981922326299
 
@@ -1903,14 +1903,14 @@ noncomputable section
 
 /-- A161715: a(n) = (50*n^7 - 1197*n^6 + 11333*n^5 - 53655*n^4 + 132125*n^3 - 156828*n^2 + 73212*n + 5040)/5040.
 
-Offset 0, canonical program `A161715.P9397037345497920433`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A161715.P9397037345497920433`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A161715.anchor (n : ℕ) : (A161715 n : ℚ) = (50 * (n : ℚ) ^ 7 - 1197 * (n : ℚ) ^ 6 + 11333 * (n : ℚ) ^ 5 - 53655 * (n : ℚ) ^ 4 + 132125 * (n : ℚ) ^ 3 - 156828 * (n : ℚ) ^ 2 + 73212 * (n : ℚ) + 5040) / 5040` in `Proof.A161.A161715`. -/
 def A161715 (n : ℕ) : ℤ :=
   A161715.P9397037345497920433.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A161715.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A161715.anchor (n : ℕ) : (A161715 n : ℚ) = (50 * (n : ℚ) ^ 7 - 1197 * (n : ℚ) ^ 6 + 11333 * (n : ℚ) ^ 5 - 53655 * (n : ℚ) ^ 4 + 132125 * (n : ℚ) ^ 3 - 156828 * (n : ℚ) ^ 2 + 73212 * (n : ℚ) + 5040) / 5040` in `Proof.A161.A161715`. -/
+def A161715.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A161718.P9891355517171394022
 

@@ -9277,7 +9277,7 @@ end A037252
 
 The programs for A037253, the canonical program `A037253.P5060817332047630722` is in `Seq.B000.C008`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A037253 has offset 0).
 
-The definition of A037253 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 3728 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A037253 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A037253.anchor (n : ℕ) : A037253 n = (n : ℤ) ^ 12 * ((n : ℤ) ^ 8 + (n : ℤ) ^ 4 + 1) * ((n : ℤ) ^ 6 - 1) * ((n : ℤ) ^ 2 - 1)` in `Proof.A037.A037253`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A037253.P5060817332047630722

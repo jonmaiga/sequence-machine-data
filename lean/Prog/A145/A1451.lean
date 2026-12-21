@@ -3618,7 +3618,7 @@ end A145127
 
 The programs for A145128, the canonical program `A145128.P4625257382701398741` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145128 has offset 0).
 
-The definition of A145128 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A145128 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A145128.anchor (n : ℕ) : (A145128 n : ℚ) = 1 + (1200 + (634 + (225 + (85 + (15 + (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ) / 720` in `Proof.A145.A145128`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A145128.P4625257382701398741
@@ -4029,7 +4029,7 @@ end A145128
 
 The programs for A145129, the canonical program `A145129.P11278263652580637980` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145129 has offset 0).
 
-The definition of A145129 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A145129 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A145129.anchor (n : ℕ) : (A145129 n : ℚ) = 1 + (9960 + (6804 + (2464 + (735 + (175 + (21 + (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ) / 5040` in `Proof.A145.A145129`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A145129.P11278263652580637980
@@ -4193,7 +4193,7 @@ end A145129
 
 The programs for A145130, the canonical program `A145130.P6635793301149940292` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A145130 has offset 0).
 
-The definition of A145130 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A145130 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A145130.anchor (n : ℕ) : (A145130 n : ℚ) = 2 + (89040 + (71868 + (29932 + (8449 + (1960 + (322 + (28 + (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ)) * (n : ℚ) / 40320` in `Proof.A145.A145130`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A145130.P6635793301149940292

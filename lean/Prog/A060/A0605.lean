@@ -10234,7 +10234,7 @@ end A060564.P13291304315689819565
 
 The programs for A060566, the canonical program `A060566.P14043830661255054793` is in `Seq.B000.C011`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A060566 has offset 0).
 
-The definition of A060566 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A060566 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A060566.anchor (n : ℕ) : A060566 n = (n : ℤ) ^ 2 - 79 * (n : ℤ) + 1601` in `Proof.A060.A060566`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A060566.P14043830661255054793

@@ -11433,7 +11433,7 @@ end A090390
 
 The programs for A090391, the canonical program `A090391.P10981268582647827775` is in `Seq.B000.C016`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A090391 has offset 0).
 
-The definition of A090391 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A090391 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090391.anchor (n : ℕ) : (A090391 n : ℚ) = (n : ℚ) * ((n : ℚ) ^ 4 + 30 * (n : ℚ) ^ 3 + 395 * (n : ℚ) ^ 2 + 2910 * (n : ℚ) + 11064) / 120` in `Proof.A090.A090391`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A090391.P10981268582647827775

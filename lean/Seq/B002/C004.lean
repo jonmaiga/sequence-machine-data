@@ -8029,14 +8029,14 @@ noncomputable section
 
 /-- A157855: a(n) = 103680000*n^2 - 46108800*n + 5126401.
 
-Offset 1, canonical program `A157855.P8984968890830206206`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 278 terms. -/
+Offset 1, canonical program `A157855.P8984968890830206206`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A157855.anchor (n : ℕ) : A157855 (n + 1) = 103680000 * (n + 1 : ℤ) ^ 2 - 46108800 * (n + 1 : ℤ) + 5126401` in `Proof.A157.A157855`. -/
 def A157855 (n : ℕ) : ℤ :=
   A157855.P8984968890830206206.a (n - 1)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 278 terms. -/
-def A157855.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A157855.anchor (n : ℕ) : A157855 (n + 1) = 103680000 * (n + 1 : ℤ) ^ 2 - 46108800 * (n + 1 : ℤ) + 5126401` in `Proof.A157.A157855`. -/
+def A157855.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A157859.P9820114646623082930
 
@@ -8057,14 +8057,14 @@ noncomputable section
 
 /-- A157859: a(n) = 103680000*n^2 - 28800*n + 1.
 
-Offset 1, canonical program `A157859.P9820114646623082930`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 277 terms. -/
+Offset 1, canonical program `A157859.P9820114646623082930`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A157859.anchor (n : ℕ) : A157859 (n + 1) = 103680000 * (n + 1 : ℤ) ^ 2 - 28800 * (n + 1 : ℤ) + 1` in `Proof.A157.A157859`. -/
 def A157859 (n : ℕ) : ℤ :=
   A157859.P9820114646623082930.a (n - 1)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 277 terms. -/
-def A157859.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A157859.anchor (n : ℕ) : A157859 (n + 1) = 103680000 * (n + 1 : ℤ) ^ 2 - 28800 * (n + 1 : ℤ) + 1` in `Proof.A157.A157859`. -/
+def A157859.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A157863.P15523620367510719815
 
@@ -8085,14 +8085,14 @@ noncomputable section
 
 /-- A157863: a(n) = 103680000*n^2 + 28800*n + 1.
 
-Offset 1, canonical program `A157863.P15523620367510719815`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 277 terms. -/
+Offset 1, canonical program `A157863.P15523620367510719815`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A157863.anchor (n : ℕ) : A157863 (n + 1) = 103680000 * (n + 1 : ℤ) ^ 2 + 28800 * (n + 1 : ℤ) + 1` in `Proof.A157.A157863`. -/
 def A157863 (n : ℕ) : ℤ :=
   A157863.P15523620367510719815.a (n - 1)
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 277 terms. -/
-def A157863.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A157863.anchor (n : ℕ) : A157863 (n + 1) = 103680000 * (n + 1 : ℤ) ^ 2 + 28800 * (n + 1 : ℤ) + 1` in `Proof.A157.A157863`. -/
+def A157863.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A157971.P3473186245332457378
 

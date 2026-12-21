@@ -20882,7 +20882,7 @@ end A028293
 
 The programs for A028294, the canonical program `A028294.P9428534196317239825` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028294 has offset 4).
 
-The definition of A028294 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028294 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028294.anchor (n : ℕ) : (A028294 (n + 4) : ℚ) = (n + 4 : ℚ) ^ 5 - 65 / 6 * (n + 4 : ℚ) ^ 4 + 173 / 6 * (n + 4 : ℚ) ^ 3 + 148 / 3 * (n + 4 : ℚ) ^ 2 - 862 / 3 * (n + 4 : ℚ) + 265` in `Proof.A028.A028294`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028294.P9428534196317239825
@@ -20936,7 +20936,7 @@ end A028294
 
 The programs for A028295, the canonical program `A028295.P8486819664819515104` is in `Seq.B000.C006`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A028295 has offset 6).
 
-The definition of A028295 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A028295 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A028295.anchor (n : ℕ) : (A028295 (n + 6) : ℚ) = (n + 6 : ℚ) ^ 6 - 883 / 60 * (n + 6 : ℚ) ^ 5 + 157 / 3 * (n + 6 : ℚ) ^ 4 + 2155 / 12 * (n + 6 : ℚ) ^ 3 - 4570 / 3 * (n + 6 : ℚ) ^ 2 + 42767 / 15 * (n + 6 : ℚ) - 967` in `Proof.A028.A028295`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A028295.P8486819664819515104

@@ -9277,7 +9277,7 @@ end A156772
 
 The programs for A156773, the canonical program `A156773.P14721469066702585292` is in `Seq.B001.C007`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A156773 has offset 0).
 
-The definition of A156773 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A156773 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A156773.anchor (n : ℕ) : A156773 n = 6561 * (n : ℤ) ^ 2 - 9558 * (n : ℤ) + 3482` in `Proof.A156.A156773`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A156773.P14721469066702585292
@@ -9304,7 +9304,7 @@ end A156773
 
 The programs for A156774, the canonical program `A156774.P1723659585145494751` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A156774 has offset 0).
 
-The definition of A156774 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A156774 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A156774.anchor (n : ℕ) : A156774 n = 6561 * (n : ℤ) ^ 2 - 3564 * (n : ℤ) + 485` in `Proof.A156.A156774`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A156774.P1723659585145494751

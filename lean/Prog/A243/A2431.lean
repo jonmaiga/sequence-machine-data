@@ -2547,7 +2547,7 @@ end A243129
 
 The programs for A243130, the canonical program `A243130.P9855249893936968093` is in `Seq.B001.C010`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A243130 has offset 0).
 
-The definition of A243130 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A243130 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A243130.anchor (n : ℕ) : A243130 n = 1024 * (n : ℤ) ^ 10 - 2304 * (n : ℤ) ^ 8 + 1792 * (n : ℤ) ^ 6 - 560 * (n : ℤ) ^ 4 + 60 * (n : ℤ) ^ 2 - 1` in `Proof.A243.A243130`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A243130.P9855249893936968093
@@ -3356,7 +3356,7 @@ end A243135
 
 The programs for A243136, the canonical program `A243136.P3137250249204498887` is in `Seq.B000.C038`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A243136 has offset 0).
 
-The definition of A243136 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A243136 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A243136.anchor (n : ℕ) : A243136 n = 512 * (n : ℤ) ^ 10 - 1280 * (n : ℤ) ^ 8 + 1120 * (n : ℤ) ^ 6 - 400 * (n : ℤ) ^ 4 + 50 * (n : ℤ) ^ 2 - 1` in `Proof.A243.A243136`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A243136.P3137250249204498887

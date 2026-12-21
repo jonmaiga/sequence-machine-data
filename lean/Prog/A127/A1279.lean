@@ -15211,7 +15211,7 @@ end A127979
 
 The programs for A127980, the canonical program `A127980.P10368274962870057977` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127980 has offset 1).
 
-The definition of A127980 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127980 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127980.anchor (n : ℕ) : (A127980 (n + 1) : ℚ) = ((n + 1 : ℚ) + 2 / 3) * 2 ^ n - 1 / 2 - ((-1)) ^ n * (1 / 6)` in `Proof.A127.A127980`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127980.P10368274962870057977
@@ -16076,7 +16076,7 @@ end A127982
 
 The programs for A127983, the canonical program `A127983.P10380776056115125662` is in `Seq.B000.C022`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A127983 has offset 1).
 
-The definition of A127983 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A127983 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A127983.anchor (n : ℕ) : (A127983 (n + 1) : ℚ) = ((n + 1 : ℚ) - 2 / 3) * 2 ^ (n + 1) - (n + 1 : ℚ) / 2 + 3 / 4 - ((-1)) ^ (n + 1) / 12` in `Proof.A127.A127983`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A127983.P10380776056115125662

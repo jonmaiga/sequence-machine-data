@@ -22655,14 +22655,14 @@ noncomputable section
 
 /-- A064203: a(n) = n*(n^2 - 1)*(n+2)*(2*n^5 + 14*n^4 + 49*n^3 + 91*n^2 + 90*n + 18)/324.
 
-Offset 0, canonical program `A064203.P15791012687366591583`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A064203.P15791012687366591583`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A064203.anchor (n : ℕ) : (A064203 n : ℚ) = (n : ℚ) * ((n : ℚ) ^ 2 - 1) * ((n : ℚ) + 2) * (2 * (n : ℚ) ^ 5 + 14 * (n : ℚ) ^ 4 + 49 * (n : ℚ) ^ 3 + 91 * (n : ℚ) ^ 2 + 90 * (n : ℚ) + 18) / 324` in `Proof.A064.A064203`. -/
 def A064203 (n : ℕ) : ℤ :=
   A064203.P15791012687366591583.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A064203.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A064203.anchor (n : ℕ) : (A064203 n : ℚ) = (n : ℚ) * ((n : ℚ) ^ 2 - 1) * ((n : ℚ) + 2) * (2 * (n : ℚ) ^ 5 + 14 * (n : ℚ) ^ 4 + 49 * (n : ℚ) ^ 3 + 91 * (n : ℚ) ^ 2 + 90 * (n : ℚ) + 18) / 324` in `Proof.A064.A064203`. -/
+def A064203.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A064204.P5121289659616638944
 

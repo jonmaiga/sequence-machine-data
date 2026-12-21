@@ -2878,14 +2878,14 @@ noncomputable section
 
 /-- A258684: a(n) = A041105(4n+1).
 
-Offset 0, canonical program `A258684.P10413141013243438134`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A258684.P10413141013243438134`. Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A041105(4*n+1)` (program `A258684.P10413141013243438134`, by `A258684.P10413141013243438134.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
 def A258684 (n : ℕ) : ℤ :=
   A258684.P10413141013243438134.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A258684.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: the Lean definition is proven equivalent to the name formula of the sequence (the formula in its OEIS name, parsed automatically): `A041105(4*n+1)` (program `A258684.P10413141013243438134`, by `A258684.P10413141013243438134.correct`, the sequences it uses are verified). Lean does not check the parsing of the name. -/
+def A258684.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A258710.P11088519439079196452
 
@@ -22957,14 +22957,14 @@ noncomputable section
 
 /-- A280428: a(n) = 1729*n^3.
 
-Offset 1, canonical program `A280428.P4815761797308640122`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A280428.P4815761797308640122`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A280428.anchor (n : ℕ) : A280428 (n + 1) = 1729 * (n + 1 : ℤ) ^ 3` in `Proof.A280.A280428`. -/
 def A280428 (n : ℕ) : ℤ :=
   A280428.P4815761797308640122.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A280428.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A280428.anchor (n : ℕ) : A280428 (n + 1) = 1729 * (n + 1 : ℤ) ^ 3` in `Proof.A280.A280428`. -/
+def A280428.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A280448.P11738026335225719839
 

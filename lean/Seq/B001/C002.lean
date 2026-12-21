@@ -14658,14 +14658,14 @@ noncomputable section
 
 /-- A054779: a(n) = 6n*(6n-1)*(6n-2)*(6n-3)*(6n-4)*(6n-5).
 
-Offset 0, canonical program `A054779.P15744182192818486596`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A054779.P15744182192818486596`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054779.anchor (n : ℕ) : A054779 n = 6 * (n : ℤ) * (6 * (n : ℤ) - 1) * (6 * (n : ℤ) - 2) * (6 * (n : ℤ) - 3) * (6 * (n : ℤ) - 4) * (6 * (n : ℤ) - 5)` in `Proof.A054.A054779`. -/
 def A054779 (n : ℕ) : ℤ :=
   A054779.P15744182192818486596.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A054779.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054779.anchor (n : ℕ) : A054779 n = 6 * (n : ℤ) * (6 * (n : ℤ) - 1) * (6 * (n : ℤ) - 2) * (6 * (n : ℤ) - 3) * (6 * (n : ℤ) - 4) * (6 * (n : ℤ) - 5)` in `Proof.A054.A054779`. -/
+def A054779.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A054783.P10815641831821132624
 
@@ -25530,14 +25530,14 @@ noncomputable section
 
 /-- A060970: Number of fourth powers of primes <= 2^n.
 
-Offset 0, canonical program `A060970.P18394782073799357360`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A018048, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+Offset 0, canonical program `A060970.P18394782073799357360`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A060970 (n : ℕ) : ℤ :=
   A060970.P18394782073799357360.a n
 
 end
 
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A018048, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A060970.provenance : SequenceMachineLib.Provenance := .conditional
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A060970.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A060973.P9569280493827899348
 

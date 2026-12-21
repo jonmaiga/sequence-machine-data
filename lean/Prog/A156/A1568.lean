@@ -4563,7 +4563,7 @@ end A156851.P14491923649350288410
 
 The programs for A156853, the canonical program `A156853.P18222603699579681643` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A156853 has offset 1).
 
-The definition of A156853 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A156853 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A156853.anchor (n : ℕ) : A156853 (n + 1) = 2025 * (n + 1 : ℤ) ^ 2 - 649 * (n + 1 : ℤ) + 52` in `Proof.A156.A156853`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A156853.P18222603699579681643
@@ -4613,7 +4613,7 @@ end A156853
 
 The programs for A156854, the canonical program `A156854.P1762306219276816155` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A156854 has offset 1).
 
-The definition of A156854 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A156854 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A156854.anchor (n : ℕ) : A156854 (n + 1) = 2025 * (n + 1 : ℤ) ^ 2 - 3401 * (n + 1 : ℤ) + 1428` in `Proof.A156.A156854`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A156854.P1762306219276816155
@@ -6455,7 +6455,7 @@ end A156865.P10787995417439025261
 
 The programs for A156867, the canonical program `A156867.P8182002247218982958` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A156867 has offset 1).
 
-The definition of A156867 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A156867 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A156867.anchor (n : ℕ) : A156867 (n + 1) = 729000 * (n + 1 : ℤ) - 180` in `Proof.A156.A156867`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A156867.P8182002247218982958
@@ -6482,7 +6482,7 @@ end A156867
 
 The programs for A156868, the canonical program `A156868.P10926820018106641878` is in `Seq.B000.C027`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A156868 has offset 1).
 
-The definition of A156868 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A156868 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A156868.anchor (n : ℕ) : A156868 (n + 1) = 729000 * (n + 1 : ℤ) + 180` in `Proof.A156.A156868`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A156868.P10926820018106641878

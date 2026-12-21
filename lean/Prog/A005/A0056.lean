@@ -7078,7 +7078,7 @@ end A005666
 
 The programs for A005667, the canonical program `A005667.P11209746265413363693` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A005667 has offset 0).
 
-The definition of A005667 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A005667 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A005667.anchor (n : ℕ) : (A005667 n : ℝ) = if n = 0 then 1 else (GenContFract.of (√10 : ℝ)).nums (n - 1)` in `Proof.A005.A005667`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A005667.P12893539094835293863
@@ -7558,7 +7558,7 @@ end A005667
 
 The programs for A005668, the canonical program `A005668.P16454621697673047627` is in `Seq.B000.C001`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A005668 has offset 0).
 
-The definition of A005668 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A005668 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A005668.anchor (n : ℕ) : (A005668 n : ℝ) = if n = 0 then 0 else (GenContFract.of (√10 : ℝ)).dens (n - 1)` in `Proof.A005.A005668`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A005668.P8459310559340062769

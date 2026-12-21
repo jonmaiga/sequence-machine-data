@@ -7535,7 +7535,7 @@ end A271898
 
 The programs for A271899, the canonical program `A271899.P3504657520473601877` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A271899 has offset 0).
 
-The definition of A271899 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A271899 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A271899.anchor (n : ℕ) : (A271899 n : ℚ) = 1 + 471 * (n : ℚ) / 140 + 1594 * (n : ℚ) ^ 2 / 315 + 73 * (n : ℚ) ^ 3 / 16 + 161 * (n : ℚ) ^ 4 / 60 + 83 * (n : ℚ) ^ 5 / 80 + 61 * (n : ℚ) ^ 6 / 240 + (n : ℚ) ^ 7 / 28 + 11 * (n : ℚ) ^ 8 / 5040` in `Proof.A271.A271899`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A271899.P3504657520473601877

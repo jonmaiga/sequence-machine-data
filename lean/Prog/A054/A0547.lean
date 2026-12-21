@@ -10036,7 +10036,7 @@ end A054778
 
 The programs for A054779, the canonical program `A054779.P15744182192818486596` is in `Seq.B001.C002`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A054779 has offset 0).
 
-The definition of A054779 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A054779 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A054779.anchor (n : ℕ) : A054779 n = 6 * (n : ℤ) * (6 * (n : ℤ) - 1) * (6 * (n : ℤ) - 2) * (6 * (n : ℤ) - 3) * (6 * (n : ℤ) - 4) * (6 * (n : ℤ) - 5)` in `Proof.A054.A054779`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A054779.P15744182192818486596

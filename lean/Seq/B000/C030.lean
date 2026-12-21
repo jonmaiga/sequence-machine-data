@@ -11701,14 +11701,14 @@ noncomputable section
 
 /-- A176712: a(n) = 16*n^4 + 256*n^3 + 1160*n^2 + 1088*n + 285.
 
-Offset 0, canonical program `A176712.P16307951482386926317`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A176712.P16307951482386926317`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A176712.anchor (n : ℕ) : A176712 n = 16 * (n : ℤ) ^ 4 + 256 * (n : ℤ) ^ 3 + 1160 * (n : ℤ) ^ 2 + 1088 * (n : ℤ) + 285` in `Proof.A176.A176712`. -/
 def A176712 (n : ℕ) : ℤ :=
   (A176712.P16307951482386926317.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A176712.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A176712.anchor (n : ℕ) : A176712 n = 16 * (n : ℤ) ^ 4 + 256 * (n : ℤ) ^ 3 + 1160 * (n : ℤ) ^ 2 + 1088 * (n : ℤ) + 285` in `Proof.A176.A176712`. -/
+def A176712.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A176730.P5959297970730619864
 

@@ -1445,14 +1445,14 @@ noncomputable section
 
 /-- A165824: Totally multiplicative sequence with a(p) = 3.
 
-Offset 1, canonical program `A165824.P4759849129403630457`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165824.P4759849129403630457`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165824.anchor (n : ℕ) : A165824 (n + 1) = (3 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165824`. -/
 def A165824 (n : ℕ) : ℤ :=
   A165824.P4759849129403630457.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165824.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165824.anchor (n : ℕ) : A165824 (n + 1) = (3 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165824`. -/
+def A165824.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165825.P13849165785140245908
 
@@ -1473,14 +1473,14 @@ noncomputable section
 
 /-- A165825: Totally multiplicative sequence with a(p) = 4.
 
-Offset 1, canonical program `A165825.P13849165785140245908`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165825.P13849165785140245908`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165825.anchor (n : ℕ) : A165825 (n + 1) = (4 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165825`. -/
 def A165825 (n : ℕ) : ℤ :=
   A165825.P13849165785140245908.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165825.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165825.anchor (n : ℕ) : A165825 (n + 1) = (4 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165825`. -/
+def A165825.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165826.P17731145702728149685
 
@@ -1501,14 +1501,14 @@ noncomputable section
 
 /-- A165826: Totally multiplicative sequence with a(p) = 5.
 
-Offset 1, canonical program `A165826.P17731145702728149685`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165826.P17731145702728149685`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165826.anchor (n : ℕ) : A165826 (n + 1) = (5 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165826`. -/
 def A165826 (n : ℕ) : ℤ :=
   A165826.P17731145702728149685.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165826.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165826.anchor (n : ℕ) : A165826 (n + 1) = (5 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165826`. -/
+def A165826.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165827.P4021865755216149742
 
@@ -1529,14 +1529,14 @@ noncomputable section
 
 /-- A165827: Totally multiplicative sequence with a(p) = 6.
 
-Offset 1, canonical program `A165827.P4021865755216149742`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165827.P4021865755216149742`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165827.anchor (n : ℕ) : A165827 (n + 1) = (6 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165827`. -/
 def A165827 (n : ℕ) : ℤ :=
   A165827.P4021865755216149742.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165827.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165827.anchor (n : ℕ) : A165827 (n + 1) = (6 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165827`. -/
+def A165827.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165828.P4152720861513737696
 
@@ -1557,14 +1557,14 @@ noncomputable section
 
 /-- A165828: Totally multiplicative sequence with a(p) = 7.
 
-Offset 1, canonical program `A165828.P4152720861513737696`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165828.P4152720861513737696`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165828.anchor (n : ℕ) : A165828 (n + 1) = (7 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165828`. -/
 def A165828 (n : ℕ) : ℤ :=
   A165828.P4152720861513737696.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165828.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165828.anchor (n : ℕ) : A165828 (n + 1) = (7 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165828`. -/
+def A165828.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165829.P9254517341196850222
 
@@ -1585,14 +1585,14 @@ noncomputable section
 
 /-- A165829: Totally multiplicative sequence with a(p) = 8.
 
-Offset 1, canonical program `A165829.P9254517341196850222`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165829.P9254517341196850222`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165829.anchor (n : ℕ) : A165829 (n + 1) = (8 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165829`. -/
 def A165829 (n : ℕ) : ℤ :=
   A165829.P9254517341196850222.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165829.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165829.anchor (n : ℕ) : A165829 (n + 1) = (8 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165829`. -/
+def A165829.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165830.P8080473799805907904
 
@@ -1613,14 +1613,14 @@ noncomputable section
 
 /-- A165830: Totally multiplicative sequence with a(p) = 9.
 
-Offset 1, canonical program `A165830.P8080473799805907904`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165830.P8080473799805907904`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165830.anchor (n : ℕ) : A165830 (n + 1) = (9 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165830`. -/
 def A165830 (n : ℕ) : ℤ :=
   A165830.P8080473799805907904.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165830.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165830.anchor (n : ℕ) : A165830 (n + 1) = (9 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165830`. -/
+def A165830.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165831.P18296274249843642018
 
@@ -1641,14 +1641,14 @@ noncomputable section
 
 /-- A165831: Totally multiplicative sequence with a(p) = 10.
 
-Offset 1, canonical program `A165831.P18296274249843642018`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165831.P18296274249843642018`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165831.anchor (n : ℕ) : A165831 (n + 1) = (10 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165831`. -/
 def A165831 (n : ℕ) : ℤ :=
   A165831.P18296274249843642018.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165831.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165831.anchor (n : ℕ) : A165831 (n + 1) = (10 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165831`. -/
+def A165831.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165832.P6428681695269553368
 
@@ -1669,14 +1669,14 @@ noncomputable section
 
 /-- A165832: Totally multiplicative sequence with a(p) = 11.
 
-Offset 1, canonical program `A165832.P6428681695269553368`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165832.P6428681695269553368`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165832.anchor (n : ℕ) : A165832 (n + 1) = (11 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165832`. -/
 def A165832 (n : ℕ) : ℤ :=
   A165832.P6428681695269553368.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165832.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165832.anchor (n : ℕ) : A165832 (n + 1) = (11 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165832`. -/
+def A165832.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165833.P17010064591193293004
 
@@ -1697,14 +1697,14 @@ noncomputable section
 
 /-- A165833: Totally multiplicative sequence with a(p) = 12.
 
-Offset 1, canonical program `A165833.P17010064591193293004`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165833.P17010064591193293004`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165833.anchor (n : ℕ) : A165833 (n + 1) = (12 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165833`. -/
 def A165833 (n : ℕ) : ℤ :=
   A165833.P17010064591193293004.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165833.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165833.anchor (n : ℕ) : A165833 (n + 1) = (12 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165833`. -/
+def A165833.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165834.P2792776688975445478
 
@@ -1725,14 +1725,14 @@ noncomputable section
 
 /-- A165834: Totally multiplicative sequence with a(p) = 13.
 
-Offset 1, canonical program `A165834.P2792776688975445478`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165834.P2792776688975445478`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165834.anchor (n : ℕ) : A165834 (n + 1) = (13 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165834`. -/
 def A165834 (n : ℕ) : ℤ :=
   A165834.P2792776688975445478.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165834.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165834.anchor (n : ℕ) : A165834 (n + 1) = (13 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165834`. -/
+def A165834.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165835.P17203836253839306619
 
@@ -1753,14 +1753,14 @@ noncomputable section
 
 /-- A165835: Totally multiplicative sequence with a(p) = 14.
 
-Offset 1, canonical program `A165835.P17203836253839306619`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165835.P17203836253839306619`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165835.anchor (n : ℕ) : A165835 (n + 1) = (14 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165835`. -/
 def A165835 (n : ℕ) : ℤ :=
   A165835.P17203836253839306619.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165835.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165835.anchor (n : ℕ) : A165835 (n + 1) = (14 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165835`. -/
+def A165835.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165836.P14095013792876283322
 
@@ -1781,14 +1781,14 @@ noncomputable section
 
 /-- A165836: Totally multiplicative sequence with a(p) = 15.
 
-Offset 1, canonical program `A165836.P14095013792876283322`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165836.P14095013792876283322`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165836.anchor (n : ℕ) : A165836 (n + 1) = (15 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165836`. -/
 def A165836 (n : ℕ) : ℤ :=
   A165836.P14095013792876283322.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165836.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165836.anchor (n : ℕ) : A165836 (n + 1) = (15 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165836`. -/
+def A165836.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165837.P14027273194055988795
 
@@ -1809,14 +1809,14 @@ noncomputable section
 
 /-- A165837: Totally multiplicative sequence with a(p) = 16.
 
-Offset 1, canonical program `A165837.P14027273194055988795`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165837.P14027273194055988795`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165837.anchor (n : ℕ) : A165837 (n + 1) = (16 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165837`. -/
 def A165837 (n : ℕ) : ℤ :=
   A165837.P14027273194055988795.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165837.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165837.anchor (n : ℕ) : A165837 (n + 1) = (16 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165837`. -/
+def A165837.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165838.P5083133961345176841
 
@@ -1837,14 +1837,14 @@ noncomputable section
 
 /-- A165838: Totally multiplicative sequence with a(p) = 17.
 
-Offset 1, canonical program `A165838.P5083133961345176841`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165838.P5083133961345176841`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165838.anchor (n : ℕ) : A165838 (n + 1) = (17 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165838`. -/
 def A165838 (n : ℕ) : ℤ :=
   A165838.P5083133961345176841.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165838.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165838.anchor (n : ℕ) : A165838 (n + 1) = (17 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165838`. -/
+def A165838.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165839.P6712792213881481991
 
@@ -1865,14 +1865,14 @@ noncomputable section
 
 /-- A165839: Totally multiplicative sequence with a(p) = 18.
 
-Offset 1, canonical program `A165839.P6712792213881481991`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165839.P6712792213881481991`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165839.anchor (n : ℕ) : A165839 (n + 1) = (18 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165839`. -/
 def A165839 (n : ℕ) : ℤ :=
   A165839.P6712792213881481991.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165839.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165839.anchor (n : ℕ) : A165839 (n + 1) = (18 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165839`. -/
+def A165839.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165840.P2237934329416837817
 
@@ -1893,14 +1893,14 @@ noncomputable section
 
 /-- A165840: Totally multiplicative sequence with a(p) = 19.
 
-Offset 1, canonical program `A165840.P2237934329416837817`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165840.P2237934329416837817`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165840.anchor (n : ℕ) : A165840 (n + 1) = (19 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165840`. -/
 def A165840 (n : ℕ) : ℤ :=
   A165840.P2237934329416837817.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165840.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165840.anchor (n : ℕ) : A165840 (n + 1) = (19 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165840`. -/
+def A165840.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165841.P14052452319099915515
 
@@ -1921,14 +1921,14 @@ noncomputable section
 
 /-- A165841: Totally multiplicative sequence with a(p) = 20.
 
-Offset 1, canonical program `A165841.P14052452319099915515`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165841.P14052452319099915515`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165841.anchor (n : ℕ) : A165841 (n + 1) = (20 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165841`. -/
 def A165841 (n : ℕ) : ℤ :=
   A165841.P14052452319099915515.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165841.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165841.anchor (n : ℕ) : A165841 (n + 1) = (20 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165841`. -/
+def A165841.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165842.P5032537310093836169
 
@@ -1949,14 +1949,14 @@ noncomputable section
 
 /-- A165842: Totally multiplicative sequence with a(p) = 21.
 
-Offset 1, canonical program `A165842.P5032537310093836169`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165842.P5032537310093836169`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165842.anchor (n : ℕ) : A165842 (n + 1) = (21 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165842`. -/
 def A165842 (n : ℕ) : ℤ :=
   A165842.P5032537310093836169.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165842.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165842.anchor (n : ℕ) : A165842 (n + 1) = (21 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165842`. -/
+def A165842.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165843.P5763867915767332634
 
@@ -1977,14 +1977,14 @@ noncomputable section
 
 /-- A165843: Totally multiplicative sequence with a(p) = 22.
 
-Offset 1, canonical program `A165843.P5763867915767332634`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165843.P5763867915767332634`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165843.anchor (n : ℕ) : A165843 (n + 1) = (22 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165843`. -/
 def A165843 (n : ℕ) : ℤ :=
   A165843.P5763867915767332634.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165843.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165843.anchor (n : ℕ) : A165843 (n + 1) = (22 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165843`. -/
+def A165843.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165844.P2909997289907765342
 
@@ -2005,14 +2005,14 @@ noncomputable section
 
 /-- A165844: Totally multiplicative sequence with a(p) = 23.
 
-Offset 1, canonical program `A165844.P2909997289907765342`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165844.P2909997289907765342`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165844.anchor (n : ℕ) : A165844 (n + 1) = (23 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165844`. -/
 def A165844 (n : ℕ) : ℤ :=
   A165844.P2909997289907765342.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165844.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165844.anchor (n : ℕ) : A165844 (n + 1) = (23 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165844`. -/
+def A165844.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165845.P16982408470161344518
 
@@ -2033,14 +2033,14 @@ noncomputable section
 
 /-- A165845: Totally multiplicative sequence with a(p) = 24.
 
-Offset 1, canonical program `A165845.P16982408470161344518`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165845.P16982408470161344518`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165845.anchor (n : ℕ) : A165845 (n + 1) = (24 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165845`. -/
 def A165845 (n : ℕ) : ℤ :=
   A165845.P16982408470161344518.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165845.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165845.anchor (n : ℕ) : A165845 (n + 1) = (24 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165845`. -/
+def A165845.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165846.P15448378011374713456
 
@@ -2061,14 +2061,14 @@ noncomputable section
 
 /-- A165846: Totally multiplicative sequence with a(p) = 25.
 
-Offset 1, canonical program `A165846.P15448378011374713456`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165846.P15448378011374713456`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165846.anchor (n : ℕ) : A165846 (n + 1) = (25 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165846`. -/
 def A165846 (n : ℕ) : ℤ :=
   A165846.P15448378011374713456.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165846.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165846.anchor (n : ℕ) : A165846 (n + 1) = (25 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165846`. -/
+def A165846.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165847.P4089340418137391067
 
@@ -2089,14 +2089,14 @@ noncomputable section
 
 /-- A165847: Totally multiplicative sequence with a(p) = 26.
 
-Offset 1, canonical program `A165847.P4089340418137391067`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165847.P4089340418137391067`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165847.anchor (n : ℕ) : A165847 (n + 1) = (26 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165847`. -/
 def A165847 (n : ℕ) : ℤ :=
   A165847.P4089340418137391067.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165847.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165847.anchor (n : ℕ) : A165847 (n + 1) = (26 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165847`. -/
+def A165847.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165848.P15695634691562620467
 
@@ -2117,14 +2117,14 @@ noncomputable section
 
 /-- A165848: Totally multiplicative sequence with a(p) = 27.
 
-Offset 1, canonical program `A165848.P15695634691562620467`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165848.P15695634691562620467`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165848.anchor (n : ℕ) : A165848 (n + 1) = (27 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165848`. -/
 def A165848 (n : ℕ) : ℤ :=
   A165848.P15695634691562620467.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165848.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165848.anchor (n : ℕ) : A165848 (n + 1) = (27 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165848`. -/
+def A165848.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165849.P17595593499798088489
 
@@ -2145,14 +2145,14 @@ noncomputable section
 
 /-- A165849: Totally multiplicative sequence with a(p) = 28.
 
-Offset 1, canonical program `A165849.P17595593499798088489`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165849.P17595593499798088489`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165849.anchor (n : ℕ) : A165849 (n + 1) = (28 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165849`. -/
 def A165849 (n : ℕ) : ℤ :=
   A165849.P17595593499798088489.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165849.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165849.anchor (n : ℕ) : A165849 (n + 1) = (28 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165849`. -/
+def A165849.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165850.P3497399414355724484
 
@@ -2173,14 +2173,14 @@ noncomputable section
 
 /-- A165850: Totally multiplicative sequence with a(p) = 29.
 
-Offset 1, canonical program `A165850.P3497399414355724484`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165850.P3497399414355724484`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165850.anchor (n : ℕ) : A165850 (n + 1) = (29 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165850`. -/
 def A165850 (n : ℕ) : ℤ :=
   A165850.P3497399414355724484.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165850.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165850.anchor (n : ℕ) : A165850 (n + 1) = (29 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165850`. -/
+def A165850.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165851.P17796726547911974971
 
@@ -2201,14 +2201,14 @@ noncomputable section
 
 /-- A165851: Totally multiplicative sequence with a(p) = 30.
 
-Offset 1, canonical program `A165851.P17796726547911974971`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165851.P17796726547911974971`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165851.anchor (n : ℕ) : A165851 (n + 1) = (30 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165851`. -/
 def A165851 (n : ℕ) : ℤ :=
   A165851.P17796726547911974971.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165851.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165851.anchor (n : ℕ) : A165851 (n + 1) = (30 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165851`. -/
+def A165851.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165852.P18213510886168504377
 
@@ -2229,14 +2229,14 @@ noncomputable section
 
 /-- A165852: Totally multiplicative sequence with a(p) = 31.
 
-Offset 1, canonical program `A165852.P18213510886168504377`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165852.P18213510886168504377`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165852.anchor (n : ℕ) : A165852 (n + 1) = (31 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165852`. -/
 def A165852 (n : ℕ) : ℤ :=
   A165852.P18213510886168504377.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165852.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165852.anchor (n : ℕ) : A165852 (n + 1) = (31 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165852`. -/
+def A165852.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165853.P10925487056640305467
 
@@ -2257,14 +2257,14 @@ noncomputable section
 
 /-- A165853: Totally multiplicative sequence with a(p) = 32.
 
-Offset 1, canonical program `A165853.P10925487056640305467`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165853.P10925487056640305467`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165853.anchor (n : ℕ) : A165853 (n + 1) = (32 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165853`. -/
 def A165853 (n : ℕ) : ℤ :=
   A165853.P10925487056640305467.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165853.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165853.anchor (n : ℕ) : A165853 (n + 1) = (32 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165853`. -/
+def A165853.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165854.P7914514876152478852
 
@@ -2285,14 +2285,14 @@ noncomputable section
 
 /-- A165854: Totally multiplicative sequence with a(p) = 33.
 
-Offset 1, canonical program `A165854.P7914514876152478852`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165854.P7914514876152478852`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165854.anchor (n : ℕ) : A165854 (n + 1) = (33 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165854`. -/
 def A165854 (n : ℕ) : ℤ :=
   A165854.P7914514876152478852.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165854.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165854.anchor (n : ℕ) : A165854 (n + 1) = (33 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165854`. -/
+def A165854.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165855.P13066396038362190654
 
@@ -2313,14 +2313,14 @@ noncomputable section
 
 /-- A165855: Totally multiplicative sequence with a(p) = 34.
 
-Offset 1, canonical program `A165855.P13066396038362190654`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165855.P13066396038362190654`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165855.anchor (n : ℕ) : A165855 (n + 1) = (34 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165855`. -/
 def A165855 (n : ℕ) : ℤ :=
   A165855.P13066396038362190654.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165855.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165855.anchor (n : ℕ) : A165855 (n + 1) = (34 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165855`. -/
+def A165855.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165856.P5802177516445775874
 
@@ -2341,14 +2341,14 @@ noncomputable section
 
 /-- A165856: Totally multiplicative sequence with a(p) = 35.
 
-Offset 1, canonical program `A165856.P5802177516445775874`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165856.P5802177516445775874`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165856.anchor (n : ℕ) : A165856 (n + 1) = (35 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165856`. -/
 def A165856 (n : ℕ) : ℤ :=
   A165856.P5802177516445775874.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165856.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165856.anchor (n : ℕ) : A165856 (n + 1) = (35 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165856`. -/
+def A165856.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165857.P17164663293495663433
 
@@ -2369,14 +2369,14 @@ noncomputable section
 
 /-- A165857: Totally multiplicative sequence with a(p) = 36.
 
-Offset 1, canonical program `A165857.P17164663293495663433`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165857.P17164663293495663433`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165857.anchor (n : ℕ) : A165857 (n + 1) = (36 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165857`. -/
 def A165857 (n : ℕ) : ℤ :=
   A165857.P17164663293495663433.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165857.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165857.anchor (n : ℕ) : A165857 (n + 1) = (36 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165857`. -/
+def A165857.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165858.P3718234211881732985
 
@@ -2397,14 +2397,14 @@ noncomputable section
 
 /-- A165858: Totally multiplicative sequence with a(p) = 37.
 
-Offset 1, canonical program `A165858.P3718234211881732985`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165858.P3718234211881732985`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165858.anchor (n : ℕ) : A165858 (n + 1) = (37 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165858`. -/
 def A165858 (n : ℕ) : ℤ :=
   A165858.P3718234211881732985.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165858.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165858.anchor (n : ℕ) : A165858 (n + 1) = (37 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165858`. -/
+def A165858.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165859.P13366309492400885190
 
@@ -2425,14 +2425,14 @@ noncomputable section
 
 /-- A165859: Totally multiplicative sequence with a(p) = 38.
 
-Offset 1, canonical program `A165859.P13366309492400885190`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165859.P13366309492400885190`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165859.anchor (n : ℕ) : A165859 (n + 1) = (38 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165859`. -/
 def A165859 (n : ℕ) : ℤ :=
   A165859.P13366309492400885190.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165859.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165859.anchor (n : ℕ) : A165859 (n + 1) = (38 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165859`. -/
+def A165859.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165860.P7953139741850917803
 
@@ -2453,14 +2453,14 @@ noncomputable section
 
 /-- A165860: Totally multiplicative sequence with a(p) = 39.
 
-Offset 1, canonical program `A165860.P7953139741850917803`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165860.P7953139741850917803`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165860.anchor (n : ℕ) : A165860 (n + 1) = (39 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165860`. -/
 def A165860 (n : ℕ) : ℤ :=
   A165860.P7953139741850917803.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165860.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165860.anchor (n : ℕ) : A165860 (n + 1) = (39 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165860`. -/
+def A165860.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165861.P1496784283148483735
 
@@ -2481,14 +2481,14 @@ noncomputable section
 
 /-- A165861: Totally multiplicative sequence with a(p) = 40.
 
-Offset 1, canonical program `A165861.P1496784283148483735`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165861.P1496784283148483735`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165861.anchor (n : ℕ) : A165861 (n + 1) = (40 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165861`. -/
 def A165861 (n : ℕ) : ℤ :=
   A165861.P1496784283148483735.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165861.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165861.anchor (n : ℕ) : A165861 (n + 1) = (40 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165861`. -/
+def A165861.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165862.P4425763062884177657
 
@@ -2509,14 +2509,14 @@ noncomputable section
 
 /-- A165862: Totally multiplicative sequence with a(p) = 41.
 
-Offset 1, canonical program `A165862.P4425763062884177657`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165862.P4425763062884177657`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165862.anchor (n : ℕ) : A165862 (n + 1) = (41 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165862`. -/
 def A165862 (n : ℕ) : ℤ :=
   A165862.P4425763062884177657.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165862.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165862.anchor (n : ℕ) : A165862 (n + 1) = (41 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165862`. -/
+def A165862.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165863.P992363060869858210
 
@@ -2537,14 +2537,14 @@ noncomputable section
 
 /-- A165863: Totally multiplicative sequence with a(p) = 42.
 
-Offset 1, canonical program `A165863.P992363060869858210`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165863.P992363060869858210`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165863.anchor (n : ℕ) : A165863 (n + 1) = (42 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165863`. -/
 def A165863 (n : ℕ) : ℤ :=
   A165863.P992363060869858210.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165863.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165863.anchor (n : ℕ) : A165863 (n + 1) = (42 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165863`. -/
+def A165863.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165864.P18323365507929884974
 
@@ -2565,14 +2565,14 @@ noncomputable section
 
 /-- A165864: Totally multiplicative sequence with a(p) = 43.
 
-Offset 1, canonical program `A165864.P18323365507929884974`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165864.P18323365507929884974`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165864.anchor (n : ℕ) : A165864 (n + 1) = (43 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165864`. -/
 def A165864 (n : ℕ) : ℤ :=
   A165864.P18323365507929884974.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165864.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165864.anchor (n : ℕ) : A165864 (n + 1) = (43 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165864`. -/
+def A165864.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165865.P17000396365909108431
 
@@ -2593,14 +2593,14 @@ noncomputable section
 
 /-- A165865: Totally multiplicative sequence with a(p) = 44.
 
-Offset 1, canonical program `A165865.P17000396365909108431`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165865.P17000396365909108431`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165865.anchor (n : ℕ) : A165865 (n + 1) = (44 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165865`. -/
 def A165865 (n : ℕ) : ℤ :=
   A165865.P17000396365909108431.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165865.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165865.anchor (n : ℕ) : A165865 (n + 1) = (44 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165865`. -/
+def A165865.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165866.P14532051783926075687
 
@@ -2621,14 +2621,14 @@ noncomputable section
 
 /-- A165866: Totally multiplicative sequence with a(p) = 45.
 
-Offset 1, canonical program `A165866.P14532051783926075687`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165866.P14532051783926075687`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165866.anchor (n : ℕ) : A165866 (n + 1) = (45 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165866`. -/
 def A165866 (n : ℕ) : ℤ :=
   A165866.P14532051783926075687.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165866.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165866.anchor (n : ℕ) : A165866 (n + 1) = (45 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165866`. -/
+def A165866.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165867.P18347111077468795038
 
@@ -2649,14 +2649,14 @@ noncomputable section
 
 /-- A165867: Totally multiplicative sequence with a(p) = 46.
 
-Offset 1, canonical program `A165867.P18347111077468795038`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165867.P18347111077468795038`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165867.anchor (n : ℕ) : A165867 (n + 1) = (46 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165867`. -/
 def A165867 (n : ℕ) : ℤ :=
   A165867.P18347111077468795038.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165867.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165867.anchor (n : ℕ) : A165867 (n + 1) = (46 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165867`. -/
+def A165867.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165868.P14978725313786192994
 
@@ -2677,14 +2677,14 @@ noncomputable section
 
 /-- A165868: Totally multiplicative sequence with a(p) = 47.
 
-Offset 1, canonical program `A165868.P14978725313786192994`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165868.P14978725313786192994`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165868.anchor (n : ℕ) : A165868 (n + 1) = (47 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165868`. -/
 def A165868 (n : ℕ) : ℤ :=
   A165868.P14978725313786192994.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165868.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165868.anchor (n : ℕ) : A165868 (n + 1) = (47 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165868`. -/
+def A165868.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165869.P11993690607599438549
 
@@ -2705,14 +2705,14 @@ noncomputable section
 
 /-- A165869: Totally multiplicative sequence with a(p) = 48.
 
-Offset 1, canonical program `A165869.P11993690607599438549`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165869.P11993690607599438549`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165869.anchor (n : ℕ) : A165869 (n + 1) = (48 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165869`. -/
 def A165869 (n : ℕ) : ℤ :=
   A165869.P11993690607599438549.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165869.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165869.anchor (n : ℕ) : A165869 (n + 1) = (48 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165869`. -/
+def A165869.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165870.P12113986638084041405
 
@@ -2733,14 +2733,14 @@ noncomputable section
 
 /-- A165870: Totally multiplicative sequence with a(p) = 49.
 
-Offset 1, canonical program `A165870.P12113986638084041405`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165870.P12113986638084041405`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165870.anchor (n : ℕ) : A165870 (n + 1) = (49 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165870`. -/
 def A165870 (n : ℕ) : ℤ :=
   A165870.P12113986638084041405.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165870.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165870.anchor (n : ℕ) : A165870 (n + 1) = (49 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165870`. -/
+def A165870.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165871.P13269622015636055377
 
@@ -2761,14 +2761,14 @@ noncomputable section
 
 /-- A165871: Totally multiplicative sequence with a(p) = 50.
 
-Offset 1, canonical program `A165871.P13269622015636055377`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 1, canonical program `A165871.P13269622015636055377`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165871.anchor (n : ℕ) : A165871 (n + 1) = (50 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165871`. -/
 def A165871 (n : ℕ) : ℤ :=
   A165871.P13269622015636055377.a (n - 1)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A165871.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A165871.anchor (n : ℕ) : A165871 (n + 1) = (50 : ℤ) ^ ArithmeticFunction.cardFactors (n + 1)` in `Proof.A165.A165871`. -/
+def A165871.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A165872.P161038239831318740
 

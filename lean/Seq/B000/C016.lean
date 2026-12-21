@@ -25122,14 +25122,14 @@ noncomputable section
 
 /-- A090391: a(n) = n*(n^4 + 30*n^3 + 395*n^2 + 2910*n + 11064)/120.
 
-Offset 0, canonical program `A090391.P10981268582647827775`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A090391.P10981268582647827775`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090391.anchor (n : ℕ) : (A090391 n : ℚ) = (n : ℚ) * ((n : ℚ) ^ 4 + 30 * (n : ℚ) ^ 3 + 395 * (n : ℚ) ^ 2 + 2910 * (n : ℚ) + 11064) / 120` in `Proof.A090.A090391`. -/
 def A090391 (n : ℕ) : ℤ :=
   A090391.P10981268582647827775.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A090391.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A090391.anchor (n : ℕ) : (A090391 n : ℚ) = (n : ℚ) * ((n : ℚ) ^ 4 + 30 * (n : ℚ) ^ 3 + 395 * (n : ℚ) ^ 2 + 2910 * (n : ℚ) + 11064) / 120` in `Proof.A090.A090391`. -/
+def A090391.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A090395.P17827224095975243910
 

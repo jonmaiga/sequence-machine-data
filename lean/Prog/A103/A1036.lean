@@ -2706,7 +2706,7 @@ end A103621
 
 The programs for A103623, the canonical program `A103623.P4185738790634728714` is in `Seq.B000.C019`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A103623 has offset 0).
 
-The definition of A103623 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A103623 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A103623.anchor (n : ℕ) : A103623 n = (n : ℤ) ^ 9 + (n : ℤ) ^ 8 + (n : ℤ) ^ 7 + (n : ℤ) ^ 6 + (n : ℤ) ^ 5 + (n : ℤ) ^ 4 + (n : ℤ) ^ 3 + (n : ℤ) ^ 2 + (n : ℤ) + 1` in `Proof.A103.A103623`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A103623.P15956728863186109583

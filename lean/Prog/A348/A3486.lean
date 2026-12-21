@@ -3531,7 +3531,7 @@ end A348642.P12383837592658638007
 
 The programs for A348643, the canonical program `A348643.P12611216607101264373` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A348643 has offset 0).
 
-The definition of A348643 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A348643 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A348643.anchor (n : ℕ) : A348643 n = (16 * (n : ℤ) + 1) * (2592 * (n : ℤ) ^ 2 + 288 * (n : ℤ) + 7)` in `Proof.A348.A348643`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A348643.P12611216607101264373
@@ -3585,7 +3585,7 @@ end A348644
 
 The programs for A348645, the canonical program `A348645.P8845155929259285772` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A348645 has offset 0).
 
-The definition of A348645 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A348645 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A348645.anchor (n : ℕ) : A348645 n = (12 * (n : ℤ) + 1) * (5184 * (n : ℤ) ^ 2 + 540 * (n : ℤ) + 13)` in `Proof.A348.A348645`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A348645.P8845155929259285772
@@ -3612,7 +3612,7 @@ end A348645
 
 The programs for A348646, the canonical program `A348646.P404398735262539910` is in `Seq.B000.C048`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A348646 has offset 0).
 
-The definition of A348646 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A348646 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A348646.anchor (n : ℕ) : A348646 n = (72 * (n : ℤ) + 5) * (1296 * (n : ℤ) ^ 2 + 153 * (n : ℤ) + 4)` in `Proof.A348.A348646`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A348646.P404398735262539910

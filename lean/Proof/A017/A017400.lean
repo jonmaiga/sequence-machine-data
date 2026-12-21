@@ -1,0 +1,11 @@
+import Prog.A017.A0174
+
+/-- A017400: a(n) = (11*n)^12. -/
+theorem A017400.anchor (n : ℕ) :
+    A017400 n = (11 * (n : ℤ)) ^ 12 := by
+  try unfold A017400
+  try unfold A017400.P6007952189285844363.a
+  repeat rw [SequenceMachineLib.memo_apply]
+  repeat rw [Nat.add_sub_cancel]
+  all_goals push_cast
+  all_goals first | ring | (rw [← mul_pow]; norm_num) | (rw [pow_mul']; norm_num)

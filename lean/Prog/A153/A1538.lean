@@ -1601,7 +1601,7 @@ end A153813.P2833982535604233090
 
 The programs for A153814, the canonical program `A153814.P11607196311472420382` is in `Seq.B000.C026`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A153814 has offset 1).
 
-The definition of A153814 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A153814 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A153814.anchor (n : ℕ) : A153814 (n + 1) = 1001 * (n + 1 : ℤ)` in `Proof.A153.A153814`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A153814.P11607196311472420382

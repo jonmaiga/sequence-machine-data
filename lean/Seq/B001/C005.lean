@@ -936,14 +936,14 @@ noncomputable section
 
 /-- A100776: a(n) = 997*n + 1009.
 
-Offset 0, canonical program `A100776.P9194688046961064193`. Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
+Offset 0, canonical program `A100776.P9194688046961064193`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100776.anchor (n : ℕ) : A100776 n = 997 * (n : ℤ) + 1009` in `Proof.A100.A100776`. -/
 def A100776 (n : ℕ) : ℤ :=
   A100776.P9194688046961064193.a n
 
 end
 
-/-- Conjectured: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. -/
-def A100776.provenance : SequenceMachineLib.Provenance := .conjectured
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A100776.anchor (n : ℕ) : A100776 n = 997 * (n : ℤ) + 1009` in `Proof.A100.A100776`. -/
+def A100776.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A100789.P571457685267019163
 

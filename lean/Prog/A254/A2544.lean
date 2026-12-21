@@ -3883,7 +3883,7 @@ end A254463
 
 The programs for A254464, the canonical program `A254464.P2241084014738837999` is in `Seq.B002.C005`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254464 has offset 0).
 
-The definition of A254464 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 119 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A254464 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A254464.anchor (n : ℕ) : A254464 n = 21 * 2 ^ n + 10 * 4 ^ n + 15 * 3 ^ n + 3 * 6 ^ n + 6 * 5 ^ n + 7 ^ n + 28` in `Proof.A254.A254464`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A254464.P2241084014738837999
@@ -4114,7 +4114,7 @@ end A254465
 
 The programs for A254466, the canonical program `A254466.P1393730528840118816` is in `Seq.B003.C004`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A254466 has offset 0).
 
-The definition of A254466 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 119 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A254466 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A254466.anchor (n : ℕ) : A254466 n = 56 * 2 ^ n + 20 * 4 ^ n + 35 * 3 ^ n + 4 * 6 ^ n + 10 * 5 ^ n + 7 ^ n + 84` in `Proof.A254.A254466`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A254466.P1393730528840118816

@@ -5264,7 +5264,7 @@ end A269445
 
 The programs for A269446, the canonical program `A269446.P368293158704612363` is in `Seq.B000.C041`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A269446 has offset 0).
 
-The definition of A269446 is `conjectured`: the Lean definition is a formula that matches the known terms it was checked against, but it is not proven. The canonical program matched 10000 terms. A proof of the Spec of a program (its theorem correct) only shows that the program equals the Lean definition, which is conjectured.
+The definition of A269446 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A269446.anchor (n : ℕ) : A269446 n = (n : ℤ) * ((n : ℤ) ^ 6 + (n : ℤ) ^ 3 + 1) * ((n : ℤ) ^ 6 - (n : ℤ) ^ 3 + 1) * ((n : ℤ) ^ 2 + (n : ℤ) + 1) * ((n : ℤ) ^ 2 - (n : ℤ) + 1) * ((n : ℤ) + 1) + 1` in `Proof.A269.A269446`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A269446.P12644110793676311153

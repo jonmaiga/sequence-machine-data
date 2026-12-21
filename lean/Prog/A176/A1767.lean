@@ -2813,7 +2813,7 @@ end A176711
 
 The programs for A176712, the canonical program `A176712.P16307951482386926317` is in `Seq.B000.C030`. Each `Spec` is the claim that a program equals the definition of its sequence at every index (A176712 has offset 0).
 
-The definition of A176712 is `assumedProven` (OEIS-proven): the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: OEIS-proven.
+The definition of A176712 is `verified`: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A176712.anchor (n : ℕ) : A176712 n = 16 * (n : ℤ) ^ 4 + 256 * (n : ℤ) ^ 3 + 1160 * (n : ℤ) ^ 2 + 1088 * (n : ℤ) + 285` in `Proof.A176.A176712`. A proof of the Spec of a program (its theorem correct) shows that the program equals the Lean definition, so it is as trusted as the definition: verified.
 -/
 
 /-! ## A176712.P16307951482386926317

@@ -26,14 +26,14 @@ noncomputable section
 
 /-- A041623: Denominators of continued fraction convergents to sqrt(330).
 
-Offset 0, canonical program `A041623.P11326523543001833968`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041623.P11326523543001833968`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041623.anchor (n : ℕ) : (A041623 n : ℝ) = (GenContFract.of (√330 : ℝ)).dens n` in `Proof.A041.A041623`. -/
 def A041623 (n : ℕ) : ℤ :=
   A041623.P11326523543001833968.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041623.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041623.anchor (n : ℕ) : (A041623 n : ℝ) = (GenContFract.of (√330 : ℝ)).dens n` in `Proof.A041.A041623`. -/
+def A041623.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041628.P3998473243164256585
 
@@ -54,14 +54,14 @@ noncomputable section
 
 /-- A041628: Numerators of continued fraction convergents to sqrt(333).
 
-Offset 0, canonical program `A041628.P3998473243164256585`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041628.P3998473243164256585`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041628.anchor (n : ℕ) : (A041628 n : ℝ) = (GenContFract.of (√333 : ℝ)).nums n` in `Proof.A041.A041628`. -/
 def A041628 (n : ℕ) : ℤ :=
   A041628.P3998473243164256585.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041628.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041628.anchor (n : ℕ) : (A041628 n : ℝ) = (GenContFract.of (√333 : ℝ)).nums n` in `Proof.A041.A041628`. -/
+def A041628.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041629.P5327938912499404061
 
@@ -82,14 +82,14 @@ noncomputable section
 
 /-- A041629: Denominators of continued fraction convergents to sqrt(333).
 
-Offset 0, canonical program `A041629.P5327938912499404061`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041629.P5327938912499404061`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041629.anchor (n : ℕ) : (A041629 n : ℝ) = (GenContFract.of (√333 : ℝ)).dens n` in `Proof.A041.A041629`. -/
 def A041629 (n : ℕ) : ℤ :=
   A041629.P5327938912499404061.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041629.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041629.anchor (n : ℕ) : (A041629 n : ℝ) = (GenContFract.of (√333 : ℝ)).dens n` in `Proof.A041.A041629`. -/
+def A041629.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041634.P11880326309967011528
 
@@ -110,14 +110,14 @@ noncomputable section
 
 /-- A041634: Numerators of continued fraction convergents to sqrt(336).
 
-Offset 0, canonical program `A041634.P11880326309967011528`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041634.P11880326309967011528`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041634.anchor (n : ℕ) : (A041634 n : ℝ) = (GenContFract.of (√336 : ℝ)).nums n` in `Proof.A041.A041634`. -/
 def A041634 (n : ℕ) : ℤ :=
   A041634.P11880326309967011528.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041634.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041634.anchor (n : ℕ) : (A041634 n : ℝ) = (GenContFract.of (√336 : ℝ)).nums n` in `Proof.A041.A041634`. -/
+def A041634.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041635.P1327258254238999232
 
@@ -138,14 +138,14 @@ noncomputable section
 
 /-- A041635: Denominators of continued fraction convergents to sqrt(336).
 
-Offset 0, canonical program `A041635.P1327258254238999232`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041635.P1327258254238999232`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041635.anchor (n : ℕ) : (A041635 n : ℝ) = (GenContFract.of (√336 : ℝ)).dens n` in `Proof.A041.A041635`. -/
 def A041635 (n : ℕ) : ℤ :=
   A041635.P1327258254238999232.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041635.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041635.anchor (n : ℕ) : (A041635 n : ℝ) = (GenContFract.of (√336 : ℝ)).dens n` in `Proof.A041.A041635`. -/
+def A041635.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041638.P11741024007008962063
 
@@ -166,14 +166,14 @@ noncomputable section
 
 /-- A041638: Numerators of continued fraction convergents to sqrt(338).
 
-Offset 0, canonical program `A041638.P11741024007008962063`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041638.P11741024007008962063`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041638.anchor (n : ℕ) : (A041638 n : ℝ) = (GenContFract.of (√338 : ℝ)).nums n` in `Proof.A041.A041638`. -/
 def A041638 (n : ℕ) : ℤ :=
   A041638.P11741024007008962063.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041638.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041638.anchor (n : ℕ) : (A041638 n : ℝ) = (GenContFract.of (√338 : ℝ)).nums n` in `Proof.A041.A041638`. -/
+def A041638.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041639.P11124083467468992916
 
@@ -194,14 +194,14 @@ noncomputable section
 
 /-- A041639: Denominators of continued fraction convergents to sqrt(338).
 
-Offset 0, canonical program `A041639.P11124083467468992916`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041639.P11124083467468992916`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041639.anchor (n : ℕ) : (A041639 n : ℝ) = (GenContFract.of (√338 : ℝ)).dens n` in `Proof.A041.A041639`. -/
 def A041639 (n : ℕ) : ℤ :=
   A041639.P11124083467468992916.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041639.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041639.anchor (n : ℕ) : (A041639 n : ℝ) = (GenContFract.of (√338 : ℝ)).dens n` in `Proof.A041.A041639`. -/
+def A041639.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041646.P5501391153488725993
 
@@ -222,14 +222,14 @@ noncomputable section
 
 /-- A041646: Numerators of continued fraction convergents to sqrt(342).
 
-Offset 0, canonical program `A041646.P5501391153488725993`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041646.P5501391153488725993`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041646.anchor (n : ℕ) : (A041646 n : ℝ) = (GenContFract.of (√342 : ℝ)).nums n` in `Proof.A041.A041646`. -/
 def A041646 (n : ℕ) : ℤ :=
   A041646.P5501391153488725993.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041646.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041646.anchor (n : ℕ) : (A041646 n : ℝ) = (GenContFract.of (√342 : ℝ)).nums n` in `Proof.A041.A041646`. -/
+def A041646.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041647.P1136085924018804956
 
@@ -250,14 +250,14 @@ noncomputable section
 
 /-- A041647: Denominators of continued fraction convergents to sqrt(342).
 
-Offset 0, canonical program `A041647.P1136085924018804956`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041647.P1136085924018804956`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041647.anchor (n : ℕ) : (A041647 n : ℝ) = (GenContFract.of (√342 : ℝ)).dens n` in `Proof.A041.A041647`. -/
 def A041647 (n : ℕ) : ℤ :=
   A041647.P1136085924018804956.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041647.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041647.anchor (n : ℕ) : (A041647 n : ℝ) = (GenContFract.of (√342 : ℝ)).dens n` in `Proof.A041.A041647`. -/
+def A041647.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041654.P12167870649423292803
 
@@ -278,14 +278,14 @@ noncomputable section
 
 /-- A041654: Numerators of continued fraction convergents to sqrt(346).
 
-Offset 0, canonical program `A041654.P12167870649423292803`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041654.P12167870649423292803`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041654.anchor (n : ℕ) : (A041654 n : ℝ) = (GenContFract.of (√346 : ℝ)).nums n` in `Proof.A041.A041654`. -/
 def A041654 (n : ℕ) : ℤ :=
   A041654.P12167870649423292803.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041654.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041654.anchor (n : ℕ) : (A041654 n : ℝ) = (GenContFract.of (√346 : ℝ)).nums n` in `Proof.A041.A041654`. -/
+def A041654.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041655.P2193195156318384531
 
@@ -306,14 +306,14 @@ noncomputable section
 
 /-- A041655: Denominators of continued fraction convergents to sqrt(346).
 
-Offset 0, canonical program `A041655.P2193195156318384531`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041655.P2193195156318384531`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041655.anchor (n : ℕ) : (A041655 n : ℝ) = (GenContFract.of (√346 : ℝ)).dens n` in `Proof.A041.A041655`. -/
 def A041655 (n : ℕ) : ℤ :=
   (A041655.P2193195156318384531.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041655.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041655.anchor (n : ℕ) : (A041655 n : ℝ) = (GenContFract.of (√346 : ℝ)).dens n` in `Proof.A041.A041655`. -/
+def A041655.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041662.P7445260050026868189
 
@@ -334,14 +334,14 @@ noncomputable section
 
 /-- A041662: Numerators of continued fraction convergents to sqrt(350).
 
-Offset 0, canonical program `A041662.P7445260050026868189`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041662.P7445260050026868189`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041662.anchor (n : ℕ) : (A041662 n : ℝ) = (GenContFract.of (√350 : ℝ)).nums n` in `Proof.A041.A041662`. -/
 def A041662 (n : ℕ) : ℤ :=
   A041662.P7445260050026868189.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041662.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041662.anchor (n : ℕ) : (A041662 n : ℝ) = (GenContFract.of (√350 : ℝ)).nums n` in `Proof.A041.A041662`. -/
+def A041662.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041663.P8873050077080342138
 
@@ -362,14 +362,14 @@ noncomputable section
 
 /-- A041663: Denominators of continued fraction convergents to sqrt(350).
 
-Offset 0, canonical program `A041663.P8873050077080342138`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041663.P8873050077080342138`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041663.anchor (n : ℕ) : (A041663 n : ℝ) = (GenContFract.of (√350 : ℝ)).dens n` in `Proof.A041.A041663`. -/
 def A041663 (n : ℕ) : ℤ :=
   A041663.P8873050077080342138.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041663.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041663.anchor (n : ℕ) : (A041663 n : ℝ) = (GenContFract.of (√350 : ℝ)).dens n` in `Proof.A041.A041663`. -/
+def A041663.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041680.P13947041720646831692
 
@@ -390,14 +390,14 @@ noncomputable section
 
 /-- A041680: Numerators of continued fraction convergents to sqrt(359).
 
-Offset 0, canonical program `A041680.P13947041720646831692`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041680.P13947041720646831692`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041680.anchor (n : ℕ) : (A041680 n : ℝ) = (GenContFract.of (√359 : ℝ)).nums n` in `Proof.A041.A041680`. -/
 def A041680 (n : ℕ) : ℤ :=
   A041680.P13947041720646831692.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041680.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041680.anchor (n : ℕ) : (A041680 n : ℝ) = (GenContFract.of (√359 : ℝ)).nums n` in `Proof.A041.A041680`. -/
+def A041680.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041681.P9889885328168235789
 
@@ -418,14 +418,14 @@ noncomputable section
 
 /-- A041681: Denominators of continued fraction convergents to sqrt(359).
 
-Offset 0, canonical program `A041681.P9889885328168235789`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041681.P9889885328168235789`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041681.anchor (n : ℕ) : (A041681 n : ℝ) = (GenContFract.of (√359 : ℝ)).dens n` in `Proof.A041.A041681`. -/
 def A041681 (n : ℕ) : ℤ :=
   A041681.P9889885328168235789.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041681.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041681.anchor (n : ℕ) : (A041681 n : ℝ) = (GenContFract.of (√359 : ℝ)).dens n` in `Proof.A041.A041681`. -/
+def A041681.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041682.P14367405580450472513
 
@@ -446,14 +446,14 @@ noncomputable section
 
 /-- A041682: Numerators of continued fraction convergents to sqrt(360).
 
-Offset 0, canonical program `A041682.P14367405580450472513`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041682.P14367405580450472513`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041682.anchor (n : ℕ) : (A041682 n : ℝ) = (GenContFract.of (√360 : ℝ)).nums n` in `Proof.A041.A041682`. -/
 def A041682 (n : ℕ) : ℤ :=
   A041682.P14367405580450472513.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041682.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041682.anchor (n : ℕ) : (A041682 n : ℝ) = (GenContFract.of (√360 : ℝ)).nums n` in `Proof.A041.A041682`. -/
+def A041682.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041683.P3389279564901532009
 
@@ -474,14 +474,14 @@ noncomputable section
 
 /-- A041683: Denominators of continued fraction convergents to sqrt(360).
 
-Offset 0, canonical program `A041683.P3389279564901532009`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041683.P3389279564901532009`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041683.anchor (n : ℕ) : (A041683 n : ℝ) = (GenContFract.of (√360 : ℝ)).dens n` in `Proof.A041.A041683`. -/
 def A041683 (n : ℕ) : ℤ :=
   A041683.P3389279564901532009.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041683.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041683.anchor (n : ℕ) : (A041683 n : ℝ) = (GenContFract.of (√360 : ℝ)).dens n` in `Proof.A041.A041683`. -/
+def A041683.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041684.P8616613432455966794
 
@@ -502,14 +502,14 @@ noncomputable section
 
 /-- A041684: Numerators of continued fraction convergents to sqrt(362).
 
-Offset 0, canonical program `A041684.P8616613432455966794`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041684.P8616613432455966794`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041684.anchor (n : ℕ) : (A041684 n : ℝ) = (GenContFract.of (√362 : ℝ)).nums n` in `Proof.A041.A041684`. -/
 def A041684 (n : ℕ) : ℤ :=
   (A041684.P8616613432455966794.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041684.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041684.anchor (n : ℕ) : (A041684 n : ℝ) = (GenContFract.of (√362 : ℝ)).nums n` in `Proof.A041.A041684`. -/
+def A041684.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041685.P4120830428958114991
 
@@ -530,14 +530,14 @@ noncomputable section
 
 /-- A041685: Denominators of continued fraction convergents to sqrt(362).
 
-Offset 0, canonical program `A041685.P4120830428958114991`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041685.P4120830428958114991`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041685.anchor (n : ℕ) : (A041685 n : ℝ) = (GenContFract.of (√362 : ℝ)).dens n` in `Proof.A041.A041685`. -/
 def A041685 (n : ℕ) : ℤ :=
   (A041685.P4120830428958114991.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041685.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041685.anchor (n : ℕ) : (A041685 n : ℝ) = (GenContFract.of (√362 : ℝ)).dens n` in `Proof.A041.A041685`. -/
+def A041685.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041686.P813679148495391133
 
@@ -558,14 +558,14 @@ noncomputable section
 
 /-- A041686: Numerators of continued fraction convergents to sqrt(363).
 
-Offset 0, canonical program `A041686.P813679148495391133`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041686.P813679148495391133`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041686.anchor (n : ℕ) : (A041686 n : ℝ) = (GenContFract.of (√363 : ℝ)).nums n` in `Proof.A041.A041686`. -/
 def A041686 (n : ℕ) : ℤ :=
   A041686.P813679148495391133.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041686.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041686.anchor (n : ℕ) : (A041686 n : ℝ) = (GenContFract.of (√363 : ℝ)).nums n` in `Proof.A041.A041686`. -/
+def A041686.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041687.P11625752119165497738
 
@@ -586,14 +586,14 @@ noncomputable section
 
 /-- A041687: Denominators of continued fraction convergents to sqrt(363).
 
-Offset 0, canonical program `A041687.P11625752119165497738`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041687.P11625752119165497738`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041687.anchor (n : ℕ) : (A041687 n : ℝ) = (GenContFract.of (√363 : ℝ)).dens n` in `Proof.A041.A041687`. -/
 def A041687 (n : ℕ) : ℤ :=
   A041687.P11625752119165497738.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041687.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041687.anchor (n : ℕ) : (A041687 n : ℝ) = (GenContFract.of (√363 : ℝ)).dens n` in `Proof.A041.A041687`. -/
+def A041687.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041700.P13111965642654701074
 
@@ -614,14 +614,14 @@ noncomputable section
 
 /-- A041700: Numerators of continued fraction convergents to sqrt(370).
 
-Offset 0, canonical program `A041700.P13111965642654701074`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041700.P13111965642654701074`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041700.anchor (n : ℕ) : (A041700 n : ℝ) = (GenContFract.of (√370 : ℝ)).nums n` in `Proof.A041.A041700`. -/
 def A041700 (n : ℕ) : ℤ :=
   A041700.P13111965642654701074.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041700.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041700.anchor (n : ℕ) : (A041700 n : ℝ) = (GenContFract.of (√370 : ℝ)).nums n` in `Proof.A041.A041700`. -/
+def A041700.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041701.P1211676943168233002
 
@@ -642,14 +642,14 @@ noncomputable section
 
 /-- A041701: Denominators of continued fraction convergents to sqrt(370).
 
-Offset 0, canonical program `A041701.P1211676943168233002`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041701.P1211676943168233002`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041701.anchor (n : ℕ) : (A041701 n : ℝ) = (GenContFract.of (√370 : ℝ)).dens n` in `Proof.A041.A041701`. -/
 def A041701 (n : ℕ) : ℤ :=
   A041701.P1211676943168233002.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041701.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041701.anchor (n : ℕ) : (A041701 n : ℝ) = (GenContFract.of (√370 : ℝ)).dens n` in `Proof.A041.A041701`. -/
+def A041701.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041714.P5150963129368203711
 
@@ -670,14 +670,14 @@ noncomputable section
 
 /-- A041714: Numerators of continued fraction convergents to sqrt(377).
 
-Offset 0, canonical program `A041714.P5150963129368203711`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041714.P5150963129368203711`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041714.anchor (n : ℕ) : (A041714 n : ℝ) = (GenContFract.of (√377 : ℝ)).nums n` in `Proof.A041.A041714`. -/
 def A041714 (n : ℕ) : ℤ :=
   A041714.P5150963129368203711.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041714.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041714.anchor (n : ℕ) : (A041714 n : ℝ) = (GenContFract.of (√377 : ℝ)).nums n` in `Proof.A041.A041714`. -/
+def A041714.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041715.P2109239790072980583
 
@@ -698,14 +698,14 @@ noncomputable section
 
 /-- A041715: Denominators of continued fraction convergents to sqrt(377).
 
-Offset 0, canonical program `A041715.P2109239790072980583`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041715.P2109239790072980583`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041715.anchor (n : ℕ) : (A041715 n : ℝ) = (GenContFract.of (√377 : ℝ)).dens n` in `Proof.A041.A041715`. -/
 def A041715 (n : ℕ) : ℤ :=
   A041715.P2109239790072980583.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041715.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041715.anchor (n : ℕ) : (A041715 n : ℝ) = (GenContFract.of (√377 : ℝ)).dens n` in `Proof.A041.A041715`. -/
+def A041715.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041720.P18147023330869356402
 
@@ -726,14 +726,14 @@ noncomputable section
 
 /-- A041720: Numerators of continued fraction convergents to sqrt(380).
 
-Offset 0, canonical program `A041720.P18147023330869356402`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041720.P18147023330869356402`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041720.anchor (n : ℕ) : (A041720 n : ℝ) = (GenContFract.of (√380 : ℝ)).nums n` in `Proof.A041.A041720`. -/
 def A041720 (n : ℕ) : ℤ :=
   A041720.P18147023330869356402.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041720.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041720.anchor (n : ℕ) : (A041720 n : ℝ) = (GenContFract.of (√380 : ℝ)).nums n` in `Proof.A041.A041720`. -/
+def A041720.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041721.P5451394667738300407
 
@@ -754,14 +754,14 @@ noncomputable section
 
 /-- A041721: Denominators of continued fraction convergents to sqrt(380).
 
-Offset 0, canonical program `A041721.P5451394667738300407`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041721.P5451394667738300407`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041721.anchor (n : ℕ) : (A041721 n : ℝ) = (GenContFract.of (√380 : ℝ)).dens n` in `Proof.A041.A041721`. -/
 def A041721 (n : ℕ) : ℤ :=
   A041721.P5451394667738300407.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041721.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041721.anchor (n : ℕ) : (A041721 n : ℝ) = (GenContFract.of (√380 : ℝ)).dens n` in `Proof.A041.A041721`. -/
+def A041721.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041740.P5937007704467161710
 
@@ -782,14 +782,14 @@ noncomputable section
 
 /-- A041740: Numerators of continued fraction convergents to sqrt(390).
 
-Offset 0, canonical program `A041740.P5937007704467161710`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041740.P5937007704467161710`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041740.anchor (n : ℕ) : (A041740 n : ℝ) = (GenContFract.of (√390 : ℝ)).nums n` in `Proof.A041.A041740`. -/
 def A041740 (n : ℕ) : ℤ :=
   A041740.P5937007704467161710.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041740.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041740.anchor (n : ℕ) : (A041740 n : ℝ) = (GenContFract.of (√390 : ℝ)).nums n` in `Proof.A041.A041740`. -/
+def A041740.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041741.P733172070155889672
 
@@ -810,14 +810,14 @@ noncomputable section
 
 /-- A041741: Denominators of continued fraction convergents to sqrt(390).
 
-Offset 0, canonical program `A041741.P733172070155889672`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041741.P733172070155889672`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041741.anchor (n : ℕ) : (A041741 n : ℝ) = (GenContFract.of (√390 : ℝ)).dens n` in `Proof.A041.A041741`. -/
 def A041741 (n : ℕ) : ℤ :=
   A041741.P733172070155889672.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041741.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041741.anchor (n : ℕ) : (A041741 n : ℝ) = (GenContFract.of (√390 : ℝ)).dens n` in `Proof.A041.A041741`. -/
+def A041741.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041744.P1726871745005237483
 
@@ -838,14 +838,14 @@ noncomputable section
 
 /-- A041744: Numerators of continued fraction convergents to sqrt(392).
 
-Offset 0, canonical program `A041744.P1726871745005237483`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041744.P1726871745005237483`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041744.anchor (n : ℕ) : (A041744 n : ℝ) = (GenContFract.of (√392 : ℝ)).nums n` in `Proof.A041.A041744`. -/
 def A041744 (n : ℕ) : ℤ :=
   A041744.P1726871745005237483.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041744.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041744.anchor (n : ℕ) : (A041744 n : ℝ) = (GenContFract.of (√392 : ℝ)).nums n` in `Proof.A041.A041744`. -/
+def A041744.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041745.P8095770582301270811
 
@@ -866,14 +866,14 @@ noncomputable section
 
 /-- A041745: Denominators of continued fraction convergents to sqrt(392).
 
-Offset 0, canonical program `A041745.P8095770582301270811`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041745.P8095770582301270811`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041745.anchor (n : ℕ) : (A041745 n : ℝ) = (GenContFract.of (√392 : ℝ)).dens n` in `Proof.A041.A041745`. -/
 def A041745 (n : ℕ) : ℤ :=
   A041745.P8095770582301270811.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041745.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041745.anchor (n : ℕ) : (A041745 n : ℝ) = (GenContFract.of (√392 : ℝ)).dens n` in `Proof.A041.A041745`. -/
+def A041745.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041750.P8729734622435725289
 
@@ -894,14 +894,14 @@ noncomputable section
 
 /-- A041750: Numerators of continued fraction convergents to sqrt(395).
 
-Offset 0, canonical program `A041750.P8729734622435725289`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041750.P8729734622435725289`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041750.anchor (n : ℕ) : (A041750 n : ℝ) = (GenContFract.of (√395 : ℝ)).nums n` in `Proof.A041.A041750`. -/
 def A041750 (n : ℕ) : ℤ :=
   A041750.P8729734622435725289.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041750.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041750.anchor (n : ℕ) : (A041750 n : ℝ) = (GenContFract.of (√395 : ℝ)).nums n` in `Proof.A041.A041750`. -/
+def A041750.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041751.P9952718022264882825
 
@@ -922,14 +922,14 @@ noncomputable section
 
 /-- A041751: Denominators of continued fraction convergents to sqrt(395).
 
-Offset 0, canonical program `A041751.P9952718022264882825`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041751.P9952718022264882825`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041751.anchor (n : ℕ) : (A041751 n : ℝ) = (GenContFract.of (√395 : ℝ)).dens n` in `Proof.A041.A041751`. -/
 def A041751 (n : ℕ) : ℤ :=
   A041751.P9952718022264882825.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041751.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041751.anchor (n : ℕ) : (A041751 n : ℝ) = (GenContFract.of (√395 : ℝ)).dens n` in `Proof.A041.A041751`. -/
+def A041751.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041752.P5424055332603757193
 
@@ -950,14 +950,14 @@ noncomputable section
 
 /-- A041752: Numerators of continued fraction convergents to sqrt(396).
 
-Offset 0, canonical program `A041752.P5424055332603757193`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041752.P5424055332603757193`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041752.anchor (n : ℕ) : (A041752 n : ℝ) = (GenContFract.of (√396 : ℝ)).nums n` in `Proof.A041.A041752`. -/
 def A041752 (n : ℕ) : ℤ :=
   A041752.P5424055332603757193.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041752.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041752.anchor (n : ℕ) : (A041752 n : ℝ) = (GenContFract.of (√396 : ℝ)).nums n` in `Proof.A041.A041752`. -/
+def A041752.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041753.P18000301483082077795
 
@@ -978,14 +978,14 @@ noncomputable section
 
 /-- A041753: Denominators of continued fraction convergents to sqrt(396).
 
-Offset 0, canonical program `A041753.P18000301483082077795`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041753.P18000301483082077795`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041753.anchor (n : ℕ) : (A041753 n : ℝ) = (GenContFract.of (√396 : ℝ)).dens n` in `Proof.A041.A041753`. -/
 def A041753 (n : ℕ) : ℤ :=
   A041753.P18000301483082077795.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041753.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041753.anchor (n : ℕ) : (A041753 n : ℝ) = (GenContFract.of (√396 : ℝ)).dens n` in `Proof.A041.A041753`. -/
+def A041753.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041756.P13421003879157394400
 
@@ -1006,14 +1006,14 @@ noncomputable section
 
 /-- A041756: Numerators of continued fraction convergents to sqrt(398).
 
-Offset 0, canonical program `A041756.P13421003879157394400`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041756.P13421003879157394400`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041756.anchor (n : ℕ) : (A041756 n : ℝ) = (GenContFract.of (√398 : ℝ)).nums n` in `Proof.A041.A041756`. -/
 def A041756 (n : ℕ) : ℤ :=
   A041756.P13421003879157394400.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041756.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041756.anchor (n : ℕ) : (A041756 n : ℝ) = (GenContFract.of (√398 : ℝ)).nums n` in `Proof.A041.A041756`. -/
+def A041756.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041757.P8496135143964789705
 
@@ -1034,14 +1034,14 @@ noncomputable section
 
 /-- A041757: Denominators of continued fraction convergents to sqrt(398).
 
-Offset 0, canonical program `A041757.P8496135143964789705`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041757.P8496135143964789705`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041757.anchor (n : ℕ) : (A041757 n : ℝ) = (GenContFract.of (√398 : ℝ)).dens n` in `Proof.A041.A041757`. -/
 def A041757 (n : ℕ) : ℤ :=
   A041757.P8496135143964789705.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041757.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041757.anchor (n : ℕ) : (A041757 n : ℝ) = (GenContFract.of (√398 : ℝ)).dens n` in `Proof.A041.A041757`. -/
+def A041757.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041758.P6520470593257485859
 
@@ -1062,14 +1062,14 @@ noncomputable section
 
 /-- A041758: Numerators of continued fraction convergents to sqrt(399).
 
-Offset 0, canonical program `A041758.P6520470593257485859`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041758.P6520470593257485859`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041758.anchor (n : ℕ) : (A041758 n : ℝ) = (GenContFract.of (√399 : ℝ)).nums n` in `Proof.A041.A041758`. -/
 def A041758 (n : ℕ) : ℤ :=
   A041758.P6520470593257485859.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041758.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041758.anchor (n : ℕ) : (A041758 n : ℝ) = (GenContFract.of (√399 : ℝ)).nums n` in `Proof.A041.A041758`. -/
+def A041758.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041759.P13973142953696513817
 
@@ -1090,14 +1090,14 @@ noncomputable section
 
 /-- A041759: Denominators of continued fraction convergents to sqrt(399).
 
-Offset 0, canonical program `A041759.P13973142953696513817`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041759.P13973142953696513817`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041759.anchor (n : ℕ) : (A041759 n : ℝ) = (GenContFract.of (√399 : ℝ)).dens n` in `Proof.A041.A041759`. -/
 def A041759 (n : ℕ) : ℤ :=
   A041759.P13973142953696513817.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041759.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041759.anchor (n : ℕ) : (A041759 n : ℝ) = (GenContFract.of (√399 : ℝ)).dens n` in `Proof.A041.A041759`. -/
+def A041759.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041760.P10081993796438772787
 
@@ -1118,14 +1118,14 @@ noncomputable section
 
 /-- A041760: Numerators of continued fraction convergents to sqrt(401).
 
-Offset 0, canonical program `A041760.P10081993796438772787`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041760.P10081993796438772787`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041760.anchor (n : ℕ) : (A041760 n : ℝ) = (GenContFract.of (√401 : ℝ)).nums n` in `Proof.A041.A041760`. -/
 def A041760 (n : ℕ) : ℤ :=
   (A041760.P10081993796438772787.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041760.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041760.anchor (n : ℕ) : (A041760 n : ℝ) = (GenContFract.of (√401 : ℝ)).nums n` in `Proof.A041.A041760`. -/
+def A041760.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041761.P2704753493485171128
 
@@ -1146,14 +1146,14 @@ noncomputable section
 
 /-- A041761: Denominators of continued fraction convergents to sqrt(401).
 
-Offset 0, canonical program `A041761.P2704753493485171128`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041761.P2704753493485171128`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041761.anchor (n : ℕ) : (A041761 n : ℝ) = (GenContFract.of (√401 : ℝ)).dens n` in `Proof.A041.A041761`. -/
 def A041761 (n : ℕ) : ℤ :=
   (A041761.P2704753493485171128.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041761.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041761.anchor (n : ℕ) : (A041761 n : ℝ) = (GenContFract.of (√401 : ℝ)).dens n` in `Proof.A041.A041761`. -/
+def A041761.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041762.P1579839990281043387
 
@@ -1174,14 +1174,14 @@ noncomputable section
 
 /-- A041762: Numerators of continued fraction convergents to sqrt(402).
 
-Offset 0, canonical program `A041762.P1579839990281043387`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041762.P1579839990281043387`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041762.anchor (n : ℕ) : (A041762 n : ℝ) = (GenContFract.of (√402 : ℝ)).nums n` in `Proof.A041.A041762`. -/
 def A041762 (n : ℕ) : ℤ :=
   A041762.P1579839990281043387.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041762.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041762.anchor (n : ℕ) : (A041762 n : ℝ) = (GenContFract.of (√402 : ℝ)).nums n` in `Proof.A041.A041762`. -/
+def A041762.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041763.P6569667093058558935
 
@@ -1202,14 +1202,14 @@ noncomputable section
 
 /-- A041763: Denominators of continued fraction convergents to sqrt(402).
 
-Offset 0, canonical program `A041763.P6569667093058558935`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041763.P6569667093058558935`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041763.anchor (n : ℕ) : (A041763 n : ℝ) = (GenContFract.of (√402 : ℝ)).dens n` in `Proof.A041.A041763`. -/
 def A041763 (n : ℕ) : ℤ :=
   A041763.P6569667093058558935.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041763.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041763.anchor (n : ℕ) : (A041763 n : ℝ) = (GenContFract.of (√402 : ℝ)).dens n` in `Proof.A041.A041763`. -/
+def A041763.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041766.P372743369948265736
 
@@ -1230,14 +1230,14 @@ noncomputable section
 
 /-- A041766: Numerators of continued fraction convergents to sqrt(404).
 
-Offset 0, canonical program `A041766.P372743369948265736`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041766.P372743369948265736`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041766.anchor (n : ℕ) : (A041766 n : ℝ) = (GenContFract.of (√404 : ℝ)).nums n` in `Proof.A041.A041766`. -/
 def A041766 (n : ℕ) : ℤ :=
   A041766.P372743369948265736.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041766.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041766.anchor (n : ℕ) : (A041766 n : ℝ) = (GenContFract.of (√404 : ℝ)).nums n` in `Proof.A041.A041766`. -/
+def A041766.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041767.P621879621765744494
 
@@ -1258,14 +1258,14 @@ noncomputable section
 
 /-- A041767: Denominators of continued fraction convergents to sqrt(404).
 
-Offset 0, canonical program `A041767.P621879621765744494`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041767.P621879621765744494`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041767.anchor (n : ℕ) : (A041767 n : ℝ) = (GenContFract.of (√404 : ℝ)).dens n` in `Proof.A041.A041767`. -/
 def A041767 (n : ℕ) : ℤ :=
   A041767.P621879621765744494.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041767.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041767.anchor (n : ℕ) : (A041767 n : ℝ) = (GenContFract.of (√404 : ℝ)).dens n` in `Proof.A041.A041767`. -/
+def A041767.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041768.P18167418861047251259
 
@@ -1286,14 +1286,14 @@ noncomputable section
 
 /-- A041768: Numerators of continued fraction convergents to sqrt(405).
 
-Offset 0, canonical program `A041768.P18167418861047251259`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041768.P18167418861047251259`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041768.anchor (n : ℕ) : (A041768 n : ℝ) = (GenContFract.of (√405 : ℝ)).nums n` in `Proof.A041.A041768`. -/
 def A041768 (n : ℕ) : ℤ :=
   A041768.P18167418861047251259.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041768.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041768.anchor (n : ℕ) : (A041768 n : ℝ) = (GenContFract.of (√405 : ℝ)).nums n` in `Proof.A041.A041768`. -/
+def A041768.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041769.P15656769083951670709
 
@@ -1314,14 +1314,14 @@ noncomputable section
 
 /-- A041769: Denominators of continued fraction convergents to sqrt(405).
 
-Offset 0, canonical program `A041769.P15656769083951670709`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041769.P15656769083951670709`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041769.anchor (n : ℕ) : (A041769 n : ℝ) = (GenContFract.of (√405 : ℝ)).dens n` in `Proof.A041.A041769`. -/
 def A041769 (n : ℕ) : ℤ :=
   A041769.P15656769083951670709.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041769.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041769.anchor (n : ℕ) : (A041769 n : ℝ) = (GenContFract.of (√405 : ℝ)).dens n` in `Proof.A041.A041769`. -/
+def A041769.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041774.P16804709827615771983
 
@@ -1342,14 +1342,14 @@ noncomputable section
 
 /-- A041774: Numerators of continued fraction convergents to sqrt(408).
 
-Offset 0, canonical program `A041774.P16804709827615771983`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041774.P16804709827615771983`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041774.anchor (n : ℕ) : (A041774 n : ℝ) = (GenContFract.of (√408 : ℝ)).nums n` in `Proof.A041.A041774`. -/
 def A041774 (n : ℕ) : ℤ :=
   A041774.P16804709827615771983.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041774.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041774.anchor (n : ℕ) : (A041774 n : ℝ) = (GenContFract.of (√408 : ℝ)).nums n` in `Proof.A041.A041774`. -/
+def A041774.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041775.P4817636826116110842
 
@@ -1370,14 +1370,14 @@ noncomputable section
 
 /-- A041775: Denominators of continued fraction convergents to sqrt(408).
 
-Offset 0, canonical program `A041775.P4817636826116110842`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041775.P4817636826116110842`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041775.anchor (n : ℕ) : (A041775 n : ℝ) = (GenContFract.of (√408 : ℝ)).dens n` in `Proof.A041.A041775`. -/
 def A041775 (n : ℕ) : ℤ :=
   A041775.P4817636826116110842.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041775.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041775.anchor (n : ℕ) : (A041775 n : ℝ) = (GenContFract.of (√408 : ℝ)).dens n` in `Proof.A041.A041775`. -/
+def A041775.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041778.P16565605575047049421
 
@@ -1398,14 +1398,14 @@ noncomputable section
 
 /-- A041778: Numerators of continued fraction convergents to sqrt(410).
 
-Offset 0, canonical program `A041778.P16565605575047049421`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041778.P16565605575047049421`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041778.anchor (n : ℕ) : (A041778 n : ℝ) = (GenContFract.of (√410 : ℝ)).nums n` in `Proof.A041.A041778`. -/
 def A041778 (n : ℕ) : ℤ :=
   A041778.P16565605575047049421.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041778.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041778.anchor (n : ℕ) : (A041778 n : ℝ) = (GenContFract.of (√410 : ℝ)).nums n` in `Proof.A041.A041778`. -/
+def A041778.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041779.P16402720629806633835
 
@@ -1426,14 +1426,14 @@ noncomputable section
 
 /-- A041779: Denominators of continued fraction convergents to sqrt(410).
 
-Offset 0, canonical program `A041779.P16402720629806633835`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041779.P16402720629806633835`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041779.anchor (n : ℕ) : (A041779 n : ℝ) = (GenContFract.of (√410 : ℝ)).dens n` in `Proof.A041.A041779`. -/
 def A041779 (n : ℕ) : ℤ :=
   A041779.P16402720629806633835.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041779.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041779.anchor (n : ℕ) : (A041779 n : ℝ) = (GenContFract.of (√410 : ℝ)).dens n` in `Proof.A041.A041779`. -/
+def A041779.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041798.P8913951993852587280
 
@@ -1454,14 +1454,14 @@ noncomputable section
 
 /-- A041798: Numerators of continued fraction convergents to sqrt(420).
 
-Offset 0, canonical program `A041798.P8913951993852587280`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041798.P8913951993852587280`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041798.anchor (n : ℕ) : (A041798 n : ℝ) = (GenContFract.of (√420 : ℝ)).nums n` in `Proof.A041.A041798`. -/
 def A041798 (n : ℕ) : ℤ :=
   A041798.P8913951993852587280.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041798.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041798.anchor (n : ℕ) : (A041798 n : ℝ) = (GenContFract.of (√420 : ℝ)).nums n` in `Proof.A041.A041798`. -/
+def A041798.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041799.P597886608994119478
 
@@ -1482,14 +1482,14 @@ noncomputable section
 
 /-- A041799: Denominators of continued fraction convergents to sqrt(420).
 
-Offset 0, canonical program `A041799.P597886608994119478`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041799.P597886608994119478`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041799.anchor (n : ℕ) : (A041799 n : ℝ) = (GenContFract.of (√420 : ℝ)).dens n` in `Proof.A041.A041799`. -/
 def A041799 (n : ℕ) : ℤ :=
   A041799.P597886608994119478.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041799.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041799.anchor (n : ℕ) : (A041799 n : ℝ) = (GenContFract.of (√420 : ℝ)).dens n` in `Proof.A041.A041799`. -/
+def A041799.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041808.P918347562871653441
 
@@ -1510,14 +1510,14 @@ noncomputable section
 
 /-- A041808: Numerators of continued fraction convergents to sqrt(425).
 
-Offset 0, canonical program `A041808.P918347562871653441`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041808.P918347562871653441`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041808.anchor (n : ℕ) : (A041808 n : ℝ) = (GenContFract.of (√425 : ℝ)).nums n` in `Proof.A041.A041808`. -/
 def A041808 (n : ℕ) : ℤ :=
   A041808.P918347562871653441.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041808.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041808.anchor (n : ℕ) : (A041808 n : ℝ) = (GenContFract.of (√425 : ℝ)).nums n` in `Proof.A041.A041808`. -/
+def A041808.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041809.P8043990229319318962
 
@@ -1538,14 +1538,14 @@ noncomputable section
 
 /-- A041809: Denominators of continued fraction convergents to sqrt(425).
 
-Offset 0, canonical program `A041809.P8043990229319318962`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041809.P8043990229319318962`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041809.anchor (n : ℕ) : (A041809 n : ℝ) = (GenContFract.of (√425 : ℝ)).dens n` in `Proof.A041.A041809`. -/
 def A041809 (n : ℕ) : ℤ :=
   A041809.P8043990229319318962.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041809.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041809.anchor (n : ℕ) : (A041809 n : ℝ) = (GenContFract.of (√425 : ℝ)).dens n` in `Proof.A041.A041809`. -/
+def A041809.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041812.P2682517950211701610
 
@@ -1566,14 +1566,14 @@ noncomputable section
 
 /-- A041812: Numerators of continued fraction convergents to sqrt(427).
 
-Offset 0, canonical program `A041812.P2682517950211701610`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041812.P2682517950211701610`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041812.anchor (n : ℕ) : (A041812 n : ℝ) = (GenContFract.of (√427 : ℝ)).nums n` in `Proof.A041.A041812`. -/
 def A041812 (n : ℕ) : ℤ :=
   A041812.P2682517950211701610.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041812.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041812.anchor (n : ℕ) : (A041812 n : ℝ) = (GenContFract.of (√427 : ℝ)).nums n` in `Proof.A041.A041812`. -/
+def A041812.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041813.P14285426618148577988
 
@@ -1594,14 +1594,14 @@ noncomputable section
 
 /-- A041813: Denominators of continued fraction convergents to sqrt(427).
 
-Offset 0, canonical program `A041813.P14285426618148577988`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041813.P14285426618148577988`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041813.anchor (n : ℕ) : (A041813 n : ℝ) = (GenContFract.of (√427 : ℝ)).dens n` in `Proof.A041.A041813`. -/
 def A041813 (n : ℕ) : ℤ :=
   A041813.P14285426618148577988.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041813.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041813.anchor (n : ℕ) : (A041813 n : ℝ) = (GenContFract.of (√427 : ℝ)).dens n` in `Proof.A041.A041813`. -/
+def A041813.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041826.P8628926305443566617
 
@@ -1622,14 +1622,14 @@ noncomputable section
 
 /-- A041826: Numerators of continued fraction convergents to sqrt(434).
 
-Offset 0, canonical program `A041826.P8628926305443566617`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041826.P8628926305443566617`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041826.anchor (n : ℕ) : (A041826 n : ℝ) = (GenContFract.of (√434 : ℝ)).nums n` in `Proof.A041.A041826`. -/
 def A041826 (n : ℕ) : ℤ :=
   A041826.P8628926305443566617.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041826.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041826.anchor (n : ℕ) : (A041826 n : ℝ) = (GenContFract.of (√434 : ℝ)).nums n` in `Proof.A041.A041826`. -/
+def A041826.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041827.P12707940640925670004
 
@@ -1650,14 +1650,14 @@ noncomputable section
 
 /-- A041827: Denominators of continued fraction convergents to sqrt(434).
 
-Offset 0, canonical program `A041827.P12707940640925670004`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041827.P12707940640925670004`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041827.anchor (n : ℕ) : (A041827 n : ℝ) = (GenContFract.of (√434 : ℝ)).dens n` in `Proof.A041.A041827`. -/
 def A041827 (n : ℕ) : ℤ :=
   A041827.P12707940640925670004.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041827.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041827.anchor (n : ℕ) : (A041827 n : ℝ) = (GenContFract.of (√434 : ℝ)).dens n` in `Proof.A041.A041827`. -/
+def A041827.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041828.P6166197639257845528
 
@@ -1678,14 +1678,14 @@ noncomputable section
 
 /-- A041828: Numerators of continued fraction convergents to sqrt(435).
 
-Offset 0, canonical program `A041828.P6166197639257845528`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041828.P6166197639257845528`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041828.anchor (n : ℕ) : (A041828 n : ℝ) = (GenContFract.of (√435 : ℝ)).nums n` in `Proof.A041.A041828`. -/
 def A041828 (n : ℕ) : ℤ :=
   A041828.P6166197639257845528.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041828.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041828.anchor (n : ℕ) : (A041828 n : ℝ) = (GenContFract.of (√435 : ℝ)).nums n` in `Proof.A041.A041828`. -/
+def A041828.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041829.P2651162666776918663
 
@@ -1706,14 +1706,14 @@ noncomputable section
 
 /-- A041829: Denominators of continued fraction convergents to sqrt(435).
 
-Offset 0, canonical program `A041829.P2651162666776918663`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041829.P2651162666776918663`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041829.anchor (n : ℕ) : (A041829 n : ℝ) = (GenContFract.of (√435 : ℝ)).dens n` in `Proof.A041.A041829`. -/
 def A041829 (n : ℕ) : ℤ :=
   A041829.P2651162666776918663.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041829.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041829.anchor (n : ℕ) : (A041829 n : ℝ) = (GenContFract.of (√435 : ℝ)).dens n` in `Proof.A041.A041829`. -/
+def A041829.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041834.P13355718361032650180
 
@@ -1734,14 +1734,14 @@ noncomputable section
 
 /-- A041834: Numerators of continued fraction convergents to sqrt(438).
 
-Offset 0, canonical program `A041834.P13355718361032650180`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041834.P13355718361032650180`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041834.anchor (n : ℕ) : (A041834 n : ℝ) = (GenContFract.of (√438 : ℝ)).nums n` in `Proof.A041.A041834`. -/
 def A041834 (n : ℕ) : ℤ :=
   A041834.P13355718361032650180.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041834.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041834.anchor (n : ℕ) : (A041834 n : ℝ) = (GenContFract.of (√438 : ℝ)).nums n` in `Proof.A041.A041834`. -/
+def A041834.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041835.P1493951556873712109
 
@@ -1762,14 +1762,14 @@ noncomputable section
 
 /-- A041835: Denominators of continued fraction convergents to sqrt(438).
 
-Offset 0, canonical program `A041835.P1493951556873712109`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041835.P1493951556873712109`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041835.anchor (n : ℕ) : (A041835 n : ℝ) = (GenContFract.of (√438 : ℝ)).dens n` in `Proof.A041.A041835`. -/
 def A041835 (n : ℕ) : ℤ :=
   A041835.P1493951556873712109.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041835.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041835.anchor (n : ℕ) : (A041835 n : ℝ) = (GenContFract.of (√438 : ℝ)).dens n` in `Proof.A041.A041835`. -/
+def A041835.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041836.P8901230088366984302
 
@@ -1790,14 +1790,14 @@ noncomputable section
 
 /-- A041836: Numerators of continued fraction convergents to sqrt(439).
 
-Offset 0, canonical program `A041836.P8901230088366984302`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041836.P8901230088366984302`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041836.anchor (n : ℕ) : (A041836 n : ℝ) = (GenContFract.of (√439 : ℝ)).nums n` in `Proof.A041.A041836`. -/
 def A041836 (n : ℕ) : ℤ :=
   A041836.P8901230088366984302.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041836.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041836.anchor (n : ℕ) : (A041836 n : ℝ) = (GenContFract.of (√439 : ℝ)).nums n` in `Proof.A041.A041836`. -/
+def A041836.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041837.P17773514873395372745
 
@@ -1818,14 +1818,14 @@ noncomputable section
 
 /-- A041837: Denominators of continued fraction convergents to sqrt(439).
 
-Offset 0, canonical program `A041837.P17773514873395372745`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041837.P17773514873395372745`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041837.anchor (n : ℕ) : (A041837 n : ℝ) = (GenContFract.of (√439 : ℝ)).dens n` in `Proof.A041.A041837`. -/
 def A041837 (n : ℕ) : ℤ :=
   A041837.P17773514873395372745.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041837.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041837.anchor (n : ℕ) : (A041837 n : ℝ) = (GenContFract.of (√439 : ℝ)).dens n` in `Proof.A041.A041837`. -/
+def A041837.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041838.P13543000929243583135
 
@@ -1846,14 +1846,14 @@ noncomputable section
 
 /-- A041838: Numerators of continued fraction convergents to sqrt(440).
 
-Offset 0, canonical program `A041838.P13543000929243583135`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041838.P13543000929243583135`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041838.anchor (n : ℕ) : (A041838 n : ℝ) = (GenContFract.of (√440 : ℝ)).nums n` in `Proof.A041.A041838`. -/
 def A041838 (n : ℕ) : ℤ :=
   A041838.P13543000929243583135.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041838.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041838.anchor (n : ℕ) : (A041838 n : ℝ) = (GenContFract.of (√440 : ℝ)).nums n` in `Proof.A041.A041838`. -/
+def A041838.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041839.P6147353731586544628
 
@@ -1874,14 +1874,14 @@ noncomputable section
 
 /-- A041839: Denominators of continued fraction convergents to sqrt(440).
 
-Offset 0, canonical program `A041839.P6147353731586544628`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041839.P6147353731586544628`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041839.anchor (n : ℕ) : (A041839 n : ℝ) = (GenContFract.of (√440 : ℝ)).dens n` in `Proof.A041.A041839`. -/
 def A041839 (n : ℕ) : ℤ :=
   A041839.P6147353731586544628.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041839.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041839.anchor (n : ℕ) : (A041839 n : ℝ) = (GenContFract.of (√440 : ℝ)).dens n` in `Proof.A041.A041839`. -/
+def A041839.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041840.P15357013018955268593
 
@@ -1902,14 +1902,14 @@ noncomputable section
 
 /-- A041840: Numerators of continued fraction convergents to sqrt(442).
 
-Offset 0, canonical program `A041840.P15357013018955268593`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041840.P15357013018955268593`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041840.anchor (n : ℕ) : (A041840 n : ℝ) = (GenContFract.of (√442 : ℝ)).nums n` in `Proof.A041.A041840`. -/
 def A041840 (n : ℕ) : ℤ :=
   (A041840.P15357013018955268593.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041840.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041840.anchor (n : ℕ) : (A041840 n : ℝ) = (GenContFract.of (√442 : ℝ)).nums n` in `Proof.A041.A041840`. -/
+def A041840.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041841.P8169203391059113414
 
@@ -1930,14 +1930,14 @@ noncomputable section
 
 /-- A041841: Denominators of continued fraction convergents to sqrt(442).
 
-Offset 0, canonical program `A041841.P8169203391059113414`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041841.P8169203391059113414`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041841.anchor (n : ℕ) : (A041841 n : ℝ) = (GenContFract.of (√442 : ℝ)).dens n` in `Proof.A041.A041841`. -/
 def A041841 (n : ℕ) : ℤ :=
   (A041841.P8169203391059113414.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041841.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041841.anchor (n : ℕ) : (A041841 n : ℝ) = (GenContFract.of (√442 : ℝ)).dens n` in `Proof.A041.A041841`. -/
+def A041841.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041842.P12453754918544404894
 
@@ -1958,14 +1958,14 @@ noncomputable section
 
 /-- A041842: Numerators of continued fraction convergents to sqrt(443).
 
-Offset 0, canonical program `A041842.P12453754918544404894`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041842.P12453754918544404894`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041842.anchor (n : ℕ) : (A041842 n : ℝ) = (GenContFract.of (√443 : ℝ)).nums n` in `Proof.A041.A041842`. -/
 def A041842 (n : ℕ) : ℤ :=
   A041842.P12453754918544404894.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041842.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041842.anchor (n : ℕ) : (A041842 n : ℝ) = (GenContFract.of (√443 : ℝ)).nums n` in `Proof.A041.A041842`. -/
+def A041842.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041843.P4877842544510238019
 
@@ -1986,14 +1986,14 @@ noncomputable section
 
 /-- A041843: Denominators of continued fraction convergents to sqrt(443).
 
-Offset 0, canonical program `A041843.P4877842544510238019`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041843.P4877842544510238019`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041843.anchor (n : ℕ) : (A041843 n : ℝ) = (GenContFract.of (√443 : ℝ)).dens n` in `Proof.A041.A041843`. -/
 def A041843 (n : ℕ) : ℤ :=
   A041843.P4877842544510238019.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041843.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041843.anchor (n : ℕ) : (A041843 n : ℝ) = (GenContFract.of (√443 : ℝ)).dens n` in `Proof.A041.A041843`. -/
+def A041843.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041844.P1556153392562896839
 
@@ -2014,14 +2014,14 @@ noncomputable section
 
 /-- A041844: Numerators of continued fraction convergents to sqrt(444).
 
-Offset 0, canonical program `A041844.P1556153392562896839`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041844.P1556153392562896839`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041844.anchor (n : ℕ) : (A041844 n : ℝ) = (GenContFract.of (√444 : ℝ)).nums n` in `Proof.A041.A041844`. -/
 def A041844 (n : ℕ) : ℤ :=
   A041844.P1556153392562896839.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041844.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041844.anchor (n : ℕ) : (A041844 n : ℝ) = (GenContFract.of (√444 : ℝ)).nums n` in `Proof.A041.A041844`. -/
+def A041844.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041845.P10100100203651361603
 
@@ -2042,14 +2042,14 @@ noncomputable section
 
 /-- A041845: Denominators of continued fraction convergents to sqrt(444).
 
-Offset 0, canonical program `A041845.P10100100203651361603`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041845.P10100100203651361603`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041845.anchor (n : ℕ) : (A041845 n : ℝ) = (GenContFract.of (√444 : ℝ)).dens n` in `Proof.A041.A041845`. -/
 def A041845 (n : ℕ) : ℤ :=
   A041845.P10100100203651361603.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041845.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041845.anchor (n : ℕ) : (A041845 n : ℝ) = (GenContFract.of (√444 : ℝ)).dens n` in `Proof.A041.A041845`. -/
+def A041845.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041850.P16565658664075016105
 
@@ -2070,14 +2070,14 @@ noncomputable section
 
 /-- A041850: Numerators of continued fraction convergents to sqrt(447).
 
-Offset 0, canonical program `A041850.P16565658664075016105`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041850.P16565658664075016105`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041850.anchor (n : ℕ) : (A041850 n : ℝ) = (GenContFract.of (√447 : ℝ)).nums n` in `Proof.A041.A041850`. -/
 def A041850 (n : ℕ) : ℤ :=
   A041850.P16565658664075016105.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041850.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041850.anchor (n : ℕ) : (A041850 n : ℝ) = (GenContFract.of (√447 : ℝ)).nums n` in `Proof.A041.A041850`. -/
+def A041850.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041851.P5314600226237542696
 
@@ -2098,14 +2098,14 @@ noncomputable section
 
 /-- A041851: Denominators of continued fraction convergents to sqrt(447).
 
-Offset 0, canonical program `A041851.P5314600226237542696`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041851.P5314600226237542696`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041851.anchor (n : ℕ) : (A041851 n : ℝ) = (GenContFract.of (√447 : ℝ)).dens n` in `Proof.A041.A041851`. -/
 def A041851 (n : ℕ) : ℤ :=
   A041851.P5314600226237542696.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041851.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041851.anchor (n : ℕ) : (A041851 n : ℝ) = (GenContFract.of (√447 : ℝ)).dens n` in `Proof.A041.A041851`. -/
+def A041851.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041852.P17071566236447971318
 
@@ -2126,14 +2126,14 @@ noncomputable section
 
 /-- A041852: Numerators of continued fraction convergents to sqrt(448).
 
-Offset 0, canonical program `A041852.P17071566236447971318`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041852.P17071566236447971318`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041852.anchor (n : ℕ) : (A041852 n : ℝ) = (GenContFract.of (√448 : ℝ)).nums n` in `Proof.A041.A041852`. -/
 def A041852 (n : ℕ) : ℤ :=
   A041852.P17071566236447971318.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041852.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041852.anchor (n : ℕ) : (A041852 n : ℝ) = (GenContFract.of (√448 : ℝ)).nums n` in `Proof.A041.A041852`. -/
+def A041852.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041853.P5676491920372542123
 
@@ -2154,14 +2154,14 @@ noncomputable section
 
 /-- A041853: Denominators of continued fraction convergents to sqrt(448).
 
-Offset 0, canonical program `A041853.P5676491920372542123`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041853.P5676491920372542123`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041853.anchor (n : ℕ) : (A041853 n : ℝ) = (GenContFract.of (√448 : ℝ)).dens n` in `Proof.A041.A041853`. -/
 def A041853 (n : ℕ) : ℤ :=
   A041853.P5676491920372542123.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041853.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041853.anchor (n : ℕ) : (A041853 n : ℝ) = (GenContFract.of (√448 : ℝ)).dens n` in `Proof.A041.A041853`. -/
+def A041853.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041866.P13085798008823849792
 
@@ -2182,14 +2182,14 @@ noncomputable section
 
 /-- A041866: Numerators of continued fraction convergents to sqrt(455).
 
-Offset 0, canonical program `A041866.P13085798008823849792`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041866.P13085798008823849792`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041866.anchor (n : ℕ) : (A041866 n : ℝ) = (GenContFract.of (√455 : ℝ)).nums n` in `Proof.A041.A041866`. -/
 def A041866 (n : ℕ) : ℤ :=
   A041866.P13085798008823849792.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041866.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041866.anchor (n : ℕ) : (A041866 n : ℝ) = (GenContFract.of (√455 : ℝ)).nums n` in `Proof.A041.A041866`. -/
+def A041866.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041867.P8436151594845562776
 
@@ -2210,14 +2210,14 @@ noncomputable section
 
 /-- A041867: Denominators of continued fraction convergents to sqrt(455).
 
-Offset 0, canonical program `A041867.P8436151594845562776`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041867.P8436151594845562776`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041867.anchor (n : ℕ) : (A041867 n : ℝ) = (GenContFract.of (√455 : ℝ)).dens n` in `Proof.A041.A041867`. -/
 def A041867 (n : ℕ) : ℤ :=
   A041867.P8436151594845562776.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041867.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041867.anchor (n : ℕ) : (A041867 n : ℝ) = (GenContFract.of (√455 : ℝ)).dens n` in `Proof.A041.A041867`. -/
+def A041867.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041872.P965326051393072569
 
@@ -2238,14 +2238,14 @@ noncomputable section
 
 /-- A041872: Numerators of continued fraction convergents to sqrt(458).
 
-Offset 0, canonical program `A041872.P965326051393072569`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041872.P965326051393072569`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041872.anchor (n : ℕ) : (A041872 n : ℝ) = (GenContFract.of (√458 : ℝ)).nums n` in `Proof.A041.A041872`. -/
 def A041872 (n : ℕ) : ℤ :=
   A041872.P965326051393072569.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041872.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041872.anchor (n : ℕ) : (A041872 n : ℝ) = (GenContFract.of (√458 : ℝ)).nums n` in `Proof.A041.A041872`. -/
+def A041872.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041873.P12579184603507606214
 
@@ -2266,14 +2266,14 @@ noncomputable section
 
 /-- A041873: Denominators of continued fraction convergents to sqrt(458).
 
-Offset 0, canonical program `A041873.P12579184603507606214`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041873.P12579184603507606214`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041873.anchor (n : ℕ) : (A041873 n : ℝ) = (GenContFract.of (√458 : ℝ)).dens n` in `Proof.A041.A041873`. -/
 def A041873 (n : ℕ) : ℤ :=
   A041873.P12579184603507606214.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041873.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041873.anchor (n : ℕ) : (A041873 n : ℝ) = (GenContFract.of (√458 : ℝ)).dens n` in `Proof.A041.A041873`. -/
+def A041873.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041880.P2088595496637560564
 
@@ -2294,14 +2294,14 @@ noncomputable section
 
 /-- A041880: Numerators of continued fraction convergents to sqrt(462).
 
-Offset 0, canonical program `A041880.P2088595496637560564`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041880.P2088595496637560564`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041880.anchor (n : ℕ) : (A041880 n : ℝ) = (GenContFract.of (√462 : ℝ)).nums n` in `Proof.A041.A041880`. -/
 def A041880 (n : ℕ) : ℤ :=
   A041880.P2088595496637560564.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041880.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041880.anchor (n : ℕ) : (A041880 n : ℝ) = (GenContFract.of (√462 : ℝ)).nums n` in `Proof.A041.A041880`. -/
+def A041880.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041881.P3494221726450464264
 
@@ -2322,14 +2322,14 @@ noncomputable section
 
 /-- A041881: Denominators of continued fraction convergents to sqrt(462).
 
-Offset 0, canonical program `A041881.P3494221726450464264`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041881.P3494221726450464264`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041881.anchor (n : ℕ) : (A041881 n : ℝ) = (GenContFract.of (√462 : ℝ)).dens n` in `Proof.A041.A041881`. -/
 def A041881 (n : ℕ) : ℤ :=
   A041881.P3494221726450464264.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041881.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041881.anchor (n : ℕ) : (A041881 n : ℝ) = (GenContFract.of (√462 : ℝ)).dens n` in `Proof.A041.A041881`. -/
+def A041881.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041902.P12053289279023884228
 
@@ -2350,14 +2350,14 @@ noncomputable section
 
 /-- A041902: Numerators of continued fraction convergents to sqrt(473).
 
-Offset 0, canonical program `A041902.P12053289279023884228`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041902.P12053289279023884228`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041902.anchor (n : ℕ) : (A041902 n : ℝ) = (GenContFract.of (√473 : ℝ)).nums n` in `Proof.A041.A041902`. -/
 def A041902 (n : ℕ) : ℤ :=
   A041902.P12053289279023884228.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041902.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041902.anchor (n : ℕ) : (A041902 n : ℝ) = (GenContFract.of (√473 : ℝ)).nums n` in `Proof.A041.A041902`. -/
+def A041902.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041903.P8008674223263072293
 
@@ -2378,14 +2378,14 @@ noncomputable section
 
 /-- A041903: Denominators of continued fraction convergents to sqrt(473).
 
-Offset 0, canonical program `A041903.P8008674223263072293`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041903.P8008674223263072293`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041903.anchor (n : ℕ) : (A041903 n : ℝ) = (GenContFract.of (√473 : ℝ)).dens n` in `Proof.A041.A041903`. -/
 def A041903 (n : ℕ) : ℤ :=
   A041903.P8008674223263072293.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041903.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041903.anchor (n : ℕ) : (A041903 n : ℝ) = (GenContFract.of (√473 : ℝ)).dens n` in `Proof.A041.A041903`. -/
+def A041903.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041916.P8918913623469329885
 
@@ -2406,14 +2406,14 @@ noncomputable section
 
 /-- A041916: Numerators of continued fraction convergents to sqrt(480).
 
-Offset 0, canonical program `A041916.P8918913623469329885`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041916.P8918913623469329885`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041916.anchor (n : ℕ) : (A041916 n : ℝ) = (GenContFract.of (√480 : ℝ)).nums n` in `Proof.A041.A041916`. -/
 def A041916 (n : ℕ) : ℤ :=
   A041916.P8918913623469329885.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041916.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041916.anchor (n : ℕ) : (A041916 n : ℝ) = (GenContFract.of (√480 : ℝ)).nums n` in `Proof.A041.A041916`. -/
+def A041916.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041917.P16525780609299321376
 
@@ -2434,14 +2434,14 @@ noncomputable section
 
 /-- A041917: Denominators of continued fraction convergents to sqrt(480).
 
-Offset 0, canonical program `A041917.P16525780609299321376`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041917.P16525780609299321376`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041917.anchor (n : ℕ) : (A041917 n : ℝ) = (GenContFract.of (√480 : ℝ)).dens n` in `Proof.A041.A041917`. -/
 def A041917 (n : ℕ) : ℤ :=
   A041917.P16525780609299321376.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041917.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041917.anchor (n : ℕ) : (A041917 n : ℝ) = (GenContFract.of (√480 : ℝ)).dens n` in `Proof.A041.A041917`. -/
+def A041917.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041920.P7395438848430320836
 
@@ -2462,14 +2462,14 @@ noncomputable section
 
 /-- A041920: Numerators of continued fraction convergents to sqrt(482).
 
-Offset 0, canonical program `A041920.P7395438848430320836`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041920.P7395438848430320836`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041920.anchor (n : ℕ) : (A041920 n : ℝ) = (GenContFract.of (√482 : ℝ)).nums n` in `Proof.A041.A041920`. -/
 def A041920 (n : ℕ) : ℤ :=
   A041920.P7395438848430320836.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041920.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041920.anchor (n : ℕ) : (A041920 n : ℝ) = (GenContFract.of (√482 : ℝ)).nums n` in `Proof.A041.A041920`. -/
+def A041920.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041921.P7827315687162224813
 
@@ -2490,14 +2490,14 @@ noncomputable section
 
 /-- A041921: Denominators of continued fraction convergents to sqrt(482).
 
-Offset 0, canonical program `A041921.P7827315687162224813`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041921.P7827315687162224813`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041921.anchor (n : ℕ) : (A041921 n : ℝ) = (GenContFract.of (√482 : ℝ)).dens n` in `Proof.A041.A041921`. -/
 def A041921 (n : ℕ) : ℤ :=
   A041921.P7827315687162224813.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041921.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041921.anchor (n : ℕ) : (A041921 n : ℝ) = (GenContFract.of (√482 : ℝ)).dens n` in `Proof.A041.A041921`. -/
+def A041921.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041922.P2751656773947299227
 
@@ -2518,14 +2518,14 @@ noncomputable section
 
 /-- A041922: Numerators of continued fraction convergents to sqrt(483).
 
-Offset 0, canonical program `A041922.P2751656773947299227`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041922.P2751656773947299227`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041922.anchor (n : ℕ) : (A041922 n : ℝ) = (GenContFract.of (√483 : ℝ)).nums n` in `Proof.A041.A041922`. -/
 def A041922 (n : ℕ) : ℤ :=
   A041922.P2751656773947299227.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041922.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041922.anchor (n : ℕ) : (A041922 n : ℝ) = (GenContFract.of (√483 : ℝ)).nums n` in `Proof.A041.A041922`. -/
+def A041922.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041923.P13341697187303893232
 
@@ -2546,14 +2546,14 @@ noncomputable section
 
 /-- A041923: Denominators of continued fraction convergents to sqrt(483).
 
-Offset 0, canonical program `A041923.P13341697187303893232`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041923.P13341697187303893232`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041923.anchor (n : ℕ) : (A041923 n : ℝ) = (GenContFract.of (√483 : ℝ)).dens n` in `Proof.A041.A041923`. -/
 def A041923 (n : ℕ) : ℤ :=
   A041923.P13341697187303893232.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041923.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041923.anchor (n : ℕ) : (A041923 n : ℝ) = (GenContFract.of (√483 : ℝ)).dens n` in `Proof.A041.A041923`. -/
+def A041923.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041924.P3482193164427378553
 
@@ -2574,14 +2574,14 @@ noncomputable section
 
 /-- A041924: Numerators of continued fraction convergents to sqrt(485).
 
-Offset 0, canonical program `A041924.P3482193164427378553`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041924.P3482193164427378553`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041924.anchor (n : ℕ) : (A041924 n : ℝ) = (GenContFract.of (√485 : ℝ)).nums n` in `Proof.A041.A041924`. -/
 def A041924 (n : ℕ) : ℤ :=
   (A041924.P3482193164427378553.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041924.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041924.anchor (n : ℕ) : (A041924 n : ℝ) = (GenContFract.of (√485 : ℝ)).nums n` in `Proof.A041.A041924`. -/
+def A041924.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041925.P15583635226805764172
 
@@ -2602,14 +2602,14 @@ noncomputable section
 
 /-- A041925: Denominators of continued fraction convergents to sqrt(485).
 
-Offset 0, canonical program `A041925.P15583635226805764172`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041925.P15583635226805764172`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041925.anchor (n : ℕ) : (A041925 n : ℝ) = (GenContFract.of (√485 : ℝ)).dens n` in `Proof.A041.A041925`. -/
 def A041925 (n : ℕ) : ℤ :=
   (A041925.P15583635226805764172.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041925.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041925.anchor (n : ℕ) : (A041925 n : ℝ) = (GenContFract.of (√485 : ℝ)).dens n` in `Proof.A041.A041925`. -/
+def A041925.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041926.P18378061131540132933
 
@@ -2630,14 +2630,14 @@ noncomputable section
 
 /-- A041926: Numerators of continued fraction convergents to sqrt(486).
 
-Offset 0, canonical program `A041926.P18378061131540132933`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041926.P18378061131540132933`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041926.anchor (n : ℕ) : (A041926 n : ℝ) = (GenContFract.of (√486 : ℝ)).nums n` in `Proof.A041.A041926`. -/
 def A041926 (n : ℕ) : ℤ :=
   A041926.P18378061131540132933.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041926.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041926.anchor (n : ℕ) : (A041926 n : ℝ) = (GenContFract.of (√486 : ℝ)).nums n` in `Proof.A041.A041926`. -/
+def A041926.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041927.P8228691205783633000
 
@@ -2658,14 +2658,14 @@ noncomputable section
 
 /-- A041927: Denominators of continued fraction convergents to sqrt(486).
 
-Offset 0, canonical program `A041927.P8228691205783633000`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041927.P8228691205783633000`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041927.anchor (n : ℕ) : (A041927 n : ℝ) = (GenContFract.of (√486 : ℝ)).dens n` in `Proof.A041.A041927`. -/
 def A041927 (n : ℕ) : ℤ :=
   A041927.P8228691205783633000.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041927.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041927.anchor (n : ℕ) : (A041927 n : ℝ) = (GenContFract.of (√486 : ℝ)).dens n` in `Proof.A041.A041927`. -/
+def A041927.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041930.P16156986222730919826
 
@@ -2686,14 +2686,14 @@ noncomputable section
 
 /-- A041930: Numerators of continued fraction convergents to sqrt(488).
 
-Offset 0, canonical program `A041930.P16156986222730919826`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041930.P16156986222730919826`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041930.anchor (n : ℕ) : (A041930 n : ℝ) = (GenContFract.of (√488 : ℝ)).nums n` in `Proof.A041.A041930`. -/
 def A041930 (n : ℕ) : ℤ :=
   A041930.P16156986222730919826.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041930.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041930.anchor (n : ℕ) : (A041930 n : ℝ) = (GenContFract.of (√488 : ℝ)).nums n` in `Proof.A041.A041930`. -/
+def A041930.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041931.P14920958433840631375
 
@@ -2714,14 +2714,14 @@ noncomputable section
 
 /-- A041931: Denominators of continued fraction convergents to sqrt(488).
 
-Offset 0, canonical program `A041931.P14920958433840631375`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041931.P14920958433840631375`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041931.anchor (n : ℕ) : (A041931 n : ℝ) = (GenContFract.of (√488 : ℝ)).dens n` in `Proof.A041.A041931`. -/
 def A041931 (n : ℕ) : ℤ :=
   A041931.P14920958433840631375.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041931.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041931.anchor (n : ℕ) : (A041931 n : ℝ) = (GenContFract.of (√488 : ℝ)).dens n` in `Proof.A041.A041931`. -/
+def A041931.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041944.P6595356183635447963
 
@@ -2742,14 +2742,14 @@ noncomputable section
 
 /-- A041944: Numerators of continued fraction convergents to sqrt(495).
 
-Offset 0, canonical program `A041944.P6595356183635447963`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041944.P6595356183635447963`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041944.anchor (n : ℕ) : (A041944 n : ℝ) = (GenContFract.of (√495 : ℝ)).nums n` in `Proof.A041.A041944`. -/
 def A041944 (n : ℕ) : ℤ :=
   A041944.P6595356183635447963.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041944.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041944.anchor (n : ℕ) : (A041944 n : ℝ) = (GenContFract.of (√495 : ℝ)).nums n` in `Proof.A041.A041944`. -/
+def A041944.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041945.P17094087469757302406
 
@@ -2770,14 +2770,14 @@ noncomputable section
 
 /-- A041945: Denominators of continued fraction convergents to sqrt(495).
 
-Offset 0, canonical program `A041945.P17094087469757302406`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041945.P17094087469757302406`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041945.anchor (n : ℕ) : (A041945 n : ℝ) = (GenContFract.of (√495 : ℝ)).dens n` in `Proof.A041.A041945`. -/
 def A041945 (n : ℕ) : ℤ :=
   A041945.P17094087469757302406.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041945.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041945.anchor (n : ℕ) : (A041945 n : ℝ) = (GenContFract.of (√495 : ℝ)).dens n` in `Proof.A041.A041945`. -/
+def A041945.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041962.P17879111775999889029
 
@@ -2798,14 +2798,14 @@ noncomputable section
 
 /-- A041962: Numerators of continued fraction convergents to sqrt(504).
 
-Offset 0, canonical program `A041962.P17879111775999889029`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041962.P17879111775999889029`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041962.anchor (n : ℕ) : (A041962 n : ℝ) = (GenContFract.of (√504 : ℝ)).nums n` in `Proof.A041.A041962`. -/
 def A041962 (n : ℕ) : ℤ :=
   A041962.P17879111775999889029.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041962.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041962.anchor (n : ℕ) : (A041962 n : ℝ) = (GenContFract.of (√504 : ℝ)).nums n` in `Proof.A041.A041962`. -/
+def A041962.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041963.P15477007785878644389
 
@@ -2826,14 +2826,14 @@ noncomputable section
 
 /-- A041963: Denominators of continued fraction convergents to sqrt(504).
 
-Offset 0, canonical program `A041963.P15477007785878644389`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041963.P15477007785878644389`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041963.anchor (n : ℕ) : (A041963 n : ℝ) = (GenContFract.of (√504 : ℝ)).dens n` in `Proof.A041.A041963`. -/
 def A041963 (n : ℕ) : ℤ :=
   A041963.P15477007785878644389.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041963.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041963.anchor (n : ℕ) : (A041963 n : ℝ) = (GenContFract.of (√504 : ℝ)).dens n` in `Proof.A041.A041963`. -/
+def A041963.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041966.P14524356907965027232
 
@@ -2854,14 +2854,14 @@ noncomputable section
 
 /-- A041966: Numerators of continued fraction convergents to sqrt(506).
 
-Offset 0, canonical program `A041966.P14524356907965027232`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041966.P14524356907965027232`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041966.anchor (n : ℕ) : (A041966 n : ℝ) = (GenContFract.of (√506 : ℝ)).nums n` in `Proof.A041.A041966`. -/
 def A041966 (n : ℕ) : ℤ :=
   A041966.P14524356907965027232.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041966.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041966.anchor (n : ℕ) : (A041966 n : ℝ) = (GenContFract.of (√506 : ℝ)).nums n` in `Proof.A041.A041966`. -/
+def A041966.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041967.P18374034172772300654
 
@@ -2882,14 +2882,14 @@ noncomputable section
 
 /-- A041967: Denominators of continued fraction convergents to sqrt(506).
 
-Offset 0, canonical program `A041967.P18374034172772300654`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041967.P18374034172772300654`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041967.anchor (n : ℕ) : (A041967 n : ℝ) = (GenContFract.of (√506 : ℝ)).dens n` in `Proof.A041.A041967`. -/
 def A041967 (n : ℕ) : ℤ :=
   A041967.P18374034172772300654.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041967.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041967.anchor (n : ℕ) : (A041967 n : ℝ) = (GenContFract.of (√506 : ℝ)).dens n` in `Proof.A041.A041967`. -/
+def A041967.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041974.P17763189816290408034
 
@@ -2910,14 +2910,14 @@ noncomputable section
 
 /-- A041974: Numerators of continued fraction convergents to sqrt(510).
 
-Offset 0, canonical program `A041974.P17763189816290408034`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041974.P17763189816290408034`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041974.anchor (n : ℕ) : (A041974 n : ℝ) = (GenContFract.of (√510 : ℝ)).nums n` in `Proof.A041.A041974`. -/
 def A041974 (n : ℕ) : ℤ :=
   A041974.P17763189816290408034.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041974.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041974.anchor (n : ℕ) : (A041974 n : ℝ) = (GenContFract.of (√510 : ℝ)).nums n` in `Proof.A041.A041974`. -/
+def A041974.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A041975.P16071454633844643227
 
@@ -2938,14 +2938,14 @@ noncomputable section
 
 /-- A041975: Denominators of continued fraction convergents to sqrt(510).
 
-Offset 0, canonical program `A041975.P16071454633844643227`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A041975.P16071454633844643227`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041975.anchor (n : ℕ) : (A041975 n : ℝ) = (GenContFract.of (√510 : ℝ)).dens n` in `Proof.A041.A041975`. -/
 def A041975 (n : ℕ) : ℤ :=
   A041975.P16071454633844643227.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A041975.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A041975.anchor (n : ℕ) : (A041975 n : ℝ) = (GenContFract.of (√510 : ℝ)).dens n` in `Proof.A041.A041975`. -/
+def A041975.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042010.P10071313279877997035
 
@@ -2966,14 +2966,14 @@ noncomputable section
 
 /-- A042010: Numerators of continued fraction convergents to sqrt(528).
 
-Offset 0, canonical program `A042010.P10071313279877997035`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042010.P10071313279877997035`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042010.anchor (n : ℕ) : (A042010 n : ℝ) = (GenContFract.of (√528 : ℝ)).nums n` in `Proof.A042.A042010`. -/
 def A042010 (n : ℕ) : ℤ :=
   A042010.P10071313279877997035.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042010.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042010.anchor (n : ℕ) : (A042010 n : ℝ) = (GenContFract.of (√528 : ℝ)).nums n` in `Proof.A042.A042010`. -/
+def A042010.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042011.P5938054614525699218
 
@@ -2994,14 +2994,14 @@ noncomputable section
 
 /-- A042011: Denominators of continued fraction convergents to sqrt(528).
 
-Offset 0, canonical program `A042011.P5938054614525699218`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042011.P5938054614525699218`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042011.anchor (n : ℕ) : (A042011 n : ℝ) = (GenContFract.of (√528 : ℝ)).dens n` in `Proof.A042.A042011`. -/
 def A042011 (n : ℕ) : ℤ :=
   A042011.P5938054614525699218.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042011.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042011.anchor (n : ℕ) : (A042011 n : ℝ) = (GenContFract.of (√528 : ℝ)).dens n` in `Proof.A042.A042011`. -/
+def A042011.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042012.P1265698701762407594
 
@@ -3022,14 +3022,14 @@ noncomputable section
 
 /-- A042012: Numerators of continued fraction convergents to sqrt(530).
 
-Offset 0, canonical program `A042012.P1265698701762407594`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042012.P1265698701762407594`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042012.anchor (n : ℕ) : (A042012 n : ℝ) = (GenContFract.of (√530 : ℝ)).nums n` in `Proof.A042.A042012`. -/
 def A042012 (n : ℕ) : ℤ :=
   A042012.P1265698701762407594.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042012.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042012.anchor (n : ℕ) : (A042012 n : ℝ) = (GenContFract.of (√530 : ℝ)).nums n` in `Proof.A042.A042012`. -/
+def A042012.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042013.P12544524084972164989
 
@@ -3050,14 +3050,14 @@ noncomputable section
 
 /-- A042013: Denominators of continued fraction convergents to sqrt(530).
 
-Offset 0, canonical program `A042013.P12544524084972164989`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042013.P12544524084972164989`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042013.anchor (n : ℕ) : (A042013 n : ℝ) = (GenContFract.of (√530 : ℝ)).dens n` in `Proof.A042.A042013`. -/
 def A042013 (n : ℕ) : ℤ :=
   (A042013.P12544524084972164989.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042013.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042013.anchor (n : ℕ) : (A042013 n : ℝ) = (GenContFract.of (√530 : ℝ)).dens n` in `Proof.A042.A042013`. -/
+def A042013.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042056.P11987107935283362844
 
@@ -3078,14 +3078,14 @@ noncomputable section
 
 /-- A042056: Numerators of continued fraction convergents to sqrt(552).
 
-Offset 0, canonical program `A042056.P11987107935283362844`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042056.P11987107935283362844`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042056.anchor (n : ℕ) : (A042056 n : ℝ) = (GenContFract.of (√552 : ℝ)).nums n` in `Proof.A042.A042056`. -/
 def A042056 (n : ℕ) : ℤ :=
   A042056.P11987107935283362844.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042056.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042056.anchor (n : ℕ) : (A042056 n : ℝ) = (GenContFract.of (√552 : ℝ)).nums n` in `Proof.A042.A042056`. -/
+def A042056.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042057.P10314496583342700959
 
@@ -3106,14 +3106,14 @@ noncomputable section
 
 /-- A042057: Denominators of continued fraction convergents to sqrt(552).
 
-Offset 0, canonical program `A042057.P10314496583342700959`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042057.P10314496583342700959`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042057.anchor (n : ℕ) : (A042057 n : ℝ) = (GenContFract.of (√552 : ℝ)).dens n` in `Proof.A042.A042057`. -/
 def A042057 (n : ℕ) : ℤ :=
   A042057.P10314496583342700959.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042057.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042057.anchor (n : ℕ) : (A042057 n : ℝ) = (GenContFract.of (√552 : ℝ)).dens n` in `Proof.A042.A042057`. -/
+def A042057.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042066.P2669181938479723561
 
@@ -3134,14 +3134,14 @@ noncomputable section
 
 /-- A042066: Numerators of continued fraction convergents to sqrt(557).
 
-Offset 0, canonical program `A042066.P2669181938479723561`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042066.P2669181938479723561`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042066.anchor (n : ℕ) : (A042066 n : ℝ) = (GenContFract.of (√557 : ℝ)).nums n` in `Proof.A042.A042066`. -/
 def A042066 (n : ℕ) : ℤ :=
   A042066.P2669181938479723561.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042066.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042066.anchor (n : ℕ) : (A042066 n : ℝ) = (GenContFract.of (√557 : ℝ)).nums n` in `Proof.A042.A042066`. -/
+def A042066.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042067.P10955711779025721519
 
@@ -3162,14 +3162,14 @@ noncomputable section
 
 /-- A042067: Denominators of continued fraction convergents to sqrt(557).
 
-Offset 0, canonical program `A042067.P10955711779025721519`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042067.P10955711779025721519`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042067.anchor (n : ℕ) : (A042067 n : ℝ) = (GenContFract.of (√557 : ℝ)).dens n` in `Proof.A042.A042067`. -/
 def A042067 (n : ℕ) : ℤ :=
   A042067.P10955711779025721519.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042067.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042067.anchor (n : ℕ) : (A042067 n : ℝ) = (GenContFract.of (√557 : ℝ)).dens n` in `Proof.A042.A042067`. -/
+def A042067.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042072.P17323124071016039770
 
@@ -3190,14 +3190,14 @@ noncomputable section
 
 /-- A042072: Numerators of continued fraction convergents to sqrt(560).
 
-Offset 0, canonical program `A042072.P17323124071016039770`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042072.P17323124071016039770`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042072.anchor (n : ℕ) : (A042072 n : ℝ) = (GenContFract.of (√560 : ℝ)).nums n` in `Proof.A042.A042072`. -/
 def A042072 (n : ℕ) : ℤ :=
   A042072.P17323124071016039770.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042072.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042072.anchor (n : ℕ) : (A042072 n : ℝ) = (GenContFract.of (√560 : ℝ)).nums n` in `Proof.A042.A042072`. -/
+def A042072.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042073.P11602074364651424604
 
@@ -3218,14 +3218,14 @@ noncomputable section
 
 /-- A042073: Denominators of continued fraction convergents to sqrt(560).
 
-Offset 0, canonical program `A042073.P11602074364651424604`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042073.P11602074364651424604`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042073.anchor (n : ℕ) : (A042073 n : ℝ) = (GenContFract.of (√560 : ℝ)).dens n` in `Proof.A042.A042073`. -/
 def A042073 (n : ℕ) : ℤ :=
   A042073.P11602074364651424604.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042073.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042073.anchor (n : ℕ) : (A042073 n : ℝ) = (GenContFract.of (√560 : ℝ)).dens n` in `Proof.A042.A042073`. -/
+def A042073.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042080.P12005670131169251001
 
@@ -3246,14 +3246,14 @@ noncomputable section
 
 /-- A042080: Numerators of continued fraction convergents to sqrt(564).
 
-Offset 0, canonical program `A042080.P12005670131169251001`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042080.P12005670131169251001`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042080.anchor (n : ℕ) : (A042080 n : ℝ) = (GenContFract.of (√564 : ℝ)).nums n` in `Proof.A042.A042080`. -/
 def A042080 (n : ℕ) : ℤ :=
   A042080.P12005670131169251001.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042080.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042080.anchor (n : ℕ) : (A042080 n : ℝ) = (GenContFract.of (√564 : ℝ)).nums n` in `Proof.A042.A042080`. -/
+def A042080.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042081.P11255694292900634675
 
@@ -3274,14 +3274,14 @@ noncomputable section
 
 /-- A042081: Denominators of continued fraction convergents to sqrt(564).
 
-Offset 0, canonical program `A042081.P11255694292900634675`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042081.P11255694292900634675`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042081.anchor (n : ℕ) : (A042081 n : ℝ) = (GenContFract.of (√564 : ℝ)).dens n` in `Proof.A042.A042081`. -/
 def A042081 (n : ℕ) : ℤ :=
   A042081.P11255694292900634675.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042081.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042081.anchor (n : ℕ) : (A042081 n : ℝ) = (GenContFract.of (√564 : ℝ)).dens n` in `Proof.A042.A042081`. -/
+def A042081.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042088.P14130589308075653992
 
@@ -3302,14 +3302,14 @@ noncomputable section
 
 /-- A042088: Numerators of continued fraction convergents to sqrt(568).
 
-Offset 0, canonical program `A042088.P14130589308075653992`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042088.P14130589308075653992`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042088.anchor (n : ℕ) : (A042088 n : ℝ) = (GenContFract.of (√568 : ℝ)).nums n` in `Proof.A042.A042088`. -/
 def A042088 (n : ℕ) : ℤ :=
   A042088.P14130589308075653992.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042088.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042088.anchor (n : ℕ) : (A042088 n : ℝ) = (GenContFract.of (√568 : ℝ)).nums n` in `Proof.A042.A042088`. -/
+def A042088.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042089.P10083048613067083888
 
@@ -3330,14 +3330,14 @@ noncomputable section
 
 /-- A042089: Denominators of continued fraction convergents to sqrt(568).
 
-Offset 0, canonical program `A042089.P10083048613067083888`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042089.P10083048613067083888`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042089.anchor (n : ℕ) : (A042089 n : ℝ) = (GenContFract.of (√568 : ℝ)).dens n` in `Proof.A042.A042089`. -/
 def A042089 (n : ℕ) : ℤ :=
   A042089.P10083048613067083888.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042089.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042089.anchor (n : ℕ) : (A042089 n : ℝ) = (GenContFract.of (√568 : ℝ)).dens n` in `Proof.A042.A042089`. -/
+def A042089.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042092.P15082508590627992524
 
@@ -3358,14 +3358,14 @@ noncomputable section
 
 /-- A042092: Numerators of continued fraction convergents to sqrt(570).
 
-Offset 0, canonical program `A042092.P15082508590627992524`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042092.P15082508590627992524`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042092.anchor (n : ℕ) : (A042092 n : ℝ) = (GenContFract.of (√570 : ℝ)).nums n` in `Proof.A042.A042092`. -/
 def A042092 (n : ℕ) : ℤ :=
   A042092.P15082508590627992524.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042092.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042092.anchor (n : ℕ) : (A042092 n : ℝ) = (GenContFract.of (√570 : ℝ)).nums n` in `Proof.A042.A042092`. -/
+def A042092.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042093.P1742275127313812590
 
@@ -3386,14 +3386,14 @@ noncomputable section
 
 /-- A042093: Denominators of continued fraction convergents to sqrt(570).
 
-Offset 0, canonical program `A042093.P1742275127313812590`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042093.P1742275127313812590`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042093.anchor (n : ℕ) : (A042093 n : ℝ) = (GenContFract.of (√570 : ℝ)).dens n` in `Proof.A042.A042093`. -/
 def A042093 (n : ℕ) : ℤ :=
   A042093.P1742275127313812590.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042093.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042093.anchor (n : ℕ) : (A042093 n : ℝ) = (GenContFract.of (√570 : ℝ)).dens n` in `Proof.A042.A042093`. -/
+def A042093.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042096.P17774022486570628557
 
@@ -3414,14 +3414,14 @@ noncomputable section
 
 /-- A042096: Numerators of continued fraction convergents to sqrt(572).
 
-Offset 0, canonical program `A042096.P17774022486570628557`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042096.P17774022486570628557`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042096.anchor (n : ℕ) : (A042096 n : ℝ) = (GenContFract.of (√572 : ℝ)).nums n` in `Proof.A042.A042096`. -/
 def A042096 (n : ℕ) : ℤ :=
   A042096.P17774022486570628557.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042096.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042096.anchor (n : ℕ) : (A042096 n : ℝ) = (GenContFract.of (√572 : ℝ)).nums n` in `Proof.A042.A042096`. -/
+def A042096.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042097.P7785683976388149602
 
@@ -3442,14 +3442,14 @@ noncomputable section
 
 /-- A042097: Denominators of continued fraction convergents to sqrt(572).
 
-Offset 0, canonical program `A042097.P7785683976388149602`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042097.P7785683976388149602`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042097.anchor (n : ℕ) : (A042097 n : ℝ) = (GenContFract.of (√572 : ℝ)).dens n` in `Proof.A042.A042097`. -/
 def A042097 (n : ℕ) : ℤ :=
   A042097.P7785683976388149602.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042097.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042097.anchor (n : ℕ) : (A042097 n : ℝ) = (GenContFract.of (√572 : ℝ)).dens n` in `Proof.A042.A042097`. -/
+def A042097.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042098.P2279445318874679447
 
@@ -3470,14 +3470,14 @@ noncomputable section
 
 /-- A042098: Numerators of continued fraction convergents to sqrt(573).
 
-Offset 0, canonical program `A042098.P2279445318874679447`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042098.P2279445318874679447`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042098.anchor (n : ℕ) : (A042098 n : ℝ) = (GenContFract.of (√573 : ℝ)).nums n` in `Proof.A042.A042098`. -/
 def A042098 (n : ℕ) : ℤ :=
   A042098.P2279445318874679447.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042098.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042098.anchor (n : ℕ) : (A042098 n : ℝ) = (GenContFract.of (√573 : ℝ)).nums n` in `Proof.A042.A042098`. -/
+def A042098.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042099.P11899259944787713039
 
@@ -3498,14 +3498,14 @@ noncomputable section
 
 /-- A042099: Denominators of continued fraction convergents to sqrt(573).
 
-Offset 0, canonical program `A042099.P11899259944787713039`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042099.P11899259944787713039`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042099.anchor (n : ℕ) : (A042099 n : ℝ) = (GenContFract.of (√573 : ℝ)).dens n` in `Proof.A042.A042099`. -/
 def A042099 (n : ℕ) : ℤ :=
   A042099.P11899259944787713039.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042099.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042099.anchor (n : ℕ) : (A042099 n : ℝ) = (GenContFract.of (√573 : ℝ)).dens n` in `Proof.A042.A042099`. -/
+def A042099.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042102.P3419314884133079675
 
@@ -3526,14 +3526,14 @@ noncomputable section
 
 /-- A042102: Numerators of continued fraction convergents to sqrt(575).
 
-Offset 0, canonical program `A042102.P3419314884133079675`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042102.P3419314884133079675`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042102.anchor (n : ℕ) : (A042102 n : ℝ) = (GenContFract.of (√575 : ℝ)).nums n` in `Proof.A042.A042102`. -/
 def A042102 (n : ℕ) : ℤ :=
   A042102.P3419314884133079675.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042102.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042102.anchor (n : ℕ) : (A042102 n : ℝ) = (GenContFract.of (√575 : ℝ)).nums n` in `Proof.A042.A042102`. -/
+def A042102.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042103.P1497681573511559934
 
@@ -3554,14 +3554,14 @@ noncomputable section
 
 /-- A042103: Denominators of continued fraction convergents to sqrt(575).
 
-Offset 0, canonical program `A042103.P1497681573511559934`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042103.P1497681573511559934`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042103.anchor (n : ℕ) : (A042103 n : ℝ) = (GenContFract.of (√575 : ℝ)).dens n` in `Proof.A042.A042103`. -/
 def A042103 (n : ℕ) : ℤ :=
   A042103.P1497681573511559934.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042103.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042103.anchor (n : ℕ) : (A042103 n : ℝ) = (GenContFract.of (√575 : ℝ)).dens n` in `Proof.A042.A042103`. -/
+def A042103.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042104.P11014654839049650762
 
@@ -3582,14 +3582,14 @@ noncomputable section
 
 /-- A042104: Numerators of continued fraction convergents to sqrt(577).
 
-Offset 0, canonical program `A042104.P11014654839049650762`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042104.P11014654839049650762`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042104.anchor (n : ℕ) : (A042104 n : ℝ) = (GenContFract.of (√577 : ℝ)).nums n` in `Proof.A042.A042104`. -/
 def A042104 (n : ℕ) : ℤ :=
   A042104.P11014654839049650762.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042104.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042104.anchor (n : ℕ) : (A042104 n : ℝ) = (GenContFract.of (√577 : ℝ)).nums n` in `Proof.A042.A042104`. -/
+def A042104.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042105.P17037170167803502363
 
@@ -3610,14 +3610,14 @@ noncomputable section
 
 /-- A042105: Denominators of continued fraction convergents to sqrt(577).
 
-Offset 0, canonical program `A042105.P17037170167803502363`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042105.P17037170167803502363`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042105.anchor (n : ℕ) : (A042105 n : ℝ) = (GenContFract.of (√577 : ℝ)).dens n` in `Proof.A042.A042105`. -/
 def A042105 (n : ℕ) : ℤ :=
   (A042105.P17037170167803502363.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042105.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042105.anchor (n : ℕ) : (A042105 n : ℝ) = (GenContFract.of (√577 : ℝ)).dens n` in `Proof.A042.A042105`. -/
+def A042105.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042108.P4036205183530622258
 
@@ -3638,14 +3638,14 @@ noncomputable section
 
 /-- A042108: Numerators of continued fraction convergents to sqrt(579).
 
-Offset 0, canonical program `A042108.P4036205183530622258`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042108.P4036205183530622258`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042108.anchor (n : ℕ) : (A042108 n : ℝ) = (GenContFract.of (√579 : ℝ)).nums n` in `Proof.A042.A042108`. -/
 def A042108 (n : ℕ) : ℤ :=
   A042108.P4036205183530622258.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042108.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042108.anchor (n : ℕ) : (A042108 n : ℝ) = (GenContFract.of (√579 : ℝ)).nums n` in `Proof.A042.A042108`. -/
+def A042108.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042109.P1272833986943775657
 
@@ -3666,14 +3666,14 @@ noncomputable section
 
 /-- A042109: Denominators of continued fraction convergents to sqrt(579).
 
-Offset 0, canonical program `A042109.P1272833986943775657`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042109.P1272833986943775657`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042109.anchor (n : ℕ) : (A042109 n : ℝ) = (GenContFract.of (√579 : ℝ)).dens n` in `Proof.A042.A042109`. -/
 def A042109 (n : ℕ) : ℤ :=
   A042109.P1272833986943775657.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042109.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042109.anchor (n : ℕ) : (A042109 n : ℝ) = (GenContFract.of (√579 : ℝ)).dens n` in `Proof.A042.A042109`. -/
+def A042109.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042110.P9634201192680252497
 
@@ -3694,14 +3694,14 @@ noncomputable section
 
 /-- A042110: Numerators of continued fraction convergents to sqrt(580).
 
-Offset 0, canonical program `A042110.P9634201192680252497`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042110.P9634201192680252497`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042110.anchor (n : ℕ) : (A042110 n : ℝ) = (GenContFract.of (√580 : ℝ)).nums n` in `Proof.A042.A042110`. -/
 def A042110 (n : ℕ) : ℤ :=
   A042110.P9634201192680252497.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042110.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042110.anchor (n : ℕ) : (A042110 n : ℝ) = (GenContFract.of (√580 : ℝ)).nums n` in `Proof.A042.A042110`. -/
+def A042110.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042111.P4827572744601733187
 
@@ -3722,14 +3722,14 @@ noncomputable section
 
 /-- A042111: Denominators of continued fraction convergents to sqrt(580).
 
-Offset 0, canonical program `A042111.P4827572744601733187`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042111.P4827572744601733187`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042111.anchor (n : ℕ) : (A042111 n : ℝ) = (GenContFract.of (√580 : ℝ)).dens n` in `Proof.A042.A042111`. -/
 def A042111 (n : ℕ) : ℤ :=
   A042111.P4827572744601733187.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042111.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042111.anchor (n : ℕ) : (A042111 n : ℝ) = (GenContFract.of (√580 : ℝ)).dens n` in `Proof.A042.A042111`. -/
+def A042111.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042114.P8966457274020470853
 
@@ -3750,14 +3750,14 @@ noncomputable section
 
 /-- A042114: Numerators of continued fraction convergents to sqrt(582).
 
-Offset 0, canonical program `A042114.P8966457274020470853`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042114.P8966457274020470853`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042114.anchor (n : ℕ) : (A042114 n : ℝ) = (GenContFract.of (√582 : ℝ)).nums n` in `Proof.A042.A042114`. -/
 def A042114 (n : ℕ) : ℤ :=
   A042114.P8966457274020470853.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042114.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042114.anchor (n : ℕ) : (A042114 n : ℝ) = (GenContFract.of (√582 : ℝ)).nums n` in `Proof.A042.A042114`. -/
+def A042114.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042115.P18221875790379452786
 
@@ -3778,14 +3778,14 @@ noncomputable section
 
 /-- A042115: Denominators of continued fraction convergents to sqrt(582).
 
-Offset 0, canonical program `A042115.P18221875790379452786`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042115.P18221875790379452786`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042115.anchor (n : ℕ) : (A042115 n : ℝ) = (GenContFract.of (√582 : ℝ)).dens n` in `Proof.A042.A042115`. -/
 def A042115 (n : ℕ) : ℤ :=
   A042115.P18221875790379452786.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042115.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042115.anchor (n : ℕ) : (A042115 n : ℝ) = (GenContFract.of (√582 : ℝ)).dens n` in `Proof.A042.A042115`. -/
+def A042115.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042118.P2769299304279573123
 
@@ -3806,14 +3806,14 @@ noncomputable section
 
 /-- A042118: Numerators of continued fraction convergents to sqrt(584).
 
-Offset 0, canonical program `A042118.P2769299304279573123`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042118.P2769299304279573123`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042118.anchor (n : ℕ) : (A042118 n : ℝ) = (GenContFract.of (√584 : ℝ)).nums n` in `Proof.A042.A042118`. -/
 def A042118 (n : ℕ) : ℤ :=
   A042118.P2769299304279573123.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042118.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042118.anchor (n : ℕ) : (A042118 n : ℝ) = (GenContFract.of (√584 : ℝ)).nums n` in `Proof.A042.A042118`. -/
+def A042118.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042119.P14332724601761209707
 
@@ -3834,14 +3834,14 @@ noncomputable section
 
 /-- A042119: Denominators of continued fraction convergents to sqrt(584).
 
-Offset 0, canonical program `A042119.P14332724601761209707`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042119.P14332724601761209707`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042119.anchor (n : ℕ) : (A042119 n : ℝ) = (GenContFract.of (√584 : ℝ)).dens n` in `Proof.A042.A042119`. -/
 def A042119 (n : ℕ) : ℤ :=
   A042119.P14332724601761209707.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042119.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042119.anchor (n : ℕ) : (A042119 n : ℝ) = (GenContFract.of (√584 : ℝ)).dens n` in `Proof.A042.A042119`. -/
+def A042119.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042126.P7405003624613542575
 
@@ -3862,14 +3862,14 @@ noncomputable section
 
 /-- A042126: Numerators of continued fraction convergents to sqrt(588).
 
-Offset 0, canonical program `A042126.P7405003624613542575`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042126.P7405003624613542575`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042126.anchor (n : ℕ) : (A042126 n : ℝ) = (GenContFract.of (√588 : ℝ)).nums n` in `Proof.A042.A042126`. -/
 def A042126 (n : ℕ) : ℤ :=
   A042126.P7405003624613542575.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042126.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042126.anchor (n : ℕ) : (A042126 n : ℝ) = (GenContFract.of (√588 : ℝ)).nums n` in `Proof.A042.A042126`. -/
+def A042126.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042127.P11072726425988701643
 
@@ -3890,14 +3890,14 @@ noncomputable section
 
 /-- A042127: Denominators of continued fraction convergents to sqrt(588).
 
-Offset 0, canonical program `A042127.P11072726425988701643`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042127.P11072726425988701643`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042127.anchor (n : ℕ) : (A042127 n : ℝ) = (GenContFract.of (√588 : ℝ)).dens n` in `Proof.A042.A042127`. -/
 def A042127 (n : ℕ) : ℤ :=
   A042127.P11072726425988701643.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042127.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042127.anchor (n : ℕ) : (A042127 n : ℝ) = (GenContFract.of (√588 : ℝ)).dens n` in `Proof.A042.A042127`. -/
+def A042127.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042134.P847948777312786986
 
@@ -3918,14 +3918,14 @@ noncomputable section
 
 /-- A042134: Numerators of continued fraction convergents to sqrt(592).
 
-Offset 0, canonical program `A042134.P847948777312786986`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042134.P847948777312786986`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042134.anchor (n : ℕ) : (A042134 n : ℝ) = (GenContFract.of (√592 : ℝ)).nums n` in `Proof.A042.A042134`. -/
 def A042134 (n : ℕ) : ℤ :=
   A042134.P847948777312786986.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042134.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042134.anchor (n : ℕ) : (A042134 n : ℝ) = (GenContFract.of (√592 : ℝ)).nums n` in `Proof.A042.A042134`. -/
+def A042134.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042135.P10074391598035256981
 
@@ -3946,14 +3946,14 @@ noncomputable section
 
 /-- A042135: Denominators of continued fraction convergents to sqrt(592).
 
-Offset 0, canonical program `A042135.P10074391598035256981`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042135.P10074391598035256981`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042135.anchor (n : ℕ) : (A042135 n : ℝ) = (GenContFract.of (√592 : ℝ)).dens n` in `Proof.A042.A042135`. -/
 def A042135 (n : ℕ) : ℤ :=
   A042135.P10074391598035256981.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042135.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042135.anchor (n : ℕ) : (A042135 n : ℝ) = (GenContFract.of (√592 : ℝ)).dens n` in `Proof.A042.A042135`. -/
+def A042135.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042150.P9356178181473127449
 
@@ -3974,14 +3974,14 @@ noncomputable section
 
 /-- A042150: Numerators of continued fraction convergents to sqrt(600).
 
-Offset 0, canonical program `A042150.P9356178181473127449`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042150.P9356178181473127449`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042150.anchor (n : ℕ) : (A042150 n : ℝ) = (GenContFract.of (√600 : ℝ)).nums n` in `Proof.A042.A042150`. -/
 def A042150 (n : ℕ) : ℤ :=
   A042150.P9356178181473127449.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042150.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042150.anchor (n : ℕ) : (A042150 n : ℝ) = (GenContFract.of (√600 : ℝ)).nums n` in `Proof.A042.A042150`. -/
+def A042150.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042151.P8442895041224723279
 
@@ -4002,14 +4002,14 @@ noncomputable section
 
 /-- A042151: Denominators of continued fraction convergents to sqrt(600).
 
-Offset 0, canonical program `A042151.P8442895041224723279`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042151.P8442895041224723279`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042151.anchor (n : ℕ) : (A042151 n : ℝ) = (GenContFract.of (√600 : ℝ)).dens n` in `Proof.A042.A042151`. -/
 def A042151 (n : ℕ) : ℤ :=
   A042151.P8442895041224723279.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042151.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042151.anchor (n : ℕ) : (A042151 n : ℝ) = (GenContFract.of (√600 : ℝ)).dens n` in `Proof.A042.A042151`. -/
+def A042151.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042180.P8407029292545271439
 
@@ -4030,14 +4030,14 @@ noncomputable section
 
 /-- A042180: Numerators of continued fraction convergents to sqrt(615).
 
-Offset 0, canonical program `A042180.P8407029292545271439`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042180.P8407029292545271439`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042180.anchor (n : ℕ) : (A042180 n : ℝ) = (GenContFract.of (√615 : ℝ)).nums n` in `Proof.A042.A042180`. -/
 def A042180 (n : ℕ) : ℤ :=
   A042180.P8407029292545271439.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042180.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042180.anchor (n : ℕ) : (A042180 n : ℝ) = (GenContFract.of (√615 : ℝ)).nums n` in `Proof.A042.A042180`. -/
+def A042180.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042181.P6888673851440906051
 
@@ -4058,14 +4058,14 @@ noncomputable section
 
 /-- A042181: Denominators of continued fraction convergents to sqrt(615).
 
-Offset 0, canonical program `A042181.P6888673851440906051`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042181.P6888673851440906051`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042181.anchor (n : ℕ) : (A042181 n : ℝ) = (GenContFract.of (√615 : ℝ)).dens n` in `Proof.A042.A042181`. -/
 def A042181 (n : ℕ) : ℤ :=
   A042181.P6888673851440906051.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042181.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042181.anchor (n : ℕ) : (A042181 n : ℝ) = (GenContFract.of (√615 : ℝ)).dens n` in `Proof.A042.A042181`. -/
+def A042181.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042190.P8992155008555515520
 
@@ -4086,14 +4086,14 @@ noncomputable section
 
 /-- A042190: Numerators of continued fraction convergents to sqrt(620).
 
-Offset 0, canonical program `A042190.P8992155008555515520`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042190.P8992155008555515520`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042190.anchor (n : ℕ) : (A042190 n : ℝ) = (GenContFract.of (√620 : ℝ)).nums n` in `Proof.A042.A042190`. -/
 def A042190 (n : ℕ) : ℤ :=
   A042190.P8992155008555515520.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042190.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042190.anchor (n : ℕ) : (A042190 n : ℝ) = (GenContFract.of (√620 : ℝ)).nums n` in `Proof.A042.A042190`. -/
+def A042190.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042191.P2427570105569801271
 
@@ -4114,14 +4114,14 @@ noncomputable section
 
 /-- A042191: Denominators of continued fraction convergents to sqrt(620).
 
-Offset 0, canonical program `A042191.P2427570105569801271`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042191.P2427570105569801271`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042191.anchor (n : ℕ) : (A042191 n : ℝ) = (GenContFract.of (√620 : ℝ)).dens n` in `Proof.A042.A042191`. -/
 def A042191 (n : ℕ) : ℤ :=
   A042191.P2427570105569801271.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042191.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042191.anchor (n : ℕ) : (A042191 n : ℝ) = (GenContFract.of (√620 : ℝ)).dens n` in `Proof.A042.A042191`. -/
+def A042191.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042198.P13208235600074893081
 
@@ -4142,14 +4142,14 @@ noncomputable section
 
 /-- A042198: Numerators of continued fraction convergents to sqrt(624).
 
-Offset 0, canonical program `A042198.P13208235600074893081`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042198.P13208235600074893081`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042198.anchor (n : ℕ) : (A042198 n : ℝ) = (GenContFract.of (√624 : ℝ)).nums n` in `Proof.A042.A042198`. -/
 def A042198 (n : ℕ) : ℤ :=
   A042198.P13208235600074893081.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042198.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042198.anchor (n : ℕ) : (A042198 n : ℝ) = (GenContFract.of (√624 : ℝ)).nums n` in `Proof.A042.A042198`. -/
+def A042198.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042199.P2237831472876385082
 
@@ -4170,14 +4170,14 @@ noncomputable section
 
 /-- A042199: Denominators of continued fraction convergents to sqrt(624).
 
-Offset 0, canonical program `A042199.P2237831472876385082`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042199.P2237831472876385082`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042199.anchor (n : ℕ) : (A042199 n : ℝ) = (GenContFract.of (√624 : ℝ)).dens n` in `Proof.A042.A042199`. -/
 def A042199 (n : ℕ) : ℤ :=
   A042199.P2237831472876385082.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042199.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042199.anchor (n : ℕ) : (A042199 n : ℝ) = (GenContFract.of (√624 : ℝ)).dens n` in `Proof.A042.A042199`. -/
+def A042199.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042200.P15125977422861060687
 
@@ -4198,14 +4198,14 @@ noncomputable section
 
 /-- A042200: Numerators of continued fraction convergents to sqrt(626).
 
-Offset 0, canonical program `A042200.P15125977422861060687`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042200.P15125977422861060687`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042200.anchor (n : ℕ) : (A042200 n : ℝ) = (GenContFract.of (√626 : ℝ)).nums n` in `Proof.A042.A042200`. -/
 def A042200 (n : ℕ) : ℤ :=
   A042200.P15125977422861060687.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042200.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042200.anchor (n : ℕ) : (A042200 n : ℝ) = (GenContFract.of (√626 : ℝ)).nums n` in `Proof.A042.A042200`. -/
+def A042200.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042201.P6551765343286267054
 
@@ -4226,14 +4226,14 @@ noncomputable section
 
 /-- A042201: Denominators of continued fraction convergents to sqrt(626).
 
-Offset 0, canonical program `A042201.P6551765343286267054`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042201.P6551765343286267054`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042201.anchor (n : ℕ) : (A042201 n : ℝ) = (GenContFract.of (√626 : ℝ)).dens n` in `Proof.A042.A042201`. -/
 def A042201 (n : ℕ) : ℤ :=
   (A042201.P6551765343286267054.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042201.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042201.anchor (n : ℕ) : (A042201 n : ℝ) = (GenContFract.of (√626 : ℝ)).dens n` in `Proof.A042.A042201`. -/
+def A042201.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042208.P1395915853810881561
 
@@ -4254,14 +4254,14 @@ noncomputable section
 
 /-- A042208: Numerators of continued fraction convergents to sqrt(630).
 
-Offset 0, canonical program `A042208.P1395915853810881561`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042208.P1395915853810881561`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042208.anchor (n : ℕ) : (A042208 n : ℝ) = (GenContFract.of (√630 : ℝ)).nums n` in `Proof.A042.A042208`. -/
 def A042208 (n : ℕ) : ℤ :=
   A042208.P1395915853810881561.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042208.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042208.anchor (n : ℕ) : (A042208 n : ℝ) = (GenContFract.of (√630 : ℝ)).nums n` in `Proof.A042.A042208`. -/
+def A042208.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042209.P5180196350011835105
 
@@ -4282,14 +4282,14 @@ noncomputable section
 
 /-- A042209: Denominators of continued fraction convergents to sqrt(630).
 
-Offset 0, canonical program `A042209.P5180196350011835105`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042209.P5180196350011835105`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042209.anchor (n : ℕ) : (A042209 n : ℝ) = (GenContFract.of (√630 : ℝ)).dens n` in `Proof.A042.A042209`. -/
 def A042209 (n : ℕ) : ℤ :=
   A042209.P5180196350011835105.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042209.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042209.anchor (n : ℕ) : (A042209 n : ℝ) = (GenContFract.of (√630 : ℝ)).dens n` in `Proof.A042.A042209`. -/
+def A042209.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042218.P1931147165895418292
 
@@ -4310,14 +4310,14 @@ noncomputable section
 
 /-- A042218: Numerators of continued fraction convergents to sqrt(635).
 
-Offset 0, canonical program `A042218.P1931147165895418292`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042218.P1931147165895418292`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042218.anchor (n : ℕ) : (A042218 n : ℝ) = (GenContFract.of (√635 : ℝ)).nums n` in `Proof.A042.A042218`. -/
 def A042218 (n : ℕ) : ℤ :=
   A042218.P1931147165895418292.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042218.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042218.anchor (n : ℕ) : (A042218 n : ℝ) = (GenContFract.of (√635 : ℝ)).nums n` in `Proof.A042.A042218`. -/
+def A042218.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042219.P2911627882861437895
 
@@ -4338,14 +4338,14 @@ noncomputable section
 
 /-- A042219: Denominators of continued fraction convergents to sqrt(635).
 
-Offset 0, canonical program `A042219.P2911627882861437895`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042219.P2911627882861437895`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042219.anchor (n : ℕ) : (A042219 n : ℝ) = (GenContFract.of (√635 : ℝ)).dens n` in `Proof.A042.A042219`. -/
 def A042219 (n : ℕ) : ℤ :=
   A042219.P2911627882861437895.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042219.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042219.anchor (n : ℕ) : (A042219 n : ℝ) = (GenContFract.of (√635 : ℝ)).dens n` in `Proof.A042.A042219`. -/
+def A042219.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042240.P14801595671602948773
 
@@ -4366,14 +4366,14 @@ noncomputable section
 
 /-- A042240: Numerators of continued fraction convergents to sqrt(646).
 
-Offset 0, canonical program `A042240.P14801595671602948773`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042240.P14801595671602948773`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042240.anchor (n : ℕ) : (A042240 n : ℝ) = (GenContFract.of (√646 : ℝ)).nums n` in `Proof.A042.A042240`. -/
 def A042240 (n : ℕ) : ℤ :=
   A042240.P14801595671602948773.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042240.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042240.anchor (n : ℕ) : (A042240 n : ℝ) = (GenContFract.of (√646 : ℝ)).nums n` in `Proof.A042.A042240`. -/
+def A042240.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042241.P10541506499898557005
 
@@ -4394,14 +4394,14 @@ noncomputable section
 
 /-- A042241: Denominators of continued fraction convergents to sqrt(646).
 
-Offset 0, canonical program `A042241.P10541506499898557005`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042241.P10541506499898557005`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042241.anchor (n : ℕ) : (A042241 n : ℝ) = (GenContFract.of (√646 : ℝ)).dens n` in `Proof.A042.A042241`. -/
 def A042241 (n : ℕ) : ℤ :=
   A042241.P10541506499898557005.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042241.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042241.anchor (n : ℕ) : (A042241 n : ℝ) = (GenContFract.of (√646 : ℝ)).dens n` in `Proof.A042.A042241`. -/
+def A042241.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042248.P12125518418890555003
 
@@ -4422,14 +4422,14 @@ noncomputable section
 
 /-- A042248: Numerators of continued fraction convergents to sqrt(650).
 
-Offset 0, canonical program `A042248.P12125518418890555003`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042248.P12125518418890555003`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042248.anchor (n : ℕ) : (A042248 n : ℝ) = (GenContFract.of (√650 : ℝ)).nums n` in `Proof.A042.A042248`. -/
 def A042248 (n : ℕ) : ℤ :=
   A042248.P12125518418890555003.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042248.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042248.anchor (n : ℕ) : (A042248 n : ℝ) = (GenContFract.of (√650 : ℝ)).nums n` in `Proof.A042.A042248`. -/
+def A042248.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042249.P11205344450646246908
 
@@ -4450,14 +4450,14 @@ noncomputable section
 
 /-- A042249: Denominators of continued fraction convergents to sqrt(650).
 
-Offset 0, canonical program `A042249.P11205344450646246908`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042249.P11205344450646246908`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042249.anchor (n : ℕ) : (A042249 n : ℝ) = (GenContFract.of (√650 : ℝ)).dens n` in `Proof.A042.A042249`. -/
 def A042249 (n : ℕ) : ℤ :=
   A042249.P11205344450646246908.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042249.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042249.anchor (n : ℕ) : (A042249 n : ℝ) = (GenContFract.of (√650 : ℝ)).dens n` in `Proof.A042.A042249`. -/
+def A042249.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042274.P11902962462473746711
 
@@ -4478,14 +4478,14 @@ noncomputable section
 
 /-- A042274: Numerators of continued fraction convergents to sqrt(663).
 
-Offset 0, canonical program `A042274.P11902962462473746711`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042274.P11902962462473746711`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042274.anchor (n : ℕ) : (A042274 n : ℝ) = (GenContFract.of (√663 : ℝ)).nums n` in `Proof.A042.A042274`. -/
 def A042274 (n : ℕ) : ℤ :=
   A042274.P11902962462473746711.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042274.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042274.anchor (n : ℕ) : (A042274 n : ℝ) = (GenContFract.of (√663 : ℝ)).nums n` in `Proof.A042.A042274`. -/
+def A042274.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042275.P1030660677313211527
 
@@ -4506,14 +4506,14 @@ noncomputable section
 
 /-- A042275: Denominators of continued fraction convergents to sqrt(663).
 
-Offset 0, canonical program `A042275.P1030660677313211527`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042275.P1030660677313211527`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042275.anchor (n : ℕ) : (A042275 n : ℝ) = (GenContFract.of (√663 : ℝ)).dens n` in `Proof.A042.A042275`. -/
 def A042275 (n : ℕ) : ℤ :=
   A042275.P1030660677313211527.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042275.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042275.anchor (n : ℕ) : (A042275 n : ℝ) = (GenContFract.of (√663 : ℝ)).dens n` in `Proof.A042.A042275`. -/
+def A042275.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042292.P12070654491539107967
 
@@ -4534,14 +4534,14 @@ noncomputable section
 
 /-- A042292: Numerators of continued fraction convergents to sqrt(672).
 
-Offset 0, canonical program `A042292.P12070654491539107967`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042292.P12070654491539107967`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042292.anchor (n : ℕ) : (A042292 n : ℝ) = (GenContFract.of (√672 : ℝ)).nums n` in `Proof.A042.A042292`. -/
 def A042292 (n : ℕ) : ℤ :=
   A042292.P12070654491539107967.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042292.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042292.anchor (n : ℕ) : (A042292 n : ℝ) = (GenContFract.of (√672 : ℝ)).nums n` in `Proof.A042.A042292`. -/
+def A042292.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042293.P4094815422030730018
 
@@ -4562,14 +4562,14 @@ noncomputable section
 
 /-- A042293: Denominators of continued fraction convergents to sqrt(672).
 
-Offset 0, canonical program `A042293.P4094815422030730018`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042293.P4094815422030730018`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042293.anchor (n : ℕ) : (A042293 n : ℝ) = (GenContFract.of (√672 : ℝ)).dens n` in `Proof.A042.A042293`. -/
 def A042293 (n : ℕ) : ℤ :=
   A042293.P4094815422030730018.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042293.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042293.anchor (n : ℕ) : (A042293 n : ℝ) = (GenContFract.of (√672 : ℝ)).dens n` in `Proof.A042.A042293`. -/
+def A042293.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042298.P6560677371426732849
 
@@ -4590,14 +4590,14 @@ noncomputable section
 
 /-- A042298: Numerators of continued fraction convergents to sqrt(675).
 
-Offset 0, canonical program `A042298.P6560677371426732849`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042298.P6560677371426732849`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042298.anchor (n : ℕ) : (A042298 n : ℝ) = (GenContFract.of (√675 : ℝ)).nums n` in `Proof.A042.A042298`. -/
 def A042298 (n : ℕ) : ℤ :=
   A042298.P6560677371426732849.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042298.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042298.anchor (n : ℕ) : (A042298 n : ℝ) = (GenContFract.of (√675 : ℝ)).nums n` in `Proof.A042.A042298`. -/
+def A042298.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042299.P6682768256537634380
 
@@ -4618,14 +4618,14 @@ noncomputable section
 
 /-- A042299: Denominators of continued fraction convergents to sqrt(675).
 
-Offset 0, canonical program `A042299.P6682768256537634380`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042299.P6682768256537634380`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042299.anchor (n : ℕ) : (A042299 n : ℝ) = (GenContFract.of (√675 : ℝ)).dens n` in `Proof.A042.A042299`. -/
 def A042299 (n : ℕ) : ℤ :=
   A042299.P6682768256537634380.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042299.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042299.anchor (n : ℕ) : (A042299 n : ℝ) = (GenContFract.of (√675 : ℝ)).dens n` in `Proof.A042.A042299`. -/
+def A042299.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042300.P173315665210422375
 
@@ -4646,14 +4646,14 @@ noncomputable section
 
 /-- A042300: Numerators of continued fraction convergents to sqrt(677).
 
-Offset 0, canonical program `A042300.P173315665210422375`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042300.P173315665210422375`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042300.anchor (n : ℕ) : (A042300 n : ℝ) = (GenContFract.of (√677 : ℝ)).nums n` in `Proof.A042.A042300`. -/
 def A042300 (n : ℕ) : ℤ :=
   A042300.P173315665210422375.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042300.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042300.anchor (n : ℕ) : (A042300 n : ℝ) = (GenContFract.of (√677 : ℝ)).nums n` in `Proof.A042.A042300`. -/
+def A042300.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042301.P8330644888705433085
 
@@ -4674,14 +4674,14 @@ noncomputable section
 
 /-- A042301: Denominators of continued fraction convergents to sqrt(677).
 
-Offset 0, canonical program `A042301.P8330644888705433085`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042301.P8330644888705433085`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042301.anchor (n : ℕ) : (A042301 n : ℝ) = (GenContFract.of (√677 : ℝ)).dens n` in `Proof.A042.A042301`. -/
 def A042301 (n : ℕ) : ℤ :=
   (A042301.P8330644888705433085.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042301.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042301.anchor (n : ℕ) : (A042301 n : ℝ) = (GenContFract.of (√677 : ℝ)).dens n` in `Proof.A042.A042301`. -/
+def A042301.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042306.P10128316180618264585
 
@@ -4702,14 +4702,14 @@ noncomputable section
 
 /-- A042306: Numerators of continued fraction convergents to sqrt(680).
 
-Offset 0, canonical program `A042306.P10128316180618264585`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042306.P10128316180618264585`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042306.anchor (n : ℕ) : (A042306 n : ℝ) = (GenContFract.of (√680 : ℝ)).nums n` in `Proof.A042.A042306`. -/
 def A042306 (n : ℕ) : ℤ :=
   A042306.P10128316180618264585.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042306.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042306.anchor (n : ℕ) : (A042306 n : ℝ) = (GenContFract.of (√680 : ℝ)).nums n` in `Proof.A042.A042306`. -/
+def A042306.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042307.P1558198845792962237
 
@@ -4730,14 +4730,14 @@ noncomputable section
 
 /-- A042307: Denominators of continued fraction convergents to sqrt(680).
 
-Offset 0, canonical program `A042307.P1558198845792962237`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042307.P1558198845792962237`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042307.anchor (n : ℕ) : (A042307 n : ℝ) = (GenContFract.of (√680 : ℝ)).dens n` in `Proof.A042.A042307`. -/
 def A042307 (n : ℕ) : ℤ :=
   A042307.P1558198845792962237.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042307.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042307.anchor (n : ℕ) : (A042307 n : ℝ) = (GenContFract.of (√680 : ℝ)).dens n` in `Proof.A042.A042307`. -/
+def A042307.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042324.P9736345496201248723
 
@@ -4758,14 +4758,14 @@ noncomputable section
 
 /-- A042324: Numerators of continued fraction convergents to sqrt(689).
 
-Offset 0, canonical program `A042324.P9736345496201248723`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042324.P9736345496201248723`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042324.anchor (n : ℕ) : (A042324 n : ℝ) = (GenContFract.of (√689 : ℝ)).nums n` in `Proof.A042.A042324`. -/
 def A042324 (n : ℕ) : ℤ :=
   A042324.P9736345496201248723.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042324.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042324.anchor (n : ℕ) : (A042324 n : ℝ) = (GenContFract.of (√689 : ℝ)).nums n` in `Proof.A042.A042324`. -/
+def A042324.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042325.P4212600164347450776
 
@@ -4786,14 +4786,14 @@ noncomputable section
 
 /-- A042325: Denominators of continued fraction convergents to sqrt(689).
 
-Offset 0, canonical program `A042325.P4212600164347450776`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042325.P4212600164347450776`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042325.anchor (n : ℕ) : (A042325 n : ℝ) = (GenContFract.of (√689 : ℝ)).dens n` in `Proof.A042.A042325`. -/
 def A042325 (n : ℕ) : ℤ :=
   A042325.P4212600164347450776.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042325.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042325.anchor (n : ℕ) : (A042325 n : ℝ) = (GenContFract.of (√689 : ℝ)).dens n` in `Proof.A042.A042325`. -/
+def A042325.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042340.P5915047499524835217
 
@@ -4814,14 +4814,14 @@ noncomputable section
 
 /-- A042340: Numerators of continued fraction convergents to sqrt(697).
 
-Offset 0, canonical program `A042340.P5915047499524835217`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042340.P5915047499524835217`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042340.anchor (n : ℕ) : (A042340 n : ℝ) = (GenContFract.of (√697 : ℝ)).nums n` in `Proof.A042.A042340`. -/
 def A042340 (n : ℕ) : ℤ :=
   A042340.P5915047499524835217.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042340.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042340.anchor (n : ℕ) : (A042340 n : ℝ) = (GenContFract.of (√697 : ℝ)).nums n` in `Proof.A042.A042340`. -/
+def A042340.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042341.P205452468633089428
 
@@ -4842,14 +4842,14 @@ noncomputable section
 
 /-- A042341: Denominators of continued fraction convergents to sqrt(697).
 
-Offset 0, canonical program `A042341.P205452468633089428`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042341.P205452468633089428`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042341.anchor (n : ℕ) : (A042341 n : ℝ) = (GenContFract.of (√697 : ℝ)).dens n` in `Proof.A042.A042341`. -/
 def A042341 (n : ℕ) : ℤ :=
   A042341.P205452468633089428.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042341.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042341.anchor (n : ℕ) : (A042341 n : ℝ) = (GenContFract.of (√697 : ℝ)).dens n` in `Proof.A042.A042341`. -/
+def A042341.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042350.P14123008708584982142
 
@@ -4870,14 +4870,14 @@ noncomputable section
 
 /-- A042350: Numerators of continued fraction convergents to sqrt(702).
 
-Offset 0, canonical program `A042350.P14123008708584982142`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042350.P14123008708584982142`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042350.anchor (n : ℕ) : (A042350 n : ℝ) = (GenContFract.of (√702 : ℝ)).nums n` in `Proof.A042.A042350`. -/
 def A042350 (n : ℕ) : ℤ :=
   A042350.P14123008708584982142.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042350.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042350.anchor (n : ℕ) : (A042350 n : ℝ) = (GenContFract.of (√702 : ℝ)).nums n` in `Proof.A042.A042350`. -/
+def A042350.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042351.P9477665814424271680
 
@@ -4898,14 +4898,14 @@ noncomputable section
 
 /-- A042351: Denominators of continued fraction convergents to sqrt(702).
 
-Offset 0, canonical program `A042351.P9477665814424271680`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042351.P9477665814424271680`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042351.anchor (n : ℕ) : (A042351 n : ℝ) = (GenContFract.of (√702 : ℝ)).dens n` in `Proof.A042.A042351`. -/
 def A042351 (n : ℕ) : ℤ :=
   A042351.P9477665814424271680.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042351.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042351.anchor (n : ℕ) : (A042351 n : ℝ) = (GenContFract.of (√702 : ℝ)).dens n` in `Proof.A042.A042351`. -/
+def A042351.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042368.P9945793735797906194
 
@@ -4926,14 +4926,14 @@ noncomputable section
 
 /-- A042368: Numerators of continued fraction convergents to sqrt(711).
 
-Offset 0, canonical program `A042368.P9945793735797906194`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042368.P9945793735797906194`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042368.anchor (n : ℕ) : (A042368 n : ℝ) = (GenContFract.of (√711 : ℝ)).nums n` in `Proof.A042.A042368`. -/
 def A042368 (n : ℕ) : ℤ :=
   A042368.P9945793735797906194.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042368.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042368.anchor (n : ℕ) : (A042368 n : ℝ) = (GenContFract.of (√711 : ℝ)).nums n` in `Proof.A042.A042368`. -/
+def A042368.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042369.P7048449530795593392
 
@@ -4954,14 +4954,14 @@ noncomputable section
 
 /-- A042369: Denominators of continued fraction convergents to sqrt(711).
 
-Offset 0, canonical program `A042369.P7048449530795593392`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042369.P7048449530795593392`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042369.anchor (n : ℕ) : (A042369 n : ℝ) = (GenContFract.of (√711 : ℝ)).dens n` in `Proof.A042.A042369`. -/
 def A042369 (n : ℕ) : ℤ :=
   A042369.P7048449530795593392.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042369.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042369.anchor (n : ℕ) : (A042369 n : ℝ) = (GenContFract.of (√711 : ℝ)).dens n` in `Proof.A042.A042369`. -/
+def A042369.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042386.P9821975407807383547
 
@@ -4982,14 +4982,14 @@ noncomputable section
 
 /-- A042386: Numerators of continued fraction convergents to sqrt(720).
 
-Offset 0, canonical program `A042386.P9821975407807383547`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042386.P9821975407807383547`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042386.anchor (n : ℕ) : (A042386 n : ℝ) = (GenContFract.of (√720 : ℝ)).nums n` in `Proof.A042.A042386`. -/
 def A042386 (n : ℕ) : ℤ :=
   A042386.P9821975407807383547.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042386.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042386.anchor (n : ℕ) : (A042386 n : ℝ) = (GenContFract.of (√720 : ℝ)).nums n` in `Proof.A042.A042386`. -/
+def A042386.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042387.P13018802944096290651
 
@@ -5010,14 +5010,14 @@ noncomputable section
 
 /-- A042387: Denominators of continued fraction convergents to sqrt(720).
 
-Offset 0, canonical program `A042387.P13018802944096290651`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042387.P13018802944096290651`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042387.anchor (n : ℕ) : (A042387 n : ℝ) = (GenContFract.of (√720 : ℝ)).dens n` in `Proof.A042.A042387`. -/
 def A042387 (n : ℕ) : ℤ :=
   A042387.P13018802944096290651.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042387.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042387.anchor (n : ℕ) : (A042387 n : ℝ) = (GenContFract.of (√720 : ℝ)).dens n` in `Proof.A042.A042387`. -/
+def A042387.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042392.P12076691381768011679
 
@@ -5038,14 +5038,14 @@ noncomputable section
 
 /-- A042392: Numerators of continued fraction convergents to sqrt(723).
 
-Offset 0, canonical program `A042392.P12076691381768011679`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042392.P12076691381768011679`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042392.anchor (n : ℕ) : (A042392 n : ℝ) = (GenContFract.of (√723 : ℝ)).nums n` in `Proof.A042.A042392`. -/
 def A042392 (n : ℕ) : ℤ :=
   A042392.P12076691381768011679.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042392.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042392.anchor (n : ℕ) : (A042392 n : ℝ) = (GenContFract.of (√723 : ℝ)).nums n` in `Proof.A042.A042392`. -/
+def A042392.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042393.P13936403767009996705
 
@@ -5066,14 +5066,14 @@ noncomputable section
 
 /-- A042393: Denominators of continued fraction convergents to sqrt(723).
 
-Offset 0, canonical program `A042393.P13936403767009996705`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042393.P13936403767009996705`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042393.anchor (n : ℕ) : (A042393 n : ℝ) = (GenContFract.of (√723 : ℝ)).dens n` in `Proof.A042.A042393`. -/
 def A042393 (n : ℕ) : ℤ :=
   A042393.P13936403767009996705.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042393.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042393.anchor (n : ℕ) : (A042393 n : ℝ) = (GenContFract.of (√723 : ℝ)).dens n` in `Proof.A042.A042393`. -/
+def A042393.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042398.P1049131537348864788
 
@@ -5094,14 +5094,14 @@ noncomputable section
 
 /-- A042398: Numerators of continued fraction convergents to sqrt(726).
 
-Offset 0, canonical program `A042398.P1049131537348864788`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042398.P1049131537348864788`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042398.anchor (n : ℕ) : (A042398 n : ℝ) = (GenContFract.of (√726 : ℝ)).nums n` in `Proof.A042.A042398`. -/
 def A042398 (n : ℕ) : ℤ :=
   A042398.P1049131537348864788.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042398.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042398.anchor (n : ℕ) : (A042398 n : ℝ) = (GenContFract.of (√726 : ℝ)).nums n` in `Proof.A042.A042398`. -/
+def A042398.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042399.P5016787760246982243
 
@@ -5122,14 +5122,14 @@ noncomputable section
 
 /-- A042399: Denominators of continued fraction convergents to sqrt(726).
 
-Offset 0, canonical program `A042399.P5016787760246982243`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042399.P5016787760246982243`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042399.anchor (n : ℕ) : (A042399 n : ℝ) = (GenContFract.of (√726 : ℝ)).dens n` in `Proof.A042.A042399`. -/
 def A042399 (n : ℕ) : ℤ :=
   A042399.P5016787760246982243.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042399.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042399.anchor (n : ℕ) : (A042399 n : ℝ) = (GenContFract.of (√726 : ℝ)).dens n` in `Proof.A042.A042399`. -/
+def A042399.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042402.P7287028875296336105
 
@@ -5150,14 +5150,14 @@ noncomputable section
 
 /-- A042402: Numerators of continued fraction convergents to sqrt(728).
 
-Offset 0, canonical program `A042402.P7287028875296336105`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042402.P7287028875296336105`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042402.anchor (n : ℕ) : (A042402 n : ℝ) = (GenContFract.of (√728 : ℝ)).nums n` in `Proof.A042.A042402`. -/
 def A042402 (n : ℕ) : ℤ :=
   A042402.P7287028875296336105.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042402.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042402.anchor (n : ℕ) : (A042402 n : ℝ) = (GenContFract.of (√728 : ℝ)).nums n` in `Proof.A042.A042402`. -/
+def A042402.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042403.P309998127687783611
 
@@ -5178,14 +5178,14 @@ noncomputable section
 
 /-- A042403: Denominators of continued fraction convergents to sqrt(728).
 
-Offset 0, canonical program `A042403.P309998127687783611`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042403.P309998127687783611`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042403.anchor (n : ℕ) : (A042403 n : ℝ) = (GenContFract.of (√728 : ℝ)).dens n` in `Proof.A042.A042403`. -/
 def A042403 (n : ℕ) : ℤ :=
   A042403.P309998127687783611.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042403.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042403.anchor (n : ℕ) : (A042403 n : ℝ) = (GenContFract.of (√728 : ℝ)).dens n` in `Proof.A042.A042403`. -/
+def A042403.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042404.P15638000021948541415
 
@@ -5206,14 +5206,14 @@ noncomputable section
 
 /-- A042404: Numerators of continued fraction convergents to sqrt(730).
 
-Offset 0, canonical program `A042404.P15638000021948541415`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042404.P15638000021948541415`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042404.anchor (n : ℕ) : (A042404 n : ℝ) = (GenContFract.of (√730 : ℝ)).nums n` in `Proof.A042.A042404`. -/
 def A042404 (n : ℕ) : ℤ :=
   A042404.P15638000021948541415.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042404.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042404.anchor (n : ℕ) : (A042404 n : ℝ) = (GenContFract.of (√730 : ℝ)).nums n` in `Proof.A042.A042404`. -/
+def A042404.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042405.P6878399625632336921
 
@@ -5234,14 +5234,14 @@ noncomputable section
 
 /-- A042405: Denominators of continued fraction convergents to sqrt(730).
 
-Offset 0, canonical program `A042405.P6878399625632336921`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042405.P6878399625632336921`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042405.anchor (n : ℕ) : (A042405 n : ℝ) = (GenContFract.of (√730 : ℝ)).dens n` in `Proof.A042.A042405`. -/
 def A042405 (n : ℕ) : ℤ :=
   (A042405.P6878399625632336921.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042405.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042405.anchor (n : ℕ) : (A042405 n : ℝ) = (GenContFract.of (√730 : ℝ)).dens n` in `Proof.A042.A042405`. -/
+def A042405.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042408.P17871418103958595691
 
@@ -5262,14 +5262,14 @@ noncomputable section
 
 /-- A042408: Numerators of continued fraction convergents to sqrt(732).
 
-Offset 0, canonical program `A042408.P17871418103958595691`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042408.P17871418103958595691`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042408.anchor (n : ℕ) : (A042408 n : ℝ) = (GenContFract.of (√732 : ℝ)).nums n` in `Proof.A042.A042408`. -/
 def A042408 (n : ℕ) : ℤ :=
   A042408.P17871418103958595691.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042408.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042408.anchor (n : ℕ) : (A042408 n : ℝ) = (GenContFract.of (√732 : ℝ)).nums n` in `Proof.A042.A042408`. -/
+def A042408.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042409.P9199531015252329874
 
@@ -5290,14 +5290,14 @@ noncomputable section
 
 /-- A042409: Denominators of continued fraction convergents to sqrt(732).
 
-Offset 0, canonical program `A042409.P9199531015252329874`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042409.P9199531015252329874`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042409.anchor (n : ℕ) : (A042409 n : ℝ) = (GenContFract.of (√732 : ℝ)).dens n` in `Proof.A042.A042409`. -/
 def A042409 (n : ℕ) : ℤ :=
   A042409.P9199531015252329874.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042409.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042409.anchor (n : ℕ) : (A042409 n : ℝ) = (GenContFract.of (√732 : ℝ)).dens n` in `Proof.A042.A042409`. -/
+def A042409.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042414.P13108268982687351519
 
@@ -5318,14 +5318,14 @@ noncomputable section
 
 /-- A042414: Numerators of continued fraction convergents to sqrt(735).
 
-Offset 0, canonical program `A042414.P13108268982687351519`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042414.P13108268982687351519`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042414.anchor (n : ℕ) : (A042414 n : ℝ) = (GenContFract.of (√735 : ℝ)).nums n` in `Proof.A042.A042414`. -/
 def A042414 (n : ℕ) : ℤ :=
   A042414.P13108268982687351519.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042414.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042414.anchor (n : ℕ) : (A042414 n : ℝ) = (GenContFract.of (√735 : ℝ)).nums n` in `Proof.A042.A042414`. -/
+def A042414.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042415.P5726732230353186374
 
@@ -5346,14 +5346,14 @@ noncomputable section
 
 /-- A042415: Denominators of continued fraction convergents to sqrt(735).
 
-Offset 0, canonical program `A042415.P5726732230353186374`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042415.P5726732230353186374`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042415.anchor (n : ℕ) : (A042415 n : ℝ) = (GenContFract.of (√735 : ℝ)).dens n` in `Proof.A042.A042415`. -/
 def A042415 (n : ℕ) : ℤ :=
   A042415.P5726732230353186374.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042415.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042415.anchor (n : ℕ) : (A042415 n : ℝ) = (GenContFract.of (√735 : ℝ)).dens n` in `Proof.A042.A042415`. -/
+def A042415.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042420.P13735386214063757501
 
@@ -5374,14 +5374,14 @@ noncomputable section
 
 /-- A042420: Numerators of continued fraction convergents to sqrt(738).
 
-Offset 0, canonical program `A042420.P13735386214063757501`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042420.P13735386214063757501`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042420.anchor (n : ℕ) : (A042420 n : ℝ) = (GenContFract.of (√738 : ℝ)).nums n` in `Proof.A042.A042420`. -/
 def A042420 (n : ℕ) : ℤ :=
   A042420.P13735386214063757501.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042420.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042420.anchor (n : ℕ) : (A042420 n : ℝ) = (GenContFract.of (√738 : ℝ)).nums n` in `Proof.A042.A042420`. -/
+def A042420.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042421.P1760640046289690139
 
@@ -5402,14 +5402,14 @@ noncomputable section
 
 /-- A042421: Denominators of continued fraction convergents to sqrt(738).
 
-Offset 0, canonical program `A042421.P1760640046289690139`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042421.P1760640046289690139`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042421.anchor (n : ℕ) : (A042421 n : ℝ) = (GenContFract.of (√738 : ℝ)).dens n` in `Proof.A042.A042421`. -/
 def A042421 (n : ℕ) : ℤ :=
   A042421.P1760640046289690139.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042421.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042421.anchor (n : ℕ) : (A042421 n : ℝ) = (GenContFract.of (√738 : ℝ)).dens n` in `Proof.A042.A042421`. -/
+def A042421.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042438.P16411349185961827908
 
@@ -5430,14 +5430,14 @@ noncomputable section
 
 /-- A042438: Numerators of continued fraction convergents to sqrt(747).
 
-Offset 0, canonical program `A042438.P16411349185961827908`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042438.P16411349185961827908`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042438.anchor (n : ℕ) : (A042438 n : ℝ) = (GenContFract.of (√747 : ℝ)).nums n` in `Proof.A042.A042438`. -/
 def A042438 (n : ℕ) : ℤ :=
   A042438.P16411349185961827908.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042438.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042438.anchor (n : ℕ) : (A042438 n : ℝ) = (GenContFract.of (√747 : ℝ)).nums n` in `Proof.A042.A042438`. -/
+def A042438.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042439.P4252490679780071286
 
@@ -5458,14 +5458,14 @@ noncomputable section
 
 /-- A042439: Denominators of continued fraction convergents to sqrt(747).
 
-Offset 0, canonical program `A042439.P4252490679780071286`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042439.P4252490679780071286`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042439.anchor (n : ℕ) : (A042439 n : ℝ) = (GenContFract.of (√747 : ℝ)).dens n` in `Proof.A042.A042439`. -/
 def A042439 (n : ℕ) : ℤ :=
   A042439.P4252490679780071286.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042439.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042439.anchor (n : ℕ) : (A042439 n : ℝ) = (GenContFract.of (√747 : ℝ)).dens n` in `Proof.A042.A042439`. -/
+def A042439.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042456.P5655236679837795534
 
@@ -5486,14 +5486,14 @@ noncomputable section
 
 /-- A042456: Numerators of continued fraction convergents to sqrt(756).
 
-Offset 0, canonical program `A042456.P5655236679837795534`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042456.P5655236679837795534`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042456.anchor (n : ℕ) : (A042456 n : ℝ) = (GenContFract.of (√756 : ℝ)).nums n` in `Proof.A042.A042456`. -/
 def A042456 (n : ℕ) : ℤ :=
   A042456.P5655236679837795534.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042456.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042456.anchor (n : ℕ) : (A042456 n : ℝ) = (GenContFract.of (√756 : ℝ)).nums n` in `Proof.A042.A042456`. -/
+def A042456.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042457.P1080881093190212481
 
@@ -5514,14 +5514,14 @@ noncomputable section
 
 /-- A042457: Denominators of continued fraction convergents to sqrt(756).
 
-Offset 0, canonical program `A042457.P1080881093190212481`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042457.P1080881093190212481`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042457.anchor (n : ℕ) : (A042457 n : ℝ) = (GenContFract.of (√756 : ℝ)).dens n` in `Proof.A042.A042457`. -/
 def A042457 (n : ℕ) : ℤ :=
   A042457.P1080881093190212481.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042457.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042457.anchor (n : ℕ) : (A042457 n : ℝ) = (GenContFract.of (√756 : ℝ)).dens n` in `Proof.A042.A042457`. -/
+def A042457.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042484.P17974490404640590287
 
@@ -5542,14 +5542,14 @@ noncomputable section
 
 /-- A042484: Numerators of continued fraction convergents to sqrt(770).
 
-Offset 0, canonical program `A042484.P17974490404640590287`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042484.P17974490404640590287`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042484.anchor (n : ℕ) : (A042484 n : ℝ) = (GenContFract.of (√770 : ℝ)).nums n` in `Proof.A042.A042484`. -/
 def A042484 (n : ℕ) : ℤ :=
   A042484.P17974490404640590287.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042484.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042484.anchor (n : ℕ) : (A042484 n : ℝ) = (GenContFract.of (√770 : ℝ)).nums n` in `Proof.A042.A042484`. -/
+def A042484.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042485.P17330649644404306320
 
@@ -5570,14 +5570,14 @@ noncomputable section
 
 /-- A042485: Denominators of continued fraction convergents to sqrt(770).
 
-Offset 0, canonical program `A042485.P17330649644404306320`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042485.P17330649644404306320`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042485.anchor (n : ℕ) : (A042485 n : ℝ) = (GenContFract.of (√770 : ℝ)).dens n` in `Proof.A042.A042485`. -/
 def A042485 (n : ℕ) : ℤ :=
   A042485.P17330649644404306320.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042485.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042485.anchor (n : ℕ) : (A042485 n : ℝ) = (GenContFract.of (√770 : ℝ)).dens n` in `Proof.A042.A042485`. -/
+def A042485.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042496.P9505071352104672031
 
@@ -5598,14 +5598,14 @@ noncomputable section
 
 /-- A042496: Numerators of continued fraction convergents to sqrt(776).
 
-Offset 0, canonical program `A042496.P9505071352104672031`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042496.P9505071352104672031`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042496.anchor (n : ℕ) : (A042496 n : ℝ) = (GenContFract.of (√776 : ℝ)).nums n` in `Proof.A042.A042496`. -/
 def A042496 (n : ℕ) : ℤ :=
   A042496.P9505071352104672031.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042496.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042496.anchor (n : ℕ) : (A042496 n : ℝ) = (GenContFract.of (√776 : ℝ)).nums n` in `Proof.A042.A042496`. -/
+def A042496.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042497.P3444997367663184126
 
@@ -5626,14 +5626,14 @@ noncomputable section
 
 /-- A042497: Denominators of continued fraction convergents to sqrt(776).
 
-Offset 0, canonical program `A042497.P3444997367663184126`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042497.P3444997367663184126`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042497.anchor (n : ℕ) : (A042497 n : ℝ) = (GenContFract.of (√776 : ℝ)).dens n` in `Proof.A042.A042497`. -/
 def A042497 (n : ℕ) : ℤ :=
   A042497.P3444997367663184126.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042497.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042497.anchor (n : ℕ) : (A042497 n : ℝ) = (GenContFract.of (√776 : ℝ)).dens n` in `Proof.A042.A042497`. -/
+def A042497.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042498.P2902596351206057373
 
@@ -5654,14 +5654,14 @@ noncomputable section
 
 /-- A042498: Numerators of continued fraction convergents to sqrt(777).
 
-Offset 0, canonical program `A042498.P2902596351206057373`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042498.P2902596351206057373`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042498.anchor (n : ℕ) : (A042498 n : ℝ) = (GenContFract.of (√777 : ℝ)).nums n` in `Proof.A042.A042498`. -/
 def A042498 (n : ℕ) : ℤ :=
   A042498.P2902596351206057373.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042498.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042498.anchor (n : ℕ) : (A042498 n : ℝ) = (GenContFract.of (√777 : ℝ)).nums n` in `Proof.A042.A042498`. -/
+def A042498.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042499.P4894747929712859761
 
@@ -5682,14 +5682,14 @@ noncomputable section
 
 /-- A042499: Denominators of continued fraction convergents to sqrt(777).
 
-Offset 0, canonical program `A042499.P4894747929712859761`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042499.P4894747929712859761`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042499.anchor (n : ℕ) : (A042499 n : ℝ) = (GenContFract.of (√777 : ℝ)).dens n` in `Proof.A042.A042499`. -/
 def A042499 (n : ℕ) : ℤ :=
   A042499.P4894747929712859761.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042499.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042499.anchor (n : ℕ) : (A042499 n : ℝ) = (GenContFract.of (√777 : ℝ)).dens n` in `Proof.A042.A042499`. -/
+def A042499.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042504.P15838418774272004729
 
@@ -5710,14 +5710,14 @@ noncomputable section
 
 /-- A042504: Numerators of continued fraction convergents to sqrt(780).
 
-Offset 0, canonical program `A042504.P15838418774272004729`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042504.P15838418774272004729`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042504.anchor (n : ℕ) : (A042504 n : ℝ) = (GenContFract.of (√780 : ℝ)).nums n` in `Proof.A042.A042504`. -/
 def A042504 (n : ℕ) : ℤ :=
   A042504.P15838418774272004729.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042504.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042504.anchor (n : ℕ) : (A042504 n : ℝ) = (GenContFract.of (√780 : ℝ)).nums n` in `Proof.A042.A042504`. -/
+def A042504.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042505.P10904875202848583017
 
@@ -5738,14 +5738,14 @@ noncomputable section
 
 /-- A042505: Denominators of continued fraction convergents to sqrt(780).
 
-Offset 0, canonical program `A042505.P10904875202848583017`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042505.P10904875202848583017`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042505.anchor (n : ℕ) : (A042505 n : ℝ) = (GenContFract.of (√780 : ℝ)).dens n` in `Proof.A042.A042505`. -/
 def A042505 (n : ℕ) : ℤ :=
   A042505.P10904875202848583017.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042505.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042505.anchor (n : ℕ) : (A042505 n : ℝ) = (GenContFract.of (√780 : ℝ)).dens n` in `Proof.A042.A042505`. -/
+def A042505.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042510.P13889652349619763437
 
@@ -5766,14 +5766,14 @@ noncomputable section
 
 /-- A042510: Numerators of continued fraction convergents to sqrt(783).
 
-Offset 0, canonical program `A042510.P13889652349619763437`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042510.P13889652349619763437`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042510.anchor (n : ℕ) : (A042510 n : ℝ) = (GenContFract.of (√783 : ℝ)).nums n` in `Proof.A042.A042510`. -/
 def A042510 (n : ℕ) : ℤ :=
   A042510.P13889652349619763437.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042510.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042510.anchor (n : ℕ) : (A042510 n : ℝ) = (GenContFract.of (√783 : ℝ)).nums n` in `Proof.A042.A042510`. -/
+def A042510.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042511.P4233992975454410829
 
@@ -5794,14 +5794,14 @@ noncomputable section
 
 /-- A042511: Denominators of continued fraction convergents to sqrt(783).
 
-Offset 0, canonical program `A042511.P4233992975454410829`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042511.P4233992975454410829`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042511.anchor (n : ℕ) : (A042511 n : ℝ) = (GenContFract.of (√783 : ℝ)).dens n` in `Proof.A042.A042511`. -/
 def A042511 (n : ℕ) : ℤ :=
   A042511.P4233992975454410829.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042511.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042511.anchor (n : ℕ) : (A042511 n : ℝ) = (GenContFract.of (√783 : ℝ)).dens n` in `Proof.A042.A042511`. -/
+def A042511.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042512.P6111859540188846764
 
@@ -5822,14 +5822,14 @@ noncomputable section
 
 /-- A042512: Numerators of continued fraction convergents to sqrt(785).
 
-Offset 0, canonical program `A042512.P6111859540188846764`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042512.P6111859540188846764`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042512.anchor (n : ℕ) : (A042512 n : ℝ) = (GenContFract.of (√785 : ℝ)).nums n` in `Proof.A042.A042512`. -/
 def A042512 (n : ℕ) : ℤ :=
   A042512.P6111859540188846764.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042512.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042512.anchor (n : ℕ) : (A042512 n : ℝ) = (GenContFract.of (√785 : ℝ)).nums n` in `Proof.A042.A042512`. -/
+def A042512.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042513.P7842400077651823684
 
@@ -5850,14 +5850,14 @@ noncomputable section
 
 /-- A042513: Denominators of continued fraction convergents to sqrt(785).
 
-Offset 0, canonical program `A042513.P7842400077651823684`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042513.P7842400077651823684`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042513.anchor (n : ℕ) : (A042513 n : ℝ) = (GenContFract.of (√785 : ℝ)).dens n` in `Proof.A042.A042513`. -/
 def A042513 (n : ℕ) : ℤ :=
   (A042513.P7842400077651823684.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042513.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042513.anchor (n : ℕ) : (A042513 n : ℝ) = (GenContFract.of (√785 : ℝ)).dens n` in `Proof.A042.A042513`. -/
+def A042513.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042518.P5148271728148541641
 
@@ -5878,14 +5878,14 @@ noncomputable section
 
 /-- A042518: Numerators of continued fraction convergents to sqrt(788).
 
-Offset 0, canonical program `A042518.P5148271728148541641`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042518.P5148271728148541641`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042518.anchor (n : ℕ) : (A042518 n : ℝ) = (GenContFract.of (√788 : ℝ)).nums n` in `Proof.A042.A042518`. -/
 def A042518 (n : ℕ) : ℤ :=
   A042518.P5148271728148541641.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042518.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042518.anchor (n : ℕ) : (A042518 n : ℝ) = (GenContFract.of (√788 : ℝ)).nums n` in `Proof.A042.A042518`. -/
+def A042518.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042519.P1949552566778527829
 
@@ -5906,14 +5906,14 @@ noncomputable section
 
 /-- A042519: Denominators of continued fraction convergents to sqrt(788).
 
-Offset 0, canonical program `A042519.P1949552566778527829`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042519.P1949552566778527829`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042519.anchor (n : ℕ) : (A042519 n : ℝ) = (GenContFract.of (√788 : ℝ)).dens n` in `Proof.A042.A042519`. -/
 def A042519 (n : ℕ) : ℤ :=
   A042519.P1949552566778527829.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042519.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042519.anchor (n : ℕ) : (A042519 n : ℝ) = (GenContFract.of (√788 : ℝ)).dens n` in `Proof.A042.A042519`. -/
+def A042519.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042524.P15946178272617405046
 
@@ -5934,14 +5934,14 @@ noncomputable section
 
 /-- A042524: Numerators of continued fraction convergents to sqrt(791).
 
-Offset 0, canonical program `A042524.P15946178272617405046`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042524.P15946178272617405046`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042524.anchor (n : ℕ) : (A042524 n : ℝ) = (GenContFract.of (√791 : ℝ)).nums n` in `Proof.A042.A042524`. -/
 def A042524 (n : ℕ) : ℤ :=
   A042524.P15946178272617405046.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042524.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042524.anchor (n : ℕ) : (A042524 n : ℝ) = (GenContFract.of (√791 : ℝ)).nums n` in `Proof.A042.A042524`. -/
+def A042524.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042525.P17875606806033166183
 
@@ -5962,14 +5962,14 @@ noncomputable section
 
 /-- A042525: Denominators of continued fraction convergents to sqrt(791).
 
-Offset 0, canonical program `A042525.P17875606806033166183`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042525.P17875606806033166183`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042525.anchor (n : ℕ) : (A042525 n : ℝ) = (GenContFract.of (√791 : ℝ)).dens n` in `Proof.A042.A042525`. -/
 def A042525 (n : ℕ) : ℤ :=
   A042525.P17875606806033166183.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042525.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042525.anchor (n : ℕ) : (A042525 n : ℝ) = (GenContFract.of (√791 : ℝ)).dens n` in `Proof.A042.A042525`. -/
+def A042525.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042526.P15234561958344793271
 
@@ -5990,14 +5990,14 @@ noncomputable section
 
 /-- A042526: Numerators of continued fraction convergents to sqrt(792).
 
-Offset 0, canonical program `A042526.P15234561958344793271`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042526.P15234561958344793271`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042526.anchor (n : ℕ) : (A042526 n : ℝ) = (GenContFract.of (√792 : ℝ)).nums n` in `Proof.A042.A042526`. -/
 def A042526 (n : ℕ) : ℤ :=
   A042526.P15234561958344793271.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042526.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042526.anchor (n : ℕ) : (A042526 n : ℝ) = (GenContFract.of (√792 : ℝ)).nums n` in `Proof.A042.A042526`. -/
+def A042526.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042527.P13284488342002944513
 
@@ -6018,14 +6018,14 @@ noncomputable section
 
 /-- A042527: Denominators of continued fraction convergents to sqrt(792).
 
-Offset 0, canonical program `A042527.P13284488342002944513`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042527.P13284488342002944513`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042527.anchor (n : ℕ) : (A042527 n : ℝ) = (GenContFract.of (√792 : ℝ)).dens n` in `Proof.A042.A042527`. -/
 def A042527 (n : ℕ) : ℤ :=
   A042527.P13284488342002944513.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042527.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042527.anchor (n : ℕ) : (A042527 n : ℝ) = (GenContFract.of (√792 : ℝ)).dens n` in `Proof.A042.A042527`. -/
+def A042527.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042538.P9985038438075703373
 
@@ -6046,14 +6046,14 @@ noncomputable section
 
 /-- A042538: Numerators of continued fraction convergents to sqrt(798).
 
-Offset 0, canonical program `A042538.P9985038438075703373`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042538.P9985038438075703373`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042538.anchor (n : ℕ) : (A042538 n : ℝ) = (GenContFract.of (√798 : ℝ)).nums n` in `Proof.A042.A042538`. -/
 def A042538 (n : ℕ) : ℤ :=
   A042538.P9985038438075703373.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042538.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042538.anchor (n : ℕ) : (A042538 n : ℝ) = (GenContFract.of (√798 : ℝ)).nums n` in `Proof.A042.A042538`. -/
+def A042538.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042539.P6181764605880865453
 
@@ -6074,14 +6074,14 @@ noncomputable section
 
 /-- A042539: Denominators of continued fraction convergents to sqrt(798).
 
-Offset 0, canonical program `A042539.P6181764605880865453`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042539.P6181764605880865453`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042539.anchor (n : ℕ) : (A042539 n : ℝ) = (GenContFract.of (√798 : ℝ)).dens n` in `Proof.A042.A042539`. -/
 def A042539 (n : ℕ) : ℤ :=
   A042539.P6181764605880865453.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042539.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042539.anchor (n : ℕ) : (A042539 n : ℝ) = (GenContFract.of (√798 : ℝ)).dens n` in `Proof.A042.A042539`. -/
+def A042539.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042540.P6482487796823086487
 
@@ -6102,14 +6102,14 @@ noncomputable section
 
 /-- A042540: Numerators of continued fraction convergents to sqrt(799).
 
-Offset 0, canonical program `A042540.P6482487796823086487`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042540.P6482487796823086487`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042540.anchor (n : ℕ) : (A042540 n : ℝ) = (GenContFract.of (√799 : ℝ)).nums n` in `Proof.A042.A042540`. -/
 def A042540 (n : ℕ) : ℤ :=
   A042540.P6482487796823086487.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042540.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042540.anchor (n : ℕ) : (A042540 n : ℝ) = (GenContFract.of (√799 : ℝ)).nums n` in `Proof.A042.A042540`. -/
+def A042540.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042541.P16845654584805370190
 
@@ -6130,14 +6130,14 @@ noncomputable section
 
 /-- A042541: Denominators of continued fraction convergents to sqrt(799).
 
-Offset 0, canonical program `A042541.P16845654584805370190`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042541.P16845654584805370190`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042541.anchor (n : ℕ) : (A042541 n : ℝ) = (GenContFract.of (√799 : ℝ)).dens n` in `Proof.A042.A042541`. -/
 def A042541 (n : ℕ) : ℤ :=
   A042541.P16845654584805370190.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042541.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042541.anchor (n : ℕ) : (A042541 n : ℝ) = (GenContFract.of (√799 : ℝ)).dens n` in `Proof.A042.A042541`. -/
+def A042541.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042566.P11614867163836888386
 
@@ -6158,14 +6158,14 @@ noncomputable section
 
 /-- A042566: Numerators of continued fraction convergents to sqrt(812).
 
-Offset 0, canonical program `A042566.P11614867163836888386`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042566.P11614867163836888386`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042566.anchor (n : ℕ) : (A042566 n : ℝ) = (GenContFract.of (√812 : ℝ)).nums n` in `Proof.A042.A042566`. -/
 def A042566 (n : ℕ) : ℤ :=
   A042566.P11614867163836888386.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042566.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042566.anchor (n : ℕ) : (A042566 n : ℝ) = (GenContFract.of (√812 : ℝ)).nums n` in `Proof.A042.A042566`. -/
+def A042566.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042567.P10718276246385651684
 
@@ -6186,14 +6186,14 @@ noncomputable section
 
 /-- A042567: Denominators of continued fraction convergents to sqrt(812).
 
-Offset 0, canonical program `A042567.P10718276246385651684`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042567.P10718276246385651684`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042567.anchor (n : ℕ) : (A042567 n : ℝ) = (GenContFract.of (√812 : ℝ)).dens n` in `Proof.A042.A042567`. -/
 def A042567 (n : ℕ) : ℤ :=
   A042567.P10718276246385651684.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042567.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042567.anchor (n : ℕ) : (A042567 n : ℝ) = (GenContFract.of (√812 : ℝ)).dens n` in `Proof.A042.A042567`. -/
+def A042567.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042576.P3406498807243833230
 
@@ -6214,14 +6214,14 @@ noncomputable section
 
 /-- A042576: Numerators of continued fraction convergents to sqrt(817).
 
-Offset 0, canonical program `A042576.P3406498807243833230`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042576.P3406498807243833230`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042576.anchor (n : ℕ) : (A042576 n : ℝ) = (GenContFract.of (√817 : ℝ)).nums n` in `Proof.A042.A042576`. -/
 def A042576 (n : ℕ) : ℤ :=
   A042576.P3406498807243833230.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042576.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042576.anchor (n : ℕ) : (A042576 n : ℝ) = (GenContFract.of (√817 : ℝ)).nums n` in `Proof.A042.A042576`. -/
+def A042576.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042577.P2724512202941748680
 
@@ -6242,14 +6242,14 @@ noncomputable section
 
 /-- A042577: Denominators of continued fraction convergents to sqrt(817).
 
-Offset 0, canonical program `A042577.P2724512202941748680`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042577.P2724512202941748680`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042577.anchor (n : ℕ) : (A042577 n : ℝ) = (GenContFract.of (√817 : ℝ)).dens n` in `Proof.A042.A042577`. -/
 def A042577 (n : ℕ) : ℤ :=
   A042577.P2724512202941748680.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042577.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042577.anchor (n : ℕ) : (A042577 n : ℝ) = (GenContFract.of (√817 : ℝ)).dens n` in `Proof.A042.A042577`. -/
+def A042577.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042578.P5749991441787989986
 
@@ -6270,14 +6270,14 @@ noncomputable section
 
 /-- A042578: Numerators of continued fraction convergents to sqrt(818).
 
-Offset 0, canonical program `A042578.P5749991441787989986`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042578.P5749991441787989986`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042578.anchor (n : ℕ) : (A042578 n : ℝ) = (GenContFract.of (√818 : ℝ)).nums n` in `Proof.A042.A042578`. -/
 def A042578 (n : ℕ) : ℤ :=
   A042578.P5749991441787989986.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042578.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042578.anchor (n : ℕ) : (A042578 n : ℝ) = (GenContFract.of (√818 : ℝ)).nums n` in `Proof.A042.A042578`. -/
+def A042578.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042579.P12787029388015802348
 
@@ -6298,14 +6298,14 @@ noncomputable section
 
 /-- A042579: Denominators of continued fraction convergents to sqrt(818).
 
-Offset 0, canonical program `A042579.P12787029388015802348`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042579.P12787029388015802348`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042579.anchor (n : ℕ) : (A042579 n : ℝ) = (GenContFract.of (√818 : ℝ)).dens n` in `Proof.A042.A042579`. -/
 def A042579 (n : ℕ) : ℤ :=
   A042579.P12787029388015802348.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042579.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042579.anchor (n : ℕ) : (A042579 n : ℝ) = (GenContFract.of (√818 : ℝ)).dens n` in `Proof.A042.A042579`. -/
+def A042579.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042622.P2926675233705836400
 
@@ -6326,14 +6326,14 @@ noncomputable section
 
 /-- A042622: Numerators of continued fraction convergents to sqrt(840).
 
-Offset 0, canonical program `A042622.P2926675233705836400`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042622.P2926675233705836400`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042622.anchor (n : ℕ) : (A042622 n : ℝ) = (GenContFract.of (√840 : ℝ)).nums n` in `Proof.A042.A042622`. -/
 def A042622 (n : ℕ) : ℤ :=
   A042622.P2926675233705836400.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042622.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042622.anchor (n : ℕ) : (A042622 n : ℝ) = (GenContFract.of (√840 : ℝ)).nums n` in `Proof.A042.A042622`. -/
+def A042622.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042623.P13242127576270006831
 
@@ -6354,14 +6354,14 @@ noncomputable section
 
 /-- A042623: Denominators of continued fraction convergents to sqrt(840).
 
-Offset 0, canonical program `A042623.P13242127576270006831`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042623.P13242127576270006831`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042623.anchor (n : ℕ) : (A042623 n : ℝ) = (GenContFract.of (√840 : ℝ)).dens n` in `Proof.A042.A042623`. -/
 def A042623 (n : ℕ) : ℤ :=
   A042623.P13242127576270006831.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042623.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042623.anchor (n : ℕ) : (A042623 n : ℝ) = (GenContFract.of (√840 : ℝ)).dens n` in `Proof.A042.A042623`. -/
+def A042623.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042624.P10837211363243708127
 
@@ -6382,14 +6382,14 @@ noncomputable section
 
 /-- A042624: Numerators of continued fraction convergents to sqrt(842).
 
-Offset 0, canonical program `A042624.P10837211363243708127`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042624.P10837211363243708127`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042624.anchor (n : ℕ) : (A042624 n : ℝ) = (GenContFract.of (√842 : ℝ)).nums n` in `Proof.A042.A042624`. -/
 def A042624 (n : ℕ) : ℤ :=
   A042624.P10837211363243708127.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042624.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042624.anchor (n : ℕ) : (A042624 n : ℝ) = (GenContFract.of (√842 : ℝ)).nums n` in `Proof.A042.A042624`. -/
+def A042624.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042625.P5308660141614182645
 
@@ -6410,14 +6410,14 @@ noncomputable section
 
 /-- A042625: Denominators of continued fraction convergents to sqrt(842).
 
-Offset 0, canonical program `A042625.P5308660141614182645`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042625.P5308660141614182645`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042625.anchor (n : ℕ) : (A042625 n : ℝ) = (GenContFract.of (√842 : ℝ)).dens n` in `Proof.A042.A042625`. -/
 def A042625 (n : ℕ) : ℤ :=
   (A042625.P5308660141614182645.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042625.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042625.anchor (n : ℕ) : (A042625 n : ℝ) = (GenContFract.of (√842 : ℝ)).dens n` in `Proof.A042.A042625`. -/
+def A042625.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042680.P16184604511840155403
 
@@ -6438,14 +6438,14 @@ noncomputable section
 
 /-- A042680: Numerators of continued fraction convergents to sqrt(870).
 
-Offset 0, canonical program `A042680.P16184604511840155403`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042680.P16184604511840155403`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042680.anchor (n : ℕ) : (A042680 n : ℝ) = (GenContFract.of (√870 : ℝ)).nums n` in `Proof.A042.A042680`. -/
 def A042680 (n : ℕ) : ℤ :=
   A042680.P16184604511840155403.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042680.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042680.anchor (n : ℕ) : (A042680 n : ℝ) = (GenContFract.of (√870 : ℝ)).nums n` in `Proof.A042.A042680`. -/
+def A042680.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042681.P17189706849187608597
 
@@ -6466,14 +6466,14 @@ noncomputable section
 
 /-- A042681: Denominators of continued fraction convergents to sqrt(870).
 
-Offset 0, canonical program `A042681.P17189706849187608597`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042681.P17189706849187608597`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042681.anchor (n : ℕ) : (A042681 n : ℝ) = (GenContFract.of (√870 : ℝ)).dens n` in `Proof.A042.A042681`. -/
 def A042681 (n : ℕ) : ℤ :=
   A042681.P17189706849187608597.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042681.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042681.anchor (n : ℕ) : (A042681 n : ℝ) = (GenContFract.of (√870 : ℝ)).dens n` in `Proof.A042.A042681`. -/
+def A042681.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042700.P1212084408002466760
 
@@ -6494,14 +6494,14 @@ noncomputable section
 
 /-- A042700: Numerators of continued fraction convergents to sqrt(880).
 
-Offset 0, canonical program `A042700.P1212084408002466760`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042700.P1212084408002466760`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042700.anchor (n : ℕ) : (A042700 n : ℝ) = (GenContFract.of (√880 : ℝ)).nums n` in `Proof.A042.A042700`. -/
 def A042700 (n : ℕ) : ℤ :=
   A042700.P1212084408002466760.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042700.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042700.anchor (n : ℕ) : (A042700 n : ℝ) = (GenContFract.of (√880 : ℝ)).nums n` in `Proof.A042.A042700`. -/
+def A042700.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042701.P15143850389810158012
 
@@ -6522,14 +6522,14 @@ noncomputable section
 
 /-- A042701: Denominators of continued fraction convergents to sqrt(880).
 
-Offset 0, canonical program `A042701.P15143850389810158012`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042701.P15143850389810158012`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042701.anchor (n : ℕ) : (A042701 n : ℝ) = (GenContFract.of (√880 : ℝ)).dens n` in `Proof.A042.A042701`. -/
 def A042701 (n : ℕ) : ℤ :=
   A042701.P15143850389810158012.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042701.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042701.anchor (n : ℕ) : (A042701 n : ℝ) = (GenContFract.of (√880 : ℝ)).dens n` in `Proof.A042.A042701`. -/
+def A042701.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042710.P14675622694299700257
 
@@ -6550,14 +6550,14 @@ noncomputable section
 
 /-- A042710: Numerators of continued fraction convergents to sqrt(885).
 
-Offset 0, canonical program `A042710.P14675622694299700257`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042710.P14675622694299700257`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042710.anchor (n : ℕ) : (A042710 n : ℝ) = (GenContFract.of (√885 : ℝ)).nums n` in `Proof.A042.A042710`. -/
 def A042710 (n : ℕ) : ℤ :=
   A042710.P14675622694299700257.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042710.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042710.anchor (n : ℕ) : (A042710 n : ℝ) = (GenContFract.of (√885 : ℝ)).nums n` in `Proof.A042.A042710`. -/
+def A042710.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042711.P2511236996821012059
 
@@ -6578,14 +6578,14 @@ noncomputable section
 
 /-- A042711: Denominators of continued fraction convergents to sqrt(885).
 
-Offset 0, canonical program `A042711.P2511236996821012059`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042711.P2511236996821012059`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042711.anchor (n : ℕ) : (A042711 n : ℝ) = (GenContFract.of (√885 : ℝ)).dens n` in `Proof.A042.A042711`. -/
 def A042711 (n : ℕ) : ℤ :=
   A042711.P2511236996821012059.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042711.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042711.anchor (n : ℕ) : (A042711 n : ℝ) = (GenContFract.of (√885 : ℝ)).dens n` in `Proof.A042.A042711`. -/
+def A042711.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042716.P9556483871126064077
 
@@ -6606,14 +6606,14 @@ noncomputable section
 
 /-- A042716: Numerators of continued fraction convergents to sqrt(888).
 
-Offset 0, canonical program `A042716.P9556483871126064077`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042716.P9556483871126064077`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042716.anchor (n : ℕ) : (A042716 n : ℝ) = (GenContFract.of (√888 : ℝ)).nums n` in `Proof.A042.A042716`. -/
 def A042716 (n : ℕ) : ℤ :=
   A042716.P9556483871126064077.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042716.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042716.anchor (n : ℕ) : (A042716 n : ℝ) = (GenContFract.of (√888 : ℝ)).nums n` in `Proof.A042.A042716`. -/
+def A042716.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042717.P5214942169255389344
 
@@ -6634,14 +6634,14 @@ noncomputable section
 
 /-- A042717: Denominators of continued fraction convergents to sqrt(888).
 
-Offset 0, canonical program `A042717.P5214942169255389344`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042717.P5214942169255389344`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042717.anchor (n : ℕ) : (A042717 n : ℝ) = (GenContFract.of (√888 : ℝ)).dens n` in `Proof.A042.A042717`. -/
 def A042717 (n : ℕ) : ℤ :=
   A042717.P5214942169255389344.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042717.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042717.anchor (n : ℕ) : (A042717 n : ℝ) = (GenContFract.of (√888 : ℝ)).dens n` in `Proof.A042.A042717`. -/
+def A042717.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042720.P11509828905076518481
 
@@ -6662,14 +6662,14 @@ noncomputable section
 
 /-- A042720: Numerators of continued fraction convergents to sqrt(890).
 
-Offset 0, canonical program `A042720.P11509828905076518481`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042720.P11509828905076518481`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042720.anchor (n : ℕ) : (A042720 n : ℝ) = (GenContFract.of (√890 : ℝ)).nums n` in `Proof.A042.A042720`. -/
 def A042720 (n : ℕ) : ℤ :=
   A042720.P11509828905076518481.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042720.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042720.anchor (n : ℕ) : (A042720 n : ℝ) = (GenContFract.of (√890 : ℝ)).nums n` in `Proof.A042.A042720`. -/
+def A042720.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042721.P4867043857761167769
 
@@ -6690,14 +6690,14 @@ noncomputable section
 
 /-- A042721: Denominators of continued fraction convergents to sqrt(890).
 
-Offset 0, canonical program `A042721.P4867043857761167769`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042721.P4867043857761167769`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042721.anchor (n : ℕ) : (A042721 n : ℝ) = (GenContFract.of (√890 : ℝ)).dens n` in `Proof.A042.A042721`. -/
 def A042721 (n : ℕ) : ℤ :=
   A042721.P4867043857761167769.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042721.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042721.anchor (n : ℕ) : (A042721 n : ℝ) = (GenContFract.of (√890 : ℝ)).dens n` in `Proof.A042.A042721`. -/
+def A042721.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042728.P13412184490236342631
 
@@ -6718,14 +6718,14 @@ noncomputable section
 
 /-- A042728: Numerators of continued fraction convergents to sqrt(894).
 
-Offset 0, canonical program `A042728.P13412184490236342631`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042728.P13412184490236342631`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042728.anchor (n : ℕ) : (A042728 n : ℝ) = (GenContFract.of (√894 : ℝ)).nums n` in `Proof.A042.A042728`. -/
 def A042728 (n : ℕ) : ℤ :=
   A042728.P13412184490236342631.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042728.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042728.anchor (n : ℕ) : (A042728 n : ℝ) = (GenContFract.of (√894 : ℝ)).nums n` in `Proof.A042.A042728`. -/
+def A042728.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042729.P11008414076753163978
 
@@ -6746,14 +6746,14 @@ noncomputable section
 
 /-- A042729: Denominators of continued fraction convergents to sqrt(894).
 
-Offset 0, canonical program `A042729.P11008414076753163978`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042729.P11008414076753163978`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042729.anchor (n : ℕ) : (A042729 n : ℝ) = (GenContFract.of (√894 : ℝ)).dens n` in `Proof.A042.A042729`. -/
 def A042729 (n : ℕ) : ℤ :=
   A042729.P11008414076753163978.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042729.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042729.anchor (n : ℕ) : (A042729 n : ℝ) = (GenContFract.of (√894 : ℝ)).dens n` in `Proof.A042.A042729`. -/
+def A042729.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042730.P17451839292188764674
 
@@ -6774,14 +6774,14 @@ noncomputable section
 
 /-- A042730: Numerators of continued fraction convergents to sqrt(895).
 
-Offset 0, canonical program `A042730.P17451839292188764674`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042730.P17451839292188764674`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042730.anchor (n : ℕ) : (A042730 n : ℝ) = (GenContFract.of (√895 : ℝ)).nums n` in `Proof.A042.A042730`. -/
 def A042730 (n : ℕ) : ℤ :=
   A042730.P17451839292188764674.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042730.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042730.anchor (n : ℕ) : (A042730 n : ℝ) = (GenContFract.of (√895 : ℝ)).nums n` in `Proof.A042.A042730`. -/
+def A042730.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042731.P6667880933139506347
 
@@ -6802,14 +6802,14 @@ noncomputable section
 
 /-- A042731: Denominators of continued fraction convergents to sqrt(895).
 
-Offset 0, canonical program `A042731.P6667880933139506347`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042731.P6667880933139506347`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042731.anchor (n : ℕ) : (A042731 n : ℝ) = (GenContFract.of (√895 : ℝ)).dens n` in `Proof.A042.A042731`. -/
 def A042731 (n : ℕ) : ℤ :=
   A042731.P6667880933139506347.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042731.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042731.anchor (n : ℕ) : (A042731 n : ℝ) = (GenContFract.of (√895 : ℝ)).dens n` in `Proof.A042.A042731`. -/
+def A042731.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042732.P15455408135030896095
 
@@ -6830,14 +6830,14 @@ noncomputable section
 
 /-- A042732: Numerators of continued fraction convergents to sqrt(896).
 
-Offset 0, canonical program `A042732.P15455408135030896095`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042732.P15455408135030896095`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042732.anchor (n : ℕ) : (A042732 n : ℝ) = (GenContFract.of (√896 : ℝ)).nums n` in `Proof.A042.A042732`. -/
 def A042732 (n : ℕ) : ℤ :=
   A042732.P15455408135030896095.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042732.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042732.anchor (n : ℕ) : (A042732 n : ℝ) = (GenContFract.of (√896 : ℝ)).nums n` in `Proof.A042.A042732`. -/
+def A042732.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042733.P1833611758091391076
 
@@ -6858,14 +6858,14 @@ noncomputable section
 
 /-- A042733: Denominators of continued fraction convergents to sqrt(896).
 
-Offset 0, canonical program `A042733.P1833611758091391076`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042733.P1833611758091391076`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042733.anchor (n : ℕ) : (A042733 n : ℝ) = (GenContFract.of (√896 : ℝ)).dens n` in `Proof.A042.A042733`. -/
 def A042733 (n : ℕ) : ℤ :=
   A042733.P1833611758091391076.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042733.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042733.anchor (n : ℕ) : (A042733 n : ℝ) = (GenContFract.of (√896 : ℝ)).dens n` in `Proof.A042.A042733`. -/
+def A042733.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042738.P10383103021329501600
 
@@ -6886,14 +6886,14 @@ noncomputable section
 
 /-- A042738: Numerators of continued fraction convergents to sqrt(899).
 
-Offset 0, canonical program `A042738.P10383103021329501600`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042738.P10383103021329501600`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042738.anchor (n : ℕ) : (A042738 n : ℝ) = (GenContFract.of (√899 : ℝ)).nums n` in `Proof.A042.A042738`. -/
 def A042738 (n : ℕ) : ℤ :=
   A042738.P10383103021329501600.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042738.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042738.anchor (n : ℕ) : (A042738 n : ℝ) = (GenContFract.of (√899 : ℝ)).nums n` in `Proof.A042.A042738`. -/
+def A042738.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042739.P4935654189443537217
 
@@ -6914,14 +6914,14 @@ noncomputable section
 
 /-- A042739: Denominators of continued fraction convergents to sqrt(899).
 
-Offset 0, canonical program `A042739.P4935654189443537217`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042739.P4935654189443537217`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042739.anchor (n : ℕ) : (A042739 n : ℝ) = (GenContFract.of (√899 : ℝ)).dens n` in `Proof.A042.A042739`. -/
 def A042739 (n : ℕ) : ℤ :=
   A042739.P4935654189443537217.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042739.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042739.anchor (n : ℕ) : (A042739 n : ℝ) = (GenContFract.of (√899 : ℝ)).dens n` in `Proof.A042.A042739`. -/
+def A042739.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042740.P3647076959976868880
 
@@ -6942,14 +6942,14 @@ noncomputable section
 
 /-- A042740: Numerators of continued fraction convergents to sqrt(901).
 
-Offset 0, canonical program `A042740.P3647076959976868880`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042740.P3647076959976868880`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042740.anchor (n : ℕ) : (A042740 n : ℝ) = (GenContFract.of (√901 : ℝ)).nums n` in `Proof.A042.A042740`. -/
 def A042740 (n : ℕ) : ℤ :=
   A042740.P3647076959976868880.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042740.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042740.anchor (n : ℕ) : (A042740 n : ℝ) = (GenContFract.of (√901 : ℝ)).nums n` in `Proof.A042.A042740`. -/
+def A042740.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042741.P12330609725824249185
 
@@ -6970,14 +6970,14 @@ noncomputable section
 
 /-- A042741: Denominators of continued fraction convergents to sqrt(901).
 
-Offset 0, canonical program `A042741.P12330609725824249185`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042741.P12330609725824249185`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042741.anchor (n : ℕ) : (A042741 n : ℝ) = (GenContFract.of (√901 : ℝ)).dens n` in `Proof.A042.A042741`. -/
 def A042741 (n : ℕ) : ℤ :=
   (A042741.P12330609725824249185.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042741.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042741.anchor (n : ℕ) : (A042741 n : ℝ) = (GenContFract.of (√901 : ℝ)).dens n` in `Proof.A042.A042741`. -/
+def A042741.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042746.P2168561501877356535
 
@@ -6998,14 +6998,14 @@ noncomputable section
 
 /-- A042746: Numerators of continued fraction convergents to sqrt(904).
 
-Offset 0, canonical program `A042746.P2168561501877356535`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042746.P2168561501877356535`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042746.anchor (n : ℕ) : (A042746 n : ℝ) = (GenContFract.of (√904 : ℝ)).nums n` in `Proof.A042.A042746`. -/
 def A042746 (n : ℕ) : ℤ :=
   A042746.P2168561501877356535.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042746.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042746.anchor (n : ℕ) : (A042746 n : ℝ) = (GenContFract.of (√904 : ℝ)).nums n` in `Proof.A042.A042746`. -/
+def A042746.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042747.P18291991228973405176
 
@@ -7026,14 +7026,14 @@ noncomputable section
 
 /-- A042747: Denominators of continued fraction convergents to sqrt(904).
 
-Offset 0, canonical program `A042747.P18291991228973405176`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042747.P18291991228973405176`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042747.anchor (n : ℕ) : (A042747 n : ℝ) = (GenContFract.of (√904 : ℝ)).dens n` in `Proof.A042.A042747`. -/
 def A042747 (n : ℕ) : ℤ :=
   A042747.P18291991228973405176.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042747.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042747.anchor (n : ℕ) : (A042747 n : ℝ) = (GenContFract.of (√904 : ℝ)).dens n` in `Proof.A042.A042747`. -/
+def A042747.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042748.P2272936892944379568
 
@@ -7054,14 +7054,14 @@ noncomputable section
 
 /-- A042748: Numerators of continued fraction convergents to sqrt(905).
 
-Offset 0, canonical program `A042748.P2272936892944379568`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042748.P2272936892944379568`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042748.anchor (n : ℕ) : (A042748 n : ℝ) = (GenContFract.of (√905 : ℝ)).nums n` in `Proof.A042.A042748`. -/
 def A042748 (n : ℕ) : ℤ :=
   A042748.P2272936892944379568.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042748.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042748.anchor (n : ℕ) : (A042748 n : ℝ) = (GenContFract.of (√905 : ℝ)).nums n` in `Proof.A042.A042748`. -/
+def A042748.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042749.P11869466294600339281
 
@@ -7082,14 +7082,14 @@ noncomputable section
 
 /-- A042749: Denominators of continued fraction convergents to sqrt(905).
 
-Offset 0, canonical program `A042749.P11869466294600339281`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042749.P11869466294600339281`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042749.anchor (n : ℕ) : (A042749 n : ℝ) = (GenContFract.of (√905 : ℝ)).dens n` in `Proof.A042.A042749`. -/
 def A042749 (n : ℕ) : ℤ :=
   A042749.P11869466294600339281.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042749.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042749.anchor (n : ℕ) : (A042749 n : ℝ) = (GenContFract.of (√905 : ℝ)).dens n` in `Proof.A042.A042749`. -/
+def A042749.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042750.P2362557033920343942
 
@@ -7110,14 +7110,14 @@ noncomputable section
 
 /-- A042750: Numerators of continued fraction convergents to sqrt(906).
 
-Offset 0, canonical program `A042750.P2362557033920343942`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042750.P2362557033920343942`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042750.anchor (n : ℕ) : (A042750 n : ℝ) = (GenContFract.of (√906 : ℝ)).nums n` in `Proof.A042.A042750`. -/
 def A042750 (n : ℕ) : ℤ :=
   A042750.P2362557033920343942.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042750.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042750.anchor (n : ℕ) : (A042750 n : ℝ) = (GenContFract.of (√906 : ℝ)).nums n` in `Proof.A042.A042750`. -/
+def A042750.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042751.P14401845762378358627
 
@@ -7138,14 +7138,14 @@ noncomputable section
 
 /-- A042751: Denominators of continued fraction convergents to sqrt(906).
 
-Offset 0, canonical program `A042751.P14401845762378358627`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042751.P14401845762378358627`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042751.anchor (n : ℕ) : (A042751 n : ℝ) = (GenContFract.of (√906 : ℝ)).dens n` in `Proof.A042.A042751`. -/
 def A042751 (n : ℕ) : ℤ :=
   A042751.P14401845762378358627.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042751.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042751.anchor (n : ℕ) : (A042751 n : ℝ) = (GenContFract.of (√906 : ℝ)).dens n` in `Proof.A042.A042751`. -/
+def A042751.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042758.P4011915133367847243
 
@@ -7166,14 +7166,14 @@ noncomputable section
 
 /-- A042758: Numerators of continued fraction convergents to sqrt(910).
 
-Offset 0, canonical program `A042758.P4011915133367847243`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042758.P4011915133367847243`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042758.anchor (n : ℕ) : (A042758 n : ℝ) = (GenContFract.of (√910 : ℝ)).nums n` in `Proof.A042.A042758`. -/
 def A042758 (n : ℕ) : ℤ :=
   A042758.P4011915133367847243.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042758.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042758.anchor (n : ℕ) : (A042758 n : ℝ) = (GenContFract.of (√910 : ℝ)).nums n` in `Proof.A042.A042758`. -/
+def A042758.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042759.P1432575024351135862
 
@@ -7194,14 +7194,14 @@ noncomputable section
 
 /-- A042759: Denominators of continued fraction convergents to sqrt(910).
 
-Offset 0, canonical program `A042759.P1432575024351135862`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042759.P1432575024351135862`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042759.anchor (n : ℕ) : (A042759 n : ℝ) = (GenContFract.of (√910 : ℝ)).dens n` in `Proof.A042.A042759`. -/
 def A042759 (n : ℕ) : ℤ :=
   A042759.P1432575024351135862.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042759.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042759.anchor (n : ℕ) : (A042759 n : ℝ) = (GenContFract.of (√910 : ℝ)).dens n` in `Proof.A042.A042759`. -/
+def A042759.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042762.P4576092505031740076
 
@@ -7222,14 +7222,14 @@ noncomputable section
 
 /-- A042762: Numerators of continued fraction convergents to sqrt(912).
 
-Offset 0, canonical program `A042762.P4576092505031740076`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042762.P4576092505031740076`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042762.anchor (n : ℕ) : (A042762 n : ℝ) = (GenContFract.of (√912 : ℝ)).nums n` in `Proof.A042.A042762`. -/
 def A042762 (n : ℕ) : ℤ :=
   A042762.P4576092505031740076.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042762.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042762.anchor (n : ℕ) : (A042762 n : ℝ) = (GenContFract.of (√912 : ℝ)).nums n` in `Proof.A042.A042762`. -/
+def A042762.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042763.P6196014884314095808
 
@@ -7250,14 +7250,14 @@ noncomputable section
 
 /-- A042763: Denominators of continued fraction convergents to sqrt(912).
 
-Offset 0, canonical program `A042763.P6196014884314095808`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042763.P6196014884314095808`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042763.anchor (n : ℕ) : (A042763 n : ℝ) = (GenContFract.of (√912 : ℝ)).dens n` in `Proof.A042.A042763`. -/
 def A042763 (n : ℕ) : ℤ :=
   A042763.P6196014884314095808.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042763.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042763.anchor (n : ℕ) : (A042763 n : ℝ) = (GenContFract.of (√912 : ℝ)).dens n` in `Proof.A042.A042763`. -/
+def A042763.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042768.P256653409812364680
 
@@ -7278,14 +7278,14 @@ noncomputable section
 
 /-- A042768: Numerators of continued fraction convergents to sqrt(915).
 
-Offset 0, canonical program `A042768.P256653409812364680`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042768.P256653409812364680`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042768.anchor (n : ℕ) : (A042768 n : ℝ) = (GenContFract.of (√915 : ℝ)).nums n` in `Proof.A042.A042768`. -/
 def A042768 (n : ℕ) : ℤ :=
   A042768.P256653409812364680.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042768.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042768.anchor (n : ℕ) : (A042768 n : ℝ) = (GenContFract.of (√915 : ℝ)).nums n` in `Proof.A042.A042768`. -/
+def A042768.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042769.P13970930107702555678
 
@@ -7306,14 +7306,14 @@ noncomputable section
 
 /-- A042769: Denominators of continued fraction convergents to sqrt(915).
 
-Offset 0, canonical program `A042769.P13970930107702555678`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042769.P13970930107702555678`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042769.anchor (n : ℕ) : (A042769 n : ℝ) = (GenContFract.of (√915 : ℝ)).dens n` in `Proof.A042.A042769`. -/
 def A042769 (n : ℕ) : ℤ :=
   A042769.P13970930107702555678.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042769.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042769.anchor (n : ℕ) : (A042769 n : ℝ) = (GenContFract.of (√915 : ℝ)).dens n` in `Proof.A042.A042769`. -/
+def A042769.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042778.P7223454161836059764
 
@@ -7334,14 +7334,14 @@ noncomputable section
 
 /-- A042778: Numerators of continued fraction convergents to sqrt(920).
 
-Offset 0, canonical program `A042778.P7223454161836059764`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042778.P7223454161836059764`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042778.anchor (n : ℕ) : (A042778 n : ℝ) = (GenContFract.of (√920 : ℝ)).nums n` in `Proof.A042.A042778`. -/
 def A042778 (n : ℕ) : ℤ :=
   A042778.P7223454161836059764.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042778.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042778.anchor (n : ℕ) : (A042778 n : ℝ) = (GenContFract.of (√920 : ℝ)).nums n` in `Proof.A042.A042778`. -/
+def A042778.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042779.P12234492336992913476
 
@@ -7362,14 +7362,14 @@ noncomputable section
 
 /-- A042779: Denominators of continued fraction convergents to sqrt(920).
 
-Offset 0, canonical program `A042779.P12234492336992913476`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042779.P12234492336992913476`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042779.anchor (n : ℕ) : (A042779 n : ℝ) = (GenContFract.of (√920 : ℝ)).dens n` in `Proof.A042.A042779`. -/
 def A042779 (n : ℕ) : ℤ :=
   A042779.P12234492336992913476.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042779.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042779.anchor (n : ℕ) : (A042779 n : ℝ) = (GenContFract.of (√920 : ℝ)).dens n` in `Proof.A042.A042779`. -/
+def A042779.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042798.P18255868882895103203
 
@@ -7390,14 +7390,14 @@ noncomputable section
 
 /-- A042798: Numerators of continued fraction convergents to sqrt(930).
 
-Offset 0, canonical program `A042798.P18255868882895103203`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042798.P18255868882895103203`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042798.anchor (n : ℕ) : (A042798 n : ℝ) = (GenContFract.of (√930 : ℝ)).nums n` in `Proof.A042.A042798`. -/
 def A042798 (n : ℕ) : ℤ :=
   A042798.P18255868882895103203.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042798.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042798.anchor (n : ℕ) : (A042798 n : ℝ) = (GenContFract.of (√930 : ℝ)).nums n` in `Proof.A042.A042798`. -/
+def A042798.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042799.P10197429628805452537
 
@@ -7418,14 +7418,14 @@ noncomputable section
 
 /-- A042799: Denominators of continued fraction convergents to sqrt(930).
 
-Offset 0, canonical program `A042799.P10197429628805452537`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042799.P10197429628805452537`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042799.anchor (n : ℕ) : (A042799 n : ℝ) = (GenContFract.of (√930 : ℝ)).dens n` in `Proof.A042.A042799`. -/
 def A042799 (n : ℕ) : ℤ :=
   A042799.P10197429628805452537.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042799.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042799.anchor (n : ℕ) : (A042799 n : ℝ) = (GenContFract.of (√930 : ℝ)).dens n` in `Proof.A042.A042799`. -/
+def A042799.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042858.P5496096389713341536
 
@@ -7446,14 +7446,14 @@ noncomputable section
 
 /-- A042858: Numerators of continued fraction convergents to sqrt(960).
 
-Offset 0, canonical program `A042858.P5496096389713341536`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042858.P5496096389713341536`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042858.anchor (n : ℕ) : (A042858 n : ℝ) = (GenContFract.of (√960 : ℝ)).nums n` in `Proof.A042.A042858`. -/
 def A042858 (n : ℕ) : ℤ :=
   A042858.P5496096389713341536.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042858.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042858.anchor (n : ℕ) : (A042858 n : ℝ) = (GenContFract.of (√960 : ℝ)).nums n` in `Proof.A042.A042858`. -/
+def A042858.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042859.P17928880354735713203
 
@@ -7474,14 +7474,14 @@ noncomputable section
 
 /-- A042859: Denominators of continued fraction convergents to sqrt(960).
 
-Offset 0, canonical program `A042859.P17928880354735713203`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042859.P17928880354735713203`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042859.anchor (n : ℕ) : (A042859 n : ℝ) = (GenContFract.of (√960 : ℝ)).dens n` in `Proof.A042.A042859`. -/
 def A042859 (n : ℕ) : ℤ :=
   A042859.P17928880354735713203.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042859.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042859.anchor (n : ℕ) : (A042859 n : ℝ) = (GenContFract.of (√960 : ℝ)).dens n` in `Proof.A042.A042859`. -/
+def A042859.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042860.P11787416017301334771
 
@@ -7502,14 +7502,14 @@ noncomputable section
 
 /-- A042860: Numerators of continued fraction convergents to sqrt(962).
 
-Offset 0, canonical program `A042860.P11787416017301334771`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042860.P11787416017301334771`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042860.anchor (n : ℕ) : (A042860 n : ℝ) = (GenContFract.of (√962 : ℝ)).nums n` in `Proof.A042.A042860`. -/
 def A042860 (n : ℕ) : ℤ :=
   A042860.P11787416017301334771.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042860.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042860.anchor (n : ℕ) : (A042860 n : ℝ) = (GenContFract.of (√962 : ℝ)).nums n` in `Proof.A042.A042860`. -/
+def A042860.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042861.P1691232867620787353
 
@@ -7530,14 +7530,14 @@ noncomputable section
 
 /-- A042861: Denominators of continued fraction convergents to sqrt(962).
 
-Offset 0, canonical program `A042861.P1691232867620787353`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042861.P1691232867620787353`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042861.anchor (n : ℕ) : (A042861 n : ℝ) = (GenContFract.of (√962 : ℝ)).dens n` in `Proof.A042.A042861`. -/
 def A042861 (n : ℕ) : ℤ :=
   (A042861.P1691232867620787353.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042861.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042861.anchor (n : ℕ) : (A042861 n : ℝ) = (GenContFract.of (√962 : ℝ)).dens n` in `Proof.A042.A042861`. -/
+def A042861.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042906.P9335093061653994685
 
@@ -7558,14 +7558,14 @@ noncomputable section
 
 /-- A042906: Numerators of continued fraction convergents to sqrt(985).
 
-Offset 0, canonical program `A042906.P9335093061653994685`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042906.P9335093061653994685`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042906.anchor (n : ℕ) : (A042906 n : ℝ) = (GenContFract.of (√985 : ℝ)).nums n` in `Proof.A042.A042906`. -/
 def A042906 (n : ℕ) : ℤ :=
   A042906.P9335093061653994685.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042906.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042906.anchor (n : ℕ) : (A042906 n : ℝ) = (GenContFract.of (√985 : ℝ)).nums n` in `Proof.A042.A042906`. -/
+def A042906.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042907.P16005379860829955719
 
@@ -7586,14 +7586,14 @@ noncomputable section
 
 /-- A042907: Denominators of continued fraction convergents to sqrt(985).
 
-Offset 0, canonical program `A042907.P16005379860829955719`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042907.P16005379860829955719`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042907.anchor (n : ℕ) : (A042907 n : ℝ) = (GenContFract.of (√985 : ℝ)).dens n` in `Proof.A042.A042907`. -/
 def A042907 (n : ℕ) : ℤ :=
   A042907.P16005379860829955719.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042907.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042907.anchor (n : ℕ) : (A042907 n : ℝ) = (GenContFract.of (√985 : ℝ)).dens n` in `Proof.A042.A042907`. -/
+def A042907.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042908.P449011144675351673
 
@@ -7614,14 +7614,14 @@ noncomputable section
 
 /-- A042908: Numerators of continued fraction convergents to sqrt(986).
 
-Offset 0, canonical program `A042908.P449011144675351673`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042908.P449011144675351673`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042908.anchor (n : ℕ) : (A042908 n : ℝ) = (GenContFract.of (√986 : ℝ)).nums n` in `Proof.A042.A042908`. -/
 def A042908 (n : ℕ) : ℤ :=
   A042908.P449011144675351673.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042908.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042908.anchor (n : ℕ) : (A042908 n : ℝ) = (GenContFract.of (√986 : ℝ)).nums n` in `Proof.A042.A042908`. -/
+def A042908.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042909.P15447392663978901822
 
@@ -7642,14 +7642,14 @@ noncomputable section
 
 /-- A042909: Denominators of continued fraction convergents to sqrt(986).
 
-Offset 0, canonical program `A042909.P15447392663978901822`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042909.P15447392663978901822`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042909.anchor (n : ℕ) : (A042909 n : ℝ) = (GenContFract.of (√986 : ℝ)).dens n` in `Proof.A042.A042909`. -/
 def A042909 (n : ℕ) : ℤ :=
   A042909.P15447392663978901822.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042909.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042909.anchor (n : ℕ) : (A042909 n : ℝ) = (GenContFract.of (√986 : ℝ)).dens n` in `Proof.A042.A042909`. -/
+def A042909.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042910.P9844312054451786576
 
@@ -7670,14 +7670,14 @@ noncomputable section
 
 /-- A042910: Numerators of continued fraction convergents to sqrt(987).
 
-Offset 0, canonical program `A042910.P9844312054451786576`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042910.P9844312054451786576`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042910.anchor (n : ℕ) : (A042910 n : ℝ) = (GenContFract.of (√987 : ℝ)).nums n` in `Proof.A042.A042910`. -/
 def A042910 (n : ℕ) : ℤ :=
   A042910.P9844312054451786576.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042910.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042910.anchor (n : ℕ) : (A042910 n : ℝ) = (GenContFract.of (√987 : ℝ)).nums n` in `Proof.A042.A042910`. -/
+def A042910.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042911.P14974044718646576583
 
@@ -7698,14 +7698,14 @@ noncomputable section
 
 /-- A042911: Denominators of continued fraction convergents to sqrt(987).
 
-Offset 0, canonical program `A042911.P14974044718646576583`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042911.P14974044718646576583`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042911.anchor (n : ℕ) : (A042911 n : ℝ) = (GenContFract.of (√987 : ℝ)).dens n` in `Proof.A042.A042911`. -/
 def A042911 (n : ℕ) : ℤ :=
   A042911.P14974044718646576583.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042911.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042911.anchor (n : ℕ) : (A042911 n : ℝ) = (GenContFract.of (√987 : ℝ)).dens n` in `Proof.A042.A042911`. -/
+def A042911.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042920.P12167282496689429871
 
@@ -7726,14 +7726,14 @@ noncomputable section
 
 /-- A042920: Numerators of continued fraction convergents to sqrt(992).
 
-Offset 0, canonical program `A042920.P12167282496689429871`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042920.P12167282496689429871`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042920.anchor (n : ℕ) : (A042920 n : ℝ) = (GenContFract.of (√992 : ℝ)).nums n` in `Proof.A042.A042920`. -/
 def A042920 (n : ℕ) : ℤ :=
   A042920.P12167282496689429871.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042920.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042920.anchor (n : ℕ) : (A042920 n : ℝ) = (GenContFract.of (√992 : ℝ)).nums n` in `Proof.A042.A042920`. -/
+def A042920.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042921.P10480164338277351648
 
@@ -7754,14 +7754,14 @@ noncomputable section
 
 /-- A042921: Denominators of continued fraction convergents to sqrt(992).
 
-Offset 0, canonical program `A042921.P10480164338277351648`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A042921.P10480164338277351648`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042921.anchor (n : ℕ) : (A042921 n : ℝ) = (GenContFract.of (√992 : ℝ)).dens n` in `Proof.A042.A042921`. -/
 def A042921 (n : ℕ) : ℤ :=
   A042921.P10480164338277351648.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A042921.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A042921.anchor (n : ℕ) : (A042921 n : ℝ) = (GenContFract.of (√992 : ℝ)).dens n` in `Proof.A042.A042921`. -/
+def A042921.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A042948.P9013836715611112494
 

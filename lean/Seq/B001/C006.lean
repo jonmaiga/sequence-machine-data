@@ -22783,14 +22783,14 @@ noncomputable section
 
 /-- A134960: a(n) = n*453060.
 
-Offset 0, canonical program `A134960.P9973488464711806881`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A134960.P9973488464711806881`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A134960.anchor (n : ℕ) : A134960 n = (n : ℤ) * 453060` in `Proof.A134.A134960`. -/
 def A134960 (n : ℕ) : ℤ :=
   A134960.P9973488464711806881.a n
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A134960.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A134960.anchor (n : ℕ) : A134960 n = (n : ℤ) * 453060` in `Proof.A134.A134960`. -/
+def A134960.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A134980.P6764608722309179706
 

@@ -6384,14 +6384,14 @@ noncomputable section
 
 /-- A348643: a(n) = (16*n + 1)*(2592*n^2 + 288*n + 7).
 
-Offset 0, canonical program `A348643.P12611216607101264373`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A348643.P12611216607101264373`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A348643.anchor (n : ℕ) : A348643 n = (16 * (n : ℤ) + 1) * (2592 * (n : ℤ) ^ 2 + 288 * (n : ℤ) + 7)` in `Proof.A348.A348643`. -/
 def A348643 (n : ℕ) : ℤ :=
   (A348643.P12611216607101264373.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A348643.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A348643.anchor (n : ℕ) : A348643 n = (16 * (n : ℤ) + 1) * (2592 * (n : ℤ) ^ 2 + 288 * (n : ℤ) + 7)` in `Proof.A348.A348643`. -/
+def A348643.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A348644.P4483524187703313777
 
@@ -6442,14 +6442,14 @@ noncomputable section
 
 /-- A348645: a(n) = (12*n + 1)*(5184*n^2 + 540*n + 13).
 
-Offset 0, canonical program `A348645.P8845155929259285772`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A348645.P8845155929259285772`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A348645.anchor (n : ℕ) : A348645 n = (12 * (n : ℤ) + 1) * (5184 * (n : ℤ) ^ 2 + 540 * (n : ℤ) + 13)` in `Proof.A348.A348645`. -/
 def A348645 (n : ℕ) : ℤ :=
   (A348645.P8845155929259285772.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A348645.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A348645.anchor (n : ℕ) : A348645 n = (12 * (n : ℤ) + 1) * (5184 * (n : ℤ) ^ 2 + 540 * (n : ℤ) + 13)` in `Proof.A348.A348645`. -/
+def A348645.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A348646.P404398735262539910
 
@@ -6470,14 +6470,14 @@ noncomputable section
 
 /-- A348646: a(n) = (72*n + 5)*(1296*n^2 + 153*n + 4).
 
-Offset 0, canonical program `A348646.P404398735262539910`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+Offset 0, canonical program `A348646.P404398735262539910`. Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A348646.anchor (n : ℕ) : A348646 n = (72 * (n : ℤ) + 5) * (1296 * (n : ℤ) ^ 2 + 153 * (n : ℤ) + 4)` in `Proof.A348.A348646`. -/
 def A348646 (n : ℕ) : ℤ :=
   (A348646.P404398735262539910.a n : ℤ)
 
 end
 
-/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
-def A348646.provenance : SequenceMachineLib.Provenance := .assumedProven
+/-- Verified: an anchor theorem with a hand-written proof shows that the Lean definition equals an independent definition of the sequence: the theorem `A348646.anchor (n : ℕ) : A348646 n = (72 * (n : ℤ) + 5) * (1296 * (n : ℤ) ^ 2 + 153 * (n : ℤ) + 4)` in `Proof.A348.A348646`. -/
+def A348646.provenance : SequenceMachineLib.Provenance := .verified
 
 /-! ## A348663.P13223754091679040427
 

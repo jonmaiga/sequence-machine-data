@@ -25499,14 +25499,14 @@ noncomputable section
 
 /-- A210518: Number of primes up to 10^(n/4).
 
-Offset 0, canonical program `A210518.P1998245345614669449`. Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A018072, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
+Offset 0, canonical program `A210518.P1998245345614669449`. OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
 def A210518 (n : ℕ) : ℤ :=
   A210518.P1998245345614669449.a n
 
 end
 
-/-- Conditional: the Lean definition is an OEIS formula that is not marked as a conjecture, but it uses A018072, whose definition is only conditional or conjectured, so it is only correct if that one is. -/
-def A210518.provenance : SequenceMachineLib.Provenance := .conditional
+/-- OEIS-proven: the Lean definition is an OEIS formula that is not marked as a conjecture, and every sequence it uses is verified or OEIS-proven. Lean has not checked the formula. -/
+def A210518.provenance : SequenceMachineLib.Provenance := .assumedProven
 
 /-! ## A210521.P726807856343337777
 
